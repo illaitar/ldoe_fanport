@@ -1,0 +1,19 @@
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Source APKs & local extraction scratch
+*.apk
+*.apks
+*.obb
+.cache/
+tools/extractor/.venv/
+tools/extractor/__pycache__/
+tools/extractor/tmp/
+tools/extractor/catalog_index.json
+
+# Godot 4 generated cache & exports
+game/.godot/
+export/
+*.export_presets.cfg.bak
