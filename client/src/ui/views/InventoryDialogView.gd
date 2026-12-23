@@ -59,7 +59,20 @@ func close_dialog() -> void:
 
 
 func _build_layout() -> void:
-	add_child(LootDialogView.make_ldoe_dialog_backdrop())
+	# Mount real APK Inventory/UICanvas BG + Gradient chrome when available
+	var apk_bg := UnityUiBuilder.build_from_pack("Inventory/UICanvas", Vector2(1280.0, 720.0), UiSpriteHelper.font_regular(), false, UnityUiBuilder.LDOE_REF_RES)
+	if apk_bg != null and apk_bg.root != null:
+		var ip := apk_bg.find_first("UI_InventoryPanel")
+		if ip != null:
+			ip.visible = true
+			for hide_nm in ["InventoryPanelsContainer", "ButtonsPanel", "SplitScale", "DragCell", "ContextMenu", "ButtonClose"]:
+				var hn := UnityUiBuilder.find_node(ip, hide_nm)
+				if hn != null:
+					hn.visible = false
+		apk_bg.root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(apk_bg.root)
+	else:
+		add_child(LootDialogView.make_ldoe_dialog_backdrop())
 
 	# LEFT COLUMN: ИНВЕНТАРЬ (vertical КАРМАНЫ 2x5 + РЮКЗАК 3x5+ + 4 action buttons matching 14_apk_inventory.png!)
 	var left := VBoxContainer.new()
@@ -141,7 +154,7 @@ func _build_layout() -> void:
 	add_child(right)
 
 	_lvl_lbl = Label.new()
-	_lvl_lbl.text = "18  |  Никита"
+	_lvl_lbl.text = "%02d  |  %s" % [WorldState.player_level, WorldState.player_name]
 	_lvl_lbl.position = Vector2(0, 0)
 	_lvl_lbl.add_theme_font_size_override("font_size", 26)
 	_lvl_lbl.add_theme_color_override("font_color", Color.WHITE)
@@ -181,6 +194,17 @@ func _build_layout() -> void:
 	_food_lbl = _add_stat_chip(nrow, "Icon_Food", "100", Color(0.42, 0.92, 0.48))
 	_water_lbl = _add_stat_chip(nrow, "Icon_Symbol_Water", "100", Color(0.42, 0.92, 0.48))
 	_hp_lbl = _add_stat_chip(nrow, "Icon_Symbol_Health", "100/100", Color(0.92, 0.96, 0.92))
+	var skills_btn := Button.new()
+	skills_btn.text = AssetRegistry.tr_i2("ui_skills_title", "НАВЫКИ").to_upper()
+	skills_btn.custom_minimum_size = Vector2(118, 30)
+	skills_btn.add_theme_font_size_override("font_size", 14)
+	skills_btn.add_theme_color_override("font_color", Color(0.42, 0.92, 0.48))
+	skills_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.10, 0.16, 0.13, 0.90), Color(0.32, 0.72, 0.42, 0.85), 1, 2))
+	skills_btn.pressed.connect(func() -> void:
+		close_dialog()
+		InputHub.emit_action("toggle_perks")
+	)
+	nrow.add_child(skills_btn)
 
 	# 3D Survivor SubViewport in center between left/right equip columns
 	var vp_container := SubViewportContainer.new()
@@ -327,7 +351,7 @@ func _refresh() -> void:
 				ap.play(clip)
 
 	var wd := player.equipment.get_weapon_def()
-	_lvl_lbl.text = "%d  |  Никита" % WorldState.player_level
+	_lvl_lbl.text = "%02d  |  %s" % [WorldState.player_level, WorldState.player_name]
 	_next_lvl_lbl.text = str(WorldState.player_level + 1)
 	var xp_need := maxi(1, WorldState.get_xp_for_next_level())
 	_xp_bar.anchor_right = clampf(float(WorldState.player_xp) / float(xp_need), 0.05, 1.0)

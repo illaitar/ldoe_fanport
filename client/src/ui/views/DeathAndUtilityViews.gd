@@ -606,7 +606,7 @@ func _refresh_apk_chopper_ui() -> void:
 			if cell == null: continue
 			if pi < part_ids.size():
 				cell.visible = true
-				var pid := part_ids[pi]
+				var pid: String = str(part_ids[pi])
 				var cur := int(WorldState.chopper_parts.get(pid, 0))
 				var need := int(WorldState.CHOPPER_REQUIRED_PARTS[pid])
 				_set_apk_cell_visual(cell, pid, "%d/%d" % [cur, need])
@@ -693,11 +693,12 @@ func _refresh_apk_radio_ui() -> void:
 	if marker != null:
 		var frac := 0.18 if _radio_channel_idx == 0 else (0.50 if _radio_channel_idx == 1 else 0.82)
 		marker.anchor_left = frac; marker.anchor_right = frac
-	var msgs := [
+	var msg_table: Array = [
 		["Военная частота:", "Внимание! Дневной код доступа в Бункер «Альфа»: %s" % WorldState.bunker_code, "Повторяю код: %s. Смена через 24 часа." % WorldState.bunker_code],
 		["Торговец Джо:", "Есть свежее оружие и аптечки на обмен.", "Приходи на точку «Торговец» на глобальной карте."],
 		["Рейдеры:", "Хочешь навестить базу соседа и забрать его лут?", "Нажми «Ответить», чтобы получить задания рейдеров!"],
-	][_radio_channel_idx]
+	]
+	var msgs: Array = msg_table[clampi(_radio_channel_idx, 0, msg_table.size() - 1)] as Array
 	var cc := _radio_built.find_first("ChatContainer")
 	if cc != null:
 		for ch in cc.get_children():

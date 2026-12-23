@@ -200,9 +200,12 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 		if ch_n is ChopperController and not (ch_n as ChopperController).mounted_changed.is_connected(_on_chopper_mounted_changed):
 			(ch_n as ChopperController).mounted_changed.connect(_on_chopper_mounted_changed)
 
-	_apply_zone_atmosphere(is_underground)
+	_apply_zone_atmosphere(is_underground, loc_id)
 	if day_night != null:
 		day_night.set_indoor_override(is_underground)
+		if not is_underground:
+			var cycle_nm := "Winter" if "winter" in loc_id else ("Swamp" if "swamp" in loc_id else ("Autumn" if "oak" in loc_id else "Common"))
+			day_night.set_cycle_preset(cycle_nm)
 	var yaw := 135.0 if is_underground else (225.0 if ((loc_id == "bunker_alfa" or loc_id == "bunker_bravo") and sub_floor == 0) else 45.0)
 	iso_cam.set_camera_params(IsoCamera.DEFAULT_FOV, IsoCamera.DEFAULT_PITCH_DEG, yaw, IsoCamera.DEFAULT_DISTANCE)
 	player.camera_yaw_deg = yaw
@@ -233,9 +236,13 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 	zone_ready.emit(loc_id, sub_floor)
 
 
-func _apply_zone_atmosphere(is_underground: bool) -> void:
+func _apply_zone_atmosphere(is_underground: bool, loc_id: String = "") -> void:
 	var env := _world_env.environment
 	if is_underground:
+		# Prefer exact extracted APK FixedSunLightSystemData (bunker / bunkerbravo / laboratory / sewerage)
+		var fixed_key := "bunkerbravo" if loc_id == "bunker_bravo" else ("laboratory" if loc_id == "genesis_lab" else ("sewerage" if loc_id == "sewers" else "bunker"))
+		if day_night != null and day_night.apply_fixed_preset(fixed_key):
+			return
 		# Exact APK FixedSunLightSystemData/bunker.asset + BunkerBattle.unity!
 		_sun.rotation_degrees = Vector3(-88.0, 90.0, 0.0)
 		_sun.light_color = Color(0.890, 0.954, 1.000)

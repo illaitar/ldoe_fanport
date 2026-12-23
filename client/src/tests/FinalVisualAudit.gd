@@ -24,14 +24,26 @@ func _snap(fname: String) -> void:
 
 func _run() -> void:
 	var main_scn := load("res://scenes/Main.tscn") as PackedScene
-	var main := main_scn.instantiate() as Main
+	var main: Node = main_scn.instantiate()
 	add_child(main)
 	for _i in range(8):
 		await get_tree().process_frame
 
-	var zm := main.zone_mgr
-	var p := zm.player
+	var zm: ZoneManager = main.get("zone_mgr") as ZoneManager
+	var p: PlayerController = zm.player
+	# 0. Authentic 1-to-1 Lv.1 Home Base Start (right on fresh Main.tscn boot, next to broken Pickup Truck!)
+	for _i in range(6):
+		await get_tree().physics_frame
+	zm.iso_cam.snap_to_target()
+	await _snap("00_authentic_lv1_start.png")
+
+	# 0b. Authentic 1-to-1 Inventory Screen (Lv.1 starter outfit + 3D Survivor + SKILLS button!)
+	main.inv_view.open_for(p)
+	await _snap("13_inventory_1to1.png")
+	main.inv_view.close_dialog()
+
 	WorldState.bunker_unlocked = true
+	WorldState.player_level = 18
 	WorldState.chopper_built = true
 	WorldState.chopper_fuel = 200.0
 	WorldState.create_bunker_starter_inventory(p.inventory, p.equipment)
@@ -86,8 +98,8 @@ func _run() -> void:
 	main.util_views.close_utility()
 
 	# 6. 1-to-1 APK RecyclingPanel
-	var fsys := zm.current_home.furniture_sys
-	var rec_fid := fsys.place_furniture("recycler", 0, 0, 0, WorldState.home_tiles)
+	var fsys: BaseFurnitureSystem = zm.current_home.furniture_sys
+	var rec_fid: String = fsys.place_furniture("recycler", 0, 0, 0, WorldState.home_tiles)
 	if not rec_fid.is_empty():
 		var tidx := -1
 		for ii in range(p.inventory.get_capacity()):
@@ -123,7 +135,7 @@ func _run() -> void:
 	for _i in range(6):
 		await get_tree().physics_frame
 	var chest_cnt := 0
-	var first_chest_pos := p.global_position
+	var first_chest_pos: Vector3 = p.global_position
 	for ic_n in get_tree().get_nodes_in_group("interactables"):
 		if ic_n is InteractableComp and (ic_n as InteractableComp).interact_kind == "chest":
 			chest_cnt += 1
@@ -149,7 +161,7 @@ func _run() -> void:
 			break
 	p.rotation_degrees.y = -45.0
 	zm.iso_cam.snap_to_target()
-	var muz := p.global_position + Vector3(0.0, 1.15, 0.0)
+	var muz: Vector3 = p.global_position + Vector3(0.0, 1.15, 0.0)
 	zm.vfx_pool.spawn_shotgun_blast(muz, Vector3(-1.0, 0.0, -1.0).normalized(), 6.0)
 	EventBus.toast_requested.emit("Найден гриб! Дробовик готов к бою.")
 	await _snap("10_pine_mushrooms_shotgun.png")
@@ -161,12 +173,17 @@ func _run() -> void:
 	zm.iso_cam.snap_to_target()
 	await _snap("11_bunker_bravo_f2.png")
 
-	# 12. Wave-2 Genesis Lab (515 APK meshes!) + Port
+	# 12. Wave-2 Genesis Lab (515 APK meshes!) + Global Map 1-to-1
 	zm.load_location("genesis_lab", 0)
 	for _i in range(6):
 		await get_tree().physics_frame
 	zm.iso_cam.snap_to_target()
 	await _snap("12_genesis_lab.png")
+
+	zm.load_location("global_map", 0)
+	for _i in range(8):
+		await get_tree().physics_frame
+	await _snap("14_global_map_1to1.png")
 
 	print("FINAL_VISUAL_AUDIT_DONE:", _out_abs)
 	get_tree().quit(0)

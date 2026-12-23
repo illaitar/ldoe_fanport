@@ -135,6 +135,8 @@ var effect_system: _PerkSys = null
 var used_apk_mesh: bool = false
 
 var _visual_root: Node3D = null
+var _rig_anim: AnimationPlayer = null
+var _cur_anim: String = ""
 var _col_shape: CollisionShape3D = null
 var _corpse_loot: Array[Dictionary] = []
 var _corpse_interact: InteractableComp = null
@@ -206,10 +208,20 @@ func _build_visual() -> void:
 	_visual_root.name = "AnimalVisual"
 	add_child(_visual_root)
 
+	var sc := float(def.get("scale", 1.0))
+	var rig_id := "wolf" if species == "rabid_wolf" else species
+	var built_rig := RigBuilder.build_rig(rig_id, true)
+	if not built_rig.is_empty():
+		used_apk_mesh = true
+		var rroot := built_rig["root"] as Node3D
+		rroot.scale = Vector3(sc, sc, sc)
+		_visual_root.add_child(rroot)
+		_rig_anim = built_rig.get("anim_player", null) as AnimationPlayer
+		_play_animal_anim("idle")
+		return
+
 	var mesh_name := str(def.get("mesh", ""))
 	var mat_name := str(def.get("material", ""))
-	var sc := float(def.get("scale", 1.0))
-
 	var apk_mesh := AssetRegistry.get_mesh(mesh_name) if not mesh_name.is_empty() else null
 	if apk_mesh != null:
 		used_apk_mesh = true
@@ -229,6 +241,24 @@ func _build_visual() -> void:
 
 	used_apk_mesh = false
 	_build_fallback_visual()
+
+
+func _play_animal_anim(want: String) -> void:
+	if _rig_anim == null:
+		return
+	var clip := want
+	if not _rig_anim.has_animation(clip):
+		if clip == "eat" and _rig_anim.has_animation("idle"):
+			clip = "idle"
+		elif clip == "attack" and _rig_anim.has_animation("run"):
+			clip = "run"
+		elif _rig_anim.has_animation("idle"):
+			clip = "idle"
+		else:
+			return
+	if _cur_anim != clip or not _rig_anim.is_playing():
+		_cur_anim = clip
+		_rig_anim.play(clip, 0.14)
 
 
 func _build_fallback_visual() -> void:
@@ -492,6 +522,16 @@ func _update_procedural_gait(delta: float) -> void:
 	if _visual_root == null:
 		return
 	var spd := Vector2(velocity.x, velocity.z).length()
+	if _rig_anim != null:
+		if ai_state == AiState.ATTACK:
+			_play_animal_anim("attack")
+		elif spd >= 3.2:
+			_play_animal_anim("run")
+		elif spd > 0.25:
+			_play_animal_anim("walk")
+		else:
+			_play_animal_anim("eat" if (ai_state == AiState.GRAZE and _rig_anim.has_animation("eat")) else "idle")
+		return
 	if spd > 0.25:
 		var freq := 13.0 if spd >= 3.5 else 7.5
 		_gait_phase += delta * freq

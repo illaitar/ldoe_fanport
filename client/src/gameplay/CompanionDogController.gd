@@ -58,6 +58,8 @@ var vfx_pool: VfxPool = null
 var current_target: Node3D = null
 
 var _visual_root: Node3D = null
+var _dog_anim: AnimationPlayer = null
+var _cur_anim: String = ""
 var _attack_cd: float = 0.0
 var _gait_phase: float = 0.0
 var _bark_cd: float = 0.0
@@ -119,6 +121,25 @@ func _build_visual() -> void:
 	var mname := str(bdef.get("adult_mesh", "shepherd_1"))
 	var tex_name := str(bdef.get("adult_tex", "dog_black_brown"))
 	var mat_name := str(bdef.get("adult_mat", "dog"))
+
+	# Prefer animated 41-bone APK Dog rig with real Generic clips (idle/walk/run/attack/sit/rest)
+	var built_dog := RigBuilder.build_rig("dog", true)
+	if not built_dog.is_empty():
+		used_apk_mesh = true
+		mesh_name_loaded = "shepherd_1"
+		var rroot := built_dog["root"] as Node3D
+		_visual_root.add_child(rroot)
+		_dog_anim = built_dog.get("anim_player", null) as AnimationPlayer
+		var override_mat: Material = MaterialFactory.make_character_material(tex_name)
+		if override_mat != null:
+			var parts_d: Dictionary = built_dog.get("parts", {}) as Dictionary
+			for pk in parts_d.keys():
+				var pmi := parts_d[pk] as MeshInstance3D
+				if pmi != null and pmi.mesh != null:
+					for si in range(pmi.mesh.get_surface_count()):
+						pmi.set_surface_override_material(si, override_mat)
+		_play_dog_anim("idle")
+		return
 
 	var apk_mesh := AssetRegistry.get_mesh(mname)
 	if apk_mesh == null:
@@ -415,8 +436,32 @@ func _move_toward_point(goal: Vector3, speed: float, delta: float) -> void:
 		velocity = Vector3.ZERO
 
 
+func _play_dog_anim(want: String) -> void:
+	if _dog_anim == null:
+		return
+	var clip := want if _dog_anim.has_animation(want) else ("idle" if _dog_anim.has_animation("idle") else "")
+	if clip.is_empty():
+		return
+	if _cur_anim != clip or not _dog_anim.is_playing():
+		_cur_anim = clip
+		_dog_anim.play(clip, 0.12)
+
+
 func _update_visual_pose(delta: float) -> void:
 	if _visual_root == null:
+		return
+	if _dog_anim != null:
+		var spd_r := Vector2(velocity.x, velocity.z).length()
+		if dog_state == DogState.REST:
+			_play_dog_anim("rest")
+		elif dog_state == DogState.ATTACK:
+			_play_dog_anim("attack")
+		elif spd_r >= 3.8:
+			_play_dog_anim("run")
+		elif spd_r > 0.25:
+			_play_dog_anim("walk")
+		else:
+			_play_dog_anim("idle")
 		return
 	if dog_state == DogState.REST:
 		_visual_root.position.y = lerpf(_visual_root.position.y, -0.14, minf(1.0, 8.0 * delta))

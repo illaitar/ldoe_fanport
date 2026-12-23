@@ -118,6 +118,7 @@ func _ready() -> void:
 
 	_connect_signals()
 	_load_or_init_save()
+	hud.bind_player(zone_mgr.player)
 	SettingsDialogView.apply_runtime_settings()
 	zone_mgr.load_location(WorldState.current_location_id, WorldState.bunker_floor)
 
@@ -461,10 +462,7 @@ func _push_toast(text: String, is_alert: bool = false) -> void:
 func _load_or_init_save() -> void:
 	var data := SaveStore.load_state()
 	if data.is_empty():
-		WorldState.current_location_id = "bunker_alfa"
-		WorldState.bunker_floor = 0
-		WorldState.bunker_code_known = true
-		WorldState.create_bunker_starter_inventory(zone_mgr.player.inventory, zone_mgr.player.equipment)
+		WorldState.create_authentic_starter_inventory(zone_mgr.player.inventory, zone_mgr.player.equipment)
 		save_game()
 		return
 	if data.has("world"):
@@ -490,6 +488,19 @@ func save_game() -> void:
 		"status": zone_mgr.player.status.serialize(),
 		"hp": zone_mgr.player.health.hp,
 	})
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:
+		if (event as InputEventKey).keycode == KEY_F9:
+			WorldState.player_level = maxi(WorldState.player_level, 18)
+			WorldState.blueprint_points = maxi(WorldState.blueprint_points, 15)
+			WorldState.bunker_code_known = true
+			WorldState.chopper_built = true
+			WorldState.chopper_fuel = WorldState.MAX_CHOPPER_FUEL
+			WorldState.create_bunker_starter_inventory(zone_mgr.player.inventory, zone_mgr.player.equipment)
+			save_game()
+			EventBus.toast_requested.emit("Dev-набор активирован: Тактика, АК-47, Чоппер и код Бункера «Альфа»!")
 
 
 func _notification(what: int) -> void:

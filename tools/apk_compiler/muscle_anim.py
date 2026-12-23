@@ -391,3 +391,146 @@ def decode_humanoid_clip_for_glb(
         trans_tracks[node_idx] = np.stack(t_list, axis=0).astype(np.float32)
 
     return times, rot_tracks, trans_tracks
+
+
+def _unity_path_crc32(path_str: str) -> int:
+    import zlib
+    return zlib.crc32(path_str.encode("utf-8")) & 0xFFFFFFFF
+
+
+def decode_generic_clip_for_rig(
+    clip_tt: dict[str, Any],
+    bone_name_to_idx: dict[str, int],
+    bone_paths: list[str] | None = None,
+    avatar_tt: dict[str, Any] | None = None,
+    fps: float = 24.0,
+    strip_root_xz: bool = True,
+) -> tuple[np.ndarray, dict[int, np.ndarray], dict[int, np.ndarray]]:
+    """Decode a Unity Generic AnimationClip (typeID=4 Transform curves) into Godot bone tracks."""
+    mc = clip_tt["m_MuscleClip"]
+    start_t = float(mc.get("m_StartTime", 0.0))
+    stop_t = float(mc.get("m_StopTime", 0.0))
+    dur = max(stop_t - start_t, 1.0 / fps)
+
+    n_frames = max(2, int(round(dur * fps)) + 1)
+    times = np.linspace(0.0, dur, n_frames, dtype=np.float32)
+
+    cd = mc["m_Clip"]["data"]
+    sc = cd["m_StreamedClip"]
+    dc = cd["m_DenseClip"]
+    cc = cd["m_ConstantClip"]
+
+    n_s = int(sc.get("curveCount", 0))
+    n_d = int(dc.get("m_CurveCount", 0))
+    c_data = cc.get("data", [])
+    n_c = len(c_data)
+    total_curves = n_s + n_d + n_c
+
+    streamed_frames = parse_streamed_clip(sc.get("data", []))
+    gb = clip_tt["m_ClipBindingConstant"]["genericBindings"]
+    dense_fc = int(dc.get("m_FrameCount", 0))
+    dense_sr = float(dc.get("m_SampleRate", 30.0))
+    dense_bt = float(dc.get("m_BeginTime", 0.0))
+    dense_arr = dc.get("m_SampleArray", [])
+
+    # Build CRC32 path_hash -> bone_idx table from Avatar.m_TOS + all skeleton paths & suffixes
+    hash_to_bone: dict[int, int] = {}
+    if avatar_tt is not None:
+        for h, pstr in avatar_tt.get("m_TOS", []):
+            short = str(pstr).split("/")[-1]
+            if short in bone_name_to_idx:
+                hash_to_bone[int(h) & 0xFFFFFFFF] = bone_name_to_idx[short]
+    if bone_paths:
+        for bi, full_p in enumerate(bone_paths):
+            parts = full_p.split("/")
+            for start_i in range(len(parts)):
+                sub = "/".join(parts[start_i:])
+                hash_to_bone.setdefault(_unity_path_crc32(sub), bi)
+    for bname, bi in bone_name_to_idx.items():
+        hash_to_bone.setdefault(_unity_path_crc32(bname), bi)
+
+    # Map curve indices -> (bone_idx, attr) respecting Unity Transform curve widths (pos=3, rot=4, scale=3)
+    bindings_plan: list[tuple[int, int, int]] = []  # (curve_start, bone_idx, attr)
+    ci = 0
+    for b in gb:
+        tid = int(b.get("typeID", 0))
+        attr = int(b.get("attribute", 0))
+        if tid == 4:
+            width = 4 if attr == 2 else (3 if attr in (1, 3, 4) else 1)
+            ph = int(b.get("path", 0)) & 0xFFFFFFFF
+            bi = hash_to_bone.get(ph, -1)
+            if bi >= 0 and attr in (1, 2) and ci + width <= total_curves:
+                bindings_plan.append((ci, bi, attr))
+            ci += width
+        else:
+            ci += 1
+
+    if not bindings_plan:
+        return times, {}, {}
+
+    active: dict[int, tuple[float, tuple[float, float, float, float]]] = {}
+    sf_cursor = 0
+    n_sf = len(streamed_frames)
+
+    rot_raw: dict[int, list[np.ndarray]] = {}
+    pos_raw: dict[int, list[np.ndarray]] = {}
+
+    for t_rel in times:
+        t = start_t + float(t_rel)
+        while sf_cursor < n_sf:
+            ft, keys = streamed_frames[sf_cursor]
+            if ft <= t or not active:
+                for idx, c in keys:
+                    active[idx] = (ft, c)
+                sf_cursor += 1
+            else:
+                break
+
+        vals = np.zeros(total_curves, dtype=np.float64)
+        for idx, (ft, c) in active.items():
+            if idx < n_s:
+                dt = max(0.0, t - ft) if ft > -1e30 else 0.0
+                vals[idx] = ((c[0] * dt + c[1]) * dt + c[2]) * dt + c[3]
+
+        if n_d > 0 and dense_fc > 0:
+            f_pos = max(0.0, (t - dense_bt) * dense_sr)
+            f0 = min(int(math.floor(f_pos)), dense_fc - 1)
+            f1 = min(f0 + 1, dense_fc - 1)
+            alpha = (f_pos - f0) if f1 > f0 else 0.0
+            base0 = f0 * n_d
+            base1 = f1 * n_d
+            for k in range(n_d):
+                vals[n_s + k] = dense_arr[base0 + k] * (1.0 - alpha) + dense_arr[base1 + k] * alpha
+
+        for k in range(n_c):
+            vals[n_s + n_d + k] = float(c_data[k])
+
+        for cstart, bi, attr in bindings_plan:
+            if attr == 2:
+                q = np.array([vals[cstart], vals[cstart + 1], vals[cstart + 2], vals[cstart + 3]], dtype=np.float64)
+                rot_raw.setdefault(bi, []).append(mirror_quat_unity_to_gltf(q))
+            elif attr == 1:
+                v = np.array([vals[cstart], vals[cstart + 1], vals[cstart + 2]], dtype=np.float64)
+                pos_raw.setdefault(bi, []).append(mirror_vec3_unity_to_gltf(v))
+
+    rot_tracks: dict[int, np.ndarray] = {}
+    for bi, ql in rot_raw.items():
+        if len(ql) != n_frames:
+            continue
+        arr = np.stack(ql, axis=0).astype(np.float32)
+        for k in range(1, n_frames):
+            if float(np.dot(arr[k - 1], arr[k])) < 0.0:
+                arr[k] = -arr[k]
+        rot_tracks[bi] = arr
+
+    trans_tracks: dict[int, np.ndarray] = {}
+    for bi, tl in pos_raw.items():
+        if len(tl) != n_frames:
+            continue
+        arr = np.stack(tl, axis=0).astype(np.float32)
+        if strip_root_xz and bi <= 2:
+            arr[:, 0] -= arr[0, 0]
+            arr[:, 2] -= arr[0, 2]
+        trans_tracks[bi] = arr
+
+    return times, rot_tracks, trans_tracks

@@ -79,6 +79,8 @@ var cycle_duration_sec: float = DEFAULT_CYCLE_DURATION_SEC
 var time_scale: float = 1.0
 var running: bool = true
 var current_hour: float = 10.5
+var active_cycle_name: String = "Common"
+var active_fixed_name: String = ""
 
 var _sun: DirectionalLight3D = null
 var _world_env: WorldEnvironment = null
@@ -86,6 +88,95 @@ var _indoor_override: bool = false
 var _last_phase: String = ""
 var _last_applied: Dictionary = {}
 var _last_emitted_minute: int = -1
+var _apk_presets_cache: Dictionary = {}
+
+
+func _get_apk_sunlight() -> Dictionary:
+	if _apk_presets_cache.is_empty():
+		_apk_presets_cache = AssetRegistry.get_sunlight_presets()
+	return _apk_presets_cache
+
+
+func set_cycle_preset(cycle_name: String) -> void:
+	active_cycle_name = cycle_name if not cycle_name.is_empty() else "Common"
+	active_fixed_name = ""
+	if not _indoor_override:
+		apply_lighting()
+
+
+func apply_fixed_preset(fixed_name: String) -> bool:
+	var so := _get_apk_sunlight()
+	var fixed_map: Dictionary = so.get("fixed", {}) as Dictionary
+	if not fixed_map.has(fixed_name):
+		return false
+	var f: Dictionary = fixed_map[fixed_name] as Dictionary
+	active_fixed_name = fixed_name
+	var sc_a: Array = f.get("sun_color", [0.784, 0.831, 0.906, 1.0]) as Array
+	var sky_a: Array = f.get("sky_color", [0.20, 0.22, 0.25, 1.0]) as Array
+	var eq_a: Array = f.get("equator_color", [0.47, 0.56, 0.61, 1.0]) as Array
+	var gnd_a: Array = f.get("ground_color", [0.51, 0.53, 0.55, 1.0]) as Array
+	var rot_a: Array = f.get("sun_rot", [90.0, 90.0, 0.0]) as Array
+	var bg_a: Array = f.get("bg_color", [0.05, 0.06, 0.07, 1.0]) as Array
+	var fog_a: Array = (f.get("fog_color", bg_a) as Array) if bool(f.get("manual_fog_color", false)) else bg_a
+	var sun_int := clampf(float(f.get("sun_intensity", 0.45)), 0.25, 1.35)
+	var sun_rot := Vector3(-absf(float(rot_a[0])), float(rot_a[1]), float(rot_a[2]))
+	var sun_basis := Basis.from_euler(Vector3(deg_to_rad(sun_rot.x), deg_to_rad(sun_rot.y), deg_to_rad(sun_rot.z)))
+	var sun_dir := sun_basis.z.normalized()
+	if sun_dir.y < 0.15:
+		sun_dir = Vector3(0.0, 1.0, 0.0)
+
+	if is_instance_valid(_sun):
+		_sun.rotation_degrees = sun_rot
+		_sun.light_color = Color(float(sc_a[0]), float(sc_a[1]), float(sc_a[2]))
+		_sun.light_energy = 1.0
+		_sun.shadow_enabled = false
+	if is_instance_valid(_world_env) and _world_env.environment != null:
+		var env := _world_env.environment
+		env.background_color = Color(maxf(0.04, float(bg_a[0])), maxf(0.05, float(bg_a[1])), maxf(0.06, float(bg_a[2])))
+		env.ambient_light_color = Color(float(sky_a[0]), float(sky_a[1]), float(sky_a[2]))
+		env.ambient_light_energy = 1.0
+
+	RenderingServer.global_shader_parameter_set("ldoe_sun_dir", sun_dir)
+	RenderingServer.global_shader_parameter_set("ldoe_sun_color", Vector3(float(sc_a[0]), float(sc_a[1]), float(sc_a[2])))
+	RenderingServer.global_shader_parameter_set("ldoe_sun_mult", clampf(sun_int, 0.35, 0.90))
+	RenderingServer.global_shader_parameter_set("ldoe_ambient_sky", Vector3(maxf(0.24, float(sky_a[0])), maxf(0.26, float(sky_a[1])), maxf(0.28, float(sky_a[2]))))
+	RenderingServer.global_shader_parameter_set("ldoe_ambient_equator", Vector3(float(eq_a[0]), float(eq_a[1]), float(eq_a[2])))
+	RenderingServer.global_shader_parameter_set("ldoe_ambient_ground", Vector3(float(gnd_a[0]), float(gnd_a[1]), float(gnd_a[2])))
+	RenderingServer.global_shader_parameter_set("ldoe_fog_color", Vector3(float(fog_a[0]), float(fog_a[1]), float(fog_a[2])))
+	RenderingServer.global_shader_parameter_set("ldoe_fog_power", 0.0)
+	return true
+
+
+func _resolve_phase_preset(key: String) -> Dictionary:
+	var base := (PRESETS[key] as Dictionary).duplicate(true)
+	var so := _get_apk_sunlight()
+	var states: Dictionary = so.get("states", {}) as Dictionary
+	var suffix_map := {
+		"morning": "Morning",
+		"day": "Day",
+		"evening": "Evening",
+		"darkest_night": "DarkestNight",
+		"night": "Night",
+	}
+	var suf := str(suffix_map.get(key, "Day"))
+	var st_key := "%s_%s" % [active_cycle_name, suf]
+	if not states.has(st_key):
+		st_key = "Common_" + suf
+	if states.has(st_key):
+		var st: Dictionary = states[st_key] as Dictionary
+		var sc: Array = st.get("sun_color", []) as Array
+		var sky: Array = st.get("sky_color", []) as Array
+		var eq: Array = st.get("equator_color", []) as Array
+		var gnd: Array = st.get("ground_color", []) as Array
+		if sc.size() >= 3 and (float(sc[0]) + float(sc[1]) + float(sc[2])) > 0.04:
+			base["sun_color"] = Color(clampf(float(sc[0]) * 1.25, 0.08, 1.0), clampf(float(sc[1]) * 1.25, 0.08, 1.0), clampf(float(sc[2]) * 1.25, 0.08, 1.0))
+		if sky.size() >= 3:
+			base["ambient_sky"] = Vector3(float(sky[0]) * 0.65, float(sky[1]) * 0.65, float(sky[2]) * 0.65)
+		if eq.size() >= 3 and (float(eq[0]) + float(eq[1]) + float(eq[2])) > 0.02:
+			base["ambient_equator"] = Vector3(float(eq[0]), float(eq[1]), float(eq[2]))
+		if gnd.size() >= 3 and (float(gnd[0]) + float(gnd[1]) + float(gnd[2])) > 0.02:
+			base["ambient_ground"] = Vector3(float(gnd[0]), float(gnd[1]), float(gnd[2]))
+	return base
 
 
 func _ready() -> void:
@@ -258,9 +349,8 @@ func _check_phase_and_apply() -> void:
 
 
 func _preset_copy(key: String, h: float) -> Dictionary:
-	var p := (PRESETS[key] as Dictionary).duplicate(true)
+	var p := _resolve_phase_preset(key)
 	if key == "day":
-		# Subtle sun arc sweep across daytime hours 08:00..16:00
 		var day_t := clampf((h - 8.0) / 8.0, 0.0, 1.0)
 		var pitch := -44.0 - sin(day_t * PI) * 16.0
 		var yaw := lerpf(-45.0, -115.0, day_t)
@@ -270,8 +360,8 @@ func _preset_copy(key: String, h: float) -> Dictionary:
 
 func _lerp_presets(from_key: String, to_key: String, t_raw: float, _h: float) -> Dictionary:
 	var t := clampf(t_raw, 0.0, 1.0)
-	var a := PRESETS[from_key] as Dictionary
-	var b := PRESETS[to_key] as Dictionary
+	var a := _resolve_phase_preset(from_key)
+	var b := _resolve_phase_preset(to_key)
 	return {
 		"sun_rot": (a["sun_rot"] as Vector3).lerp(b["sun_rot"] as Vector3, t),
 		"sun_color": (a["sun_color"] as Color).lerp(b["sun_color"] as Color, t),

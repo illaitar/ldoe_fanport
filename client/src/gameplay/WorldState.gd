@@ -13,8 +13,9 @@ const GLOBAL_SEC_PER_ENERGY: float = 0.85
 const PERSISTENT_CORPSE_LOCATIONS := ["home_base", "bunker_alfa", "bunker_bravo", "port", "genesis_lab", "watchtower_north", "watchtower_east", "motel", "police_station", "gas_station", "floppy_forest", "farm"]
 const CHOPPER_REQUIRED_PARTS := {"chopper_wheel": 2, "chopper_fork": 1, "chopper_gastank": 1, "engine_parts": 10}
 
-var current_location_id: String = "bunker_alfa"
-var last_playable_location_id: String = "bunker_alfa"
+var player_name: String = "Выживший"
+var current_location_id: String = "home_base"
+var last_playable_location_id: String = "home_base"
 var bunker_floor: int = 0 # 0=Surface, 1=Lobby, 2=Level0(2nd), 3=Level1(3rd), 4=Level2(4th)
 var energy: float = 180.0
 var coins: int = 25
@@ -523,6 +524,32 @@ func cancel_travel() -> void:
 	EventBus.world_state_changed.emit()
 
 
+func create_authentic_starter_inventory(inv: InventoryComp, equip: EquipmentComp) -> void:
+	# Exact 1-to-1 LDoE Lv.1 Home Base survival start (matching reference_apk 05_home_base & 14_apk_inventory)
+	current_location_id = "home_base"
+	last_playable_location_id = "home_base"
+	bunker_floor = 0
+	player_level = 1
+	player_xp = 0
+	blueprint_points = 3
+	energy = float(MAX_ENERGY)
+	coins = 25
+	chopper_built = false
+	chopper_parts = {"chopper_wheel": 0, "chopper_fork": 0, "chopper_gastank": 0, "engine_parts": 0}
+	chopper_fuel = 0.0
+	bunker_code_known = false
+	bunker_unlocked = false
+	for sk in EquipmentComp.SLOTS:
+		equip.set_slot(sk, {})
+	inv.deserialize([])
+	inv.set_capacity(InventoryComp.BASE_POCKET_SLOTS)
+	equip.set_slot("torso", {"item_id": "rag_shirt", "count": 1, "durability": 60})
+	equip.set_slot("legs", {"item_id": "rag_pants", "count": 1, "durability": 60})
+	equip.set_slot("feet", {"item_id": "rag_boots", "count": 1, "durability": 60})
+	EventBus.player_xp_changed.emit(player_level, player_xp, get_xp_for_next_level())
+	EventBus.world_state_changed.emit()
+
+
 func create_bunker_starter_inventory(inv: InventoryComp, equip: EquipmentComp) -> void:
 	equip.set_slot("backpack", {"item_id": "military_backpack", "count": 1, "durability": 0} if not ConfigDB.get_item("military_backpack").is_empty() else {"item_id": "basic_backpack", "count": 1, "durability": 0})
 	inv.set_capacity(InventoryComp.BASE_POCKET_SLOTS + equip.get_bonus_slots())
@@ -557,6 +584,7 @@ func create_bunker_starter_inventory(inv: InventoryComp, equip: EquipmentComp) -
 
 func serialize() -> Dictionary:
 	return {
+		"player_name": player_name,
 		"current_location_id": current_location_id,
 		"last_playable_location_id": last_playable_location_id,
 		"bunker_floor": bunker_floor,
@@ -617,8 +645,9 @@ func serialize() -> Dictionary:
 
 
 func deserialize(d: Dictionary) -> void:
-	current_location_id = str(d.get("current_location_id", "bunker_alfa"))
-	var fallback_last := current_location_id if current_location_id != "global_map" else "bunker_alfa"
+	player_name = str(d.get("player_name", "Выживший"))
+	current_location_id = str(d.get("current_location_id", "home_base"))
+	var fallback_last := current_location_id if current_location_id != "global_map" else "home_base"
 	last_playable_location_id = str(d.get("last_playable_location_id", fallback_last))
 	bunker_floor = int(d.get("bunker_floor", 0))
 	energy = float(d.get("energy", 180.0))

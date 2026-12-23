@@ -22,13 +22,14 @@ import numpy as np
 
 warnings.filterwarnings("ignore")
 
-APK_PATH = Path("/Users/nik/Downloads/last-day-on-earth-survival-1.55.2-mod-menu-5play.apk")
-PACKS_DIR = Path("/Users/nik/Desktop/AI-Projects/ldoe/packs")
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lpk
 import unity_mesh
-from muscle_anim import decode_humanoid_clip_for_glb, find_avatar_typetree, find_clip_typetree
+from monoscript_index import resolve_apk_path
+from muscle_anim import decode_generic_clip_for_rig, decode_humanoid_clip_for_glb, find_avatar_typetree, find_clip_typetree
+
+APK_PATH = resolve_apk_path()
+PACKS_DIR = Path(__file__).resolve().parents[2] / "packs"
 
 LAN_MAGIC = b"LAN1"
 
@@ -464,6 +465,256 @@ def _build_rig(
     return rig_spec
 
 
+def _pptr_resolve_cab(sf: Any, pptr: Any) -> tuple[str, int]:
+    if pptr is None or int(getattr(pptr, "path_id", 0) or 0) == 0:
+        return ("", 0)
+    fid = int(getattr(pptr, "file_id", 0) or 0)
+    pid = int(getattr(pptr, "path_id", 0) or 0)
+    if fid == 0:
+        return (sf.name, pid)
+    exts = getattr(sf, "externals", [])
+    if 0 <= fid - 1 < len(exts):
+        return (exts[fid - 1].path.split("/")[-1], pid)
+    return ("", 0)
+
+
+def _build_prefab_rig(
+    rig_id: str,
+    prefab_bundle: str,
+    root_name: str,
+    anim_mode: str,  # "generic" or "humanoid"
+    anim_specs: list[dict[str, Any]],
+    avatar_spec: dict[str, Any] | None,
+    get_env: Any,
+    cab_to_bundle: dict[str, str],
+    w_anim: lpk.LpkWriter,
+) -> dict[str, Any]:
+    """Builds a full skinned rig directly from an APK prefab (supports cross-bundle meshes & Generic/Humanoid clips)."""
+    env = get_env(prefab_bundle)
+    objs = {o.path_id: o for o in env.objects}
+    gos = {o.path_id: o.read() for o in env.objects if o.type.name == "GameObject"}
+    trs = {o.path_id: o.read() for o in env.objects if o.type.name == "Transform"}
+
+    root_pid = None
+    for pid, tr in trs.items():
+        if tr.m_Father.path_id == 0 and gos[tr.m_GameObject.path_id].m_Name == root_name:
+            root_pid = pid
+            break
+    if root_pid is None:
+        print(f"  [WARN] prefab rig '{rig_id}': root '{root_name}' not found in {prefab_bundle[:12]}")
+        return {"rig_id": rig_id, "bones": [], "parts": [], "clips": {}}
+
+    # Collect active SkinnedMeshRenderers inside subtree
+    smr_objs: list[tuple[str, Any, Any]] = []
+    avatar_tt_local: dict[str, Any] | None = None
+
+    def walk_find(pid: int, is_root: bool = False) -> None:
+        nonlocal avatar_tt_local
+        go = gos[trs[pid].m_GameObject.path_id]
+        if not is_root and not getattr(go, "m_IsActive", True):
+            return
+        for c in go.m_Component:
+            co = objs.get(c.component.path_id)
+            if not co:
+                continue
+            if co.type.name == "SkinnedMeshRenderer":
+                sd = co.read()
+                if len(sd.m_Bones) > 0:
+                    smr_objs.append((go.m_Name, co, sd))
+            elif co.type.name == "Animator" and avatar_tt_local is None:
+                ad = co.read()
+                ac, ap = _pptr_resolve_cab(co.assets_file, ad.m_Avatar)
+                if ap != 0:
+                    ab = cab_to_bundle.get(ac, prefab_bundle)
+                    for ao in get_env(ab).objects:
+                        if ao.path_id == ap and ao.type.name == "Avatar":
+                            try:
+                                avatar_tt_local = ao.read_typetree()
+                            except Exception:
+                                pass
+                            break
+        for ch in trs[pid].m_Children:
+            if ch.path_id in trs:
+                walk_find(ch.path_id, False)
+
+    walk_find(root_pid, True)
+    if not smr_objs:
+        print(f"  [WARN] prefab rig '{rig_id}': no SMRs under '{root_name}'")
+        return {"rig_id": rig_id, "bones": [], "parts": [], "clips": {}}
+
+    bones_out: list[dict[str, Any]] = []
+    bone_paths: list[str] = []
+    bone_name_to_idx: dict[str, int] = {}
+    tr_to_bone: dict[int, int] = {}
+    parts_out: list[dict[str, Any]] = []
+
+    for p_idx, (go_nm, co, smr) in enumerate(smr_objs):
+        mc, mp = _pptr_resolve_cab(co.assets_file, smr.m_Mesh)
+        if mp == 0:
+            continue
+        mb = cab_to_bundle.get(mc, prefab_bundle)
+        mesh_obj = None
+        for mo in get_env(mb).objects:
+            if mo.path_id == mp and mo.type.name == "Mesh":
+                mesh_obj = mo.read()
+                break
+        if mesh_obj is None:
+            continue
+        bone_tr_ids = [bp.path_id for bp in smr.m_Bones]
+        if len(mesh_obj.m_BindPose or []) != len(bone_tr_ids):
+            continue
+
+        if p_idx == 0:
+            needed: set[int] = set()
+            for tid in bone_tr_ids:
+                cur = tid
+                while cur and cur in trs and cur not in needed:
+                    needed.add(cur)
+                    cur = trs[cur].m_Father.path_id
+            ordered: list[int] = []
+            visited: set[int] = set()
+
+            def dfs_add(tid: int) -> None:
+                if tid in visited or tid not in needed:
+                    return
+                f = trs[tid].m_Father.path_id
+                if f in needed:
+                    dfs_add(f)
+                visited.add(tid)
+                ordered.append(tid)
+
+            for tid in sorted(needed):
+                dfs_add(tid)
+
+            for tid in ordered:
+                tr = trs[tid]
+                nm = gos[tr.m_GameObject.path_id].m_Name
+                p, r, s = tr.m_LocalPosition, tr.m_LocalRotation, tr.m_LocalScale
+                parent_idx = tr_to_bone.get(tr.m_Father.path_id, -1)
+                idx = len(bones_out)
+                tr_to_bone[tid] = idx
+                bone_name_to_idx[nm] = idx
+                full_p = nm if parent_idx < 0 else (bone_paths[parent_idx] + "/" + nm)
+                bone_paths.append(full_p)
+                bones_out.append({
+                    "name": nm,
+                    "parent": parent_idx,
+                    "pos": _mirror_vec3(p.x, p.y, p.z),
+                    "quat": _mirror_quat(r.x, r.y, r.z, r.w),
+                    "scale": [float(s.x), float(s.y), float(s.z)],
+                    "ibm": _mat4_to_godot_12(np.eye(4)),
+                    "is_joint": False,
+                })
+
+            joint_indices = [tr_to_bone[tid] for tid in bone_tr_ids]
+            ibms = [_unity_mat4_to_godot_row(bp) for bp in mesh_obj.m_BindPose]
+
+            def world_m(bi: int) -> np.ndarray:
+                b = bones_out[bi]
+                m = _trs_to_mat4(b["pos"], b["quat"], b["scale"])
+                p = b["parent"]
+                while p >= 0:
+                    pb = bones_out[p]
+                    m = _trs_to_mat4(pb["pos"], pb["quat"], pb["scale"]) @ m
+                    p = pb["parent"]
+                return m
+
+            max_err = max(float(np.abs(world_m(bi) @ ibms[ji] - np.eye(4)).max()) for ji, bi in enumerate(joint_indices))
+            if max_err > 0.01:
+                jset = set(joint_indices)
+                jworld = {bi: np.linalg.inv(ibms[ji]) for ji, bi in enumerate(joint_indices)}
+                for bi, b in enumerate(bones_out):
+                    if bi not in jset:
+                        b["pos"] = [0.0, 0.0, 0.0]
+                        b["quat"] = [0.0, 0.0, 0.0, 1.0]
+                        b["scale"] = [1.0, 1.0, 1.0]
+                for bi in joint_indices:
+                    p = bones_out[bi]["parent"]
+                    p_joint = None
+                    while p >= 0:
+                        if p in jset:
+                            p_joint = p
+                            break
+                        p = bones_out[p]["parent"]
+                    lm = jworld[bi] if p_joint is None else (np.linalg.inv(jworld[p_joint]) @ jworld[bi])
+                    t, q, s = _mat4_to_trs(lm)
+                    bones_out[bi]["pos"] = t
+                    bones_out[bi]["quat"] = q
+                    bones_out[bi]["scale"] = s
+
+            for ji, bi in enumerate(joint_indices):
+                bones_out[bi]["ibm"] = _mat4_to_godot_12(ibms[ji])
+                bones_out[bi]["is_joint"] = True
+            remap = np.array(joint_indices, dtype=np.uint16)
+        else:
+            src_names = [gos[trs[tid].m_GameObject.path_id].m_Name if tid in trs else "" for tid in bone_tr_ids]
+            remap = np.array([bone_name_to_idx.get(nm, 0) for nm in src_names], dtype=np.uint16)
+
+        part_name = f"{go_nm}_{p_idx}" if any(pt["name"] == go_nm for pt in parts_out) else go_nm
+        mesh_key = f"rig_mesh/{rig_id}/{part_name}"
+        lms_blob = _pack_skinned_lms1(mesh_obj, remap, len(bone_tr_ids))
+        w_anim.add(mesh_key, lms_blob, lpk.KIND_MESH, compress=True, dedup=True)
+
+        mat_key = ""
+        if smr.m_Materials:
+            matc, matp = _pptr_resolve_cab(co.assets_file, smr.m_Materials[0])
+            if matp != 0:
+                mat_key = f"{matc}:{matp}"
+        parts_out.append({
+            "name": part_name,
+            "mesh_key": mesh_key,
+            "mat_key": mat_key,
+            "tex_key": "",
+            "tint": None,
+            "default_visible": True,
+        })
+
+    for b in bones_out:
+        b["pos"] = [round(v, 5) for v in b["pos"]]
+        b["quat"] = [round(v, 5) for v in b["quat"]]
+        b["scale"] = [round(v, 4) for v in b["scale"]]
+
+    clips_out: dict[str, str] = {}
+    av_tt = avatar_tt_local
+    if anim_mode == "humanoid" and avatar_spec:
+        av_tt = find_avatar_typetree(
+            get_env(avatar_spec["bundle"]),
+            bone_needle=avatar_spec.get("bone_needle", "M_spine_1_jnt"),
+            name_hint=avatar_spec.get("name_hint"),
+        )
+    for a in anim_specs:
+        try:
+            clip_tt = find_clip_typetree(get_env(a["bundle"]), a["clip"])
+            if anim_mode == "humanoid" and av_tt is not None:
+                times, rtr, ttr = decode_humanoid_clip_for_glb(
+                    clip_tt=clip_tt, avatar_tt=av_tt, node_name_to_idx=bone_name_to_idx,
+                    fps=float(a.get("fps", 24.0)), strip_root_xz=bool(a.get("strip_root_xz", True)),
+                )
+            else:
+                times, rtr, ttr = decode_generic_clip_for_rig(
+                    clip_tt=clip_tt, bone_name_to_idx=bone_name_to_idx, bone_paths=bone_paths,
+                    avatar_tt=av_tt, fps=float(a.get("fps", 24.0)), strip_root_xz=bool(a.get("strip_root_xz", True)),
+                )
+            if rtr:
+                ckey = f"anim/{rig_id}/{a['name']}"
+                w_anim.add(ckey, _pack_lan1(times, rtr, ttr), lpk.KIND_ANIM, compress=True, dedup=False)
+                clips_out[a["name"]] = ckey
+        except Exception as exc:
+            print(f"  [WARN] {rig_id} clip '{a['name']}' ({a['clip']}): {exc}")
+
+    rig_spec = {
+        "rig_id": rig_id,
+        "bones": bones_out,
+        "parts": parts_out,
+        "clips": clips_out,
+        "hand_bone": "",
+        "back_bone": "",
+    }
+    w_anim.add(f"rig/{rig_id}", json.dumps(rig_spec, separators=(",", ":")).encode("utf-8"), lpk.KIND_SCENE_JSON, compress=True, dedup=False)
+    print(f"  [RIG+] {rig_id:19s}: bones={len(bones_out):2d} parts={len(parts_out):2d} clips={len(clips_out):2d} mode={anim_mode}")
+    return rig_spec
+
+
 def main() -> None:
     import UnityPy
     UnityPy.config.FALLBACK_UNITY_VERSION = "6000.3.29f1"
@@ -552,6 +803,76 @@ def main() -> None:
             spec = _build_rig(t["id"], t, get_bidx, get_env, tex_by_name, w_anim)
             if spec["bones"]:
                 rig_ids.append(t["id"])
+
+        # Compile real APK Wildlife, Companion Dog, Bear & Specialized Zombie rigs (replacing all BoxMesh proxies!)
+        cab2b: dict[str, str] = index.get("cab_to_bundle", {})
+        roam_target = next(t for t in targets if t["id"] == "roaming_zombie")
+        prefab_rigs: list[tuple[str, str, str, str, list[dict[str, Any]], dict[str, Any] | None]] = [
+            (
+                "deer", "dfe8d1385aedf291002dcb69d4ea0914.bundle", "Deer", "generic",
+                [
+                    {"name": "idle", "bundle": "ccdb811662fb6df409d840db17cd8a5a.bundle", "clip": "movement_stand"},
+                    {"name": "walk", "bundle": "ccdb811662fb6df409d840db17cd8a5a.bundle", "clip": "movement_walk"},
+                    {"name": "run", "bundle": "ccdb811662fb6df409d840db17cd8a5a.bundle", "clip": "movement_run"},
+                    {"name": "eat", "bundle": "ccdb811662fb6df409d840db17cd8a5a.bundle", "clip": "action_eat"},
+                    {"name": "attack", "bundle": "ccdb811662fb6df409d840db17cd8a5a.bundle", "clip": "action_attack"},
+                ],
+                None,
+            ),
+            (
+                "wolf", "dfe8d1385aedf291002dcb69d4ea0914.bundle", "Wolf", "generic",
+                [
+                    {"name": "idle", "bundle": "86679562f9b35a4759d298bb586ffe39.bundle", "clip": "movement_idle"},
+                    {"name": "walk", "bundle": "38c048252fc1cd332b72adeb30edd22e.bundle", "clip": "movement_walk"},
+                    {"name": "run", "bundle": "38c048252fc1cd332b72adeb30edd22e.bundle", "clip": "movement_run"},
+                    {"name": "attack", "bundle": "e331ee692f28f30ed10845fa3f0aa6e0.bundle", "clip": "attack_claw"},
+                    {"name": "eat", "bundle": "157c6a27daef4f92e55918f4137ebcff.bundle", "clip": "wolf_action_eat"},
+                ],
+                None,
+            ),
+            (
+                "fox", "dfe8d1385aedf291002dcb69d4ea0914.bundle", "Fox", "generic",
+                [
+                    {"name": "idle", "bundle": "86679562f9b35a4759d298bb586ffe39.bundle", "clip": "movement_idle"},
+                    {"name": "walk", "bundle": "38c048252fc1cd332b72adeb30edd22e.bundle", "clip": "movement_walk"},
+                    {"name": "run", "bundle": "38c048252fc1cd332b72adeb30edd22e.bundle", "clip": "movement_run"},
+                ],
+                None,
+            ),
+            (
+                "dog", "17f4e3e24b7883adfcbc4d6ce87e0fc2.bundle", "Dog", "generic",
+                [
+                    {"name": "idle", "bundle": "5d91e42c620e9cbaaad753937e3260a9.bundle", "clip": "movement_default_idle"},
+                    {"name": "walk", "bundle": "5d91e42c620e9cbaaad753937e3260a9.bundle", "clip": "movement_default_walk"},
+                    {"name": "run", "bundle": "5d91e42c620e9cbaaad753937e3260a9.bundle", "clip": "movement_default_run"},
+                    {"name": "attack", "bundle": "5d91e42c620e9cbaaad753937e3260a9.bundle", "clip": "action_attack_1"},
+                    {"name": "sit", "bundle": "5d91e42c620e9cbaaad753937e3260a9.bundle", "clip": "action_sit_idle"},
+                    {"name": "rest", "bundle": "5d91e42c620e9cbaaad753937e3260a9.bundle", "clip": "action_rest_idle"},
+                ],
+                None,
+            ),
+            (
+                "bear", "dfe8d1385aedf291002dcb69d4ea0914.bundle", "Bear", "generic",
+                [],
+                None,
+            ),
+            (
+                "riot_zombie", "dfe8d1385aedf291002dcb69d4ea0914.bundle", "Zombie_Common_Police_Shield", "humanoid",
+                roam_target["animations"], roam_target["avatar"],
+            ),
+            (
+                "police_zombie", "dfe8d1385aedf291002dcb69d4ea0914.bundle", "Zombie_Common_Police", "humanoid",
+                roam_target["animations"], roam_target["avatar"],
+            ),
+            (
+                "liquidator", "dfe8d1385aedf291002dcb69d4ea0914.bundle", "Zombie_Fat_LiquidatorRig", "humanoid",
+                fat_target["animations"], fat_target["avatar"],
+            ),
+        ]
+        for rid, pb, rnm, amode, aspecs, avspec in prefab_rigs:
+            spec = _build_prefab_rig(rid, pb, rnm, amode, aspecs, avspec, get_env, cab2b, w_anim)
+            if spec["bones"]:
+                rig_ids.append(rid)
 
     st = w_anim.close()
     index["stats"]["anims"] = st

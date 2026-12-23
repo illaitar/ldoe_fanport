@@ -17,7 +17,8 @@ var _p_hd := PackReader.new()
 
 var index: Dictionary = {}
 var _tex_cache: Dictionary = {}       # canon -> {"tex": ImageTexture, "v_flip": bool, "w": int, "h": int}
-var _hd_tex_cache: Dictionary = {}    # stem -> ImageTexture
+var use_hd_upscales: bool = false # Off by default for 1-to-1 authentic APK ASTC visuals
+var _so_cache: Dictionary = {}        # so key -> parsed Dictionary
 var _sprite_cache: Dictionary = {}    # canon -> Dictionary (with built AtlasTexture + shader meta)
 var _mesh_cache: Dictionary = {}      # canon -> ArrayMesh
 var _rig_mesh_cache: Dictionary = {}  # key -> ArrayMesh
@@ -134,8 +135,11 @@ func get_texture(key_or_name: String) -> Texture2D:
 	return rec.get("tex", null) as Texture2D
 
 
+var _hd_tex_cache: Dictionary = {}    # stem -> ImageTexture
+
+
 func get_hd_texture(stem: String) -> Texture2D:
-	if stem.is_empty():
+	if not use_hd_upscales or stem.is_empty():
 		return null
 	if _hd_tex_cache.has(stem):
 		return _hd_tex_cache[stem] as Texture2D
@@ -203,11 +207,17 @@ func get_sprite(key_or_name: String) -> Dictionary:
 	var alpha_t: Texture2D = get_texture(alpha_key) if not alpha_key.is_empty() else null
 
 	var mat: ShaderMaterial = null
+	var u0 := rx / maxf(1.0, tw)
+	var v0 := (ry / maxf(1.0, th)) if v_flip else (maxf(0.0, th - (ry + rh)) / maxf(1.0, th))
+	var du := rw / maxf(1.0, tw)
+	var dv := rh / maxf(1.0, th)
 	if (v_flip or alpha_t != null) and _ui_vflip_shader != null:
 		mat = ShaderMaterial.new()
 		mat.shader = _ui_vflip_shader
 		mat.set_shader_parameter("flip_v", 1.0 if v_flip else 0.0)
 		mat.set_shader_parameter("uv_y_sum", (ry + ry + rh) / maxf(1.0, th))
+		mat.set_shader_parameter("uv_x_sum", (rx + rx + rw) / maxf(1.0, tw))
+		mat.set_shader_parameter("uv_rect", Vector4(u0, v0, du, dv))
 		if alpha_t != null:
 			mat.set_shader_parameter("has_alpha_tex", 1.0)
 			mat.set_shader_parameter("alpha_tex", alpha_t)
@@ -218,12 +228,30 @@ func get_sprite(key_or_name: String) -> Dictionary:
 		"atlas": atlas,
 		"material": mat,
 		"v_flip": v_flip,
+		"uv_rect": Vector4(u0, v0, du, dv),
+		"uv_x_sum": (rx + rx + rw) / maxf(1.0, tw),
+		"uv_y_sum": (ry + ry + rh) / maxf(1.0, th),
 		"size": Vector2(rw, rh),
 		"border": Vector4(float(ba[0]), float(ba[1]), float(ba[2]), float(ba[3])),
 		"has_border": (float(ba[0]) + float(ba[1]) + float(ba[2]) + float(ba[3])) > 0.5,
 	}
 	_sprite_cache[canon] = out
 	return out
+
+
+func make_unique_ui_material(spr: Dictionary) -> ShaderMaterial:
+	if spr.is_empty() or _ui_vflip_shader == null:
+		return null
+	var base_m: Variant = spr.get("material", null)
+	if base_m is ShaderMaterial:
+		return (base_m as ShaderMaterial).duplicate() as ShaderMaterial
+	var sm := ShaderMaterial.new()
+	sm.shader = _ui_vflip_shader
+	sm.set_shader_parameter("flip_v", 1.0 if bool(spr.get("v_flip", false)) else 0.0)
+	sm.set_shader_parameter("uv_y_sum", float(spr.get("uv_y_sum", 1.0)))
+	sm.set_shader_parameter("uv_x_sum", float(spr.get("uv_x_sum", 1.0)))
+	sm.set_shader_parameter("uv_rect", spr.get("uv_rect", Vector4(0.0, 0.0, 1.0, 1.0)))
+	return sm
 
 
 func get_mesh(key_or_name: String) -> ArrayMesh:
@@ -313,6 +341,27 @@ func get_audio(key_or_name: String) -> AudioStream:
 	if stream != null:
 		_audio_cache[canon] = stream
 	return stream
+
+
+func get_so_data(so_key: String) -> Dictionary:
+	if _so_cache.has(so_key):
+		return _so_cache[so_key] as Dictionary
+	var v: Variant = _p_cfg.read_json(so_key)
+	var d: Dictionary = v as Dictionary if v is Dictionary else {}
+	_so_cache[so_key] = d
+	return d
+
+
+func get_sunlight_presets() -> Dictionary:
+	return get_so_data("so/sunlight_presets")
+
+
+func get_survivor_parts() -> Dictionary:
+	return get_so_data("so/survivor_parts")
+
+
+func get_weapon_assets() -> Dictionary:
+	return get_so_data("so/weapon_assets")
 
 
 func get_config_bytes(key_or_name: String) -> PackedByteArray:

@@ -47,9 +47,20 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 	build_sys = BaseBuildSystem.new()
 	add_child(build_sys)
 
-	# Authentic APK broken Pickup Truck starter storage right beside cabin entrance (1-to-1 with live APK!)
+	# Authentic APK broken Pickup Truck starter storage right beside cabin entrance (1-to-1 with 05_home_base.png!)
 	var truck := LootContainer.new()
-	truck.setup("home_pickup_truck", AssetRegistry.tr_i2("lootbox_old_pickup", "Старый пикап"), "pickup_truck", "pine_crate", -1, 0.45)
+	truck.setup("home_pickup_truck", AssetRegistry.tr_i2("lootbox_old_pickup", "Старый пикап"), "pickup_truck", "pine_crate", 99, 0.45)
+	if not WorldState.bunker_container_states.has("99:home_pickup_truck"):
+		var starter_loot: Array[Dictionary] = [
+			{"item_id": "baseball_bat", "count": 1, "durability": 60},
+			{"item_id": "bandage", "count": 5, "durability": 0},
+			{"item_id": "water_bottle", "count": 2, "durability": 0},
+			{"item_id": "berries", "count": 5, "durability": 0},
+			{"item_id": "basic_backpack", "count": 1, "durability": 0},
+			{"item_id": "hatchet", "count": 1, "durability": 50},
+			{"item_id": "pickaxe", "count": 1, "durability": 50},
+		]
+		truck.set_loot_items(starter_loot)
 	truck.position = Vector3(-3.3, 0.0, 5.4)
 	truck.rotation_degrees.y = 32.0
 	var tsb := StaticBody3D.new()

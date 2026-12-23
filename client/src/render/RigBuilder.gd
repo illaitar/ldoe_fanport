@@ -12,6 +12,7 @@ const LOOP_CLIPS := {
 	"bike_stand": true, "idle_bike": true, "bike_forward_move": true,
 	"bike_reverse_move": true, "bike_in_left_drift": true, "bike_in_right_drift": true,
 	"boat_loop": true, "shotgun_idle": true,
+	"eat": true, "sit": true, "rest": true,
 }
 
 # Weapon local grip offsets relative to R_arm_3_jnt hand socket (tuned 1-to-1 with LDOE survivor rig)
@@ -93,7 +94,12 @@ static func build_rig(rig_id: String, cast_shadows: bool = true, ui_mode: bool =
 		mi.skin = skin
 		mi.visible = bool(pt.get("default_visible", true))
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var mat := _get_part_material(str(pt.get("tex_key", "")), pt.get("tint", null), rig_id, pname, ui_mode)
+		var mat: Material = null
+		var mat_key := str(pt.get("mat_key", ""))
+		if not mat_key.is_empty():
+			mat = MaterialFactory.get_material(mat_key)
+		if mat == null:
+			mat = _get_part_material(str(pt.get("tex_key", "")), pt.get("tint", null), rig_id, pname, ui_mode)
 		if mat != null:
 			for s_i in range(mesh.get_surface_count()):
 				mi.set_surface_override_material(s_i, mat)
@@ -327,6 +333,10 @@ static func _get_part_material(tex_key: String, tint: Variant, rig_id: String = 
 		var ta := tint as Array
 		col = Color(float(ta[0]) / 255.0, float(ta[1]) / 255.0, float(ta[2]) / 255.0, 1.0).lerp(Color.WHITE, 0.45)
 	var mat := MaterialFactory.make_character_material(tex_key, col, uv_sc, uv_off, ui_mode)
+	if rig_id == "survivor" and not ui_mode and ResourceLoader.exists("res://shaders/ldoe_xray.gdshader"):
+		var xmat := ShaderMaterial.new()
+		xmat.shader = load("res://shaders/ldoe_xray.gdshader") as Shader
+		mat.next_pass = xmat
 	_part_mat_cache[ck] = mat
 	return mat
 

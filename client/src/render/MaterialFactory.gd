@@ -240,6 +240,34 @@ static func build_from_spec(spec: Dictionary) -> Material:
 			lmat.albedo_texture = main_tex
 		return lmat
 
+	# 9c. Battle.unity Target Rings (EnemyTarget selector_enemy BEFORE UseTargetAdditive!)
+	if nm == "selector_enemy" or "enemytarget" in sh_name.to_lower():
+		var emat := StandardMaterial3D.new()
+		emat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		emat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		emat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		emat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		emat.render_priority = 5
+		var ca := _col(cols, "_ColorA", Color(0.96, 0.22, 0.14, 0.92))
+		emat.albedo_color = Color(ca.r, ca.g, ca.b, 0.92)
+		return emat
+
+	if nm == "usetarget" or "usetarget" in sh_name.to_lower() or "alphablend" in sh_name.to_lower():
+		var umat := StandardMaterial3D.new()
+		umat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		umat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		if "additive" in sh_name.to_lower() or nm == "usetarget":
+			umat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		umat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		umat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		umat.render_priority = 4
+		umat.albedo_color = tint
+		if main_tex != null:
+			umat.albedo_texture = main_tex
+			umat.uv1_scale = Vector3(main_st.x, main_st.y, 1.0)
+			umat.uv1_offset = Vector3(main_st.z, main_st.w, 0.0)
+		return umat
+
 	# 10. Glass / Transparent / FogEffect / Particles / Color
 	var is_wall_occluder := "wallstransparent" in nm
 	if sh_name in ["LDoE/Glass", "LDoE/FogEffect", "LDoE/GlobalMap/WastelandClouds"] or (not is_wall_occluder and (("glass" in nm) or ("transparent" in nm) or rq >= 3000 or kw.has("_ALPHABLEND_ON"))):
@@ -278,6 +306,13 @@ static func build_from_spec(spec: Dictionary) -> Material:
 	sm.set_shader_parameter("uv_scale", Vector2(main_st.x, main_st.y))
 	sm.set_shader_parameter("uv_offset", Vector2(main_st.z, main_st.w))
 	sm.set_shader_parameter("flip_v", flip_v_f)
+	var em_col := _col(cols, "_EmissionColor", _col(cols, "_EmisColor", Color(0.0, 0.0, 0.0, 0.0)))
+	var em_val := float(flts.get("_EmitValue", 0.0))
+	if em_val <= 0.001 and (em_col.r + em_col.g + em_col.b) > 0.01 and kw.has("_EMISSION"):
+		em_val = 1.0
+	if em_val > 0.001:
+		sm.set_shader_parameter("emission_color", Vector3(em_col.r, em_col.g, em_col.b))
+		sm.set_shader_parameter("emit_value", em_val)
 	return sm
 
 

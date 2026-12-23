@@ -688,27 +688,34 @@ static func spawn_home_kennel_prop(parent: Node3D, pos: Vector3, rot_y_deg: floa
 	root.collision_mask = 0
 
 	var used_apk := false
-	var enc_mesh := AssetRegistry.get_mesh("Dog_Enclosure_Grade_1_Builder")
-	if enc_mesh == null:
-		enc_mesh = AssetRegistry.get_mesh("doghouse")
-	var mi := MeshInstance3D.new()
-	mi.name = "KennelMesh"
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-	if enc_mesh != null:
+	var kennel_pf := RigBuilder.build_prefab("dog_enclosure", true)
+	if kennel_pf != null and kennel_pf.get_child_count() > 0:
 		used_apk = true
-		mi.mesh = enc_mesh
-		var mat := MaterialFactory.get_material("Dog_Enclosure_Grade_1_Builder")
-		if mat == null:
-			mat = MaterialFactory.make_prop_material("Dog_Enclosure_Grade_1_Builder")
-		if mat != null:
-			for si in range(enc_mesh.get_surface_count()):
-				mi.set_surface_override_material(si, mat)
+		root.add_child(kennel_pf)
 	else:
-		var box := BoxMesh.new()
-		box.size = Vector3(3.6, 1.8, 3.6)
-		mi.mesh = box
-		mi.position = Vector3(0.0, 0.9, 0.0)
-	root.add_child(mi)
+		if kennel_pf != null:
+			kennel_pf.queue_free()
+		var enc_mesh := AssetRegistry.get_mesh("Dog_Enclosure_Grade_1_Builder")
+		if enc_mesh == null:
+			enc_mesh = AssetRegistry.get_mesh("doghouse")
+		var mi := MeshInstance3D.new()
+		mi.name = "KennelMesh"
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		if enc_mesh != null:
+			used_apk = true
+			mi.mesh = enc_mesh
+			var mat := MaterialFactory.get_material("Dog_Enclosure_Grade_1_Builder")
+			if mat == null:
+				mat = MaterialFactory.make_prop_material("Dog_Enclosure_Grade_1_Builder")
+			if mat != null:
+				for si in range(enc_mesh.get_surface_count()):
+					mi.set_surface_override_material(si, mat)
+		else:
+			var box := BoxMesh.new()
+			box.size = Vector3(3.6, 1.8, 3.6)
+			mi.mesh = box
+			mi.position = Vector3(0.0, 0.9, 0.0)
+		root.add_child(mi)
 	root.set_meta("used_apk_mesh", used_apk)
 
 	var col := CollisionShape3D.new()

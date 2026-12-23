@@ -684,27 +684,35 @@ static func spawn_atv_prop(parent: Node3D, pos: Vector3, rot_y_deg: float = 0.0,
 	root.collision_mask = 0
 
 	var parts_loaded := 0
-	for spec in [
-		["ATV_Body", "ATV_Genesis"],
-		["ATV_RunningGear", "ATV_Module_RunningGear"],
-		["ATV_Tracks_Left", "ATV_Tracks"],
-		["ATV_Tracks_Right", "ATV_Tracks"],
-	]:
-		var m := AssetRegistry.get_mesh(str(spec[0]))
-		if m == null:
-			continue
-		parts_loaded += 1
-		var mi := MeshInstance3D.new()
-		mi.name = str(spec[0])
-		mi.mesh = m
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-		var mat := MaterialFactory.get_material(str(spec[1]))
-		if mat == null:
-			mat = MaterialFactory.get_material("ATV_Preview")
-		if mat != null:
-			for si in range(m.get_surface_count()):
-				mi.set_surface_override_material(si, mat)
-		root.add_child(mi)
+	var atv_pf := RigBuilder.build_prefab("atv_full", true)
+	if atv_pf != null and atv_pf.get_child_count() > 0:
+		atv_pf.position = Vector3(2.0, -0.05, -2.0)
+		parts_loaded = atv_pf.get_child_count()
+		root.add_child(atv_pf)
+	else:
+		if atv_pf != null:
+			atv_pf.queue_free()
+		for spec in [
+			["ATV_Body", "ATV_Genesis"],
+			["ATV_RunningGear", "ATV_Module_RunningGear"],
+			["ATV_Tracks_Left", "ATV_Tracks"],
+			["ATV_Tracks_Right", "ATV_Tracks"],
+		]:
+			var m := AssetRegistry.get_mesh(str(spec[0]))
+			if m == null:
+				continue
+			parts_loaded += 1
+			var mi := MeshInstance3D.new()
+			mi.name = str(spec[0])
+			mi.mesh = m
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+			var mat := MaterialFactory.get_material(str(spec[1]))
+			if mat == null:
+				mat = MaterialFactory.get_material("ATV_Preview")
+			if mat != null:
+				for si in range(m.get_surface_count()):
+					mi.set_surface_override_material(si, mat)
+			root.add_child(mi)
 
 	if parts_loaded == 0:
 		var fb := MeshInstance3D.new()
@@ -748,27 +756,35 @@ static func spawn_boat_prop(parent: Node3D, pos: Vector3, rot_y_deg: float = 0.0
 	root.collision_mask = 0
 
 	var used_apk := false
-	var bm := AssetRegistry.get_mesh("boat")
-	if bm != null:
+	var boat_pf := RigBuilder.build_prefab("boat_full", true)
+	if boat_pf != null and boat_pf.get_child_count() > 0:
 		used_apk = true
-		var mi := MeshInstance3D.new()
-		mi.name = "BoatMesh"
-		mi.mesh = bm
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-		var mat := MaterialFactory.get_material("Boat")
-		if mat == null:
-			mat = MaterialFactory.get_material("Boat_Collection")
-		if mat != null:
-			for si in range(bm.get_surface_count()):
-				mi.set_surface_override_material(si, mat)
-		root.add_child(mi)
+		boat_pf.position = Vector3(0.39, 0.34, 0.0)
+		root.add_child(boat_pf)
 	else:
-		var fb := MeshInstance3D.new()
-		var box := BoxMesh.new()
-		box.size = Vector3(2.2, 1.4, 5.4)
-		fb.mesh = box
-		fb.position = Vector3(0.0, 0.7, 0.0)
-		root.add_child(fb)
+		if boat_pf != null:
+			boat_pf.queue_free()
+		var bm := AssetRegistry.get_mesh("boat")
+		if bm != null:
+			used_apk = true
+			var mi := MeshInstance3D.new()
+			mi.name = "BoatMesh"
+			mi.mesh = bm
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+			var mat := MaterialFactory.get_material("Boat")
+			if mat == null:
+				mat = MaterialFactory.get_material("Boat_Collection")
+			if mat != null:
+				for si in range(bm.get_surface_count()):
+					mi.set_surface_override_material(si, mat)
+			root.add_child(mi)
+		else:
+			var fb := MeshInstance3D.new()
+			var box := BoxMesh.new()
+			box.size = Vector3(2.2, 1.4, 5.4)
+			fb.mesh = box
+			fb.position = Vector3(0.0, 0.7, 0.0)
+			root.add_child(fb)
 	root.set_meta("used_apk_mesh", used_apk)
 
 	var col := CollisionShape3D.new()
