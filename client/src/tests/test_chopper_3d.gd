@@ -314,6 +314,7 @@ func _run_all() -> void:
 
 	await _step_physics(2)
 	player.perform_attack()
+	await _step_physics(16)
 	_check(dummy_z.health.hp < dummy_hp0, "Player attack restored after dropping DragBox (%d -> %d HP)" % [dummy_hp0, dummy_z.health.hp])
 	dummy_z.queue_free()
 

@@ -477,6 +477,22 @@ def main() -> None:
     manifest = json.loads(raw_manifest)
     targets = [t for t in manifest["targets"] if t["kind"] == "glb_model" and t.get("skinned", False)]
 
+    # Append authentic APK Chopper / ATV / Boat riding + Shotgun clips to survivor rig!
+    surv_target = next(t for t in targets if t["id"] == "survivor")
+    _veh_bundle = "b49927c39d5933b4b0a8ec471039ac33.bundle"
+    surv_target["animations"].extend([
+        {"name": "bike_stand", "bundle": _veh_bundle, "clip": "bike_stand", "strip_root_xz": False},
+        {"name": "idle_bike", "bundle": _veh_bundle, "clip": "idle_bike", "strip_root_xz": False},
+        {"name": "bike_forward_move", "bundle": _veh_bundle, "clip": "bike_forward_move", "strip_root_xz": False},
+        {"name": "bike_reverse_move", "bundle": _veh_bundle, "clip": "bike_reverse_move", "strip_root_xz": False},
+        {"name": "bike_in_left_drift", "bundle": _veh_bundle, "clip": "bike_in_left_drift", "strip_root_xz": False},
+        {"name": "bike_in_right_drift", "bundle": _veh_bundle, "clip": "bike_in_right_drift", "strip_root_xz": False},
+        {"name": "bike_stop", "bundle": _veh_bundle, "clip": "bike_stop", "strip_root_xz": False},
+        {"name": "boat_loop", "bundle": _veh_bundle, "clip": "Boat_Loop", "strip_root_xz": False},
+        {"name": "shotgun_idle", "bundle": _veh_bundle, "clip": "action_attack_shotgun_idle", "strip_root_xz": True},
+        {"name": "shotgun_shoot", "bundle": _veh_bundle, "clip": "action_attack_shotgun_shooting", "strip_root_xz": True},
+    ])
+
     # Append Bunker Alfa heavy enemies: Frenzied Giant & Blind One!
     fat_target = next(t for t in targets if t["id"] == "floater_bloater")
     targets.append({

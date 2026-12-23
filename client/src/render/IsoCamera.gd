@@ -7,7 +7,10 @@ extends Camera3D
 const DEFAULT_YAW_DEG: float = 45.0
 const DEFAULT_PITCH_DEG: float = -55.0
 const DEFAULT_FOV: float = 15.0
-const DEFAULT_DISTANCE: float = 25.0
+# Balanced LDoE SceneCameraSystem distance (31.0m between Norm=25m & SyncMax=35m; mouse wheel zooms 22..50m!)
+const DEFAULT_DISTANCE: float = 31.0
+const MIN_DISTANCE: float = 22.0
+const MAX_DISTANCE: float = 50.0
 const TARGET_Y_OFFSET: float = 0.75
 
 @export var target: Node3D = null
@@ -76,6 +79,17 @@ func screen_to_world_move(stick: Vector2) -> Vector3:
 	right.y = 0.0
 	right = right.normalized()
 	return right * stick.x + fwd * (-stick.y)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not current or InputHub.is_gameplay_blocked():
+		return
+	if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
+		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
+			follow_distance = clampf(follow_distance - 2.5, MIN_DISTANCE, MAX_DISTANCE)
+		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			follow_distance = clampf(follow_distance + 2.5, MIN_DISTANCE, MAX_DISTANCE)
 
 
 func _process(delta: float) -> void:

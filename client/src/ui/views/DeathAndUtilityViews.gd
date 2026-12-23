@@ -15,6 +15,11 @@ const DEATH_PREFAB: String = "7bfadce90f7a6819b099790dd46a8331/DeathDialog"
 const BUILDER_MENU_PREFAB: String = "93ba9b3bbf9cfaf9bb3f03976f79ef1f/UI_BuilderMenu"
 const BUILDER_BTNS_PREFAB: String = "be294776db2c4a0e72b051698d15b26d/BuilderButtons"
 const TRADER_PREFAB: String = "ba9c7c790f12a45a0186ecaa3edf3d40/ExchangeTraderPanel"
+const CONVERSION_PREFAB: String = "af86d024115d0ab624eaee85c052ccae/ConversionPanel"
+const RADIO_PREFAB: String = "9081337cd0d81cb3f9db131a9dd0f319/RadioDialog"
+const SHOWER_PREFAB: String = "3e833cb121189d8c694a927fd67cff2e/ShowerDialog"
+const TRANSPORT_PREFAB: String = "a56ab6c21e4219bcdeeb76d0603f9bd2/TransportPanel"
+const COLLECTION_PREFAB: String = "32264a37d45d25d4ff35a1a6a5d81297/CollectionPanel"
 
 const BENCH_CATALOG := {
 	"campfire":       {"title": "КОСТЁР",           "needs_fuel": true,  "recipes": [{"in_id": "raw_meat", "in_cnt": 1, "out_id": "steak", "out_cnt": 1, "dur": 4.5}, {"in_id": "carrot", "in_cnt": 2, "out_id": "carrot_stew", "out_cnt": 1, "dur": 5.0}, {"in_id": "wood_log", "in_cnt": 2, "out_id": "charcoal", "out_cnt": 2, "dur": 6.0}]},
@@ -46,11 +51,45 @@ const BUILD_PIECES := [
 	{"id": "demolish", "name": "Снести",   "cost": "возврат",    "icon": "Icon_Destroy"},
 ]
 
-# DeathDialog
+# DeathDialog (1-to-1 APK prefab)
 var _death_root: Control = null
+var _death_built: UnityUiBuilder.BuiltUi = null
 var _death_info_lbl: Label = null
+var _death_time_lbl: Label = null
 
-# Split-screen Workbench / Specialist Dialog
+# Real APK ConversionPanel Split-Screen Workbench Dialog
+var _conv_root: Control = null
+var _conv_inv_grid: GridContainer = null
+var _conv_built: UnityUiBuilder.BuiltUi = null
+var _conv_title_lbl: Label = null
+var _conv_mat_cell: Control = null
+var _conv_fuel_cell: Control = null
+var _conv_res_cell: Control = null
+var _conv_prog_bar: Control = null
+var _conv_prog_fill: Control = null
+var _conv_prog_lbl: Label = null
+var _conv_skip_btn: BaseButton = null
+var _conv_skip_lbl: Label = null
+var _conv_recipes_popup: Control = null
+var _conv_recipes_box: VBoxContainer = null
+
+# Real APK TransportPanel / CollectionPanel Split-Screen Chopper Dialog
+var _chop_root: Control = null
+var _chop_inv_grid: GridContainer = null
+var _chop_trans_built: UnityUiBuilder.BuiltUi = null
+var _chop_coll_built: UnityUiBuilder.BuiltUi = null
+var _chop_trans_host: Control = null
+var _chop_coll_host: Control = null
+
+# Real APK RadioDialog (fullscreen) & ShowerDialog (modal)
+var _radio_root: Control = null
+var _radio_built: UnityUiBuilder.BuiltUi = null
+var _radio_channel_idx: int = 0
+var _shower_root: Control = null
+var _shower_built: UnityUiBuilder.BuiltUi = null
+var _shower_player: PlayerController = null
+
+# Split-screen Utility Dialog (Specialist / Police Terminal)
 var _split_root: Control = null
 var _split_inv_grid: GridContainer = null
 var _split_title: Label = null
@@ -88,6 +127,10 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_build_death_dialog()
+	_build_apk_conversion_dialog()
+	_build_apk_chopper_dialog()
+	_build_apk_radio_dialog()
+	_build_apk_shower_dialog()
 	_build_split_util_dialog()
 	_build_trader_dialog()
 	_build_apk_builder_ui()
@@ -95,47 +138,653 @@ func _ready() -> void:
 
 
 func _build_death_dialog() -> void:
-	_death_root = UnityUiBuilder.build_prefab(DEATH_PREFAB)
-	if _death_root != null:
-		UnityUiBuilder.activate_dialog(_death_root)
-		_death_root.visible = false
-		add_child(_death_root)
-		var rb := Button.new()
-		rb.text = "ВОЗРОДИТЬСЯ ДОМА"
-		rb.anchor_left = 0.5; rb.anchor_right = 0.5; rb.anchor_top = 0.78; rb.anchor_bottom = 0.78
-		rb.offset_left = -150; rb.offset_right = 150; rb.offset_top = -28; rb.offset_bottom = 28
-		rb.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.14, 0.48, 0.34), Color(0.45, 0.94, 0.72), 2, 4))
-		rb.add_theme_font_size_override("font_size", 22)
-		if UiSpriteHelper.font_bold() != null:
-			rb.add_theme_font_override("font", UiSpriteHelper.font_bold())
-		rb.pressed.connect(func() -> void:
-			_death_root.visible = false
-			InputHub.set_gameplay_blocked(false)
-			respawn_requested.emit()
-		)
-		_death_root.add_child(rb)
-		_death_info_lbl = Label.new()
-		_death_info_lbl.anchor_left = 0.5; _death_info_lbl.anchor_right = 0.5
-		_death_info_lbl.anchor_top = 0.65; _death_info_lbl.anchor_bottom = 0.65
-		_death_info_lbl.offset_left = -340; _death_info_lbl.offset_right = 340
-		_death_info_lbl.offset_top = -24; _death_info_lbl.offset_bottom = 24
-		_death_info_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_death_info_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
-		_death_info_lbl.add_theme_font_size_override("font_size", 18)
-		_death_info_lbl.add_theme_color_override("font_color", Color(1.0, 0.88, 0.78))
-		if UiSpriteHelper.font_bold() != null:
-			_death_info_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
-		_death_root.add_child(_death_info_lbl)
+	_death_built = UnityUiBuilder.build_from_pack(
+		DEATH_PREFAB,
+		Vector2(1280.0, 720.0),
+		UiSpriteHelper.font_regular(),
+		true,
+		UnityUiBuilder.LDOE_REF_RES
+	)
+	if _death_built == null or _death_built.root == null:
+		return
+	_death_root = _death_built.root
+	UnityUiBuilder.activate_dialog(_death_root)
+	_death_root.visible = false
+	add_child(_death_root)
+
+	# Hide IAP/Ad/placeholder overlays & raw I2 keys cleanly so ONLY authentic LDoE Death screen shows!
+	for hide_nm in ["CurrencyGroup", "AdsReviveButton", "CurrencyReviveButton", "FreeReviveButton", "TipGroup", "InventoryItemsScrollRect", "ReanimatorGroup", "TipGroupButton"]:
+		var hn := _death_built.find_first(hide_nm)
+		if hn != null:
+			hn.visible = false
+
+	# Fix Unity HorizontalLayoutGroup zero-width collapse on TimeAliveGroup ("Вы прожили: 0ч 12м")
+	var tag := _death_built.find_first("TimeAliveGroup")
+	if tag != null:
+		tag.anchor_left = 0.5; tag.anchor_right = 0.5
+		tag.offset_left = -160.0; tag.offset_right = 160.0
+		var t_lbl := UnityUiBuilder.find_node(tag, "TimeAliveText") as Label
+		var tg := UnityUiBuilder.find_node(tag, "TimerGroup")
+		if t_lbl != null:
+			t_lbl.anchor_left = 0.0; t_lbl.anchor_right = 0.55; t_lbl.anchor_top = 0.0; t_lbl.anchor_bottom = 1.0
+			t_lbl.offset_left = 0.0; t_lbl.offset_right = -6.0; t_lbl.offset_top = 0.0; t_lbl.offset_bottom = 0.0
+			t_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			t_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		if tg != null:
+			tg.anchor_left = 0.55; tg.anchor_right = 1.0; tg.anchor_top = 0.0; tg.anchor_bottom = 1.0
+			tg.offset_left = 6.0; tg.offset_right = 0.0; tg.offset_top = 0.0; tg.offset_bottom = 0.0
+			var ti := UnityUiBuilder.find_node(tg, "TimerIcon")
+			if ti != null:
+				ti.anchor_left = 0.0; ti.anchor_right = 0.0; ti.anchor_top = 0.5; ti.anchor_bottom = 0.5
+				ti.offset_left = 0.0; ti.offset_right = 22.0; ti.offset_top = -11.0; ti.offset_bottom = 11.0
+			_death_time_lbl = UnityUiBuilder.find_node(tg, "TimeText") as Label
+			if _death_time_lbl != null:
+				_death_time_lbl.anchor_left = 0.0; _death_time_lbl.anchor_right = 1.0; _death_time_lbl.anchor_top = 0.0; _death_time_lbl.anchor_bottom = 1.0
+				_death_time_lbl.offset_left = 28.0; _death_time_lbl.offset_right = 0.0; _death_time_lbl.offset_top = 0.0; _death_time_lbl.offset_bottom = 0.0
+				_death_time_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+				_death_time_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
+	# Center & wire the REAL APK ReviveButton ("ВОСКРЕСНУТЬ") — zero custom overlapping button!
+	var rev_ctrl := _death_built.find_first("ReviveButton")
+	if rev_ctrl != null:
+		rev_ctrl.visible = true
+		rev_ctrl.anchor_left = 0.5; rev_ctrl.anchor_right = 0.5
+		rev_ctrl.anchor_top = 0.5; rev_ctrl.anchor_bottom = 0.5
+		rev_ctrl.offset_left = -140.0; rev_ctrl.offset_right = 140.0
+		rev_ctrl.offset_top = -34.0; rev_ctrl.offset_bottom = 34.0
+		var rtg := UnityUiBuilder.find_node(rev_ctrl, "TextGroup")
+		if rtg != null:
+			rtg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			rtg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var rtxt := UnityUiBuilder.find_node(rtg, "Text") as Label
+			if rtxt != null:
+				rtxt.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				rtxt.text = "ВОСКРЕСНУТЬ"
+				rtxt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				rtxt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+				rtxt.add_theme_font_size_override("font_size", 22)
+				rtxt.add_theme_color_override("font_color", Color.WHITE)
+				rtxt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var rbtn := UnityUiBuilder.get_button(rev_ctrl)
+		if rbtn != null:
+			rbtn.pressed.connect(func() -> void:
+				_death_root.visible = false
+				InputHub.set_gameplay_blocked(false)
+				respawn_requested.emit()
+			)
+
+	_death_info_lbl = Label.new()
+	_death_info_lbl.anchor_left = 0.5; _death_info_lbl.anchor_right = 0.5
+	_death_info_lbl.anchor_top = 0.72; _death_info_lbl.anchor_bottom = 0.72
+	_death_info_lbl.offset_left = -360; _death_info_lbl.offset_right = 360
+	_death_info_lbl.offset_top = -24; _death_info_lbl.offset_bottom = 24
+	_death_info_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_death_info_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+	_death_info_lbl.add_theme_font_size_override("font_size", 17)
+	_death_info_lbl.add_theme_color_override("font_color", Color(0.96, 0.90, 0.84))
+	_death_info_lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.85))
+	if UiSpriteHelper.font_regular() != null:
+		_death_info_lbl.add_theme_font_override("font", UiSpriteHelper.font_regular())
+	_death_root.add_child(_death_info_lbl)
 
 
 func show_death() -> void:
+	if _death_time_lbl != null:
+		var mins := maxi(1, int(Time.get_ticks_msec() / 60000))
+		_death_time_lbl.text = "%d ч %d м" % [mins / 60, mins % 60] if mins >= 60 else "%d мин" % mins
 	if _death_info_lbl != null:
 		if WorldState.last_death_had_corpse:
-			_death_info_lbl.text = "Ваши вещи остались в вашем теле в локации «%s». Вернитесь, чтобы забрать их (1 тело на зону)!" % WorldState.last_death_loc_name
+			_death_info_lbl.text = "Ваши вещи остались в вашем теле в локации «%s». Вернитесь, чтобы забрать их." % WorldState.last_death_loc_name
 		else:
-			_death_info_lbl.text = "Вы погибли во временной локации «%s» — вещи не подлежат восстановлению." % WorldState.last_death_loc_name
+			_death_info_lbl.text = "Вы погибли во временной локации «%s» — снаряжение утеряно." % WorldState.last_death_loc_name
 	if _death_root != null:
 		_death_root.visible = true
+		InputHub.set_gameplay_blocked(true)
+
+
+# ==============================================================================
+# 1-TO-1 REAL APK ConversionPanel (Workbenches: Campfire, Smeltery, Sawmill, Sewing, Rain, Garden)
+# ==============================================================================
+func _build_apk_conversion_dialog() -> void:
+	_conv_root = Control.new()
+	_conv_root.name = "ApkConversionWorkbenchDialog"
+	_conv_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_conv_root.visible = false
+	add_child(_conv_root)
+	_conv_root.add_child(LootDialogView.make_ldoe_dialog_backdrop())
+
+	_conv_inv_grid = _add_left_inventory_panel(_conv_root)
+
+	var right_host := Control.new()
+	right_host.anchor_left = 0.475; right_host.anchor_right = 0.915
+	right_host.anchor_top = 0.02; right_host.anchor_bottom = 0.98
+	_conv_root.add_child(right_host)
+
+	_conv_built = UnityUiBuilder.build_from_pack(
+		CONVERSION_PREFAB,
+		Vector2(1280.0, 720.0),
+		UiSpriteHelper.font_regular(),
+		true,
+		UnityUiBuilder.LDOE_REF_RES
+	)
+	if _conv_built != null and _conv_built.root != null:
+		right_host.add_child(_conv_built.root)
+		for hide_nm in ["UpgradeButton", "GradeUpButton", "Panel_Large", "LockedPanel", "AdsButton", "LabelNotify", "MaterialCell (1)", "Level"]:
+			var hn := _conv_built.find_first(hide_nm)
+			if hn != null:
+				hn.visible = false
+		var psmall := _conv_built.find_first("Panel_Small")
+		if psmall != null:
+			psmall.visible = true
+		var hdr_n := _conv_built.find_first("Header")
+		if hdr_n != null:
+			_conv_title_lbl = UnityUiBuilder.find_label(hdr_n)
+		var rec_p := _conv_built.find_first("RecipesPanel")
+		if rec_p != null:
+			var rlbl := UnityUiBuilder.find_label(rec_p)
+			if rlbl != null:
+				rlbl.text = AssetRegistry.tr_i2("ui_conversion_recipes", "Рецепты")
+			var rbtn := UnityUiBuilder.get_button(rec_p)
+			if rbtn != null:
+				rbtn.pressed.connect(func() -> void:
+					if _conv_recipes_popup != null:
+						_conv_recipes_popup.visible = not _conv_recipes_popup.visible
+				)
+			var rbtn2 := UnityUiBuilder.get_button(_conv_built.find_first("RecipesButton"))
+			if rbtn2 != null:
+				rbtn2.pressed.connect(func() -> void:
+					if _conv_recipes_popup != null:
+						_conv_recipes_popup.visible = not _conv_recipes_popup.visible
+				)
+
+		if psmall != null:
+			_conv_mat_cell = UnityUiBuilder.find_node(psmall, "MaterialCell")
+			_conv_fuel_cell = UnityUiBuilder.find_node(psmall, "FuelCell")
+			_conv_res_cell = UnityUiBuilder.find_node(psmall, "ResultCell")
+			_conv_prog_bar = UnityUiBuilder.find_node(psmall, "ProgressBar")
+			if _conv_prog_bar != null:
+				_conv_prog_bar.visible = true
+				_conv_prog_fill = UnityUiBuilder.find_node(_conv_prog_bar, "ProgressLevel")
+				_conv_prog_lbl = UnityUiBuilder.find_label(_conv_prog_bar)
+
+			# Mount native drag-and-drop overlays directly onto APK MaterialCell, FuelCell, ResultCell!
+			if _conv_mat_cell != null:
+				var mdrop := ApkCellDropOverlay.new()
+				mdrop.setup("input", self, func() -> void: _quick_load_bench_input())
+				_conv_mat_cell.add_child(mdrop)
+			if _conv_fuel_cell != null:
+				var fdrop := ApkCellDropOverlay.new()
+				fdrop.setup("fuel", self, func() -> void: _quick_load_bench_fuel())
+				_conv_fuel_cell.add_child(fdrop)
+			if _conv_res_cell != null:
+				var rclick := Button.new()
+				rclick.flat = true
+				rclick.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				rclick.pressed.connect(_collect_bench_output)
+				_conv_res_cell.add_child(rclick)
+
+		var skip_ctrl := _conv_built.find_first("SkipButton")
+		if skip_ctrl != null:
+			var pr := UnityUiBuilder.find_node(skip_ctrl, "Price")
+			if pr != null:
+				pr.visible = false
+			_conv_skip_lbl = UnityUiBuilder.find_node(skip_ctrl, "Text") as Label
+			_conv_skip_btn = UnityUiBuilder.get_button(skip_ctrl)
+			if _conv_skip_btn != null:
+				_conv_skip_btn.pressed.connect(_on_conv_action_btn)
+
+		# Compact recipes dropdown inside APK ConversionPanel when clicking "Рецепты"
+		_conv_recipes_popup = PanelContainer.new()
+		_conv_recipes_popup.anchor_left = 0.04; _conv_recipes_popup.anchor_right = 0.96
+		_conv_recipes_popup.anchor_top = 0.17; _conv_recipes_popup.anchor_bottom = 0.84
+		_conv_recipes_popup.visible = false
+		_conv_recipes_popup.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.11, 0.14, 0.13, 0.97), Color(0.28, 0.72, 0.68, 0.92), 2, 4))
+		right_host.add_child(_conv_recipes_popup)
+		var rsc := ScrollContainer.new()
+		rsc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_conv_recipes_popup.add_child(rsc)
+		_conv_recipes_box = VBoxContainer.new()
+		_conv_recipes_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_conv_recipes_box.add_theme_constant_override("separation", 8)
+		rsc.add_child(_conv_recipes_box)
+
+	_conv_root.add_child(LootDialogView.make_close_strip(close_utility))
+
+
+func _set_apk_cell_visual(cell: Control, item_id: String, count_txt: String, show_burn: bool = false) -> void:
+	if cell == null:
+		return
+	var ic := UnityUiBuilder.find_node(cell, "ItemIcon") as TextureRect
+	if ic == null:
+		ic = UnityUiBuilder.find_node(cell, "Image") as TextureRect
+	if ic != null:
+		if item_id.is_empty():
+			ic.texture = null
+			ic.visible = false
+		else:
+			ic.visible = true
+			UiSpriteHelper.apply_item_icon(ic, item_id)
+	var cnt := UnityUiBuilder.find_node(cell, "Count") as Label
+	if cnt != null:
+		cnt.text = count_txt
+		cnt.visible = not count_txt.is_empty()
+	var burn := UnityUiBuilder.find_node(cell, "Burning")
+	if burn != null:
+		burn.visible = show_burn
+
+
+func _quick_load_bench_input() -> void:
+	if _active_bench.is_empty() or _active_inv == null:
+		return
+	var cfg: Dictionary = BENCH_CATALOG.get(_active_bench, BENCH_CATALOG["wood_workbench"])
+	for r_v in (cfg["recipes"] as Array):
+		var r := r_v as Dictionary
+		var iid := str(r["in_id"])
+		if _active_inv.count_item(iid) >= int(r["in_cnt"]):
+			for idx in range(_active_inv.get_capacity()):
+				var sl := _active_inv.get_slot(idx)
+				if str(sl.get("item_id", "")) == iid:
+					on_bench_item_dropped(idx, "input")
+					return
+	EventBus.toast_requested.emit("Перетащите подходящее сырьё из инвентаря слева в эту ячейку!")
+
+
+func _quick_load_bench_fuel() -> void:
+	if _active_bench.is_empty() or _active_inv == null:
+		return
+	for fo_v in FUEL_OPTIONS:
+		var fid := str((fo_v as Dictionary)["id"])
+		for idx in range(_active_inv.get_capacity()):
+			var sl := _active_inv.get_slot(idx)
+			if str(sl.get("item_id", "")) == fid:
+				on_bench_item_dropped(idx, "fuel")
+				return
+	EventBus.toast_requested.emit("Нет топлива (брёвна, доски или уголь) в инвентаре!")
+
+
+func _collect_bench_output() -> void:
+	if _active_bench.is_empty() or _active_inv == null:
+		return
+	var wb: Dictionary = (WorldState.home_workbenches.get(_active_bench, {}) as Dictionary).duplicate(true)
+	var r_cnt := int(wb.get("ready", 0))
+	var out_id := str(wb.get("out_id", ""))
+	if r_cnt <= 0 or out_id.is_empty():
+		return
+	var added := _active_inv.add_item(out_id, r_cnt)
+	wb["ready"] = maxi(0, r_cnt - added)
+	WorldState.home_workbenches[_active_bench] = wb
+	if added > 0:
+		AudioHub.play_sfx("sounds_loot_stone_wood_open", -4.0)
+		EventBus.toast_requested.emit("Получено %d × %s" % [added, str(ConfigDB.get_item(out_id).get("name", out_id))])
+	else:
+		EventBus.toast_requested.emit("Инвентарь полон!")
+	_rebuild_workbench_ui()
+
+
+func _on_conv_action_btn() -> void:
+	if _active_bench.is_empty() or _active_inv == null:
+		return
+	var wb: Dictionary = (WorldState.home_workbenches.get(_active_bench, {}) as Dictionary).duplicate(true)
+	if int(wb.get("ready", 0)) > 0:
+		_collect_bench_output()
+		return
+	if int(wb.get("queued", 0)) > 0:
+		# Instant finish current batch
+		var out_per := maxi(1, int(wb.get("out_per", 1)))
+		wb["queued"] = maxi(0, int(wb.get("queued", 0)) - 1)
+		wb["ready"] = int(wb.get("ready", 0)) + out_per
+		wb["progress"] = 0.0
+		WorldState.home_workbenches[_active_bench] = wb
+		AudioHub.play_sfx("sounds_character_craft_success", -4.0)
+		_rebuild_workbench_ui()
+		return
+	_quick_load_bench_input()
+
+
+# ==============================================================================
+# 1-TO-1 REAL APK TransportPanel & CollectionPanel (Chopper)
+# ==============================================================================
+func _build_apk_chopper_dialog() -> void:
+	_chop_root = Control.new()
+	_chop_root.name = "ApkChopperDialog"
+	_chop_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_chop_root.visible = false
+	add_child(_chop_root)
+	_chop_root.add_child(LootDialogView.make_ldoe_dialog_backdrop())
+
+	_chop_inv_grid = _add_left_inventory_panel(_chop_root)
+
+	_chop_trans_host = Control.new()
+	_chop_trans_host.anchor_left = 0.475; _chop_trans_host.anchor_right = 0.915
+	_chop_trans_host.anchor_top = 0.02; _chop_trans_host.anchor_bottom = 0.98
+	_chop_root.add_child(_chop_trans_host)
+	_chop_trans_built = UnityUiBuilder.build_from_pack(
+		TRANSPORT_PREFAB,
+		Vector2(1280.0, 720.0),
+		UiSpriteHelper.font_regular(),
+		true,
+		UnityUiBuilder.LDOE_REF_RES
+	)
+	if _chop_trans_built != null and _chop_trans_built.root != null:
+		_chop_trans_host.add_child(_chop_trans_built.root)
+		var bp_plus := UnityUiBuilder.get_button(_chop_trans_built.find_first("ButtonPlus"))
+		if bp_plus != null:
+			bp_plus.pressed.connect(func() -> void:
+				if _active_inv != null and WorldState.refuel_chopper(_active_inv):
+					_refresh_apk_chopper_ui()
+			)
+		var bp_minus := UnityUiBuilder.get_button(_chop_trans_built.find_first("ButtonMinus"))
+		if bp_minus != null:
+			bp_minus.pressed.connect(func() -> void:
+				if _active_inv != null and WorldState.chopper_fuel >= 25.0 and _active_inv.count_item("empty_bottle") > 0:
+					_active_inv.remove_item("empty_bottle", 1)
+					WorldState.chopper_fuel = maxf(0.0, WorldState.chopper_fuel - 25.0)
+					_active_inv.add_item("gasoline", 1)
+					_refresh_apk_chopper_ui()
+			)
+		var fc := _chop_trans_built.find_first("FuelCell")
+		if fc != null:
+			var fdrop := ApkCellDropOverlay.new()
+			fdrop.setup("chopper_fuel", self, func() -> void:
+				if _active_inv != null and WorldState.refuel_chopper(_active_inv):
+					_refresh_apk_chopper_ui()
+			)
+			fc.add_child(fdrop)
+		var bpanel := _chop_trans_built.find_first("ButtonsPanel")
+		if bpanel != null:
+			bpanel.visible = true
+			var bta := UnityUiBuilder.get_button(UnityUiBuilder.find_node(bpanel, "ButtonTakeAll"))
+			if bta != null:
+				bta.pressed.connect(_chopper_take_all)
+			var baa := UnityUiBuilder.get_button(UnityUiBuilder.find_node(bpanel, "ButtonAddUpAll"))
+			if baa != null:
+				baa.pressed.connect(close_utility)
+
+	_chop_coll_host = Control.new()
+	_chop_coll_host.anchor_left = 0.475; _chop_coll_host.anchor_right = 0.915
+	_chop_coll_host.anchor_top = 0.02; _chop_coll_host.anchor_bottom = 0.98
+	_chop_coll_host.visible = false
+	_chop_root.add_child(_chop_coll_host)
+	_chop_coll_built = UnityUiBuilder.build_from_pack(
+		COLLECTION_PREFAB,
+		Vector2(1280.0, 720.0),
+		UiSpriteHelper.font_regular(),
+		true,
+		UnityUiBuilder.LDOE_REF_RES
+	)
+	if _chop_coll_built != null and _chop_coll_built.root != null:
+		_chop_coll_host.add_child(_chop_coll_built.root)
+		var bfill := UnityUiBuilder.get_button(_chop_coll_built.find_first("ButtonFill"))
+		if bfill != null:
+			bfill.pressed.connect(func() -> void:
+				if _active_inv == null: return
+				for pid in ["chopper_wheel", "chopper_fork", "chopper_gastank", "engine_parts"]:
+					while WorldState.add_chopper_part(pid, _active_inv):
+						pass
+				_refresh_apk_chopper_ui()
+			)
+		var bfin := UnityUiBuilder.get_button(_chop_coll_built.find_first("ButtonFinalize"))
+		if bfin != null:
+			bfin.pressed.connect(func() -> void: _refresh_apk_chopper_ui())
+
+	_chop_root.add_child(LootDialogView.make_close_strip(close_utility))
+
+
+func _chopper_take_all() -> void:
+	if _active_inv == null:
+		return
+	var slots: Array = WorldState.chopper_trunk.get("slots", []) as Array
+	var rem: Array = []
+	var moved := 0
+	for sl_v in slots:
+		if sl_v is Dictionary and not InventoryComp.is_slot_empty(sl_v as Dictionary):
+			var sl := sl_v as Dictionary
+			var got := _active_inv.add_item(str(sl["item_id"]), int(sl.get("count", 1)), int(sl.get("durability", -1)))
+			moved += got
+			var left := int(sl.get("count", 1)) - got
+			if left > 0:
+				var cp := sl.duplicate(true); cp["count"] = left; rem.append(cp)
+	WorldState.chopper_trunk["slots"] = rem
+	if moved > 0:
+		EventBus.toast_requested.emit("Забрано предметов из багажника чоппера: %d" % moved)
+	_refresh_apk_chopper_ui()
+
+
+func _refresh_apk_chopper_ui() -> void:
+	if _active_inv == null:
+		return
+	_populate_inv_grid(_chop_inv_grid, _active_inv)
+	var built := WorldState.chopper_built
+	_chop_trans_host.visible = built
+	_chop_coll_host.visible = not built
+	if built and _chop_trans_built != null:
+		var t_title := _chop_trans_built.find_first("TxtTitle") as Label
+		if t_title != null: t_title.text = "Чоппер"
+		var t_lvl := _chop_trans_built.find_first("TxtLevel") as Label
+		if t_lvl != null: t_lvl.text = "40"
+		var t_exp := _chop_trans_built.find_first("TxtExpCount") as Label
+		if t_exp != null: t_exp.text = "МАКС"
+		var t_fuel := _chop_trans_built.find_first("TxtCount") as Label
+		if t_fuel != null:
+			t_fuel.text = "%d/%d" % [int(WorldState.chopper_fuel), int(WorldState.MAX_CHOPPER_FUEL)]
+		var fbar := _chop_trans_built.find_first("FuelBar")
+		if fbar != null:
+			var flvl := UnityUiBuilder.find_node(fbar, "Level")
+			if flvl != null:
+				flvl.anchor_right = clampf(WorldState.chopper_fuel / maxf(1.0, WorldState.MAX_CHOPPER_FUEL), 0.0, 1.0)
+		var fcell := _chop_trans_built.find_first("FuelCell")
+		var gas_n := _active_inv.count_item("gasoline")
+		_set_apk_cell_visual(fcell, "gasoline" if gas_n > 0 else "", str(gas_n) if gas_n > 0 else "")
+		var cargo := str(WorldState.chopper_trunk.get("rear_cargo", ""))
+		var c_lbl := UnityUiBuilder.find_node(_chop_trans_built.find_first("CagroPanel"), "Label") as Label
+		if c_lbl != null:
+			c_lbl.text = "Пусто" if cargo.is_empty() else str(ConfigDB.get_item(cargo).get("name", cargo))
+		var bcells := _chop_trans_built.find_first("Cells")
+		var cap := int(WorldState.chopper_trunk.get("capacity", 4))
+		var slots: Array = WorldState.chopper_trunk.get("slots", []) as Array
+		if bcells != null:
+			var idx := 0
+			for ch in bcells.get_children():
+				if not (ch is Control): continue
+				var c := ch as Control
+				var locked := idx >= cap
+				var ic_cross := UnityUiBuilder.find_node(c, "IcCross")
+				if ic_cross != null: ic_cross.visible = locked
+				var sl: Dictionary = (slots[idx] as Dictionary) if (idx < slots.size() and slots[idx] is Dictionary) else {}
+				if not locked and not InventoryComp.is_slot_empty(sl):
+					_set_apk_cell_visual(c, str(sl["item_id"]), str(int(sl.get("count", 1))))
+				else:
+					_set_apk_cell_visual(c, "", "")
+				idx += 1
+	elif not built and _chop_coll_built != null:
+		var lbl_n := _chop_coll_built.find_first("LabelNotify")
+		if lbl_n != null: lbl_n.visible = false
+		var part_ids := ["chopper_wheel", "chopper_fork", "chopper_gastank", "engine_parts"]
+		for pi in range(10):
+			var cnm := "Cell" if pi == 0 else ("Cell (%d)" % pi)
+			var cell := _chop_coll_built.find_first(cnm)
+			if cell == null: continue
+			if pi < part_ids.size():
+				cell.visible = true
+				var pid := part_ids[pi]
+				var cur := int(WorldState.chopper_parts.get(pid, 0))
+				var need := int(WorldState.CHOPPER_REQUIRED_PARTS[pid])
+				_set_apk_cell_visual(cell, pid, "%d/%d" % [cur, need])
+			else:
+				cell.visible = false
+
+
+# ==============================================================================
+# 1-TO-1 REAL APK RadioDialog (9081337cd0d81cb3f9db131a9dd0f319/RadioDialog)
+# ==============================================================================
+func _build_apk_radio_dialog() -> void:
+	_radio_built = UnityUiBuilder.build_from_pack(
+		RADIO_PREFAB,
+		Vector2(1280.0, 720.0),
+		UiSpriteHelper.font_regular(),
+		true,
+		UnityUiBuilder.LDOE_REF_RES
+	)
+	if _radio_built == null or _radio_built.root == null:
+		return
+	_radio_root = _radio_built.root
+	UnityUiBuilder.activate_dialog(_radio_root)
+	_radio_root.visible = false
+	add_child(_radio_root)
+
+	var diff_p := _radio_built.find_first("DifficultyPanel")
+	if diff_p != null:
+		diff_p.visible = false
+	var cb := UnityUiBuilder.get_button(_radio_built.find_first("ButtonClose"))
+	if cb != null:
+		cb.pressed.connect(close_utility)
+	var ab := UnityUiBuilder.get_button(_radio_built.find_first("ButtonAccept"))
+	if ab != null:
+		ab.pressed.connect(func() -> void:
+			if _radio_channel_idx == 2:
+				close_utility()
+				InputHub.emit_action("toggle_raiders")
+			elif _radio_channel_idx == 1:
+				close_utility()
+				EventBus.toast_requested.emit("Торговец Джо отметил точку обмена на глобальной карте!")
+			else:
+				WorldState.bunker_code_known = true
+				EventBus.toast_requested.emit("Код Бункера «Альфа» сохранён: %s" % WorldState.bunker_code)
+				close_utility()
+		)
+
+	# Mount 3 clickable frequency presets along APK RadioPanel/MarkersPanel!
+	var mp := _radio_built.find_first("MarkersPanel")
+	if mp != null:
+		var row := HBoxContainer.new()
+		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("separation", 10)
+		mp.add_child(row)
+		var chans := ["88.4 — Бункер «Альфа»", "96.2 — Торговец Джо", "104.8 — Рейдеры"]
+		for ci in range(chans.size()):
+			var ch_i := ci
+			var b := Button.new()
+			b.text = chans[ci]
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.11, 0.36, 0.34, 0.92), Color(0.28, 0.86, 0.78, 0.90), 1, 3))
+			b.add_theme_font_size_override("font_size", 13)
+			b.pressed.connect(func() -> void:
+				_radio_channel_idx = ch_i
+				_refresh_apk_radio_ui()
+			)
+			row.add_child(b)
+
+
+func open_radio() -> void:
+	close_utility()
+	_radio_channel_idx = 0
+	WorldState.bunker_code_known = true
+	if _radio_root != null:
+		_refresh_apk_radio_ui()
+		_radio_root.visible = true
+		InputHub.set_gameplay_blocked(true)
+
+
+func _refresh_apk_radio_ui() -> void:
+	if _radio_built == null:
+		return
+	var marker := _radio_built.find_first("Marker")
+	if marker != null:
+		var frac := 0.18 if _radio_channel_idx == 0 else (0.50 if _radio_channel_idx == 1 else 0.82)
+		marker.anchor_left = frac; marker.anchor_right = frac
+	var msgs := [
+		["Военная частота:", "Внимание! Дневной код доступа в Бункер «Альфа»: %s" % WorldState.bunker_code, "Повторяю код: %s. Смена через 24 часа." % WorldState.bunker_code],
+		["Торговец Джо:", "Есть свежее оружие и аптечки на обмен.", "Приходи на точку «Торговец» на глобальной карте."],
+		["Рейдеры:", "Хочешь навестить базу соседа и забрать его лут?", "Нажми «Ответить», чтобы получить задания рейдеров!"],
+	][_radio_channel_idx]
+	var cc := _radio_built.find_first("ChatContainer")
+	if cc != null:
+		for ch in cc.get_children():
+			ch.queue_free()
+		var vb := VBoxContainer.new()
+		vb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		vb.offset_left = 12; vb.offset_right = -12; vb.offset_top = 12; vb.offset_bottom = -12
+		vb.add_theme_constant_override("separation", 10)
+		cc.add_child(vb)
+		var sender := Label.new()
+		sender.text = msgs[0]
+		sender.add_theme_font_size_override("font_size", 18)
+		sender.add_theme_color_override("font_color", Color(0.32, 0.92, 0.82))
+		if UiSpriteHelper.font_bold() != null: sender.add_theme_font_override("font", UiSpriteHelper.font_bold())
+		vb.add_child(sender)
+		for mi in [1, 2]:
+			var ml := Label.new()
+			ml.text = msgs[mi]
+			ml.autowrap_mode = TextServer.AUTOWRAP_WORD
+			ml.add_theme_font_size_override("font_size", 16)
+			ml.add_theme_color_override("font_color", Color(0.92, 0.95, 0.92))
+			vb.add_child(ml)
+	var tip := _radio_built.find_first("Tip") as Label
+	if tip != null:
+		tip.visible = false
+	var abtn := _radio_built.find_first("ButtonAccept")
+	if abtn != null:
+		var al := UnityUiBuilder.find_label(abtn)
+		if al != null:
+			al.text = "Записать код" if _radio_channel_idx == 0 else ("Принять" if _radio_channel_idx == 1 else "Ответить рейдерам")
+
+
+# ==============================================================================
+# 1-TO-1 REAL APK ShowerDialog (3e833cb121189d8c694a927fd67cff2e/ShowerDialog)
+# ==============================================================================
+func _build_apk_shower_dialog() -> void:
+	_shower_built = UnityUiBuilder.build_from_pack(
+		SHOWER_PREFAB,
+		Vector2(1280.0, 720.0),
+		UiSpriteHelper.font_regular(),
+		true,
+		UnityUiBuilder.LDOE_REF_RES
+	)
+	if _shower_built == null or _shower_built.root == null:
+		return
+	_shower_root = _shower_built.root
+	UnityUiBuilder.activate_dialog(_shower_root)
+	_shower_root.visible = false
+	add_child(_shower_root)
+	var bc := UnityUiBuilder.get_button(_shower_built.find_first("ButtonCancel"))
+	if bc != null:
+		bc.pressed.connect(close_utility)
+	var bo := UnityUiBuilder.get_button(_shower_built.find_first("ButtonOk"))
+	if bo != null:
+		bo.pressed.connect(func() -> void:
+			if _shower_player == null:
+				close_utility()
+				return
+			if _shower_player.inventory.count_item("water_bottle") < 2:
+				EventBus.toast_requested.emit("Для душа нужно 2 бутылки воды!")
+				return
+			_shower_player.inventory.remove_item("water_bottle", 2)
+			_shower_player.inventory.add_item("empty_bottle", 2)
+			if _shower_player.status != null:
+				_shower_player.status.wash_clean()
+			AudioHub.play_sfx("sounds_other_water", -4.0)
+			EventBus.toast_requested.emit("Вы помылись (-2 воды, +2 пустых бутылки). Запах смыт!")
+			close_utility()
+		)
+
+
+func open_shower(p: PlayerController) -> void:
+	close_utility()
+	_shower_player = p
+	if _shower_built != null and _shower_root != null:
+		var have := p.inventory.count_item("water_bottle") if p != null else 0
+		var ic := UnityUiBuilder.find_node(_shower_built.find_first("IconBG"), "Image") as TextureRect
+		if ic != null:
+			UiSpriteHelper.apply_item_icon(ic, "water_bottle")
+		var cnt := _shower_built.find_first("Count") as Label
+		if cnt != null:
+			cnt.text = "%d/2" % have
+			cnt.add_theme_color_override("font_color", Color(0.55, 0.96, 0.58) if have >= 2 else Color(0.96, 0.36, 0.32))
+		var bo := UnityUiBuilder.get_button(_shower_built.find_first("ButtonOk"))
+		if bo != null:
+			bo.disabled = have < 2
+		_shower_root.visible = true
 		InputHub.set_gameplay_blocked(true)
 
 
@@ -586,305 +1235,138 @@ func _rebuild_specialist_ui(inv: InventoryComp) -> void:
 
 
 func open_chopper(inv: InventoryComp) -> void:
+	close_utility()
 	_active_bench = ""
 	_active_inv = inv
-	if _trader_root != null:
-		_trader_root.visible = false
-	_split_title.text = "ЧОППЕР — СБОРКА И ЗАПРАВКА"
-	_rebuild_chopper_ui(inv)
-	_split_root.visible = true
-	InputHub.set_gameplay_blocked(true)
-
-
-func _rebuild_chopper_ui(inv: InventoryComp) -> void:
-	_populate_inv_grid(_split_inv_grid, inv)
-	for ch in _split_body.get_children():
-		ch.queue_free()
-	_split_sub.text = ("Статус: СОБРАН (готов к поездкам!)  |  Топливо: %d / %d" % [int(WorldState.chopper_fuel), int(WorldState.MAX_CHOPPER_FUEL)]) if WorldState.chopper_built else "Установите все детали, чтобы открыть кнопку «Ехать» на глобальной карте."
-
-	if not WorldState.chopper_built:
-		for pid in ["chopper_wheel", "chopper_fork", "chopper_gastank", "engine_parts"]:
-			var need := int(WorldState.CHOPPER_REQUIRED_PARTS[pid])
-			var cur := int(WorldState.chopper_parts.get(pid, 0))
-			var have := inv.count_item(pid)
-			var pname := str(ConfigDB.get_item(pid).get("name", pid))
-			var card := _make_recipe_card(
-				pid, 1, pid, need,
-				"%s (%d / %d)" % [pname, cur, need],
-				"В инвентаре: %d" % have,
-				"УСТАНОВИТЬ" if cur < need else "ГОТОВО",
-				cur < need and have > 0,
-				func() -> void:
-					WorldState.add_chopper_part(pid, inv)
-					_rebuild_chopper_ui(inv)
-			)
-			_split_body.add_child(card)
-	# Fuel gauge + Refuel card
-	var fbg := ColorRect.new()
-	fbg.custom_minimum_size = Vector2(0, 14)
-	fbg.color = Color(0.08, 0.11, 0.10, 0.92)
-	_split_body.add_child(fbg)
-	var ffill := ColorRect.new()
-	ffill.anchor_left = 0.0; ffill.anchor_top = 0.0; ffill.anchor_bottom = 1.0
-	ffill.anchor_right = clampf(WorldState.chopper_fuel / WorldState.MAX_CHOPPER_FUEL, 0.0, 1.0)
-	ffill.color = Color(0.95, 0.65, 0.18, 1.0)
-	fbg.add_child(ffill)
-
-	var gas_have := inv.count_item("gasoline")
-	var fuel_card := _make_recipe_card(
-		"gasoline", 1, "gasoline", 1,
-		"Заправить бак (+25 топлива)",
-		"Топливо: %d/%d  |  Канистр бензина: %d" % [int(WorldState.chopper_fuel), int(WorldState.MAX_CHOPPER_FUEL), gas_have],
-		"ЗАПРАВИТЬ",
-		gas_have > 0 and WorldState.chopper_fuel < WorldState.MAX_CHOPPER_FUEL,
-		func() -> void:
-			WorldState.refuel_chopper(inv)
-			_rebuild_chopper_ui(inv)
-	)
-	_split_body.add_child(fuel_card)
-
-
-func open_police_terminal(inv: InventoryComp) -> void:
-	_active_bench = ""
-	_active_inv = inv
-	if _trader_root != null:
-		_trader_root.visible = false
-	_split_title.text = "ПОЛИЦЕЙСКИЙ УЧАСТОК — ТЕРМИНАЛ КАРТ"
-	_rebuild_police_ui(inv)
-	_split_root.visible = true
-	InputHub.set_gameplay_blocked(true)
-
-
-func _rebuild_police_ui(inv: InventoryComp) -> void:
-	_populate_inv_grid(_split_inv_grid, inv)
-	for ch in _split_body.get_children():
-		ch.queue_free()
-	_split_sub.text = "Рекорд волн Арены: %d  |  Обменивайте карты ПУ на снаряжение или повышайте ранг" % WorldState.police_wave_best
-
-	for pair in [
-		{"in_id": "police_badge_brown", "in_cnt": 1, "table": "police_chest_brown", "icon": "crowbar", "title": "Коричневый ящик ПУ (1 карта)"},
-		{"in_id": "police_badge_green", "in_cnt": 1, "table": "police_chest_green", "icon": "glock", "title": "Зелёный ящик ПУ (1 карта)"},
-		{"in_id": "police_badge_blue",  "in_cnt": 1, "table": "police_chest_blue",  "icon": "ak47", "title": "Синий элитный ящик ПУ (1 карта)"},
-	]:
-		var bid := str(pair["in_id"])
-		var have := inv.count_item(bid)
-		var tbl := str(pair["table"])
-		var card := _make_recipe_card(
-			bid, 1, str(pair["icon"]), 1,
-			str(pair["title"]),
-			"В наличии: %d карт" % have,
-			"ОТКРЫТЬ",
-			have >= 1,
-			func() -> void:
-				if inv.count_item(bid) <= 0:
-					return
-				inv.remove_item(bid, 1)
-				var rolled := ConfigDB.roll_loot(tbl)
-				var got := 0
-				for it in rolled:
-					got += inv.add_item(str(it["item_id"]), int(it["count"]))
-				AudioHub.play_sfx("sounds_loot_metal_open", -2.0)
-				EventBus.toast_requested.emit("Ящик ПУ открыт! Получено предметов: %d" % got)
-				_rebuild_police_ui(inv)
-		)
-		_split_body.add_child(card)
-
-	# Authentic 10-to-1 Blackport PD Inspector badge upgrade!
-	for up in [
-		{"from": "police_badge_brown", "to": "police_badge_green", "title": "Обмен 10 Коричневых → 1 Зелёная"},
-		{"from": "police_badge_green", "to": "police_badge_blue",  "title": "Обмен 10 Зелёных → 1 Синяя"},
-	]:
-		var fid := str(up["from"])
-		var tid := str(up["to"])
-		var fhave := inv.count_item(fid)
-		var ucard := _make_recipe_card(
-			fid, 10, tid, 1,
-			str(up["title"]),
-			"В наличии: %d / 10" % fhave,
-			"ОБМЕН",
-			fhave >= 10,
-			func() -> void:
-				if inv.count_item(fid) < 10:
-					return
-				inv.remove_item(fid, 10)
-				inv.add_item(tid, 1)
-				AudioHub.play_sfx("sounds_character_craft_success", -2.0)
-				EventBus.toast_requested.emit("Карта ПУ повышена!")
-				_rebuild_police_ui(inv)
-		)
-		_split_body.add_child(ucard)
+	if _chop_root != null:
+		_refresh_apk_chopper_ui()
+		_chop_root.visible = true
+		InputHub.set_gameplay_blocked(true)
 
 
 func open_workbench(bench_kind: String, inv: InventoryComp) -> void:
+	close_utility()
 	_active_bench = bench_kind
 	_active_inv = inv
-	if _trader_root != null:
-		_trader_root.visible = false
+	if _conv_recipes_popup != null:
+		_conv_recipes_popup.visible = false
 	_rebuild_workbench_ui()
-	_split_root.visible = true
+	if _conv_root != null:
+		_conv_root.visible = true
 	InputHub.set_gameplay_blocked(true)
 
 
 func _rebuild_workbench_ui() -> void:
 	if _active_bench.is_empty() or _active_inv == null:
 		return
-	_populate_inv_grid(_split_inv_grid, _active_inv)
+	_populate_inv_grid(_conv_inv_grid, _active_inv)
 	var cfg: Dictionary = BENCH_CATALOG.get(_active_bench, BENCH_CATALOG["wood_workbench"])
 	var needs_fuel := bool(cfg.get("needs_fuel", false))
-	_split_title.text = str(cfg["title"])
+	if _conv_title_lbl != null:
+		_conv_title_lbl.text = str(cfg["title"])
 	var wb: Dictionary = WorldState.home_workbenches.get(_active_bench, {}) as Dictionary
 	var q_cnt := int(wb.get("queued", 0))
 	var r_cnt := int(wb.get("ready", 0))
 	var fuel_sec := float(wb.get("fuel_sec", 0.0))
 	var out_id := str(wb.get("out_id", ""))
-	_split_sub.text = ("В очереди: %d  |  Готово: %d  |  Топливо: %.0f с" % [q_cnt, r_cnt, fuel_sec]) if needs_fuel else ("В очереди: %d  |  Готово к выдаче: %d" % [q_cnt, r_cnt])
-	for ch in _split_body.get_children():
-		ch.queue_free()
+	var in_id := str(wb.get("in_id", ""))
+	if in_id.is_empty() and q_cnt > 0:
+		for r_v in (cfg["recipes"] as Array):
+			if str((r_v as Dictionary)["out_id"]) == out_id:
+				in_id = str((r_v as Dictionary)["in_id"])
+				break
+	_set_apk_cell_visual(_conv_mat_cell, in_id if q_cnt > 0 else "", str(q_cnt) if q_cnt > 0 else "")
+	if _conv_fuel_cell != null:
+		_conv_fuel_cell.visible = needs_fuel
+		if needs_fuel:
+			_set_apk_cell_visual(_conv_fuel_cell, "wood_log" if fuel_sec > 0.0 else "", ("%dс" % int(fuel_sec)) if fuel_sec > 0.0 else "", fuel_sec > 0.0 and q_cnt > 0)
+	_set_apk_cell_visual(_conv_res_cell, out_id if r_cnt > 0 else "", str(r_cnt) if r_cnt > 0 else "")
+	if _conv_skip_lbl != null:
+		if r_cnt > 0:
+			_conv_skip_lbl.text = "ЗАБРАТЬ (%d)" % r_cnt
+		elif q_cnt > 0:
+			_conv_skip_lbl.text = "УСКОРИТЬ"
+		else:
+			_conv_skip_lbl.text = "ЗАГРУЗИТЬ"
 
-	# Production progress card
-	var pcard := PanelContainer.new()
-	pcard.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.11, 0.14, 0.13, 0.85), Color(0.26, 0.42, 0.40, 0.75), 1, 2))
-	_split_body.add_child(pcard)
-	var pvb := VBoxContainer.new()
-	pvb.add_theme_constant_override("separation", 6)
-	pcard.add_child(pvb)
-	_bench_status_lbl = Label.new()
-	_bench_status_lbl.add_theme_font_size_override("font_size", 15)
-	_bench_status_lbl.add_theme_color_override("font_color", Color(0.62, 0.96, 0.78))
-	pvb.add_child(_bench_status_lbl)
-	var pbg := ColorRect.new()
-	pbg.custom_minimum_size = Vector2(0, 10)
-	pbg.color = Color(0.07, 0.09, 0.08, 0.95)
-	pvb.add_child(pbg)
-	_bench_prog_fill = ColorRect.new()
-	_bench_prog_fill.anchor_left = 0.0; _bench_prog_fill.anchor_top = 0.0; _bench_prog_fill.anchor_bottom = 1.0
-	_bench_prog_fill.anchor_right = 0.0
-	_bench_prog_fill.color = Color(0.24, 0.86, 0.76, 1.0)
-	pbg.add_child(_bench_prog_fill)
-
-	# Authentic LDoE Fuel Slot bar for Campfire & Smeltery!
-	if needs_fuel:
-		var frow := HBoxContainer.new()
-		frow.add_theme_constant_override("separation", 6)
-		pvb.add_child(frow)
-		for fo_v in FUEL_OPTIONS:
-			var fo := fo_v as Dictionary
-			var fid := str(fo["id"])
-			var fsec := float(fo["sec"])
-			var fhave := _active_inv.count_item(fid)
-			var fb := Button.new()
-			fb.text = "%s [%d]" % [str(fo["label"]), fhave]
-			fb.disabled = fhave <= 0
-			fb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			fb.custom_minimum_size = Vector2(0, 34)
-			fb.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.46, 0.24, 0.10, 0.95), Color(0.95, 0.62, 0.22), 1, 3))
-			fb.add_theme_stylebox_override("disabled", UiSpriteHelper.make_panel_style(Color(0.18, 0.18, 0.18, 0.7), Color(0.3, 0.3, 0.3, 0.5), 1, 3))
-			fb.add_theme_font_size_override("font_size", 12)
-			fb.pressed.connect(func() -> void:
-				if _active_inv.count_item(fid) <= 0:
-					return
-				_active_inv.remove_item(fid, 1)
-				var cur_wb: Dictionary = (WorldState.home_workbenches.get(_active_bench, {}) as Dictionary).duplicate(true)
-				cur_wb["needs_fuel"] = true
-				cur_wb["fuel_sec"] = float(cur_wb.get("fuel_sec", 0.0)) + fsec
-				WorldState.home_workbenches[_active_bench] = cur_wb
-				EventBus.toast_requested.emit("Добавлено топливо (+%.0f с)" % fsec)
-				_rebuild_workbench_ui()
-			)
-			frow.add_child(fb)
-
-	if r_cnt > 0 and not out_id.is_empty():
-		var take_b := Button.new()
-		take_b.text = "◄  ЗАБРАТЬ ГОТОВОЕ: %d × %s" % [r_cnt, str(ConfigDB.get_item(out_id).get("name", out_id))]
-		take_b.custom_minimum_size = Vector2(0, 50)
-		take_b.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.10, 0.44, 0.40, 0.96), Color(0.28, 0.90, 0.82, 1.0), 2, 2))
-		take_b.add_theme_font_size_override("font_size", 16)
-		if UiSpriteHelper.font_bold() != null:
-			take_b.add_theme_font_override("font", UiSpriteHelper.font_bold())
-		take_b.pressed.connect(func() -> void:
-			var added := _active_inv.add_item(out_id, r_cnt)
-			wb["ready"] = maxi(0, r_cnt - added)
-			WorldState.home_workbenches[_active_bench] = wb
-			if added > 0:
-				EventBus.toast_requested.emit("Получено %d × %s" % [added, str(ConfigDB.get_item(out_id).get("name", out_id))])
-			else:
-				EventBus.toast_requested.emit("Инвентарь полон! Освободите место, чтобы забрать предметы.")
-			_rebuild_workbench_ui()
-		)
-		_split_body.add_child(take_b)
-
-	for r_v in (cfg["recipes"] as Array):
-		var r := r_v as Dictionary
-		var in_id := str(r["in_id"])
-		var in_cnt := int(r["in_cnt"])
-		var o_id := str(r["out_id"])
-		var o_cnt := int(r["out_cnt"])
-		var dur := float(r["dur"])
-		var have := _active_inv.count_item(in_id)
-		var card := _make_recipe_card(
-			in_id, in_cnt, o_id, o_cnt,
-			"%s → %s" % [str(ConfigDB.get_item(in_id).get("name", in_id)), str(ConfigDB.get_item(o_id).get("name", o_id))],
-			"Время: %.0f с  |  В наличии: %d / %d" % [dur, have, in_cnt],
-			"ЗАПУСТИТЬ",
-			have >= in_cnt,
-			func() -> void:
-				if _active_inv.count_item(in_id) < in_cnt:
-					EventBus.toast_requested.emit("Недостаточно ресурсов!")
-					return
-				_active_inv.remove_item(in_id, in_cnt)
-				var cur: Dictionary = (WorldState.home_workbenches.get(_active_bench, {}) as Dictionary).duplicate(true)
-				cur["out_id"] = o_id
-				cur["out_per"] = o_cnt
-				cur["dur"] = dur
-				cur["needs_fuel"] = needs_fuel
-				if needs_fuel and float(cur.get("fuel_sec", 0.0)) <= 0.0:
-					# Auto-load 1 wood log as starter fuel if player has wood_log!
-					if _active_inv.count_item("wood_log") > 0:
+	# Populate Recipes popup list
+	if _conv_recipes_box != null:
+		for ch in _conv_recipes_box.get_children():
+			ch.queue_free()
+		for r_v in (cfg["recipes"] as Array):
+			var r := r_v as Dictionary
+			var r_in := str(r["in_id"])
+			var r_in_c := int(r["in_cnt"])
+			var r_out := str(r["out_id"])
+			var r_out_c := int(r["out_cnt"])
+			var dur := float(r["dur"])
+			var have := _active_inv.count_item(r_in)
+			var card := _make_recipe_card(
+				r_in, r_in_c, r_out, r_out_c,
+				"%s → %s" % [str(ConfigDB.get_item(r_in).get("name", r_in)), str(ConfigDB.get_item(r_out).get("name", r_out))],
+				"Время: %.0f с  |  Есть: %d / %d" % [dur, have, r_in_c],
+				"В РАБОТУ",
+				have >= r_in_c,
+				func() -> void:
+					if _active_inv.count_item(r_in) < r_in_c:
+						return
+					_active_inv.remove_item(r_in, r_in_c)
+					var cur: Dictionary = (WorldState.home_workbenches.get(_active_bench, {}) as Dictionary).duplicate(true)
+					cur["in_id"] = r_in
+					cur["out_id"] = r_out
+					cur["out_per"] = r_out_c
+					cur["dur"] = dur
+					cur["needs_fuel"] = needs_fuel
+					if needs_fuel and float(cur.get("fuel_sec", 0.0)) <= 0.0 and _active_inv.count_item("wood_log") > 0:
 						_active_inv.remove_item("wood_log", 1)
 						cur["fuel_sec"] = 20.0
-				cur["queued"] = int(cur.get("queued", 0)) + 1
-				WorldState.home_workbenches[_active_bench] = cur
-				if needs_fuel and float(cur.get("fuel_sec", 0.0)) <= 0.0:
-					EventBus.toast_requested.emit("В очереди — добавьте топливо (брёвна/уголь), чтобы запустить огонь!")
-				else:
-					EventBus.toast_requested.emit("Запущено производство на верстаке!")
-				_rebuild_workbench_ui()
-		)
-		_split_body.add_child(card)
+					cur["queued"] = int(cur.get("queued", 0)) + 1
+					WorldState.home_workbenches[_active_bench] = cur
+					if _conv_recipes_popup != null:
+						_conv_recipes_popup.visible = false
+					_rebuild_workbench_ui()
+			)
+			_conv_recipes_box.add_child(card)
+	_update_conv_progress()
+
+
+func _update_conv_progress() -> void:
+	if _active_bench.is_empty() or _conv_prog_bar == null:
+		return
+	var wb: Dictionary = WorldState.home_workbenches.get(_active_bench, {}) as Dictionary
+	var q_cnt := int(wb.get("queued", 0))
+	var r_cnt := int(wb.get("ready", 0))
+	var nf := bool(wb.get("needs_fuel", false))
+	var fsec := float(wb.get("fuel_sec", 0.0))
+	if q_cnt > 0 and nf and fsec <= 0.0:
+		if _conv_prog_fill != null: _conv_prog_fill.anchor_right = 0.0
+		if _conv_prog_lbl != null: _conv_prog_lbl.text = "Нет топлива!"
+	elif q_cnt > 0:
+		var dur := maxf(1.0, float(wb.get("dur", 6.0)))
+		var prog := clampf(float(wb.get("progress", 0.0)), 0.0, dur)
+		if _conv_prog_fill != null: _conv_prog_fill.anchor_right = clampf(prog / dur, 0.0, 1.0)
+		if _conv_prog_lbl != null: _conv_prog_lbl.text = "%.0f с" % maxf(0.0, dur - prog)
+	elif r_cnt > 0:
+		if _conv_prog_fill != null: _conv_prog_fill.anchor_right = 1.0
+		if _conv_prog_lbl != null: _conv_prog_lbl.text = "Готово: %d" % r_cnt
+	else:
+		if _conv_prog_fill != null: _conv_prog_fill.anchor_right = 0.0
+		if _conv_prog_lbl != null: _conv_prog_lbl.text = "Пусто"
 
 
 func _process(_delta: float) -> void:
-	if _split_root != null and _split_root.visible and not _active_bench.is_empty() and _bench_status_lbl != null:
-		var wb: Dictionary = WorldState.home_workbenches.get(_active_bench, {}) as Dictionary
-		var q_cnt := int(wb.get("queued", 0))
-		var r_cnt := int(wb.get("ready", 0))
-		var nf := bool(wb.get("needs_fuel", false))
-		var fsec := float(wb.get("fuel_sec", 0.0))
-		if q_cnt > 0 and nf and fsec <= 0.0:
-			_bench_status_lbl.text = "Нет топлива! Добавьте брёвна, доски или уголь (очередь: %d)" % q_cnt
-			if _bench_prog_fill != null:
-				_bench_prog_fill.anchor_right = 0.0
-		elif q_cnt > 0:
-			var dur := maxf(1.0, float(wb.get("dur", 6.0)))
-			var prog := clampf(float(wb.get("progress", 0.0)), 0.0, dur)
-			var rem := maxf(0.0, dur - prog)
-			_bench_status_lbl.text = ("В работе... %.1f с  |  Топливо: %.0f с  (очередь: %d)" % [rem, fsec, q_cnt]) if nf else ("В работе... осталось %.1f с (в очереди: %d, готово: %d)" % [rem, q_cnt, r_cnt])
-			if _bench_prog_fill != null:
-				_bench_prog_fill.anchor_right = clampf(prog / dur, 0.0, 1.0)
-		else:
-			_bench_status_lbl.text = ("Очередь пуста (готово: %d  |  Топливо: %.0f с)" % [r_cnt, fsec]) if nf else ("Очередь пуста (готово к выдаче: %d)" % r_cnt)
-			if _bench_prog_fill != null:
-				_bench_prog_fill.anchor_right = 0.0
-		if r_cnt > 0 and _split_body.get_child_count() <= (BENCH_CATALOG.get(_active_bench, BENCH_CATALOG["wood_workbench"])["recipes"] as Array).size() + 1:
-			_rebuild_workbench_ui()
+	if _conv_root != null and _conv_root.visible and not _active_bench.is_empty():
+		_update_conv_progress()
 
 
 func close_utility() -> void:
 	_active_bench = ""
-	if _split_root != null:
-		_split_root.visible = false
-	if _trader_root != null:
-		_trader_root.visible = false
+	if _split_root != null: _split_root.visible = false
+	if _conv_root != null: _conv_root.visible = false
+	if _chop_root != null: _chop_root.visible = false
+	if _radio_root != null: _radio_root.visible = false
+	if _shower_root != null: _shower_root.visible = false
+	if _trader_root != null: _trader_root.visible = false
 	InputHub.set_gameplay_blocked(false)
 
 
@@ -928,7 +1410,230 @@ func _populate_inv_grid(grid: GridContainer, inv: InventoryComp) -> void:
 	for ch in grid.get_children():
 		ch.queue_free()
 	for i in range(inv.get_capacity()):
-		grid.add_child(UiSpriteHelper.make_item_slot_visual(inv.get_slot(i), Vector2(68, 68), false))
+		var cell := BenchDragSlotControl.new()
+		cell.setup(i, inv.get_slot(i), self)
+		grid.add_child(cell)
+
+
+func on_bench_item_dropped(inv_idx: int, target_kind: String) -> void:
+	if _active_inv == null:
+		return
+	var slot := _active_inv.get_slot(inv_idx)
+	if InventoryComp.is_slot_empty(slot):
+		return
+	var iid := str(slot["item_id"])
+	if target_kind == "chopper_fuel":
+		if iid == "gasoline":
+			WorldState.refuel_chopper(_active_inv)
+			_refresh_apk_chopper_ui()
+		else:
+			EventBus.toast_requested.emit("Перетащите канистру бензина для заправки чоппера!")
+		return
+	if _active_bench.is_empty():
+		return
+	var cfg: Dictionary = BENCH_CATALOG.get(_active_bench, BENCH_CATALOG["wood_workbench"])
+	var needs_fuel := bool(cfg.get("needs_fuel", false))
+	if target_kind == "fuel":
+		if not needs_fuel:
+			EventBus.toast_requested.emit("Этому станку не требуется топливо.")
+			return
+		for fo_v in FUEL_OPTIONS:
+			var fo := fo_v as Dictionary
+			if str(fo["id"]) == iid:
+				var cnt := int(slot.get("count", 1))
+				var use_n := mini(cnt, 5)
+				_active_inv.remove_item(iid, use_n)
+				var cur_wb: Dictionary = (WorldState.home_workbenches.get(_active_bench, {}) as Dictionary).duplicate(true)
+				cur_wb["needs_fuel"] = true
+				cur_wb["fuel_sec"] = float(cur_wb.get("fuel_sec", 0.0)) + float(fo["sec"]) * float(use_n)
+				WorldState.home_workbenches[_active_bench] = cur_wb
+				AudioHub.play_sfx("sounds_other_wood_drop", -4.0)
+				EventBus.toast_requested.emit("Загружено топливо: %d × %s" % [use_n, str(ConfigDB.get_item(iid).get("name", iid))])
+				_rebuild_workbench_ui()
+				return
+		EventBus.toast_requested.emit("Этот предмет нельзя использовать как топливо!")
+		return
+	# target_kind == "input": match recipe by dragged item_id and queue as many batches as available (up to 5)!
+	for r_v in (cfg["recipes"] as Array):
+		var r := r_v as Dictionary
+		if str(r["in_id"]) == iid:
+			var in_cnt := int(r["in_cnt"])
+			var have := _active_inv.count_item(iid)
+			if have < in_cnt:
+				EventBus.toast_requested.emit("Нужно минимум %d × %s!" % [in_cnt, str(ConfigDB.get_item(iid).get("name", iid))])
+				return
+			var batches := mini(5, int(have / in_cnt))
+			_active_inv.remove_item(iid, batches * in_cnt)
+			var cur: Dictionary = (WorldState.home_workbenches.get(_active_bench, {}) as Dictionary).duplicate(true)
+			cur["in_id"] = iid
+			cur["out_id"] = str(r["out_id"])
+			cur["out_per"] = int(r["out_cnt"])
+			cur["dur"] = float(r["dur"])
+			cur["needs_fuel"] = needs_fuel
+			if needs_fuel and float(cur.get("fuel_sec", 0.0)) <= 0.0 and _active_inv.count_item("wood_log") > 0:
+				_active_inv.remove_item("wood_log", 1)
+				cur["fuel_sec"] = 20.0
+			cur["queued"] = int(cur.get("queued", 0)) + batches
+			WorldState.home_workbenches[_active_bench] = cur
+			EventBus.toast_requested.emit("Загружено в станок: %d × %s" % [batches * in_cnt, str(ConfigDB.get_item(iid).get("name", iid))])
+			_rebuild_workbench_ui()
+			return
+	EventBus.toast_requested.emit("Этот предмет не подходит для данного станка!")
+
+
+func open_police_terminal(inv: InventoryComp) -> void:
+	close_utility()
+	_active_bench = ""
+	_active_inv = inv
+	_split_title.text = "ПОЛИЦЕЙСКИЙ УЧАСТОК — ТЕРМИНАЛ КАРТ"
+	_rebuild_police_ui(inv)
+	_split_root.visible = true
+	InputHub.set_gameplay_blocked(true)
+
+
+func _rebuild_police_ui(inv: InventoryComp) -> void:
+	_populate_inv_grid(_split_inv_grid, inv)
+	for ch in _split_body.get_children():
+		ch.queue_free()
+	_split_sub.text = "Рекорд волн Арены: %d  |  Обменивайте карты ПУ на снаряжение или повышайте ранг" % WorldState.police_wave_best
+	for pair in [
+		{"in_id": "police_badge_brown", "in_cnt": 1, "table": "police_chest_brown", "icon": "crowbar", "title": "Коричневый ящик ПУ (1 карта)"},
+		{"in_id": "police_badge_green", "in_cnt": 1, "table": "police_chest_green", "icon": "glock", "title": "Зелёный ящик ПУ (1 карта)"},
+		{"in_id": "police_badge_blue",  "in_cnt": 1, "table": "police_chest_blue",  "icon": "ak47", "title": "Синий элитный ящик ПУ (1 карта)"},
+	]:
+		var bid := str(pair["in_id"])
+		var have := inv.count_item(bid)
+		var tbl := str(pair["table"])
+		var card := _make_recipe_card(
+			bid, 1, str(pair["icon"]), 1,
+			str(pair["title"]),
+			"В наличии: %d карт" % have,
+			"ОТКРЫТЬ",
+			have >= 1,
+			func() -> void:
+				if inv.count_item(bid) <= 0: return
+				inv.remove_item(bid, 1)
+				var rolled := ConfigDB.roll_loot(tbl)
+				var got := 0
+				for it in rolled:
+					got += inv.add_item(str(it["item_id"]), int(it["count"]))
+				AudioHub.play_sfx("sounds_loot_metal_open", -2.0)
+				EventBus.toast_requested.emit("Ящик ПУ открыт! Получено предметов: %d" % got)
+				_rebuild_police_ui(inv)
+		)
+		_split_body.add_child(card)
+	for up in [
+		{"from": "police_badge_brown", "to": "police_badge_green", "title": "Обмен 10 Коричневых → 1 Зелёная"},
+		{"from": "police_badge_green", "to": "police_badge_blue",  "title": "Обмен 10 Зелёных → 1 Синяя"},
+	]:
+		var fid := str(up["from"])
+		var tid := str(up["to"])
+		var fhave := inv.count_item(fid)
+		var ucard := _make_recipe_card(
+			fid, 10, tid, 1,
+			str(up["title"]),
+			"В наличии: %d / 10" % fhave,
+			"ОБМЕН",
+			fhave >= 10,
+			func() -> void:
+				if inv.count_item(fid) < 10: return
+				inv.remove_item(fid, 10)
+				inv.add_item(tid, 1)
+				AudioHub.play_sfx("sounds_character_craft_success", -2.0)
+				EventBus.toast_requested.emit("Карта ПУ повышена!")
+				_rebuild_police_ui(inv)
+		)
+		_split_body.add_child(ucard)
+
+
+class ApkCellDropOverlay extends Control:
+	var _target_kind: String = "input"
+	var _owner_v: DeathAndUtilityViews = null
+	var _on_click: Callable = Callable()
+
+	func setup(kind: String, owner_v: DeathAndUtilityViews, on_click: Callable = Callable()) -> void:
+		_target_kind = kind; _owner_v = owner_v; _on_click = on_click
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		mouse_filter = Control.MOUSE_FILTER_STOP
+
+	func _gui_input(event: InputEvent) -> void:
+		if event is InputEventMouseButton:
+			var mb := event as InputEventMouseButton
+			if mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed and _on_click.is_valid():
+				_on_click.call()
+
+	func _can_drop_data(_at_pos: Vector2, data: Variant) -> bool:
+		return data is Dictionary and data.has("bench_inv_idx")
+
+	func _drop_data(_at_pos: Vector2, data: Variant) -> void:
+		if _owner_v != null:
+			_owner_v.on_bench_item_dropped(int((data as Dictionary).get("bench_inv_idx", -1)), _target_kind)
+
+
+class BenchDragSlotControl extends Control:
+	var _idx: int = -1
+	var _data: Dictionary = {}
+	var _owner_v: DeathAndUtilityViews = null
+
+	func setup(idx: int, data: Dictionary, owner_v: DeathAndUtilityViews) -> void:
+		_idx = idx; _data = data; _owner_v = owner_v
+		mouse_filter = Control.MOUSE_FILTER_STOP
+		custom_minimum_size = Vector2(68, 68)
+		var vis := UiSpriteHelper.make_item_slot_visual(data, Vector2(68, 68), false)
+		vis.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(vis)
+
+	func _get_drag_data(_at_pos: Vector2) -> Variant:
+		if InventoryComp.is_slot_empty(_data):
+			return null
+		var prev := UiSpriteHelper.make_item_slot_visual(_data, Vector2(58, 58), true)
+		prev.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		set_drag_preview(prev)
+		return {"bench_inv_idx": _idx, "item_id": str(_data.get("item_id", ""))}
+
+	func _can_drop_data(_at_pos: Vector2, data: Variant) -> bool:
+		return data is Dictionary and data.has("bench_inv_idx")
+
+	func _drop_data(_at_pos: Vector2, data: Variant) -> void:
+		var src_idx := int((data as Dictionary).get("bench_inv_idx", -1))
+		if src_idx >= 0 and src_idx != _idx and _owner_v != null and _owner_v._active_inv != null:
+			_owner_v._active_inv.move_or_merge(src_idx, _idx)
+			if _owner_v._conv_root != null and _owner_v._conv_root.visible:
+				_owner_v._populate_inv_grid(_owner_v._conv_inv_grid, _owner_v._active_inv)
+			elif _owner_v._chop_root != null and _owner_v._chop_root.visible:
+				_owner_v._populate_inv_grid(_owner_v._chop_inv_grid, _owner_v._active_inv)
+			elif _owner_v._trader_root != null and _owner_v._trader_root.visible:
+				_owner_v._populate_inv_grid(_owner_v._trader_inv_grid, _owner_v._active_inv)
+			else:
+				_owner_v._populate_inv_grid(_owner_v._split_inv_grid, _owner_v._active_inv)
+
+
+class BenchDropTargetControl extends PanelContainer:
+	var _target_kind: String = "input"
+	var _owner_v: DeathAndUtilityViews = null
+
+	func setup(kind: String, label_txt: String, owner_v: DeathAndUtilityViews) -> void:
+		_target_kind = kind; _owner_v = owner_v
+		mouse_filter = Control.MOUSE_FILTER_STOP
+		size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		custom_minimum_size = Vector2(0, 56)
+		var border := Color(0.95, 0.62, 0.22, 0.90) if kind == "fuel" else Color(0.28, 0.86, 0.78, 0.90)
+		add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.10, 0.14, 0.13, 0.92), border, 2, 4))
+		var lbl := Label.new()
+		lbl.text = "⬇  " + label_txt
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		lbl.add_theme_font_size_override("font_size", 14)
+		lbl.add_theme_color_override("font_color", Color(0.96, 0.90, 0.78) if kind == "fuel" else Color(0.82, 0.98, 0.92))
+		lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(lbl)
+
+	func _can_drop_data(_at_pos: Vector2, data: Variant) -> bool:
+		return data is Dictionary and data.has("bench_inv_idx")
+
+	func _drop_data(_at_pos: Vector2, data: Variant) -> void:
+		if _owner_v != null:
+			_owner_v.on_bench_item_dropped(int((data as Dictionary).get("bench_inv_idx", -1)), _target_kind)
 
 
 func _make_clickable_slot(slot: Dictionary, selected: bool, cb: Callable) -> Button:

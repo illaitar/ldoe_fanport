@@ -262,36 +262,129 @@ func _refresh() -> void:
 	var cap := player.inventory.get_capacity()
 	for i in range(10):
 		var slot := player.inventory.get_slot(i)
-		var idx := i
-		_pockets_grid.add_child(_wrap_cell(slot, idx == _selected_inv_idx, func() -> void: _on_inv_cell_clicked(idx)))
+		var cell := LootDragSlotControl.new()
+		cell.setup("inv", i, slot, i == _selected_inv_idx, false, self)
+		_pockets_grid.add_child(cell)
 	for i in range(10, maxi(25, cap)):
 		var locked := i >= cap
 		var slot := {} if locked else player.inventory.get_slot(i)
-		var idx := i
-		_bag_grid.add_child(_wrap_cell(slot, (not locked) and idx == _selected_inv_idx, func() -> void:
-			if not locked:
-				_on_inv_cell_clicked(idx)
-		, locked))
+		var cell := LootDragSlotControl.new()
+		cell.setup("inv", i, slot, (not locked) and i == _selected_inv_idx, locked, self)
+		_bag_grid.add_child(cell)
 
 	var items: Array[Dictionary] = _target_obj.call("get_loot_items")
 	var slots_n := maxi(25, items.size())
 	for j in range(slots_n):
 		var slot := items[j] if j < items.size() else {}
-		var idx := j
-		_loot_grid.add_child(_wrap_cell(slot, false, func() -> void: _take_from_loot(idx)))
+		var cell := LootDragSlotControl.new()
+		cell.setup("loot", j, slot, false, false, self)
+		_loot_grid.add_child(cell)
 
 
-func _wrap_cell(slot: Dictionary, selected: bool, cb: Callable, locked: bool = false) -> Button:
-	var b := Button.new()
-	b.flat = true
-	b.custom_minimum_size = Vector2(74, 74)
-	var vis := UiSpriteHelper.make_item_slot_visual(slot, Vector2(74, 74), selected)
-	vis.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if locked:
-		vis.modulate = Color(0.55, 0.58, 0.54, 0.50)
-	b.add_child(vis)
-	b.pressed.connect(cb)
-	return b
+func on_loot_slot_clicked(kind: String, idx: int, double_click: bool) -> void:
+	if kind == "inv":
+		if double_click:
+			_deposit_from_inv(idx)
+			_selected_inv_idx = -1
+		else:
+			_on_inv_cell_clicked(idx)
+	elif kind == "loot":
+		_take_from_loot(idx)
+
+
+func on_loot_slot_dropped(src: Dictionary, dst_kind: String, dst_idx: int) -> void:
+	if player == null or not is_instance_valid(_target_obj):
+		return
+	var skind := str(src.get("kind", ""))
+	var sidx := int(src.get("idx", -1))
+	if skind == dst_kind and sidx == dst_idx:
+		return
+	if skind == "inv" and dst_kind == "inv":
+		player.inventory.move_or_merge(sidx, dst_idx)
+		_selected_inv_idx = dst_idx
+		_refresh()
+	elif skind == "inv" and dst_kind == "loot":
+		_deposit_from_inv(sidx)
+		_selected_inv_idx = -1
+	elif skind == "loot" and dst_kind == "inv":
+		var items: Array[Dictionary] = _target_obj.call("get_loot_items")
+		if sidx < 0 or sidx >= items.size() or InventoryComp.is_slot_empty(items[sidx]):
+			return
+		var it := items[sidx]
+		var dst_slot := player.inventory.get_slot(dst_idx)
+		if InventoryComp.is_slot_empty(dst_slot):
+			player.inventory.set_slot(dst_idx, it.duplicate(true))
+			items.remove_at(sidx)
+			_target_obj.call("set_loot_items", items)
+			_refresh()
+		else:
+			_take_from_loot(sidx)
+	elif skind == "loot" and dst_kind == "loot":
+		var items: Array[Dictionary] = _target_obj.call("get_loot_items")
+		if sidx < 0 or sidx >= items.size():
+			return
+		if dst_idx >= 0 and dst_idx < items.size():
+			var tmp := items[sidx]
+			items[sidx] = items[dst_idx]
+			items[dst_idx] = tmp
+			_target_obj.call("set_loot_items", items)
+			_refresh()
+
+
+class LootDragSlotControl extends Control:
+	var _kind: String = "inv"
+	var _idx: int = -1
+	var _data: Dictionary = {}
+	var _locked: bool = false
+	var _owner_view: LootDialogView = null
+	var _press_pos: Vector2 = Vector2.ZERO
+	var _is_pressed: bool = false
+	var _drag_started: bool = false
+
+	func setup(kind: String, idx: int, data: Dictionary, selected: bool, locked: bool, owner_v: LootDialogView) -> void:
+		_kind = kind; _idx = idx; _data = data; _locked = locked; _owner_view = owner_v
+		mouse_filter = Control.MOUSE_FILTER_STOP
+		custom_minimum_size = Vector2(74, 74)
+		var vis := UiSpriteHelper.make_item_slot_visual(data, Vector2(74, 74), selected)
+		vis.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if locked:
+			vis.modulate = Color(0.55, 0.58, 0.54, 0.50)
+		add_child(vis)
+
+	func _gui_input(ev: InputEvent) -> void:
+		if _locked:
+			return
+		if ev is InputEventMouseButton and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			var mb := ev as InputEventMouseButton
+			if mb.pressed:
+				_press_pos = mb.position
+				_is_pressed = true
+				_drag_started = false
+				if mb.double_click:
+					_is_pressed = false
+					_owner_view.on_loot_slot_clicked(_kind, _idx, true)
+			else:
+				var was_click := _is_pressed and not _drag_started and _press_pos.distance_to(mb.position) < 10.0
+				_is_pressed = false
+				_drag_started = false
+				if was_click:
+					_owner_view.on_loot_slot_clicked(_kind, _idx, false)
+
+	func _get_drag_data(_at_pos: Vector2) -> Variant:
+		if _locked or InventoryComp.is_slot_empty(_data):
+			return null
+		_drag_started = true
+		_is_pressed = false
+		var prev := UiSpriteHelper.make_item_slot_visual(_data, Vector2(60, 60), true)
+		prev.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		set_drag_preview(prev)
+		return {"kind": _kind, "idx": _idx}
+
+	func _can_drop_data(_at_pos: Vector2, data: Variant) -> bool:
+		return not _locked and data is Dictionary and data.has("kind")
+
+	func _drop_data(_at_pos: Vector2, data: Variant) -> void:
+		_owner_view.on_loot_slot_dropped(data as Dictionary, _kind, _idx)
 
 
 func _on_inv_cell_clicked(idx: int) -> void:

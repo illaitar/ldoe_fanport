@@ -45,9 +45,35 @@ func setup(kind: String, vfx: VfxPool) -> void:
 		"wood":
 			full_pref = "wood_pickup"
 			required_tool = ""; yield_item = "wood_log"; hits_left = 1; yield_per_hit = 1; swing_time = 0.45; disp = "Бревно"; col_r = 0.0
+		"mushroom":
+			full_pref = ""
+			required_tool = ""; yield_item = "food_mushroom_normal"; hits_left = 1; yield_per_hit = 2; swing_time = 0.55; disp = "Грибы"; col_r = 0.0
 
-	_visual_full = RigBuilder.build_prefab(full_pref, col_r > 0.0)
-	add_child(_visual_full)
+	if kind == "mushroom":
+		_visual_full = Node3D.new()
+		_visual_full.name = "MushroomPatch"
+		var m_mesh := AssetRegistry.get_mesh("Mushroom_Body_Decor_01")
+		var m_mat := MaterialFactory.make_prop_material("mushroom0")
+		for mi_i in range(3):
+			var mi := MeshInstance3D.new()
+			if m_mesh != null:
+				mi.mesh = m_mesh
+				for si in range(m_mesh.get_surface_count()):
+					mi.set_surface_override_material(si, m_mat)
+				mi.scale = Vector3.ONE * (0.42 + float(mi_i) * 0.08)
+			else:
+				var cap := CylinderMesh.new()
+				cap.top_radius = 0.14; cap.bottom_radius = 0.05; cap.height = 0.18
+				mi.mesh = cap
+				mi.material_override = m_mat
+			var ang := float(mi_i) * TAU / 3.0
+			mi.position = Vector3(cos(ang) * 0.22, 0.0, sin(ang) * 0.22)
+			mi.rotation.y = ang
+			_visual_full.add_child(mi)
+		add_child(_visual_full)
+	else:
+		_visual_full = RigBuilder.build_prefab(full_pref, col_r > 0.0)
+		add_child(_visual_full)
 	if not empty_pref.is_empty():
 		_visual_empty = RigBuilder.build_prefab(empty_pref, false)
 		_visual_empty.visible = false
@@ -94,6 +120,7 @@ func apply_hit(player: PlayerController) -> bool:
 		var def := ConfigDB.get_item(yield_item)
 		EventBus.floating_delta_requested.emit("+%d %s" % [added, str(def.get("name", yield_item))], false)
 		WorldState.add_xp(10)
+		WorldState.notify_progression_event("harvest", yield_item, added)
 	if _vfx != null:
 		var col := Color(0.55, 0.38, 0.22) if resource_kind == "tree" else Color(0.65, 0.65, 0.62)
 		_vfx.spawn_debris(global_position, col)

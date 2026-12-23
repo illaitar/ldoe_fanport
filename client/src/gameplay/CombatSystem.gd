@@ -34,6 +34,8 @@ static func resolve_player_attack(
 ) -> Dictionary:
 	var is_firearm := bool(weapon_def.get("is_firearm", weapon_def.get("is_ranged", weapon_def.get("ranged", false))))
 	var base_dmg := int(weapon_def.get("damage", 6))
+	if WorldState.dog_kennel != null:
+		base_dmg = int(round(float(base_dmg) * (1.0 + WorldState.dog_kennel.get_damage_bonus())))
 	var armor_pen := float(weapon_def.get("armor_penetration", 0.0))
 	var crit_chance := float(weapon_def.get("crit_chance", 0.05))
 	var crit_mult := float(weapon_def.get("crit_mult", 1.5))
@@ -46,9 +48,12 @@ static func resolve_player_attack(
 	# Firearm path: STRICT wall/door raycast — never shoots through walls!
 	if is_firearm:
 		var noise_r := 11.0 if wid == "glock" else 14.5
-		if bool(weapon_def.get("silenced", false)):
+		var is_silenced := bool(weapon_def.get("silenced", false))
+		if is_silenced:
 			noise_r *= 0.35
 		_alert_enemies_by_noise(player, noise_r, space_state)
+		if WorldState.current_location_id == "raid_base" and WorldState.raid_sys != null:
+			WorldState.raid_sys.on_gunshot_fired(is_silenced)
 		var wrange := float(weapon_def.get("range", 10.0))
 		var fwd := Vector3(sin(player.rotation.y), 0.0, cos(player.rotation.y))
 		var aim_pos := target.global_position if is_instance_valid(target) else (player.global_position + fwd * wrange)
@@ -73,19 +78,16 @@ static func resolve_player_attack(
 				EventBus.floating_delta_requested.emit("ПРОМАХ", false)
 				return {"hit": false, "blocked": false, "damage": 0, "crit": false}
 
-		if vfx != null:
-			var hit_p := Vector3(aim_pos.x, aim_pos.y + 1.05, aim_pos.z) if is_instance_valid(target) else (los["hit_pos"] as Vector3)
-			vfx.spawn_gunshot(muzzle_pos, hit_p, is_instance_valid(target))
-
-		# Authentic LDOE Shotgun 48-degree spread cone (half-angle 24 deg -> cos=0.9135) with crit & armor pen!
+		# Authentic LDOE Shotgun ConeWeaponAttackLocationAction (42-deg buckshot cone, 5 visible pellet tracers, up to 5 targets!)
 		if wid == "shotgun" and player.get_tree() != null:
 			var total_dealt := 0
 			var hits := 0
+			var hit_pts: Array[Vector3] = []
 			var shoot_dir := (aim_pos - player.global_position)
 			shoot_dir.y = 0.0
 			shoot_dir = shoot_dir.normalized() if shoot_dir.length_squared() > 0.01 else fwd
 			for n in player.get_tree().get_nodes_in_group("enemies"):
-				if hits >= 3:
+				if hits >= 5:
 					break
 				if not (n is Node3D) or not n.has_method("is_alive_enemy") or not bool(n.call("is_alive_enemy")):
 					continue
@@ -93,9 +95,9 @@ static func resolve_player_attack(
 				var to_e := en.global_position - player.global_position
 				to_e.y = 0.0
 				var dist_e := to_e.length()
-				if dist_e > wrange + 0.45:
+				if dist_e > wrange + 0.55:
 					continue
-				if dist_e > 0.2 and to_e.normalized().dot(shoot_dir) < 0.9135:
+				if dist_e > 0.25 and to_e.normalized().dot(shoot_dir) < 0.90:
 					continue
 				var elos := has_line_of_sight(space_state, player.global_position, en.global_position)
 				if not bool(elos["clear"]):
@@ -104,9 +106,16 @@ static func resolve_player_attack(
 				var s_raw := int(round(float(base_dmg) * crit_mult)) if s_crit else base_dmg
 				var dmg_e: int = en.call("receive_damage", s_raw, s_crit, player, armor_pen)
 				EventBus.damage_dealt.emit(en, dmg_e, s_crit, en.global_position)
+				hit_pts.append(en.global_position + Vector3(0.0, 1.0, 0.0))
 				total_dealt += dmg_e
 				hits += 1
+			if vfx != null:
+				vfx.spawn_shotgun_blast(muzzle_pos, shoot_dir, wrange, hit_pts)
 			return {"hit": hits > 0, "blocked": false, "damage": total_dealt, "crit": false}
+
+		if vfx != null:
+			var hit_p := Vector3(aim_pos.x, aim_pos.y + 1.05, aim_pos.z) if is_instance_valid(target) else (los["hit_pos"] as Vector3)
+			vfx.spawn_gunshot(muzzle_pos, hit_p, is_instance_valid(target))
 
 		if not is_instance_valid(target) or not target.has_method("receive_damage"):
 			return {"hit": false, "blocked": false, "damage": 0, "crit": false}

@@ -371,7 +371,13 @@ func _build_underground(player: PlayerController, vfx: VfxPool) -> Vector3:
 			if vm != null:
 				var vmi := MeshInstance3D.new()
 				vmi.mesh = vm
-				vmi.position = gv_pos + Vector3(0.0, 0.9, 0.0)
+				vmi.position = gv_pos + Vector3(0.0, 0.72, 0.0)
+				var vmat := StandardMaterial3D.new()
+				vmat.albedo_color = Color(0.66, 0.14, 0.12)
+				vmat.roughness = 0.55
+				vmat.metallic = 0.35
+				for si in range(vm.get_surface_count()):
+					vmi.set_surface_override_material(si, vmat)
 				add_child(vmi)
 			var gv_ic := InteractableComp.new()
 			gv_ic.interact_id = "floor3_gas_valve"
@@ -429,22 +435,40 @@ func _spawn_bunker_chests(spec: Dictionary) -> void:
 		var cd := ch_v as Dictionary
 		var pa: Array = cd.get("pos", [0, 0, 0])
 		var pos := Vector3(float(pa[0]), 0.0, float(pa[2]))
-		# Filter off-map Unity prefab staging chests (e.g. (-90, 91.8) on Floor 3 and (-79, 58.6) on Floor 4)
+		# Filter off-map Unity prefab staging chests (Floor 2 (28,-31), Floor 3 (-90,91.8), Floor 4 (-79,58.6))
 		if pos.x < -64.0 or pos.x > 64.0 or pos.z < -24.0 or pos.z > 74.0:
 			continue
-		# Deduplicate multi-mesh child entries stacked on the same chest
+		# Deduplicate multi-mesh child entries stacked on the same chest (0.75m preserves adjacent lockers!)
 		var p2 := Vector2(pos.x, pos.z)
 		var dup := false
 		for prev in placed:
-			if prev.distance_to(p2) < 1.35:
+			if prev.distance_to(p2) < 0.75:
 				dup = true
 				break
 		if dup:
 			continue
 		placed.append(p2)
+		var cname_raw := str(cd.get("name", "")).to_lower()
+		var disp_nm := "Армейский ящик"
+		var ctable := table
+		if "locker" in cname_raw:
+			disp_nm = "Шкафчик бункера"
+		elif "toolbox" in cname_raw:
+			disp_nm = "Ящик с инструментами"
+			ctable = "yellow_crate" if floor_idx <= 2 else "red_crate"
+		elif "vending" in cname_raw:
+			disp_nm = "Торговый автомат"
+			ctable = "green_crate"
+		elif "bin" in cname_raw or "desk" in cname_raw:
+			disp_nm = "Ящик бункера"
+		elif "chest_small" in cname_raw:
+			disp_nm = "Малый ящик"
+		elif "chest_large" in cname_raw:
+			disp_nm = "Большой ящик"
+			ctable = "red_crate" if floor_idx >= 3 else "yellow_crate"
 		var lc := LootContainer.new()
 		# Mesh is already baked into Combined scene — empty prefab_id creates clean interactable overlay!
-		lc.setup("ch_%d_%d" % [floor_idx, idx], "Шкафчик бункера" if floor_idx == 1 else "Армейский ящик", "", table, floor_idx, 0.95)
+		lc.setup("ch_%d_%d" % [floor_idx, idx], disp_nm, "", ctable, floor_idx, 0.95)
 		lc.position = pos
 		add_child(lc)
 		idx += 1

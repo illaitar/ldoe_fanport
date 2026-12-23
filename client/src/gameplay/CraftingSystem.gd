@@ -63,6 +63,7 @@ static func craft_recipe(recipe: Dictionary, inv: InventoryComp, count: int = 1)
 		WorldState.add_xp(int(recipe.get("xp", 25)))
 	if crafted > 0:
 		AudioHub.play_sfx("sounds_character_craft_success", -3.0)
+		WorldState.notify_progression_event("craft", str(recipe.get("id", out_id)), crafted)
 		var odef := ConfigDB.get_item(out_id)
 		EventBus.floating_delta_requested.emit("+%d %s" % [crafted * out_cnt, str(odef.get("name", out_id))], false)
 	return crafted

@@ -554,9 +554,19 @@ func _refresh_goto_dialog() -> void:
 func _start_travel(run_mode: bool, ride_mode: bool = false) -> void:
 	if map_world == null or _selected_loc.is_empty():
 		return
+	if not EndgameLocationZone.is_location_unlocked(_selected_loc):
+		EventBus.toast_requested.emit("Сначала почините сторожевую вышку этого региона!")
+		return
+	if WorldState.endgame_vehicles != null:
+		var vgate := WorldState.endgame_vehicles.can_travel_to(_selected_loc)
+		if not bool(vgate.get("ok", true)):
+			EventBus.toast_requested.emit(str(vgate.get("reason", "Требуется специальный транспорт!")))
+			return
 	var dist := map_world.get_distance_between(WorldState.last_playable_location_id, _selected_loc)
 	var ok := WorldState.start_travel(_selected_loc, run_mode, dist, ride_mode)
 	if ok:
+		if WorldState.endgame_vehicles != null and _selected_loc in ["swamp_marsh", "ash_grove", "sand_quarry", "dead_island"]:
+			WorldState.endgame_vehicles.consume_travel_fuel(_selected_loc)
 		close_location_dialog()
 		_update_hud_labels()
 
@@ -573,7 +583,13 @@ func _rebuild_pins() -> void:
 		ch.queue_free()
 	_pins.clear()
 	for lid in ConfigDB.locations.keys():
-		var ld := ConfigDB.get_location(str(lid))
+		var lid_s := str(lid)
+		# Subzones accessed from Port (Sewers / Genesis Lab) do not appear as separate overworld pins
+		if lid_s in ["sewers", "genesis_lab"]:
+			continue
+		if lid_s == "raid_base" and (WorldState.raid_sys == null or not WorldState.raid_sys.raid_unlocked):
+			continue
+		var ld := ConfigDB.get_location(lid_s)
 		if bool(ld.get("requires_floppy", false)) and not WorldState.floppy_unlocked:
 			continue
 		var danger := int(ld.get("danger", 0))

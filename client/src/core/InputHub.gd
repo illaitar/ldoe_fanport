@@ -101,5 +101,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			emit_action("active_skill")
 		KEY_P:
 			emit_action("toggle_perks")
+		KEY_J:
+			emit_action("toggle_quests")
+		KEY_U:
+			emit_action("toggle_settlement")
+		KEY_O:
+			emit_action("toggle_dogs")
+		KEY_Y:
+			emit_action("toggle_raiders")
 		KEY_ESCAPE:
 			emit_action("escape")

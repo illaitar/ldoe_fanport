@@ -35,6 +35,12 @@ func build(loc_id: String, player: PlayerController, vfx: VfxPool, p_nav: NavGri
 
 	add_child(BunkerZone._make_wasteland_ground(60.0))
 
+	if loc_id in ["swamp_marsh", "swamp_mire", "ash_grove", "sand_quarry", "dead_island"]:
+		var biome_key := "swamp_marsh" if loc_id == "swamp_mire" else loc_id
+		var bres := EndgameVehiclesSystem.build_endgame_biome(self, biome_key, player, vfx, nav_grid)
+		spawn_pos = bres.get("spawn_pos", Vector3(0.0, 0.0, 17.5)) as Vector3
+		return spawn_pos
+
 	var loc_def := ConfigDB.get_location(loc_id)
 	var danger := int(loc_def.get("danger", 1))
 	var biome := str(loc_def.get("biome", "pine"))
@@ -121,6 +127,7 @@ func _build_resource_biome(biome: String, danger: int, rng: RandomNumberGenerato
 		["rock", rock_cnt, 2.4],
 		["iron", iron_cnt, 2.4],
 		["berry", berry_cnt, 2.0],
+		["mushroom", 4 if biome in ["pine", "oak"] else 2, 1.8],
 		["fiber", fiber_cnt, 1.8],
 		["wood", wood_cnt, 1.8],
 	]:

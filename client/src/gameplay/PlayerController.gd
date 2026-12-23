@@ -38,6 +38,14 @@ var current_enemy_target: Node3D = null
 
 var _attack_cd: float = 0.0
 var _attack_anim_timer: float = 0.0
+var _cast_active: bool = false
+var _cast_elapsed: float = 0.0
+var _cast_damage_time: float = 0.0
+var _cast_recoil_lock: float = 0.0
+var _cast_completed: bool = false
+var _cast_wdef: Dictionary = {}
+var _cast_target: Node3D = null
+var _cast_was_sneaking: bool = false
 var _burst_shots: int = 0
 var _burst_reset_t: float = 0.0
 var _combo_idx: int = 0
@@ -134,8 +142,20 @@ func _physics_process(delta: float) -> void:
 		if _burst_reset_t <= 0.0:
 			_burst_shots = 0
 
+	# Exact decompiled WeaponAttackLocationAction::Update (RVA 0x7F43DC0) + StopCharacterMoveLocationAction:
+	# During attack windup [0, _attackDamageTime] + brief recoil lock, movement is strictly LOCKED while aiming/firing!
+	if _cast_active:
+		_tick_attack_cast(delta)
+
 	var move_in := InputHub.get_move_vector()
-	if move_in.length_squared() > 0.004:
+	if _is_movement_locked_by_attack():
+		velocity = Vector3.ZERO
+		state = State.ATTACK
+	elif move_in.length_squared() > 0.004:
+		if _cast_active and _cast_completed:
+			# Authentic LDoE post-shot stutter-step: once bullet fired & recoil finished, moving cancels tail anim!
+			_cast_active = false
+			_attack_anim_timer = 0.0
 		if is_auto_mode:
 			set_auto_mode(false)
 		_cancel_timed_actions()
@@ -148,13 +168,47 @@ func _physics_process(delta: float) -> void:
 		_tick_search(delta)
 	else:
 		velocity = Vector3.ZERO
-		if _attack_anim_timer <= 0.0:
+		if _attack_anim_timer <= 0.0 and not _cast_active:
 			state = State.IDLE
-		if InputHub.is_attack_held() and _attack_cd <= 0.0:
+		if InputHub.is_attack_held() and _attack_cd <= 0.0 and not _cast_active:
 			perform_attack()
 
 	_scan_sensors()
 	_update_animation()
+
+
+func _is_movement_locked_by_attack() -> bool:
+	if not _cast_active:
+		return false
+	return (not _cast_completed) or (_cast_elapsed < _cast_damage_time + _cast_recoil_lock)
+
+
+func _tick_attack_cast(delta: float) -> void:
+	_cast_elapsed += delta
+	# Keep facing target cleanly during windup (WeaponAttackLocationAction::LookAtTarget RVA 0x7F449F8)
+	if not _cast_completed and is_instance_valid(_cast_target):
+		var d := _cast_target.global_position - global_position
+		d.y = 0.0
+		if d.length_squared() > 0.001:
+			rotation.y = atan2(d.x, d.z)
+	if not _cast_completed and _cast_elapsed >= _cast_damage_time:
+		_cast_completed = true
+		_execute_attack_cast_hit()
+	if _cast_completed and _cast_elapsed >= maxf(_attack_anim_timer, _cast_damage_time + _cast_recoil_lock):
+		_cast_active = false
+
+
+func _execute_attack_cast_hit() -> void:
+	var wdef := _cast_wdef
+	var wrange := float(wdef.get("range", 1.6))
+	var target: Node3D = _cast_target if is_instance_valid(_cast_target) else _find_best_enemy(wrange + 1.2)
+	var muzzle_pos := muzzle_marker.global_position if is_instance_valid(muzzle_marker) else (global_position + Vector3(0.0, 1.22, 0.0) + Vector3(sin(rotation.y), 0.0, cos(rotation.y)) * 0.55)
+	var hit_target: Node3D = target if (is_instance_valid(target) and global_position.distance_to(target.global_position) <= wrange + 0.55) else null
+	_burst_shots += 1
+	_burst_reset_t = 0.42
+	CombatSystem.resolve_player_attack(self, hit_target, wdef, _cast_was_sneaking, equipment, vfx_pool, muzzle_pos, get_world_3d().direct_space_state, _burst_shots, inventory)
+	if is_sneaking:
+		set_sneaking(false)
 
 
 func _move_with_input(stick: Vector2, delta: float) -> void:
@@ -207,7 +261,7 @@ func _move_with_input(stick: Vector2, delta: float) -> void:
 
 
 func perform_attack() -> void:
-	if state == State.DEAD or _attack_cd > 0.0:
+	if state == State.DEAD or _attack_cd > 0.0 or _cast_active:
 		return
 	var db_c := DragBoxCarrier.get_or_attach(self)
 	if db_c != null and not db_c.can_attack():
@@ -226,26 +280,25 @@ func perform_attack() -> void:
 	if is_instance_valid(target):
 		var d := target.global_position - global_position
 		d.y = 0.0
-		if d.length() > wrange + 0.35:
-			# Step toward enemy slightly if just outside melee reach
-			var step_dir := d.normalized()
-			rotation.y = atan2(step_dir.x, step_dir.z)
-		elif d.length_squared() > 0.001:
+		if d.length_squared() > 0.001:
 			rotation.y = atan2(d.x, d.z)
 
 	var atk_spd := EquipmentComp.get_weapon_attack_speed(wdef)
 	_attack_cd = 1.0 / atk_spd
-	_attack_anim_timer = minf(0.48, _attack_cd * 0.9)
+	var style := str(wdef.get("weapon_anim", wdef.get("anim_style", "1h")))
+	var def_dmg_t := 0.24 if style == "shotgun" else (0.05 if style == "rifle" else (0.08 if style == "pistol" else 0.20))
+	var def_rec_t := 0.14 if style == "shotgun" else (0.06 if style == "rifle" else (0.08 if style == "pistol" else 0.12))
+	_cast_damage_time = minf(float(wdef.get("damage_time", def_dmg_t)), _attack_cd * 0.48)
+	_cast_recoil_lock = minf(float(wdef.get("recoil_lock", def_rec_t)), _attack_cd * 0.35)
+	_attack_anim_timer = minf(0.80 if style == "shotgun" else 0.48, _attack_cd * 0.92)
+	_cast_active = true
+	_cast_elapsed = 0.0
+	_cast_completed = false
+	_cast_wdef = wdef
+	_cast_target = target
+	_cast_was_sneaking = is_sneaking
+	velocity = Vector3.ZERO
 	state = State.ATTACK
-
-	var muzzle_pos := muzzle_marker.global_position if is_instance_valid(muzzle_marker) else (global_position + Vector3(0.0, 1.22, 0.0) + Vector3(sin(rotation.y), 0.0, cos(rotation.y)) * 0.55)
-	var hit_target: Node3D = target if (is_instance_valid(target) and global_position.distance_to(target.global_position) <= wrange + 0.45) else null
-	_burst_shots += 1
-	_burst_reset_t = 0.42
-	var res := CombatSystem.resolve_player_attack(self, hit_target, wdef, is_sneaking, equipment, vfx_pool, muzzle_pos, get_world_3d().direct_space_state, _burst_shots, inventory)
-	# Exact DropStealthBySpellCastSystem: swinging/firing immediately cancels stealth!
-	if is_sneaking:
-		set_sneaking(false)
 	_play_attack_anim(wdef)
 
 
@@ -254,7 +307,9 @@ func _play_attack_anim(wdef: Dictionary) -> void:
 		return
 	var style := str(wdef.get("weapon_anim", wdef.get("anim_style", "1h")))
 	var clip := "attack_1h"
-	if style == "pistol":
+	if style == "shotgun":
+		clip = "shotgun_shoot" if anim_player.has_animation("shotgun_shoot") else "rifle_shoot"
+	elif style == "pistol":
 		clip = "pistol_shoot"
 	elif style == "rifle":
 		clip = "rifle_shoot"
@@ -269,13 +324,13 @@ func _play_attack_anim(wdef: Dictionary) -> void:
 	if anim_player.has_animation(clip):
 		_cur_anim = clip
 		anim_player.stop()
-		anim_player.play(clip, 0.05)
+		anim_player.play(clip, 0.04)
 
 
 func _update_animation() -> void:
 	if anim_player == null or state == State.DEAD:
 		return
-	if _attack_anim_timer > 0.0:
+	if _attack_anim_timer > 0.0 or _cast_active:
 		return
 	var wdef := equipment.get_weapon_def()
 	var style := str(wdef.get("weapon_anim", "1h"))
@@ -288,7 +343,7 @@ func _update_animation() -> void:
 	elif state == State.MOVE:
 		if is_sneaking:
 			want = "sneak_walk"
-		elif style == "rifle" and anim_player.has_animation("rifle_run"):
+		elif style in ["rifle", "shotgun"] and anim_player.has_animation("rifle_run"):
 			want = "rifle_run" if is_running_gait else "rifle_walk"
 		elif style == "pistol" and anim_player.has_animation("pistol_run"):
 			want = "pistol_run" if is_running_gait else "pistol_walk"
@@ -297,7 +352,9 @@ func _update_animation() -> void:
 	else:
 		if is_sneaking:
 			want = "sneak_idle"
-		elif style == "rifle" and anim_player.has_animation("rifle_idle"):
+		elif style == "shotgun" and anim_player.has_animation("shotgun_idle"):
+			want = "shotgun_idle"
+		elif style in ["rifle", "shotgun"] and anim_player.has_animation("rifle_idle"):
 			want = "rifle_idle"
 		elif style == "pistol" and anim_player.has_animation("pistol_idle"):
 			want = "pistol_idle"
@@ -433,6 +490,10 @@ func use_quick_slot(slot_name: String) -> void:
 	var heal_amt := int(def.get("heal_amount", def.get("heal", 0)))
 	var food_amt := float(def.get("hunger_restore", def.get("food", 0.0)))
 	var water_amt := float(def.get("thirst_restore", def.get("water", 0.0)))
+	if def.has("rad_cure"):
+		var zm_p := get_parent()
+		if zm_p != null and zm_p.get("active_zone") is BunkerBravoZone:
+			(zm_p.get("active_zone") as BunkerBravoZone).use_antirad_item(self, iid, false)
 	if heal_amt > 0:
 		health.heal(heal_amt)
 		EventBus.floating_delta_requested.emit("+%d HP" % heal_amt, false)

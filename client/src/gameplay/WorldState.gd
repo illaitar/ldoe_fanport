@@ -10,7 +10,7 @@ const GLOBAL_WALK_SPEED: float = 1.55
 const GLOBAL_RUN_SPEED: float = 11.5
 const GLOBAL_RIDE_SPEED: float = 22.0
 const GLOBAL_SEC_PER_ENERGY: float = 0.85
-const PERSISTENT_CORPSE_LOCATIONS := ["home_base", "bunker_alfa", "motel", "police_station", "gas_station", "floppy_forest", "farm"]
+const PERSISTENT_CORPSE_LOCATIONS := ["home_base", "bunker_alfa", "bunker_bravo", "port", "genesis_lab", "watchtower_north", "watchtower_east", "motel", "police_station", "gas_station", "floppy_forest", "farm"]
 const CHOPPER_REQUIRED_PARTS := {"chopper_wheel": 2, "chopper_fork": 1, "chopper_gastank": 1, "engine_parts": 10}
 
 var current_location_id: String = "bunker_alfa"
@@ -24,10 +24,10 @@ var blueprint_points: int = 15
 var unlocked_recipes: Dictionary = {}
 var extra_pocket_unlocked: bool = true
 
-# Chopper motorcycle & world progression state
-var chopper_built: bool = false
-var chopper_parts: Dictionary = {"chopper_wheel": 1, "chopper_fork": 0, "chopper_gastank": 0, "engine_parts": 4}
-var chopper_fuel: float = 50.0
+# Chopper motorcycle & world progression state (pre-assembled & fueled for immediate driving tests!)
+var chopper_built: bool = true
+var chopper_parts: Dictionary = {"chopper_wheel": 2, "chopper_fork": 1, "chopper_gastank": 1, "engine_parts": 10}
+var chopper_fuel: float = 200.0
 var chopper_trunk: Dictionary = {"capacity": 4, "slots": [], "rear_cargo": ""}
 var arrived_by_chopper: bool = false
 var floppy_unlocked: bool = false
@@ -39,6 +39,11 @@ var home_furniture_data: Dictionary = {}
 var weapon_mods: WeaponModSystem = WeaponModSystem.new()
 var perks: PerkAndEffectSystem = PerkAndEffectSystem.new()
 var event_director: GlobalEventDirector = GlobalEventDirector.new()
+var dog_kennel: DogKennelSystem = DogKennelSystem.new()
+var endgame_vehicles: EndgameVehiclesSystem = EndgameVehiclesSystem.new()
+var survivors_path: SurvivorsPathSystem = SurvivorsPathSystem.new()
+var settlement: SettlementSystem = SettlementSystem.new()
+var raid_sys: RaidSystem = RaidSystem.new()
 var day_night_hour: float = 10.5
 
 # Bunker Alfa state
@@ -316,11 +321,14 @@ func _process(delta: float) -> void:
 	_tick_workbenches(delta)
 	if weapon_mods != null:
 		weapon_mods.tick_cooldowns(delta)
+	if dog_kennel != null:
+		dog_kennel.tick(delta)
 	if event_director != null:
 		var ev_res := event_director.tick(now_u, energy, chopper_built)
-		for ev in (ev_res.get("spawned", []) as Array):
-			if ev is Dictionary:
-				EventBus.toast_requested.emit("На карте появилось событие: %s!" % str((ev as Dictionary).get("name", "")))
+		if current_location_id == "global_map":
+			for ev in (ev_res.get("spawned", []) as Array):
+				if ev is Dictionary:
+					EventBus.toast_requested.emit("На карте появилось событие: %s" % str((ev as Dictionary).get("name", "")))
 	last_workbench_unix = now_u
 
 
@@ -360,7 +368,8 @@ func get_xp_for_next_level() -> int:
 func add_xp(amount: int) -> void:
 	if amount <= 0:
 		return
-	player_xp += amount
+	var mult := 1.0 + (dog_kennel.get_xp_bonus() if dog_kennel != null else 0.0)
+	player_xp += int(round(float(amount) * mult))
 	while player_xp >= get_xp_for_next_level():
 		player_xp -= get_xp_for_next_level()
 		player_level += 1
@@ -371,6 +380,13 @@ func add_xp(amount: int) -> void:
 		AudioHub.play_sfx("sounds_character_level_up", -2.0)
 		EventBus.toast_requested.emit("Новый уровень: %d! (+3 очка чертежей, доступен навык!)" % player_level)
 	EventBus.player_xp_changed.emit(player_level, player_xp, get_xp_for_next_level())
+
+
+func notify_progression_event(event_kind: String, target_id: String = "", amount: int = 1) -> void:
+	if survivors_path != null:
+		survivors_path.on_event(event_kind, target_id, amount)
+	if raid_sys != null:
+		raid_sys.on_event(event_kind, target_id, amount)
 
 
 func get_bunker_reset_remaining_str() -> String:
@@ -560,6 +576,18 @@ func serialize() -> Dictionary:
 		"weapon_mods": weapon_mods.to_save_dict() if weapon_mods != null else {},
 		"perks": perks.to_save_dict() if perks != null else {},
 		"global_events": event_director.to_save_dict() if event_director != null else {},
+		"dog_kennel": dog_kennel.to_save_dict() if dog_kennel != null else {},
+		"endgame_vehicles": endgame_vehicles.to_save_dict() if endgame_vehicles != null else {},
+		"survivors_path": survivors_path.to_save_dict() if survivors_path != null else {},
+		"settlement": settlement.to_save_dict() if settlement != null else {},
+		"raid_sys": raid_sys.to_save_dict() if raid_sys != null else {},
+		"endgame_zones": EndgameLocationZone.serialize_state(),
+		"bunker_bravo": {
+			"generator_installed": BunkerBravoZone.bravo_generator_installed,
+			"repaired_terminals": BunkerBravoZone.repaired_terminals.duplicate(true),
+			"active_terminal_buffs": BunkerBravoZone.active_terminal_buffs.duplicate(),
+			"radiation_level": BunkerBravoZone.radiation_level,
+		},
 		"day_night_hour": day_night_hour,
 		"floppy_unlocked": floppy_unlocked,
 		"police_wave_best": police_wave_best,
@@ -622,6 +650,34 @@ func deserialize(d: Dictionary) -> void:
 	var ge_in: Variant = d.get("global_events", null)
 	if ge_in is Dictionary and event_director != null:
 		event_director.from_save_dict(ge_in as Dictionary)
+	var dk_in: Variant = d.get("dog_kennel", null)
+	if dk_in is Dictionary and dog_kennel != null:
+		dog_kennel.from_save_dict(dk_in as Dictionary, true)
+	var ev_in: Variant = d.get("endgame_vehicles", null)
+	if ev_in is Dictionary and endgame_vehicles != null:
+		endgame_vehicles.from_save_dict(ev_in as Dictionary)
+	var sp_in: Variant = d.get("survivors_path", null)
+	if sp_in is Dictionary and survivors_path != null:
+		survivors_path.from_save_dict(sp_in as Dictionary)
+	var st_in: Variant = d.get("settlement", null)
+	if st_in is Dictionary and settlement != null:
+		settlement.from_save_dict(st_in as Dictionary)
+	var rd_in: Variant = d.get("raid_sys", null)
+	if rd_in is Dictionary and raid_sys != null:
+		raid_sys.from_save_dict(rd_in as Dictionary)
+	var ez_in: Variant = d.get("endgame_zones", null)
+	if ez_in is Dictionary:
+		EndgameLocationZone.deserialize_state(ez_in as Dictionary)
+	var bb_in: Variant = d.get("bunker_bravo", null)
+	if bb_in is Dictionary and not (bb_in as Dictionary).is_empty():
+		var bbd := bb_in as Dictionary
+		BunkerBravoZone.bravo_generator_installed = bool(bbd.get("generator_installed", false))
+		if bbd.get("repaired_terminals") is Dictionary:
+			BunkerBravoZone.repaired_terminals = (bbd["repaired_terminals"] as Dictionary).duplicate(true)
+		BunkerBravoZone.active_terminal_buffs.clear()
+		for b_v in (bbd.get("active_terminal_buffs", []) as Array):
+			BunkerBravoZone.active_terminal_buffs.append(str(b_v))
+		BunkerBravoZone.radiation_level = float(bbd.get("radiation_level", 0.0))
 	day_night_hour = float(d.get("day_night_hour", 10.5))
 	floppy_unlocked = bool(d.get("floppy_unlocked", false))
 	police_wave_best = int(d.get("police_wave_best", 0))

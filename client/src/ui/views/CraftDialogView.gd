@@ -150,7 +150,8 @@ func _wire_apk() -> void:
 		vp.offset_left = 0; vp.offset_right = 0; vp.offset_top = 0; vp.offset_bottom = 0
 		var sc := ScrollContainer.new()
 		sc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		sc.offset_left = 8; sc.offset_top = 8; sc.offset_right = -8; sc.offset_bottom = -48
+		sc.offset_left = 8; sc.offset_top = 8; sc.offset_right = -8; sc.offset_bottom = -52
+		sc.clip_contents = true
 		vp.add_child(sc)
 		_recipe_grid = GridContainer.new()
 		_recipe_grid.columns = 5
@@ -158,7 +159,7 @@ func _wire_apk() -> void:
 		_recipe_grid.add_theme_constant_override("v_separation", 8)
 		sc.add_child(_recipe_grid)
 
-		# Category tabs with official APK icons along bottom of RecipesPanel (1-to-1 with screenshot #5!)
+		# Category tabs with official APK icons along bottom of RecipesPanel (clean centered 20x20 icons, zero clipping!)
 		var tabs := HBoxContainer.new()
 		tabs.anchor_left = 0.0; tabs.anchor_right = 1.0; tabs.anchor_top = 1.0; tabs.anchor_bottom = 1.0
 		tabs.offset_left = 8; tabs.offset_right = -8; tabs.offset_top = -44; tabs.offset_bottom = -4
@@ -173,21 +174,26 @@ func _wire_apk() -> void:
 		]:
 			var tb := Button.new()
 			tb.text = ""
+			tb.clip_contents = true
 			tb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			tb.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.18, 0.22, 0.21, 0.92), Color(0.32, 0.42, 0.40, 0.9), 1, 4))
 			var hb := HBoxContainer.new()
 			hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			hb.offset_left = 6; hb.offset_right = -6; hb.offset_top = 2; hb.offset_bottom = -2
 			hb.alignment = BoxContainer.ALIGNMENT_CENTER
 			hb.add_theme_constant_override("separation", 5)
 			hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			tb.add_child(hb)
 			var tic := TextureRect.new()
-			tic.custom_minimum_size = Vector2(18, 18)
+			tic.custom_minimum_size = Vector2(20, 20)
+			tic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			tic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			tic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			UiSpriteHelper.apply_sprite(tic, pair[2])
 			hb.add_child(tic)
 			var tlbl := Label.new()
 			tlbl.text = pair[1]
+			tlbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			tlbl.add_theme_font_size_override("font_size", 12)
 			tlbl.add_theme_color_override("font_color", Color(0.92, 0.95, 0.92))
 			tlbl.mouse_filter = Control.MOUSE_FILTER_IGNORE

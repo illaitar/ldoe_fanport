@@ -16,6 +16,10 @@ var settings_view: SettingsDialogView = null
 var util_views: DeathAndUtilityViews = null
 var base_views: BaseAdvancedViews = null
 var perk_view: PerkModalView = null
+var bravo_view: BravoTerminalView = null
+var port_lab_views: PortAndLabViews = null
+var dog_veh_views: DogAndVehicleViews = null
+var prog_views: ProgressionViews = null
 var _toast_box: VBoxContainer = null
 
 
@@ -68,12 +72,47 @@ func _ready() -> void:
 	add_child(perk_view)
 	perk_view.perk_selected.connect(func(_pid: String) -> void: save_game())
 
-	# Always-visible global toast stack (works in zones, on Global Map, and over modals!)
+	bravo_view = BravoTerminalView.new()
+	add_child(bravo_view)
+	bravo_view.floor_selected.connect(func(tf: int) -> void:
+		util_views.flash_loading("БУНКЕР «БРАВО» — ЭТАЖ %d..." % tf)
+		zone_mgr.load_location("bunker_bravo", tf)
+	)
+
+	port_lab_views = PortAndLabViews.new()
+	add_child(port_lab_views)
+	port_lab_views.delivery_dispatched.connect(func(_res: Dictionary) -> void: save_game())
+
+	dog_veh_views = DogAndVehicleViews.new()
+	add_child(dog_veh_views)
+
+	prog_views = ProgressionViews.new()
+	add_child(prog_views)
+	prog_views.reward_claimed.connect(func(_qid: String) -> void: save_game())
+	prog_views.daily_loot_claimed.connect(func(_items: Array) -> void: save_game())
+	prog_views.share_submitted.connect(func(_res: Dictionary) -> void: save_game())
+	prog_views.expedition_completed.connect(func(res: Dictionary) -> void:
+		if bool(res.get("victory", false)):
+			WorldState.notify_progression_event("complete_expedition", str(res.get("region_id", "")), 1)
+		save_game()
+	)
+	prog_views.raid_start_requested.connect(func() -> void:
+		util_views.flash_loading("РЕЙД НА БАЗУ ВЫЖИВШЕГО...")
+		zone_mgr.load_location("raid_base", 0)
+	)
+	if WorldState.raid_sys != null:
+		WorldState.raid_sys.noise_changed.connect(func(n_val: int, _delta: int, _src: String) -> void:
+			if prog_views != null:
+				prog_views.update_noise_hud(n_val, 100)
+		)
+
+	# 1-to-1 APK GeneralPushNotification / NotifyHud toast container (wide Gradient_TwoWays fade bar, zero teal box!)
 	_toast_box = VBoxContainer.new()
 	_toast_box.name = "GlobalToastStack"
 	_toast_box.anchor_left = 0.5; _toast_box.anchor_right = 0.5
-	_toast_box.offset_left = -260; _toast_box.offset_right = 260
-	_toast_box.offset_top = 72; _toast_box.offset_bottom = 220
+	_toast_box.offset_left = -370; _toast_box.offset_right = 370
+	_toast_box.offset_top = 86; _toast_box.offset_bottom = 220
+	_toast_box.add_theme_constant_override("separation", 4)
 	_toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui_layer.add_child(_toast_box)
 
@@ -87,6 +126,16 @@ func _connect_signals() -> void:
 	zone_mgr.modal_requested.connect(_on_modal_requested)
 	zone_mgr.zone_ready.connect(func(lid: String, _f: int) -> void:
 		map_view.bind_map(zone_mgr.global_map if lid == "global_map" else null)
+		if bravo_view != null:
+			if lid == "bunker_bravo" and zone_mgr.current_bravo != null:
+				bravo_view.bind_zone(zone_mgr.current_bravo, zone_mgr.player)
+			else:
+				bravo_view.set_radiation_hud_visible(false)
+		if prog_views != null:
+			if lid == "raid_base" and WorldState.raid_sys != null:
+				prog_views.show_noise_hud(WorldState.raid_sys)
+			else:
+				prog_views.hide_noise_hud()
 		save_game()
 	)
 	InputHub.action_triggered.connect(_on_global_action)
@@ -191,6 +240,10 @@ func _on_modal_requested(kind: String, payload: Dictionary) -> void:
 			util_views.open_workbench(str(payload.get("kind", "campfire")), zone_mgr.player.inventory)
 		"chopper":
 			util_views.open_chopper(zone_mgr.player.inventory)
+		"radio":
+			util_views.open_radio()
+		"shower":
+			util_views.open_shower(zone_mgr.player)
 		"police_terminal":
 			util_views.open_police_terminal(zone_mgr.player.inventory)
 		"recycler":
@@ -210,6 +263,36 @@ func _on_modal_requested(kind: String, payload: Dictionary) -> void:
 		"global_map_select":
 			if map_view != null:
 				map_view.open_location_dialog(str(payload.get("loc_id", "")))
+		"bravo_terminal":
+			if bravo_view != null:
+				bravo_view.open_terminal(int(payload.get("floor", WorldState.bunker_floor)), zone_mgr.player)
+		"port_delivery":
+			if port_lab_views != null:
+				port_lab_views.open_port_delivery(zone_mgr.player.inventory, zone_mgr.current_endgame)
+		"lab_terminal":
+			if port_lab_views != null:
+				port_lab_views.open_lab_terminal(zone_mgr.player.inventory, zone_mgr.current_endgame)
+		"dog_kennel":
+			if dog_veh_views != null and WorldState.dog_kennel != null:
+				dog_veh_views.open_dog_kennel(WorldState.dog_kennel, zone_mgr.player.inventory)
+		"atv":
+			if dog_veh_views != null and WorldState.endgame_vehicles != null:
+				dog_veh_views.open_atv(WorldState.endgame_vehicles, zone_mgr.player.inventory)
+		"boat":
+			if dog_veh_views != null and WorldState.endgame_vehicles != null:
+				dog_veh_views.open_boat(WorldState.endgame_vehicles, zone_mgr.player.inventory)
+		"survivors_path":
+			if prog_views != null and WorldState.survivors_path != null:
+				prog_views.open_survivors_path(WorldState.survivors_path, zone_mgr.player.inventory)
+		"settlement":
+			if prog_views != null and WorldState.settlement != null:
+				prog_views.open_settlement(WorldState.settlement, zone_mgr.player.inventory)
+		"raiders":
+			if prog_views != null and WorldState.raid_sys != null:
+				prog_views.open_raiders(WorldState.raid_sys, zone_mgr.player.inventory)
+		"raiders_share":
+			if prog_views != null and WorldState.raid_sys != null:
+				prog_views.open_raiders_share(WorldState.raid_sys, zone_mgr.player.inventory)
 
 
 func _on_eventbus_modal(mname: String) -> void:
@@ -275,6 +358,22 @@ func _on_global_action(action_name: String) -> void:
 			if perk_view != null and WorldState.perks != null:
 				_close_all_modals()
 				perk_view.open_for(WorldState.perks)
+		"toggle_quests":
+			if prog_views != null and WorldState.survivors_path != null:
+				_close_all_modals()
+				prog_views.open_survivors_path(WorldState.survivors_path, zone_mgr.player.inventory)
+		"toggle_settlement":
+			if prog_views != null and WorldState.settlement != null:
+				_close_all_modals()
+				prog_views.open_settlement(WorldState.settlement, zone_mgr.player.inventory)
+		"toggle_dogs":
+			if dog_veh_views != null and WorldState.dog_kennel != null:
+				_close_all_modals()
+				dog_veh_views.open_dog_kennel(WorldState.dog_kennel, zone_mgr.player.inventory)
+		"toggle_raiders":
+			if prog_views != null and WorldState.raid_sys != null:
+				_close_all_modals()
+				prog_views.open_raiders(WorldState.raid_sys, zone_mgr.player.inventory)
 		"escape":
 			if map_view != null and map_view.is_location_dialog_open():
 				map_view.close_location_dialog()
@@ -292,29 +391,71 @@ func _close_all_modals() -> void:
 	if settings_view.visible: settings_view.close_dialog()
 	if base_views != null: base_views.close_all()
 	if perk_view != null: perk_view.close_modal()
+	if bravo_view != null and bravo_view.visible: bravo_view.close_dialog()
+	if port_lab_views != null: port_lab_views.close_all()
+	if dog_veh_views != null: dog_veh_views.close_all()
+	if prog_views != null: prog_views.close_all()
 	if map_view != null and map_view.is_location_dialog_open(): map_view.close_location_dialog()
 	util_views.close_utility()
 
 
 func _push_toast(text: String, is_alert: bool = false) -> void:
-	if _toast_box == null:
+	if _toast_box == null or text.is_empty():
 		return
-	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.08, 0.11, 0.10, 0.86), Color(0.88, 0.30, 0.22, 0.80) if is_alert else Color(0.28, 0.82, 0.72, 0.65), 1, 4))
-	pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Cap visible stack to 2 clean LDoE notifications and suppress exact duplicates
+	for existing in _toast_box.get_children():
+		if existing.get_meta("toast_text", "") == text:
+			return
+	while _toast_box.get_child_count() >= 2:
+		var oldest := _toast_box.get_child(0)
+		_toast_box.remove_child(oldest)
+		oldest.queue_free()
+
+	# Exact APK GeneralPushNotification (Gradient_TwoWays #232828 horizontal soft fade, ZERO border!)
+	# + NotifyHud warm amber (#F99F36) / off-white (#CCCAC4) typography
+	var row := Control.new()
+	row.set_meta("toast_text", text)
+	row.custom_minimum_size = Vector2(740, 40)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var bg := TextureRect.new()
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if UiSpriteHelper.apply_sprite(bg, "Gradient_TwoWays"):
+		bg.stretch_mode = TextureRect.STRETCH_SCALE
+		bg.modulate = Color(0.1373, 0.1569, 0.1569, 0.90)
+		row.add_child(bg)
+	else:
+		bg.queue_free()
+		var fallback := ColorRect.new()
+		fallback.set_anchors_preset(Control.PRESET_FULL_RECT)
+		fallback.color = Color(0.1373, 0.1569, 0.1569, 0.78)
+		fallback.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(fallback)
+
 	var lbl := Label.new()
 	lbl.text = text
+	lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", 16)
-	lbl.add_theme_color_override("font_color", Color(1.0, 0.78, 0.74) if is_alert else Color(0.95, 0.98, 0.94))
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.add_theme_font_size_override("font_size", 18)
+	# Exact APK colors: NotifyHud warm amber (0.9765, 0.6235, 0.2118) vs alert coral-red
+	lbl.add_theme_color_override("font_color", Color(0.96, 0.36, 0.28) if is_alert else Color(0.9765, 0.6235, 0.2118))
+	lbl.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.85))
+	lbl.add_theme_constant_override("shadow_offset_x", 1)
+	lbl.add_theme_constant_override("shadow_offset_y", 2)
 	if UiSpriteHelper.font_bold() != null:
 		lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
-	pc.add_child(lbl)
-	_toast_box.add_child(pc)
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(lbl)
+
+	row.modulate.a = 0.0
+	_toast_box.add_child(row)
 	var tw := create_tween()
-	tw.tween_interval(2.5)
-	tw.tween_property(pc, "modulate:a", 0.0, 0.45)
-	tw.tween_callback(pc.queue_free)
+	tw.tween_property(row, "modulate:a", 1.0, 0.16)
+	tw.tween_interval(2.4)
+	tw.tween_property(row, "modulate:a", 0.0, 0.42)
+	tw.tween_callback(row.queue_free)
 
 
 func _load_or_init_save() -> void:

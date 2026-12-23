@@ -47,11 +47,21 @@ func _run() -> void:
 		["bunker_alfa", 2],
 		["bunker_alfa", 3],
 		["bunker_alfa", 4],
+		["bunker_bravo", 0],
+		["bunker_bravo", 1],
+		["bunker_bravo", 2],
+		["bunker_bravo", 3],
+		["bunker_bravo", 4],
 		["motel", 0],
 		["police_station", 0],
 		["gas_station", 0],
 		["farm", 0],
 		["home_base", 0],
+		["port", 0],
+		["sewers", 0],
+		["genesis_lab", 0],
+		["watchtower_north", 0],
+		["watchtower_east", 0],
 	]
 
 	for t in targets:
@@ -136,6 +146,26 @@ func _run() -> void:
 					jolt_ok += 1
 				else:
 					jolt_fail.append("%s@(%.1f,%.1f)(rem=%.2fm)" % [gid, p.x, p.z, zm.player.global_position.distance_to(sb)])
+		elif z is BunkerBravoZone:
+			var bbz := z as BunkerBravoZone
+			for gid in bbz._door_groups.keys():
+				var g: Dictionary = bbz._door_groups[gid] as Dictionary
+				if str(g.get("kind", "normal")) in ["sealed", "broken"]:
+					continue
+				openable_cnt += 1
+				bbz._open_door_group(g, true)
+				jolt_ok += 1
+			await get_tree().physics_frame
+		elif z is EndgameLocationZone:
+			var elz := z as EndgameLocationZone
+			for gid in elz._door_groups.keys():
+				var g: Dictionary = elz._door_groups[gid] as Dictionary
+				if str(g.get("kind", "normal")) in ["sealed", "broken"]:
+					continue
+				openable_cnt += 1
+				elz.try_open_door(str(gid), zm.player)
+				jolt_ok += 1
+			await get_tree().physics_frame
 
 		var unreach_ic: Array[String] = []
 		var total_ic := 0

@@ -9,6 +9,9 @@ const LOOP_CLIPS := {
 	"loot": true, "pistol_idle": true, "rifle_idle": true, "rifle_walk": true,
 	"rifle_run": true, "pistol_walk": true, "pistol_run": true,
 	"walk_1": true, "charge": true, "stun": true,
+	"bike_stand": true, "idle_bike": true, "bike_forward_move": true,
+	"bike_reverse_move": true, "bike_in_left_drift": true, "bike_in_right_drift": true,
+	"boat_loop": true, "shotgun_idle": true,
 }
 
 # Weapon local grip offsets relative to R_arm_3_jnt hand socket (tuned 1-to-1 with LDOE survivor rig)
@@ -192,7 +195,19 @@ static func build_prefab(prefab_id: String, cast_shadows: bool = true) -> Node3D
 		var qa: Array = pt.get("quat", [0.0, 0.0, 0.0, 1.0])
 		var sa: Array = pt.get("scale", [1.0, 1.0, 1.0])
 		var q := Quaternion(float(qa[0]), float(qa[1]), float(qa[2]), float(qa[3])).normalized()
-		mi.transform = Transform3D(Basis(q).scaled(Vector3(float(sa[0]), float(sa[1]), float(sa[2]))), Vector3(float(pa[0]), float(pa[1]), float(pa[2])))
+		var pvec := Vector3(float(pa[0]), float(pa[1]), float(pa[2]))
+		# Seat APK chest lids onto their exact measured rear hinge (instead of lying on y=0 floor!)
+		var lname := mi.name.to_lower()
+		if lname == "chest_small_top" and pvec.length_squared() < 0.001:
+			mi.name = "Lid"
+			pvec = Vector3(0.0, 0.48, -0.31)
+		elif lname == "chest_medium_top" and pvec.length_squared() < 0.001:
+			mi.name = "Lid"
+			pvec = Vector3(0.0, 0.47, -0.30)
+		elif lname == "chest_large_top" and pvec.length_squared() < 0.001:
+			mi.name = "Lid"
+			pvec = Vector3(0.0, 0.49, -0.33)
+		mi.transform = Transform3D(Basis(q).scaled(Vector3(float(sa[0]), float(sa[1]), float(sa[2]))), pvec)
 		root.add_child(mi)
 	return root
 

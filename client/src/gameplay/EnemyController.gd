@@ -458,6 +458,8 @@ func _on_died(_killer: Node) -> void:
 	if floor_idx >= 0 and not enemy_uid.is_empty():
 		WorldState.mark_enemy_killed(floor_idx, enemy_uid)
 	WorldState.add_xp(int(def.get("xp", 25)))
+	WorldState.notify_progression_event("kill_enemy", enemy_id, 1)
+	WorldState.notify_progression_event("kill_in_zone", WorldState.current_location_id, 1)
 	if bool(def.get("is_turret", false)):
 		AudioHub.play_sfx("sounds_other_bunker_turret_death", -2.0)
 	else:

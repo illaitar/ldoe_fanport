@@ -218,6 +218,28 @@ static func build_from_spec(spec: Dictionary) -> Material:
 		sm.set_shader_parameter("smooth2", float(flts.get("_Smooth2", 0.2)))
 		return sm
 
+	# 9b. Unity Stencil Volumetric Light Cones (Bunker warning beacons, lamps, sirens):
+	# Stencil_For_Light_Effect is an invisible stencil-write pass in Unity; LightEffectAdd is a subtle additive glow!
+	if sh_name == "LDoE/LightEffect/Stencil_For_Light_Effect" or "stencil_for_light" in nm:
+		var smat := StandardMaterial3D.new()
+		smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		smat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		smat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		smat.albedo_color = Color(0.0, 0.0, 0.0, 0.0)
+		return smat
+
+	if sh_name == "LDoE/LightEffect/LightEffectAdd" or sh_name.begins_with("LDoE/LightEffect/") or nm == "light_effect":
+		var lmat := StandardMaterial3D.new()
+		lmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		lmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		lmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		lmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		lmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		lmat.albedo_color = Color(tint.r, tint.g, tint.b, 0.12)
+		if main_tex != null:
+			lmat.albedo_texture = main_tex
+		return lmat
+
 	# 10. Glass / Transparent / FogEffect / Particles / Color
 	var is_wall_occluder := "wallstransparent" in nm
 	if sh_name in ["LDoE/Glass", "LDoE/FogEffect", "LDoE/GlobalMap/WastelandClouds"] or (not is_wall_occluder and (("glass" in nm) or ("transparent" in nm) or rq >= 3000 or kw.has("_ALPHABLEND_ON"))):

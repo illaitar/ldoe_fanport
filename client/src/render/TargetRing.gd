@@ -85,7 +85,8 @@ func _process(delta: float) -> void:
 func show_at(world_pos: Vector3, radius: float = 0.85, is_hostile: bool = false) -> void:
 	visible = true
 	_is_hostile = is_hostile
-	global_position = Vector3(world_pos.x, 0.04, world_pos.z)
+	# Float cleanly above wooden/concrete Home Base floors (Floor_01 top = 0.16m) as well as terrain (y = 0.0)
+	global_position = Vector3(world_pos.x, maxf(0.05, world_pos.y + 0.04), world_pos.z)
 	_interact_ring.visible = not is_hostile
 	_interact_fill.visible = not is_hostile
 	_enemy_pivot.visible = is_hostile

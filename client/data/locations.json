@@ -1,127 +1,294 @@
 {
-  "home_base": {
-    "id": "home_base",
-    "name": "Дом",
-    "kind": "home",
-    "danger": 0,
-    "preview_sprite": "Image_MyBase",
-    "desc": "Ваше убежище. Стройте стены, станки и храните припасы."
-  },
-  "pine_grove": {
-    "id": "pine_grove",
-    "name": "Сосновая роща",
-    "kind": "resource",
-    "biome": "pine",
-    "danger": 1,
-    "preview_sprite": "Image_Green_Forest",
-    "desc": "Спокойный лес. Дерево, ягоды, трава и слабые зомби."
-  },
-  "pine_forest": {
-    "id": "pine_forest",
-    "name": "Сосновый лес",
-    "kind": "resource",
-    "biome": "pine",
-    "danger": 2,
-    "preview_sprite": "Image_Yellow_Forest",
-    "desc": "Умеренная опасность. Больше руды, ящиков и толстяков."
-  },
-  "pine_wood": {
-    "id": "pine_wood",
-    "name": "Сосновая чаща",
-    "kind": "resource",
-    "biome": "pine",
-    "danger": 3,
-    "preview_sprite": "Image_Red_Forest",
-    "desc": "Высокая опасность. Токсичные зомби и ценные припасы."
-  },
-  "limestone_ridge": {
-    "id": "limestone_ridge",
-    "name": "Известняковый хребет",
-    "kind": "resource",
-    "biome": "stone",
-    "danger": 1,
-    "preview_sprite": "Image_Stones_t1",
-    "desc": "Залежи известняка и железной руды."
-  },
-  "limestone_cliffs": {
-    "id": "limestone_cliffs",
-    "name": "Известняковые утёсы",
-    "kind": "resource",
-    "biome": "stone",
-    "danger": 2,
-    "preview_sprite": "Image_Yellow_Stones",
-    "desc": "Богатые жилы железа под охраной токсичных плевунов."
-  },
-  "bunker_alfa": {
-    "id": "bunker_alfa",
-    "name": "Бункер «Альфа»",
-    "kind": "bunker",
-    "danger": 3,
-    "preview_sprite": "Image_MilitaryBase",
-    "desc": "Военный подземный комплекс. 4 уровня, талоны, турели и Слепой."
-  },
-  "airdrop": {
-    "id": "airdrop",
-    "name": "Гуманитарный груз",
-    "kind": "event",
-    "biome": "pine",
-    "danger": 2,
-    "preview_sprite": "Image_Plane",
-    "desc": "Сброшенный с самолёта ящик с оружием и медикаментами."
-  },
-  "trader": {
-    "id": "trader",
-    "name": "Торговец",
-    "kind": "trader",
-    "biome": "pine",
-    "danger": 0,
-    "preview_sprite": "Image_TraderLoc",
-    "desc": "Бродячий торговец Джо. Выгодный обмен редких вещей."
-  },
-  "motel": {
-    "id": "motel",
-    "name": "Мотель",
-    "kind": "motel",
-    "biome": "stone",
-    "danger": 1,
-    "preview_sprite": "Image_Motel",
-    "desc": "Заброшенный придорожный мотель. Гарантированная граната, пружины и детали."
-  },
-  "gas_station": {
-    "id": "gas_station",
-    "name": "Заправка",
-    "kind": "gas_station",
-    "biome": "stone",
-    "danger": 1,
-    "preview_sprite": "Image_GasStation",
-    "desc": "Старая автозаправка. Канистры бензина и запчасти для сборки чоппера."
-  },
-  "police_station": {
-    "id": "police_station",
-    "name": "Полицейский участок",
-    "kind": "police_station",
-    "biome": "stone",
-    "danger": 3,
-    "preview_sprite": "Image_PoliceStation",
-    "desc": "Блэкпорт ПУ. Арена волн зомби и терминал обмена полицейских карт на пушки и броню."
-  },
-  "floppy_forest": {
-    "id": "floppy_forest",
-    "name": "Схрон по дискете",
-    "kind": "floppy",
-    "biome": "pine",
-    "danger": 3,
-    "preview_sprite": "Image_Infected",
-    "requires_floppy": true,
-    "desc": "Секретные координаты от Специалиста бункера. Элитный ящик с C4, сталью и оружием."
-  },
-  "farm": {
-    "id": "farm",
-    "name": "Ферма у Кривого Ручья",
-    "kind": "farm",
-    "biome": "pine",
-    "danger": 3,
-    "preview_sprite": "Image_Farm",
-    "desc": "Заброшенная ферма с амбаром, дикими гигантами и Разорителем. Ценные чертежи модов и сталь."
-  }
+	"home_base": {
+		"id": "home_base",
+		"name": "Дом",
+		"kind": "home",
+		"danger": 0.0,
+		"preview_sprite": "Image_MyBase",
+		"desc": "Ваше убежище. Стройте стены, станки и храните припасы."
+	},
+	"pine_grove": {
+		"id": "pine_grove",
+		"name": "Сосновая роща",
+		"kind": "resource",
+		"biome": "pine",
+		"danger": 1.0,
+		"preview_sprite": "Image_Green_Forest",
+		"desc": "Спокойный лес. Дерево, ягоды, трава и слабые зомби."
+	},
+	"pine_forest": {
+		"id": "pine_forest",
+		"name": "Сосновый лес",
+		"kind": "resource",
+		"biome": "pine",
+		"danger": 2.0,
+		"preview_sprite": "Image_Yellow_Forest",
+		"desc": "Умеренная опасность. Больше руды, ящиков и толстяков."
+	},
+	"pine_wood": {
+		"id": "pine_wood",
+		"name": "Сосновая чаща",
+		"kind": "resource",
+		"biome": "pine",
+		"danger": 3.0,
+		"preview_sprite": "Image_Red_Forest",
+		"desc": "Высокая опасность. Токсичные зомби и ценные припасы."
+	},
+	"limestone_ridge": {
+		"id": "limestone_ridge",
+		"name": "Известняковый хребет",
+		"kind": "resource",
+		"biome": "stone",
+		"danger": 1.0,
+		"preview_sprite": "Image_Stones_t1",
+		"desc": "Залежи известняка и железной руды."
+	},
+	"limestone_cliffs": {
+		"id": "limestone_cliffs",
+		"name": "Известняковые утёсы",
+		"kind": "resource",
+		"biome": "stone",
+		"danger": 2.0,
+		"preview_sprite": "Image_Yellow_Stones",
+		"desc": "Богатые жилы железа под охраной токсичных плевунов."
+	},
+	"bunker_alfa": {
+		"id": "bunker_alfa",
+		"name": "Бункер «Альфа»",
+		"kind": "bunker",
+		"danger": 3.0,
+		"preview_sprite": "Image_MilitaryBase",
+		"desc": "Военный подземный комплекс. 4 уровня, талоны, турели и Слепой."
+	},
+	"airdrop": {
+		"id": "airdrop",
+		"name": "Гуманитарный груз",
+		"kind": "event",
+		"biome": "pine",
+		"danger": 2.0,
+		"preview_sprite": "Image_Plane",
+		"desc": "Сброшенный с самолёта ящик с оружием и медикаментами."
+	},
+	"trader": {
+		"id": "trader",
+		"name": "Торговец",
+		"kind": "trader",
+		"biome": "pine",
+		"danger": 0.0,
+		"preview_sprite": "Image_TraderLoc",
+		"desc": "Бродячий торговец Джо. Выгодный обмен редких вещей."
+	},
+	"motel": {
+		"id": "motel",
+		"name": "Мотель",
+		"kind": "motel",
+		"biome": "stone",
+		"danger": 1.0,
+		"preview_sprite": "Image_Motel",
+		"desc": "Заброшенный придорожный мотель. Гарантированная граната, пружины и детали."
+	},
+	"gas_station": {
+		"id": "gas_station",
+		"name": "Заправка",
+		"kind": "gas_station",
+		"biome": "stone",
+		"danger": 1.0,
+		"preview_sprite": "Image_GasStation",
+		"desc": "Старая автозаправка. Канистры бензина и запчасти для сборки чоппера."
+	},
+	"police_station": {
+		"id": "police_station",
+		"name": "Полицейский участок",
+		"kind": "police_station",
+		"biome": "stone",
+		"danger": 3.0,
+		"preview_sprite": "Image_PoliceStation",
+		"desc": "Блэкпорт ПУ. Арена волн зомби и терминал обмена полицейских карт на пушки и броню."
+	},
+	"floppy_forest": {
+		"id": "floppy_forest",
+		"name": "Схрон по дискете",
+		"kind": "floppy",
+		"biome": "pine",
+		"danger": 3.0,
+		"preview_sprite": "Image_Infected",
+		"requires_floppy": true,
+		"desc": "Секретные координаты от Специалиста бункера. Элитный ящик с C4, сталью и оружием."
+	},
+	"farm": {
+		"id": "farm",
+		"name": "Ферма у Кривого Ручья",
+		"kind": "farm",
+		"biome": "pine",
+		"danger": 3.0,
+		"preview_sprite": "Image_Farm",
+		"desc": "Заброшенная ферма с амбаром, дикими гигантами и Разорителем. Ценные чертежи модов и сталь."
+	},
+	"bunker_bravo": {
+		"id": "bunker_bravo",
+		"name": "Бункер «Браво»",
+		"kind": "bunker_bravo",
+		"danger": 3,
+		"preview_sprite": "Image_MilitaryBase",
+		"desc": "Радиоактивный подземный комплекс. 5 терминалов усилений, Ликвидатор, Доктор Дредд, Кокон и детали ATV."
+	},
+	"port": {
+		"id": "port",
+		"name": "Порт",
+		"kind": "port",
+		"biome": "stone",
+		"danger": 2,
+		"preview_sprite": "Image_Port",
+		"global_map_pos": [
+			14.2,
+			0.0,
+			19.6
+		],
+		"desc": "Порт «Генезис»: станция доставки, кран затонувших ящиков, причал катера, канализация и Лаборатория."
+	},
+	"sewers": {
+		"id": "sewers",
+		"name": "Канализация порта",
+		"kind": "sewers",
+		"biome": "underground",
+		"danger": 3,
+		"preview_sprite": "Image_Port",
+		"subzone_of": "port",
+		"desc": "Затопленные туннели под портом. Берсерки, аварийные лестницы с риском обвала и гарантированные детали катера."
+	},
+	"genesis_lab": {
+		"id": "genesis_lab",
+		"name": "Лаборатория «Генезис»",
+		"kind": "genesis_lab",
+		"biome": "underground",
+		"danger": 4,
+		"preview_sprite": "Image_Genesis_Reputation_Lab",
+		"subzone_of": "port",
+		"desc": "Секторы A1 и A2. Биореактор, терминал перков/угроз, Карты ранга A, Некро-Гибрид и Каррион Mk VII."
+	},
+	"watchtower_north": {
+		"id": "watchtower_north",
+		"name": "Северная сторожевая вышка",
+		"kind": "watchtower",
+		"biome": "pine",
+		"danger": 3,
+		"preview_sprite": "Image_Watchtower",
+		"global_map_pos": [
+			-11.5,
+			0.0,
+			-14.8
+		],
+		"desc": "Установите генератор на площадку, чтобы рассеять туман и открыть Дубовые рощи и Зимние локации."
+	},
+	"watchtower_east": {
+		"id": "watchtower_east",
+		"name": "Восточная сторожевая вышка",
+		"kind": "watchtower",
+		"biome": "stone",
+		"danger": 3,
+		"preview_sprite": "Image_Signal_Tower",
+		"global_map_pos": [
+			15.8,
+			0.0,
+			-4.5
+		],
+		"desc": "Установите генератор на площадку, чтобы рассеять туман и открыть Блэкпорт ПУ и Болота."
+	},
+	"oak_woods": {
+		"id": "oak_woods",
+		"name": "Дубовая роща",
+		"kind": "resource",
+		"biome": "pine",
+		"danger": 3,
+		"preview_sprite": "Image_Oaks_Forest",
+		"requires_watchtower": "north",
+		"global_map_pos": [
+			10.86,
+			0.0,
+			23.88
+		],
+		"desc": "Северная дубовая роща, открываемая после запуска Северной вышки."
+	},
+	"winter_pine_forest": {
+		"id": "winter_pine_forest",
+		"name": "Заснеженный лес",
+		"kind": "resource",
+		"biome": "winter",
+		"danger": 3,
+		"preview_sprite": "Image_Forest_Winter",
+		"requires_watchtower": "north",
+		"global_map_pos": [
+			-14.0,
+			0.0,
+			-24.5
+		],
+		"desc": "Холодные залежи медной руды на севере. Требуется тёплая экипировка."
+	},
+	"swamp_mire": {
+		"id": "swamp_mire",
+		"name": "Гнилые болота",
+		"kind": "resource",
+		"biome": "swamp",
+		"danger": 4,
+		"preview_sprite": "Image_Swamp",
+		"requires_watchtower": "east",
+		"global_map_pos": [
+			24.0,
+			0.0,
+			-8.5
+		],
+		"desc": "Восточные болота с залежами торфа, ясеня и свинца. Открываются Восточной вышкой."
+	},
+	"swamp_marsh": {
+		"id": "swamp_marsh",
+		"name": "Болота",
+		"kind": "endgame_swamp",
+		"biome": "swamp",
+		"danger": 3,
+		"required_vehicle": "atv",
+		"fuel_cost": 28,
+		"preview_sprite": "Image_Swamp",
+		"desc": "Вязкие топи за рекой (требуется Вездеход). Торф, кукуруза, болотные толстяки и аллигаторы."
+	},
+	"ash_grove": {
+		"id": "ash_grove",
+		"name": "Ясеневая роща",
+		"kind": "endgame_ash",
+		"biome": "swamp",
+		"danger": 3,
+		"required_vehicle": "atv",
+		"fuel_cost": 28,
+		"preview_sprite": "Image_Swamp_Sunken_Forest",
+		"desc": "Дремучая роща ясеня в глубине болот (требуется Вездеход). Брёвна ясеня, торф и редкие ящики."
+	},
+	"sand_quarry": {
+		"id": "sand_quarry",
+		"name": "Песчаный карьер",
+		"kind": "endgame_quarry",
+		"biome": "island",
+		"danger": 2,
+		"required_vehicle": "boat",
+		"fuel_cost": 22,
+		"preview_sprite": "Image_Career_Sandy",
+		"desc": "Прибрежный островной карьер (требуется Катер). Залежи кварца, песка и деталей катера."
+	},
+	"dead_island": {
+		"id": "dead_island",
+		"name": "Мёртвый остров",
+		"kind": "endgame_island",
+		"biome": "island",
+		"danger": 4,
+		"required_vehicle": "boat",
+		"fuel_cost": 22,
+		"preview_sprite": "Image_DeadIsland",
+		"desc": "Смертельно опасный остров за океаном (требуется Катер). Жилы титановой руды, кварц и элитные зомби."
+	},
+	"raid_base": {
+		"id": "raid_base",
+		"name": "База выжившего (Рейд)",
+		"danger": 3,
+		"zone_type": "raid",
+		"preview_sprite": "Image_MyBase",
+		"desc": "Соседняя база по наводке рейдеров. Взламывайте стены и сундуки, следя за уровнем шума — на 100 придёт Громила!"
+	}
 }

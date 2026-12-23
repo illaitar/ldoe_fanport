@@ -322,7 +322,7 @@ func _refresh() -> void:
 		var ap := _preview_rig["anim_player"] as AnimationPlayer
 		if ap != null:
 			var st := str(wdef.get("weapon_anim", "1h"))
-			var clip := "rifle_idle" if (st == "rifle" and ap.has_animation("rifle_idle")) else ("pistol_idle" if (st == "pistol" and ap.has_animation("pistol_idle")) else "idle")
+			var clip := "shotgun_idle" if (st == "shotgun" and ap.has_animation("shotgun_idle")) else ("rifle_idle" if (st == "rifle" and ap.has_animation("rifle_idle")) else ("pistol_idle" if (st == "pistol" and ap.has_animation("pistol_idle")) else "idle"))
 			if ap.has_animation(clip):
 				ap.play(clip)
 
@@ -481,9 +481,13 @@ class DragSlotControl extends Control:
 	var _slot_name: String = ""
 	var _data: Dictionary = {}
 	var _owner_view: InventoryDialogView = null
+	var _press_pos: Vector2 = Vector2.ZERO
+	var _is_pressed: bool = false
+	var _drag_started: bool = false
 
 	func setup_inv(idx: int, data: Dictionary, sel: bool, owner_v: InventoryDialogView) -> void:
 		_kind = "inv"; _idx = idx; _data = data; _owner_view = owner_v
+		mouse_filter = Control.MOUSE_FILTER_STOP
 		custom_minimum_size = Vector2(68, 68)
 		var vis := UiSpriteHelper.make_item_slot_visual(data, Vector2(68, 68), sel)
 		vis.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -491,20 +495,37 @@ class DragSlotControl extends Control:
 
 	func setup_equip(sname: String, data: Dictionary, owner_v: InventoryDialogView) -> void:
 		_kind = "equip"; _slot_name = sname; _data = data; _owner_view = owner_v
+		mouse_filter = Control.MOUSE_FILTER_STOP
 		custom_minimum_size = Vector2(74, 74)
 		var vis := UiSpriteHelper.make_item_slot_visual(data, Vector2(74, 74), false)
 		vis.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(vis)
 
 	func _gui_input(ev: InputEvent) -> void:
-		if ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		# CRITICAL: NEVER call _refresh() / queue_free() on MOUSE_DOWN, otherwise Godot cancels _get_drag_data!
+		if ev is InputEventMouseButton and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 			var mb := ev as InputEventMouseButton
-			_owner_view.on_slot_clicked(_kind, _idx if _kind == "inv" else _slot_name, mb.double_click)
+			if mb.pressed:
+				_press_pos = mb.position
+				_is_pressed = true
+				_drag_started = false
+				if mb.double_click:
+					_is_pressed = false
+					_owner_view.on_slot_clicked(_kind, _idx if _kind == "inv" else _slot_name, true)
+			else:
+				var was_click := _is_pressed and not _drag_started and _press_pos.distance_to(mb.position) < 10.0
+				_is_pressed = false
+				_drag_started = false
+				if was_click:
+					_owner_view.on_slot_clicked(_kind, _idx if _kind == "inv" else _slot_name, false)
 
 	func _get_drag_data(_at_pos: Vector2) -> Variant:
 		if InventoryComp.is_slot_empty(_data):
 			return null
+		_drag_started = true
+		_is_pressed = false
 		var prev := UiSpriteHelper.make_item_slot_visual(_data, Vector2(58, 58), true)
+		prev.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		set_drag_preview(prev)
 		return {"kind": _kind, "idx": _idx, "slot": _slot_name}
 

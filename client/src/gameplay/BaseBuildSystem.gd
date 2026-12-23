@@ -18,7 +18,13 @@ var selected_tool: String = "floor"
 
 func _ready() -> void:
 	name = "BaseBuildGrid"
-	_struct_mat = MaterialFactory.make_prop_material("Home_Structures")
+	var sm := ShaderMaterial.new()
+	sm.shader = load("res://shaders/ldoe_vertexlit_twosided.gdshader") as Shader
+	var rec := AssetRegistry.get_texture_record("Home_Structures")
+	if not rec.is_empty():
+		sm.set_shader_parameter("main_tex", rec["tex"])
+		sm.set_shader_parameter("flip_v", 0.0 if bool(rec.get("v_flip", true)) else 1.0)
+	_struct_mat = sm
 	_build_grid_overlay()
 	rebuild_all()
 
@@ -214,9 +220,10 @@ func _spawn_tile(key: String, td: Dictionary) -> void:
 			root.add_child(fb)
 
 	for pair in [
-		["wall_n", Vector3(0.0, 0.0, -TILE_SIZE * 0.5), 0.0],
+		# LDoE Home_Structures walls only model their full plank facade on -Z; orient all edges toward isometric (+X,+Z) camera!
+		["wall_n", Vector3(0.0, 0.0, -TILE_SIZE * 0.5), 180.0],
 		["wall_s", Vector3(0.0, 0.0, TILE_SIZE * 0.5), 180.0],
-		["wall_w", Vector3(-TILE_SIZE * 0.5, 0.0, 0.0), 90.0],
+		["wall_w", Vector3(-TILE_SIZE * 0.5, 0.0, 0.0), -90.0],
 		["wall_e", Vector3(TILE_SIZE * 0.5, 0.0, 0.0), -90.0],
 	]:
 		var wlv := int(td.get(pair[0], 0))
@@ -227,7 +234,7 @@ func _spawn_tile(key: String, td: Dictionary) -> void:
 		if (pair[0] == "wall_s" and wlv == 2) or wlv in [20, 21]:
 			_spawn_home_door(root, wpos, ry, 2 if wlv == 21 else 1)
 		elif wlv == 10:
-			_spawn_apk_mesh(root, "Wall_Window_01", wpos + Vector3(0.0, -0.06, 0.0), ry, Vector3(0.96, 1.0, 1.0))
+			_spawn_apk_mesh(root, "Wall_Window_01", wpos + Vector3(0.0, 0.0, 0.0), ry, Vector3(0.88, 1.0, 1.0))
 			var sbw := StaticBody3D.new()
 			sbw.collision_layer = 1
 			sbw.position = wpos + Vector3(0.0, 1.25, 0.0)
@@ -239,8 +246,10 @@ func _spawn_tile(key: String, td: Dictionary) -> void:
 			root.add_child(sbw)
 		else:
 			var wmesh := "Wall_0%d" % clampi(wlv, 1, 4)
-			var wy := -0.10 if wlv == 1 else (-0.04 if wlv == 2 else 0.0)
-			_spawn_apk_mesh(root, wmesh, wpos + Vector3(0.0, wy, 0.0), ry, Vector3(0.96, 1.0, 1.0))
+			var wmi := _spawn_apk_mesh(root, wmesh, wpos, ry, Vector3(0.88, 1.0, 1.0))
+			if wmi != null and wlv == 2:
+				# Wall_02 mesh in APK has its 2.5m height along +Z; pitch upright -90 deg!
+				wmi.rotation_degrees.x = -90.0
 			var sb := StaticBody3D.new()
 			sb.collision_layer = 1
 			sb.position = wpos + Vector3(0.0, 1.25, 0.0)
@@ -258,13 +267,13 @@ func _spawn_home_door(parent: Node3D, pos: Vector3, rot_y_deg: float, tier: int 
 	holder.rotation_degrees.y = rot_y_deg
 	parent.add_child(holder)
 
-	# Authentic APK Wall_Doorway_01/02 frame seated flush onto the floor + hinged Door_01/02 at y=0.97!
-	var frame_mesh := "Wall_Door_02" if (tier >= 2 and AssetRegistry.get_mesh("Wall_Door_02") != null) else "Wall_Doorway_01"
+	# Authentic APK Wall_Doorway_01/02 frame seated flush onto the floor + hinged Door_01/02!
+	var frame_mesh := "Wall_Doorway_02" if (tier >= 2 and AssetRegistry.get_mesh("Wall_Doorway_02") != null) else "Wall_Doorway_01"
 	var leaf_mesh := "Door_02" if (tier >= 2 and AssetRegistry.get_mesh("Door_02") != null) else "Door_01"
-	_spawn_apk_mesh(holder, frame_mesh, Vector3(0.0, -0.06, 0.0), 0.0, Vector3(0.96, 1.0, 1.0))
-	var open_half := 0.43 * 0.96
+	_spawn_apk_mesh(holder, frame_mesh, Vector3.ZERO, 0.0, Vector3(0.88, 1.0, 1.0))
+	var open_half := 0.43 * 0.88
 	var pivot := Node3D.new()
-	pivot.position = Vector3(-open_half, 0.97, 0.0)
+	pivot.position = Vector3(-open_half, 0.04 if leaf_mesh == "Door_02" else 0.99, 0.0)
 	holder.add_child(pivot)
 	var leaf_sx := (open_half * 2.0) / 0.858
 	_spawn_apk_mesh(pivot, leaf_mesh, Vector3.ZERO, 0.0, Vector3(leaf_sx, 1.0, 1.0))

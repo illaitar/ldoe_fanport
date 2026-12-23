@@ -15,8 +15,11 @@ var nav_grid: NavGrid = null
 var active_zone: Node3D = null
 var global_map: GlobalMapWorld = null
 var current_bunker: BunkerZone = null
+var current_bravo: BunkerBravoZone = null
+var current_endgame: EndgameLocationZone = null
 var current_home: HomeBaseZone = null
 var day_night: DayNightSystem = null
+var _raid_exiting: bool = false
 
 var _sun: DirectionalLight3D = null
 var _world_env: WorldEnvironment = null
@@ -106,7 +109,8 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 	player.set_physics_process(true)
 	iso_cam.current = true
 	var spawn := Vector3.ZERO
-	var is_underground := (loc_id == "bunker_alfa" and sub_floor >= 1)
+	var is_underground := (loc_id == "bunker_alfa" and sub_floor >= 1) or (loc_id == "bunker_bravo" and sub_floor >= 1) or EndgameLocationZone.is_underground_zone(loc_id)
+	_raid_exiting = false
 
 	if loc_id == "bunker_alfa":
 		current_bunker = BunkerZone.new()
@@ -120,6 +124,30 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 		current_bunker.request_open_hardmode.connect(func() -> void: modal_requested.emit("hardmode", {}))
 		current_bunker.request_open_specialist.connect(func() -> void: modal_requested.emit("specialist", {}))
 		current_bunker.request_exit_to_map.connect(func() -> void: load_location("global_map", 0))
+	elif loc_id == "bunker_bravo":
+		current_bravo = BunkerBravoZone.new()
+		add_child(current_bravo)
+		spawn = current_bravo.build_floor(sub_floor, player, vfx_pool, nav_grid)
+		active_zone = current_bravo
+		current_bravo.request_floor_change.connect(func(tf: int) -> void: load_location("bunker_bravo", tf))
+		current_bravo.request_open_terminal.connect(func(cf: int) -> void: modal_requested.emit("bravo_terminal", {"floor": cf}))
+		current_bravo.request_open_lift.connect(func(cf: int) -> void: modal_requested.emit("bravo_terminal", {"floor": cf}))
+		current_bravo.request_exit_to_map.connect(func() -> void: load_location("global_map", 0))
+	elif EndgameLocationZone.has_compiled_scene(loc_id):
+		current_endgame = EndgameLocationZone.new()
+		add_child(current_endgame)
+		spawn = current_endgame.build(loc_id, player, vfx_pool, nav_grid)
+		active_zone = current_endgame
+		current_endgame.request_exit_to_map.connect(func() -> void: load_location("global_map", 0))
+		current_endgame.request_enter_subzone.connect(func(sub: String) -> void: load_location(sub, 0))
+		current_endgame.request_port_delivery.connect(func() -> void: modal_requested.emit("port_delivery", {}))
+		current_endgame.request_lab_terminal.connect(func() -> void: modal_requested.emit("lab_terminal", {}))
+		current_endgame.request_chopper.connect(func() -> void: modal_requested.emit("chopper", {}))
+		current_endgame.request_motorboat_voyage.connect(func(_dest: String) -> void: modal_requested.emit("boat", {}))
+	elif loc_id == "raid_base":
+		var raid_ctx := WorldState.raid_sys.build_raid_base_zone(self, player, vfx_pool, nav_grid)
+		active_zone = raid_ctx.get("root", null) as Node3D
+		spawn = raid_ctx.get("spawn_pos", Vector3(0.0, 0.0, 16.0)) as Vector3
 	elif loc_id == "home_base":
 		current_home = HomeBaseZone.new()
 		add_child(current_home)
@@ -128,10 +156,16 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 		current_home.request_exit_to_map.connect(func() -> void: load_location("global_map", 0))
 		current_home.request_workbench.connect(func(bk: String) -> void: modal_requested.emit("workbench", {"kind": bk}))
 		current_home.request_chopper.connect(func() -> void: modal_requested.emit("chopper", {}))
+		current_home.request_radio.connect(func() -> void: modal_requested.emit("radio", {}))
+		current_home.request_shower.connect(func() -> void: modal_requested.emit("shower", {}))
 		current_home.request_recycler.connect(func(fid: String) -> void: modal_requested.emit("recycler", {"fid": fid}))
 		current_home.request_acid_bath.connect(func(fid: String) -> void: modal_requested.emit("acid_bath", {"fid": fid}))
 		current_home.request_gunsmith.connect(func(fid: String) -> void: modal_requested.emit("gunsmith", {"fid": fid}))
 		current_home.request_furniture_ui.connect(func(fid: String) -> void: modal_requested.emit("furniture", {"fid": fid}))
+		current_home.request_dog_kennel.connect(func() -> void: modal_requested.emit("dog_kennel", {}))
+		current_home.request_atv.connect(func() -> void: modal_requested.emit("atv", {}))
+		current_home.request_boat.connect(func() -> void: modal_requested.emit("boat", {}))
+		current_home.request_raiders.connect(func() -> void: modal_requested.emit("raiders", {}))
 	elif CompiledOutdoorZone.has_compiled_scene(loc_id):
 		var coz := CompiledOutdoorZone.new()
 		add_child(coz)
@@ -151,8 +185,8 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 		rz.request_police_terminal.connect(func() -> void: modal_requested.emit("police_terminal", {}))
 		rz.request_chopper.connect(func() -> void: modal_requested.emit("chopper", {}))
 
-	# Park real drivable Chopper near entrance on outdoor zones (CompiledOutdoorZone mounts its own exact chopper_pos!)
-	if not is_underground and loc_id != "home_base" and not (active_zone is CompiledOutdoorZone) and WorldState.chopper_built and WorldState.arrived_by_chopper and is_instance_valid(active_zone):
+	# Park real drivable Chopper near entrance on outdoor zones (CompiledOutdoorZone / EndgameLocationZone mount their own!)
+	if not is_underground and loc_id != "home_base" and loc_id != "raid_base" and not (active_zone is CompiledOutdoorZone) and not (active_zone is EndgameLocationZone) and WorldState.chopper_built and WorldState.arrived_by_chopper and is_instance_valid(active_zone):
 		var ch_park := ChopperController.new()
 		active_zone.add_child(ch_park)
 		ch_park.global_position = Vector3(spawn.x + 3.2, 0.0, spawn.z)
@@ -161,15 +195,28 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 		ch_park.assembly_requested.connect(func(_c: ChopperController) -> void: modal_requested.emit("chopper", {}))
 		ch_park.request_exit_to_map_mounted.connect(func() -> void: load_location("global_map", 0))
 
+	# Connect Chopper zoom-out on every ChopperController in the active zone!
+	for ch_n in get_tree().get_nodes_in_group("chopper"):
+		if ch_n is ChopperController and not (ch_n as ChopperController).mounted_changed.is_connected(_on_chopper_mounted_changed):
+			(ch_n as ChopperController).mounted_changed.connect(_on_chopper_mounted_changed)
+
 	_apply_zone_atmosphere(is_underground)
 	if day_night != null:
 		day_night.set_indoor_override(is_underground)
-	var yaw := 135.0 if is_underground else (225.0 if (loc_id == "bunker_alfa" and sub_floor == 0) else 45.0)
+	var yaw := 135.0 if is_underground else (225.0 if ((loc_id == "bunker_alfa" or loc_id == "bunker_bravo") and sub_floor == 0) else 45.0)
 	iso_cam.set_camera_params(IsoCamera.DEFAULT_FOV, IsoCamera.DEFAULT_PITCH_DEG, yaw, IsoCamera.DEFAULT_DISTANCE)
 	player.camera_yaw_deg = yaw
 	player.global_position = Vector3(spawn.x, 0.0, spawn.z)
 	player.velocity = Vector3.ZERO
 	iso_cam.snap_to_target()
+
+	# Spawn live 3D True Friend Companion Dog on all expedition/combat zones when equipped!
+	if loc_id != "home_base" and WorldState.dog_kennel != null and WorldState.dog_kennel.has_equipped_true_friend() and is_instance_valid(active_zone):
+		var tf_dog := WorldState.dog_kennel.get_equipped_companion_dog()
+		if not tf_dog.is_empty():
+			var comp := CompanionDogController.new()
+			active_zone.add_child(comp)
+			comp.setup(tf_dog, player, WorldState.dog_kennel, nav_grid, vfx_pool)
 
 	# Spawn recoverable Player Corpse if player previously died in this persistent zone/floor!
 	var corpse := WorldState.get_corpse_at(loc_id, sub_floor)
@@ -227,8 +274,25 @@ func _apply_zone_atmosphere(is_underground: bool) -> void:
 		RenderingServer.global_shader_parameter_set("ldoe_chunk_size", 3.5)
 
 
+func _on_chopper_mounted_changed(is_mounted: bool, _rider: PlayerController) -> void:
+	if iso_cam != null:
+		iso_cam.follow_distance = (IsoCamera.DEFAULT_DISTANCE + 4.5) if is_mounted else IsoCamera.DEFAULT_DISTANCE
+
+
+func _physics_process(_delta: float) -> void:
+	if WorldState.current_location_id == "raid_base" and not _raid_exiting and is_instance_valid(player) and player.state != PlayerController.State.DEAD:
+		if absf(player.global_position.x) >= 24.0 or absf(player.global_position.z) >= 24.0:
+			_raid_exiting = true
+			if WorldState.raid_sys != null:
+				WorldState.raid_sys.finish_raid()
+			load_location("global_map", 0)
+			modal_requested.emit("raiders_share", {})
+
+
 func _clear_active() -> void:
 	current_bunker = null
+	current_bravo = null
+	current_endgame = null
 	current_home = null
 	if is_instance_valid(active_zone):
 		active_zone.set_physics_process(false)

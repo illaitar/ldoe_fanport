@@ -22,6 +22,18 @@ const CANON_LOCATIONS_POS := {
 	"farm": Vector3(-5.5, 0.0, 12.2),
 	"airdrop": Vector3(8.5, 0.0, -7.2),
 	"trader": Vector3(-9.2, 0.0, -5.8),
+	"bunker_bravo": Vector3(14.5, 0.0, 10.5),
+	"port": Vector3(14.2, 0.0, 19.6),
+	"watchtower_north": Vector3(-11.5, 0.0, -14.8),
+	"watchtower_east": Vector3(15.8, 0.0, -4.5),
+	"oak_woods": Vector3(10.86, 0.0, 23.88),
+	"winter_pine_forest": Vector3(-14.0, 0.0, -24.5),
+	"swamp_mire": Vector3(24.0, 0.0, -8.5),
+	"swamp_marsh": Vector3(-24.5, 0.0, -4.0),
+	"ash_grove": Vector3(-28.0, 0.0, 3.5),
+	"sand_quarry": Vector3(20.5, 0.0, 24.5),
+	"dead_island": Vector3(26.5, 0.0, 22.0),
+	"raid_base": Vector3(3.8, 0.0, -10.5),
 }
 
 var locations_pos: Dictionary = {} # loc_id -> Vector3

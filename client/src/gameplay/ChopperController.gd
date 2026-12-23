@@ -70,8 +70,79 @@ const SFX_FUEL_OFF: String = "sounds_chopper_ride_fuel_off"
 const SFX_CARGO_DROP: String = "sounds_other_chest_zombie_drop_to_chopper"
 const SFX_REFUEL: String = "sounds_interface_fuel"
 
-const DRIVER_SEAT_OFFSET: Vector3 = Vector3(0.0, 0.52, -0.08)
-const REAR_RACK_OFFSET: Vector3 = Vector3(0.0, 0.72, -0.78)
+# Exact Unity BikeChopperDynamic DriverPlace seated over Khaki leather saddle + measured Khaki handlebar grips
+const DRIVER_SEAT_OFFSET: Vector3 = Vector3(0.0, 0.03, -0.06)
+const REAR_RACK_OFFSET: Vector3 = Vector3(0.0, 0.86, -0.59)
+const LEFT_GRIP_LOCAL: Vector3 = Vector3(0.41, 1.07, 0.59)
+const RIGHT_GRIP_LOCAL: Vector3 = Vector3(-0.41, 1.07, 0.59)
+
+
+class _HandlebarIKModifier extends SkeletonModifier3D:
+	## 1-to-1 port of Unity BikeDriverController.OnAnimatorIK: locks both survivor wrists onto the exact 3D bike grips.
+	var chopper: ChopperController = null
+
+	func _process_modification() -> void:
+		var skel := get_skeleton()
+		if skel == null or not is_instance_valid(chopper) or not chopper.is_mounted or chopper.visual_root == null:
+			return
+		var steer_yaw := clampf(chopper._steer_input * 0.24, -0.26, 0.26)
+		var pivot := Vector3(0.0, 1.07, 0.68)
+		var rot_b := Basis(Vector3.UP, steer_yaw)
+		var l_local := pivot + rot_b * (ChopperController.LEFT_GRIP_LOCAL - pivot)
+		var r_local := pivot + rot_b * (ChopperController.RIGHT_GRIP_LOCAL - pivot)
+		var l_world := chopper.visual_root.to_global(l_local)
+		var r_world := chopper.visual_root.to_global(r_local)
+		_solve_two_bone(skel, "L_arm_1_jnt", "L_arm_2_jnt", "L_arm_3_jnt", skel.to_local(l_world), 1.0)
+		_solve_two_bone(skel, "R_arm_1_jnt", "R_arm_2_jnt", "R_arm_3_jnt", skel.to_local(r_world), -1.0)
+
+	func _solve_two_bone(skel: Skeleton3D, u_name: String, f_name: String, h_name: String, target: Vector3, side_sign: float) -> void:
+		var ui := skel.find_bone(u_name)
+		var fi := skel.find_bone(f_name)
+		var hi := skel.find_bone(h_name)
+		if ui < 0 or fi < 0 or hi < 0:
+			return
+		var u_x := skel.get_bone_global_pose(ui)
+		var f_x := skel.get_bone_global_pose(fi)
+		var h_x := skel.get_bone_global_pose(hi)
+		var p0 := u_x.origin
+		var p1 := f_x.origin
+		var p2 := h_x.origin
+		var l1 := p0.distance_to(p1)
+		var l2 := p1.distance_to(p2)
+		if l1 < 0.01 or l2 < 0.01:
+			return
+		var to_t := target - p0
+		var max_reach := l1 + l2 - 0.006
+		var min_reach := absf(l1 - l2) + 0.015
+		var d := clampf(to_t.length(), min_reach, max_reach)
+		if d < 0.001:
+			return
+		var dir_t := to_t.normalized()
+		var cos_a := clampf((l1 * l1 + d * d - l2 * l2) / (2.0 * l1 * d), -1.0, 1.0)
+		var sin_a := sqrt(maxf(0.0, 1.0 - cos_a * cos_a))
+		# Natural motorcycle rider elbow pole: slightly outward, downward, and slightly back
+		var pole_vec := Vector3(side_sign * 0.42, -0.78, -0.35)
+		var bend_dir := pole_vec - dir_t * pole_vec.dot(dir_t)
+		if bend_dir.length_squared() < 1e-6:
+			bend_dir = Vector3(side_sign, -1.0, 0.0)
+		bend_dir = bend_dir.normalized()
+		var elbow := p0 + dir_t * (l1 * cos_a) + bend_dir * (l1 * sin_a)
+
+		var old_u := (p1 - p0).normalized()
+		var new_u := (elbow - p0).normalized()
+		var q1 := Quaternion(old_u, new_u)
+		var b1 := Basis(q1) * u_x.basis
+		skel.set_bone_global_pose(ui, Transform3D(b1, p0))
+
+		var p2_after_u := elbow + q1 * (p2 - p1)
+		var old_f := (p2_after_u - elbow).normalized()
+		var new_f := (target - elbow).normalized()
+		var q2 := Quaternion(old_f, new_f)
+		var b2 := Basis(q2) * (Basis(q1) * f_x.basis)
+		skel.set_bone_global_pose(fi, Transform3D(b2, elbow))
+
+		var bh := Basis(q2) * (Basis(q1) * h_x.basis)
+		skel.set_bone_global_pose(hi, Transform3D(bh, target))
 const DISMOUNT_SIDE_OFFSETS := [
 	Vector3(-1.45, 0.0, 0.0),
 	Vector3(1.45, 0.0, 0.0),
@@ -131,6 +202,9 @@ var _ram_cooldowns: Dictionary = {}
 var _manual_control_active: bool = false
 var _manual_throttle: float = 0.0
 var _manual_steer: float = 0.0
+var _rider_anim: String = ""
+var _dust_timer: float = 0.0
+var _ik_mod: _HandlebarIKModifier = null
 
 
 func _ready() -> void:
@@ -381,10 +455,17 @@ func try_mount(player: PlayerController) -> bool:
 	player.set_sneaking(false)
 	player.set_auto_mode(false)
 	player.nearest_interactable = null
+	player.current_enemy_target = null
+	if is_instance_valid(player.target_ring):
+		player.target_ring.hide_ring()
+	EventBus.interact_target_changed.emit(null)
+	EventBus.attack_target_changed.emit(null)
 	player.set_physics_process(false)
 	player._attack_cd = maxf(player._attack_cd, 0.35)
 	if is_instance_valid(player.hand_mount):
 		player.hand_mount.visible = false
+	_rider_anim = ""
+	_attach_rider_ik(player)
 	_sync_rider_transform()
 
 	_refresh_interact_labels()
@@ -412,10 +493,11 @@ func dismount() -> bool:
 	_stop_engine_loop()
 	AudioHub.play_sfx(SFX_STOP, -3.0)
 
+	_detach_rider_ik()
 	if is_instance_valid(prev_rider):
 		var spot := _find_clear_dismount_position()
 		prev_rider.global_position = spot
-		prev_rider.rotation.y = rotation.y
+		prev_rider.rotation = Vector3(0.0, rotation.y, 0.0)
 		prev_rider.velocity = Vector3.ZERO
 		prev_rider.collision_layer = _rider_saved_layer
 		prev_rider.collision_mask = _rider_saved_mask
@@ -423,8 +505,12 @@ func dismount() -> bool:
 			_rider_saved_col.disabled = _rider_col_was_disabled
 		if is_instance_valid(prev_rider.hand_mount):
 			prev_rider.hand_mount.visible = true
+		if is_instance_valid(prev_rider.anim_player) and prev_rider.anim_player.has_animation("idle"):
+			prev_rider.anim_player.play("idle", 0.12)
+		prev_rider._cur_anim = "idle"
 		prev_rider._attack_cd = 0.0
 		prev_rider.set_physics_process(true)
+	_rider_anim = ""
 	_rider_saved_col = null
 
 	_refresh_interact_labels()
@@ -449,15 +535,48 @@ func _find_clear_dismount_position() -> Vector3:
 	return Vector3(global_position.x + fallback_off.x, 0.0, global_position.z + fallback_off.z)
 
 
+func _attach_rider_ik(player: PlayerController) -> void:
+	_detach_rider_ik()
+	if not is_instance_valid(player) or player.rig.is_empty():
+		return
+	var skel := player.rig.get("skeleton", null) as Skeleton3D
+	if skel == null:
+		return
+	_ik_mod = _HandlebarIKModifier.new()
+	_ik_mod.name = "ChopperHandlebarIK"
+	_ik_mod.chopper = self
+	skel.add_child(_ik_mod)
+
+
+func _detach_rider_ik() -> void:
+	if is_instance_valid(_ik_mod):
+		_ik_mod.queue_free()
+	_ik_mod = null
+
+
 func _sync_rider_transform() -> void:
 	if not is_mounted or not is_instance_valid(_rider):
 		return
 	if driver_seat_mount != null:
-		_rider.global_position = driver_seat_mount.global_position
+		_rider.global_transform = driver_seat_mount.global_transform
 	else:
 		_rider.global_position = global_position + DRIVER_SEAT_OFFSET
-	_rider.rotation.y = rotation.y
+		_rider.rotation = Vector3(0.0, rotation.y, deg_to_rad(_roll_deg))
 	_rider._attack_cd = maxf(_rider._attack_cd, 0.25)
+
+	if is_instance_valid(_rider.anim_player):
+		var want := "idle_bike"
+		if forward_speed > 3.5 and _steer_input > 0.42:
+			want = "bike_in_left_drift"
+		elif forward_speed > 3.5 and _steer_input < -0.42:
+			want = "bike_in_right_drift"
+		elif forward_speed > 0.55:
+			want = "bike_forward_move"
+		elif forward_speed < -0.35:
+			want = "bike_reverse_move"
+		if want != _rider_anim and _rider.anim_player.has_animation(want):
+			_rider_anim = want
+			_rider.anim_player.play(want, 0.10)
 
 
 func apply_impact_slowdown(multiplier: float) -> void:

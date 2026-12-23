@@ -26,6 +26,8 @@ var _enemy_hp_lbl: Label = null
 var _enemy_bar: ColorRect = null
 var _search_panel: Control = null
 var _search_bar: ColorRect = null
+var _search_world_pos: Vector3 = Vector3.ZERO
+var _search_active: bool = false
 var _notify_box: VBoxContainer = null
 var _loc_lbl: Label = null
 var _weapon_icon: TextureRect = null
@@ -40,6 +42,8 @@ var _build_btn: Control = null
 var _combat_widgets: Array[Control] = []
 var _minimap: Control = null
 var _desktop_hint: Label = null
+var _quest_tracker_btn: Button = null
+var _quest_tracker_lbl: Label = null
 var _mobile_layout: bool = true
 var _dmg_vignette: ColorRect = null
 var _status_vignette: ColorRect = null
@@ -324,23 +328,48 @@ func _build_hud() -> void:
 	_combat_widgets.append(_make_flat_icon_btn("Icon_inventory", Vector2(-296, -74), Vector2(54, 54), func() -> void: InputHub.emit_action("toggle_inventory"), false, false))
 	_combat_widgets.append(_make_flat_icon_btn("Icon_Blueprints", Vector2(-368, -74), Vector2(54, 54), func() -> void: InputHub.emit_action("toggle_craft"), false, false))
 
-	# Search / Harvest progress bar
-	_search_panel = PanelContainer.new()
-	_search_panel.anchor_left = 0.5; _search_panel.anchor_right = 0.5
-	_search_panel.anchor_top = 0.72; _search_panel.anchor_bottom = 0.72
-	_search_panel.offset_left = -90; _search_panel.offset_right = 90
-	_search_panel.offset_top = -11; _search_panel.offset_bottom = 11
-	_search_panel.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.10, 0.12, 0.12, 0.88), Color(0.32, 0.85, 0.72, 0.9), 2, 4))
+	# 1-to-1 live APK Search / Harvest progress bar (12_apk_loot.png: sleek 108x7px white bar floating over character head, ZERO teal border!)
+	_search_panel = Control.new()
+	_search_panel.name = "WorldProgressBar"
+	_search_panel.size = Vector2(108, 7)
+	_search_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_search_panel.visible = false
 	add_child(_search_panel)
+	var sp_bg := ColorRect.new()
+	sp_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sp_bg.color = Color(0.06, 0.08, 0.08, 0.62)
+	sp_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_search_panel.add_child(sp_bg)
 	_search_bar = ColorRect.new()
-	_search_bar.color = Color(0.28, 0.84, 0.68, 1.0)
-	_search_bar.custom_minimum_size = Vector2(0, 12)
+	_search_bar.position = Vector2(1, 1)
+	_search_bar.size = Vector2(0, 5)
+	_search_bar.color = Color(0.98, 0.99, 0.98, 0.96)
+	_search_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_search_panel.add_child(_search_bar)
+
+	# Authentic APK Top-Left Survivor's Path Quest Tracker strip (matching live APK 06_home_clean.png!)
+	_quest_tracker_btn = Button.new()
+	_quest_tracker_btn.name = "QuestTrackerChip"
+	_quest_tracker_btn.position = Vector2(20, 96)
+	_quest_tracker_btn.size = Vector2(268, 44)
+	_quest_tracker_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.08, 0.10, 0.09, 0.44), Color(0.0, 0.0, 0.0, 0.0), 0, 2))
+	_quest_tracker_btn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(Color(0.14, 0.18, 0.16, 0.68), Color(0.95, 0.72, 0.22, 0.55), 1, 2))
+	_quest_tracker_btn.pressed.connect(func() -> void: InputHub.emit_action("toggle_quests"))
+	add_child(_quest_tracker_btn)
+	_quest_tracker_lbl = Label.new()
+	_quest_tracker_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_quest_tracker_lbl.offset_left = 8; _quest_tracker_lbl.offset_right = -6
+	_quest_tracker_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_quest_tracker_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_quest_tracker_lbl.add_theme_font_size_override("font_size", 13)
+	_quest_tracker_lbl.add_theme_color_override("font_color", Color(0.97, 0.78, 0.26))
+	_quest_tracker_lbl.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.85))
+	_quest_tracker_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_quest_tracker_btn.add_child(_quest_tracker_lbl)
 
 	# Desktop shortcut hint (F2 toggle)
 	_desktop_hint = Label.new()
-	_desktop_hint.text = "WASD: Ходьба | Space: Удар | E: Взять | C: Стелс | Q/R: Слоты | Tab: Рюкзак | K: Крафт | M: Карта | F2: HUD"
+	_desktop_hint.text = "WASD: Ходьба | Space: Удар | E: Взять | C: Стелс | Q/R: Слоты | Tab: Рюкзак | K: Крафт | M: Карта | J: Квесты | U: Поселение | O: Собаки | Y: Рейдеры"
 	_desktop_hint.anchor_left = 0.5; _desktop_hint.anchor_right = 0.5; _desktop_hint.anchor_top = 1.0; _desktop_hint.anchor_bottom = 1.0
 	_desktop_hint.offset_left = -380; _desktop_hint.offset_right = 380; _desktop_hint.offset_top = -22; _desktop_hint.offset_bottom = -4
 	_desktop_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -474,9 +503,13 @@ func _connect_events() -> void:
 	EventBus.equipment_changed.connect(_refresh_equipment_icons)
 	EventBus.weapon_changed.connect(func(_id: String, _d: int, _md: int) -> void: _refresh_equipment_icons())
 	EventBus.attack_target_changed.connect(_on_enemy_target)
-	EventBus.search_progress_changed.connect(func(act: bool, prog: float, _wp: Vector3) -> void:
+	EventBus.search_progress_changed.connect(func(act: bool, prog: float, wp: Vector3) -> void:
+		_search_active = act
+		_search_world_pos = wp
 		_search_panel.visible = act
-		_search_bar.custom_minimum_size.x = 172.0 * clampf(prog, 0.0, 1.0)
+		_search_bar.size.x = 106.0 * clampf(prog, 0.0, 1.0)
+		if act:
+			_update_search_bar_pos()
 	)
 	EventBus.settings_changed.connect(func() -> void:
 		set_mobile_layout(WorldState.mobile_hud_enabled)
@@ -583,26 +616,29 @@ func _on_enemy_target(target: Node) -> void:
 	_enemy_bar.size.x = 264.0 * clampf(float(th.hp) / float(maxi(1, th.max_hp)), 0.0, 1.0)
 
 
+func _update_search_bar_pos() -> void:
+	if _search_panel == null or not _search_active:
+		return
+	var cam := get_viewport().get_camera_3d() if get_viewport() != null else null
+	var anchor := player.global_position if is_instance_valid(player) else _search_world_pos
+	if cam != null and not cam.is_position_behind(anchor + Vector3(0.0, 2.25, 0.0)):
+		var sp := cam.unproject_position(anchor + Vector3(0.0, 2.25, 0.0))
+		_search_panel.position = sp - Vector2(_search_panel.size.x * 0.5, _search_panel.size.y * 0.5)
+	else:
+		var vp := get_viewport_rect().size
+		_search_panel.position = Vector2(vp.x * 0.5 - _search_panel.size.x * 0.5, vp.y * 0.42)
+
+
 func push_notification(text: String, is_alert: bool = false) -> void:
-	var pc := PanelContainer.new()
-	pc.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.08, 0.10, 0.09, 0.72), Color(0.85, 0.3, 0.2, 0.6) if is_alert else Color(0.32, 0.78, 0.65, 0.45), 1, 4))
-	pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var lbl := Label.new()
-	lbl.text = text
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", 16)
-	lbl.add_theme_color_override("font_color", Color(1.0, 0.78, 0.74) if is_alert else Color(0.94, 0.97, 0.93))
-	if UiSpriteHelper.font_bold() != null:
-		lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
-	pc.add_child(lbl)
-	_notify_box.add_child(pc)
-	var tw := create_tween()
-	tw.tween_interval(2.4)
-	tw.tween_property(pc, "modulate:a", 0.0, 0.45)
-	tw.tween_callback(pc.queue_free)
+	if is_alert:
+		EventBus.floating_delta_requested.emit(text, true)
+	else:
+		EventBus.toast_requested.emit(text)
 
 
 func _process(delta: float) -> void:
+	if _search_active:
+		_update_search_bar_pos()
 	if _dmg_vignette != null and _dmg_vignette_alpha > 0.001:
 		_dmg_vignette_alpha = maxf(0.0, _dmg_vignette_alpha - delta * 1.45)
 		_dmg_vignette.color = Color(0.75, 0.04, 0.04, _dmg_vignette_alpha)
@@ -618,6 +654,11 @@ func _process(delta: float) -> void:
 	_refresh_debuff_icons()
 	if _minimap != null and player != null:
 		(_minimap as MinimapRadar).update_radar(player)
+	if _quest_tracker_lbl != null and WorldState.survivors_path != null:
+		var qtxt := WorldState.survivors_path.get_active_tracker_text()
+		_quest_tracker_btn.visible = not qtxt.is_empty()
+		if _quest_tracker_lbl.text != qtxt:
+			_quest_tracker_lbl.text = qtxt
 
 
 func _input(event: InputEvent) -> void:

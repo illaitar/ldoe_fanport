@@ -6,10 +6,16 @@ extends Node3D
 signal request_exit_to_map()
 signal request_workbench(bench_kind: String)
 signal request_chopper()
+signal request_radio()
+signal request_shower()
 signal request_recycler(fid: String)
 signal request_acid_bath(fid: String)
 signal request_gunsmith(fid: String)
 signal request_furniture_ui(fid: String)
+signal request_dog_kennel()
+signal request_atv()
+signal request_boat()
+signal request_raiders()
 
 const EXIT_BORDER_M: float = 24.2
 
@@ -46,6 +52,16 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 	truck.setup("home_pickup_truck", AssetRegistry.tr_i2("lootbox_old_pickup", "Старый пикап"), "pickup_truck", "pine_crate", -1, 0.45)
 	truck.position = Vector3(-3.3, 0.0, 5.4)
 	truck.rotation_degrees.y = 32.0
+	var tsb := StaticBody3D.new()
+	tsb.collision_layer = 1
+	tsb.collision_mask = 0
+	var tcs := CollisionShape3D.new()
+	var tbs := BoxShape3D.new()
+	tbs.size = Vector3(2.1, 1.8, 4.4)
+	tcs.shape = tbs
+	tcs.position = Vector3(0.0, 0.9, 0.0)
+	tsb.add_child(tcs)
+	truck.add_child(tsb)
 	add_child(truck)
 
 	# Free-placement BaseFurnitureSystem (Chests Tier 1-4, Workbenches, Radio, Shower, Recycler, Acid Bath, Gunsmith Bench, Spike Traps!)
@@ -72,20 +88,11 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 	furniture_sys.gunsmith_requested.connect(func(fid: String) -> void: request_gunsmith.emit(fid))
 	furniture_sys.radio_requested.connect(func(_fid: String) -> void:
 		WorldState.bunker_code_known = true
-		EventBus.toast_requested.emit("Радиопередача: Код бункера «Альфа» сегодня — %s" % WorldState.bunker_code)
+		WorldState.notify_progression_event("radio_read_code", "bunker_alfa", 1)
+		request_radio.emit()
 	)
-	furniture_sys.shower_requested.connect(func(_fid: String, actor: Node3D) -> void:
-		if actor is PlayerController:
-			var pc := actor as PlayerController
-			if pc.inventory.count_item("water_bottle") < 2:
-				EventBus.toast_requested.emit("Для домашнего душа нужно 2 бутылки воды!")
-				return
-			pc.inventory.remove_item("water_bottle", 2)
-			pc.inventory.add_item("empty_bottle", 2)
-			if pc.status != null:
-				pc.status.wash_clean()
-			AudioHub.play_sfx("sounds_other_water", -4.0)
-			EventBus.toast_requested.emit("Вы помылись (-2 воды, +2 пустых бутылки). Запах смыт!")
+	furniture_sys.shower_requested.connect(func(_fid: String, _actor: Node3D) -> void:
+		request_shower.emit()
 	)
 
 	# Real drivable 3D ChopperController right outside Home Base cabin (Khaki mesh + physics + trunk + rear cargo rack!)
@@ -102,14 +109,20 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 			request_exit_to_map.emit()
 	)
 
-	# Perimeter trees, rocks, berry bushes & grass tufts
+	# Endgame Home Base Stations (real APK meshes: Dog Enclosure, ATV assembly pad, Motorboat pier/hull!)
+	DogKennelSystem.spawn_home_kennel_prop(self, Vector3(7.4, 0.0, 7.6), -20.0, func() -> void: request_dog_kennel.emit())
+	EndgameVehiclesSystem.spawn_atv_prop(self, Vector3(-7.6, 0.0, 9.2), 25.0, func() -> void: request_atv.emit())
+	EndgameVehiclesSystem.spawn_boat_prop(self, Vector3(8.8, 0.0, 14.5), -15.0, func() -> void: request_boat.emit())
+
+	# Perimeter trees, rocks, berry bushes, mushrooms & grass tufts
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 202612
-	for _i in range(18):
+	for _i in range(21):
 		var ang := rng.randf() * TAU
 		var rad := rng.randf_range(12.5, 22.0)
 		var pt := Vector3(cos(ang) * rad, 0.0, sin(ang) * rad)
-		var kind := "tree" if rng.randf() < 0.55 else ("rock" if rng.randf() < 0.78 else "berry")
+		var rv := rng.randf()
+		var kind := "tree" if rv < 0.48 else ("rock" if rv < 0.68 else ("berry" if rv < 0.84 else "mushroom"))
 		var hn := HarvestableNode.new()
 		hn.setup(kind, vfx)
 		hn.position = pt

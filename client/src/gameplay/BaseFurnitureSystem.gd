@@ -99,7 +99,7 @@ const FURNITURE_CATALOG := {
 		"role": "chest",
 		"chest_tier": 4,
 		"prefab": "",
-		"meshes": ["Chest_Storage", "Chest_Storage_top"],
+		"meshes": ["Chest_Storage"],
 		"mat": "Chest_Large_Builder",
 	},
 	"wood_workbench": {
@@ -1702,7 +1702,8 @@ func _update_node_transform(fid: String) -> void:
 		return
 	var entry := furniture[fid] as Dictionary
 	var cfg := FURNITURE_CATALOG.get(str(entry["kind"]), {}) as Dictionary
-	var y_off := 0.08 if bool(cfg.get("requires_floor", false)) else 0.0
+	# Floor_01 top surface is at y=0.16m; seat indoor furniture flush on top of floor so bases & TargetRing never sink!
+	var y_off := 0.16 if bool(cfg.get("requires_floor", false)) else 0.0
 	n.position = grid_to_world(int(entry["gx"]), int(entry["gz"])) + Vector3(0.0, y_off, 0.0)
 	n.rotation_degrees = Vector3(0.0, float(int(entry.get("rot_step", 0))) * 90.0, 0.0)
 
@@ -1728,8 +1729,15 @@ func _build_mesh_visual(kind: String, broken: bool = false) -> Node3D:
 		if m == null:
 			continue
 		var mi := MeshInstance3D.new()
-		mi.name = "Lid" if ("top" in mn.to_lower()) else mn
+		var mlow := mn.to_lower()
+		mi.name = "Lid" if ("top" in mlow) else mn
 		mi.mesh = m
+		if mlow == "chest_small_top":
+			mi.position = Vector3(0.0, 0.48, -0.31)
+		elif mlow == "chest_medium_top":
+			mi.position = Vector3(0.0, 0.47, -0.30)
+		elif mlow == "chest_large_top":
+			mi.position = Vector3(0.0, 0.49, -0.33)
 		if mat != null:
 			for si in range(m.get_surface_count()):
 				mi.set_surface_override_material(si, mat)
@@ -1743,6 +1751,41 @@ func _build_mesh_visual(kind: String, broken: bool = false) -> Node3D:
 		fb.position.y = 0.4
 		root.add_child(fb)
 	return root
+
+
+func _add_furniture_collider(root: Node3D, vis: Node3D, kind: String, role: String) -> void:
+	if role == "trap" or kind == "garden_bed":
+		return
+	var merged := AABB()
+	var has_aabb := false
+	var stack: Array[Node] = [vis]
+	while not stack.is_empty():
+		var cur := stack.pop_back() as Node
+		if cur is MeshInstance3D:
+			var mi := cur as MeshInstance3D
+			if mi.mesh != null:
+				var a := mi.transform * mi.get_aabb()
+				if a.size.length() > 0.05:
+					merged = a if not has_aabb else merged.merge(a)
+					has_aabb = true
+		for ch in cur.get_children():
+			stack.append(ch)
+	var sz := Vector3(1.0, 1.1, 0.8)
+	var ctr := Vector3(0.0, 0.55, 0.0)
+	if has_aabb:
+		sz = Vector3(clampf(merged.size.x * 0.90, 0.55, 1.75), clampf(merged.size.y, 0.55, 2.0), clampf(merged.size.z * 0.90, 0.45, 1.75))
+		ctr = Vector3(merged.position.x + merged.size.x * 0.5, sz.y * 0.5, merged.position.z + merged.size.z * 0.5)
+	var sb := StaticBody3D.new()
+	sb.name = "FurnitureCollider"
+	sb.collision_layer = 1
+	sb.collision_mask = 0
+	var cs := CollisionShape3D.new()
+	var bs := BoxShape3D.new()
+	bs.size = sz
+	cs.shape = bs
+	cs.position = ctr
+	sb.add_child(cs)
+	root.add_child(sb)
 
 
 func _spawn_furniture_node(fid: String) -> void:
@@ -1770,6 +1813,7 @@ func _spawn_furniture_node(fid: String) -> void:
 
 	var vis := _build_mesh_visual(kind, broken)
 	root.add_child(vis)
+	_add_furniture_collider(root, vis, kind, role)
 	if root is ChestProxy:
 		(root as ChestProxy).visual_root = vis
 

@@ -143,6 +143,79 @@ func spawn_gunshot(muzzle_pos: Vector3, hit_pos: Vector3, hit_flesh: bool = true
 		spawn_debris(hit_pos, Color(0.95, 0.82, 0.45))
 
 
+func spawn_shotgun_blast(muzzle_pos: Vector3, dir: Vector3, range_m: float, hit_positions: Array[Vector3] = []) -> void:
+	var fwd := Vector3(dir.x, 0.0, dir.z)
+	fwd = fwd.normalized() if fwd.length_squared() > 0.001 else Vector3.FORWARD
+	# Wide intense shotgun muzzle flash + heavy smoke plume
+	var flash := MeshInstance3D.new()
+	var fq := QuadMesh.new()
+	fq.size = Vector2(0.75, 0.75)
+	flash.mesh = fq
+	flash.material_override = _muzzle_mat
+	flash.position = muzzle_pos + fwd * 0.16
+	add_child(flash)
+	_active.append({"node": flash, "t": 0.0, "dur": 0.085, "kind": "flash"})
+
+	var fl := OmniLight3D.new()
+	fl.light_color = Color(1.0, 0.78, 0.34)
+	fl.light_energy = 4.6
+	fl.omni_range = 6.5
+	fl.position = muzzle_pos
+	add_child(fl)
+	_active.append({"node": fl, "t": 0.0, "dur": 0.08, "kind": "light"})
+
+	# 5 diverging buckshot pellet tracers across 36-deg cone!
+	for pi in range(5):
+		var spread_deg := lerpf(-18.0, 18.0, float(pi) / 4.0) + randf_range(-2.0, 2.0)
+		var pdir := fwd.rotated(Vector3.UP, deg_to_rad(spread_deg))
+		var pdist := range_m * randf_range(0.78, 1.0)
+		var end_p := muzzle_pos + pdir * pdist + Vector3(0.0, randf_range(-0.18, 0.12), 0.0)
+		var bolt := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.028, 0.028, minf(0.85, pdist * 0.35))
+		bolt.mesh = bm
+		bolt.material_override = _tracer_mat
+		bolt.position = muzzle_pos + pdir * 0.25
+		add_child(bolt)
+		if absf(pdir.dot(Vector3.UP)) < 0.99:
+			bolt.look_at(end_p, Vector3.UP)
+		_active.append({
+			"node": bolt, "t": 0.0, "dur": clampf(pdist / 42.0, 0.04, 0.16), "kind": "tracer",
+			"start": muzzle_pos + pdir * 0.25, "end": end_p,
+		})
+
+	# Heavier billowing white-grey powder smoke
+	for si in range(3):
+		var sm := MeshInstance3D.new()
+		var sq := QuadMesh.new()
+		var base_sz := 0.38 + float(si) * 0.12
+		sq.size = Vector2(base_sz, base_sz)
+		sm.mesh = sq
+		var smat := ShaderMaterial.new()
+		smat.shader = _smoke_shader
+		if _smoke_tex != null:
+			smat.set_shader_parameter("main_tex", _smoke_tex)
+		if _smoke_alpha_tex != null:
+			smat.set_shader_parameter("alpha_tex", _smoke_alpha_tex)
+			smat.set_shader_parameter("has_alpha_tex", true)
+			smat.set_shader_parameter("use_luma_alpha", false)
+		else:
+			smat.set_shader_parameter("has_alpha_tex", false)
+			smat.set_shader_parameter("use_luma_alpha", true)
+		smat.set_shader_parameter("tint_color", Color(0.90, 0.88, 0.84, 0.62))
+		smat.set_shader_parameter("fade", 1.0)
+		sm.material_override = smat
+		sm.position = muzzle_pos + fwd * (0.18 + float(si) * 0.14)
+		add_child(sm)
+		_active.append({
+			"node": sm, "mat": smat, "t": 0.0, "dur": 0.44 + float(si) * 0.12, "kind": "smoke",
+			"vel": Vector3(randf_range(-0.4, 0.4), 0.72 + float(si) * 0.2, randf_range(-0.4, 0.4)) + fwd * (0.9 - float(si) * 0.2),
+		})
+
+	for hp in hit_positions:
+		spawn_blood(hp)
+
+
 func spawn_blood(pos: Vector3) -> void:
 	for _i in range(5):
 		var m := MeshInstance3D.new()

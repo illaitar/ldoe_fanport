@@ -3,6 +3,8 @@ extends CanvasLayer
 
 const FurnSys = preload("res://src/gameplay/BaseFurnitureSystem.gd")
 const ModSys = preload("res://src/gameplay/WeaponModSystem.gd")
+const RECYCLER_PREFAB: String = "d3aad6e15bb748a2fc1110c34f1d9b1b/RecyclingPanel"
+const ACID_BATH_PREFAB: String = "24dff0d232a49b9f09d79c7eb78473c1/AcidBathPanel"
 
 signal panel_closed(panel_name: String)
 
@@ -23,13 +25,9 @@ var _furn_selected_fid: String = ""
 
 var _rec_root: Control = null
 var _rec_inv_grid: GridContainer = null
-var _rec_skills_box: VBoxContainer = null
-var _rec_input_host: Control = null
-var _rec_preview_box: VBoxContainer = null
-var _rec_output_grid: GridContainer = null
-var _rec_prog_fill: ColorRect = null
-var _rec_prog_lbl: Label = null
-var _rec_collect_btn: Button = null
+var _rec_built: UnityUiBuilder.BuiltUi = null
+var _rec_list_panel: Control = null
+var _rec_skip_lbl: Label = null
 
 var _gun_root: Control = null
 var _gun_weapon_tabs: HBoxContainer = null
@@ -42,17 +40,8 @@ var _gun_slot_id: String = "sight"
 
 var _acid_root: Control = null
 var _acid_inv_grid: GridContainer = null
-var _acid_status_lbl: Label = null
-var _acid_acid_lbl: Label = null
-var _acid_filter_lbl: Label = null
-var _acid_filter_fill: ColorRect = null
-var _acid_prog_fill: ColorRect = null
-var _acid_prog_lbl: Label = null
-var _acid_loot_grid: GridContainer = null
-var _acid_add_acid_btn: Button = null
-var _acid_add_filter_btn: Button = null
-var _acid_insert_box_btn: Button = null
-var _acid_collect_btn: Button = null
+var _acid_built: UnityUiBuilder.BuiltUi = null
+var _acid_skip_lbl: Label = null
 
 
 func _ready() -> void:
@@ -159,18 +148,9 @@ func _populate_inv_grid(grid: GridContainer, inv: InventoryComp, on_click: Calla
 		ch.queue_free()
 	for i in range(inv.get_capacity()):
 		var slot := inv.get_slot(i)
-		var idx := i
-		if on_click.is_valid():
-			var b := Button.new()
-			b.flat = true
-			b.custom_minimum_size = Vector2(68, 68)
-			var vis := UiSpriteHelper.make_item_slot_visual(slot, Vector2(68, 68), false)
-			vis.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			b.add_child(vis)
-			b.pressed.connect(func() -> void: on_click.call(idx))
-			grid.add_child(b)
-		else:
-			grid.add_child(UiSpriteHelper.make_item_slot_visual(slot, Vector2(68, 68), false))
+		var cell := StationInvDragSlot.new()
+		cell.setup(i, slot, on_click)
+		grid.add_child(cell)
 
 
 func _build_furniture_panel() -> void:
@@ -515,7 +495,7 @@ func _make_furniture_row_card(sprite_name: String, title_txt: String, sub_txt: S
 
 func _build_recycler_dialog() -> void:
 	_rec_root = Control.new()
-	_rec_root.name = "RecyclerDialog"
+	_rec_root.name = "ApkRecyclerDialog"
 	_rec_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_rec_root.visible = false
 	add_child(_rec_root)
@@ -523,94 +503,87 @@ func _build_recycler_dialog() -> void:
 
 	_rec_inv_grid = _make_left_inv_host(_rec_root)
 
-	var right := VBoxContainer.new()
-	right.anchor_left = 0.465; right.anchor_right = 0.91
-	right.anchor_top = 0.045; right.anchor_bottom = 0.945
-	right.add_theme_constant_override("separation", 10)
-	_rec_root.add_child(right)
-	right.add_child(_make_header("workbench_recycling", AssetRegistry.tr_i2("inventory_stack_view_workbench_recycling_name", "Станок для переработки")))
+	var right_host := Control.new()
+	right_host.anchor_left = 0.47; right_host.anchor_right = 0.915
+	right_host.anchor_top = 0.02; right_host.anchor_bottom = 0.98
+	_rec_root.add_child(right_host)
 
-	var top_row := HBoxContainer.new()
-	top_row.add_theme_constant_override("separation", 12)
-	right.add_child(top_row)
-
-	var in_col := VBoxContainer.new()
-	in_col.add_theme_constant_override("separation", 6)
-	top_row.add_child(in_col)
-	var in_lbl := Label.new()
-	in_lbl.text = "РАЗБОР"
-	in_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	in_lbl.add_theme_font_size_override("font_size", 13)
-	in_lbl.add_theme_color_override("font_color", Color(0.78, 0.86, 0.82))
-	in_col.add_child(in_lbl)
-	_rec_input_host = CenterContainer.new()
-	_rec_input_host.custom_minimum_size = Vector2(78, 78)
-	in_col.add_child(_rec_input_host)
-
-	var prog_col := VBoxContainer.new()
-	prog_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	prog_col.alignment = BoxContainer.ALIGNMENT_CENTER
-	prog_col.add_theme_constant_override("separation", 6)
-	top_row.add_child(prog_col)
-	_rec_prog_lbl = Label.new()
-	_rec_prog_lbl.text = "Нажмите на предмет в инвентаре слева, чтобы разобрать"
-	_rec_prog_lbl.add_theme_font_size_override("font_size", 14)
-	_rec_prog_lbl.add_theme_color_override("font_color", Color(0.74, 0.94, 0.86))
-	prog_col.add_child(_rec_prog_lbl)
-	var pbg := ColorRect.new()
-	pbg.custom_minimum_size = Vector2(0, 14)
-	pbg.color = Color(0.08, 0.10, 0.09, 0.95)
-	prog_col.add_child(pbg)
-	_rec_prog_fill = ColorRect.new()
-	_rec_prog_fill.anchor_left = 0.0; _rec_prog_fill.anchor_top = 0.0; _rec_prog_fill.anchor_bottom = 1.0
-	_rec_prog_fill.anchor_right = 0.0
-	_rec_prog_fill.color = Color(0.24, 0.86, 0.78, 1.0)
-	pbg.add_child(_rec_prog_fill)
-
-	_rec_preview_box = VBoxContainer.new()
-	_rec_preview_box.add_theme_constant_override("separation", 4)
-	prog_col.add_child(_rec_preview_box)
-
-	var out_hdr := HBoxContainer.new()
-	out_hdr.add_theme_constant_override("separation", 10)
-	right.add_child(out_hdr)
-	var out_l := Label.new()
-	out_l.text = "ГОТОВЫЕ РЕСУРСЫ"
-	out_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	out_l.add_theme_font_size_override("font_size", 14)
-	out_l.add_theme_color_override("font_color", Color(0.84, 0.90, 0.86))
-	out_hdr.add_child(out_l)
-	_rec_collect_btn = _make_btn("◄ ЗАБРАТЬ ВСЁ", Vector2(150, 36), true, func() -> void:
-		if _furniture_sys != null and _active_inv != null:
-			var got := _furniture_sys.recycler_collect_output(_active_fid, _active_inv)
-			if got > 0:
-				EventBus.toast_requested.emit("Собрано ресурсов: %d" % got)
-			_refresh_recycler_ui()
+	_rec_built = UnityUiBuilder.build_from_pack(
+		RECYCLER_PREFAB,
+		Vector2(1280.0, 720.0),
+		UiSpriteHelper.font_regular(),
+		true,
+		UnityUiBuilder.LDOE_REF_RES
 	)
-	out_hdr.add_child(_rec_collect_btn)
-
-	_rec_output_grid = GridContainer.new()
-	_rec_output_grid.columns = 6
-	_rec_output_grid.add_theme_constant_override("h_separation", 6)
-	_rec_output_grid.add_theme_constant_override("v_separation", 6)
-	right.add_child(_rec_output_grid)
-
-	var sk_lbl := Label.new()
-	sk_lbl.text = "НАВЫКИ ПЕРЕРАБОТКИ (Ур. 1–50)"
-	sk_lbl.add_theme_font_size_override("font_size", 14)
-	sk_lbl.add_theme_color_override("font_color", Color(0.76, 0.88, 0.84))
-	right.add_child(sk_lbl)
-
-	var sk_scroll := ScrollContainer.new()
-	sk_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sk_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	right.add_child(sk_scroll)
-	_rec_skills_box = VBoxContainer.new()
-	_rec_skills_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_rec_skills_box.add_theme_constant_override("separation", 6)
-	sk_scroll.add_child(_rec_skills_box)
+	if _rec_built != null and _rec_built.root != null:
+		UnityUiBuilder.activate_dialog(_rec_built.root)
+		right_host.add_child(_rec_built.root)
+		for hide_nm in ["UpgradeButton", "AdsButton", "LabelNotify", "ListPanel", "Tip"]:
+			var hn := _rec_built.find_first(hide_nm)
+			if hn != null:
+				hn.visible = false
+		_rec_list_panel = _rec_built.find_first("ListPanel")
+		var list_btn := UnityUiBuilder.get_button(_rec_built.find_first("ListButton"))
+		if list_btn != null:
+			list_btn.pressed.connect(func() -> void:
+				if _rec_list_panel != null:
+					_rec_list_panel.visible = not _rec_list_panel.visible
+			)
+		var mat_cell := _rec_built.find_first("MaterialCell")
+		if mat_cell != null:
+			var drop := StationDropOverlay.new()
+			drop.setup(
+				func(inv_idx: int) -> void:
+					if _furniture_sys != null and _active_inv != null and _furniture_sys.recycler_insert_item(_active_fid, _active_inv, inv_idx):
+						_refresh_recycler_ui(),
+				func() -> void:
+					if _furniture_sys != null and _active_inv != null and _furniture_sys.recycler_cancel_input(_active_fid, _active_inv):
+						_refresh_recycler_ui()
+			)
+			mat_cell.add_child(drop)
+		var out_p := _rec_built.find_first("Output")
+		if out_p != null:
+			for cnm in ["Cell", "Cell (1)", "Cell (2)", "Cell (3)"]:
+				var oc := UnityUiBuilder.find_node(out_p, cnm)
+				if oc != null:
+					var ob := Button.new()
+					ob.flat = true
+					ob.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+					ob.pressed.connect(_collect_recycler_outputs)
+					oc.add_child(ob)
+		var skip_ctrl := _rec_built.find_first("SkipButton")
+		if skip_ctrl != null:
+			var pr := UnityUiBuilder.find_node(skip_ctrl, "Price")
+			if pr != null: pr.visible = false
+			_rec_skip_lbl = UnityUiBuilder.find_node(skip_ctrl, "Text") as Label
+			var sb := UnityUiBuilder.get_button(skip_ctrl)
+			if sb != null:
+				sb.pressed.connect(_on_recycler_action_btn)
 
 	_rec_root.add_child(LootDialogView.make_close_strip(close_all))
+
+
+func _collect_recycler_outputs() -> void:
+	if _furniture_sys == null or _active_inv == null:
+		return
+	var got := _furniture_sys.recycler_collect_output(_active_fid, _active_inv)
+	if got > 0:
+		EventBus.toast_requested.emit("Собрано ресурсов: %d" % got)
+	_refresh_recycler_ui()
+
+
+func _on_recycler_action_btn() -> void:
+	if _furniture_sys == null or _active_inv == null:
+		return
+	var rs := _furniture_sys.get_recycler_state(_active_fid)
+	var outs: Array = rs.get("outputs", []) as Array
+	if not outs.is_empty():
+		_collect_recycler_outputs()
+		return
+	var cur_in := rs.get("input", {}) as Dictionary
+	if not InventoryComp.is_slot_empty(cur_in):
+		_furniture_sys.recycler_tick(_active_fid, 9999.0)
+		_refresh_recycler_ui()
 
 
 func open_recycler(furniture_sys: FurnSys, fid: String, inv: InventoryComp) -> void:
@@ -622,7 +595,7 @@ func open_recycler(furniture_sys: FurnSys, fid: String, inv: InventoryComp) -> v
 
 
 func _refresh_recycler_ui() -> void:
-	if _furniture_sys == null or _active_inv == null:
+	if _furniture_sys == null or _active_inv == null or _rec_built == null:
 		return
 	_populate_inv_grid(_rec_inv_grid, _active_inv, func(idx: int) -> void:
 		if _furniture_sys.recycler_insert_item(_active_fid, _active_inv, idx):
@@ -630,113 +603,110 @@ func _refresh_recycler_ui() -> void:
 	)
 	var rs := _furniture_sys.get_recycler_state(_active_fid)
 	var cur_in := rs.get("input", {}) as Dictionary
+	var has_in := not InventoryComp.is_slot_empty(cur_in)
 
-	for ch in _rec_input_host.get_children():
-		ch.queue_free()
-	var in_btn := Button.new()
-	in_btn.flat = true
-	in_btn.custom_minimum_size = Vector2(74, 74)
-	var vis := UiSpriteHelper.make_item_slot_visual(cur_in, Vector2(74, 74), not InventoryComp.is_slot_empty(cur_in), "workbench_recycling")
-	vis.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	in_btn.add_child(vis)
-	in_btn.pressed.connect(func() -> void:
-		if _furniture_sys.recycler_cancel_input(_active_fid, _active_inv):
-			_refresh_recycler_ui()
-	)
-	_rec_input_host.add_child(in_btn)
+	var mat_cell := _rec_built.find_first("MaterialCell")
+	if mat_cell != null:
+		var ic := UnityUiBuilder.find_node(mat_cell, "Icon") as TextureRect
+		var amt := UnityUiBuilder.find_node(mat_cell, "Amount") as Label
+		var tip := UnityUiBuilder.find_node(mat_cell, "Tip")
+		var rec_anim := UnityUiBuilder.find_node(mat_cell, "Recycling")
+		if ic != null:
+			ic.visible = has_in
+			if has_in: UiSpriteHelper.apply_item_icon(ic, str(cur_in["item_id"]))
+		if amt != null:
+			amt.visible = has_in
+			amt.text = str(int(cur_in.get("count", 1)))
+		if tip != null: tip.visible = not has_in
+		if rec_anim != null: rec_anim.visible = has_in
 
-	for ch in _rec_preview_box.get_children():
-		ch.queue_free()
-	if not InventoryComp.is_slot_empty(cur_in):
-		var prev := _furniture_sys.get_recycler_preview(str(cur_in["item_id"]), int(cur_in.get("durability", -1)))
-		var cat := str(prev.get("category", "other"))
-		var ccfg := FurnSys.RECYCLER_CATEGORIES.get(cat, {}) as Dictionary
-		var cname := AssetRegistry.tr_i2(str(ccfg.get("i2", "")), str(ccfg.get("fallback", cat)))
-		var pl := Label.new()
-		pl.text = "Категория: %s (Ур.%d)  •  +%d опыта" % [cname, int(prev.get("level", 1)), int(prev.get("xp_gain", 0))]
-		pl.add_theme_font_size_override("font_size", 13)
-		pl.add_theme_color_override("font_color", Color(0.84, 0.90, 0.86))
-		_rec_preview_box.add_child(pl)
-		var prow := HBoxContainer.new()
-		prow.add_theme_constant_override("separation", 8)
-		_rec_preview_box.add_child(prow)
-		for o_v in (prev.get("outputs", []) as Array):
-			var o := o_v as Dictionary
-			var oiid := str(o["item_id"])
-			var onm := str(ConfigDB.get_item(oiid).get("name", oiid))
-			var ol := Label.new()
-			ol.text = "%s: %d%%" % [onm, int(round(float(o["chance"]) * 100.0))]
-			ol.add_theme_font_size_override("font_size", 12)
-			ol.add_theme_color_override("font_color", Color(0.55, 0.94, 0.78))
-			prow.add_child(ol)
-
-	for ch in _rec_output_grid.get_children():
-		ch.queue_free()
+	var prev := _furniture_sys.get_recycler_preview(str(cur_in.get("item_id", "")), int(cur_in.get("durability", -1))) if has_in else {}
+	var prev_outs: Array = prev.get("outputs", []) as Array
 	var outs: Array = rs.get("outputs", []) as Array
-	for j in range(FurnSys.RECYCLER_MAX_OUTPUT_SLOTS):
-		var slot := (outs[j] as Dictionary) if (j < outs.size() and outs[j] is Dictionary) else {}
-		_rec_output_grid.add_child(UiSpriteHelper.make_item_slot_visual(slot, Vector2(64, 64), false))
-	_rec_collect_btn.disabled = outs.is_empty()
+	var out_p := _rec_built.find_first("Output")
+	if out_p != null:
+		var cnames := ["Cell", "Cell (1)", "Cell (2)", "Cell (3)"]
+		for i in range(4):
+			var oc := UnityUiBuilder.find_node(out_p, cnames[i])
+			if oc == null: continue
+			var ic := UnityUiBuilder.find_node(oc, "ItemIcon") as TextureRect
+			var cnt := UnityUiBuilder.find_node(oc, "Count") as Label
+			var ch_l := UnityUiBuilder.find_node(oc, "Chance") as Label
+			if i < outs.size() and outs[i] is Dictionary and not InventoryComp.is_slot_empty(outs[i] as Dictionary):
+				var sl := outs[i] as Dictionary
+				if ic != null: ic.visible = true; UiSpriteHelper.apply_item_icon(ic, str(sl["item_id"]))
+				if cnt != null: cnt.visible = true; cnt.text = str(int(sl.get("count", 1)))
+				if ch_l != null: ch_l.visible = true; ch_l.text = "ГОТОВО"
+			elif i < prev_outs.size():
+				var po := prev_outs[i] as Dictionary
+				if ic != null: ic.visible = true; UiSpriteHelper.apply_item_icon(ic, str(po["item_id"]))
+				if cnt != null: cnt.visible = false
+				if ch_l != null: ch_l.visible = true; ch_l.text = "%d%%" % int(round(float(po["chance"]) * 100.0))
+			else:
+				if ic != null: ic.visible = false
+				if cnt != null: cnt.visible = false
+				if ch_l != null: ch_l.visible = false
 
-	for ch in _rec_skills_box.get_children():
-		ch.queue_free()
-	for cat_id in ["electronics", "firearms", "clothing", "mechanics", "other"]:
-		var sk := _furniture_sys.get_recycler_skill(cat_id)
-		var ccfg := FurnSys.RECYCLER_CATEGORIES[cat_id] as Dictionary
-		var row := PanelContainer.new()
-		row.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.11, 0.14, 0.13, 0.88), Color(0.24, 0.34, 0.32, 0.80), 1, 2))
-		var rmg := MarginContainer.new()
-		rmg.add_theme_constant_override("margin_left", 8); rmg.add_theme_constant_override("margin_right", 8)
-		rmg.add_theme_constant_override("margin_top", 4); rmg.add_theme_constant_override("margin_bottom", 4)
-		row.add_child(rmg)
-		var hb := HBoxContainer.new()
-		hb.add_theme_constant_override("separation", 8)
-		rmg.add_child(hb)
-		var ic := TextureRect.new()
-		ic.custom_minimum_size = Vector2(28, 28)
-		UiSpriteHelper.apply_sprite(ic, str(ccfg["icon"]))
-		hb.add_child(ic)
-		var vb := VBoxContainer.new()
-		vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		vb.add_theme_constant_override("separation", 3)
-		hb.add_child(vb)
-		var lvl := int(sk["level"])
-		var xp := int(sk["xp"])
-		var xpn := int(sk["xp_next"])
-		var cname := AssetRegistry.tr_i2(str(ccfg["i2"]), str(ccfg["fallback"]))
-		var lbl := Label.new()
-		lbl.text = "%s — Ур. %d / %d (%s)" % [cname, lvl, FurnSys.RECYCLER_MAX_LEVEL, ("МАКС" if xpn <= 0 else ("%d/%d XP" % [xp, xpn]))]
-		lbl.add_theme_font_size_override("font_size", 13)
-		lbl.add_theme_color_override("font_color", Color.WHITE)
-		vb.add_child(lbl)
-		var bbg := ColorRect.new()
-		bbg.custom_minimum_size = Vector2(0, 7)
-		bbg.color = Color(0.07, 0.09, 0.08, 0.95)
-		vb.add_child(bbg)
-		var bf := ColorRect.new()
-		bf.anchor_left = 0.0; bf.anchor_top = 0.0; bf.anchor_bottom = 1.0
-		bf.anchor_right = 1.0 if xpn <= 0 else clampf(float(xp) / float(maxi(1, xpn)), 0.0, 1.0)
-		bf.color = Color(0.28, 0.86, 0.72, 1.0)
-		bbg.add_child(bf)
-		_rec_skills_box.add_child(row)
+	# Active category scale bar
+	var act_cat := str(prev.get("category", "electronics"))
+	var sk := _furniture_sys.get_recycler_skill(act_cat)
+	var ccfg := FurnSys.RECYCLER_CATEGORIES.get(act_cat, FurnSys.RECYCLER_CATEGORIES["electronics"]) as Dictionary
+	var sc_panel := _rec_built.find_first("ScalePanel")
+	if sc_panel != null:
+		var sc_root := UnityUiBuilder.find_node(sc_panel, "Scale")
+		if sc_root != null:
+			var nm_l := UnityUiBuilder.find_node(sc_root, "Name") as Label
+			var lv_l := UnityUiBuilder.find_node(sc_root, "Level") as Label
+			var ic_s := UnityUiBuilder.find_node(sc_root, "Icon") as TextureRect
+			var bar := UnityUiBuilder.find_node(sc_root, "Bar")
+			if nm_l != null: nm_l.text = AssetRegistry.tr_i2(str(ccfg["i2"]), str(ccfg["fallback"]))
+			if lv_l != null: lv_l.text = str(int(sk["level"]))
+			if ic_s != null: UiSpriteHelper.apply_sprite(ic_s, str(ccfg["icon"]))
+			if bar != null:
+				var blvl := UnityUiBuilder.find_node(bar, "Level")
+				if blvl != null:
+					var xpn := int(sk["xp_next"])
+					blvl.anchor_right = 1.0 if xpn <= 0 else clampf(float(sk["xp"]) / float(maxi(1, xpn)), 0.0, 1.0)
 
+	# All 5 category skill rows inside APK ListPanel
+	if _rec_list_panel != null:
+		var cats := ["electronics", "firearms", "clothing", "mechanics", "other"]
+		for si in range(6):
+			var snm := "Scale" if si == 0 else ("Scale (%d)" % si)
+			var sr := UnityUiBuilder.find_node(_rec_list_panel, snm)
+			if sr == null: continue
+			if si < cats.size():
+				sr.visible = true
+				var cid: String = str(cats[si])
+				var csk := _furniture_sys.get_recycler_skill(cid)
+				var cc := FurnSys.RECYCLER_CATEGORIES[cid] as Dictionary
+				var nl := UnityUiBuilder.find_node(sr, "Name") as Label
+				var ll := UnityUiBuilder.find_node(sr, "Level") as Label
+				var ic2 := UnityUiBuilder.find_node(sr, "Icon") as TextureRect
+				if nl != null: nl.text = AssetRegistry.tr_i2(str(cc["i2"]), str(cc["fallback"]))
+				if ll != null: ll.text = str(int(csk["level"]))
+				if ic2 != null: UiSpriteHelper.apply_sprite(ic2, str(cc["icon"]))
+			else:
+				sr.visible = false
+
+	if _rec_skip_lbl != null:
+		_rec_skip_lbl.text = "ЗАБРАТЬ ВСЁ" if not outs.is_empty() else ("УСКОРИТЬ" if has_in else "РАЗОБРАТЬ")
 	_update_recycler_progress_bar()
 
 
 func _update_recycler_progress_bar() -> void:
-	if _furniture_sys == null or _rec_prog_fill == null or _rec_prog_lbl == null:
+	if _furniture_sys == null or _rec_built == null:
 		return
 	var rs := _furniture_sys.get_recycler_state(_active_fid)
 	var cur_in := rs.get("input", {}) as Dictionary
-	if InventoryComp.is_slot_empty(cur_in):
-		_rec_prog_fill.anchor_right = 0.0
-		_rec_prog_lbl.text = "Нажмите на предмет в инвентаре слева, чтобы разобрать"
-	else:
-		var dur := maxf(1.0, float(rs.get("duration", 30.0)))
-		var prog := clampf(float(rs.get("progress", 0.0)), 0.0, dur)
-		_rec_prog_fill.anchor_right = clampf(prog / dur, 0.0, 1.0)
-		var nm := str(ConfigDB.get_item(str(cur_in["item_id"])).get("name", cur_in["item_id"]))
-		_rec_prog_lbl.text = "Переработка «%s» (×%d): осталось %.1f с" % [nm, int(cur_in.get("count", 1)), maxf(0.0, dur - prog)]
+	var t_lbl := _rec_built.find_first("Timer") as Label
+	if t_lbl != null:
+		if InventoryComp.is_slot_empty(cur_in):
+			t_lbl.text = "00:00"
+		else:
+			var dur := maxf(1.0, float(rs.get("duration", 30.0)))
+			var prog := clampf(float(rs.get("progress", 0.0)), 0.0, dur)
+			t_lbl.text = "%d с" % int(ceilf(maxf(0.0, dur - prog)))
 
 
 func _build_gunsmith_dialog() -> void:
@@ -1025,7 +995,7 @@ func _make_stat_compare_row(label: String, before_v: float, after_v: float, max_
 
 func _build_acid_bath_dialog() -> void:
 	_acid_root = Control.new()
-	_acid_root.name = "AcidBathDialog"
+	_acid_root.name = "ApkAcidBathDialog"
 	_acid_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_acid_root.visible = false
 	add_child(_acid_root)
@@ -1033,110 +1003,93 @@ func _build_acid_bath_dialog() -> void:
 
 	_acid_inv_grid = _make_left_inv_host(_acid_root)
 
-	var right := VBoxContainer.new()
-	right.anchor_left = 0.465; right.anchor_right = 0.91
-	right.anchor_top = 0.045; right.anchor_bottom = 0.945
-	right.add_theme_constant_override("separation", 10)
-	_acid_root.add_child(right)
-	right.add_child(_make_header("workbench_bath", AssetRegistry.tr_i2("ui_acid_bath_dialog_caption", "Кислотная ванна")))
+	var right_host := Control.new()
+	right_host.anchor_left = 0.47; right_host.anchor_right = 0.915
+	right_host.anchor_top = 0.02; right_host.anchor_bottom = 0.98
+	_acid_root.add_child(right_host)
 
-	_acid_status_lbl = Label.new()
-	_acid_status_lbl.add_theme_font_size_override("font_size", 15)
-	_acid_status_lbl.add_theme_color_override("font_color", Color(0.76, 0.94, 0.86))
-	right.add_child(_acid_status_lbl)
-
-	var cons_row := HBoxContainer.new()
-	cons_row.add_theme_constant_override("separation", 10)
-	right.add_child(cons_row)
-
-	var acid_card := PanelContainer.new()
-	acid_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	acid_card.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.12, 0.15, 0.14, 0.92), Color(0.28, 0.44, 0.40, 0.85), 1, 2))
-	cons_row.add_child(acid_card)
-	var avb := VBoxContainer.new()
-	avb.add_theme_constant_override("separation", 6)
-	acid_card.add_child(avb)
-	_acid_acid_lbl = Label.new()
-	_acid_acid_lbl.add_theme_font_size_override("font_size", 14)
-	avb.add_child(_acid_acid_lbl)
-	_acid_add_acid_btn = _make_btn("+ СЕРНАЯ КИСЛОТА", Vector2(0, 38), true, func() -> void:
-		if _furniture_sys != null and _active_inv != null:
-			_furniture_sys.acid_bath_add_consumable(_active_fid, _active_inv, "sulphuric_acid", 1)
-			_refresh_acid_bath_ui()
+	_acid_built = UnityUiBuilder.build_from_pack(
+		ACID_BATH_PREFAB,
+		Vector2(1280.0, 720.0),
+		UiSpriteHelper.font_regular(),
+		true,
+		UnityUiBuilder.LDOE_REF_RES
 	)
-	avb.add_child(_acid_add_acid_btn)
+	if _acid_built != null and _acid_built.root != null:
+		UnityUiBuilder.activate_dialog(_acid_built.root)
+		right_host.add_child(_acid_built.root)
+		for hide_nm in ["AdsButton", "LabelNotify", "TipPanel"]:
+			var hn := _acid_built.find_first(hide_nm)
+			if hn != null: hn.visible = false
 
-	var filt_card := PanelContainer.new()
-	filt_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	filt_card.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.12, 0.15, 0.14, 0.92), Color(0.28, 0.44, 0.40, 0.85), 1, 2))
-	cons_row.add_child(filt_card)
-	var fvb := VBoxContainer.new()
-	fvb.add_theme_constant_override("separation", 6)
-	filt_card.add_child(fvb)
-	_acid_filter_lbl = Label.new()
-	_acid_filter_lbl.add_theme_font_size_override("font_size", 14)
-	fvb.add_child(_acid_filter_lbl)
-	var fbg := ColorRect.new()
-	fbg.custom_minimum_size = Vector2(0, 8)
-	fbg.color = Color(0.07, 0.09, 0.08, 0.95)
-	fvb.add_child(fbg)
-	_acid_filter_fill = ColorRect.new()
-	_acid_filter_fill.anchor_left = 0.0; _acid_filter_fill.anchor_top = 0.0; _acid_filter_fill.anchor_bottom = 1.0
-	_acid_filter_fill.anchor_right = 0.0
-	_acid_filter_fill.color = Color(0.32, 0.84, 0.92, 1.0)
-	fbg.add_child(_acid_filter_fill)
-	_acid_add_filter_btn = _make_btn("+ ВОЗДУШНЫЙ ФИЛЬТР", Vector2(0, 38), true, func() -> void:
-		if _furniture_sys != null and _active_inv != null:
-			_furniture_sys.acid_bath_add_consumable(_active_fid, _active_inv, "air_filter", 1)
-			_refresh_acid_bath_ui()
-	)
-	fvb.add_child(_acid_add_filter_btn)
+		var box_c := _acid_built.find_first("BoxCell")
+		if box_c != null:
+			var bdrop := StationDropOverlay.new()
+			bdrop.setup(
+				func(_idx: int) -> void: _acid_try_insert_or_collect(),
+				func() -> void: _acid_try_insert_or_collect()
+			)
+			box_c.add_child(bdrop)
+		var acid_c := _acid_built.find_first("AcidCell")
+		if acid_c != null:
+			var adrop := StationDropOverlay.new()
+			adrop.setup(
+				func(_idx: int) -> void: _acid_add_item("sulphuric_acid"),
+				func() -> void: _acid_add_item("sulphuric_acid")
+			)
+			acid_c.add_child(adrop)
+		var filt_c := _acid_built.find_first("FilterCell")
+		if filt_c != null:
+			var fdrop := StationDropOverlay.new()
+			fdrop.setup(
+				func(_idx: int) -> void: _acid_add_item("air_filter"),
+				func() -> void: _acid_add_item("air_filter")
+			)
+			filt_c.add_child(fdrop)
 
-	_acid_insert_box_btn = _make_btn("ПОМЕСТИТЬ ЗАРАЖЁННЫЙ ЯЩИК", Vector2(0, 44), true, func() -> void:
-		if _furniture_sys != null and _active_inv != null:
-			if _furniture_sys.acid_bath_insert_box_from_inv(_active_fid, _active_inv):
-				_refresh_acid_bath_ui()
-	)
-	right.add_child(_acid_insert_box_btn)
-
-	_acid_prog_lbl = Label.new()
-	_acid_prog_lbl.add_theme_font_size_override("font_size", 14)
-	_acid_prog_lbl.add_theme_color_override("font_color", Color(0.68, 0.96, 0.78))
-	right.add_child(_acid_prog_lbl)
-	var abg := ColorRect.new()
-	abg.custom_minimum_size = Vector2(0, 14)
-	abg.color = Color(0.07, 0.09, 0.08, 0.95)
-	right.add_child(abg)
-	_acid_prog_fill = ColorRect.new()
-	_acid_prog_fill.anchor_left = 0.0; _acid_prog_fill.anchor_top = 0.0; _acid_prog_fill.anchor_bottom = 1.0
-	_acid_prog_fill.anchor_right = 0.0
-	_acid_prog_fill.color = Color(0.38, 0.92, 0.42, 1.0)
-	abg.add_child(_acid_prog_fill)
-
-	var loot_hdr := HBoxContainer.new()
-	right.add_child(loot_hdr)
-	var ll := Label.new()
-	ll.text = "ОЧИЩЕННЫЙ ЭЛИТНЫЙ ЯЩИК"
-	ll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ll.add_theme_font_size_override("font_size", 14)
-	ll.add_theme_color_override("font_color", Color(0.84, 0.90, 0.86))
-	loot_hdr.add_child(ll)
-	_acid_collect_btn = _make_btn("◄ ЗАБРАТЬ ВСЁ", Vector2(150, 38), true, func() -> void:
-		if _furniture_sys != null and _active_inv != null:
-			var got := _furniture_sys.acid_bath_collect_loot(_active_fid, _active_inv)
-			if got > 0:
-				EventBus.toast_requested.emit("Забрано элитных предметов: %d" % got)
-			_refresh_acid_bath_ui()
-	)
-	loot_hdr.add_child(_acid_collect_btn)
-
-	_acid_loot_grid = GridContainer.new()
-	_acid_loot_grid.columns = 5
-	_acid_loot_grid.add_theme_constant_override("h_separation", 6)
-	_acid_loot_grid.add_theme_constant_override("v_separation", 6)
-	right.add_child(_acid_loot_grid)
+		var skip_c := _acid_built.find_first("SkipButton")
+		if skip_c != null:
+			var pr := UnityUiBuilder.find_node(skip_c, "Price")
+			if pr != null: pr.visible = false
+			_acid_skip_lbl = UnityUiBuilder.find_node(skip_c, "Text") as Label
+			var sb := UnityUiBuilder.get_button(skip_c)
+			if sb != null:
+				sb.pressed.connect(_on_acid_action_btn)
 
 	_acid_root.add_child(LootDialogView.make_close_strip(close_all))
+
+
+func _acid_add_item(iid: String) -> void:
+	if _furniture_sys != null and _active_inv != null:
+		_furniture_sys.acid_bath_add_consumable(_active_fid, _active_inv, iid, 1)
+		_refresh_acid_bath_ui()
+
+
+func _acid_try_insert_or_collect() -> void:
+	if _furniture_sys == null or _active_inv == null:
+		return
+	var ab := _furniture_sys.get_acid_bath_state(_active_fid)
+	if bool(ab.get("cleaned_ready", false)):
+		var got := _furniture_sys.acid_bath_collect_loot(_active_fid, _active_inv)
+		if got > 0:
+			EventBus.toast_requested.emit("Забрано элитных предметов из кислотной ванны: %d" % got)
+		_refresh_acid_bath_ui()
+	else:
+		if _furniture_sys.acid_bath_insert_box_from_inv(_active_fid, _active_inv):
+			_refresh_acid_bath_ui()
+
+
+func _on_acid_action_btn() -> void:
+	if _furniture_sys == null or _active_inv == null:
+		return
+	var ab := _furniture_sys.get_acid_bath_state(_active_fid)
+	if bool(ab.get("cleaned_ready", false)):
+		_acid_try_insert_or_collect()
+	elif bool(ab.get("cleaning", false)):
+		_furniture_sys.acid_bath_tick(_active_fid, 9999.0)
+		_refresh_acid_bath_ui()
+	else:
+		_acid_try_insert_or_collect()
 
 
 func open_acid_bath(furniture_sys: FurnSys, fid: String, inv: InventoryComp) -> void:
@@ -1148,9 +1101,16 @@ func open_acid_bath(furniture_sys: FurnSys, fid: String, inv: InventoryComp) -> 
 
 
 func _refresh_acid_bath_ui() -> void:
-	if _furniture_sys == null or _active_inv == null:
+	if _furniture_sys == null or _active_inv == null or _acid_built == null:
 		return
-	_populate_inv_grid(_acid_inv_grid, _active_inv)
+	_populate_inv_grid(_acid_inv_grid, _active_inv, func(idx: int) -> void:
+		var sl := _active_inv.get_slot(idx)
+		var iid := str(sl.get("item_id", ""))
+		if iid in ["sulphuric_acid", "air_filter"]:
+			_acid_add_item(iid)
+		elif iid == "infected_box":
+			_acid_try_insert_or_collect()
+	)
 	var ab := _furniture_sys.get_acid_bath_state(_active_fid)
 	var acid_n := int(ab.get("acid_count", 0))
 	var filt_n := int(ab.get("filter_count", 0))
@@ -1158,49 +1118,37 @@ func _refresh_acid_bath_ui() -> void:
 	var ready := bool(ab.get("cleaned_ready", false))
 	var has_box := bool(ab.get("has_infected_box", false))
 
-	_acid_acid_lbl.text = "Кислота в ванне: %d  (в рюкзаке: %d)" % [acid_n, _active_inv.count_item("sulphuric_acid")]
-	_acid_filter_lbl.text = "Фильтры: %d  (в рюкзаке: %d)" % [filt_n, _active_inv.count_item("air_filter")]
-	_acid_add_acid_btn.disabled = _active_inv.count_item("sulphuric_acid") <= 0
-	_acid_add_filter_btn.disabled = _active_inv.count_item("air_filter") <= 0
-	_acid_insert_box_btn.disabled = cleaning or ready or has_box or _active_inv.count_item("infected_box") <= 0
-
-	if ready:
-		_acid_status_lbl.text = AssetRegistry.tr_i2("ui_acid_bath_finished_use", "Заберите всё из очищенного ящика")
-	elif cleaning:
-		_acid_status_lbl.text = AssetRegistry.tr_i2("ui_acid_bath_box_cleaning", "Зараженный ящик очищается")
-	elif has_box:
-		_acid_status_lbl.text = "Ящик загружен — добавьте серную кислоту и воздушный фильтр!"
-	else:
-		_acid_status_lbl.text = AssetRegistry.tr_i2("ui_acid_bath_simple_use", "Требуется зараженный ящик")
-
-	for ch in _acid_loot_grid.get_children():
-		ch.queue_free()
-	var cleaned: Array = ab.get("cleaned_items", []) as Array
-	for i in range(maxi(10, cleaned.size())):
-		var slot := (cleaned[i] as Dictionary) if (i < cleaned.size() and cleaned[i] is Dictionary) else {}
-		_acid_loot_grid.add_child(UiSpriteHelper.make_item_slot_visual(slot, Vector2(66, 66), false))
-	_acid_collect_btn.disabled = not ready or cleaned.is_empty()
+	var box_c := _acid_built.find_first("BoxCell")
+	if box_c != null:
+		var bl := UnityUiBuilder.find_node(box_c, "Label") as Label
+		if bl != null:
+			bl.text = "ГОТОВО!" if ready else ("ОЧИСТКА" if cleaning else ("ЯЩИК" if has_box else "пусто"))
+	var acid_c := _acid_built.find_first("AcidCell")
+	if acid_c != null:
+		var al := UnityUiBuilder.find_node(acid_c, "Count") as Label
+		if al != null: al.text = "%d/1" % acid_n
+	var filt_c := _acid_built.find_first("FilterCell")
+	if filt_c != null:
+		var fl := UnityUiBuilder.find_node(filt_c, "Count") as Label
+		if fl != null: fl.text = "%d/1" % filt_n
+	if _acid_skip_lbl != null:
+		_acid_skip_lbl.text = "ЗАБРАТЬ ЛУТ" if ready else ("УСКОРИТЬ" if cleaning else "ЗАГРУЗИТЬ")
 	_update_acid_bath_progress()
 
 
 func _update_acid_bath_progress() -> void:
-	if _furniture_sys == null or _acid_prog_fill == null:
+	if _furniture_sys == null or _acid_built == null:
 		return
 	var ab := _furniture_sys.get_acid_bath_state(_active_fid)
 	var dur := maxf(1.0, float(ab.get("duration", FurnSys.ACID_BATH_CLEAN_DURATION)))
 	var prog := clampf(float(ab.get("progress", 0.0)), 0.0, dur)
 	var cleaning := bool(ab.get("cleaning", false))
 	var ready := bool(ab.get("cleaned_ready", false))
-	_acid_filter_fill.anchor_right = clampf(float(ab.get("filter_charge", 0.0)), 0.0, 1.0)
-	if ready:
-		_acid_prog_fill.anchor_right = 1.0
-		_acid_prog_lbl.text = "Очистка завершена! Откройте и заберите элитный лут."
-	elif cleaning:
-		_acid_prog_fill.anchor_right = clampf(prog / dur, 0.0, 1.0)
-		_acid_prog_lbl.text = "%s: %.1f с" % [AssetRegistry.tr_i2("ui_acid_bath_dialog_label", "До очистки осталось"), maxf(0.0, dur - prog)]
-	else:
-		_acid_prog_fill.anchor_right = 0.0
-		_acid_prog_lbl.text = "Ванна готова к очистке."
+	var tp := _acid_built.find_first("TimerPanel")
+	if tp != null:
+		var tl := UnityUiBuilder.find_node(tp, "Timer") as Label
+		if tl != null:
+			tl.text = "ГОТОВО" if ready else (("%d с" % int(ceilf(maxf(0.0, dur - prog)))) if cleaning else "00:00")
 
 
 func _process(_delta: float) -> void:
@@ -1208,3 +1156,58 @@ func _process(_delta: float) -> void:
 		_update_recycler_progress_bar()
 	elif _active_panel == "acid_bath":
 		_update_acid_bath_progress()
+
+
+class StationInvDragSlot extends Control:
+	var _idx: int = -1
+	var _data: Dictionary = {}
+	var _on_click: Callable = Callable()
+	var _press_pos: Vector2 = Vector2.ZERO
+
+	func setup(idx: int, data: Dictionary, on_click: Callable) -> void:
+		_idx = idx; _data = data; _on_click = on_click
+		mouse_filter = Control.MOUSE_FILTER_STOP
+		custom_minimum_size = Vector2(68, 68)
+		var vis := UiSpriteHelper.make_item_slot_visual(data, Vector2(68, 68), false)
+		vis.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(vis)
+
+	func _gui_input(event: InputEvent) -> void:
+		if event is InputEventMouseButton:
+			var mb := event as InputEventMouseButton
+			if mb.button_index == MOUSE_BUTTON_LEFT:
+				if mb.pressed:
+					_press_pos = mb.position
+				elif mb.position.distance_to(_press_pos) < 10.0 and _on_click.is_valid():
+					_on_click.call(_idx)
+
+	func _get_drag_data(_at_pos: Vector2) -> Variant:
+		if InventoryComp.is_slot_empty(_data):
+			return null
+		var prev := UiSpriteHelper.make_item_slot_visual(_data, Vector2(58, 58), true)
+		prev.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		set_drag_preview(prev)
+		return {"station_inv_idx": _idx, "item_id": str(_data.get("item_id", ""))}
+
+
+class StationDropOverlay extends Control:
+	var _on_drop: Callable = Callable()
+	var _on_click: Callable = Callable()
+
+	func setup(on_drop: Callable, on_click: Callable = Callable()) -> void:
+		_on_drop = on_drop; _on_click = on_click
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		mouse_filter = Control.MOUSE_FILTER_STOP
+
+	func _gui_input(event: InputEvent) -> void:
+		if event is InputEventMouseButton:
+			var mb := event as InputEventMouseButton
+			if mb.button_index == MOUSE_BUTTON_LEFT and not mb.pressed and _on_click.is_valid():
+				_on_click.call()
+
+	func _can_drop_data(_at_pos: Vector2, data: Variant) -> bool:
+		return data is Dictionary and data.has("station_inv_idx")
+
+	func _drop_data(_at_pos: Vector2, data: Variant) -> void:
+		if _on_drop.is_valid():
+			_on_drop.call(int((data as Dictionary).get("station_inv_idx", -1)))
