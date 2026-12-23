@@ -43,6 +43,12 @@ var travel_mode: String = "walk"
 var travel_remaining: float = 0.0
 var travel_total: float = 0.0
 
+# User preferences (SettingsDialog)
+var sound_enabled: bool = true
+var music_enabled: bool = true
+var mobile_hud_enabled: bool = true
+var target_fps: int = 120
+
 
 func _ready() -> void:
 	if bunker_reset_unix <= 0:
@@ -56,10 +62,10 @@ func _process(delta: float) -> void:
 		travel_remaining = maxf(0.0, travel_remaining - delta)
 		if travel_remaining <= 0.0:
 			travel_active = false
-			current_location_id = travel_to
 			last_playable_location_id = travel_to
-			if current_location_id == "bunker_alfa":
+			if last_playable_location_id == "bunker_alfa":
 				bunker_floor = 0
+			EventBus.travel_arrived.emit(travel_to)
 			EventBus.world_state_changed.emit()
 	# Tick persistent timed Home Base workbench production queues!
 	for bid in home_workbenches.keys():
@@ -138,7 +144,7 @@ static func calc_travel_stats(dist_units: float) -> Dictionary:
 
 
 func start_travel(to_loc: String, run_mode: bool, dist_units: float) -> bool:
-	if to_loc == current_location_id:
+	if to_loc == last_playable_location_id and not travel_active:
 		return true
 	var st := calc_travel_stats(dist_units)
 	var energy_cost := int(st["energy_cost"])
@@ -150,11 +156,34 @@ func start_travel(to_loc: String, run_mode: bool, dist_units: float) -> bool:
 		travel_total = float(st["run_sec"])
 	else:
 		travel_total = float(st["walk_sec"])
-	travel_from = current_location_id
+	travel_from = last_playable_location_id
 	travel_to = to_loc
 	travel_mode = "run" if run_mode else "walk"
 	travel_remaining = travel_total
 	travel_active = true
+	EventBus.world_state_changed.emit()
+	return true
+
+
+func get_boost_energy_cost() -> int:
+	if not travel_active or travel_mode == "run":
+		return 0
+	return mini(MAX_ENERGY, maxi(1, int(ceilf(travel_remaining / GLOBAL_SEC_PER_ENERGY))))
+
+
+func boost_active_travel() -> bool:
+	if not travel_active or travel_mode == "run":
+		return false
+	var cost := get_boost_energy_cost()
+	if int(energy) < cost:
+		EventBus.toast_requested.emit("Недостаточно энергии (%d/%d)" % [int(energy), cost])
+		return false
+	energy -= float(cost)
+	var frac_done := 1.0 - clampf(travel_remaining / maxf(0.01, travel_total), 0.0, 0.98)
+	var new_rem := clampf(travel_remaining * 0.14, 1.0, 2.4)
+	travel_mode = "run"
+	travel_remaining = new_rem
+	travel_total = new_rem / maxf(0.02, 1.0 - frac_done)
 	EventBus.world_state_changed.emit()
 	return true
 
@@ -200,6 +229,7 @@ func create_bunker_starter_inventory(inv: InventoryComp, equip: EquipmentComp) -
 func serialize() -> Dictionary:
 	return {
 		"current_location_id": current_location_id,
+		"last_playable_location_id": last_playable_location_id,
 		"bunker_floor": bunker_floor,
 		"energy": energy,
 		"coins": coins,
@@ -220,11 +250,17 @@ func serialize() -> Dictionary:
 		"home_tiles": home_tiles,
 		"home_workbenches": home_workbenches,
 		"home_chests": home_chests,
+		"sound_enabled": sound_enabled,
+		"music_enabled": music_enabled,
+		"mobile_hud_enabled": mobile_hud_enabled,
+		"target_fps": target_fps,
 	}
 
 
 func deserialize(d: Dictionary) -> void:
 	current_location_id = str(d.get("current_location_id", "bunker_alfa"))
+	var fallback_last := current_location_id if current_location_id != "global_map" else "bunker_alfa"
+	last_playable_location_id = str(d.get("last_playable_location_id", fallback_last))
 	bunker_floor = int(d.get("bunker_floor", 0))
 	energy = float(d.get("energy", 180.0))
 	coins = int(d.get("coins", 25))
@@ -245,3 +281,7 @@ func deserialize(d: Dictionary) -> void:
 	home_tiles = (d.get("home_tiles", {}) as Dictionary).duplicate(true)
 	home_workbenches = (d.get("home_workbenches", {}) as Dictionary).duplicate(true)
 	home_chests = (d.get("home_chests", {}) as Dictionary).duplicate(true)
+	sound_enabled = bool(d.get("sound_enabled", true))
+	music_enabled = bool(d.get("music_enabled", true))
+	mobile_hud_enabled = bool(d.get("mobile_hud_enabled", true))
+	target_fps = int(d.get("target_fps", 120))

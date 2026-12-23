@@ -12,7 +12,9 @@ var lift_view: LiftDialogView = null
 var term_view: TerminalDialogView = null
 var coupon_view: BunkerCouponView = null
 var map_view: GlobalMapView = null
+var settings_view: SettingsDialogView = null
 var util_views: DeathAndUtilityViews = null
+var _toast_box: VBoxContainer = null
 
 
 func _ready() -> void:
@@ -54,8 +56,21 @@ func _ready() -> void:
 	util_views = DeathAndUtilityViews.new()
 	ui_layer.add_child(util_views)
 
+	settings_view = SettingsDialogView.new()
+	ui_layer.add_child(settings_view)
+
+	# Always-visible global toast stack (works in zones, on Global Map, and over modals!)
+	_toast_box = VBoxContainer.new()
+	_toast_box.name = "GlobalToastStack"
+	_toast_box.anchor_left = 0.5; _toast_box.anchor_right = 0.5
+	_toast_box.offset_left = -260; _toast_box.offset_right = 260
+	_toast_box.offset_top = 72; _toast_box.offset_bottom = 220
+	_toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui_layer.add_child(_toast_box)
+
 	_connect_signals()
 	_load_or_init_save()
+	SettingsDialogView.apply_runtime_settings()
 	zone_mgr.load_location(WorldState.current_location_id, WorldState.bunker_floor)
 
 
@@ -77,6 +92,10 @@ func _connect_signals() -> void:
 	)
 	EventBus.player_died.connect(func() -> void: util_views.show_death())
 	EventBus.modal_opened.connect(_on_eventbus_modal)
+	EventBus.toast_requested.connect(func(txt: String) -> void: _push_toast(txt, false))
+	EventBus.floating_delta_requested.connect(func(txt: String, alert: bool) -> void: _push_toast(txt, alert))
+	EventBus.travel_arrived.connect(func(_lid: String) -> void: save_game())
+	settings_view.save_requested.connect(save_game)
 
 	lift_view.floor_selected.connect(func(tf: int) -> void:
 		util_views.flash_loading("ПЕРЕХОД НА ЭТАЖ %d..." % tf)
@@ -102,6 +121,7 @@ func _connect_signals() -> void:
 	util_views.build_closed.connect(func() -> void:
 		if zone_mgr.current_home != null and zone_mgr.current_home.build_sys != null:
 			zone_mgr.current_home.build_sys.set_build_mode(false)
+		hud.set_build_mode_active(false)
 	)
 	coupon_view.redeem_confirmed.connect(func(tid: String) -> void:
 		if zone_mgr.current_bunker != null and zone_mgr.current_bunker.conveyors != null:
@@ -137,6 +157,9 @@ func _on_modal_requested(kind: String, payload: Dictionary) -> void:
 			util_views.open_trader(zone_mgr.player.inventory)
 		"workbench":
 			util_views.open_workbench(str(payload.get("kind", "campfire")), zone_mgr.player.inventory)
+		"global_map_select":
+			if map_view != null:
+				map_view.open_location_dialog(str(payload.get("loc_id", "")))
 
 
 func _on_eventbus_modal(mname: String) -> void:
@@ -162,18 +185,27 @@ func _on_global_action(action_name: String) -> void:
 		"toggle_map":
 			_close_all_modals()
 			if WorldState.current_location_id == "global_map":
-				zone_mgr.load_location("bunker_alfa", WorldState.bunker_floor)
+				var ret_loc := WorldState.last_playable_location_id
+				var ret_floor := WorldState.bunker_floor if ret_loc == "bunker_alfa" else 0
+				zone_mgr.load_location(ret_loc, ret_floor)
 			else:
 				zone_mgr.load_location("global_map", 0)
+		"toggle_settings":
+			if settings_view.visible: settings_view.close_dialog()
+			else: _close_all_modals(); settings_view.open_dialog()
 		"toggle_build":
 			if zone_mgr.current_home != null and zone_mgr.current_home.build_sys != null:
 				var next_bm := not zone_mgr.current_home.build_sys.build_mode
 				zone_mgr.current_home.build_sys.set_build_mode(next_bm)
 				util_views.set_build_toolbar_visible(next_bm)
+				hud.set_build_mode_active(next_bm)
 			else:
 				EventBus.toast_requested.emit("Строительство доступно только на домашней базе!")
 		"escape":
-			_close_all_modals()
+			if map_view != null and map_view.is_location_dialog_open():
+				map_view.close_location_dialog()
+			else:
+				_close_all_modals()
 
 
 func _close_all_modals() -> void:
@@ -183,7 +215,30 @@ func _close_all_modals() -> void:
 	if lift_view.visible: lift_view.close_dialog()
 	if term_view.visible: term_view.close_dialog()
 	if coupon_view.visible: coupon_view.close_dialog()
+	if settings_view.visible: settings_view.close_dialog()
+	if map_view != null and map_view.is_location_dialog_open(): map_view.close_location_dialog()
 	util_views.close_utility()
+
+
+func _push_toast(text: String, is_alert: bool = false) -> void:
+	if _toast_box == null:
+		return
+	var pc := PanelContainer.new()
+	pc.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.08, 0.11, 0.10, 0.86), Color(0.88, 0.30, 0.22, 0.80) if is_alert else Color(0.28, 0.82, 0.72, 0.65), 1, 4))
+	pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var lbl := Label.new()
+	lbl.text = text
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.add_theme_font_size_override("font_size", 16)
+	lbl.add_theme_color_override("font_color", Color(1.0, 0.78, 0.74) if is_alert else Color(0.95, 0.98, 0.94))
+	if UiSpriteHelper.font_bold() != null:
+		lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	pc.add_child(lbl)
+	_toast_box.add_child(pc)
+	var tw := create_tween()
+	tw.tween_interval(2.5)
+	tw.tween_property(pc, "modulate:a", 0.0, 0.45)
+	tw.tween_callback(pc.queue_free)
 
 
 func _load_or_init_save() -> void:

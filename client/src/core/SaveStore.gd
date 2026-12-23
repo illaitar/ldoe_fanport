@@ -4,8 +4,12 @@ extends Node
 const SCHEMA_VERSION: int = 2
 const DEFAULT_SAVE_PATH: String = "user://ldoe_v2_save.json"
 
+var disabled_for_tests: bool = false
+
 
 func save_state(state: Dictionary, path: String = DEFAULT_SAVE_PATH) -> bool:
+	if disabled_for_tests:
+		return true
 	var payload := state.duplicate(true)
 	payload["schema_version"] = SCHEMA_VERSION
 	payload["saved_unix"] = Time.get_unix_time_from_system()
@@ -29,6 +33,8 @@ func save_state(state: Dictionary, path: String = DEFAULT_SAVE_PATH) -> bool:
 
 
 func load_state(path: String = DEFAULT_SAVE_PATH) -> Dictionary:
+	if disabled_for_tests:
+		return {}
 	if not FileAccess.file_exists(path):
 		return {}
 	var txt := FileAccess.get_file_as_string(path)

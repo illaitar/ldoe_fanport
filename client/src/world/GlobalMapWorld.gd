@@ -6,13 +6,33 @@ extends Node3D
 
 signal location_clicked(loc_id: String)
 
+# Exact APK GlobalMap landmark world coords extracted from 9ba2da4d4982cfee5765fa7d36cddb22.bundle
+const CANON_LOCATIONS_POS := {
+	"home_base": Vector3(0.0, 0.0, 0.0),
+	"pine_grove": Vector3(-8.63, 0.0, 0.32),
+	"pine_forest": Vector3(-15.59, 0.0, 6.62),
+	"pine_wood": Vector3(-12.98, 0.0, 13.46),
+	"limestone_ridge": Vector3(8.09, 0.0, -3.00),
+	"limestone_cliffs": Vector3(4.04, 0.0, 3.95),
+	"bunker_alfa": Vector3(-19.65, 0.0, -1.95),
+	"motel": Vector3(7.66, 0.0, 13.48),
+	"police_station": Vector3(6.29, 0.0, 1.18),
+	"gas_station": Vector3(-11.68, 0.0, 14.73),
+	"airdrop": Vector3(8.5, 0.0, -7.2),
+	"trader": Vector3(-9.2, 0.0, -5.8),
+}
+
 var locations_pos: Dictionary = {} # loc_id -> Vector3
 var map_camera: Camera3D = null
 var _player_pin: Node3D = null
+var _pin_anim: AnimationPlayer = null
+var _pin_clip: String = ""
 var _route_mesh: MeshInstance3D = null
 var _selected_loc: String = ""
 var _cam_target: Vector3 = Vector3.ZERO
 var _dragging: bool = false
+var _press_pos: Vector2 = Vector2.ZERO
+var _drag_dist: float = 0.0
 
 
 func _ready() -> void:
@@ -29,13 +49,14 @@ func _build_map_geometry() -> void:
 	for lid in loc_dict.keys():
 		var ld := loc_dict[lid] as Dictionary
 		var pa: Array = ld.get("pos", [0.0, 0.0, 0.0])
-		locations_pos[str(lid)] = Vector3(float(pa[0]), float(pa[1]), float(pa[2]))
+		var v := Vector3(float(pa[0]), float(pa[1]), float(pa[2]))
+		if str(lid) != "home_base" and v.length_squared() < 0.01:
+			continue
+		locations_pos[str(lid)] = v
 
-	var hb: Vector3 = locations_pos.get("home_base", Vector3.ZERO) as Vector3
-	if not locations_pos.has("airdrop"):
-		locations_pos["airdrop"] = hb + Vector3(8.5, 0.0, -7.2)
-	if not locations_pos.has("trader"):
-		locations_pos["trader"] = hb + Vector3(-9.2, 0.0, -5.8)
+	# Ensure canonical non-overlapping APK GlobalMap landmark coordinates for every playable location!
+	for cid in CANON_LOCATIONS_POS.keys():
+		locations_pos[str(cid)] = CANON_LOCATIONS_POS[cid] as Vector3
 
 	# Mount ALL real APK GlobalMap meshes (Plane=GlobalMapTerrain, PlaneSwamp, PlaneSnow, Water,
 	# GlobalMap_parts, Dirt, grunt_road, Outpost, Bunker, Trees, Mountains!) — ZERO fake PlaneMesh!
@@ -117,7 +138,23 @@ func _build_player_pin() -> void:
 		var rr := rig["root"] as Node3D
 		rr.scale = Vector3(1.15, 1.15, 1.15)
 		_player_pin.add_child(rr)
+		_pin_anim = rig.get("anim_player", null) as AnimationPlayer
+		_play_pin_anim("idle", 1.0)
 	add_child(_player_pin)
+
+
+func _play_pin_anim(clip: String, spd: float = 1.0) -> void:
+	if _pin_anim == null:
+		return
+	var target := clip
+	if not _pin_anim.has_animation(target):
+		target = "run" if _pin_anim.has_animation("run") else "idle"
+	if not _pin_anim.has_animation(target):
+		return
+	if _pin_clip != target or not _pin_anim.is_playing():
+		_pin_clip = target
+		_pin_anim.play(target, 0.15)
+	_pin_anim.speed_scale = spd
 
 
 func focus_on_location(loc_id: String, snap: bool = false) -> void:
@@ -168,8 +205,13 @@ func _process(delta: float) -> void:
 			_player_pin.rotation.y = atan2(d.x, d.z)
 		_cam_target = _cam_target.lerp(_player_pin.position, minf(1.0, delta * 3.5))
 		set_route_preview(WorldState.travel_from, WorldState.travel_to)
+		if WorldState.travel_mode == "run":
+			_play_pin_anim("run", 1.35)
+		else:
+			_play_pin_anim("walk", 0.95)
 	else:
 		_player_pin.position = get_location_pos(WorldState.last_playable_location_id) + Vector3(0.0, 0.15, 0.0)
+		_play_pin_anim("idle", 1.0)
 	_update_camera_transform()
 
 
@@ -185,13 +227,46 @@ func _update_camera_transform() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible:
+	if not visible or InputHub.is_gameplay_blocked():
+		_dragging = false
 		return
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
 		if mb.button_index == MOUSE_BUTTON_LEFT:
-			_dragging = mb.pressed
+			if mb.pressed:
+				_dragging = true
+				_press_pos = mb.position
+				_drag_dist = 0.0
+			else:
+				var was_click := _dragging and _drag_dist < 8.0
+				_dragging = false
+				if was_click:
+					_try_pick_3d_location(mb.position)
 	elif event is InputEventMouseMotion and _dragging:
 		var mm := event as InputEventMouseMotion
+		_drag_dist += mm.relative.length()
 		_cam_target.x = clampf(_cam_target.x - mm.relative.x * 0.065, -55.0, 55.0)
 		_cam_target.z = clampf(_cam_target.z - mm.relative.y * 0.065, -55.0, 55.0)
+
+
+func _try_pick_3d_location(screen_pos: Vector2) -> void:
+	if map_camera == null:
+		return
+	var orig := map_camera.project_ray_origin(screen_pos)
+	var dir := map_camera.project_ray_normal(screen_pos)
+	if absf(dir.y) < 0.001:
+		return
+	var t := -orig.y / dir.y
+	if t <= 0.0:
+		return
+	var hit := orig + dir * t
+	var best_loc := ""
+	var best_d := 4.8
+	for lid in ConfigDB.locations.keys():
+		var lp := get_location_pos(str(lid))
+		var d := Vector2(hit.x - lp.x, hit.z - lp.z).length()
+		if d < best_d:
+			best_d = d
+			best_loc = str(lid)
+	if not best_loc.is_empty():
+		location_clicked.emit(best_loc)

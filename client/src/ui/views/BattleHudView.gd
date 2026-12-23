@@ -30,6 +30,7 @@ var _sneak_icon: TextureRect = null
 var _use_glow: TextureRect = null
 var _auto_badge: ColorRect = null
 var _build_btn: Control = null
+var _combat_widgets: Array[Control] = []
 var _minimap: Control = null
 var _desktop_hint: Label = null
 var _mobile_layout: bool = true
@@ -160,22 +161,14 @@ func _build_hud() -> void:
 	_enemy_bar.position = Vector2(1, 1); _enemy_bar.size = Vector2(264, 7)
 	ebg.add_child(_enemy_bar)
 
-	# 3. Top-Center Floating Notifications Stack
-	_notify_box = VBoxContainer.new()
-	_notify_box.anchor_left = 0.5; _notify_box.anchor_right = 0.5
-	_notify_box.offset_left = -240; _notify_box.offset_right = 240
-	_notify_box.offset_top = 64; _notify_box.offset_bottom = 210
-	_notify_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_notify_box)
-
-	# 4. Top-Right Circular Minimap Radar + Gear Icon
+	# 4. Top-Right Circular Minimap Radar + Gear Icon (opens real APK SettingsDialog!)
 	_minimap = MinimapRadar.new()
 	_minimap.anchor_left = 1.0; _minimap.anchor_right = 1.0
 	_minimap.offset_left = -188; _minimap.offset_right = -24
 	_minimap.offset_top = 16; _minimap.offset_bottom = 180
 	add_child(_minimap)
 
-	var gear := _make_flat_icon_btn("Icon_settings", Vector2(-50, 14), Vector2(34, 34), func() -> void: InputHub.emit_action("toggle_map"), false, true)
+	var gear := _make_flat_icon_btn("Icon_settings", Vector2(-50, 14), Vector2(34, 34), func() -> void: InputHub.emit_action("toggle_settings"), false, true)
 	gear.modulate = Color(1, 1, 1, 0.85)
 
 	# 5. Bottom-Left Official APK Dpad Joystick + AUTO + Level
@@ -260,9 +253,11 @@ func _build_hud() -> void:
 	# Sneak (bottom-right corner — real Icon_SneakingOff / Icon_SneakingOn!)
 	var sneak_btn := _make_apk_round_btn("Icon_SneakingOff", Vector2(-82, -82), Vector2(70, 70), func() -> void: InputHub.emit_action("sneak_toggle"), false)
 	_sneak_icon = sneak_btn.get_node_or_null("_Icon") as TextureRect
+	_combat_widgets.append(sneak_btn)
 
 	# Attack (large circle right-center — weapon icon or Icon_Attack fist + subtle teal rim!)
 	var atk_btn := _make_apk_round_btn("Icon_Attack", Vector2(-128, -220), Vector2(106, 106), func() -> void: pass, false)
+	_combat_widgets.append(atk_btn)
 	var atk_rim := TextureRect.new()
 	atk_rim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	atk_rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -279,6 +274,7 @@ func _build_hud() -> void:
 
 	# Interact / Use (left-below Attack — real white hand Icon_Interact + teal ring!)
 	var use_btn := _make_apk_round_btn("Icon_Interact", Vector2(-216, -142), Vector2(82, 82), func() -> void: InputHub.emit_action("interact"), false)
+	_combat_widgets.append(use_btn)
 	_use_glow = TextureRect.new()
 	_use_glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_use_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -289,10 +285,12 @@ func _build_hud() -> void:
 
 	# Quick Slot 1 (left of Attack) & Quick Slot 2 (above Attack)
 	var q1_btn := _make_apk_round_btn("", Vector2(-224, -236), Vector2(70, 70), func() -> void: InputHub.emit_action("quick_1"), false)
+	_combat_widgets.append(q1_btn)
 	_q1_icon = q1_btn.get_node("_Icon") as TextureRect
 	_q1_cnt = _add_corner_count(q1_btn)
 
 	var q2_btn := _make_apk_round_btn("", Vector2(-132, -310), Vector2(68, 68), func() -> void: InputHub.emit_action("quick_2"), false)
+	_combat_widgets.append(q2_btn)
 	_q2_icon = q2_btn.get_node("_Icon") as TextureRect
 	_q2_cnt = _add_corner_count(q2_btn)
 
@@ -303,10 +301,9 @@ func _build_hud() -> void:
 		UiSpriteHelper.apply_sprite(bic, "Icon_Build")
 	_build_btn.visible = false
 
-	# Bottom Flat White Silhouette Icons (EXACT match to screenshots #1 & #4: Backpack, Craft, Global Map!)
-	_make_flat_icon_btn("Icon_inventory", Vector2(-296, -74), Vector2(54, 54), func() -> void: InputHub.emit_action("toggle_inventory"), false, false)
-	_make_flat_icon_btn("Icon_Blueprints", Vector2(-368, -74), Vector2(54, 54), func() -> void: InputHub.emit_action("toggle_craft"), false, false)
-	_make_flat_icon_btn("Icon_MapModbike_Navigator", Vector2(-440, -74), Vector2(52, 52), func() -> void: InputHub.emit_action("toggle_map"), false, false)
+	# Bottom Flat White Silhouette Icons (EXACT match to screenshots #1 & #4: Backpack + Craft!)
+	_combat_widgets.append(_make_flat_icon_btn("Icon_inventory", Vector2(-296, -74), Vector2(54, 54), func() -> void: InputHub.emit_action("toggle_inventory"), false, false))
+	_combat_widgets.append(_make_flat_icon_btn("Icon_Blueprints", Vector2(-368, -74), Vector2(54, 54), func() -> void: InputHub.emit_action("toggle_craft"), false, false))
 
 	# Search / Harvest progress bar
 	_search_panel = PanelContainer.new()
@@ -460,18 +457,37 @@ func _connect_events() -> void:
 		_search_panel.visible = act
 		_search_bar.custom_minimum_size.x = 172.0 * clampf(prog, 0.0, 1.0)
 	)
-	EventBus.toast_requested.connect(func(txt: String) -> void: push_notification(txt, false))
-	EventBus.floating_delta_requested.connect(func(txt: String, alert: bool) -> void: push_notification(txt, alert))
+	EventBus.settings_changed.connect(func() -> void:
+		set_mobile_layout(WorldState.mobile_hud_enabled)
+	)
 	EventBus.location_changed.connect(func(lid: String, floor_i: int) -> void:
 		visible = (lid != "global_map")
 		if _build_btn != null:
 			_build_btn.visible = (lid == "home_base")
+		if _minimap != null:
+			(_minimap as MinimapRadar).show_exit_border = (lid != "global_map") and not (lid == "bunker_alfa" and floor_i >= 1)
 		if lid == "bunker_alfa":
 			var fnames := ["Поверхность", "Лобби (Этаж 1)", "Этаж 2", "Этаж 3", "Этаж 4"]
 			_loc_lbl.text = "Бункер «Альфа» — %s" % fnames[clampi(floor_i, 0, 4)]
 		else:
 			_loc_lbl.text = str(ConfigDB.get_location(lid).get("name", lid))
 	)
+
+
+func set_mobile_layout(mobile: bool) -> void:
+	_mobile_layout = mobile
+	if _joy_base != null:
+		_joy_base.visible = _mobile_layout
+	if _desktop_hint != null:
+		_desktop_hint.visible = not _mobile_layout
+
+
+func set_build_mode_active(active: bool) -> void:
+	for w in _combat_widgets:
+		if is_instance_valid(w):
+			w.visible = not active
+	if _build_btn != null:
+		_build_btn.visible = (not active) and (WorldState.current_location_id == "home_base")
 
 
 func _refresh_all() -> void:
@@ -551,9 +567,8 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and (event as InputEventKey).pressed and (event as InputEventKey).keycode == KEY_F2:
-		_mobile_layout = not _mobile_layout
-		_joy_base.visible = _mobile_layout
-		_desktop_hint.visible = not _mobile_layout
+		WorldState.mobile_hud_enabled = not _mobile_layout
+		set_mobile_layout(WorldState.mobile_hud_enabled)
 	if not visible or InputHub.is_gameplay_blocked():
 		if _joy_active:
 			_reset_joystick()
@@ -590,6 +605,7 @@ class MinimapRadar extends Control:
 	var _player_yaw: float = 0.0
 	var _cam_yaw: float = 45.0
 	var _dots: Array[Dictionary] = []
+	var show_exit_border: bool = true
 
 	func update_radar(p: PlayerController) -> void:
 		_player_pos = p.global_position
@@ -616,13 +632,31 @@ class MinimapRadar extends Control:
 		var ctr := size * 0.5
 		var rad := minf(size.x, size.y) * 0.48
 		draw_circle(ctr, rad, Color(0.14, 0.17, 0.15, 0.72))
+		var yaw_r := deg_to_rad(_cam_yaw)
+		var scale_px := rad / 22.0
+		# Authentic LDOE green perimeter exit zone rendered inside the circular radar (matching live APK #1!)
+		if show_exit_border:
+			var border_m := 24.0
+			var step_px := 5.0
+			var gcol := Color(0.18, 0.62, 0.22, 0.48)
+			var y_px := -rad
+			while y_px <= rad:
+				var x_px := -rad
+				while x_px <= rad:
+					if x_px * x_px + y_px * y_px <= (rad - 2.0) * (rad - 2.0):
+						var rx_m := x_px / scale_px
+						var rz_m := y_px / scale_px
+						var wx := _player_pos.x + rx_m * cos(-yaw_r) - rz_m * sin(-yaw_r)
+						var wz := _player_pos.z + rx_m * sin(-yaw_r) + rz_m * cos(-yaw_r)
+						if absf(wx) >= border_m or absf(wz) >= border_m:
+							draw_rect(Rect2(ctr + Vector2(x_px - step_px * 0.5, y_px - step_px * 0.5), Vector2(step_px, step_px)), gcol, true)
+					x_px += step_px
+				y_px += step_px
 		var d45 := rad * 0.7071
 		draw_line(ctr - Vector2(d45, d45), ctr + Vector2(d45, d45), Color(0.88, 0.92, 0.88, 0.18), 1.0)
 		draw_line(ctr - Vector2(-d45, d45), ctr + Vector2(-d45, d45), Color(0.88, 0.92, 0.88, 0.18), 1.0)
 		draw_arc(ctr, rad * 0.55, 0.0, TAU, 36, Color(0.88, 0.92, 0.88, 0.20), 1.0)
 		draw_arc(ctr, rad, 0.0, TAU, 48, Color(0.88, 0.92, 0.88, 0.80), 2.2)
-		var yaw_r := deg_to_rad(_cam_yaw)
-		var scale_px := rad / 22.0
 		for d in _dots:
 			var rel := (d["pos"] as Vector3) - _player_pos
 			var rx := rel.x * cos(yaw_r) - rel.z * sin(yaw_r)

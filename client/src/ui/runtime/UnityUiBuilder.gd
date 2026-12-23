@@ -5,6 +5,7 @@ extends RefCounted
 ## anchoredPosition, sizeDelta, pivot, 9-slice NinePatchRect, ASTC sprites, Text, and Buttons.
 
 const DEFAULT_REF_RES := Vector2(1920.0, 1080.0)
+const LDOE_REF_RES := Vector2(1334.0, 750.0)
 
 
 class BuiltUi:
@@ -28,20 +29,54 @@ class BuiltUi:
 		return null
 
 
-static func build_from_pack(ui_key_or_name: String, target_viewport_size: Vector2 = Vector2(1280.0, 720.0), default_font: Font = null, open_dialog: bool = false) -> BuiltUi:
+static func build_from_pack(
+	ui_key_or_name: String,
+	target_viewport_size: Vector2 = Vector2(1280.0, 720.0),
+	default_font: Font = null,
+	open_dialog: bool = false,
+	ref_res: Vector2 = DEFAULT_REF_RES
+) -> BuiltUi:
 	var tree := AssetRegistry.get_ui_tree(ui_key_or_name)
 	if tree.is_empty():
 		return null
-	var built := build_from_tree(tree, target_viewport_size, default_font)
+	var built := build_from_tree(tree, target_viewport_size, default_font, ref_res)
 	if open_dialog and built != null and built.root != null:
 		activate_dialog(built)
 	return built
 
 
-static func build_prefab(ui_key_or_name: String, target_viewport_size: Vector2 = Vector2(1280.0, 720.0)) -> Control:
+static func build_prefab(
+	ui_key_or_name: String,
+	target_viewport_size: Vector2 = Vector2(1280.0, 720.0),
+	ref_res: Vector2 = DEFAULT_REF_RES
+) -> Control:
 	var f := AssetRegistry.get_font("RobotoCondensed-Regular")
-	var built := build_from_pack(ui_key_or_name, target_viewport_size, f, false)
+	var built := build_from_pack(ui_key_or_name, target_viewport_size, f, false, ref_res)
 	return built.root if built != null else null
+
+
+static func find_node(root: Node, target: String) -> Control:
+	if root == null:
+		return null
+	if root.name == target and root is Control:
+		return root as Control
+	for ch in root.get_children():
+		var hit := find_node(ch, target)
+		if hit != null:
+			return hit
+	return null
+
+
+static func find_label(root: Node) -> Label:
+	if root == null:
+		return null
+	if root is Label:
+		return root as Label
+	for ch in root.get_children():
+		var hit := find_label(ch)
+		if hit != null:
+			return hit
+	return null
 
 
 static func get_button(ctrl: Control) -> BaseButton:
@@ -73,19 +108,23 @@ static func activate_dialog(target: Variant) -> void:
 				(ch as Control).modulate.a = 1.0
 
 
-static func build_from_tree(tree: Dictionary, target_viewport_size: Vector2 = Vector2(1280.0, 720.0), default_font: Font = null) -> BuiltUi:
+static func build_from_tree(
+	tree: Dictionary,
+	target_viewport_size: Vector2 = Vector2(1280.0, 720.0),
+	default_font: Font = null,
+	ref_res: Vector2 = DEFAULT_REF_RES
+) -> BuiltUi:
 	var result := BuiltUi.new()
-	var scale_factor := _compute_canvas_scale(tree, target_viewport_size)
+	var scale_factor := _compute_canvas_scale(tree, target_viewport_size, ref_res)
 	result.root = _build_node(tree, "", result, scale_factor, default_font, true)
 	return result
 
 
-static func _compute_canvas_scale(root_tree: Dictionary, vp_size: Vector2) -> float:
+static func _compute_canvas_scale(root_tree: Dictionary, vp_size: Vector2, ref_res: Vector2 = DEFAULT_REF_RES) -> float:
 	var cs: Dictionary = root_tree.get("canvas_scaler", {})
 	if cs.is_empty():
-		# Default LDOE CanvasScaler is 1920x1080 match height (1.0) or balanced (0.5)
-		return vp_size.y / DEFAULT_REF_RES.y
-	var rr: Array = cs.get("ref_res", [1920.0, 1080.0])
+		return vp_size.y / maxf(1.0, ref_res.y)
+	var rr: Array = cs.get("ref_res", [ref_res.x, ref_res.y])
 	var ref_w := maxf(1.0, float(rr[0]))
 	var ref_h := maxf(1.0, float(rr[1]))
 	var match_wh := clampf(float(cs.get("match", 0.5)), 0.0, 1.0)
@@ -110,8 +149,9 @@ static func _build_node(
 	var has_lay := spec.has("layout")
 
 	var ctrl: Control = null
-	if has_lay and not has_img and not has_txt:
-		ctrl = _make_layout_container(spec["layout"] as Dictionary, ui_scale)
+	var use_layout := has_lay and not has_img and not has_txt and _should_use_layout_container(spec)
+	if use_layout:
+		ctrl = _make_layout_container(spec, ui_scale)
 	elif has_txt and not has_img and not has_btn:
 		ctrl = _make_label(spec["text"] as Dictionary, ui_scale, default_font)
 	elif has_img:
@@ -193,22 +233,57 @@ static func _build_node(
 			out.by_script[sc] = []
 		(out.by_script[sc] as Array).append(ctrl)
 
+	var parent_sd: Array = spec.get("size_delta", [0.0, 0.0])
+	var parent_h := maxf(0.0, float(parent_sd[1]) * ui_scale)
 	for ch_v in (spec.get("children", []) as Array):
 		if ch_v is Dictionary:
-			var ch_ctrl := _build_node(ch_v as Dictionary, path, out, ui_scale, default_font, false)
+			var ch_d := ch_v as Dictionary
+			var ch_ctrl := _build_node(ch_d, path, out, ui_scale, default_font, false)
 			if ctrl is GridContainer or ctrl is HBoxContainer or ctrl is VBoxContainer:
-				var sd_a: Array = (ch_v as Dictionary).get("size_delta", [0.0, 0.0])
+				var sd_a: Array = ch_d.get("size_delta", [0.0, 0.0])
 				if has_lay and str((spec["layout"] as Dictionary).get("kind", "")) == "grid":
 					var cs_a: Array = (spec["layout"] as Dictionary).get("cell_size", [100.0, 100.0])
 					ch_ctrl.custom_minimum_size = Vector2(float(cs_a[0]) * ui_scale, float(cs_a[1]) * ui_scale)
 				elif float(sd_a[0]) > 1.0 and float(sd_a[1]) > 1.0:
 					ch_ctrl.custom_minimum_size = Vector2(float(sd_a[0]) * ui_scale, float(sd_a[1]) * ui_scale)
+				elif ctrl is HBoxContainer and parent_h > 4.0 and (ch_d.has("button") or ch_d.has("image") or ch_d.has("children")):
+					var ch_w := float(sd_a[0]) * ui_scale if float(sd_a[0]) > 1.0 else parent_h
+					var ch_h := float(sd_a[1]) * ui_scale if float(sd_a[1]) > 1.0 else parent_h
+					ch_ctrl.custom_minimum_size = Vector2(ch_w, ch_h)
 			ctrl.add_child(ch_ctrl)
 
 	return ctrl
 
 
-static func _make_layout_container(lay: Dictionary, s: float) -> Control:
+static func _should_use_layout_container(spec: Dictionary) -> bool:
+	var lay: Dictionary = spec.get("layout", {}) as Dictionary
+	var kind := str(lay.get("kind", ""))
+	var children: Array = spec.get("children", []) as Array
+	var active_pos: Array[Vector2] = []
+	for ch_v in children:
+		if not (ch_v is Dictionary):
+			continue
+		var ch := ch_v as Dictionary
+		if not bool(ch.get("active", true)):
+			continue
+		var nm := str(ch.get("name", "")).to_lower()
+		if nm == "bg" or nm == "background" or nm == "separatorline":
+			return false
+		var ap: Array = ch.get("anchored_pos", [0.0, 0.0])
+		active_pos.append(Vector2(float(ap[0]), float(ap[1])))
+	if kind == "grid":
+		return true
+	# If Unity already baked distinct child RectTransform positions, preserve them 1-to-1!
+	if active_pos.size() >= 2:
+		var p0 := active_pos[0]
+		for i in range(1, active_pos.size()):
+			if active_pos[i].distance_to(p0) > 2.0:
+				return false
+	return true
+
+
+static func _make_layout_container(spec: Dictionary, s: float) -> Control:
+	var lay: Dictionary = spec.get("layout", {}) as Dictionary
 	var kind := str(lay.get("kind", "vert"))
 	if kind == "grid":
 		var g := GridContainer.new()
@@ -218,9 +293,16 @@ static func _make_layout_container(lay: Dictionary, s: float) -> Control:
 		g.add_theme_constant_override("h_separation", int(round(float(sp_a[0]) * s)))
 		g.add_theme_constant_override("v_separation", int(round(float(sp_a[1]) * s)))
 		return g
-	if kind == "horiz":
+	var sd: Array = spec.get("size_delta", [0.0, 0.0])
+	var align_i := int(lay.get("align", 0))
+	var is_horiz := (kind == "horiz")
+	if kind == "box":
+		is_horiz = (align_i in [3, 4, 5]) or (float(sd[1]) > 0.0 and float(sd[1]) <= 96.0)
+	if is_horiz:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", int(round(float(lay.get("spacing", 0.0)) * s)))
+		var col_a := align_i % 3
+		h.alignment = BoxContainer.ALIGNMENT_BEGIN if col_a == 0 else (BoxContainer.ALIGNMENT_CENTER if col_a == 1 else BoxContainer.ALIGNMENT_END)
 		return h
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", int(round(float(lay.get("spacing", 0.0)) * s)))

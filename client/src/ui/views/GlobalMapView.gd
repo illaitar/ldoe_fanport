@@ -1,28 +1,57 @@
 class_name GlobalMapView
 extends Control
-## 1-to-1 LDOE 2D Global Map HUD overlay matching prefab_Map_UI:
-## Top-left Energy bar (with Icon_Energy + regen timer + Horde timer), circular location map pins,
-## Bottom full-width panoramic preview bar (no card covering pins!) with Walk / Run / Cancel / Enter.
+## 1-to-1 LDOE 1.55.2 Global Map UI built directly from real APK prefabs:
+##   - dd0ea0037a5a5d52f72be0d7a6ccca68/Map_UI (Vignette, Panel_Energy, Panel_Bottom, TopPanel, CurrencyPanel)
+##   - d5cabb074c03e75ddcb7f8b2c3e639b6/GoToDialogNew (Location preview, Danger skulls, ButtonGoIn, ButtonWalk, ButtonRun)
+## Plus clickable 3D-projected location pins & live Travel Progress / Boost / Cancel bar!
 
 signal enter_location(loc_id: String)
 
+const MAP_UI_PREFAB: String = "dd0ea0037a5a5d52f72be0d7a6ccca68/Map_UI"
+const GOTO_PREFAB: String = "d5cabb074c03e75ddcb7f8b2c3e639b6/GoToDialogNew"
+
 var map_world: GlobalMapWorld = null
-var _energy_lbl: Label = null
-var _energy_bar_fill: ColorRect = null
-var _energy_timer_lbl: Label = null
 var _pins_layer: Control = null
 var _pins: Dictionary = {} # loc_id -> Control
-var _card_img: TextureRect = null
-var _card_title: Label = null
-var _card_desc: Label = null
-var _danger_row: HBoxContainer = null
-var _walk_btn: Button = null
-var _run_btn: Button = null
-var _cancel_btn: Button = null
-var _enter_btn: Button = null
-var _travel_pill: PanelContainer = null
+
+# Map_UI bound widgets
+var _map_ui_built: UnityUiBuilder.BuiltUi = null
+var _energy_bar: Control = null
+var _energy_bar_max_w: float = 200.0
+var _energy_txt: Label = null
+var _energy_timer: Label = null
+var _coins_txt: Label = null
+var _loc_status_lbl: Label = null
+var _loc_name_lbl: Label = null
+
+# Active Travel floating bar (Walk -> Boost to Run / Cancel)
+var _travel_bar: PanelContainer = null
 var _travel_lbl: Label = null
+var _boost_btn: Button = null
+var _cancel_btn: Button = null
+
+# GoToDialogNew bound widgets
+var _goto_built: UnityUiBuilder.BuiltUi = null
+var _goto_root: Control = null
+var _goto_energy_bar: Control = null
+var _goto_energy_txt: Label = null
+var _goto_energy_timer: Label = null
+var _goto_coins_txt: Label = null
+var _goto_art: TextureRect = null
+var _goto_title: Label = null
+var _goto_skulls: Array[Control] = []
+var _goto_desc: Label = null
+var _goto_fulldrop: Control = null
+var _goto_notify: Control = null
+var _goto_notify_lbl: Label = null
+var _goto_btn_enter: Control = null
+var _goto_btns_panel: Control = null
+var _goto_run_cost_lbl: Label = null
+var _goto_run_time_lbl: Label = null
+var _goto_walk_time_lbl: Label = null
+
 var _selected_loc: String = ""
+var _dialog_open: bool = false
 
 
 func _ready() -> void:
@@ -30,149 +59,436 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
-	_build_ui()
+	_build_pins_layer()
+	_build_map_ui()
+	_build_travel_bar()
+	_build_goto_dialog()
+	EventBus.travel_arrived.connect(_on_travel_arrived)
 
 
 func bind_map(world: GlobalMapWorld) -> void:
 	map_world = world
 	visible = (world != null)
+	close_location_dialog()
 	if world != null:
 		_rebuild_pins()
-		select_location(WorldState.last_playable_location_id)
+		_selected_loc = WorldState.last_playable_location_id
+		world.set_route_preview("", "")
+		_update_hud_labels()
 
 
-func _build_ui() -> void:
+func open_location_dialog(loc_id: String) -> void:
+	var ld := ConfigDB.get_location(loc_id)
+	if ld.is_empty():
+		return
+	_selected_loc = loc_id
+	_dialog_open = true
+	if map_world != null:
+		map_world.focus_on_location(loc_id, false)
+		if loc_id != WorldState.last_playable_location_id:
+			map_world.set_route_preview(WorldState.last_playable_location_id, loc_id)
+		else:
+			map_world.set_route_preview("", "")
+	if _goto_root != null:
+		_goto_root.visible = true
+	InputHub.set_gameplay_blocked(true)
+	_refresh_goto_dialog()
+
+
+func close_location_dialog() -> void:
+	_dialog_open = false
+	if _goto_root != null:
+		_goto_root.visible = false
+	if visible:
+		InputHub.set_gameplay_blocked(false)
+	if map_world != null and not WorldState.travel_active:
+		map_world.set_route_preview("", "")
+
+
+func is_location_dialog_open() -> bool:
+	return _dialog_open and _goto_root != null and _goto_root.visible
+
+
+func _build_pins_layer() -> void:
 	_pins_layer = Control.new()
+	_pins_layer.name = "PinsLayer"
 	_pins_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_pins_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_pins_layer)
 
-	# 1. Top-left Panel_Energy (1-to-1 with LDOE prefab_Map_UI/Root/Panel_Energy!)
-	var e_root := Control.new()
-	e_root.position = Vector2(22, 16)
-	e_root.size = Vector2(280, 68)
-	e_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(e_root)
 
-	var e_ic := TextureRect.new()
-	e_ic.position = Vector2(0, 2); e_ic.size = Vector2(26, 26)
-	UiSpriteHelper.apply_sprite(e_ic, "Icon_Energy")
-	e_root.add_child(e_ic)
+func _build_map_ui() -> void:
+	_map_ui_built = UnityUiBuilder.build_from_pack(
+		MAP_UI_PREFAB,
+		Vector2(1280.0, 720.0),
+		UiSpriteHelper.font_regular(),
+		false,
+		UnityUiBuilder.LDOE_REF_RES
+	)
+	if _map_ui_built == null or _map_ui_built.root == null:
+		return
+	var root := _map_ui_built.root
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(root)
 
-	_energy_lbl = Label.new()
-	_energy_lbl.text = "180 / 200"
-	_energy_lbl.position = Vector2(30, 0); _energy_lbl.size = Vector2(180, 30)
-	_energy_lbl.add_theme_font_size_override("font_size", 22)
-	_energy_lbl.add_theme_color_override("font_color", Color(0.98, 0.96, 0.90))
-	_energy_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-	_energy_lbl.add_theme_constant_override("outline_size", 3)
-	if UiSpriteHelper.font_bold() != null:
-		_energy_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
-	e_root.add_child(_energy_lbl)
+	# Keep Vignette and passive layers non-blocking so 3D map drag & pin clicks work everywhere!
+	_set_subtree_mouse_ignore(root)
 
-	var eb_bg := ColorRect.new()
-	eb_bg.position = Vector2(0, 32); eb_bg.size = Vector2(260, 9)
-	eb_bg.color = Color(0.08, 0.09, 0.08, 0.80)
-	e_root.add_child(eb_bg)
-	_energy_bar_fill = ColorRect.new()
-	_energy_bar_fill.position = Vector2(1, 1); _energy_bar_fill.size = Vector2(258, 7)
-	_energy_bar_fill.color = Color(0.96, 0.76, 0.16, 1.0)
-	eb_bg.add_child(_energy_bar_fill)
+	# Hide unused live-service / social / monetization clutter & stale badge counters from Map_UI
+	for hide_nm in [
+		"ButtonSubscription", "Danger", "MoneyEvents", "Button_Offer", "Button_GrowthFund",
+		"Button_DailyLogin", "ImgSeparator", "Button_Tournament(Unused)", "Button_Event(Unused)",
+		"GoToSquad", "ImageConteiner", "Button_Chat", "Button_Social", "Danger_GrowthFundTest",
+		"ImgSeparator (2)", "Events", "ImgSeparator (1)", "Button_EndGameShop", "Button_Season",
+		"Button_Calendar", "Button_Acts", "Button_Store", "Button_Inbox", "ButtonSwitchCharacters",
+		"Panel_Fuel", "GroupAndQuestsContainer", "ButtonStore", "Notification", "ShortcutTip",
+	]:
+		var arr: Variant = _map_ui_built.by_name.get(hide_nm, [])
+		if arr is Array:
+			for n_v in (arr as Array):
+				if n_v is Control:
+					(n_v as Control).visible = false
 
-	_energy_timer_lbl = Label.new()
-	_energy_timer_lbl.position = Vector2(0, 46); _energy_timer_lbl.size = Vector2(260, 20)
-	_energy_timer_lbl.add_theme_font_size_override("font_size", 13)
-	_energy_timer_lbl.add_theme_color_override("font_color", Color(0.94, 0.92, 0.84, 0.92))
-	_energy_timer_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-	_energy_timer_lbl.add_theme_constant_override("outline_size", 2)
-	e_root.add_child(_energy_timer_lbl)
+	# Keep TopPanel Gear icon cleanly inside right margin (zero right-edge clipping!)
+	var top_p := _map_ui_built.find_first("TopPanel")
+	if top_p != null:
+		top_p.offset_right -= 22.0
+		top_p.offset_left -= 22.0
 
-	# 2. Top-center Travel Countdown Pill
-	_travel_pill = PanelContainer.new()
-	_travel_pill.anchor_left = 0.5; _travel_pill.anchor_right = 0.5
-	_travel_pill.offset_left = -180; _travel_pill.offset_right = 180
-	_travel_pill.offset_top = 18; _travel_pill.offset_bottom = 58
-	_travel_pill.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.11, 0.16, 0.14, 0.92), Color(0.28, 0.88, 0.72), 2, 18))
-	_travel_pill.visible = false
-	add_child(_travel_pill)
+	# Bind Panel_Energy
+	var pe := _map_ui_built.find_first("Panel_Energy")
+	if pe != null:
+		_energy_bar = UnityUiBuilder.find_node(pe, "Energy_Bar")
+		if _energy_bar != null:
+			_energy_bar_max_w = maxf(120.0, _energy_bar.offset_right - _energy_bar.offset_left)
+		var img_wrap := UnityUiBuilder.find_node(pe, "Image")
+		if img_wrap != null:
+			_energy_txt = UnityUiBuilder.find_label(img_wrap)
+		_energy_timer = UnityUiBuilder.find_node(pe, "Timer") as Label
+		var elbl := UnityUiBuilder.find_node(pe, "Label") as Label
+		if elbl != null:
+			elbl.text = AssetRegistry.tr_i2("ui_globalmap_energy", "Энергия")
+
+	# Bind CurrencyPanel
+	var cp := _map_ui_built.find_first("CurrencyPanel")
+	if cp != null:
+		_coins_txt = UnityUiBuilder.find_node(cp, "Count") as Label
+
+	# Bind TopPanel -> Button_Settings
+	var set_ctrl := _map_ui_built.find_first("Button_Settings")
+	var set_btn := _enable_interactive_button(set_ctrl)
+	if set_btn != null:
+		set_btn.pressed.connect(func() -> void: InputHub.emit_action("toggle_settings"))
+
+	# Bind Panel_Bottom -> Panel_Location, Button_Craft, Button_Backpack
+	var ploc := _map_ui_built.find_first("Panel_Location")
+	if ploc != null:
+		_loc_status_lbl = UnityUiBuilder.find_node(ploc, "LabelLocation") as Label
+		var ldest := UnityUiBuilder.find_node(ploc, "LabelDestination")
+		if ldest != null:
+			ldest.visible = false
+		_loc_name_lbl = UnityUiBuilder.find_node(ploc, "Location") as Label
+		var ploc_btn := _enable_interactive_button(ploc)
+		if ploc_btn != null:
+			ploc_btn.pressed.connect(func() -> void:
+				var target := WorldState.travel_to if WorldState.travel_active else WorldState.last_playable_location_id
+				open_location_dialog(target)
+			)
+
+	var craft_btn := _enable_interactive_button(_map_ui_built.find_first("Button_Craft"))
+	if craft_btn != null:
+		craft_btn.pressed.connect(func() -> void: InputHub.emit_action("toggle_craft"))
+
+	var bag_btn := _enable_interactive_button(_map_ui_built.find_first("Button_Backpack"))
+	if bag_btn != null:
+		bag_btn.pressed.connect(func() -> void: InputHub.emit_action("toggle_inventory"))
+
+
+func _build_travel_bar() -> void:
+	_travel_bar = PanelContainer.new()
+	_travel_bar.name = "ActiveTravelBar"
+	_travel_bar.anchor_left = 0.5; _travel_bar.anchor_right = 0.5
+	_travel_bar.offset_left = -290; _travel_bar.offset_right = 290
+	_travel_bar.offset_top = 16; _travel_bar.offset_bottom = 66
+	_travel_bar.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.09, 0.13, 0.12, 0.94), Color(0.28, 0.86, 0.78, 0.92), 2, 4))
+	_travel_bar.visible = false
+	add_child(_travel_bar)
+
+	var hb := HBoxContainer.new()
+	hb.alignment = BoxContainer.ALIGNMENT_CENTER
+	hb.add_theme_constant_override("separation", 12)
+	_travel_bar.add_child(hb)
+
 	_travel_lbl = Label.new()
+	_travel_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_travel_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_travel_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_travel_lbl.add_theme_font_size_override("font_size", 18)
+	_travel_lbl.add_theme_font_size_override("font_size", 17)
+	_travel_lbl.add_theme_color_override("font_color", Color(0.96, 0.98, 0.94))
 	if UiSpriteHelper.font_bold() != null:
 		_travel_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
-	_travel_pill.add_child(_travel_lbl)
+	hb.add_child(_travel_lbl)
 
-	# 3. Bottom full-width Panel_Bottom matching prefab_Map_UI (NEVER overlaps map pins!)
-	var bot_bg := ColorRect.new()
-	bot_bg.anchor_left = 0.0; bot_bg.anchor_right = 1.0
-	bot_bg.anchor_top = 1.0; bot_bg.anchor_bottom = 1.0
-	bot_bg.offset_top = -124.0; bot_bg.offset_bottom = 0.0
-	bot_bg.color = Color(0.09, 0.11, 0.10, 0.90)
-	add_child(bot_bg)
-
-	var bot_line := ColorRect.new()
-	bot_line.anchor_left = 0.0; bot_line.anchor_right = 1.0
-	bot_line.anchor_top = 1.0; bot_line.anchor_bottom = 1.0
-	bot_line.offset_top = -126.0; bot_line.offset_bottom = -124.0
-	bot_line.color = Color(0.84, 0.78, 0.60, 0.35)
-	bot_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bot_line)
-
-	var hbox := HBoxContainer.new()
-	hbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hbox.offset_left = 20; hbox.offset_right = -20; hbox.offset_top = 12; hbox.offset_bottom = -12
-	hbox.add_theme_constant_override("separation", 18)
-	bot_bg.add_child(hbox)
-
-	# Panoramic preview image
-	var img_frame := PanelContainer.new()
-	img_frame.custom_minimum_size = Vector2(236, 98)
-	img_frame.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.06, 0.08, 0.07), Color(0.45, 0.50, 0.44, 0.8), 1, 4))
-	hbox.add_child(img_frame)
-	_card_img = TextureRect.new()
-	_card_img.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	img_frame.add_child(_card_img)
-
-	# Center text: Title + colored danger skulls + description
-	var info := VBoxContainer.new()
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.alignment = BoxContainer.ALIGNMENT_CENTER
-	info.add_theme_constant_override("separation", 4)
-	hbox.add_child(info)
-
-	var trow := HBoxContainer.new()
-	trow.add_theme_constant_override("separation", 10)
-	info.add_child(trow)
-	_card_title = Label.new()
-	_card_title.add_theme_font_size_override("font_size", 24)
-	_card_title.add_theme_color_override("font_color", Color.WHITE)
+	_boost_btn = Button.new()
+	_boost_btn.text = "БЕЖАТЬ (⚡10)"
+	_boost_btn.custom_minimum_size = Vector2(146, 38)
+	_boost_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.84, 0.52, 0.12, 0.96), Color(1.0, 0.82, 0.36), 2, 3))
+	_boost_btn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(Color(0.94, 0.60, 0.16, 1.0), Color.WHITE, 2, 3))
+	_boost_btn.add_theme_font_size_override("font_size", 15)
 	if UiSpriteHelper.font_bold() != null:
-		_card_title.add_theme_font_override("font", UiSpriteHelper.font_bold())
-	trow.add_child(_card_title)
-	_danger_row = HBoxContainer.new()
-	_danger_row.add_theme_constant_override("separation", 4)
-	trow.add_child(_danger_row)
+		_boost_btn.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	_boost_btn.pressed.connect(func() -> void:
+		if WorldState.boost_active_travel():
+			AudioHub.play_sfx("sounds_other_ui_click", -4.0)
+			_update_hud_labels()
+	)
+	hb.add_child(_boost_btn)
 
-	_card_desc = Label.new()
-	_card_desc.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_card_desc.add_theme_font_size_override("font_size", 15)
-	_card_desc.add_theme_color_override("font_color", Color(0.82, 0.86, 0.82))
-	info.add_child(_card_desc)
+	_cancel_btn = Button.new()
+	_cancel_btn.text = "ОТМЕНА"
+	_cancel_btn.custom_minimum_size = Vector2(96, 38)
+	_cancel_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.58, 0.20, 0.18, 0.95), Color(0.92, 0.42, 0.36), 1, 3))
+	_cancel_btn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(Color(0.72, 0.24, 0.22, 1.0), Color.WHITE, 1, 3))
+	_cancel_btn.add_theme_font_size_override("font_size", 15)
+	if UiSpriteHelper.font_bold() != null:
+		_cancel_btn.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	_cancel_btn.pressed.connect(func() -> void:
+		WorldState.cancel_travel()
+		if map_world != null:
+			map_world.set_route_preview("", "")
+		_update_hud_labels()
+	)
+	hb.add_child(_cancel_btn)
 
-	# Right action buttons: WALK / RUN / CANCEL / ENTER
-	var btns := HBoxContainer.new()
-	btns.alignment = BoxContainer.ALIGNMENT_END
-	btns.add_theme_constant_override("separation", 10)
-	hbox.add_child(btns)
-	_walk_btn = _make_btn("ИДТИ", Color(0.20, 0.48, 0.36), func() -> void: _start_travel(false))
-	_run_btn = _make_btn("БЕЖАТЬ", Color(0.78, 0.50, 0.14), func() -> void: _start_travel(true))
-	_cancel_btn = _make_btn("ОТМЕНА", Color(0.62, 0.24, 0.20), func() -> void: WorldState.cancel_travel(); select_location(_selected_loc))
-	_enter_btn = _make_btn("ВОЙТИ", Color(0.16, 0.58, 0.46), func() -> void: enter_location.emit(_selected_loc))
-	btns.add_child(_walk_btn)
-	btns.add_child(_run_btn)
-	btns.add_child(_cancel_btn)
-	btns.add_child(_enter_btn)
+
+func _build_goto_dialog() -> void:
+	_goto_built = UnityUiBuilder.build_from_pack(
+		GOTO_PREFAB,
+		Vector2(1280.0, 720.0),
+		UiSpriteHelper.font_regular(),
+		true,
+		UnityUiBuilder.LDOE_REF_RES
+	)
+	if _goto_built == null or _goto_built.root == null:
+		return
+	_goto_root = _goto_built.root
+	_goto_root.visible = false
+	add_child(_goto_root)
+
+	# Hide unused panels in GoToDialogNew
+	for hide_nm in [
+		"Panel_Fuel", "LockedPanel", "ButtonSkip", "ButtonRide", "DefencePanel",
+		"WeatherPanel", "AutoPassingButtons", "Buttons", "BossPanel", "QuestPanel",
+		"RewardsPanel", "GuaranteedTitle", "GuaranteedRewards", "OptionalTitle", "OptionalRewards",
+		"ButtonStore",
+	]:
+		var n := _goto_built.find_first(hide_nm)
+		if n != null:
+			n.visible = false
+
+	# Click background or X button to close GoToDialogNew
+	var bg_btn := UnityUiBuilder.get_button(_goto_built.find_first("Background"))
+	if bg_btn != null:
+		bg_btn.pressed.connect(close_location_dialog)
+	var close_btn := UnityUiBuilder.get_button(_goto_built.find_first("ButtonCloseSmall"))
+	if close_btn != null:
+		close_btn.pressed.connect(close_location_dialog)
+
+	# Mirror top-left ParametersContainer energy + coins
+	var pc := _goto_built.find_first("ParametersContainer")
+	if pc != null:
+		var pe := UnityUiBuilder.find_node(pc, "Panel_Energy")
+		if pe != null:
+			_goto_energy_bar = UnityUiBuilder.find_node(pe, "Energy_Bar")
+			var im := UnityUiBuilder.find_node(pe, "Image")
+			if im != null:
+				_goto_energy_txt = UnityUiBuilder.find_label(im)
+			_goto_energy_timer = UnityUiBuilder.find_node(pe, "Timer") as Label
+		var cp := UnityUiBuilder.find_node(pc, "CurrencyPanel")
+		if cp != null:
+			_goto_coins_txt = UnityUiBuilder.find_node(cp, "Count") as Label
+
+	# InfoPanel nodes (apply authentic LDOE dark olive-slate tint instead of untinted white UIGradient base!)
+	var ip := _goto_built.find_first("InfoPanel")
+	if ip != null:
+		ip.self_modulate = Color(0.17, 0.20, 0.18, 0.96)
+		var art_c := UnityUiBuilder.find_node(ip, "ArtContainer")
+		if art_c != null:
+			_goto_art = UnityUiBuilder.find_node(art_c, "Image") as TextureRect
+			var art_grad := UnityUiBuilder.find_node(art_c, "Gradient")
+			if art_grad != null:
+				art_grad.visible = false
+			var scrim := ColorRect.new()
+			scrim.anchor_left = 0.0; scrim.anchor_right = 1.0; scrim.anchor_top = 0.0; scrim.anchor_bottom = 0.42
+			scrim.color = Color(0.06, 0.08, 0.07, 0.52)
+			scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			art_c.add_child(scrim)
+		_goto_title = UnityUiBuilder.find_node(ip, "LocationName") as Label
+		if _goto_title != null:
+			_goto_title.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+			_goto_title.add_theme_constant_override("outline_size", 3)
+		var tp := UnityUiBuilder.find_node(ip, "ThreatPanel")
+		if tp != null:
+			for ch in tp.get_children():
+				if ch is Control:
+					_goto_skulls.append(ch as Control)
+		_goto_fulldrop = UnityUiBuilder.find_node(ip, "PanelFullDrop")
+		if _goto_fulldrop != null:
+			_goto_fulldrop.self_modulate = Color(0.45, 0.14, 0.12, 0.88)
+			var fdl := UnityUiBuilder.find_label(_goto_fulldrop)
+			if fdl != null:
+				fdl.text = "При смерти здесь вещи будут утеряны!"
+				fdl.autowrap_mode = TextServer.AUTOWRAP_WORD
+				fdl.add_theme_color_override("font_color", Color(1.0, 0.86, 0.80))
+		var lc := UnityUiBuilder.find_node(ip, "LootContainer")
+		if lc != null:
+			var gr := UnityUiBuilder.find_node(lc, "GradientRewards")
+			if gr != null:
+				gr.visible = false
+			var lcont := UnityUiBuilder.find_node(lc, "Content")
+			if lcont != null:
+				lcont.offset_left = 22.0
+				lcont.offset_right = -22.0
+			_goto_desc = UnityUiBuilder.find_node(lc, "Description") as Label
+			if _goto_desc != null:
+				_goto_desc.autowrap_mode = TextServer.AUTOWRAP_WORD
+				_goto_desc.anchor_left = 0.0; _goto_desc.anchor_right = 1.0
+				_goto_desc.anchor_top = 0.0; _goto_desc.anchor_bottom = 0.0
+				_goto_desc.offset_left = 0.0; _goto_desc.offset_right = 0.0
+				_goto_desc.offset_top = 18.0; _goto_desc.offset_bottom = 260.0
+				_goto_desc.add_theme_font_size_override("font_size", 18)
+				_goto_desc.add_theme_color_override("font_color", Color(0.90, 0.93, 0.89))
+
+	# MapPanel action buttons: ButtonGoIn, ButtonRun, ButtonWalk
+	var mp := _goto_built.find_first("MapPanel")
+	if mp != null:
+		_goto_notify = UnityUiBuilder.find_node(mp, "NotifyPanel")
+		if _goto_notify != null:
+			_goto_notify_lbl = UnityUiBuilder.find_label(_goto_notify)
+			_goto_notify.visible = false
+
+		_goto_btn_enter = UnityUiBuilder.find_node(mp, "ButtonGoIn")
+		if _goto_btn_enter != null:
+			var elbl := UnityUiBuilder.find_node(_goto_btn_enter, "Label") as Label
+			if elbl != null:
+				elbl.text = AssetRegistry.tr_i2("ui_globalmap_enter", "ВОЙТИ").to_upper()
+			var eb := UnityUiBuilder.get_button(_goto_btn_enter)
+			if eb != null:
+				eb.pressed.connect(func() -> void:
+					var target := _selected_loc
+					close_location_dialog()
+					enter_location.emit(target)
+				)
+
+		_goto_btns_panel = UnityUiBuilder.find_node(mp, "ButtonsPanel")
+		if _goto_btns_panel != null:
+			var brun := UnityUiBuilder.find_node(_goto_btns_panel, "ButtonRun")
+			if brun != null:
+				# Center Run & Walk cleanly as a symmetric pair when Chopper Ride is hidden
+				brun.anchor_left = 0.5; brun.anchor_right = 0.5
+				brun.offset_left = -155.0; brun.offset_right = -21.0
+				var pr := UnityUiBuilder.find_node(brun, "PriceRoot")
+				if pr != null:
+					_goto_run_cost_lbl = UnityUiBuilder.find_node(pr, "Count") as Label
+					var pic := UnityUiBuilder.find_node(pr, "Icon")
+					if _goto_run_cost_lbl != null:
+						_goto_run_cost_lbl.anchor_left = 0.0; _goto_run_cost_lbl.anchor_right = 0.62
+						_goto_run_cost_lbl.anchor_top = 0.0; _goto_run_cost_lbl.anchor_bottom = 1.0
+						_goto_run_cost_lbl.offset_left = 0; _goto_run_cost_lbl.offset_right = 0; _goto_run_cost_lbl.offset_top = 0; _goto_run_cost_lbl.offset_bottom = 0
+						_goto_run_cost_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+						_goto_run_cost_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+					if pic != null:
+						pic.anchor_left = 0.66; pic.anchor_right = 0.96
+						pic.anchor_top = 0.05; pic.anchor_bottom = 0.95
+						pic.offset_left = 0; pic.offset_right = 0; pic.offset_top = 0; pic.offset_bottom = 0
+				_goto_run_time_lbl = UnityUiBuilder.find_node(brun, "TimeRun") as Label
+				var rtxt := UnityUiBuilder.find_node(brun, "Text") as Label
+				if rtxt != null:
+					rtxt.text = "Бежать"
+				var rb := UnityUiBuilder.get_button(brun)
+				if rb != null:
+					rb.pressed.connect(func() -> void: _start_travel(true))
+
+			var bwalk := UnityUiBuilder.find_node(_goto_btns_panel, "ButtonWalk")
+			if bwalk != null:
+				bwalk.anchor_left = 0.5; bwalk.anchor_right = 0.5
+				bwalk.offset_left = 21.0; bwalk.offset_right = 155.0
+				var iwalk := UnityUiBuilder.find_node(bwalk, "IconWalk")
+				if iwalk != null:
+					iwalk.anchor_left = 0.5; iwalk.anchor_right = 0.5
+					iwalk.anchor_top = 0.5; iwalk.anchor_bottom = 0.5
+					iwalk.offset_left = -20.0; iwalk.offset_right = 20.0
+					iwalk.offset_top = -30.0; iwalk.offset_bottom = 30.0
+					var bg_w := iwalk.get_parent() as Control
+					if bg_w != null and bg_w.name == "BG":
+						iwalk.position = Vector2((bg_w.size.x - 40.0) * 0.5, (bg_w.size.y - 60.0) * 0.5)
+				_goto_walk_time_lbl = UnityUiBuilder.find_node(bwalk, "TimeWalk") as Label
+				var wtxt := UnityUiBuilder.find_node(bwalk, "Text") as Label
+				if wtxt != null:
+					wtxt.text = "Идти"
+				var wb := UnityUiBuilder.get_button(bwalk)
+				if wb != null:
+					wb.pressed.connect(func() -> void: _start_travel(false))
+
+
+func _refresh_goto_dialog() -> void:
+	var ld := ConfigDB.get_location(_selected_loc)
+	if ld.is_empty():
+		return
+	if _goto_title != null:
+		_goto_title.text = str(ld.get("name", _selected_loc)).to_upper()
+	if _goto_desc != null:
+		_goto_desc.text = str(ld.get("desc", ""))
+	if _goto_art != null:
+		UiSpriteHelper.apply_sprite(_goto_art, str(ld.get("preview_sprite", "")))
+		_goto_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+
+	var danger := int(ld.get("danger", 0))
+	var dcol := Color(0.32, 0.88, 0.44) if danger <= 1 else (Color(0.96, 0.78, 0.18) if danger == 2 else Color(0.95, 0.28, 0.22))
+	for i in range(_goto_skulls.size()):
+		_goto_skulls[i].visible = (i < danger)
+		_goto_skulls[i].modulate = dcol
+
+	if _goto_fulldrop != null:
+		_goto_fulldrop.visible = (danger >= 2)
+
+	var cur_loc := WorldState.last_playable_location_id
+	var here := (_selected_loc == cur_loc) and not WorldState.travel_active
+	if _goto_btn_enter != null:
+		_goto_btn_enter.visible = here
+	if _goto_btns_panel != null:
+		_goto_btns_panel.visible = (not here) and (not WorldState.travel_active)
+	if _goto_notify != null:
+		_goto_notify.visible = WorldState.travel_active
+		if WorldState.travel_active and _goto_notify_lbl != null:
+			_goto_notify_lbl.text = "Персонаж уже в пути"
+
+	if not here and map_world != null:
+		var dist := map_world.get_distance_between(cur_loc, _selected_loc)
+		var st := WorldState.calc_travel_stats(dist)
+		if _goto_run_cost_lbl != null:
+			_goto_run_cost_lbl.text = str(int(st["energy_cost"]))
+		if _goto_run_time_lbl != null:
+			_goto_run_time_lbl.text = "%d с" % int(ceilf(float(st["run_sec"])))
+		if _goto_walk_time_lbl != null:
+			_goto_walk_time_lbl.text = "%d с" % int(st["walk_sec"])
+
+
+func _start_travel(run_mode: bool) -> void:
+	if map_world == null or _selected_loc.is_empty():
+		return
+	var dist := map_world.get_distance_between(WorldState.last_playable_location_id, _selected_loc)
+	var ok := WorldState.start_travel(_selected_loc, run_mode, dist)
+	if ok:
+		close_location_dialog()
+		_update_hud_labels()
+
+
+func _on_travel_arrived(loc_id: String) -> void:
+	if not visible:
+		return
+	_update_hud_labels()
+	open_location_dialog(loc_id)
 
 
 func _rebuild_pins() -> void:
@@ -182,7 +498,7 @@ func _rebuild_pins() -> void:
 	for lid in ConfigDB.locations.keys():
 		var ld := ConfigDB.get_location(str(lid))
 		var danger := int(ld.get("danger", 0))
-		var col := Color(0.22, 0.66, 0.42) if danger <= 1 else (Color(0.84, 0.64, 0.16) if danger == 2 else Color(0.86, 0.24, 0.20))
+		var col := Color(0.22, 0.72, 0.44) if danger <= 1 else (Color(0.88, 0.68, 0.16) if danger == 2 else Color(0.88, 0.24, 0.20))
 		var icon_nm := "Map_IconHome" if str(lid) == "home_base" else ("Map_IconEvent" if str(lid) in ["airdrop", "trader"] else "Map_IconZombie")
 
 		var wrap := VBoxContainer.new()
@@ -205,98 +521,87 @@ func _rebuild_pins() -> void:
 
 		var lbl_btn := Button.new()
 		lbl_btn.text = str(ld.get("name", lid))
-		lbl_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.08, 0.10, 0.09, 0.84), col, 1, 8))
+		lbl_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.08, 0.10, 0.09, 0.86), col, 1, 8))
+		lbl_btn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(Color(0.14, 0.22, 0.19, 0.95), Color.WHITE, 1, 8))
 		lbl_btn.add_theme_font_size_override("font_size", 13)
 		if UiSpriteHelper.font_bold() != null:
 			lbl_btn.add_theme_font_override("font", UiSpriteHelper.font_bold())
 		wrap.add_child(lbl_btn)
 
 		var loc_key := str(lid)
-		circle.pressed.connect(func() -> void: select_location(loc_key))
-		lbl_btn.pressed.connect(func() -> void: select_location(loc_key))
+		circle.pressed.connect(func() -> void: open_location_dialog(loc_key))
+		lbl_btn.pressed.connect(func() -> void: open_location_dialog(loc_key))
 		_pins_layer.add_child(wrap)
 		_pins[loc_key] = wrap
 
 
-func select_location(loc_id: String) -> void:
-	_selected_loc = loc_id
-	var ld := ConfigDB.get_location(loc_id)
-	if ld.is_empty():
-		return
-	_card_title.text = str(ld.get("name", loc_id))
-	_card_desc.text = str(ld.get("desc", ""))
-	UiSpriteHelper.apply_sprite(_card_img, str(ld.get("preview_sprite", "")))
+func _update_hud_labels() -> void:
+	var e_frac := clampf(WorldState.energy / float(WorldState.MAX_ENERGY), 0.0, 1.0)
+	var e_str := str(int(WorldState.energy))
+	var t_str := "Бункер: %s" % WorldState.get_bunker_reset_remaining_str()
+	if _energy_txt != null:
+		_energy_txt.text = e_str
+	if _energy_bar != null:
+		_energy_bar.anchor_right = e_frac
+	if _energy_timer != null:
+		_energy_timer.text = t_str
+	if _coins_txt != null:
+		_coins_txt.text = str(WorldState.coins)
+	if _goto_energy_txt != null:
+		_goto_energy_txt.text = e_str
+	if _goto_energy_bar != null:
+		_goto_energy_bar.anchor_right = e_frac
+	if _goto_energy_timer != null:
+		_goto_energy_timer.text = t_str
+	if _goto_coins_txt != null:
+		_goto_coins_txt.text = str(WorldState.coins)
 
-	for ch in _danger_row.get_children():
-		ch.queue_free()
-	var danger := int(ld.get("danger", 0))
-	var dcol := Color(0.32, 0.84, 0.44) if danger <= 1 else (Color(0.95, 0.76, 0.18) if danger == 2 else Color(0.95, 0.28, 0.22))
-	for _s in range(danger):
-		var sk := TextureRect.new()
-		sk.custom_minimum_size = Vector2(22, 22)
-		if not UiSpriteHelper.apply_sprite(sk, "Image_Danger"):
-			UiSpriteHelper.apply_sprite(sk, "Map_IconZombie")
-		sk.modulate = dcol
-		_danger_row.add_child(sk)
+	var active_id := WorldState.travel_to if WorldState.travel_active else WorldState.last_playable_location_id
+	var active_name := str(ConfigDB.get_location(active_id).get("name", active_id))
+	if _loc_status_lbl != null:
+		_loc_status_lbl.text = "Назначение:" if WorldState.travel_active else "Текущая локация:"
+	if _loc_name_lbl != null:
+		_loc_name_lbl.text = active_name
 
-	var cur_loc := WorldState.last_playable_location_id
-	var here := (loc_id == cur_loc) and not WorldState.travel_active
-	_enter_btn.visible = here
-	_cancel_btn.visible = WorldState.travel_active
-	_walk_btn.visible = (not here) and (not WorldState.travel_active)
-	_run_btn.visible = (not here) and (not WorldState.travel_active)
-	if not here and map_world != null:
-		var dist := map_world.get_distance_between(cur_loc, loc_id)
-		var st := WorldState.calc_travel_stats(dist)
-		_walk_btn.text = "%s (%dс)" % [AssetRegistry.tr_i2("ui_globalmap_walk_btn", "ИДТИ").to_upper(), int(st["walk_sec"])]
-		_run_btn.text = "%s (%d ⚡)" % [AssetRegistry.tr_i2("ui_globalmap_run_btn", "БЕЖАТЬ").to_upper(), int(st["energy_cost"])]
-		map_world.set_route_preview(cur_loc, loc_id)
-
-
-func _start_travel(run_mode: bool) -> void:
-	if map_world == null or _selected_loc.is_empty():
-		return
-	var dist := map_world.get_distance_between(WorldState.last_playable_location_id, _selected_loc)
-	WorldState.current_location_id = WorldState.last_playable_location_id
-	WorldState.start_travel(_selected_loc, run_mode, dist)
-	select_location(_selected_loc)
+	_travel_bar.visible = WorldState.travel_active
+	if WorldState.travel_active:
+		var mode_s := "Бег" if WorldState.travel_mode == "run" else "Ходьба"
+		_travel_lbl.text = "%s → %s: %.1f с" % [mode_s, active_name, WorldState.travel_remaining]
+		var can_boost := (WorldState.travel_mode == "walk")
+		_boost_btn.visible = can_boost
+		if can_boost:
+			_boost_btn.text = "БЕЖАТЬ (⚡%d)" % WorldState.get_boost_energy_cost()
 
 
 func _process(_delta: float) -> void:
 	if not visible or map_world == null or map_world.map_camera == null:
 		return
-	_energy_lbl.text = "%d / %d" % [int(WorldState.energy), WorldState.MAX_ENERGY]
-	_energy_bar_fill.size.x = 258.0 * clampf(WorldState.energy / float(WorldState.MAX_ENERGY), 0.0, 1.0)
-	_energy_timer_lbl.text = "Бункер «Альфа»: %s" % WorldState.get_bunker_reset_remaining_str()
-	_travel_pill.visible = WorldState.travel_active
-	if WorldState.travel_active:
-		var dest_name := str(ConfigDB.get_location(WorldState.travel_to).get("name", WorldState.travel_to))
-		_travel_lbl.text = "В пути к «%s»: %.1f с" % [dest_name, WorldState.travel_remaining]
-	elif _selected_loc == WorldState.last_playable_location_id and not _enter_btn.visible:
-		select_location(_selected_loc)
+	_update_hud_labels()
 
 	var cam := map_world.map_camera
 	var vp_h := get_viewport_rect().size.y
 	for lid in _pins.keys():
 		var w := _pins[lid] as Control
 		var wp := map_world.get_location_pos(str(lid)) + Vector3(0.0, 1.3, 0.0)
-		if not cam.is_position_behind(wp):
+		if not _dialog_open and not cam.is_position_behind(wp):
 			var sp := cam.unproject_position(wp)
-			# Hide pins that would collide with bottom panoramic bar
-			w.visible = (sp.y < vp_h - 134.0 and sp.y > 42.0)
+			w.visible = (sp.y < vp_h - 86.0 and sp.y > 56.0)
 			w.position = sp - Vector2(w.size.x * 0.5, w.size.y)
 		else:
 			w.visible = false
 
 
-func _make_btn(txt: String, col: Color, cb: Callable) -> Button:
-	var b := Button.new()
-	b.text = txt
-	b.custom_minimum_size = Vector2(142, 54)
-	b.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(col, col.lightened(0.25), 2, 6))
-	b.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(col.lightened(0.12), Color.WHITE, 2, 6))
-	b.add_theme_font_size_override("font_size", 17)
-	if UiSpriteHelper.font_bold() != null:
-		b.add_theme_font_override("font", UiSpriteHelper.font_bold())
-	b.pressed.connect(cb)
-	return b
+func _set_subtree_mouse_ignore(node: Node) -> void:
+	if node is Control:
+		(node as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for ch in node.get_children():
+		_set_subtree_mouse_ignore(ch)
+
+
+func _enable_interactive_button(ctrl: Control) -> BaseButton:
+	if ctrl == null:
+		return null
+	var btn := UnityUiBuilder.get_button(ctrl)
+	if btn != null:
+		btn.mouse_filter = Control.MOUSE_FILTER_STOP
+	return btn

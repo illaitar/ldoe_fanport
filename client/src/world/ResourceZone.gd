@@ -5,13 +5,19 @@ extends Node3D
 signal request_exit_to_map()
 signal request_trader_dialog()
 
+const EXIT_BORDER_M: float = 24.2
+
 var location_id: String = "pine_grove"
 var nav_grid: NavGrid = null
 var spawn_pos: Vector3 = Vector3(0.0, 0.0, 17.5)
+var _player: PlayerController = null
+var _exiting_to_map: bool = false
 
 
 func build(loc_id: String, player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 	location_id = loc_id
+	_player = player
+	_exiting_to_map = false
 	nav_grid = p_nav
 	name = "Zone_" + loc_id
 	nav_grid.setup(Vector2(-28.0, -28.0), Vector2(28.0, 28.0), 0.5)
@@ -40,9 +46,16 @@ func build(loc_id: String, player: PlayerController, vfx: VfxPool, p_nav: NavGri
 	else:
 		_build_resource_biome(biome, danger, rng, player, vfx)
 
-	# Perimeter border visual + exit to Global Map
-	_build_green_border()
 	return spawn_pos
+
+
+func _physics_process(_delta: float) -> void:
+	if _exiting_to_map or not is_instance_valid(_player) or _player.state == PlayerController.State.DEAD:
+		return
+	var p := _player.global_position
+	if absf(p.x) >= EXIT_BORDER_M or absf(p.z) >= EXIT_BORDER_M:
+		_exiting_to_map = true
+		request_exit_to_map.emit()
 
 
 func _build_resource_biome(biome: String, danger: int, rng: RandomNumberGenerator, player: PlayerController, vfx: VfxPool) -> void:
@@ -149,17 +162,3 @@ func _build_trader(rng: RandomNumberGenerator) -> void:
 	tic.add_to_group("interactables")
 	add_child(tic)
 	tic.interacted.connect(func(_actor: Node3D) -> void: request_trader_dialog.emit())
-
-
-func _build_green_border() -> void:
-	# Authentic LDOE green exit strip along southern border
-	var exit_ic := InteractableComp.new()
-	exit_ic.interact_id = "zone_exit_map"
-	exit_ic.interact_kind = "door"
-	exit_ic.display_name = "Выйти на глобальную карту"
-	exit_ic.radius = 3.5
-	exit_ic.ring_radius = 1.5
-	exit_ic.position = Vector3(0.0, 0.0, 21.0)
-	exit_ic.add_to_group("interactables")
-	add_child(exit_ic)
-	exit_ic.interacted.connect(func(_actor: Node3D) -> void: request_exit_to_map.emit())

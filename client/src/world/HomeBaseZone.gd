@@ -6,13 +6,19 @@ extends Node3D
 signal request_exit_to_map()
 signal request_workbench(bench_kind: String)
 
+const EXIT_BORDER_M: float = 24.2
+
 var build_sys: BaseBuildSystem = null
 var nav_grid: NavGrid = null
 var spawn_pos: Vector3 = Vector3(0.0, 0.0, 6.2)
+var _player: PlayerController = null
+var _exiting_to_map: bool = false
 
 
 func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 	name = "HomeBaseZone"
+	_player = player
+	_exiting_to_map = false
 	nav_grid = p_nav
 	nav_grid.setup(Vector2(-30.0, -30.0), Vector2(30.0, 30.0), 0.5)
 
@@ -97,18 +103,13 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 		tuft.rotation.y = rng.randf() * TAU
 		add_child(tuft)
 
-	_add_map_exit_ring()
 	return spawn_pos
 
 
-func _add_map_exit_ring() -> void:
-	var ic := InteractableComp.new()
-	ic.interact_id = "home_exit_map"
-	ic.interact_kind = "door"
-	ic.display_name = "Выйти на глобальную карту"
-	ic.radius = 3.2
-	ic.ring_radius = 1.4
-	ic.position = Vector3(0.0, 0.0, 22.0)
-	ic.add_to_group("interactables")
-	add_child(ic)
-	ic.interacted.connect(func(_actor: Node3D) -> void: request_exit_to_map.emit())
+func _physics_process(_delta: float) -> void:
+	if _exiting_to_map or not is_instance_valid(_player) or _player.state == PlayerController.State.DEAD:
+		return
+	var p := _player.global_position
+	if absf(p.x) >= EXIT_BORDER_M or absf(p.z) >= EXIT_BORDER_M:
+		_exiting_to_map = true
+		request_exit_to_map.emit()

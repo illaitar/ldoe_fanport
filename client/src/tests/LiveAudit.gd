@@ -5,6 +5,7 @@ const OUT_DIR := "/Users/nik/.gemini/antigravity/brain/e1655690-7690-4f6a-9a0f-7
 
 
 func _ready() -> void:
+	SaveStore.disabled_for_tests = true
 	DirAccess.make_dir_recursive_absolute(OUT_DIR)
 	call_deferred("_run_audit")
 
@@ -107,10 +108,20 @@ func _run_audit() -> void:
 	await _snap("audit_09_craft.png")
 	craft_v.close_dialog()
 
-	# 10. 3D Global Map (1,787 APK meshes + pins + location card)
+	# 10. 3D Global Map (Real APK Map_UI + GoToDialogNew Walk/Run & Enter!)
 	zm.load_location("global_map", 0)
 	await _wait_frames(14)
 	await _snap("audit_10_global_map.png")
+
+	var map_v: GlobalMapView = main.get("map_view") as GlobalMapView
+	if map_v != null:
+		map_v.open_location_dialog("pine_grove")
+		await _wait_frames(8)
+		await _snap("audit_10b_goto_dialog.png")
+		map_v.open_location_dialog(WorldState.last_playable_location_id)
+		await _wait_frames(8)
+		await _snap("audit_10c_goto_enter.png")
+		map_v.close_location_dialog()
 
 	# 11. Pine Grove + 30-CONSECUTIVE-FRAME DEFLECTED-JOYSTICK MOTION CAPTURE!
 	zm.load_location("pine_grove", 0)
@@ -182,6 +193,43 @@ func _run_audit() -> void:
 				await _snap("audit_13_loot.png")
 				loot_v.close_dialog()
 				break
+
+	# 14. Real APK SettingsDialog
+	var set_v: SettingsDialogView = main.get("settings_view") as SettingsDialogView
+	if set_v != null:
+		set_v.open_dialog()
+		await _wait_frames(8)
+		await _snap("audit_14_settings.png")
+		set_v.close_dialog()
+
+	# 15. Real APK UI_BuilderMenu + BuilderButtons on Home Base
+	var util_v: DeathAndUtilityViews = main.get("util_views") as DeathAndUtilityViews
+	var hud_v: BattleHudView = main.get("hud") as BattleHudView
+	if util_v != null:
+		if zm.current_home != null and zm.current_home.build_sys != null:
+			zm.current_home.build_sys.set_build_mode(true)
+		util_v.set_build_toolbar_visible(true)
+		if hud_v != null:
+			hud_v.set_build_mode_active(true)
+		await _wait_frames(8)
+		await _snap("audit_15_builder.png")
+		util_v.set_build_toolbar_visible(false)
+		if hud_v != null:
+			hud_v.set_build_mode_active(false)
+		if zm.current_home != null and zm.current_home.build_sys != null:
+			zm.current_home.build_sys.set_build_mode(false)
+
+		# 16. Split-Screen Workbench (Stoлярный станок)
+		util_v.open_workbench("wood_workbench", zm.player.inventory)
+		await _wait_frames(8)
+		await _snap("audit_16_workbench.png")
+		util_v.close_utility()
+
+		# 17. Real APK ExchangeTraderPanel (Trader Joe split-screen)
+		util_v.open_trader(zm.player.inventory)
+		await _wait_frames(8)
+		await _snap("audit_17_trader.png")
+		util_v.close_utility()
 
 	print("=== LIVE METAL AUDIT COMPLETE ===")
 	get_tree().quit(0)

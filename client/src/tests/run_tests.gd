@@ -19,6 +19,7 @@ func _ready() -> void:
 
 
 func _run_all() -> void:
+	SaveStore.disabled_for_tests = true
 	print("=== LDOE v2 FULL VERIFICATION SUITE ===")
 
 	# 1. Layer 0: Packs & AssetRegistry
@@ -89,8 +90,14 @@ func _run_all() -> void:
 		"85f3a04ccc107ecf89fdfc6deeadf50f/BunkerPanel",
 		"d3749948bc8f29f7ceaaf623df4d1b72/CraftDialogNew",
 		"7bfadce90f7a6819b099790dd46a8331/DeathDialog",
+		"dd0ea0037a5a5d52f72be0d7a6ccca68/Map_UI",
+		"d5cabb074c03e75ddcb7f8b2c3e639b6/GoToDialogNew",
+		"cd18a82685e0a7dcd72c6d599dc8f7cf/SettingsDialog",
+		"93ba9b3bbf9cfaf9bb3f03976f79ef1f/UI_BuilderMenu",
+		"be294776db2c4a0e72b051698d15b26d/BuilderButtons",
+		"ba9c7c790f12a45a0186ecaa3edf3d40/ExchangeTraderPanel",
 	]:
-		var ctrl := UnityUiBuilder.build_prefab(key)
+		var ctrl := UnityUiBuilder.build_prefab(key, Vector2(1280.0, 720.0), UnityUiBuilder.LDOE_REF_RES)
 		_check(ctrl != null, "APK UI prefab built cleanly: " + key.split("/")[-1])
 		if ctrl != null:
 			ctrl.queue_free()
@@ -224,9 +231,58 @@ func _run_all() -> void:
 	zm.load_location("pine_grove", 0)
 	await get_tree().physics_frame
 	_check(zm.active_zone != null, "Pine Grove loaded cleanly")
-	zm.load_location("global_map", 0)
+
+	# End-to-end Green-Border Auto-Exit checks across ALL 3 outdoor zone classes!
+	zm.player.global_position = Vector3(24.6, 0.0, 0.0)
 	await get_tree().physics_frame
+	await get_tree().physics_frame
+	_check(WorldState.current_location_id == "global_map" and WorldState.last_playable_location_id == "pine_grove", "Green-border exit from ResourceZone auto-loads Global Map")
+
+	zm.load_location("home_base", 0)
+	await get_tree().physics_frame
+	zm.player.global_position = Vector3(0.0, 0.0, -24.6)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	_check(WorldState.current_location_id == "global_map" and WorldState.last_playable_location_id == "home_base", "Green-border exit from HomeBaseZone auto-loads Global Map")
+
+	zm.load_location("bunker_alfa", 0)
+	await get_tree().physics_frame
+	zm.player.global_position = Vector3(-24.6, 0.0, 0.0)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	_check(WorldState.current_location_id == "global_map" and WorldState.last_playable_location_id == "bunker_alfa", "Green-border exit from Bunker Floor 0 auto-loads Global Map")
+
+	# End-to-end Global Map non-overlapping coords + Walk -> Boost to Run -> Arrive -> Enter!
 	_check(zm.global_map != null and zm.global_map.locations_pos.size() >= 14, "3D Global Map loaded with >= 14 APK locations")
+	var dist_hb_lc := zm.global_map.get_distance_between("home_base", "limestone_cliffs")
+	var dist_hb_pg := zm.global_map.get_distance_between("home_base", "pine_grove")
+	_check(dist_hb_lc > 3.0 and dist_hb_pg > 3.0, "Global Map locations non-overlapping (limestone_cliffs=%.1fm, pine_grove=%.1fm)" % [dist_hb_lc, dist_hb_pg])
+
+	WorldState.energy = 180.0
+	WorldState.last_playable_location_id = "home_base"
+	var walk_started := WorldState.start_travel("pine_grove", false, dist_hb_pg)
+	_check(walk_started and WorldState.travel_active and WorldState.travel_mode == "walk" and WorldState.current_location_id == "global_map", "Global Map Walk keeps current_location_id=='global_map'")
+	var e_before := WorldState.energy
+	var boosted := WorldState.boost_active_travel()
+	_check(boosted and WorldState.travel_mode == "run" and WorldState.energy < e_before and WorldState.current_location_id == "global_map", "Global Map Boost converts Walk -> Run and deducts energy cleanly")
+	WorldState._process(10.0)
+	_check((not WorldState.travel_active) and WorldState.last_playable_location_id == "pine_grove" and WorldState.current_location_id == "global_map", "Global Map arrival updates last_playable_location_id while remaining on Global Map")
+
+	# Verify new APK views instantiate cleanly with wired controls
+	var gv := GlobalMapView.new()
+	add_child(gv)
+	gv.bind_map(zm.global_map)
+	gv.open_location_dialog("pine_grove")
+	_check(gv.is_location_dialog_open(), "GlobalMapView opens real APK GoToDialogNew cleanly")
+	gv.close_location_dialog()
+	gv.queue_free()
+
+	var sv := SettingsDialogView.new()
+	add_child(sv)
+	sv.open_dialog()
+	_check(sv.visible, "SettingsDialogView opens real APK SettingsDialog cleanly")
+	sv.close_dialog()
+	sv.queue_free()
 
 	zm.queue_free()
 	print("=== RESULT: %d PASSED, %d FAILED ===" % [_passed, _failed])

@@ -18,6 +18,8 @@ const FLOOR_SCENES := {
 	4: "bunker_level2",
 }
 
+const EXIT_BORDER_M: float = 24.2
+
 var floor_idx: int = 0
 var doors: BunkerDoors = null
 var elevators: BunkerElevators = null
@@ -28,11 +30,13 @@ var nav_grid: NavGrid = null
 var spawn_pos: Vector3 = Vector3.ZERO
 var _player: PlayerController = null
 var _fog_timer: float = 0.0
+var _exiting_to_map: bool = false
 
 
 func build_floor(p_floor: int, player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 	floor_idx = clampi(p_floor, 0, 4)
 	_player = player
+	_exiting_to_map = false
 	nav_grid = p_nav
 	name = "BunkerFloor_%d" % floor_idx
 
@@ -116,18 +120,6 @@ func _build_surface(player: PlayerController, vfx: VfxPool) -> Vector3:
 		en.setup("roaming_zombie" if zi < 2 else "fast_biter", uid, 0, player, nav_grid, vfx, WorldState.bunker_hard_mode)
 		en.position = Vector3(-11.0 + float(zi) * 7.5, 0.0, 15.5)
 		add_child(en)
-
-	# Green perimeter exit to Global Map
-	var exit_ic := InteractableComp.new()
-	exit_ic.interact_id = "surface_exit_map"
-	exit_ic.interact_kind = "door"
-	exit_ic.display_name = "Выйти на глобальную карту"
-	exit_ic.radius = 3.2
-	exit_ic.ring_radius = 1.4
-	exit_ic.position = Vector3(0.0, 0.0, 21.0)
-	exit_ic.add_to_group("interactables")
-	add_child(exit_ic)
-	exit_ic.interacted.connect(func(_actor: Node3D) -> void: request_exit_to_map.emit())
 
 	# Spawn outside Bunker Alfa entrance so the red hatch, keypad & compound frame squarely at 15° FOV!
 	spawn_pos = Vector3(1.2, 0.0, 9.2)
@@ -313,6 +305,15 @@ func _spawn_bunker_enemies(spec: Dictionary, player: PlayerController, vfx: VfxP
 		en.setup(etype, uid, floor_idx, player, nav_grid, vfx, WorldState.bunker_hard_mode)
 		en.position = pos
 		add_child(en)
+
+
+func _physics_process(_delta: float) -> void:
+	if floor_idx != 0 or _exiting_to_map or not is_instance_valid(_player) or _player.state == PlayerController.State.DEAD:
+		return
+	var p := _player.global_position
+	if absf(p.x) >= EXIT_BORDER_M or absf(p.z) >= EXIT_BORDER_M:
+		_exiting_to_map = true
+		request_exit_to_map.emit()
 
 
 func _process(delta: float) -> void:

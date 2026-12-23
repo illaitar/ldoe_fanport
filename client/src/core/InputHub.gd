@@ -44,7 +44,7 @@ func is_attack_held() -> bool:
 
 
 func emit_action(action_name: String) -> void:
-	if _gameplay_blocked and action_name not in ["escape", "toggle_inventory", "toggle_craft", "toggle_map"]:
+	if _gameplay_blocked and action_name not in ["escape", "toggle_inventory", "toggle_craft", "toggle_map", "toggle_settings"]:
 		return
 	action_triggered.emit(action_name)
 

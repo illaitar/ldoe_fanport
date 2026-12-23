@@ -21,6 +21,8 @@ signal toast_requested(text: String)
 signal floating_delta_requested(text: String, is_alert: bool)
 
 signal location_changed(location_id: String, sub_floor: int)
+signal travel_arrived(location_id: String)
+signal settings_changed()
 signal bunker_state_changed()
 signal world_state_changed()
 
