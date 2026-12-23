@@ -6,7 +6,8 @@ extends RefCounted
 const LOOP_CLIPS := {
 	"idle": true, "idle_unarmed": true, "walk": true, "run": true,
 	"walk_free": true, "run_free": true, "sneak_idle": true, "sneak_walk": true,
-	"loot": true, "pistol_idle": true, "rifle_idle": true, "rifle_walk": true,
+	"loot": true, "chop": true, "mine": true, "gather_hands": true,
+	"pistol_idle": true, "rifle_idle": true, "rifle_walk": true,
 	"rifle_run": true, "pistol_walk": true, "pistol_run": true,
 	"walk_1": true, "charge": true, "stun": true,
 	"bike_stand": true, "idle_bike": true, "bike_forward_move": true,

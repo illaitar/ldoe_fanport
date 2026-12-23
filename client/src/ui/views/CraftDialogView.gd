@@ -115,7 +115,7 @@ func _wire_apk() -> void:
 		_slider_count_lbl = Label.new()
 		_slider_count_lbl.text = "Количество: 1"
 		_slider_count_lbl.anchor_left = 0.0; _slider_count_lbl.anchor_right = 1.0
-		_slider_count_lbl.offset_top = -30; _slider_count_lbl.offset_bottom = -8
+		_slider_count_lbl.offset_top = -18; _slider_count_lbl.offset_bottom = 2
 		_slider_count_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_slider_count_lbl.add_theme_font_size_override("font_size", 15)
 		_slider_count_lbl.add_theme_color_override("font_color", Color(0.86, 0.90, 0.86))

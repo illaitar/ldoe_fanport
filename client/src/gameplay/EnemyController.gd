@@ -355,11 +355,13 @@ func _tick_chase(delta: float, to_p: Vector3, dist: float) -> void:
 			var cd_val := float(def.get("attack_cooldown", 0.0))
 			_attack_cd = cd_val if cd_val > 0.05 else (1.0 / maxf(0.4, float(def.get("attack_speed", 1.0))))
 			ai_state = AiState.ATTACK
-			_state_timer = 0.45
-			_play_anim("attack")
+			_state_timer = minf(0.55, _attack_cd * 0.65)
+			_play_anim("attack", true)
 			player_ref.receive_enemy_hit(int(def.get("damage", 6)), false, self)
 			if enemy_id == "blind_one":
 				_boss_hit_counter += 1
+		elif anim_player != null and not anim_player.is_playing():
+			_play_anim("idle")
 		return
 
 	# Smart NavGrid pursuit (zero wall sticking, walks cleanly through open doors!)
@@ -369,9 +371,9 @@ func _tick_chase(delta: float, to_p: Vector3, dist: float) -> void:
 		_path = nav_grid.find_path(global_position, player_ref.global_position)
 
 	var wp := player_ref.global_position
+	while not _path.is_empty() and Vector2(_path[0].x - global_position.x, _path[0].z - global_position.z).length() < 0.45:
+		_path.remove_at(0)
 	if not _path.is_empty():
-		while _path.size() > 1 and Vector2(_path[0].x - global_position.x, _path[0].z - global_position.z).length() < 0.42:
-			_path.remove_at(0)
 		wp = _path[0]
 
 	var dir := wp - global_position
@@ -385,7 +387,7 @@ func _tick_chase(delta: float, to_p: Vector3, dist: float) -> void:
 			spd = maxf(spd * 1.85, 3.85)
 		velocity = dir * spd
 		move_and_slide()
-		global_position.y = 0.0
+		global_position.y = _get_surface_y(global_position)
 		rotation.y = lerp_angle(rotation.y, atan2(dir.x, dir.z), minf(1.0, 12.0 * delta))
 		_play_anim("run" if spd >= 3.2 else "walk")
 	else:
@@ -500,8 +502,20 @@ func _tick_turret(delta: float, to_p: Vector3, dist: float) -> void:
 		player_ref.receive_enemy_hit(int(def.get("damage", 12)), false, self)
 
 
-func _play_anim(want: String) -> void:
-	if anim_player == null or want == _cur_anim:
+func _get_surface_y(pos: Vector3) -> float:
+	if WorldState.current_location_id == "home_base":
+		var gx := int(floor(pos.x / 2.0))
+		var gz := int(floor(pos.z / 2.0))
+		var tk := "%d,%d" % [gx, gz]
+		if WorldState.home_tiles.has(tk):
+			var td := WorldState.home_tiles[tk] as Dictionary
+			if int(td.get("floor", 0)) > 0:
+				return 0.16
+	return 0.0
+
+
+func _play_anim(want: String, force_restart: bool = false) -> void:
+	if anim_player == null:
 		return
 	var chosen := want
 	if not anim_player.has_animation(chosen):
@@ -513,8 +527,21 @@ func _play_anim(want: String) -> void:
 			return
 		else:
 			chosen = "idle"
+	if not force_restart and chosen == _cur_anim and anim_player.is_playing():
+		return
 	_cur_anim = chosen
-	anim_player.play(chosen, 0.12)
+	if force_restart:
+		anim_player.stop()
+		# Speed up long Unity attack loops (~2.3s) so each melee strike visually completes in sync with attack cooldown!
+		var anim_res := anim_player.get_animation(chosen)
+		if anim_res != null and chosen in ["attack", "attack_claw"] and anim_res.length > 1.35:
+			anim_player.speed_scale = clampf(anim_res.length / maxf(0.85, _attack_cd), 1.4, 2.4)
+		else:
+			anim_player.speed_scale = 1.0
+		anim_player.play(chosen, 0.08)
+	else:
+		anim_player.speed_scale = 1.0
+		anim_player.play(chosen, 0.12)
 
 
 func _on_died(_killer: Node) -> void:
@@ -531,8 +558,13 @@ func _on_died(_killer: Node) -> void:
 		AudioHub.play_sfx("sounds_other_bunker_turret_death", -2.0)
 	else:
 		AudioHub.play_sfx("sounds_zombie_death", -4.0, randf_range(0.9, 1.1))
+		# Seat corpse cleanly ON TOP of floor planks (y=0.16) or ground (y=0.0) so torso/head never sink into floor texture!
+		var surf_y := _get_surface_y(global_position)
+		var corpse_lift := 0.05 if enemy_id in ["floater_bloater", "toxic_abomination"] else 0.10
+		global_position.y = surf_y + corpse_lift
 		if anim_player != null and anim_player.has_animation("death"):
-			anim_player.play("death")
+			anim_player.speed_scale = 1.0
+			anim_player.play("death", 0.22)
 		else:
 			var tw := create_tween()
 			tw.tween_property(self, "rotation_degrees:x", -84.0, 0.35)

@@ -135,9 +135,16 @@ void fragment() {
 func _on_equipment_changed() -> void:
 	if not rig.is_empty():
 		RigBuilder.apply_survivor_outfit(rig["parts"] as Dictionary, equipment.equipped)
-		var wdef := equipment.get_weapon_def()
-		var pref := str(wdef.get("prefab", ""))
-		muzzle_marker = RigBuilder.attach_weapon(hand_mount, pref)
+		# While actively chopping/mining, keep the active gathering tool in hand without respawning/flickering on durability tick!
+		if state == State.HARVEST and is_instance_valid(_active_harvest):
+			var htool := str(_active_harvest.get("required_tool"))
+			if not htool.is_empty() and hand_mount != null:
+				if hand_mount.get_child_count() == 0 or hand_mount.get_child(0).name != ("Prefab_" + htool):
+					RigBuilder.attach_weapon(hand_mount, htool)
+		else:
+			var wdef := equipment.get_weapon_def()
+			var pref := str(wdef.get("prefab", ""))
+			muzzle_marker = RigBuilder.attach_weapon(hand_mount, pref)
 	var wslot := equipment.get_slot("weapon")
 	var wid := str(wslot.get("item_id", "fists"))
 	var wdef2 := equipment.get_weapon_def()
@@ -373,7 +380,7 @@ func _update_animation() -> void:
 	var want := "idle"
 	if state == State.HARVEST and is_instance_valid(_active_harvest):
 		var hk := str(_active_harvest.get("resource_kind"))
-		want = "chop" if hk == "tree" else ("mine" if hk in ["rock", "iron"] else "gather_hands")
+		want = "chop" if hk in ["tree", "oak", "maple"] else ("mine" if hk in ["rock", "iron", "copper"] else "gather_hands")
 	elif state == State.SEARCH:
 		want = "loot"
 	elif state == State.MOVE:
@@ -398,8 +405,14 @@ func _update_animation() -> void:
 			want = "idle_unarmed"
 		else:
 			want = "idle"
-	if want != _cur_anim and anim_player.has_animation(want):
+	if (want != _cur_anim or not anim_player.is_playing()) and anim_player.has_animation(want):
 		_cur_anim = want
+		if state == State.HARVEST and is_instance_valid(_active_harvest):
+			var sw := maxf(0.25, float(_active_harvest.get("swing_time")))
+			var ares := anim_player.get_animation(want)
+			anim_player.speed_scale = clampf((ares.length if ares != null else 1.0) / sw, 0.85, 1.5)
+		else:
+			anim_player.speed_scale = 1.0
 		anim_player.play(want, 0.12)
 
 
@@ -432,6 +445,7 @@ func start_harvest(node: Node3D) -> void:
 			RigBuilder.attach_weapon(hand_mount, req_tool)
 	_active_harvest = node
 	_harvest_timer = 0.0
+	_cur_anim = ""
 	state = State.HARVEST
 	var d := node.global_position - global_position
 	rotation.y = atan2(d.x, d.z)
@@ -467,6 +481,11 @@ func _tick_harvest(delta: float) -> void:
 			_cancel_timed_actions()
 		elif not req_tool.is_empty() and not equipment.has_tool(req_tool, inventory):
 			_cancel_timed_actions()
+		elif anim_player != null and not _cur_anim.is_empty() and anim_player.has_animation(_cur_anim):
+			# Re-sync chop/mine swing cleanly with next hit cycle!
+			anim_player.seek(0.0, true)
+			if not anim_player.is_playing():
+				anim_player.play(_cur_anim, 0.06)
 
 
 func _tick_search(delta: float) -> void:
@@ -492,6 +511,8 @@ func _cancel_timed_actions() -> void:
 		# Restore equipped weapon visual after gathering completes (GatheringLocationAction.Completed)!
 		var wdef := equipment.get_weapon_def()
 		muzzle_marker = RigBuilder.attach_weapon(hand_mount, str(wdef.get("prefab", "")))
+	if anim_player != null:
+		anim_player.speed_scale = 1.0
 	if state in [State.HARVEST, State.SEARCH]:
 		state = State.IDLE
 
