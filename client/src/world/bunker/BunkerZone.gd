@@ -102,6 +102,7 @@ var nav_grid: NavGrid = null
 var spawn_pos: Vector3 = Vector3.ZERO
 var _player: PlayerController = null
 var _fog_timer: float = 0.0
+var _last_fog_pos: Vector3 = Vector3(1e9, 0.0, 1e9)
 var _exiting_to_map: bool = false
 
 
@@ -538,8 +539,10 @@ func _process(delta: float) -> void:
 	if fog == null or not is_instance_valid(_player):
 		return
 	_fog_timer += delta
-	if _fog_timer >= 0.25:
+	var moved_far := _player.global_position.distance_squared_to(_last_fog_pos) > 1.0
+	if _fog_timer >= 0.25 or moved_far:
 		_fog_timer = 0.0
+		_last_fog_pos = _player.global_position
 		fog.reveal_near(_player.global_position, 8.5, nav_grid)
 		if floor_idx >= 2:
 			for n in get_tree().get_nodes_in_group("enemies"):

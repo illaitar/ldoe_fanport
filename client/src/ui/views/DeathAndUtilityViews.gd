@@ -278,12 +278,54 @@ func _build_apk_conversion_dialog() -> void:
 			psmall.visible = true
 		var hdr_n := _conv_built.find_first("Header")
 		if hdr_n != null:
+			var back_n := UnityUiBuilder.find_node(hdr_n, "Back")
+			if back_n != null:
+				back_n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				back_n.custom_minimum_size = Vector2(360.0, 38.0)
 			_conv_title_lbl = UnityUiBuilder.find_label(hdr_n)
+			if _conv_title_lbl != null:
+				_conv_title_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				_conv_title_lbl.offset_left = 12.0
+				_conv_title_lbl.offset_right = -12.0
+				_conv_title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+				_conv_title_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+				_conv_title_lbl.add_theme_font_size_override("font_size", 22)
 		var rec_p := _conv_built.find_first("RecipesPanel")
 		if rec_p != null:
-			var rlbl := UnityUiBuilder.find_label(rec_p)
+			rec_p.offset_right = rec_p.offset_left + 264.0
+			var rec_h := maxf(54.0, rec_p.offset_bottom - rec_p.offset_top)
+			var rimg := rec_p.get_node_or_null("Image") as Control
+			if rimg != null:
+				rimg.anchor_left = 0.0; rimg.anchor_right = 0.0
+				rimg.anchor_top = 0.5; rimg.anchor_bottom = 0.5
+				rimg.offset_left = 16.0; rimg.offset_right = 48.0
+				rimg.offset_top = -16.0; rimg.offset_bottom = 16.0
+			var rlbl := rec_p.get_node_or_null("Text") as Label
+			if rlbl == null:
+				rlbl = UnityUiBuilder.find_label(rec_p)
 			if rlbl != null:
 				rlbl.text = AssetRegistry.tr_i2("ui_conversion_recipes", "Рецепты")
+				rlbl.anchor_left = 0.0; rlbl.anchor_right = 1.0
+				rlbl.anchor_top = 0.0; rlbl.anchor_bottom = 1.0
+				rlbl.offset_left = 58.0; rlbl.offset_right = -(rec_h + 6.0)
+				rlbl.offset_top = 0.0; rlbl.offset_bottom = 0.0
+				rlbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+				rlbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			var rbtn_ctrl := rec_p.get_node_or_null("RecipesButton") as Control
+			if rbtn_ctrl != null:
+				rbtn_ctrl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				var bg_arr := rbtn_ctrl.get_node_or_null("BgArrow") as Control
+				if bg_arr != null:
+					bg_arr.anchor_left = 1.0; bg_arr.anchor_right = 1.0
+					bg_arr.anchor_top = 0.0; bg_arr.anchor_bottom = 1.0
+					bg_arr.offset_left = -rec_h; bg_arr.offset_right = 0.0
+					bg_arr.offset_top = 0.0; bg_arr.offset_bottom = 0.0
+				var arr_ic := rbtn_ctrl.get_node_or_null("ArrowIcon") as Control
+				if arr_ic != null:
+					arr_ic.anchor_left = 1.0; arr_ic.anchor_right = 1.0
+					arr_ic.anchor_top = 0.5; arr_ic.anchor_bottom = 0.5
+					arr_ic.offset_left = -(rec_h * 0.5 + 9.0); arr_ic.offset_right = -(rec_h * 0.5 - 9.0)
+					arr_ic.offset_top = -9.0; arr_ic.offset_bottom = 9.0
 			var rbtn := UnityUiBuilder.get_button(rec_p)
 			if rbtn != null:
 				rbtn.pressed.connect(func() -> void:
@@ -354,21 +396,61 @@ func _build_apk_conversion_dialog() -> void:
 func _set_apk_cell_visual(cell: Control, item_id: String, count_txt: String, show_burn: bool = false) -> void:
 	if cell == null:
 		return
-	var ic := UnityUiBuilder.find_node(cell, "ItemIcon") as TextureRect
-	if ic == null:
-		ic = UnityUiBuilder.find_node(cell, "Image") as TextureRect
+	var raw_ic: Control = cell.get_node_or_null("ItemIcon") as Control
+	if raw_ic == null:
+		raw_ic = cell.get_node_or_null("Image") as Control
+	if raw_ic == null:
+		raw_ic = cell.get_node_or_null("Icon") as Control
+	if raw_ic == null:
+		raw_ic = UnityUiBuilder.find_node(cell, "ItemIcon")
+	var ic: TextureRect = raw_ic as TextureRect
+	if ic == null and raw_ic != null:
+		# NinePatchRect placeholder (e.g. TransportPanel InventoryCell/ItemIcon t=1) -> overlay TextureRect
+		raw_ic.visible = false
+		ic = cell.get_node_or_null("_ItemIconTR") as TextureRect
+		if ic == null:
+			ic = TextureRect.new()
+			ic.name = "_ItemIconTR"
+			ic.anchor_left = raw_ic.anchor_left; ic.anchor_right = raw_ic.anchor_right
+			ic.anchor_top = raw_ic.anchor_top; ic.anchor_bottom = raw_ic.anchor_bottom
+			ic.offset_left = raw_ic.offset_left; ic.offset_right = raw_ic.offset_right
+			ic.offset_top = raw_ic.offset_top; ic.offset_bottom = raw_ic.offset_bottom
+			ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cell.add_child(ic)
 	if ic != null:
+		if not ic.has_meta("_orig_tex"):
+			ic.set_meta("_orig_tex", ic.texture)
+			ic.set_meta("_orig_mat", ic.material)
+			ic.set_meta("_orig_mod", ic.self_modulate)
 		if item_id.is_empty():
-			ic.texture = null
-			ic.visible = false
+			var orig_tex: Variant = ic.get_meta("_orig_tex", null)
+			if orig_tex is Texture2D and cell.get_node_or_null("Burning") != null:
+				ic.texture = orig_tex as Texture2D
+				ic.material = ic.get_meta("_orig_mat", null) as Material
+				ic.self_modulate = ic.get_meta("_orig_mod", Color(1, 1, 1, 0.47)) as Color
+				ic.visible = true
+			else:
+				ic.texture = null
+				ic.material = null
+				ic.visible = false
 		else:
+			ic.self_modulate = Color.WHITE
 			ic.visible = true
 			UiSpriteHelper.apply_item_icon(ic, item_id)
-	var cnt := UnityUiBuilder.find_node(cell, "Count") as Label
+	var cnt: Label = cell.get_node_or_null("Count") as Label
+	if cnt == null:
+		cnt = UnityUiBuilder.find_node(cell, "Count") as Label
 	if cnt != null:
 		cnt.text = count_txt
 		cnt.visible = not count_txt.is_empty()
-	var burn := UnityUiBuilder.find_node(cell, "Burning")
+		cnt.add_theme_color_override("font_color", Color.WHITE)
+		cnt.add_theme_color_override("font_outline_color", Color.BLACK)
+		cnt.add_theme_constant_override("outline_size", 3)
+	var burn := cell.get_node_or_null("Burning") as Control
+	if burn == null:
+		burn = UnityUiBuilder.find_node(cell, "Burning")
 	if burn != null:
 		burn.visible = show_burn
 

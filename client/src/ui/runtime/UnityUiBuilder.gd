@@ -282,37 +282,57 @@ static func _build_node(
 ) -> Control:
 	var node_name := str(spec.get("name", "Node"))
 	var path := node_name if parent_path.is_empty() else (parent_path + "/" + node_name)
-	var has_img := spec.has("image") and bool((spec["image"] as Dictionary).get("enabled", true))
-	var has_txt := spec.has("text") and bool((spec["text"] as Dictionary).get("enabled", true))
+	var img_present := spec.has("image")
+	var img_enabled := img_present and bool((spec["image"] as Dictionary).get("enabled", true))
+	var txt_present := spec.has("text")
+	var txt_enabled := txt_present and bool((spec["text"] as Dictionary).get("enabled", true))
+	var has_img := img_enabled
+	var has_txt := txt_enabled
 	var has_btn := spec.has("button")
 	var has_lay := spec.has("layout") and bool((spec["layout"] as Dictionary).get("enabled", true))
+	var has_children := not (spec.get("children", []) as Array).is_empty()
 
 	var ctrl: Control = null
 	var use_layout := has_lay and not has_img and not has_txt and _should_use_layout_container(spec)
+	var start_disabled_leaf := false
 	if use_layout:
 		ctrl = _make_layout_container(spec, ui_scale)
 	elif has_txt and not has_img and not has_btn:
 		ctrl = _make_label(spec, ui_scale, default_font)
 	elif has_img:
 		ctrl = _make_image(spec["image"] as Dictionary, spec.get("flip", []))
+	elif img_present and not img_enabled and not has_btn and not has_children:
+		ctrl = _make_image(spec["image"] as Dictionary, spec.get("flip", []), true)
+		start_disabled_leaf = true
+	elif txt_present and not txt_enabled and not has_btn and not has_children:
+		ctrl = _make_label(spec, ui_scale, default_font)
+		start_disabled_leaf = true
 	else:
 		ctrl = Control.new()
 
 	ctrl.name = node_name.validate_node_name()
-	ctrl.visible = bool(spec.get("active", true))
+	ctrl.visible = bool(spec.get("active", true)) and not start_disabled_leaf
 
 	if is_root:
 		ctrl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	else:
 		_apply_unity_rect(ctrl, spec, ui_scale)
 
-	# Respect Unity LayoutElement explicit min/preferred sizing
+	# Respect Unity LayoutElement explicit min/preferred/flexible sizing
 	if spec.has("layout_elem"):
 		var le: Dictionary = spec["layout_elem"] as Dictionary
 		var mw := maxf(float(le.get("min_w", -1.0)), float(le.get("pref_w", -1.0)))
 		var mh := maxf(float(le.get("min_h", -1.0)), float(le.get("pref_h", -1.0)))
 		if mw > 0.0 or mh > 0.0:
 			ctrl.custom_minimum_size = Vector2(maxf(0.0, mw * ui_scale), maxf(0.0, mh * ui_scale))
+		var fw := float(le.get("flex_w", -1.0))
+		var fh := float(le.get("flex_h", -1.0))
+		if fw > 0.0:
+			ctrl.size_flags_horizontal |= Control.SIZE_EXPAND
+			ctrl.size_flags_stretch_ratio = fw
+		if fh > 0.0:
+			ctrl.size_flags_vertical |= Control.SIZE_EXPAND
+			ctrl.size_flags_stretch_ratio = fh
 
 	# CanvasGroup alpha & raycast control
 	if spec.has("canvas_group"):
@@ -510,7 +530,7 @@ static func _apply_unity_rect(ctrl: Control, spec: Dictionary, s: float) -> void
 		ctrl.rotation = deg_to_rad(-rot_z)
 
 
-static func _make_image(img_spec: Dictionary, flip_arr: Variant = null) -> Control:
+static func _make_image(img_spec: Dictionary, flip_arr: Variant = null, force_texture_rect: bool = false) -> Control:
 	var col_a: Array = img_spec.get("color", [1, 1, 1, 1])
 	var col := Color(float(col_a[0]), float(col_a[1]), float(col_a[2]), float(col_a[3]))
 	var spr_key := str(img_spec.get("sprite", ""))
@@ -520,6 +540,12 @@ static func _make_image(img_spec: Dictionary, flip_arr: Variant = null) -> Contr
 	var fy := (flip_arr is Array and (flip_arr as Array).size() >= 2 and bool((flip_arr as Array)[1]))
 
 	if spr.is_empty():
+		if force_texture_rect:
+			var tr_empty := TextureRect.new()
+			tr_empty.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr_empty.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			tr_empty.self_modulate = col
+			return tr_empty
 		var cr := ColorRect.new()
 		cr.color = col
 		return cr
@@ -542,10 +568,10 @@ static func _make_image(img_spec: Dictionary, flip_arr: Variant = null) -> Contr
 	if img_type == 1 and bool(spr["has_border"]):
 		var np := NinePatchRect.new()
 		np.texture = atlas
-		np.patch_margin_left = int(round(border.x))
-		np.patch_margin_bottom = int(round(border.y))
-		np.patch_margin_right = int(round(border.z))
-		np.patch_margin_top = int(round(border.w))
+		np.patch_margin_left = int(round(border.z if fx else border.x))
+		np.patch_margin_bottom = int(round(border.w if fy else border.y))
+		np.patch_margin_right = int(round(border.x if fx else border.z))
+		np.patch_margin_top = int(round(border.y if fy else border.w))
 		np.self_modulate = col
 		if mat != null:
 			np.material = mat

@@ -522,6 +522,16 @@ func _build_recycler_dialog() -> void:
 			var hn := _rec_built.find_first(hide_nm)
 			if hn != null:
 				hn.visible = false
+		var rec_hdr := _rec_built.find_first("Header")
+		if rec_hdr != null:
+			rec_hdr.offset_right = rec_hdr.offset_left + 440.0
+			var rec_tl := UnityUiBuilder.find_label(rec_hdr)
+			if rec_tl != null:
+				rec_tl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				rec_tl.offset_left = 12.0
+				rec_tl.offset_right = -12.0
+				rec_tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+				rec_tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_rec_list_panel = _rec_built.find_first("ListPanel")
 		var list_btn := UnityUiBuilder.get_button(_rec_built.find_first("ListButton"))
 		if list_btn != null:

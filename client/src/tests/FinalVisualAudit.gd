@@ -47,6 +47,7 @@ func _run() -> void:
 	WorldState.chopper_built = true
 	WorldState.chopper_fuel = 200.0
 	WorldState.create_bunker_starter_inventory(p.inventory, p.equipment)
+	p.inventory.set_capacity(25)
 	p.inventory.add_item("wood_log", 20)
 	p.inventory.add_item("raw_meat", 10)
 	p.inventory.add_item("gasoline", 5)
@@ -82,7 +83,11 @@ func _run() -> void:
 	InputHub.set_gameplay_blocked(false)
 
 	# 3. 1-to-1 APK ConversionPanel (Campfire / Smeltery with fuel + material cells!)
-	WorldState.home_workbenches["campfire"] = {"in_id": "raw_meat", "out_id": "steak", "out_per": 1, "dur": 4.5, "progress": 2.2, "queued": 4, "ready": 2, "needs_fuel": true, "fuel_sec": 65.0}
+	WorldState.home_workbenches["campfire"] = {
+		"in_id": "raw_meat", "out_id": "steak", "out_per": 1, "dur": 4.5, "progress": 2.2,
+		"queued": 4, "ready": 2, "needs_fuel": true, "fuel_sec": 15.0,
+		"fuel_stack_id": "wood_log", "fuel_stack_count": 3, "fuel_unit_sec": 20.0,
+	}
 	main.util_views.open_workbench("campfire", p.inventory)
 	await _snap("03_workbench_conversion_1to1.png")
 	main.util_views.close_utility()
@@ -99,7 +104,11 @@ func _run() -> void:
 
 	# 6. 1-to-1 APK RecyclingPanel
 	var fsys: BaseFurnitureSystem = zm.current_home.furniture_sys
-	var rec_fid: String = fsys.place_furniture("recycler", 0, 0, 0, WorldState.home_tiles)
+	var rec_fid := ""
+	for cand in [Vector2i(0, 0), Vector2i(0, 1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1)]:
+		if fsys.can_place_furniture("recycler", cand.x, cand.y, WorldState.home_tiles):
+			rec_fid = fsys.place_furniture("recycler", cand.x, cand.y, 0, WorldState.home_tiles)
+			break
 	if not rec_fid.is_empty():
 		var tidx := -1
 		for ii in range(p.inventory.get_capacity()):
