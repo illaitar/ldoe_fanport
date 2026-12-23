@@ -251,14 +251,14 @@ func _spawn_tile(key: String, td: Dictionary) -> void:
 		elif wlv >= 10 and wlv <= 13:
 			var win_lv := clampi(wlv - 10 if wlv >= 11 else 1, 1, 3)
 			_spawn_prefab_piece(root, "home_window_0%d" % win_lv, wpos, ry, Vector3(0.96, 1.0, 1.0), true)
-			_add_wall_collider(root, wpos, ry)
+			_add_wall_collider(root, wpos, ry, false)
 		else:
 			var slv := clampi(wlv, 1, 4)
 			_spawn_prefab_piece(root, "home_wall_0%d" % slv, wpos, ry, Vector3(0.96, 1.0, 1.0), true)
-			_add_wall_collider(root, wpos, ry)
+			_add_wall_collider(root, wpos, ry, true)
 
 
-func _add_wall_collider(parent: Node3D, wpos: Vector3, rot_y_deg: float) -> void:
+func _add_wall_collider(parent: Node3D, wpos: Vector3, rot_y_deg: float, solid_shadow_caster: bool = false) -> void:
 	var sb := StaticBody3D.new()
 	sb.collision_layer = 1
 	sb.collision_mask = 0
@@ -269,6 +269,15 @@ func _add_wall_collider(parent: Node3D, wpos: Vector3, rot_y_deg: float) -> void
 	bs.size = Vector3(TILE_SIZE, 2.5, 0.24)
 	cs.shape = bs
 	sb.add_child(cs)
+	if solid_shadow_caster:
+		# Authentic Unity wall ShadowCaster core: invisible to camera, eliminates plank-gap dotted shadow aliasing!
+		var sc_mi := MeshInstance3D.new()
+		sc_mi.name = "WallShadowCaster"
+		var sbm := BoxMesh.new()
+		sbm.size = Vector3(TILE_SIZE - 0.02, 2.48, 0.14)
+		sc_mi.mesh = sbm
+		sc_mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		sb.add_child(sc_mi)
 	parent.add_child(sb)
 
 
@@ -302,7 +311,22 @@ func _spawn_home_door(parent: Node3D, pos: Vector3, rot_y_deg: float, tier: int 
 		jcs.shape = jbs
 		jcs.position = Vector3(jx, 1.225, 0.0)
 		jamb_sb.add_child(jcs)
+		var jsc := MeshInstance3D.new()
+		var jbm := BoxMesh.new()
+		jbm.size = Vector3(jamb_w + 0.04, 2.46, 0.14)
+		jsc.mesh = jbm
+		jsc.position = Vector3(jx, 1.23, 0.0)
+		jsc.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		jamb_sb.add_child(jsc)
 	holder.add_child(jamb_sb)
+
+	var dsc := MeshInstance3D.new()
+	var dbm := BoxMesh.new()
+	dbm.size = Vector3(open_half * 2.0 + 0.04, 2.24, 0.10)
+	dsc.mesh = dbm
+	dsc.position = Vector3(open_half, 0.14, 0.0)
+	dsc.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	pivot.add_child(dsc)
 
 	var sb := StaticBody3D.new()
 	sb.collision_layer = 2

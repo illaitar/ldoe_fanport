@@ -327,8 +327,8 @@ func _build_interactables() -> void:
 	trunk_interact.interact_kind = "vehicle_trunk"
 	trunk_interact.display_name = AssetRegistry.tr_i2("ui_inventory_chopper_label_baggage", "Багаж")
 	trunk_interact.radius = 2.5
-	trunk_interact.ring_radius = 0.95
-	trunk_interact.position = Vector3(0.0, 0.0, -1.05)
+	trunk_interact.ring_radius = 1.15
+	trunk_interact.position = Vector3(0.0, 0.0, 0.42)
 	trunk_interact.meta = {"chopper": self, "action": "trunk"}
 	trunk_interact.add_to_group("interactables")
 	add_child(trunk_interact)

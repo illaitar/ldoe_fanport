@@ -166,33 +166,41 @@ func _build_radiation_hud() -> void:
 	_rad_hud.anchor_right = 0.5
 	_rad_hud.anchor_top = 0.0
 	_rad_hud.anchor_bottom = 0.0
-	_rad_hud.offset_left = -185
-	_rad_hud.offset_right = 185
+	_rad_hud.offset_left = -205
+	_rad_hud.offset_right = 205
 	_rad_hud.offset_top = 12
-	_rad_hud.offset_bottom = 86
-	_rad_hud.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.08, 0.10, 0.09, 0.90), Color(0.76, 0.86, 0.22, 0.92), 2, 6))
+	_rad_hud.offset_bottom = 76
+	_rad_hud.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.07, 0.09, 0.08, 0.86), Color(0.32, 0.44, 0.36, 0.82), 1, 4))
 	add_child(_rad_hud)
+
+	var mg := MarginContainer.new()
+	mg.add_theme_constant_override("margin_left", 10); mg.add_theme_constant_override("margin_right", 8)
+	mg.add_theme_constant_override("margin_top", 6); mg.add_theme_constant_override("margin_bottom", 6)
+	_rad_hud.add_child(mg)
 
 	var hbox := HBoxContainer.new()
 	hbox.add_theme_constant_override("separation", 10)
-	_rad_hud.add_child(hbox)
+	mg.add_child(hbox)
 
 	var icon := TextureRect.new()
-	icon.custom_minimum_size = Vector2(44, 44)
+	icon.custom_minimum_size = Vector2(36, 36)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	UiSpriteHelper.apply_sprite(icon, "Icon_Radiation")
+	icon.modulate = Color(0.94, 0.82, 0.24)
 	hbox.add_child(icon)
 
 	var vbox := VBoxContainer.new()
 	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vbox.add_theme_constant_override("separation", 3)
+	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	vbox.add_theme_constant_override("separation", 4)
 	hbox.add_child(vbox)
 
-	_rad_pct_lbl = _make_label("РАДИАЦИЯ: 0%", 15, Color(0.56, 0.96, 0.44), true)
+	_rad_pct_lbl = _make_label("РАДИАЦИЯ: 0%", 14, Color(0.84, 0.94, 0.72), true)
 	vbox.add_child(_rad_pct_lbl)
 
 	var bar_bg := ColorRect.new()
-	bar_bg.custom_minimum_size = Vector2(200, 12)
-	bar_bg.color = Color(0.05, 0.06, 0.05, 0.95)
+	bar_bg.custom_minimum_size = Vector2(180, 8)
+	bar_bg.color = Color(0.14, 0.17, 0.15, 0.95)
 	vbox.add_child(bar_bg)
 
 	_rad_fill = ColorRect.new()
@@ -211,12 +219,19 @@ func _build_radiation_hud() -> void:
 	_rad_blocked_bar.color = Color(0.88, 0.18, 0.18, 0.55)
 	bar_bg.add_child(_rad_blocked_bar)
 
-	_rad_hp_lbl = _make_label("Макс. HP: 100 / 100  |  Защита: 0%", 13, Color(0.86, 0.90, 0.84), false)
+	_rad_hp_lbl = _make_label("Макс. HP: 100 / 100  |  Защита: 0%", 12, Color(0.76, 0.82, 0.78), false)
 	vbox.add_child(_rad_hp_lbl)
 
 	_rad_antirad_btn = Button.new()
 	_rad_antirad_btn.text = "АНТИРАД"
-	_rad_antirad_btn.custom_minimum_size = Vector2(78, 38)
+	_rad_antirad_btn.custom_minimum_size = Vector2(84, 34)
+	_rad_antirad_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_rad_antirad_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.11, 0.38, 0.36, 0.94), Color(0.28, 0.84, 0.78, 0.92), 1, 3))
+	_rad_antirad_btn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(Color(0.15, 0.48, 0.45, 0.98), Color(0.42, 0.96, 0.90, 1.0), 1, 3))
+	_rad_antirad_btn.add_theme_font_size_override("font_size", 13)
+	_rad_antirad_btn.add_theme_color_override("font_color", Color.WHITE)
+	if UiSpriteHelper.font_bold() != null:
+		_rad_antirad_btn.add_theme_font_override("font", UiSpriteHelper.font_bold())
 	_rad_antirad_btn.pressed.connect(func() -> void:
 		if is_instance_valid(_zone_ref) and is_instance_valid(_player_ref):
 			if not bool(_zone_ref.call("use_antirad_item", _player_ref, "antirad_ampoule", true)):

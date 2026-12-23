@@ -125,7 +125,7 @@ func _make_btn(txt: String, sz: Vector2, primary: bool, cb: Callable, enabled: b
 
 func _make_left_inv_host(parent: Control) -> GridContainer:
 	var left := VBoxContainer.new()
-	left.anchor_left = 0.035; left.anchor_right = 0.44
+	left.anchor_left = 0.035; left.anchor_right = 0.323
 	left.anchor_top = 0.045; left.anchor_bottom = 0.945
 	left.add_theme_constant_override("separation", 8)
 	parent.add_child(left)
@@ -524,7 +524,7 @@ func _build_recycler_dialog() -> void:
 				hn.visible = false
 		var rec_hdr := _rec_built.find_first("Header")
 		if rec_hdr != null:
-			rec_hdr.offset_right = rec_hdr.offset_left + 440.0
+			rec_hdr.offset_right = rec_hdr.offset_left + 468.0
 			var rec_tl := UnityUiBuilder.find_label(rec_hdr)
 			if rec_tl != null:
 				rec_tl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -566,6 +566,11 @@ func _build_recycler_dialog() -> void:
 			var pr := UnityUiBuilder.find_node(skip_ctrl, "Price")
 			if pr != null: pr.visible = false
 			_rec_skip_lbl = UnityUiBuilder.find_node(skip_ctrl, "Text") as Label
+			if _rec_skip_lbl != null:
+				_rec_skip_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				_rec_skip_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				_rec_skip_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+				_rec_skip_lbl.add_theme_color_override("font_color", Color(0.90, 0.98, 0.96))
 			var sb := UnityUiBuilder.get_button(skip_ctrl)
 			if sb != null:
 				sb.pressed.connect(_on_recycler_action_btn)
@@ -674,9 +679,13 @@ func _refresh_recycler_ui() -> void:
 			if ic_s != null: UiSpriteHelper.apply_sprite(ic_s, str(ccfg["icon"]))
 			if bar != null:
 				var blvl := UnityUiBuilder.find_node(bar, "Level")
-				if blvl != null:
-					var xpn := int(sk["xp_next"])
-					blvl.anchor_right = 1.0 if xpn <= 0 else clampf(float(sk["xp"]) / float(maxi(1, xpn)), 0.0, 1.0)
+				var xpn := int(sk["xp_next"])
+				var xp_frac := 1.0 if xpn <= 0 else clampf(float(sk["xp"]) / float(maxi(1, xpn)), 0.0, 1.0)
+				UnityUiBuilder.set_image_fill(blvl, xp_frac)
+				var binc := UnityUiBuilder.find_node(bar, "Increase")
+				if binc != null:
+					UnityUiBuilder.set_image_fill(binc, xp_frac)
+					binc.visible = (xp_frac > 0.001)
 
 	# All 5 category skill rows inside APK ListPanel
 	if _rec_list_panel != null:

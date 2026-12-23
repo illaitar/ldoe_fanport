@@ -233,10 +233,13 @@ func show_death() -> void:
 		var mins := maxi(1, int(Time.get_ticks_msec() / 60000))
 		_death_time_lbl.text = "%d ч %d м" % [mins / 60, mins % 60] if mins >= 60 else "%d мин" % mins
 	if _death_info_lbl != null:
+		var loc_disp := WorldState.last_death_loc_name
+		if not ("«" in loc_disp):
+			loc_disp = "«%s»" % loc_disp
 		if WorldState.last_death_had_corpse:
-			_death_info_lbl.text = "Ваши вещи остались в вашем теле в локации «%s». Вернитесь, чтобы забрать их." % WorldState.last_death_loc_name
+			_death_info_lbl.text = "Ваши вещи остались в вашем теле в локации %s. Вернитесь, чтобы забрать их." % loc_disp
 		else:
-			_death_info_lbl.text = "Вы погибли во временной локации «%s» — снаряжение утеряно." % WorldState.last_death_loc_name
+			_death_info_lbl.text = "Вы погибли во временной локации %s — снаряжение утеряно." % loc_disp
 	if _death_root != null:
 		_death_root.visible = true
 		InputHub.set_gameplay_blocked(true)
@@ -278,10 +281,12 @@ func _build_apk_conversion_dialog() -> void:
 			psmall.visible = true
 		var hdr_n := _conv_built.find_first("Header")
 		if hdr_n != null:
+			hdr_n.offset_top -= 4.0
+			hdr_n.offset_bottom -= 4.0
 			var back_n := UnityUiBuilder.find_node(hdr_n, "Back")
 			if back_n != null:
 				back_n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-				back_n.custom_minimum_size = Vector2(360.0, 38.0)
+				back_n.custom_minimum_size = Vector2(464.0, 38.0)
 			_conv_title_lbl = UnityUiBuilder.find_label(hdr_n)
 			if _conv_title_lbl != null:
 				_conv_title_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -292,7 +297,10 @@ func _build_apk_conversion_dialog() -> void:
 				_conv_title_lbl.add_theme_font_size_override("font_size", 22)
 		var rec_p := _conv_built.find_first("RecipesPanel")
 		if rec_p != null:
-			rec_p.offset_right = rec_p.offset_left + 264.0
+			rec_p.offset_left += 4.0
+			rec_p.offset_right = rec_p.offset_left + 260.0
+			rec_p.offset_top += 4.0
+			rec_p.offset_bottom += 4.0
 			var rec_h := maxf(54.0, rec_p.offset_bottom - rec_p.offset_top)
 			var rimg := rec_p.get_node_or_null("Image") as Control
 			if rimg != null:
@@ -305,27 +313,40 @@ func _build_apk_conversion_dialog() -> void:
 				rlbl = UnityUiBuilder.find_label(rec_p)
 			if rlbl != null:
 				rlbl.text = AssetRegistry.tr_i2("ui_conversion_recipes", "Рецепты")
+				rlbl.self_modulate = Color.WHITE
+				rlbl.modulate = Color.WHITE
 				rlbl.anchor_left = 0.0; rlbl.anchor_right = 1.0
 				rlbl.anchor_top = 0.0; rlbl.anchor_bottom = 1.0
 				rlbl.offset_left = 58.0; rlbl.offset_right = -(rec_h + 6.0)
 				rlbl.offset_top = 0.0; rlbl.offset_bottom = 0.0
 				rlbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 				rlbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+				rlbl.add_theme_color_override("font_color", Color(0.98, 0.92, 0.62))
 			var rbtn_ctrl := rec_p.get_node_or_null("RecipesButton") as Control
 			if rbtn_ctrl != null:
 				rbtn_ctrl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-				var bg_arr := rbtn_ctrl.get_node_or_null("BgArrow") as Control
+				var bg_arr := UnityUiBuilder.find_node(rbtn_ctrl, "BgArrow")
 				if bg_arr != null:
 					bg_arr.anchor_left = 1.0; bg_arr.anchor_right = 1.0
 					bg_arr.anchor_top = 0.0; bg_arr.anchor_bottom = 1.0
 					bg_arr.offset_left = -rec_h; bg_arr.offset_right = 0.0
 					bg_arr.offset_top = 0.0; bg_arr.offset_bottom = 0.0
-				var arr_ic := rbtn_ctrl.get_node_or_null("ArrowIcon") as Control
+				var arr_ic := UnityUiBuilder.find_node(rec_p, "ArrowIcon")
 				if arr_ic != null:
-					arr_ic.anchor_left = 1.0; arr_ic.anchor_right = 1.0
-					arr_ic.anchor_top = 0.5; arr_ic.anchor_bottom = 0.5
-					arr_ic.offset_left = -(rec_h * 0.5 + 9.0); arr_ic.offset_right = -(rec_h * 0.5 - 9.0)
-					arr_ic.offset_top = -9.0; arr_ic.offset_bottom = 9.0
+					var arr_tex: Texture2D = (arr_ic as TextureRect).texture if (arr_ic is TextureRect) else null
+					arr_ic.visible = false
+					if bg_arr != null and arr_tex != null:
+						var c_arr := TextureRect.new()
+						c_arr.name = "_CenteredArrow"
+						c_arr.texture = arr_tex
+						c_arr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+						c_arr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+						c_arr.self_modulate = Color(0.96, 0.78, 0.18, 1.0)
+						c_arr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+						c_arr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+						c_arr.offset_left = 16.0; c_arr.offset_right = -16.0
+						c_arr.offset_top = 16.0; c_arr.offset_bottom = -16.0
+						bg_arr.add_child(c_arr)
 			var rbtn := UnityUiBuilder.get_button(rec_p)
 			if rbtn != null:
 				rbtn.pressed.connect(func() -> void:
@@ -340,8 +361,15 @@ func _build_apk_conversion_dialog() -> void:
 				)
 
 		if psmall != null:
+			var arr_n := UnityUiBuilder.find_node(psmall, "Arrow")
+			if arr_n != null:
+				arr_n.self_modulate = Color(0.62, 0.72, 0.70, 0.95)
 			_conv_mat_cell = UnityUiBuilder.find_node(psmall, "MaterialCell")
 			_conv_fuel_cell = UnityUiBuilder.find_node(psmall, "FuelCell")
+			if _conv_fuel_cell != null:
+				var burn_lvl := UnityUiBuilder.find_node(_conv_fuel_cell, "BurningLevel")
+				if burn_lvl != null:
+					burn_lvl.visible = false
 			_conv_res_cell = UnityUiBuilder.find_node(psmall, "ResultCell")
 			_conv_prog_bar = UnityUiBuilder.find_node(psmall, "ProgressBar")
 			if _conv_prog_bar != null:
@@ -371,6 +399,11 @@ func _build_apk_conversion_dialog() -> void:
 			if pr != null:
 				pr.visible = false
 			_conv_skip_lbl = UnityUiBuilder.find_node(skip_ctrl, "Text") as Label
+			if _conv_skip_lbl != null:
+				_conv_skip_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				_conv_skip_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				_conv_skip_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+				_conv_skip_lbl.add_theme_color_override("font_color", Color.WHITE)
 			_conv_skip_btn = UnityUiBuilder.get_button(skip_ctrl)
 			if _conv_skip_btn != null:
 				_conv_skip_btn.pressed.connect(_on_conv_action_btn)
@@ -549,6 +582,19 @@ func _build_apk_chopper_dialog() -> void:
 	)
 	if _chop_trans_built != null and _chop_trans_built.root != null:
 		_chop_trans_host.add_child(_chop_trans_built.root)
+		# Prevent BikeLevelBar/ExpBar green strip from intersecting CagroPanel ("ЯЩИК ДЛЯ РУДЫ")
+		var ch_hdr := _chop_trans_built.find_first("Header")
+		if ch_hdr != null:
+			ch_hdr.offset_top -= 8.0
+			ch_hdr.offset_bottom -= 12.0
+		var ch_exp := _chop_trans_built.find_first("ExpBar")
+		if ch_exp != null:
+			ch_exp.offset_top -= 4.0
+			ch_exp.offset_bottom -= 4.0
+		var ch_cargo := _chop_trans_built.find_first("CagroPanel")
+		if ch_cargo != null:
+			ch_cargo.offset_top += 14.0
+			ch_cargo.offset_bottom += 14.0
 		var bp_plus := UnityUiBuilder.get_button(_chop_trans_built.find_first("ButtonPlus"))
 		if bp_plus != null:
 			bp_plus.pressed.connect(func() -> void:
@@ -575,10 +621,22 @@ func _build_apk_chopper_dialog() -> void:
 		var bpanel := _chop_trans_built.find_first("ButtonsPanel")
 		if bpanel != null:
 			bpanel.visible = true
-			var bta := UnityUiBuilder.get_button(UnityUiBuilder.find_node(bpanel, "ButtonTakeAll"))
+			bpanel.offset_top += 6.0
+			bpanel.offset_bottom += 6.0
+			var bta_c := UnityUiBuilder.find_node(bpanel, "ButtonTakeAll")
+			var bta_l := UnityUiBuilder.find_label(bta_c)
+			if bta_l != null:
+				bta_l.add_theme_color_override("font_color", Color(0.92, 0.98, 0.97))
+				bta_l.add_theme_font_size_override("font_size", 16)
+			var bta := UnityUiBuilder.get_button(bta_c)
 			if bta != null:
 				bta.pressed.connect(_chopper_take_all)
-			var baa := UnityUiBuilder.get_button(UnityUiBuilder.find_node(bpanel, "ButtonAddUpAll"))
+			var baa_c := UnityUiBuilder.find_node(bpanel, "ButtonAddUpAll")
+			var baa_l := UnityUiBuilder.find_label(baa_c)
+			if baa_l != null:
+				baa_l.add_theme_color_override("font_color", Color(0.92, 0.98, 0.97))
+				baa_l.add_theme_font_size_override("font_size", 15)
+			var baa := UnityUiBuilder.get_button(baa_c)
 			if baa != null:
 				baa.pressed.connect(close_utility)
 
@@ -646,21 +704,43 @@ func _refresh_apk_chopper_ui() -> void:
 		if t_lvl != null: t_lvl.text = "40"
 		var t_exp := _chop_trans_built.find_first("TxtExpCount") as Label
 		if t_exp != null: t_exp.text = "МАКС"
+		var exp_bar_node := _chop_trans_built.find_first("ExpBar")
+		if exp_bar_node != null:
+			var exp_fill := UnityUiBuilder.find_node(exp_bar_node, "Bar")
+			UnityUiBuilder.set_image_fill(exp_fill, 1.0)
 		var t_fuel := _chop_trans_built.find_first("TxtCount") as Label
 		if t_fuel != null:
 			t_fuel.text = "%d/%d" % [int(WorldState.chopper_fuel), int(WorldState.MAX_CHOPPER_FUEL)]
 		var fbar := _chop_trans_built.find_first("FuelBar")
 		if fbar != null:
 			var flvl := UnityUiBuilder.find_node(fbar, "Level")
+			UnityUiBuilder.set_image_fill(flvl, clampf(WorldState.chopper_fuel / maxf(1.0, WorldState.MAX_CHOPPER_FUEL), 0.0, 1.0))
 			if flvl != null:
-				flvl.anchor_right = clampf(WorldState.chopper_fuel / maxf(1.0, WorldState.MAX_CHOPPER_FUEL), 0.0, 1.0)
+				var fmark := flvl.get_node_or_null("Image") as Control
+				if fmark != null:
+					fmark.visible = (WorldState.chopper_fuel < 40.0)
 		var fcell := _chop_trans_built.find_first("FuelCell")
 		var gas_n := _active_inv.count_item("gasoline")
 		_set_apk_cell_visual(fcell, "gasoline" if gas_n > 0 else "", str(gas_n) if gas_n > 0 else "")
 		var cargo := str(WorldState.chopper_trunk.get("rear_cargo", ""))
-		var c_lbl := UnityUiBuilder.find_node(_chop_trans_built.find_first("CagroPanel"), "Label") as Label
+		var c_panel := _chop_trans_built.find_first("CagroPanel")
+		var c_lbl := UnityUiBuilder.find_node(c_panel, "Label") as Label
 		if c_lbl != null:
 			c_lbl.text = "Пусто" if cargo.is_empty() else str(ConfigDB.get_item(cargo).get("name", cargo))
+		if c_panel != null:
+			var drop_ctrl := UnityUiBuilder.find_node(c_panel, "ButtonDrop")
+			if drop_ctrl == null:
+				drop_ctrl = UnityUiBuilder.find_node(c_panel, "ButtonUnload")
+			if drop_ctrl == null:
+				for ch_c in c_panel.get_children():
+					if ch_c is Control and UnityUiBuilder.get_button(ch_c as Control) != null:
+						drop_ctrl = ch_c as Control
+						break
+			if drop_ctrl != null:
+				drop_ctrl.modulate = Color(1.0, 1.0, 1.0, 0.42 if cargo.is_empty() else 1.0)
+				var db := UnityUiBuilder.get_button(drop_ctrl)
+				if db != null:
+					db.disabled = cargo.is_empty()
 		var bcells := _chop_trans_built.find_first("Cells")
 		var cap := int(WorldState.chopper_trunk.get("capacity", 4))
 		var slots: Array = WorldState.chopper_trunk.get("slots", []) as Array
@@ -735,22 +815,112 @@ func _build_apk_radio_dialog() -> void:
 				close_utility()
 		)
 
-	# Mount 3 clickable frequency presets along APK RadioPanel/MarkersPanel!
+	# Mount live radio oscilloscope wave inside APK RadioDialog/InfoPanel/SignalPanel
+	var spanel := _radio_built.find_first("SignalPanel")
+	if spanel != null:
+		var wave := RadioSignalWave.new()
+		wave.name = "LiveSignalWave"
+		wave.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		wave.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		spanel.add_child(wave)
+
+	var abtn_ctrl := _radio_built.find_first("ButtonAccept")
+	if abtn_ctrl != null:
+		abtn_ctrl.offset_left -= 24.0
+		abtn_ctrl.offset_right -= 24.0
+		var al0 := UnityUiBuilder.find_label(abtn_ctrl)
+		if al0 != null:
+			al0.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			al0.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			al0.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
+	# Add authentic military CB radio speaker grille, status LEDs & frequency readout aligned flush with RADIO & ButtonAccept!
+	var rpanel := _radio_built.find_first("RadioPanel")
+	if rpanel != null and rpanel.get_parent() is Control:
+		var rpar := rpanel.get_parent() as Control
+		var spk := PanelContainer.new()
+		spk.name = "RadioSpeakerBezel"
+		spk.anchor_left = rpanel.anchor_left; spk.anchor_right = rpanel.anchor_right
+		spk.offset_left = rpanel.offset_left + 18.0; spk.offset_right = rpanel.offset_right - 18.0
+		spk.anchor_top = 0.495; spk.anchor_bottom = 0.978
+		spk.offset_top = 0.0; spk.offset_bottom = 0.0
+		spk.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.11, 0.13, 0.12, 0.94), Color(0.24, 0.30, 0.28, 0.88), 1, 4))
+		rpar.add_child(spk)
+		var smg := MarginContainer.new()
+		smg.add_theme_constant_override("margin_left", 16); smg.add_theme_constant_override("margin_right", 16)
+		smg.add_theme_constant_override("margin_top", 12); smg.add_theme_constant_override("margin_bottom", 12)
+		spk.add_child(smg)
+		var svb := VBoxContainer.new()
+		svb.add_theme_constant_override("separation", 8)
+		smg.add_child(svb)
+		var shdr := Label.new()
+		shdr.text = "СВ-РАДИОСТАНЦИЯ  •  ДИНАМИК И СТАТУС"
+		shdr.add_theme_font_size_override("font_size", 13)
+		shdr.add_theme_color_override("font_color", Color(0.56, 0.78, 0.72))
+		if UiSpriteHelper.font_bold() != null:
+			shdr.add_theme_font_override("font", UiSpriteHelper.font_bold())
+		svb.add_child(shdr)
+		for _sl in range(6):
+			var slit := ColorRect.new()
+			slit.custom_minimum_size = Vector2(0, 10)
+			slit.color = Color(0.05, 0.06, 0.06, 0.96)
+			svb.add_child(slit)
+		var sp_div := ColorRect.new()
+		sp_div.custom_minimum_size = Vector2(0, 1)
+		sp_div.color = Color(0.25, 0.34, 0.32, 0.65)
+		svb.add_child(sp_div)
+		var led_row := HBoxContainer.new()
+		led_row.add_theme_constant_override("separation", 18)
+		svb.add_child(led_row)
+		for lpair in [["● ПИТАНИЕ", Color(0.32, 0.92, 0.46)], ["● ПРИЁМ", Color(0.28, 0.88, 0.80)], ["● ШИФР ВКЛ", Color(0.96, 0.76, 0.24)]]:
+			var ll := Label.new()
+			ll.text = str(lpair[0])
+			ll.add_theme_font_size_override("font_size", 12)
+			ll.add_theme_color_override("font_color", lpair[1] as Color)
+			if UiSpriteHelper.font_bold() != null:
+				ll.add_theme_font_override("font", UiSpriteHelper.font_bold())
+			led_row.add_child(ll)
+		var info_strip := PanelContainer.new()
+		info_strip.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		info_strip.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.07, 0.09, 0.09, 0.92), Color(0.20, 0.28, 0.26, 0.80), 1, 3))
+		svb.add_child(info_strip)
+		var im := MarginContainer.new()
+		im.add_theme_constant_override("margin_left", 10); im.add_theme_constant_override("margin_right", 10)
+		im.add_theme_constant_override("margin_top", 6); im.add_theme_constant_override("margin_bottom", 6)
+		info_strip.add_child(im)
+		var istat := Label.new()
+		istat.text = "Каналы: 88.4 Бункер «Альфа»  |  96.2 Торговец  |  104.8 Рейдеры\nУровень сигнала: стабильный (94%)   •   Смена кода: раз в 24 ч"
+		istat.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		istat.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		istat.add_theme_font_size_override("font_size", 12)
+		istat.add_theme_color_override("font_color", Color(0.72, 0.80, 0.76))
+		im.add_child(istat)
+
+	# Mount 3 clickable frequency presets along APK RadioPanel/MarkersPanel with clean gap below orange tuner!
 	var mp := _radio_built.find_first("MarkersPanel")
 	if mp != null:
+		mp.offset_left -= 10.0
+		mp.offset_right += 10.0
+		mp.offset_top += 4.0
+		mp.offset_bottom -= 2.0
 		var row := HBoxContainer.new()
+		row.name = "FreqRow"
 		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
-		row.add_theme_constant_override("separation", 10)
+		row.add_theme_constant_override("separation", 8)
 		mp.add_child(row)
-		var chans := ["88.4 — Бункер «Альфа»", "96.2 — Торговец Джо", "104.8 — Рейдеры"]
+		var chans := ["88.4  Альфа", "96.2  Торговец", "104.8  Рейдеры"]
 		for ci in range(chans.size()):
 			var ch_i := ci
 			var b := Button.new()
 			b.text = chans[ci]
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.clip_text = true
 			b.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.11, 0.36, 0.34, 0.92), Color(0.28, 0.86, 0.78, 0.90), 1, 3))
-			b.add_theme_font_size_override("font_size", 13)
+			b.add_theme_font_size_override("font_size", 14)
+			b.add_theme_color_override("font_color", Color.WHITE)
+			if UiSpriteHelper.font_bold() != null:
+				b.add_theme_font_override("font", UiSpriteHelper.font_bold())
 			b.pressed.connect(func() -> void:
 				_radio_channel_idx = ch_i
 				_refresh_apk_radio_ui()
@@ -803,6 +973,25 @@ func _refresh_apk_radio_ui() -> void:
 			ml.add_theme_font_size_override("font_size", 16)
 			ml.add_theme_color_override("font_color", Color(0.92, 0.95, 0.92))
 			vb.add_child(ml)
+	var spanel := _radio_built.find_first("SignalPanel")
+	if spanel != null:
+		var wv := spanel.get_node_or_null("LiveSignalWave") as RadioSignalWave
+		if wv != null:
+			var freqs := ["88.4 МГц — ВОЕННЫЙ КАНАЛ", "96.2 МГц — ТОРГОВЕЦ ДЖО", "104.8 МГц — РЕЙДЕРЫ"]
+			wv.freq_label = freqs[clampi(_radio_channel_idx, 0, freqs.size() - 1)]
+			wv.channel_idx = _radio_channel_idx
+			wv.queue_redraw()
+	var mp := _radio_built.find_first("MarkersPanel")
+	if mp != null:
+		var frow := mp.get_node_or_null("FreqRow")
+		if frow != null:
+			for ci in range(frow.get_child_count()):
+				var fb := frow.get_child(ci) as Button
+				if fb != null:
+					var act := (ci == _radio_channel_idx)
+					fb.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(
+						Color(0.11, 0.44, 0.42, 0.96) if act else Color(0.14, 0.19, 0.18, 0.92),
+						Color(0.32, 0.94, 0.86, 1.0) if act else Color(0.34, 0.42, 0.40, 0.82), 2 if act else 1, 3))
 	var tip := _radio_built.find_first("Tip") as Label
 	if tip != null:
 		tip.visible = false
@@ -1366,7 +1555,7 @@ func _rebuild_workbench_ui() -> void:
 			var f_id := str(wb.get("fuel_stack_id", "wood_log"))
 			var f_unit := float(wb.get("fuel_unit_sec", 20.0))
 			var total_fuel_s := fuel_sec + float(f_stack) * f_unit
-			var lbl_f := ("%d (%dс)" % [f_stack, int(total_fuel_s)]) if f_stack > 0 else (("%dс" % int(fuel_sec)) if fuel_sec > 0.0 else "")
+			var lbl_f := ("%d (%d с)" % [f_stack, int(total_fuel_s)]) if f_stack > 0 else (("%d с" % int(fuel_sec)) if fuel_sec > 0.0 else "")
 			_set_apk_cell_visual(_conv_fuel_cell, f_id if total_fuel_s > 0.0 else "", lbl_f, total_fuel_s > 0.0 and q_cnt > 0)
 	_set_apk_cell_visual(_conv_res_cell, out_id if r_cnt > 0 else "", str(r_cnt) if r_cnt > 0 else "")
 	if _conv_skip_lbl != null:
@@ -1823,3 +2012,33 @@ func flash_loading(label: String) -> void:
 	tw.tween_interval(0.18)
 	tw.tween_property(_loading_bg, "modulate:a", 0.0, 0.25)
 	tw.tween_callback(func() -> void: _loading_bg.visible = false)
+
+
+class RadioSignalWave extends Control:
+	var freq_label: String = "88.4 MHz — ВОЕННЫЙ КАНАЛ"
+	var channel_idx: int = 0
+	var _phase: float = 0.0
+
+	func _process(delta: float) -> void:
+		if is_visible_in_tree():
+			_phase += delta * 4.5
+			queue_redraw()
+
+	func _draw() -> void:
+		var sz := size
+		if sz.x < 20.0 or sz.y < 20.0:
+			return
+		var mid_y := sz.y * 0.56
+		var freq := 0.042 + float(channel_idx) * 0.014
+		var amp := sz.y * 0.24
+		var pts := PackedVector2Array()
+		var steps := 72
+		for i in range(steps + 1):
+			var t := float(i) / float(steps)
+			var x := 10.0 + t * (sz.x - 20.0)
+			var env := sin(t * PI)
+			var y := mid_y + sin(x * freq + _phase) * amp * env * (0.72 + 0.28 * cos(x * freq * 2.3 - _phase * 1.4))
+			pts.append(Vector2(x, y))
+		draw_polyline(pts, Color(0.24, 0.92, 0.78, 0.92), 2.0, true)
+		var fnt := UiSpriteHelper.font_bold() if UiSpriteHelper.font_bold() != null else ThemeDB.fallback_font
+		draw_string(fnt, Vector2(14.0, 22.0), freq_label, HORIZONTAL_ALIGNMENT_LEFT, sz.x - 28.0, 14, Color(0.42, 0.95, 0.85, 0.95))

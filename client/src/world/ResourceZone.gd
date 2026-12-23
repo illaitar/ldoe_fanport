@@ -100,51 +100,51 @@ func _physics_process(_delta: float) -> void:
 
 
 func _build_resource_biome(biome: String, danger: int, rng: RandomNumberGenerator, player: PlayerController, vfx: VfxPool) -> void:
-	# Scatter harvestables
-	var tree_cnt := 22 if biome == "pine" else 8
-	var rock_cnt := 8 if biome == "pine" else 20
-	var iron_cnt := 4 + danger * 3
-	var berry_cnt := 7
-	var fiber_cnt := 8
-	var wood_cnt := 6
+	# Exact APK Quadtree Space Partition (LocationGeneratorSpacePartition) with inner/outer rings!
+	var partition := LocationSpacePartition.new()
+	partition.setup(Vector2(-21.0, -21.0), Vector2(42.0, 38.0), 6)
+	# Reserve PlayerSpawnFreeArea at southern frontier (ProceduralLocationGeneratorUtils)
+	partition.occupy_area(Vector2(spawn_pos.x, spawn_pos.z), Vector2(5.5, 5.5))
 
-	var used: Array[Vector2] = [Vector2(spawn_pos.x, spawn_pos.z)]
-	var pick_spot := func(min_sep: float) -> Vector3:
-		for _t in range(25):
-			var p := Vector2(rng.randf_range(-19.5, 19.5), rng.randf_range(-19.5, 15.0))
-			var ok := true
-			for u in used:
-				if u.distance_to(p) < min_sep:
-					ok = false
-					break
-			if ok:
-				used.append(p)
-				return Vector3(p.x, 0.0, p.y)
-		return Vector3(rng.randf_range(-18.0, 18.0), 0.0, rng.randf_range(-18.0, 12.0))
+	# Real Kefir server resource balance from packs/configs.ldoepak -> so/kefir_resource_zones (scaled to playable yard)
+	var kz_all := AssetRegistry.get_so_data("so/kefir_resource_zones")
+	var kz_counts: Dictionary = ((kz_all.get(location_id, {}) as Dictionary).get("counts", {}) as Dictionary)
+	var tree_cnt := clampi(int(kz_counts.get("tree", 22 if biome in ["pine", "oak"] else 8)), 6, 30)
+	var rock_cnt := clampi(int(kz_counts.get("rock", 8 if biome in ["pine", "oak"] else 20)), 4, 22)
+	var iron_cnt := clampi(int(kz_counts.get("iron", 4 + danger * 3)), 0 if (biome == "pine" and danger == 1) else 2, 14)
+	var berry_cnt := clampi(int(kz_counts.get("berry", 7)), 4, 12)
+	var fiber_cnt := clampi(int(kz_counts.get("fiber", 8)), 6, 16)
+	var wood_cnt := clampi(int(kz_counts.get("wood", 6)), 4, 14)
+	var stone_cnt := clampi(int(kz_counts.get("stone", 5 if biome == "pine" else 8)), 4, 14)
+	var mush_cnt := clampi(int(kz_counts.get("mushroom", 4 if biome in ["pine", "oak"] else 2)), 2, 10)
 
-	for pair in [
-		["tree", tree_cnt, 2.6],
-		["rock", rock_cnt, 2.4],
-		["iron", iron_cnt, 2.4],
-		["berry", berry_cnt, 2.0],
-		["mushroom", 4 if biome in ["pine", "oak"] else 2, 1.8],
-		["fiber", fiber_cnt, 1.8],
-		["wood", wood_cnt, 1.8],
-	]:
-		for _i in range(int(pair[1])):
-			var hn := HarvestableNode.new()
-			hn.setup(str(pair[0]), vfx)
-			hn.position = pick_spot.call(float(pair[2]))
-			hn.rotation.y = rng.randf() * TAU
-			add_child(hn)
+	var tree_kind := "oak" if biome == "oak" else "tree"
+	var tree_variants: Array[String] = ["pine_tree", "pine_tree", "pine_tree", "pine_tree_1"]
+	if biome == "oak":
+		tree_variants = ["oak_tree", "maple_tree"]
 
-	# Crates (2-4 per zone)
+	# Place resources with exact Unity prefab_meta collider footprints & LocationGrounding!
+	ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, tree_kind, tree_cnt, rng, vfx, 0, tree_variants, 1.0)
+	ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, "rock", rock_cnt, rng, vfx, 0, [], 0.8)
+	ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, "iron", iron_cnt, rng, vfx, 0, [], 0.8)
+	ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, "berry", berry_cnt, rng, vfx, 0, [], 0.6)
+	ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, "mushroom", mush_cnt, rng, vfx, 0, [], 0.6)
+	ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, "fiber", fiber_cnt, rng, vfx, 0, [], 0.5)
+	ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, "wood", wood_cnt, rng, vfx, 0, [], 0.5)
+	ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, "stone", stone_cnt, rng, vfx, 0, [], 0.5)
+
+	# Crates (2-4 per zone) with exact Chest_Medium footprint
 	var crate_table := "pine_crate" if danger == 1 else ("yellow_crate" if danger == 2 else "red_crate")
+	var crate_sz := ProceduralLocationGenerator.get_prefab_placement_size("crate", 1.2)
 	for ci in range(2 + danger):
+		var slot := ProceduralLocationGenerator.place_in_partition(partition, crate_sz, rng)
+		if not bool(slot.get("found", false)):
+			continue
 		var lc := LootContainer.new()
 		lc.setup("%s_crate_%d" % [location_id, ci], "Ящик с припасами", "crate", crate_table, -1, 1.2)
-		lc.position = pick_spot.call(3.2)
+		lc.position = slot["pos"] as Vector3
 		lc.rotation.y = rng.randf() * TAU
+		LocationGrounding.ground_prefab_node(lc, "crate", 0.0)
 		add_child(lc)
 
 	# Enemies scaled by danger tier (1=green, 2=yellow, 3=red)
@@ -155,17 +155,22 @@ func _build_resource_biome(biome: String, danger: int, rng: RandomNumberGenerato
 		pool = ["fast_biter", "toxic_spitter", "floater_bloater", "toxic_abomination"]
 	var z_cnt := 4 + danger * 3
 	for zi in range(z_cnt):
+		var slot := ProceduralLocationGenerator.place_in_partition(partition, Vector2(2.6, 2.6), rng)
+		if not bool(slot.get("found", false)):
+			continue
 		var en := EnemyController.new()
 		en.setup(pool[zi % pool.size()], "%s_z_%d" % [location_id, zi], -1, player, nav_grid, vfx, false)
-		en.position = pick_spot.call(3.5)
+		en.position = slot["pos"] as Vector3
 		en.rotation.y = rng.randf() * TAU
 		add_child(en)
 
 	# Authentic AI Survivor bots (heal <45% HP, flee <25%, drop lootable corpse with partial-durability gear!)
 	var bot_cnt := 2 if danger >= 3 else 1
 	for bi in range(bot_cnt):
+		var slot := ProceduralLocationGenerator.place_in_partition(partition, Vector2(1.4, 1.4), rng)
+		var bpos: Vector3 = (slot["pos"] as Vector3) if bool(slot.get("found", false)) else Vector3(rng.randf_range(-14.0, 14.0), 0.0, rng.randf_range(-14.0, 6.0))
 		var bot := AiSurvivorController.new()
-		bot.position = pick_spot.call(4.5)
+		bot.position = bpos
 		add_child(bot)
 		bot.setup(danger, "%s_bot_%d" % [location_id, bi], player, nav_grid, vfx)
 
@@ -174,8 +179,10 @@ func _build_resource_biome(biome: String, danger: int, rng: RandomNumberGenerato
 	if biome == "pine":
 		wildlife_list.append("fox")
 	for wi in range(wildlife_list.size()):
+		var slot := ProceduralLocationGenerator.place_in_partition(partition, Vector2(1.4, 1.4), rng)
+		var wpos: Vector3 = (slot["pos"] as Vector3) if bool(slot.get("found", false)) else Vector3(rng.randf_range(-15.0, 15.0), 0.0, rng.randf_range(-15.0, 8.0))
 		var wl := WildlifeController.new()
-		wl.position = pick_spot.call(4.0)
+		wl.position = wpos
 		add_child(wl)
 		wl.setup(wildlife_list[wi], "%s_wl_%d" % [location_id, wi], player, nav_grid, vfx)
 		wl.effect_system = WorldState.perks

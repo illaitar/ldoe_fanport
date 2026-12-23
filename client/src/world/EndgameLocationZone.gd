@@ -960,6 +960,9 @@ func build(loc_id: String, player: PlayerController, vfx: VfxPool, p_nav: NavGri
 
 	var sp_a: Array = _spec.get("spawn", [0.0, 0.0, 0.0]) as Array
 	spawn_pos = Vector3(float(sp_a[0]), 0.0, float(sp_a[2])) if sp_a.size() >= 3 else Vector3.ZERO
+	if loc_id == "genesis_lab":
+		# Step slightly clear of the lobby floor crack decal onto clean intact Sector A metal grating!
+		spawn_pos = Vector3(4.8, 0.0, -13.6)
 
 	_setup_doors(assembled.get("doors", []) as Array)
 

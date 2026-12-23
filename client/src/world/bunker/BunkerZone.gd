@@ -366,26 +366,54 @@ func _build_underground(player: PlayerController, vfx: VfxPool) -> Vector3:
 				EventBus.toast_requested.emit("Получена «Схема кислотной ванны»!")
 			)
 
-			# Exact Floor 3 Gas Shutoff Valve right outside Gas Room [-35.2, 0, 12.0] (real pipe_small_red_valve mesh!)
-			var gv_pos := Vector3(-35.2, 0.0, 12.0)
-			var vm := AssetRegistry.get_mesh("pipe_small_red_valve")
-			if vm != null:
-				var vmi := MeshInstance3D.new()
-				vmi.mesh = vm
-				vmi.position = gv_pos + Vector3(0.0, 0.72, 0.0)
-				var vmat := StandardMaterial3D.new()
-				vmat.albedo_color = Color(0.66, 0.14, 0.12)
-				vmat.roughness = 0.55
-				vmat.metallic = 0.35
-				for si in range(vm.get_surface_count()):
-					vmi.set_surface_override_material(si, vmat)
-				add_child(vmi)
+			# Exact Floor 3 Gas Shutoff Valve mounted flush beside Gas Room doorway on catwalk (LDoE VertexLit shaded steel + red wheel!)
+			var gv_pos := Vector3(-34.82, 0.0, 10.6)
+			var valve_root := Node3D.new()
+			valve_root.name = "Floor3GasValve"
+			valve_root.position = Vector3(-35.58, 1.08, 10.60)
+			valve_root.rotation_degrees = Vector3(0.0, 90.0, 0.0)
+			add_child(valve_root)
+			var wimg := Image.create(2, 2, false, Image.FORMAT_RGBA8)
+			wimg.fill(Color.WHITE)
+			var wtex := ImageTexture.create_from_image(wimg)
+			var vlit_sh := load("res://shaders/ldoe_vertexlit.gdshader") as Shader
+			var box_mat := ShaderMaterial.new()
+			box_mat.shader = vlit_sh
+			box_mat.set_shader_parameter("main_tex", wtex)
+			box_mat.set_shader_parameter("tint_color", Color(0.42, 0.46, 0.48, 1.0))
+			var vhousing := MeshInstance3D.new()
+			var bh := BoxMesh.new()
+			bh.size = Vector3(0.32, 0.42, 0.12)
+			vhousing.mesh = bh
+			vhousing.material_override = box_mat
+			valve_root.add_child(vhousing)
+			var wheel_mat := ShaderMaterial.new()
+			wheel_mat.shader = vlit_sh
+			wheel_mat.set_shader_parameter("main_tex", wtex)
+			wheel_mat.set_shader_parameter("tint_color", Color(0.80, 0.22, 0.18, 1.0))
+			var vwheel := MeshInstance3D.new()
+			var wt := TorusMesh.new()
+			wt.inner_radius = 0.10
+			wt.outer_radius = 0.15
+			vwheel.mesh = wt
+			vwheel.rotation_degrees = Vector3(90.0, 0.0, 0.0)
+			vwheel.position = Vector3(0.0, 0.0, 0.13)
+			vwheel.material_override = wheel_mat
+			valve_root.add_child(vwheel)
+			var vstem := MeshInstance3D.new()
+			var sc := CylinderMesh.new()
+			sc.top_radius = 0.028; sc.bottom_radius = 0.028; sc.height = 0.12
+			vstem.mesh = sc
+			vstem.rotation_degrees = Vector3(90.0, 0.0, 0.0)
+			vstem.position = Vector3(0.0, 0.0, 0.07)
+			vstem.material_override = box_mat
+			valve_root.add_child(vstem)
 			var gv_ic := InteractableComp.new()
 			gv_ic.interact_id = "floor3_gas_valve"
 			gv_ic.interact_kind = "terminal"
 			gv_ic.display_name = "Газовый вентиль (перекрыть утечку)"
 			gv_ic.radius = 2.6
-			gv_ic.ring_radius = 0.85
+			gv_ic.ring_radius = 0.44
 			gv_ic.position = gv_pos
 			gv_ic.enabled = not WorldState.bunker_gas_valve_closed
 			gv_ic.add_to_group("interactables")

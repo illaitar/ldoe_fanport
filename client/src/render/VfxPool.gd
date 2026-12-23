@@ -21,17 +21,11 @@ func _ready() -> void:
 func _init_materials() -> void:
 	_smoke_shader = load("res://shaders/ldoe_vfx_particle.gdshader") as Shader
 
-	# Authentic additive/luma-masked muzzle flash (zero black box!)
+	# Warm fiery orange-gold muzzle flash (clean radial burst, zero green texture artifact!)
 	_muzzle_mat = ShaderMaterial.new()
 	_muzzle_mat.shader = _smoke_shader
-	var mf_tex := AssetRegistry.get_texture("MuzzleFlash2")
-	if mf_tex == null:
-		mf_tex = AssetRegistry.get_texture("MuzzleFlash1")
-	if mf_tex != null:
-		_muzzle_mat.set_shader_parameter("main_tex", mf_tex)
-	_muzzle_mat.set_shader_parameter("has_alpha_tex", false)
-	_muzzle_mat.set_shader_parameter("use_luma_alpha", true)
-	_muzzle_mat.set_shader_parameter("tint_color", Color(1.0, 0.88, 0.50, 0.96))
+	_muzzle_mat.set_shader_parameter("procedural_puff", true)
+	_muzzle_mat.set_shader_parameter("tint_color", Color(1.0, 0.72, 0.20, 0.94))
 	_muzzle_mat.set_shader_parameter("fade", 1.0)
 
 	# Authentic APK Smoke + Smoke_Alpha (zero black square background!)
@@ -105,16 +99,8 @@ func spawn_gunshot(muzzle_pos: Vector3, hit_pos: Vector3, hit_flesh: bool = true
 		sm.mesh = sq
 		var smat := ShaderMaterial.new()
 		smat.shader = _smoke_shader
-		if _smoke_tex != null:
-			smat.set_shader_parameter("main_tex", _smoke_tex)
-		if _smoke_alpha_tex != null:
-			smat.set_shader_parameter("alpha_tex", _smoke_alpha_tex)
-			smat.set_shader_parameter("has_alpha_tex", true)
-			smat.set_shader_parameter("use_luma_alpha", false)
-		else:
-			smat.set_shader_parameter("has_alpha_tex", false)
-			smat.set_shader_parameter("use_luma_alpha", true)
-		smat.set_shader_parameter("tint_color", Color(0.88, 0.86, 0.82, 0.58))
+		smat.set_shader_parameter("procedural_puff", true)
+		smat.set_shader_parameter("tint_color", Color(0.88, 0.86, 0.82, 0.52))
 		smat.set_shader_parameter("fade", 1.0)
 		sm.material_override = smat
 		sm.position = muzzle_pos + dir * (0.14 + float(si) * 0.10) + Vector3(randf_range(-0.04, 0.04), randf_range(-0.02, 0.04), randf_range(-0.04, 0.04))
@@ -164,24 +150,26 @@ func spawn_shotgun_blast(muzzle_pos: Vector3, dir: Vector3, range_m: float, hit_
 	add_child(fl)
 	_active.append({"node": fl, "t": 0.0, "dur": 0.08, "kind": "light"})
 
-	# 5 diverging buckshot pellet tracers across 36-deg cone!
+	# 5 diverging buckshot pellet tracers across 26-deg cone (sleek staggered streaks!)
 	for pi in range(5):
-		var spread_deg := lerpf(-18.0, 18.0, float(pi) / 4.0) + randf_range(-2.0, 2.0)
+		var spread_deg := lerpf(-13.0, 13.0, float(pi) / 4.0) + randf_range(-1.5, 1.5)
 		var pdir := fwd.rotated(Vector3.UP, deg_to_rad(spread_deg))
-		var pdist := range_m * randf_range(0.78, 1.0)
-		var end_p := muzzle_pos + pdir * pdist + Vector3(0.0, randf_range(-0.18, 0.12), 0.0)
+		var pdist := range_m * randf_range(0.75, 1.0)
+		var start_off := 0.25 + float(pi % 3) * 0.28 + randf_range(0.0, 0.14)
+		var start_p := muzzle_pos + pdir * start_off
+		var end_p := muzzle_pos + pdir * pdist + Vector3(0.0, randf_range(-0.14, 0.08), 0.0)
 		var bolt := MeshInstance3D.new()
 		var bm := BoxMesh.new()
-		bm.size = Vector3(0.028, 0.028, minf(0.85, pdist * 0.35))
+		bm.size = Vector3(0.015, 0.015, randf_range(0.32, 0.52))
 		bolt.mesh = bm
 		bolt.material_override = _tracer_mat
-		bolt.position = muzzle_pos + pdir * 0.25
+		bolt.position = start_p
 		add_child(bolt)
 		if absf(pdir.dot(Vector3.UP)) < 0.99:
 			bolt.look_at(end_p, Vector3.UP)
 		_active.append({
-			"node": bolt, "t": 0.0, "dur": clampf(pdist / 42.0, 0.04, 0.16), "kind": "tracer",
-			"start": muzzle_pos + pdir * 0.25, "end": end_p,
+			"node": bolt, "t": 0.0, "dur": clampf(pdist / 42.0, 0.05, 0.16), "kind": "tracer",
+			"start": start_p, "end": end_p,
 		})
 
 	# Heavier billowing white-grey powder smoke
@@ -193,16 +181,8 @@ func spawn_shotgun_blast(muzzle_pos: Vector3, dir: Vector3, range_m: float, hit_
 		sm.mesh = sq
 		var smat := ShaderMaterial.new()
 		smat.shader = _smoke_shader
-		if _smoke_tex != null:
-			smat.set_shader_parameter("main_tex", _smoke_tex)
-		if _smoke_alpha_tex != null:
-			smat.set_shader_parameter("alpha_tex", _smoke_alpha_tex)
-			smat.set_shader_parameter("has_alpha_tex", true)
-			smat.set_shader_parameter("use_luma_alpha", false)
-		else:
-			smat.set_shader_parameter("has_alpha_tex", false)
-			smat.set_shader_parameter("use_luma_alpha", true)
-		smat.set_shader_parameter("tint_color", Color(0.90, 0.88, 0.84, 0.62))
+		smat.set_shader_parameter("procedural_puff", true)
+		smat.set_shader_parameter("tint_color", Color(0.90, 0.88, 0.84, 0.56))
 		smat.set_shader_parameter("fade", 1.0)
 		sm.material_override = smat
 		sm.position = muzzle_pos + fwd * (0.18 + float(si) * 0.14)

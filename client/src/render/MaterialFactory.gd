@@ -127,6 +127,15 @@ static func build_from_spec(spec: Dictionary) -> Material:
 		sm.set_shader_parameter("uv_offset", Vector2(main_st.z, main_st.w))
 		return sm
 
+	# 3b. GlobalMap ObjectOutline (Unity fog-of-war sketch overlay — invisible when fog is cleared!)
+	if sh_name == "LDoE/GlobalMap/ObjectOutline":
+		var omat := StandardMaterial3D.new()
+		omat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		omat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		omat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		omat.albedo_color = Color(0.0, 0.0, 0.0, 0.0)
+		return omat
+
 	# 4. GlobalMap Objects / ObjectsWithOutline / Trees / Matcap
 	if sh_name in ["LDoE/GlobalMap/Objects", "LDoE/GlobalMap/ObjectsWithOutline", "LDoE/GlobalMap/Trees", "LDoE/GlobalMap/Matcap"]:
 		var sm := ShaderMaterial.new()
@@ -268,9 +277,54 @@ static func build_from_spec(spec: Dictionary) -> Material:
 			umat.uv1_offset = Vector3(main_st.z, main_st.w, 0.0)
 		return umat
 
-	# 10. Glass / Transparent / FogEffect / Particles / Color
+	# 10. Glass / BuilderDraft / Water Stencil / InfectedThing / Transparent / FogEffect / Particles / Color
+	if sh_name == "LDoE/BuilderDraft":
+		var dmat := StandardMaterial3D.new()
+		dmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		dmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		dmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		dmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		dmat.albedo_color = Color(tint.r * 0.25, maxf(0.65, tint.g), tint.b * 0.65, 0.42)
+		if main_tex != null:
+			dmat.albedo_texture = main_tex
+		return dmat
+
+	if sh_name == "LDoE/Water Stencil":
+		var wmat := StandardMaterial3D.new()
+		wmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		wmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		wmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		wmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		wmat.albedo_color = Color(0.08, 0.14, 0.15, 0.56)
+		if main_tex != null:
+			wmat.albedo_texture = main_tex
+		return wmat
+
+	if sh_name.begins_with("LDoE/Particles/Additive") or sh_name == "LDoE/Particles/FreshnelAdditive":
+		var pmat := StandardMaterial3D.new()
+		pmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		pmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		pmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		pmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+		pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		pmat.albedo_color = Color(tint.r, tint.g, tint.b, 0.26 if main_tex != null else 0.14)
+		if main_tex != null:
+			pmat.albedo_texture = main_tex
+		return pmat
+
+	if sh_name == "LDoE/InfectedThing":
+		var imat := StandardMaterial3D.new()
+		imat.albedo_color = tint
+		if main_tex != null:
+			imat.albedo_texture = main_tex
+		imat.emission_enabled = true
+		imat.emission = Color(0.28, 0.78, 0.22)
+		imat.emission_energy_multiplier = 0.65
+		return imat
+
 	var is_wall_occluder := "wallstransparent" in nm
-	if sh_name in ["LDoE/Glass", "LDoE/FogEffect", "LDoE/GlobalMap/WastelandClouds"] or (not is_wall_occluder and (("glass" in nm) or ("transparent" in nm) or rq >= 3000 or kw.has("_ALPHABLEND_ON"))):
+	var has_sep_alpha := texs.has("_AlphaR") or texs.has("_AlphaTex")
+	if not has_sep_alpha and (sh_name in ["LDoE/Glass", "LDoE/FogEffect", "LDoE/GlobalMap/WastelandClouds"] or (not is_wall_occluder and (("glass" in nm) or ("transparent" in nm) or rq >= 3000 or kw.has("_ALPHABLEND_ON")))):
 		var mat := StandardMaterial3D.new()
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -299,7 +353,7 @@ static func build_from_spec(spec: Dictionary) -> Material:
 	if ar["tex"] != null:
 		sm.set_shader_parameter("alpha_r_tex", ar["tex"])
 		sm.set_shader_parameter("has_alpha_r", true)
-	var is_cutout := (not is_wall_occluder) and (("fence" in nm) or ("stencil" in nm) or ("cutout" in nm) or ("leaf" in nm) or kw.has("_ALPHATEST_ON") or (rq >= 2450 and rq < 3000))
+	var is_cutout := (not is_wall_occluder) and (has_sep_alpha or ("fence" in nm) or ("stencil" in nm) or ("cutout" in nm) or ("leaf" in nm) or kw.has("_ALPHATEST_ON") or (rq >= 2450 and rq < 3000))
 	sm.set_shader_parameter("alpha_cutout", is_cutout)
 	sm.set_shader_parameter("alpha_cutoff", float(flts.get("_Cutoff", 0.5)))
 	sm.set_shader_parameter("tint_color", Color(tint.r, tint.g, tint.b, 1.0 if not is_cutout else tint.a))

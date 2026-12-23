@@ -583,9 +583,7 @@ func create_authentic_starter_inventory(inv: InventoryComp, equip: EquipmentComp
 		equip.set_slot(sk, {})
 	inv.deserialize([])
 	inv.set_capacity(InventoryComp.BASE_POCKET_SLOTS)
-	equip.set_slot("torso", {"item_id": "rag_shirt", "count": 1, "durability": 60})
-	equip.set_slot("legs", {"item_id": "rag_pants", "count": 1, "durability": 60})
-	equip.set_slot("feet", {"item_id": "rag_boots", "count": 1, "durability": 60})
+	# Lv.1 survivor begins in default ManBasic0 outfit (empty armor slots, matching live APK 05_home_base & 14_apk_inventory!)
 	EventBus.player_xp_changed.emit(player_level, player_xp, get_xp_for_next_level())
 	EventBus.world_state_changed.emit()
 

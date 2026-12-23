@@ -110,8 +110,8 @@ func _ready() -> void:
 	_toast_box = VBoxContainer.new()
 	_toast_box.name = "GlobalToastStack"
 	_toast_box.anchor_left = 0.5; _toast_box.anchor_right = 0.5
-	_toast_box.offset_left = -370; _toast_box.offset_right = 370
-	_toast_box.offset_top = 86; _toast_box.offset_bottom = 220
+	_toast_box.offset_left = -305; _toast_box.offset_right = 305
+	_toast_box.offset_top = 88; _toast_box.offset_bottom = 220
 	_toast_box.add_theme_constant_override("separation", 4)
 	_toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui_layer.add_child(_toast_box)
@@ -124,6 +124,7 @@ func _ready() -> void:
 
 
 func _connect_signals() -> void:
+	zone_mgr.zone_unloading.connect(_clear_toasts)
 	zone_mgr.modal_requested.connect(_on_modal_requested)
 	zone_mgr.zone_ready.connect(func(lid: String, _f: int) -> void:
 		map_view.bind_map(zone_mgr.global_map if lid == "global_map" else null)
@@ -150,6 +151,8 @@ func _connect_signals() -> void:
 		dmg_popups.spawn(wp, txt, col, is_crit)
 	)
 	EventBus.player_died.connect(func() -> void:
+		if zone_mgr != null and zone_mgr.target_ring != null:
+			zone_mgr.target_ring.hide_ring()
 		var has_corpse := WorldState.record_player_death(
 			WorldState.current_location_id,
 			WorldState.bunker_floor,
@@ -209,6 +212,10 @@ func _connect_signals() -> void:
 			save_game()
 	)
 	map_view.enter_location.connect(func(lid: String) -> void:
+		if lid == "settlement":
+			if prog_views != null and WorldState.settlement != null:
+				prog_views.open_settlement(WorldState.settlement, zone_mgr.player.inventory)
+			return
 		util_views.flash_loading("ЗАГРУЗКА: %s..." % str(ConfigDB.get_location(lid).get("name", lid)).to_upper())
 		zone_mgr.load_location(lid, 0)
 	)
@@ -398,6 +405,14 @@ func _close_all_modals() -> void:
 	if prog_views != null: prog_views.close_all()
 	if map_view != null and map_view.is_location_dialog_open(): map_view.close_location_dialog()
 	util_views.close_utility()
+
+
+func _clear_toasts() -> void:
+	if _toast_box == null:
+		return
+	for ch in _toast_box.get_children():
+		_toast_box.remove_child(ch)
+		ch.queue_free()
 
 
 func _push_toast(text: String, is_alert: bool = false) -> void:

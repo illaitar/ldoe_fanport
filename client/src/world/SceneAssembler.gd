@@ -13,7 +13,7 @@ static func build_render_item(item: Dictionary, parent: Node3D, cast_shadows: bo
 		return null
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED if cast_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var mats: Array = item.get("mats", [])
 	var sc := mesh.get_surface_count()
 	for s_idx in range(sc):

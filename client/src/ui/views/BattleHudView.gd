@@ -456,7 +456,7 @@ void fragment() {
 		r_ov.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		mm_host.add_child(r_ov)
 
-	# Inbox Gift icon to top-left of minimap (subtle translucent icon, matching 05_home_base.png)
+	# Inbox Gift icon to top-left of minimap (crisp dark translucent circle backing so visible on bright wood/stone!)
 	_inbox_btn = Control.new()
 	_inbox_btn.name = "Button_Inbox"
 	_inbox_btn.anchor_left = 1.0; _inbox_btn.anchor_right = 1.0
@@ -464,8 +464,15 @@ void fragment() {
 	_inbox_btn.offset_left = -276.0; _inbox_btn.offset_right = -242.0
 	_inbox_btn.offset_top = 18.0; _inbox_btn.offset_bottom = 52.0
 	add_child(_inbox_btn)
-	var inbox_ic := _make_sprite_rect("Icon_Inbox", Color(1.0, 1.0, 1.0, 0.36), true)
+	var inbox_bg := Panel.new()
+	inbox_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	inbox_bg.offset_left = -3.0; inbox_bg.offset_top = -3.0; inbox_bg.offset_right = 3.0; inbox_bg.offset_bottom = 3.0
+	inbox_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inbox_bg.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.08, 0.10, 0.09, 0.52), Color(1.0, 1.0, 1.0, 0.28), 1, 20))
+	_inbox_btn.add_child(inbox_bg)
+	var inbox_ic := _make_sprite_rect("Icon_Inbox", Color(1.0, 1.0, 1.0, 0.84), true)
 	inbox_ic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	inbox_ic.offset_left = 4.0; inbox_ic.offset_top = 4.0; inbox_ic.offset_right = -4.0; inbox_ic.offset_bottom = -4.0
 	_inbox_btn.add_child(inbox_ic)
 	_attach_click(_inbox_btn, func() -> void: InputHub.emit_action("toggle_quests"))
 
@@ -709,9 +716,11 @@ func _build_bottom_right_controls() -> void:
 	add_child(_q1_btn)
 	_combat_widgets.append(_q1_btn)
 	_q1_cnt = _make_font_label("", 13, Color.WHITE, true)
-	_q1_cnt.position = Vector2(28.0, 42.0)
-	_q1_cnt.size = Vector2(32.0, 18.0)
+	_q1_cnt.position = Vector2(18.0, 38.0)
+	_q1_cnt.size = Vector2(30.0, 18.0)
 	_q1_cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_q1_cnt.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.9))
+	_q1_cnt.add_theme_constant_override("outline_size", 2)
 	_q1_btn.add_child(_q1_cnt)
 	_attach_click(_q1_btn, func() -> void: InputHub.emit_action("quick_1"))
 
@@ -731,9 +740,11 @@ func _build_bottom_right_controls() -> void:
 	add_child(_q2_btn)
 	_combat_widgets.append(_q2_btn)
 	_q2_cnt = _make_font_label("", 13, Color.WHITE, true)
-	_q2_cnt.position = Vector2(28.0, 42.0)
-	_q2_cnt.size = Vector2(32.0, 18.0)
+	_q2_cnt.position = Vector2(18.0, 38.0)
+	_q2_cnt.size = Vector2(30.0, 18.0)
 	_q2_cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_q2_cnt.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.9))
+	_q2_cnt.add_theme_constant_override("outline_size", 2)
 	_q2_btn.add_child(_q2_cnt)
 	_attach_click(_q2_btn, func() -> void: InputHub.emit_action("quick_2"))
 
@@ -798,17 +809,18 @@ func _build_world_overlays() -> void:
 	_speech_panel.name = "SurvivorSpeechBubble"
 	_speech_panel.visible = false
 	_speech_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_speech_panel.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.07, 0.08, 0.07, 0.78), Color(0.25, 0.27, 0.25, 0.35), 1, 2))
+	_speech_panel.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.06, 0.08, 0.07, 0.84), Color(0.42, 0.48, 0.44, 0.55), 1, 8))
 	add_child(_speech_panel)
 	var sp_pad := MarginContainer.new()
-	sp_pad.add_theme_constant_override("margin_left", 12)
-	sp_pad.add_theme_constant_override("margin_right", 12)
-	sp_pad.add_theme_constant_override("margin_top", 7)
-	sp_pad.add_theme_constant_override("margin_bottom", 7)
+	sp_pad.add_theme_constant_override("margin_left", 14)
+	sp_pad.add_theme_constant_override("margin_right", 14)
+	sp_pad.add_theme_constant_override("margin_top", 8)
+	sp_pad.add_theme_constant_override("margin_bottom", 8)
 	sp_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_speech_panel.add_child(sp_pad)
-	_speech_lbl = _make_font_label("", 15, Color(0.95, 0.96, 0.94), false)
-	_speech_lbl.custom_minimum_size = Vector2(276.0, 0.0)
+	_speech_lbl = _make_font_label("", 15, Color(0.96, 0.98, 0.95), false)
+	_speech_lbl.custom_minimum_size = Vector2(250.0, 0.0)
+	_speech_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_speech_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sp_pad.add_child(_speech_lbl)
 
@@ -875,7 +887,7 @@ func _connect_events() -> void:
 		if _minimap_view != null:
 			_minimap_view.current_loc_id = lid
 			_minimap_view.current_floor = floor_i
-			_minimap_view.show_exit_border = (lid != "global_map") and not (lid == "bunker_alfa" and floor_i >= 1) and not (lid == "bunker_bravo" and floor_i >= 1)
+			_minimap_view.show_exit_border = (lid != "global_map") and not (lid == "bunker_alfa" and floor_i >= 1) and not (lid == "bunker_bravo" and floor_i >= 1) and not EndgameLocationZone.is_underground_zone(lid)
 	)
 
 
@@ -1063,6 +1075,13 @@ func _refresh_quest_tracker() -> void:
 
 
 func _process(delta: float) -> void:
+	var should_show := (WorldState.current_location_id != "global_map") and not InputHub.is_gameplay_blocked()
+	if visible != should_show:
+		visible = should_show
+	if not should_show:
+		if _speech_panel != null and _speech_panel.visible:
+			_speech_panel.visible = false
+		return
 	if _search_active:
 		_update_search_bar_pos()
 	if _speech_timer > 0.0 and _speech_panel != null:
@@ -1206,10 +1225,12 @@ class ApkMinimapView extends Control:
 					continue
 				match hn.resource_kind:
 					"tree": _icons.append({"pos": pos, "key": "pine", "sz": Vector2(18.0, 26.0), "prio": 2})
+					"oak", "maple": _icons.append({"pos": pos, "key": "maple", "sz": Vector2(20.0, 24.0), "prio": 2})
 					"berry": _icons.append({"pos": pos, "key": "berry", "sz": Vector2(17.0, 17.0), "prio": 2})
 					"fiber": _icons.append({"pos": pos, "key": "fiber", "sz": Vector2(12.0, 21.0), "prio": 2})
 					"rock": _icons.append({"pos": pos, "key": "stone", "sz": Vector2(16.0, 14.0), "prio": 1})
 					"iron": _icons.append({"pos": pos, "key": "iron", "sz": Vector2(16.0, 14.0), "prio": 1})
+					"copper": _icons.append({"pos": pos, "key": "copper", "sz": Vector2(16.0, 14.0), "prio": 1})
 			elif par is LootContainer:
 				var lc := par as LootContainer
 				if lc.container_id == "home_pickup_truck":

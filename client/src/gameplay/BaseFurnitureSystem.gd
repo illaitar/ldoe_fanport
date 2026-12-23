@@ -1867,9 +1867,9 @@ func migrate_starter_home_base(home_tiles: Variant = null) -> void:
 	if tiles.is_empty():
 		tiles = BaseBuildSystem.build_authentic_starter_tiles()
 	# Exact 1-to-1 Lv.1 APK ruined starter house interactables (verified against 41_inspect_house.png minimap):
-	# Campfire outside NW of house (-3,-1), Small Box inside (-2,-2), Woodworking Bench (-2,-4), Radio (-1,-4).
+	# Campfire outside SW yard clear of wall (-3,0), Small Box inside (-2,-2), Woodworking Bench (-2,-4), Radio (-1,-4).
 	var defaults := [
-		["campfire", -3, -1, 0],
+		["campfire", -3, 0, 0],
 		["small_box", -2, -2, 1],
 		["wood_workbench", -2, -4, 0],
 		["radio_station", -1, -4, 0],

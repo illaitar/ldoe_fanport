@@ -5,6 +5,7 @@ extends Node3D
 
 signal modal_requested(modal_kind: String, payload: Dictionary)
 signal zone_ready(location_id: String, sub_floor: int)
+signal zone_unloading()
 
 var player: PlayerController = null
 var iso_cam: IsoCamera = null
@@ -57,6 +58,9 @@ func _setup_lighting() -> void:
 	_sun = DirectionalLight3D.new()
 	_sun.name = "MainSun"
 	_sun.shadow_enabled = true
+	_sun.shadow_bias = 0.018
+	_sun.shadow_normal_bias = 0.045
+	_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	_sun.directional_shadow_max_distance = 55.0
 	add_child(_sun)
 
@@ -297,6 +301,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _clear_active() -> void:
+	zone_unloading.emit()
 	current_bunker = null
 	current_bravo = null
 	current_endgame = null

@@ -84,13 +84,12 @@ void light() {
 		vec3 lit_srgb = v_sun_lit * sh + ldoe_ambient_sky;
 		vec3 col_srgb = ALBEDO * lit_srgb;
 		if (enable_border) {
-			// Exact LDoE translucent emerald map-exit border (matching real APK!)
+			// Exact LDoE soft translucent emerald map-exit border (smooth inner edge gradient!)
 			vec2 inner = ldoe_border_offset - vec2(ldoe_chunk_size);
-			float in_x = abs(v_wpos.x) <= inner.x ? 1.0 : 0.0;
-			float in_z = abs(v_wpos.z) <= inner.y ? 1.0 : 0.0;
-			float outside = 1.0 - in_x * in_z;
-			vec3 tinted = col_srgb * vec3(0.55, 0.96, 0.40) + ldoe_border_color.rgb * 0.55;
-			col_srgb = mix(col_srgb, tinted, outside * 0.78);
+			float d_out = max(abs(v_wpos.x) - inner.x, abs(v_wpos.z) - inner.y);
+			float outside = smoothstep(0.0, 1.35, d_out);
+			vec3 tinted = col_srgb * vec3(0.62, 0.96, 0.48) + ldoe_border_color.rgb * 0.42;
+			col_srgb = mix(col_srgb, tinted, outside * 0.62);
 		}
 		SPECULAR_LIGHT += srgb_to_linear(clamp(col_srgb, 0.0, 1.25));
 	}

@@ -4,7 +4,7 @@ extends Node3D
 ## - SW Corner: Old rusted wheel-less Pickup Truck (Pickup_Car.prefab, Bat + 3 Bandages) + Lv.1 spawn + Starter Roaming Zombie
 ## - Center-North (~14m NE of Pickup): Ruined Lv.2 Wooden House (Sofa, Dining Table, Small Box, Campfire, back room, indoor Zombie)
 ##   attached via Lv.2 Doorway to Ruined Lv.3 Concrete Garage with unbuilt Chopper Workbench (or drivable Chopper when assembled)
-## - Authentic yard harvestables (garage-corner Berry Bush, fallen Pine Logs, Fiber, Limestone, outer Pine perimeter)
+## - Yard harvestables placed cleanly via APK LocationSpacePartition (Quadtree) + prefab_meta collider bounds + LocationGrounding
 ## - Green edge exit border at +/-24.2m to 3D Global Map.
 
 signal request_exit_to_map()
@@ -28,6 +28,7 @@ var furniture_sys: BaseFurnitureSystem = null
 var chopper: ChopperController = null
 var bike_workbench: Node3D = null
 var nav_grid: NavGrid = null
+var space_partition: LocationSpacePartition = null
 var spawn_pos: Vector3 = Vector3(1.8, 0.0, 12.5)
 var _player: PlayerController = null
 var _exiting_to_map: bool = false
@@ -42,9 +43,15 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 
 	add_child(BunkerZone._make_wasteland_ground(64.0))
 
+	# Real APK Quadtree Space Partition over playable yard [-22..+22]m
+	space_partition = LocationSpacePartition.new()
+	space_partition.setup(Vector2(-22.0, -22.0), Vector2(44.0, 44.0), 6)
+
 	# 1. Ruined Lv.2 Wooden House + Ruined Lv.3 Concrete Garage (x in -4..+6, z in -8..0)
 	build_sys = BaseBuildSystem.new()
 	add_child(build_sys)
+	# Reserve Ruined House + Concrete Garage + front apron + Campfire in SpacePartition
+	space_partition.occupy_rect(Rect2(Vector2(-7.5, -10.5), Vector2(17.0, 15.5)))
 
 	# 2. Free-placement BaseFurnitureSystem (Campfire NW outside house, Small Box, Wood Bench & Radio inside back room)
 	furniture_sys = BaseFurnitureSystem.new()
@@ -77,9 +84,9 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 		request_shower.emit()
 	)
 
-	# 3. Authentic APK ruined house decor props: Sofa in (-2,-1) and Dining Table in (0,-2)
-	_spawn_static_decor("HomeSofa", "home_sofa", Vector3(-3.0, 0.16, -1.0), -90.0, Vector3(0.95, 0.95, 1.75))
-	_spawn_static_decor("HomeDiningTable", "home_dining_table", Vector3(1.0, 0.16, -3.0), 90.0, Vector3(1.45, 1.0, 1.35))
+	# 3. Authentic APK ruined house decor props using compiled APK Obstacle colliders
+	_spawn_static_decor("HomeSofa", "home_sofa", Vector3(-3.0, 0.16, -1.0), -90.0)
+	_spawn_static_decor("HomeDiningTable", "home_dining_table", Vector3(0.55, 0.16, -3.0), 90.0)
 
 	# 4. Concrete Garage: unbuilt Chopper Workbench (Builder_Collection_Bike Workbench) at Lv.1,
 	#    or real drivable ChopperController outside garage once assembled!
@@ -97,9 +104,10 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 				request_exit_to_map.emit()
 		)
 	else:
-		_spawn_bike_workbench(Vector3(4.0, 0.16, -4.0), -90.0)
+		_spawn_bike_workbench(Vector3(3.6, 0.16, -3.7), -90.0)
 
-	# 5. Authentic SW Corner Old Pickup Truck (Pickup_Car.prefab — 14m SW of house, zero overlap!)
+	# 5. Authentic SW Corner Old Pickup Truck (Pickup_Car.prefab — exact APK Obstacle + ResourceChecker clearance!)
+	var truck_pos := Vector3(-1.5, 0.0, 11.5)
 	var truck := LootContainer.new()
 	truck.setup("home_pickup_truck", AssetRegistry.tr_i2("lootbox_old_pickup", "Старый пикап"), "old_pickup_car", "pine_crate", 99, 0.45)
 	if not WorldState.bunker_container_states.has("99:home_pickup_truck"):
@@ -109,28 +117,38 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 			{"item_id": "bandage", "count": 3, "durability": 0},
 		]
 		truck.set_loot_items(starter_loot)
-	truck.position = Vector3(-1.5, 0.0, 11.5)
+	truck.position = truck_pos
 	truck.rotation_degrees.y = 0.0
 	var tsb := StaticBody3D.new()
 	tsb.collision_layer = 1
 	tsb.collision_mask = 0
-	var tcs := CollisionShape3D.new()
-	var tbs := BoxShape3D.new()
-	tbs.size = Vector3(2.4, 1.6, 5.0)
-	tcs.shape = tbs
-	tcs.position = Vector3(0.0, 0.8, 0.0)
+	var tcs := RigBuilder.build_prefab_obstacle("old_pickup_car")
+	if tcs == null:
+		tcs = CollisionShape3D.new()
+		var tbs := BoxShape3D.new()
+		tbs.size = Vector3(1.8, 3.0, 5.0)
+		tcs.shape = tbs
+		tcs.position = Vector3(-0.1, 1.0, 0.0)
 	tsb.add_child(tcs)
 	truck.add_child(tsb)
 	add_child(truck)
-	nav_grid.stamp_box(Vector3(-1.5, 0.0, 11.5), Vector3(2.8, 1.8, 5.4), Quaternion.IDENTITY, true)
+	ProceduralLocationGenerator.reserve_prefab_footprint(space_partition, nav_grid, "old_pickup_car", truck_pos, 0.0, true)
+	# Reserve player spawn & starter zombie clear area around Pickup Truck
+	space_partition.occupy_rect(Rect2(Vector2(-6.5, 7.0), Vector2(12.0, 11.0)))
 
 	# 6. Endgame stations ONLY when unlocked/progressed (never cluttering Lv.1 Home Base!)
 	if _has_dog_kennel_unlocked():
-		DogKennelSystem.spawn_home_kennel_prop(self, Vector3(14.5, 0.0, 10.0), -25.0, func() -> void: request_dog_kennel.emit())
+		var kp := Vector3(14.5, 0.0, 10.0)
+		DogKennelSystem.spawn_home_kennel_prop(self, kp, -25.0, func() -> void: request_dog_kennel.emit())
+		ProceduralLocationGenerator.reserve_prefab_footprint(space_partition, nav_grid, "dog_enclosure", kp, -25.0, true)
 	if _has_vehicle_unlocked("atv", 20):
-		EndgameVehiclesSystem.spawn_atv_prop(self, Vector3(-14.5, 0.0, -4.0), 25.0, func() -> void: request_atv.emit())
+		var ap := Vector3(-14.5, 0.0, -4.0)
+		EndgameVehiclesSystem.spawn_atv_prop(self, ap, 25.0, func() -> void: request_atv.emit())
+		ProceduralLocationGenerator.reserve_prefab_footprint(space_partition, nav_grid, "atv_full", ap, 25.0, true)
 	if _has_vehicle_unlocked("boat", 25):
-		EndgameVehiclesSystem.spawn_boat_prop(self, Vector3(15.0, 0.0, 16.0), -15.0, func() -> void: request_boat.emit())
+		var bp := Vector3(15.0, 0.0, 16.0)
+		EndgameVehiclesSystem.spawn_boat_prop(self, bp, -15.0, func() -> void: request_boat.emit())
+		ProceduralLocationGenerator.reserve_prefab_footprint(space_partition, nav_grid, "boat_full", bp, -15.0, true)
 
 	# 7. Authentic Lv.1 starter zombies:
 	#    (a) Roaming Zombie cleanly outside front bumper of Old Pickup Truck (05_home_base.png)
@@ -164,26 +182,23 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 		var intro_txt := AssetRegistry.tr_i2("tutor_first_phrase", "А-а, как же болит голова... Где я? Что происходит?")
 		EventBus.speech_bubble_requested.emit(intro_txt, 6.0)
 
-	# 8. Authentic APK placed yard harvestables (25_after_berries.png, 33_back_home.png, 41_inspect_house.png)
+	# 8. Authentic APK yard harvestables near house/garage (25_after_berries.png, 33_back_home.png, 41_inspect_house.png)
 	_spawn_harvestable("berry", Vector3(5.2, 0.0, 1.1), 0.4, vfx)
-	_spawn_harvestable("wood", Vector3(-3.8, 0.0, 1.0), 0.7, vfx)
+	_spawn_harvestable("wood", Vector3(-2.6, 0.0, 2.6), 0.7, vfx)
 	_spawn_harvestable("wood", Vector3(-1.2, 0.0, 1.8), 2.1, vfx)
+	_spawn_harvestable("stone", Vector3(2.4, 0.0, 2.2), 1.3, vfx)
 	_spawn_harvestable("fiber", Vector3(-1.0, 0.0, -0.8), 0.2, vfx)
 
-	# 9. Outer perimeter pine trees, limestone, berries & fiber strictly outside house/garage & pickup clearance
+	# 9. Outer perimeter harvestables strictly placed by APK LocationSpacePartition (zero overlaps, zero floating!)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 202612
-	var placed := 0
-	var attempts := 0
-	while placed < 24 and attempts < 140:
-		attempts += 1
-		var pt := Vector3(rng.randf_range(-21.5, 21.5), 0.0, rng.randf_range(-21.5, 21.5))
-		if _is_in_clear_zone(pt, 1.5):
-			continue
-		var rv := rng.randf()
-		var kind := "tree" if rv < 0.50 else ("rock" if rv < 0.68 else ("berry" if rv < 0.80 else ("fiber" if rv < 0.92 else "wood")))
-		_spawn_harvestable(kind, pt, rng.randf() * TAU, vfx)
-		placed += 1
+	var pine_variants: Array[String] = ["pine_tree"]
+	ProceduralLocationGenerator.spawn_resource_batch(self, space_partition, nav_grid, "tree", 12, rng, vfx, 0, pine_variants, 1.2)
+	ProceduralLocationGenerator.spawn_resource_batch(self, space_partition, nav_grid, "rock", 4, rng, vfx, 0, [], 1.0)
+	ProceduralLocationGenerator.spawn_resource_batch(self, space_partition, nav_grid, "berry", 3, rng, vfx, 0, [], 0.8)
+	ProceduralLocationGenerator.spawn_resource_batch(self, space_partition, nav_grid, "fiber", 3, rng, vfx, 0, [], 0.8)
+	ProceduralLocationGenerator.spawn_resource_batch(self, space_partition, nav_grid, "wood", 2, rng, vfx, 0, [], 0.8)
+	ProceduralLocationGenerator.spawn_resource_batch(self, space_partition, nav_grid, "stone", 2, rng, vfx, 0, [], 0.8)
 
 	for _g in range(42):
 		var pt := Vector3(rng.randf_range(-21.0, 21.0), 0.0, rng.randf_range(-21.0, 21.0))
@@ -197,15 +212,17 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 	return spawn_pos
 
 
-func _spawn_harvestable(kind: String, pos: Vector3, yaw_rad: float, vfx: VfxPool) -> void:
+func _spawn_harvestable(kind: String, pos: Vector3, yaw_rad: float, vfx: VfxPool, pref_override: String = "") -> void:
 	var hn := HarvestableNode.new()
-	hn.setup(kind, vfx)
+	hn.setup(kind, vfx, pref_override)
 	hn.position = pos
 	hn.rotation.y = yaw_rad
+	LocationGrounding.ground_prefab_node(hn, hn.prefab_id, pos.y)
 	add_child(hn)
+	ProceduralLocationGenerator.reserve_prefab_footprint(space_partition, nav_grid, hn.prefab_id, pos, rad_to_deg(yaw_rad), false)
 
 
-func _spawn_static_decor(node_name: String, prefab_id: String, pos: Vector3, rot_y_deg: float, col_size: Vector3) -> void:
+func _spawn_static_decor(node_name: String, prefab_id: String, pos: Vector3, rot_y_deg: float) -> void:
 	var root := Node3D.new()
 	root.name = node_name
 	root.position = pos
@@ -215,12 +232,9 @@ func _spawn_static_decor(node_name: String, prefab_id: String, pos: Vector3, rot
 	var sb := StaticBody3D.new()
 	sb.collision_layer = 1
 	sb.collision_mask = 0
-	var cs := CollisionShape3D.new()
-	var bs := BoxShape3D.new()
-	bs.size = col_size
-	cs.shape = bs
-	cs.position = Vector3(0.0, col_size.y * 0.5, 0.0)
-	sb.add_child(cs)
+	var cs := RigBuilder.build_prefab_obstacle(prefab_id)
+	if cs != null:
+		sb.add_child(cs)
 	root.add_child(sb)
 	add_child(root)
 
@@ -236,11 +250,13 @@ func _spawn_bike_workbench(pos: Vector3, rot_y_deg: float) -> void:
 	var sb := StaticBody3D.new()
 	sb.collision_layer = 1
 	sb.collision_mask = 0
-	var cs := CollisionShape3D.new()
-	var bs := BoxShape3D.new()
-	bs.size = Vector3(2.8, 1.3, 2.2)
-	cs.shape = bs
-	cs.position = Vector3(0.0, 0.65, 0.0)
+	var cs := RigBuilder.build_prefab_obstacle("home_bike_workbench")
+	if cs == null:
+		cs = CollisionShape3D.new()
+		var bs := BoxShape3D.new()
+		bs.size = Vector3(2.0, 3.0, 2.0)
+		cs.shape = bs
+		cs.position = Vector3(0.0, 1.0, 0.0)
 	sb.add_child(cs)
 	bike_workbench.add_child(sb)
 
@@ -261,16 +277,6 @@ func _is_inside_structures(pt: Vector3) -> bool:
 	if pt.x >= -4.8 and pt.x <= 6.8 and pt.z >= -8.8 and pt.z <= 0.8:
 		return true
 	if pt.x >= -3.8 and pt.x <= 0.8 and pt.z >= 8.3 and pt.z <= 14.7:
-		return true
-	return false
-
-
-func _is_in_clear_zone(pt: Vector3, pad: float = 0.0) -> bool:
-	# Keep Ruined House + Concrete Garage + front apron + Campfire clear
-	if pt.x >= (-7.5 - pad) and pt.x <= (9.5 + pad) and pt.z >= (-10.5 - pad) and pt.z <= (5.5 + pad):
-		return true
-	# Keep SW Old Pickup Truck + Lv.1 spawn + starter zombie clear
-	if pt.x >= (-6.5 - pad) and pt.x <= (5.5 + pad) and pt.z >= (7.0 - pad) and pt.z <= (18.0 + pad):
 		return true
 	return false
 

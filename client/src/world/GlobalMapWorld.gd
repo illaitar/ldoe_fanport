@@ -6,34 +6,38 @@ extends Node3D
 
 signal location_clicked(loc_id: String)
 
-# Exact APK GlobalMap landmark world coords extracted from 9ba2da4d4982cfee5765fa7d36cddb22.bundle
+# Exact APK GlobalMap.unity + Kefir global_maps['0'].map_points world coords (Godot x = -Unity.x, z = +Unity.z)
 const CANON_LOCATIONS_POS := {
 	"home_base": Vector3(0.0, 0.0, 0.0),
+	"settlement": Vector3(-2.46, 0.0, 2.68),
 	"pine_grove": Vector3(-8.63, 0.0, 0.32),
-	"pine_forest": Vector3(-15.59, 0.0, 6.62),
-	"pine_wood": Vector3(-12.98, 0.0, 13.46),
-	"limestone_ridge": Vector3(8.09, 0.0, -3.00),
-	"limestone_cliffs": Vector3(4.04, 0.0, 3.95),
+	"pine_forest": Vector3(-9.67, 0.0, 10.09),
+	"pine_wood": Vector3(-4.17, 0.0, 15.70),
+	"limestone_ridge": Vector3(7.85, 0.0, -4.40),
+	"limestone_spires": Vector3(13.93, 0.0, 2.14),
+	"limestone_cliffs": Vector3(20.80, 0.0, -2.31),
 	"bunker_alfa": Vector3(-19.65, 0.0, -1.95),
+	"bunker_bravo": Vector3(16.54, 0.0, -14.65),
 	"motel": Vector3(7.66, 0.0, 13.48),
-	"police_station": Vector3(6.29, 0.0, 1.18),
+	"police_station": Vector3(-33.20, 0.0, 2.60),
 	"gas_station": Vector3(-11.68, 0.0, 14.73),
-	"floppy_forest": Vector3(-18.2, 0.0, 10.5),
-	"farm": Vector3(-5.5, 0.0, 12.2),
-	"airdrop": Vector3(8.5, 0.0, -7.2),
-	"trader": Vector3(-9.2, 0.0, -5.8),
-	"bunker_bravo": Vector3(14.5, 0.0, 10.5),
-	"port": Vector3(14.2, 0.0, 19.6),
-	"watchtower_north": Vector3(-11.5, 0.0, -14.8),
-	"watchtower_east": Vector3(15.8, 0.0, -4.5),
-	"oak_woods": Vector3(10.86, 0.0, 23.88),
-	"winter_pine_forest": Vector3(-14.0, 0.0, -24.5),
-	"swamp_mire": Vector3(24.0, 0.0, -8.5),
-	"swamp_marsh": Vector3(-24.5, 0.0, -4.0),
-	"ash_grove": Vector3(-28.0, 0.0, 3.5),
-	"sand_quarry": Vector3(20.5, 0.0, 24.5),
-	"dead_island": Vector3(26.5, 0.0, 22.0),
-	"raid_base": Vector3(3.8, 0.0, -10.5),
+	"floppy_forest": Vector3(-18.20, 0.0, 10.50),
+	"farm": Vector3(14.53, 0.0, 14.77),
+	"airdrop": Vector3(4.80, 0.0, -9.80),
+	"trader": Vector3(-11.50, 0.0, -7.80),
+	"port": Vector3(-1.34, 0.0, 21.30),
+	"sewers": Vector3(-1.34, 0.0, 21.30),
+	"genesis_lab": Vector3(-1.34, 0.0, 21.30),
+	"watchtower_north": Vector3(17.11, 0.0, 23.43),
+	"watchtower_east": Vector3(-27.50, 0.0, -3.00),
+	"oak_woods": Vector3(26.00, 0.0, 20.90),
+	"winter_pine_forest": Vector3(19.02, 0.0, 35.57),
+	"swamp_mire": Vector3(32.69, 0.0, 3.87),
+	"swamp_marsh": Vector3(31.70, 0.0, 11.05),
+	"ash_grove": Vector3(30.00, 0.0, 36.50),
+	"sand_quarry": Vector3(8.77, 0.0, 34.03),
+	"dead_island": Vector3(-6.25, 0.0, 30.61),
+	"raid_base": Vector3(-20.42, 0.0, 5.85),
 }
 
 var locations_pos: Dictionary = {} # loc_id -> Vector3
@@ -42,7 +46,8 @@ var _player_pin: Node3D = null
 var _pin_bike: Node3D = null
 var _pin_anim: AnimationPlayer = null
 var _pin_clip: String = ""
-var _route_mesh: MeshInstance3D = null
+var _route_root: Node3D = null
+var _route_mat: StandardMaterial3D = null
 var _selected_loc: String = ""
 var _cam_target: Vector3 = Vector3.ZERO
 var _dragging: bool = false
@@ -83,24 +88,25 @@ func _build_map_geometry() -> void:
 			continue
 		var ri := ri_v as Dictionary
 		var nm := str(ri.get("name", "")).to_lower()
-		# Only skip invisible fog-of-war blocker masks / empty zone trigger domes
-		if "fogofwar" in nm or "outlineblocker" in nm or nm == "zone" or "cylinder" in nm:
+		# Skip Unity fog-of-war blocker masks, sketch-paper outline overlays (LDoE/GlobalMap/ObjectOutline), and zone domes
+		if "fogofwar" in nm or "outlineblocker" in nm or nm == "zone" or "cylinder" in nm or nm.ends_with("_lines") or nm.ends_with("_line") or nm.ends_with("_overlay") or nm.ends_with("_outline"):
 			continue
 		var mats: Array = ri.get("mats", []) as Array
 		if not mats.is_empty():
 			var ms := AssetRegistry.get_material_spec(str(mats[0]))
 			var shn := AssetRegistry.get_shader_name(str(ms.get("shader", "")))
-			if shn in ["LDoE/GlobalMap/FogOfWarZone", "LDoE/GlobalMap/Zone", "LDoE/FogEffect"]:
+			if shn in ["LDoE/GlobalMap/FogOfWarZone", "LDoE/GlobalMap/Zone", "LDoE/GlobalMap/ObjectOutline", "LDoE/FogEffect"]:
 				continue
 		SceneAssembler.build_render_item(ri, geo, false)
 
-	_route_mesh = MeshInstance3D.new()
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_color = Color(0.95, 0.84, 0.25, 0.92)
-	_route_mesh.material_override = mat
-	_route_mesh.visible = false
-	add_child(_route_mesh)
+	_route_root = Node3D.new()
+	_route_root.name = "RouteTrail"
+	_route_root.visible = false
+	add_child(_route_root)
+	_route_mat = StandardMaterial3D.new()
+	_route_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_route_mat.albedo_color = Color(0.98, 0.88, 0.34, 0.95)
+	_route_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 
 
 func _build_camera_and_lighting() -> void:
@@ -108,10 +114,10 @@ func _build_camera_and_lighting() -> void:
 	map_camera = Camera3D.new()
 	map_camera.name = "GlobalMapCamera"
 	map_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	map_camera.projection = Camera3D.PROJECTION_PERSPECTIVE
-	map_camera.fov = 35.0
-	map_camera.near = 2.0
-	map_camera.far = 220.0
+	map_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	map_camera.size = 16.5
+	map_camera.near = 0.5
+	map_camera.far = 160.0
 	map_camera.current = true
 	add_child(map_camera)
 
@@ -151,7 +157,7 @@ func _build_player_pin() -> void:
 	var rig := RigBuilder.build_rig("survivor", false, false, false)
 	if not rig.is_empty():
 		var rr := rig["root"] as Node3D
-		rr.scale = Vector3(1.15, 1.15, 1.15)
+		rr.scale = Vector3(0.55, 0.55, 0.55)
 		_player_pin.add_child(rr)
 		_pin_anim = rig.get("anim_player", null) as AnimationPlayer
 		_play_pin_anim("idle", 1.0)
@@ -161,7 +167,7 @@ func _build_player_pin() -> void:
 	if bm != null:
 		var bmi := MeshInstance3D.new()
 		bmi.mesh = bm
-		bmi.scale = Vector3(0.75, 0.75, 0.75)
+		bmi.scale = Vector3(0.52, 0.52, 0.52)
 		var bmat := MaterialFactory.make_prop_material("khaki")
 		for si in range(bm.get_surface_count()):
 			bmi.set_surface_override_material(si, bmat)
@@ -185,9 +191,12 @@ func _play_pin_anim(clip: String, spd: float = 1.0) -> void:
 	_pin_anim.speed_scale = spd
 
 
-func focus_on_location(loc_id: String, snap: bool = false) -> void:
+func focus_on_location(loc_id: String, snap: bool = false, dialog_open: bool = false) -> void:
 	var p := get_location_pos(loc_id)
-	_cam_target = Vector3(p.x, 0.0, p.z)
+	# When GoToDialogNew right panel covers 36% of viewport, shift camera slightly right (-X in +Z view)
+	# so the target location centers cleanly in the left 64% visible map pane above action buttons!
+	var x_off := -4.2 if dialog_open else 0.0
+	_cam_target = Vector3(p.x + x_off, 0.0, p.z)
 	if snap:
 		_update_camera_transform()
 
@@ -204,22 +213,49 @@ func get_distance_between(from_loc: String, to_loc: String) -> float:
 
 func set_route_preview(from_loc: String, to_loc: String) -> void:
 	_selected_loc = to_loc
-	if from_loc == to_loc or to_loc.is_empty():
-		_route_mesh.visible = false
+	if _route_root == null:
 		return
-	var a := get_location_pos(from_loc) + Vector3(0.0, 0.35, 0.0)
-	var b := get_location_pos(to_loc) + Vector3(0.0, 0.35, 0.0)
+	for ch in _route_root.get_children():
+		ch.queue_free()
+	if from_loc == to_loc or to_loc.is_empty():
+		_route_root.visible = false
+		return
+	var start_base := _player_pin.position if (_player_pin != null and from_loc == WorldState.last_playable_location_id and not WorldState.travel_active) else get_location_pos(from_loc)
+	var a := Vector3(start_base.x, 0.22, start_base.z)
+	var b := get_location_pos(to_loc) + Vector3(0.0, 0.22, 0.0)
 	var diff := b - a
 	var dist := diff.length()
-	if dist < 0.2:
-		_route_mesh.visible = false
+	if dist < 0.4:
+		_route_root.visible = false
 		return
-	var bm := BoxMesh.new()
-	bm.size = Vector3(0.28, 0.08, dist)
-	_route_mesh.mesh = bm
-	_route_mesh.position = (a + b) * 0.5
-	_route_mesh.look_at(b, Vector3.UP)
-	_route_mesh.visible = true
+	var dir := diff / dist
+	var step := 0.82
+	var dash_len := 0.42
+	var n_dashes := maxi(2, int(floor((dist - 1.0) / step)))
+	var dash_mesh := BoxMesh.new()
+	dash_mesh.size = Vector3(0.14, 0.04, dash_len)
+	var out_mesh := BoxMesh.new()
+	out_mesh.size = Vector3(0.22, 0.025, dash_len + 0.08)
+	var out_mat := StandardMaterial3D.new()
+	out_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	out_mat.albedo_color = Color(0.06, 0.08, 0.06, 0.72)
+	out_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	for i in range(n_dashes):
+		var d := 0.65 + float(i) * step
+		if d > dist - 0.55:
+			break
+		var p_seg := a + dir * d
+		var sh := MeshInstance3D.new()
+		sh.mesh = out_mesh
+		sh.material_override = out_mat
+		_route_root.add_child(sh)
+		sh.look_at_from_position(p_seg - Vector3(0.0, 0.02, 0.0), b, Vector3.UP)
+		var seg := MeshInstance3D.new()
+		seg.mesh = dash_mesh
+		seg.material_override = _route_mat
+		_route_root.add_child(seg)
+		seg.look_at_from_position(p_seg, b, Vector3.UP)
+	_route_root.visible = true
 
 
 func _process(delta: float) -> void:
@@ -244,7 +280,8 @@ func _process(delta: float) -> void:
 	else:
 		if _pin_bike != null:
 			_pin_bike.visible = false
-		_player_pin.position = get_location_pos(WorldState.last_playable_location_id) + Vector3(0.0, 0.15, 0.0)
+		_player_pin.position = get_location_pos(WorldState.last_playable_location_id) + Vector3(0.75, 0.06, -1.65)
+		_player_pin.rotation.y = PI
 		_play_pin_anim("idle", 1.0)
 	_update_camera_transform()
 
@@ -252,10 +289,10 @@ func _process(delta: float) -> void:
 func _update_camera_transform() -> void:
 	if map_camera == null:
 		return
-	# Exact GlobalMap.unity SceneCamera: pitch=-55 deg, dist=22.23m (elevated slightly to 26m for wide view)
-	var dist := 26.0
+	# Orthogonal GlobalMap camera (+55 deg X pitch -> 100% vertical upright pines & landmarks across entire map!)
+	var dist := 42.0
 	var pitch_rad := deg_to_rad(55.0)
-	var offset := Vector3(0.0, sin(pitch_rad) * dist, cos(pitch_rad) * dist)
+	var offset := Vector3(0.0, sin(pitch_rad) * dist, -cos(pitch_rad) * dist)
 	map_camera.position = _cam_target + offset
 	map_camera.look_at(_cam_target, Vector3.UP)
 
@@ -279,8 +316,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and _dragging:
 		var mm := event as InputEventMouseMotion
 		_drag_dist += mm.relative.length()
-		_cam_target.x = clampf(_cam_target.x - mm.relative.x * 0.065, -55.0, 55.0)
-		_cam_target.z = clampf(_cam_target.z - mm.relative.y * 0.065, -55.0, 55.0)
+		_cam_target.x = clampf(_cam_target.x + mm.relative.x * 0.065, -55.0, 55.0)
+		_cam_target.z = clampf(_cam_target.z + mm.relative.y * 0.065, -55.0, 55.0)
 
 
 func _try_pick_3d_location(screen_pos: Vector2) -> void:

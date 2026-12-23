@@ -38,6 +38,9 @@ func _run() -> void:
 	await _snap("00_authentic_lv1_start.png")
 
 	# 0a. Authentic 1-to-1 Lv.1 Ruined Starter House (same angle as 41_inspect_house.png!)
+	if main.hud != null and main.hud._speech_panel != null:
+		main.hud._speech_panel.visible = false
+		main.hud._speech_timer = 0.0
 	p.global_position = Vector3(-1.1, 0.0, 0.6)
 	p.rotation_degrees.y = 180.0
 	zm.iso_cam.snap_to_target()
@@ -86,17 +89,39 @@ func _run() -> void:
 	print("RADIO_COLLIDER_TEST: player_z=%.2f (radio_center_z=-7.00, blocked=%s)" % [p.global_position.z, str(p.global_position.z > -6.65)])
 	print("TARGET_RING_TEST: visible=%s y=%.2f nearest=%s" % [str(zm.target_ring.visible), zm.target_ring.global_position.y, str(p.nearest_interactable.display_name if p.nearest_interactable != null else "NONE")])
 	p.global_position = Vector3(5.0, 0.0, 4.2)
+	p.health.reset(100)
+	p.current_enemy_target = null
+	EventBus.attack_target_changed.emit(null)
+	if main.hud != null:
+		main.hud._dmg_vignette_alpha = 0.0
+		if main.hud._dmg_vignette != null:
+			main.hud._dmg_vignette.color.a = 0.0
 	zm.iso_cam.snap_to_target()
 	await get_tree().physics_frame
 	await _snap("01_home_base_fixed.png")
 
-	# 2. 1-to-1 APK DeathDialog (clean, zero overlapping buttons, zero raw I2 keys!)
+	# 2. 1-to-1 APK DeathDialog (clean, zero HUD/speech bleed, survivor lying dead!)
 	WorldState.last_death_had_corpse = true
 	WorldState.last_death_loc_name = "Бункер «Альфа»"
+	p.health.hp = 0
+	p.state = PlayerController.State.DEAD
+	if zm.target_ring != null:
+		zm.target_ring.hide_ring()
+	if p.anim_player != null and p.anim_player.has_animation("death"):
+		p.anim_player.play("death")
+		p.anim_player.advance(1.5)
 	main.util_views.show_death()
 	await _snap("02_death_dialog_1to1.png")
 	main.util_views._death_root.visible = false
 	InputHub.set_gameplay_blocked(false)
+	p.health.reset(100)
+	p.state = PlayerController.State.IDLE
+	if p.anim_player != null and p.anim_player.has_animation("rifle_idle"):
+		p.anim_player.play("rifle_idle")
+		p.anim_player.advance(0.1)
+	elif p.anim_player != null and p.anim_player.has_animation("idle"):
+		p.anim_player.play("idle")
+		p.anim_player.advance(0.1)
 
 	# 3. 1-to-1 APK ConversionPanel (Campfire / Smeltery with fuel + material cells!)
 	WorldState.home_workbenches["campfire"] = {
@@ -141,17 +166,20 @@ func _run() -> void:
 	await _snap("07_craft_tabs_fixed.png")
 	main.craft_view.close_dialog()
 
-	# 8. Bunker Alfa Floor 3 Gas Valve (orange LightEffectAdd blob 100% GONE!)
+	# 8. Bunker Alfa Floor 3 Gas Valve (murky translucent BunkerWater + standing survivor cleanly on catwalk!)
 	zm.load_location("bunker_alfa", 3)
 	for _i in range(6):
 		await get_tree().physics_frame
-	# Find the gas valve / gas room node in Bunker Alfa Floor 3
-	var gas_pos := Vector3(-11.0, 0.0, 48.0)
-	for ic_n in get_tree().get_nodes_in_group("interactables"):
-		if ic_n is InteractableComp and "gas" in (ic_n as InteractableComp).interact_id.to_lower():
-			gas_pos = (ic_n as InteractableComp).global_position + Vector3(1.5, 0.0, 1.5)
-			break
-	p.global_position = Vector3(gas_pos.x, 0.0, gas_pos.z)
+	p.health.reset(100)
+	if main.hud != null:
+		main.hud._dmg_vignette_alpha = 0.0
+		if main.hud._dmg_vignette != null:
+			main.hud._dmg_vignette.color.a = 0.0
+	p.global_position = Vector3(-34.6, 0.0, 10.6)
+	p.rotation_degrees.y = -90.0
+	if p.anim_player != null and p.anim_player.has_animation("rifle_idle"):
+		p.anim_player.play("rifle_idle")
+		p.anim_player.advance(0.05)
 	zm.iso_cam.snap_to_target()
 	await _snap("08_bunker_f3_gas_fixed.png")
 
@@ -167,13 +195,18 @@ func _run() -> void:
 			if chest_cnt == 1:
 				first_chest_pos = (ic_n as InteractableComp).global_position
 	print("BUNKER_F2_CONTAINERS:", chest_cnt)
-	p.global_position = Vector3(first_chest_pos.x + 1.0, 0.0, first_chest_pos.z + 1.0)
+	# Stand cleanly on open bathroom tile directly in front of washing machine drum (never inside toilet partition!)
+	p.global_position = Vector3(first_chest_pos.x + 1.15, 0.0, first_chest_pos.z - 0.35)
+	p.rotation_degrees.y = -72.0
+	if p.anim_player != null and p.anim_player.has_animation("rifle_idle"):
+		p.anim_player.play("rifle_idle")
+		p.anim_player.advance(0.05)
 	zm.iso_cam.snap_to_target()
 	EventBus.search_progress_changed.emit(true, 0.62, p.global_position)
 	await _snap("09_bunker_f2_search_bar.png")
 	EventBus.search_progress_changed.emit(false, 0.0, Vector3.ZERO)
 
-	# 10. Pine Grove: Mushrooms + Shotgun 5-pellet cone blast + Gradient_TwoWays amber toast (ZERO border!)
+	# 10. Pine Grove: Mushrooms + Shotgun 5-pellet cone blast aligned with barrel + Gradient_TwoWays amber toast!
 	zm.load_location("pine_grove", 0)
 	for _i in range(6):
 		await get_tree().physics_frame
@@ -186,10 +219,17 @@ func _run() -> void:
 			break
 	p.rotation_degrees.y = -45.0
 	zm.iso_cam.snap_to_target()
-	var muz: Vector3 = p.global_position + Vector3(0.0, 1.15, 0.0)
-	zm.vfx_pool.spawn_shotgun_blast(muz, Vector3(-1.0, 0.0, -1.0).normalized(), 6.0)
 	EventBus.toast_requested.emit("Найден гриб! Дробовик готов к бою.")
-	await _snap("10_pine_mushrooms_shotgun.png")
+	for _i in range(3):
+		await get_tree().process_frame
+	var shot_fwd: Vector3 = p.global_transform.basis.z.normalized()
+	var muz: Vector3 = p.global_position + shot_fwd * 0.72 + Vector3(0.0, 1.32, 0.0)
+	zm.vfx_pool.spawn_shotgun_blast(muz, shot_fwd, 5.5)
+	await get_tree().process_frame
+	var img_shot := get_viewport().get_texture().get_image()
+	if img_shot != null and not img_shot.is_empty():
+		img_shot.save_png(_out_abs.path_join("10_pine_mushrooms_shotgun.png"))
+		print("SAVED 10_pine_mushrooms_shotgun.png")
 
 	# 11. Wave-2 Bunker Bravo Floor 2 (APK 3D scene + Radiation HUD)
 	zm.load_location("bunker_bravo", 2)
@@ -205,10 +245,38 @@ func _run() -> void:
 	zm.iso_cam.snap_to_target()
 	await _snap("12_genesis_lab.png")
 
+	WorldState.last_playable_location_id = "home_base"
 	zm.load_location("global_map", 0)
 	for _i in range(8):
 		await get_tree().physics_frame
 	await _snap("14_global_map_1to1.png")
+
+	# 14b. Global Map GoToDialogNew ("ВОЙТИ" at current location)
+	main.map_view.open_location_dialog("home_base")
+	for _i in range(4):
+		await get_tree().physics_frame
+	await _snap("14b_global_map_goto_enter.png")
+
+	# 14c. Global Map GoToDialogNew ("ЕХАТЬ / БЕЖАТЬ / ИДТИ" to Pine Grove)
+	main.map_view.open_location_dialog("pine_grove")
+	for _i in range(4):
+		await get_tree().physics_frame
+	await _snap("14c_global_map_goto_travel.png")
+
+	# Verify Enter button ACTUALLY triggers enter_location -> loads Home Base!
+	main.map_view.open_location_dialog("home_base")
+	for _i in range(2):
+		await get_tree().physics_frame
+	var enter_btn := UnityUiBuilder.get_button(main.map_view._goto_btn_enter)
+	if enter_btn == null and main.map_view._goto_btn_enter != null:
+		enter_btn = main.map_view._goto_btn_enter.get_node_or_null("_ClickCatcher") as BaseButton
+	var enter_ok := false
+	if enter_btn != null and main.map_view._goto_btn_enter.is_visible_in_tree():
+		enter_btn.emit_signal("pressed")
+		for _i in range(6):
+			await get_tree().physics_frame
+		enter_ok = (WorldState.current_location_id == "home_base")
+	print("GLOBAL_MAP_ENTER_TEST: btn_exists=%s entered_home=%s cur_loc=%s" % [str(enter_btn != null), str(enter_ok), WorldState.current_location_id])
 
 	print("FINAL_VISUAL_AUDIT_DONE:", _out_abs)
 	get_tree().quit(0)

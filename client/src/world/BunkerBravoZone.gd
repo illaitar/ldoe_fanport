@@ -15,9 +15,9 @@ signal boss_phase_changed(boss_id: String, phase_name: String, hp: int, max_hp: 
 const FLOOR_SCENES := {
 	0: "bravo_surface",
 	1: "bravo_lobby",
-	2: "bravo_floor2",
-	3: "bravo_floor3",
-	4: "bravo_floor4",
+	2: "bravo_floor4", # APK Bunker_Bravo_Level_2 carries "FLOOR 02" signage
+	3: "bravo_floor3", # APK Bunker_Bravo_Level_1 carries "FLOOR 03" signage
+	4: "bravo_floor2", # APK Bunker_Bravo_Level_0 carries "FLOOR 04" signage
 }
 
 const FLOOR_TITLES := {
@@ -1153,7 +1153,7 @@ func build_floor(p_floor: int, player: PlayerController, vfx: VfxPool, p_nav: Na
 		0.5
 	)
 
-	if floor_idx == 0 or not bool(_spec.get("has_builtin_ground", true)):
+	if floor_idx == 0:
 		var gnd := BunkerZone._make_wasteland_ground(64.0)
 		gnd.position.y = float(_spec.get("ground_y", -0.05))
 		add_child(gnd)
@@ -1173,6 +1173,9 @@ func build_floor(p_floor: int, player: PlayerController, vfx: VfxPool, p_nav: Na
 
 	var sp_a: Array = _spec.get("spawn", [0.0, 0.0, 0.0]) as Array
 	spawn_pos = Vector3(float(sp_a[0]), 0.0, float(sp_a[2])) if sp_a.size() >= 3 else Vector3.ZERO
+	if floor_idx == 2 and str(_spec.get("scene_id", "")) == "bravo_floor4":
+		# Center survivor squarely on the wide-open Floor 02 lobby floor tiles clear of corner wall & shelf!
+		spawn_pos = Vector3(-15.5, 0.0, -14.0)
 
 	_setup_doors(assembled.get("doors", []) as Array)
 	_setup_elevators()
@@ -1435,6 +1438,8 @@ func _setup_elevators() -> void:
 		var kind := str(el.get("kind", "cargo"))
 		var tp: Array = el.get("target_pos", el.get("pos", [0.0, 0.0, 0.0])) as Array
 		var pos := Vector3(float(tp[0]), 0.0, float(tp[2]))
+		if floor_idx == 2 and str(_spec.get("scene_id", "")) == "bravo_floor4":
+			pos = spawn_pos
 
 		var ic := InteractableComp.new()
 		ic.interact_id = "bravo_elev_%d_%s" % [floor_idx, kind]
@@ -1446,7 +1451,7 @@ func _setup_elevators() -> void:
 		else:
 			ic.display_name = "Лифт Бункера «Браво» (Этажи 2–4)"
 		ic.radius = 2.8
-		ic.ring_radius = 1.15
+		ic.ring_radius = 0.72 if floor_idx >= 2 else 1.15
 		ic.position = pos
 		ic.add_to_group("interactables")
 		add_child(ic)
@@ -1515,22 +1520,29 @@ func _setup_hazards() -> void:
 		var kind := str(hz.get("kind", "rad_puddle"))
 
 		var vis := MeshInstance3D.new()
-		var cm := CylinderMesh.new()
-		cm.top_radius = rad
-		cm.bottom_radius = rad
-		cm.height = 0.06
-		vis.mesh = cm
-		var mat := StandardMaterial3D.new()
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		var pm := PlaneMesh.new()
+		pm.size = Vector2(rad * 2.0, rad * 2.0)
+		vis.mesh = pm
+		var sh := Shader.new()
+		sh.code = """shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never;
+uniform vec4 tint : source_color = vec4(0.38, 0.78, 0.22, 0.32);
+void fragment() {
+	float d = length(UV - vec2(0.5));
+	float fade = smoothstep(0.49, 0.10, d);
+	ALBEDO = tint.rgb;
+	ALPHA = fade * fade * tint.a;
+}"""
+		var smat := ShaderMaterial.new()
+		smat.shader = sh
 		match kind:
 			"vent_spores":
-				mat.albedo_color = Color(0.45, 0.88, 0.22, 0.30)
+				smat.set_shader_parameter("tint", Color(0.32, 0.72, 0.22, 0.34))
 			"rad_water":
-				mat.albedo_color = Color(0.18, 0.72, 0.78, 0.36)
+				smat.set_shader_parameter("tint", Color(0.18, 0.64, 0.72, 0.38))
 			_:
-				mat.albedo_color = Color(0.62, 0.92, 0.14, 0.40)
-		vis.material_override = mat
+				smat.set_shader_parameter("tint", Color(0.50, 0.82, 0.18, 0.38))
+		vis.material_override = smat
 		vis.position = hpos + Vector3(0.0, 0.04, 0.0)
 		add_child(vis)
 

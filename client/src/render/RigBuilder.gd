@@ -173,7 +173,7 @@ static func build_prefab(prefab_id: String, cast_shadows: bool = true) -> Node3D
 		var mi := MeshInstance3D.new()
 		mi.name = str(pt.get("name", "part"))
 		mi.mesh = mesh
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED if cast_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var mats: Array = pt.get("mats", [])
 		if not mats.is_empty():
 			for s_i in range(mesh.get_surface_count()):
@@ -214,8 +214,38 @@ static func build_prefab(prefab_id: String, cast_shadows: bool = true) -> Node3D
 			mi.name = "Lid"
 			pvec = Vector3(0.0, 0.49, -0.33)
 		mi.transform = Transform3D(Basis(q).scaled(Vector3(float(sa[0]), float(sa[1]), float(sa[2]))), pvec)
+		mi.set_meta("prefab_role", str(pt.get("role", "mesh")))
 		root.add_child(mi)
 	return root
+
+
+static func build_prefab_obstacle(prefab_id: String) -> CollisionShape3D:
+	var meta := AssetRegistry.get_prefab_meta(prefab_id)
+	var obs_v: Variant = meta.get("obstacle", null)
+	if not (obs_v is Dictionary):
+		return null
+	var obs := obs_v as Dictionary
+	var otype := str(obs.get("type", ""))
+	var ca: Array = obs.get("center", [0.0, 0.0, 0.0])
+	var cs := CollisionShape3D.new()
+	cs.position = Vector3(float(ca[0]), float(ca[1]), float(ca[2]))
+	if otype == "box":
+		var sa: Array = obs.get("size", [1.0, 2.0, 1.0])
+		var bs := BoxShape3D.new()
+		bs.size = Vector3(float(sa[0]), float(sa[1]), float(sa[2]))
+		cs.shape = bs
+	elif otype == "capsule":
+		var cyl := CylinderShape3D.new()
+		cyl.radius = maxf(0.15, float(obs.get("radius", 0.35)))
+		cyl.height = maxf(0.5, float(obs.get("height", 2.5)))
+		cs.shape = cyl
+	elif otype == "sphere":
+		var sp := SphereShape3D.new()
+		sp.radius = maxf(0.15, float(obs.get("radius", 0.4)))
+		cs.shape = sp
+	else:
+		return null
+	return cs
 
 
 static func apply_survivor_outfit(parts: Dictionary, equip: Dictionary) -> void:
@@ -246,10 +276,10 @@ static func apply_survivor_outfit(parts: Dictionary, equip: Dictionary) -> void:
 		(parts["ManSwat_Torso"] as Node3D).visible = true
 	elif body_id.begins_with("tactical_") and parts.has("ManTactical_Torso"):
 		(parts["ManTactical_Torso"] as Node3D).visible = true
-	elif body_id.begins_with("rag_") and parts.has("ManBasic0_Torso"):
-		(parts["ManBasic0_Torso"] as Node3D).visible = true
-	elif not body_id.is_empty() and parts.has("ManSurvivor0_Torso"):
+	elif not body_id.is_empty() and not body_id.begins_with("rag_") and parts.has("ManSurvivor0_Torso"):
 		(parts["ManSurvivor0_Torso"] as Node3D).visible = true
+	elif parts.has("ManBasic0_Torso"):
+		(parts["ManBasic0_Torso"] as Node3D).visible = true
 	elif parts.has("ManNaked_Torso"):
 		(parts["ManNaked_Torso"] as Node3D).visible = true
 
@@ -258,10 +288,10 @@ static func apply_survivor_outfit(parts: Dictionary, equip: Dictionary) -> void:
 		(parts["ManSwat_Legs"] as Node3D).visible = true
 	elif legs_id.begins_with("tactical_") and parts.has("ManTactical_Legs"):
 		(parts["ManTactical_Legs"] as Node3D).visible = true
-	elif legs_id.begins_with("rag_") and parts.has("ManBasic0_Legs"):
-		(parts["ManBasic0_Legs"] as Node3D).visible = true
-	elif not legs_id.is_empty() and parts.has("ManSurvivor0_Legs"):
+	elif not legs_id.is_empty() and not legs_id.begins_with("rag_") and parts.has("ManSurvivor0_Legs"):
 		(parts["ManSurvivor0_Legs"] as Node3D).visible = true
+	elif parts.has("ManBasic0_Legs"):
+		(parts["ManBasic0_Legs"] as Node3D).visible = true
 	elif parts.has("ManNaked_Legs"):
 		(parts["ManNaked_Legs"] as Node3D).visible = true
 
@@ -270,10 +300,10 @@ static func apply_survivor_outfit(parts: Dictionary, equip: Dictionary) -> void:
 		(parts["ManSwat_Feet"] as Node3D).visible = true
 	elif feet_id.begins_with("tactical_") and parts.has("ManTactical_Feet"):
 		(parts["ManTactical_Feet"] as Node3D).visible = true
-	elif feet_id.begins_with("rag_") and parts.has("ManBasic0_Feet"):
-		(parts["ManBasic0_Feet"] as Node3D).visible = true
-	elif not feet_id.is_empty() and parts.has("ManSurvivor0_Feet"):
+	elif not feet_id.is_empty() and not feet_id.begins_with("rag_") and parts.has("ManSurvivor0_Feet"):
 		(parts["ManSurvivor0_Feet"] as Node3D).visible = true
+	elif parts.has("ManBasic0_Feet"):
+		(parts["ManBasic0_Feet"] as Node3D).visible = true
 	elif parts.has("ManNaked_Feet"):
 		(parts["ManNaked_Feet"] as Node3D).visible = true
 
@@ -345,7 +375,7 @@ static func _get_textured_prop_material(tex_key: String, alpha_key: String, pref
 	var ck := "prop|" + tex_key + "|" + alpha_key + "|" + prefab_id
 	if _part_mat_cache.has(ck):
 		return _part_mat_cache[ck] as Material
-	var is_fol := prefab_id in ["pine_tree", "berry_bush", "grass_tuft", "fiber_plant"]
+	var is_fol := prefab_id in ["pine_tree", "pine_tree_1", "pine_tree_3a", "maple_tree", "oak_tree", "berry_bush", "berry_bush_empty", "grass_tuft", "fiber_plant"]
 	var mat := MaterialFactory.make_prop_material(tex_key, alpha_key, Color.WHITE, is_fol)
 	_part_mat_cache[ck] = mat
 	return mat

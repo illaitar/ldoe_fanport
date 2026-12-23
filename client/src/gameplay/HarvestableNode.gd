@@ -1,100 +1,132 @@
 class_name HarvestableNode
 extends StaticBody3D
-## World resource node (pine tree, limestone rock, iron ore, berry bush, fiber, ground wood).
+## World resource node powered by full compiled APK prefabs (Resource + Remains + exact Obstacle collider).
 
-var resource_kind: String = "tree"  # tree, rock, iron, berry, fiber, wood
-var required_tool: String = ""      # "", "hatchet", "pickaxe"
+var resource_kind: String = "tree"  # tree, oak, rock, iron, copper, berry, fiber, wood, stone, mushroom
+var prefab_id: String = "pine_tree"
+var required_tool: String = ""      # "", "hatchet", "pickaxe", "iron_hatchet", "iron_pickaxe"
 var yield_item: String = "wood_log"
 var yield_per_hit: int = 1
 var hits_left: int = 3
 var swing_time: float = 0.85
 var depleted: bool = false
 
-var _visual_full: Node3D = null
-var _visual_empty: Node3D = null
+var _visual_root: Node3D = null
+var _resource_meshes: Array[Node3D] = []
+var _remains_meshes: Array[Node3D] = []
 var _interact: InteractableComp = null
 var _vfx: VfxPool = null
 
 
-func setup(kind: String, vfx: VfxPool) -> void:
+static func default_prefab_for_kind(kind: String) -> String:
+	match kind:
+		"tree": return "pine_tree"
+		"oak": return "oak_tree"
+		"maple": return "maple_tree"
+		"rock": return "limestone_rock"
+		"iron": return "iron_ore"
+		"copper": return "copper_ore"
+		"berry": return "berry_bush"
+		"fiber": return "fiber_plant"
+		"wood": return "wood_pickup"
+		"stone": return "stone_pickup"
+		"mushroom": return "mushroom"
+	return "pine_tree"
+
+
+func setup(kind: String, vfx: VfxPool, prefab_override: String = "") -> void:
 	resource_kind = kind
 	_vfx = vfx
 	collision_layer = 16 # Layer 5 = Interactable
 	collision_mask = 0
 
-	var full_pref := "pine_tree"
-	var empty_pref := ""
 	var disp := "Сосна"
-	var col_r := 0.45
+	prefab_id = prefab_override if not prefab_override.is_empty() else default_prefab_for_kind(kind)
 	match kind:
 		"tree":
-			full_pref = "pine_tree"; empty_pref = "pine_stump"
-			required_tool = "hatchet"; yield_item = "wood_log"; hits_left = 3; swing_time = 0.85; disp = "Сосна"; col_r = 0.45
+			required_tool = "hatchet"; yield_item = "wood_log"; hits_left = 3; yield_per_hit = 1; swing_time = 0.85; disp = "Сосна"
+		"oak", "maple":
+			required_tool = "hatchet"; yield_item = "oak_log"; hits_left = 4; yield_per_hit = 1; swing_time = 0.95; disp = "Дуб"
 		"rock":
-			full_pref = "limestone_rock"
-			required_tool = "pickaxe"; yield_item = "stone"; hits_left = 3; swing_time = 0.9; disp = "Известняк"; col_r = 0.65
+			required_tool = "pickaxe"; yield_item = "stone"; hits_left = 3; yield_per_hit = 1; swing_time = 0.9; disp = "Известняк"
 		"iron":
-			full_pref = "iron_ore"
-			required_tool = "pickaxe"; yield_item = "iron_ore"; hits_left = 3; swing_time = 0.95; disp = "Железная руда"; col_r = 0.65
+			required_tool = "pickaxe"; yield_item = "iron_ore"; hits_left = 3; yield_per_hit = 1; swing_time = 0.95; disp = "Железная руда"
+		"copper":
+			required_tool = "pickaxe"; yield_item = "copper_ore"; hits_left = 4; yield_per_hit = 1; swing_time = 1.0; disp = "Медная руда"
 		"berry":
-			full_pref = "berry_bush"; empty_pref = "berry_bush_empty"
-			required_tool = ""; yield_item = "berries"; hits_left = 1; yield_per_hit = 3; swing_time = 0.75; disp = "Куст ягод"; col_r = 0.0
+			required_tool = ""; yield_item = "berries"; hits_left = 1; yield_per_hit = 3; swing_time = 0.75; disp = "Куст ягод"
 		"fiber":
-			full_pref = "fiber_plant"
-			required_tool = ""; yield_item = "fiber"; hits_left = 1; yield_per_hit = 2; swing_time = 0.55; disp = "Трава"; col_r = 0.0
+			required_tool = ""; yield_item = "fiber"; hits_left = 1; yield_per_hit = 2; swing_time = 0.55; disp = "Трава"
 		"wood":
-			full_pref = "wood_pickup"
-			required_tool = ""; yield_item = "wood_log"; hits_left = 1; yield_per_hit = 1; swing_time = 0.45; disp = "Бревно"; col_r = 0.0
+			required_tool = ""; yield_item = "wood_log"; hits_left = 1; yield_per_hit = 1; swing_time = 0.45; disp = "Бревно"
+		"stone":
+			required_tool = ""; yield_item = "stone"; hits_left = 1; yield_per_hit = 1; swing_time = 0.45; disp = "Известняк"
 		"mushroom":
-			full_pref = ""
-			required_tool = ""; yield_item = "food_mushroom_normal"; hits_left = 1; yield_per_hit = 2; swing_time = 0.55; disp = "Грибы"; col_r = 0.0
+			required_tool = ""; yield_item = "food_mushroom_normal"; hits_left = 1; yield_per_hit = 2; swing_time = 0.55; disp = "Грибы"
 
-	if kind == "mushroom":
-		_visual_full = Node3D.new()
-		_visual_full.name = "MushroomPatch"
-		var m_mesh := AssetRegistry.get_mesh("Mushroom_Body_Decor_01")
-		var m_mat := MaterialFactory.make_prop_material("mushroom0")
-		for mi_i in range(3):
-			var mi := MeshInstance3D.new()
-			if m_mesh != null:
-				mi.mesh = m_mesh
-				for si in range(m_mesh.get_surface_count()):
-					mi.set_surface_override_material(si, m_mat)
-				mi.scale = Vector3.ONE * (0.42 + float(mi_i) * 0.08)
-			else:
-				var cap := CylinderMesh.new()
-				cap.top_radius = 0.14; cap.bottom_radius = 0.05; cap.height = 0.18
-				mi.mesh = cap
-				mi.material_override = m_mat
-			var ang := float(mi_i) * TAU / 3.0
-			mi.position = Vector3(cos(ang) * 0.22, 0.0, sin(ang) * 0.22)
-			mi.rotation.y = ang
-			_visual_full.add_child(mi)
-		add_child(_visual_full)
-	else:
-		_visual_full = RigBuilder.build_prefab(full_pref, col_r > 0.0)
-		add_child(_visual_full)
-	if not empty_pref.is_empty():
-		_visual_empty = RigBuilder.build_prefab(empty_pref, kind == "tree")
-		# In APK tree prefabs (tree0.prefab), Remains (stump, y=0..0.54) stays active underneath Resource (trunk/canopy, y=0.515..7.59)!
-		_visual_empty.visible = (kind == "tree")
-		add_child(_visual_empty)
+	var meta := AssetRegistry.get_prefab_meta(prefab_id)
+	var has_obstacle := meta.get("obstacle", null) is Dictionary
 
-	if col_r > 0.0:
-		collision_layer = 1 # Solid tree trunk / rock
-		var cs := CollisionShape3D.new()
-		var cyl := CylinderShape3D.new()
-		cyl.radius = col_r
-		cyl.height = 2.0
-		cs.shape = cyl
-		cs.position = Vector3(0.0, 1.0, 0.0)
-		add_child(cs)
+	# Full Unity prefab: ALL active children (Resource + Remains + decor) render together when intact.
+	# On depletion, Unity ResourceObjectView hides ONLY Resource meshes, leaving Remains (stump/bush) intact!
+	_visual_root = RigBuilder.build_prefab(prefab_id, true)
+	add_child(_visual_root)
+	# Directional soft ground shadow for low pickups (stones, mushrooms, fallen logs) aligned with outdoor sun!
+	if kind in ["mushroom", "stone", "wood"]:
+		var gsh := MeshInstance3D.new()
+		gsh.name = "PickupContactShadow"
+		var gq := QuadMesh.new()
+		gq.size = Vector2(1.02, 0.72) if kind == "mushroom" else Vector2(0.96, 0.66)
+		gsh.mesh = gq
+		gsh.rotation_degrees = Vector3(-90.0, 20.0, 0.0)
+		gsh.position = Vector3(0.24, 0.02, -0.09)
+		gsh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var gcode := Shader.new()
+		gcode.code = """shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never;
+void fragment() {
+	float d = length(UV - vec2(0.5));
+	float a = smoothstep(0.49, 0.10, d);
+	ALBEDO = vec3(0.05, 0.08, 0.06);
+	ALPHA = a * a * 0.56;
+}"""
+		var gmat := ShaderMaterial.new()
+		gmat.shader = gcode
+		gsh.material_override = gmat
+		_visual_root.add_child(gsh)
+		if kind == "mushroom":
+			for ch_m in _visual_root.get_children():
+				if ch_m is MeshInstance3D and ch_m != gsh:
+					var mi_m := ch_m as MeshInstance3D
+					var ov := mi_m.get_surface_override_material(0)
+					if ov is ShaderMaterial:
+						var dup := (ov as ShaderMaterial).duplicate() as ShaderMaterial
+						dup.set_shader_parameter("tint_color", Color(0.76, 0.70, 0.64, 1.0))
+						mi_m.set_surface_override_material(0, dup)
+	_resource_meshes.clear()
+	_remains_meshes.clear()
+	for ch in _visual_root.get_children():
+		if ch is Node3D:
+			var role := str(ch.get_meta("prefab_role", "resource"))
+			if role == "remains":
+				_remains_meshes.append(ch as Node3D)
+			elif role == "resource":
+				_resource_meshes.append(ch as Node3D)
 
+	var col_r := 0.0
+	var obs_cs := RigBuilder.build_prefab_obstacle(prefab_id)
+	if obs_cs != null:
+		collision_layer = 1 # Solid APK Obstacle collider (exact tree/rock CapsuleCollider)
+		add_child(obs_cs)
+		var obs_d: Dictionary = meta.get("obstacle", {}) as Dictionary
+		col_r = float(obs_d.get("radius", 0.45))
+
+	var irad := float(meta.get("interact_radius", 0.0))
 	_interact = InteractableComp.new()
 	_interact.interact_kind = "resource"
 	_interact.display_name = disp
-	_interact.radius = 2.2
-	_interact.ring_radius = maxf(0.75, col_r + 0.35)
+	_interact.radius = maxf(2.0, irad + 1.45)
+	_interact.ring_radius = maxf(0.65, irad if irad > 0.1 else (col_r + 0.35))
 	_interact.add_to_group("interactables")
 	add_child(_interact)
 	_interact.interacted.connect(func(actor: Node3D) -> void:
@@ -123,23 +155,26 @@ func apply_hit(player: PlayerController) -> bool:
 		WorldState.add_xp(10)
 		WorldState.notify_progression_event("harvest", yield_item, added)
 	if _vfx != null:
-		var col := Color(0.55, 0.38, 0.22) if resource_kind == "tree" else Color(0.65, 0.65, 0.62)
+		var col := Color(0.55, 0.38, 0.22) if resource_kind in ["tree", "oak", "maple", "wood"] else Color(0.65, 0.65, 0.62)
 		_vfx.spawn_debris(global_position, col)
-	AudioHub.play_sfx("audio_sounds_loot_wood" if resource_kind == "tree" else "sounds_loot_stone_wood_open", -4.0, randf_range(0.92, 1.08))
+	AudioHub.play_sfx("audio_sounds_loot_wood" if resource_kind in ["tree", "oak", "maple", "wood"] else "sounds_loot_stone_wood_open", -4.0, randf_range(0.92, 1.08))
 
-	# Subtle shake feedback
-	if _visual_full != null and hits_left > 0:
-		var tw := create_tween()
-		tw.tween_property(_visual_full, "rotation_degrees:z", 4.5, 0.06)
-		tw.tween_property(_visual_full, "rotation_degrees:z", 0.0, 0.08)
+	# Subtle shake feedback on Resource meshes only (stump stays rooted!)
+	if hits_left > 0:
+		for rm in _resource_meshes:
+			if is_instance_valid(rm):
+				var tw := create_tween()
+				tw.tween_property(rm, "rotation_degrees:z", 4.5, 0.06)
+				tw.tween_property(rm, "rotation_degrees:z", 0.0, 0.08)
 
 	if hits_left <= 0:
 		depleted = true
 		_interact.enabled = false
-		if _visual_empty != null:
-			_visual_full.visible = false
-			_visual_empty.visible = true
-		else:
-			_visual_full.visible = false
+		for rm in _resource_meshes:
+			if is_instance_valid(rm):
+				rm.visible = false
+		if _remains_meshes.is_empty():
+			if _visual_root != null:
+				_visual_root.visible = false
 			collision_layer = 0
 	return true

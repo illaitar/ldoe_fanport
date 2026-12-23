@@ -7,6 +7,14 @@
 		"preview_sprite": "Image_MyBase",
 		"desc": "Ваше убежище. Стройте стены, станки и храните припасы."
 	},
+	"settlement": {
+		"id": "settlement",
+		"name": "Поселение",
+		"kind": "settlement",
+		"danger": 0.0,
+		"preview_sprite": "Image_MyBase",
+		"desc": "Укреплённая база выживших рядом с домом. Штаб, экспедиции и ежедневный лут."
+	},
 	"pine_grove": {
 		"id": "pine_grove",
 		"name": "Сосновая роща",
@@ -42,6 +50,15 @@
 		"danger": 1.0,
 		"preview_sprite": "Image_Stones_t1",
 		"desc": "Залежи известняка и железной руды."
+	},
+	"limestone_spires": {
+		"id": "limestone_spires",
+		"name": "Известняковые шпили",
+		"kind": "resource",
+		"biome": "stone",
+		"danger": 2.0,
+		"preview_sprite": "Image_Yellow_Stones",
+		"desc": "Каменистое плато с богатыми жилами известняка, железа и ящиками."
 	},
 	"limestone_cliffs": {
 		"id": "limestone_cliffs",

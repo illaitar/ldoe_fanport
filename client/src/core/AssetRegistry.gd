@@ -12,10 +12,15 @@ var _p_ui := PackReader.new()
 var _p_aud := PackReader.new()
 var _p_cfg := PackReader.new()
 var _p_scn := PackReader.new()
+var _p_prefabs := PackReader.new()
+var _p_kefir := PackReader.new()
 var _p_anim := PackReader.new()
 var _p_hd := PackReader.new()
 
 var index: Dictionary = {}
+var _prefab_lib_index: Dictionary = {}
+var _prefab_lib_cache: Dictionary = {}
+var _kefir_ref_cache: Dictionary = {}
 var _tex_cache: Dictionary = {}       # canon -> {"tex": ImageTexture, "v_flip": bool, "w": int, "h": int}
 var use_hd_upscales: bool = false # Off by default for 1-to-1 authentic APK ASTC visuals
 var _so_cache: Dictionary = {}        # so key -> parsed Dictionary
@@ -24,6 +29,7 @@ var _mesh_cache: Dictionary = {}      # canon -> ArrayMesh
 var _rig_mesh_cache: Dictionary = {}  # key -> ArrayMesh
 var _scn_mesh_cache: Dictionary = {}  # key -> ArrayMesh
 var _prefabs_cache: Dictionary = {}
+var _prefab_meta_cache: Dictionary = {}
 var _mat_cache: Dictionary = {}       # canon -> Material
 var _audio_cache: Dictionary = {}     # canon -> AudioStreamOggVorbis
 var _font_cache: Dictionary = {}      # canon -> FontFile
@@ -55,6 +61,8 @@ func init_packs(custom_dir: String = "") -> bool:
 	_p_aud.open(packs_dir.path_join("audio.ldoepak"))
 	_p_cfg.open(packs_dir.path_join("configs.ldoepak"))
 	_p_scn.open(packs_dir.path_join("scenes.ldoepak"))
+	_p_prefabs.open(packs_dir.path_join("prefabs.ldoepak"))
+	_p_kefir.open(packs_dir.path_join("kefir_refs.ldoepak"))
 	_p_anim.open(packs_dir.path_join("anims.ldoepak"))
 	_p_hd.open(packs_dir.path_join("hd.ldoepak"))
 	if ResourceLoader.exists("res://shaders/ui_astc_vflip.gdshader"):
@@ -407,8 +415,88 @@ func get_prefab_spec(prefab_id: String) -> Array:
 		var v: Variant = _p_scn.read_json("prefabs")
 		if v is Dictionary:
 			_prefabs_cache = v as Dictionary
-	var parts: Variant = _prefabs_cache.get(prefab_id, [])
-	return parts as Array if parts is Array else []
+	var parts: Variant = _prefabs_cache.get(prefab_id, null)
+	if parts is Array and not (parts as Array).is_empty():
+		return parts as Array
+	var full := get_full_prefab(prefab_id)
+	if not full.is_empty():
+		var fparts: Array = []
+		for pt_v in (full.get("parts", []) as Array):
+			if pt_v is Dictionary and bool((pt_v as Dictionary).get("active", true)) and str((pt_v as Dictionary).get("role", "")) != "broken":
+				fparts.append(pt_v)
+		return fparts
+	return []
+
+
+func get_prefab_meta(prefab_id: String) -> Dictionary:
+	if _prefab_meta_cache.is_empty():
+		var v: Variant = _p_scn.read_json("prefab_meta")
+		if v is Dictionary:
+			_prefab_meta_cache = v as Dictionary
+	var meta: Variant = _prefab_meta_cache.get(prefab_id, null)
+	if meta is Dictionary and not (meta as Dictionary).is_empty():
+		return meta as Dictionary
+	var full := get_full_prefab(prefab_id)
+	if not full.is_empty():
+		return full.get("meta", {}) as Dictionary
+	return {}
+
+
+func get_full_prefab(name_or_path: String) -> Dictionary:
+	if name_or_path.is_empty() or _p_prefabs.size() == 0:
+		return {}
+	if _prefab_lib_cache.has(name_or_path):
+		return _prefab_lib_cache[name_or_path] as Dictionary
+	if _prefab_lib_index.is_empty():
+		var iv: Variant = _p_prefabs.read_json("_index")
+		if iv is Dictionary:
+			_prefab_lib_index = iv as Dictionary
+	var key := name_or_path
+	if not _p_prefabs.has_key(key):
+		if _p_prefabs.has_key("p/" + key):
+			key = "p/" + key
+		else:
+			var by_nm: Dictionary = _prefab_lib_index.get("by_name", {}) as Dictionary
+			key = str(by_nm.get(name_or_path, ""))
+	if key.is_empty() or not _p_prefabs.has_key(key):
+		return {}
+	var rv: Variant = _p_prefabs.read_json(key)
+	var out: Dictionary = rv as Dictionary if rv is Dictionary else {}
+	_prefab_lib_cache[name_or_path] = out
+	return out
+
+
+func list_prefabs_in_category(category: String) -> Array:
+	if _p_prefabs.size() == 0:
+		return []
+	if _prefab_lib_index.is_empty():
+		var iv: Variant = _p_prefabs.read_json("_index")
+		if iv is Dictionary:
+			_prefab_lib_index = iv as Dictionary
+	var by_cat: Dictionary = _prefab_lib_index.get("by_category", {}) as Dictionary
+	return by_cat.get(category, []) as Array
+
+
+func get_kefir_ref(table_name: String) -> Variant:
+	var key := "refs/" + table_name
+	if _kefir_ref_cache.has(key):
+		return _kefir_ref_cache[key]
+	if _p_kefir.size() == 0 or not _p_kefir.has_key(key):
+		return {}
+	var v: Variant = _p_kefir.read_json(key)
+	_kefir_ref_cache[key] = v
+	return v
+
+
+func get_kefir_client_ref(table_name: String) -> Variant:
+	var key := "client/" + table_name
+	if _kefir_ref_cache.has(key):
+		return _kefir_ref_cache[key]
+	if _p_kefir.size() == 0 or not _p_kefir.has_key(key):
+		return {}
+	var v: Variant = _p_kefir.read_json(key)
+	_kefir_ref_cache[key] = v
+	return v
 
 
 func get_rig_spec(rig_id: String) -> Dictionary:
@@ -440,5 +528,7 @@ func get_pack_counts() -> Dictionary:
 		"audio": _p_aud.size(),
 		"configs": _p_cfg.size(),
 		"scenes": _p_scn.size(),
+		"prefabs": _p_prefabs.size(),
+		"kefir_refs": _p_kefir.size(),
 		"anims": _p_anim.size(),
 	}

@@ -17,9 +17,12 @@ var _dmg_lbl: Label = null
 var _arm_lbl: Label = null
 var _spd_lbl: Label = null
 var _aspd_lbl: Label = null
+var _cold_lbl: Label = null
+var _rad_lbl: Label = null
+var _spore_lbl: Label = null
 var _food_lbl: Label = null
 var _water_lbl: Label = null
-var _hp_lbl: Label = null
+var _coins_lbl: Label = null
 var _lvl_lbl: Label = null
 var _next_lvl_lbl: Label = null
 var _xp_bar: ColorRect = null
@@ -76,8 +79,8 @@ func _build_layout() -> void:
 
 	# LEFT COLUMN: ИНВЕНТАРЬ (vertical КАРМАНЫ 2x5 + РЮКЗАК 3x5+ + 4 action buttons matching 14_apk_inventory.png!)
 	var left := VBoxContainer.new()
-	left.anchor_left = 0.04; left.anchor_right = 0.455
-	left.anchor_top = 0.05; left.anchor_bottom = 0.94
+	left.anchor_left = 0.035; left.anchor_right = 0.338
+	left.anchor_top = 0.045; left.anchor_bottom = 0.945
 	left.add_theme_constant_override("separation", 8)
 	add_child(left)
 
@@ -90,11 +93,28 @@ func _build_layout() -> void:
 	lhdr_row.add_child(bag_ic)
 	var lhdr := Label.new()
 	lhdr.text = AssetRegistry.tr_i2("ui_inventory_inventory_title", "Инвентарь").to_upper()
+	lhdr.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lhdr.add_theme_font_size_override("font_size", 24)
 	lhdr.add_theme_color_override("font_color", Color(0.95, 0.96, 0.94))
 	if UiSpriteHelper.font_regular() != null:
 		lhdr.add_theme_font_override("font", UiSpriteHelper.font_regular())
 	lhdr_row.add_child(lhdr)
+	var coin_chip := HBoxContainer.new()
+	coin_chip.add_theme_constant_override("separation", 5)
+	coin_chip.alignment = BoxContainer.ALIGNMENT_END
+	var coin_ic := TextureRect.new()
+	coin_ic.custom_minimum_size = Vector2(22, 22)
+	coin_ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	UiSpriteHelper.apply_sprite(coin_ic, "Icon_Coin")
+	coin_chip.add_child(coin_ic)
+	_coins_lbl = Label.new()
+	_coins_lbl.text = str(WorldState.coins)
+	_coins_lbl.add_theme_font_size_override("font_size", 18)
+	_coins_lbl.add_theme_color_override("font_color", Color(0.96, 0.96, 0.94))
+	if UiSpriteHelper.font_bold() != null:
+		_coins_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	coin_chip.add_child(_coins_lbl)
+	lhdr_row.add_child(coin_chip)
 
 	var p_row := HBoxContainer.new()
 	p_row.add_theme_constant_override("separation", 6)
@@ -128,13 +148,19 @@ func _build_layout() -> void:
 
 	# Bottom left action bar: ПРИМЕНИТЬ / РАЗДЕЛИТЬ / СОРТ / УДАЛИТЬ (1-to-1 with 14_apk_inventory.png!)
 	var act_row := HBoxContainer.new()
-	act_row.add_theme_constant_override("separation", 8)
+	act_row.add_theme_constant_override("separation", 7)
 	left.add_child(act_row)
-	_use_btn = _make_action_btn(AssetRegistry.tr_i2("ui_inventory_use_button", "Применить").to_upper(), Vector2(138, 44), _on_use_selected)
-	_split_btn = _make_action_btn(AssetRegistry.tr_i2("ui_inventory_split_button", "Разделить").to_upper(), Vector2(138, 44), _on_split_selected)
-	var sort_btn := _make_action_btn("⊞", Vector2(54, 44), _on_sort_selected)
+	_use_btn = _make_action_btn(AssetRegistry.tr_i2("ui_inventory_use_button", "Применить").to_upper(), Vector2(130, 44), _on_use_selected)
+	_split_btn = _make_action_btn(AssetRegistry.tr_i2("ui_inventory_split_button", "Разделить").to_upper(), Vector2(130, 44), _on_split_selected)
+	var sort_btn := _make_action_btn("", Vector2(52, 44), _on_sort_selected)
 	sort_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.11, 0.34, 0.34, 0.92), Color(0.24, 0.72, 0.70, 0.95), 2, 0))
-	_del_btn = _make_action_btn("", Vector2(54, 44), _on_delete_selected)
+	var sort_ic := TextureRect.new()
+	sort_ic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sort_ic.offset_left = 11; sort_ic.offset_top = 8; sort_ic.offset_right = -11; sort_ic.offset_bottom = -8
+	sort_ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiSpriteHelper.apply_sprite(sort_ic, "Icon_Combine")
+	sort_btn.add_child(sort_ic)
+	_del_btn = _make_action_btn("", Vector2(52, 44), _on_delete_selected)
 	var del_ic := TextureRect.new()
 	del_ic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	del_ic.offset_left = 12; del_ic.offset_top = 8; del_ic.offset_right = -12; del_ic.offset_bottom = -8
@@ -182,24 +208,50 @@ func _build_layout() -> void:
 	_xp_bar.anchor_left = 0.0; _xp_bar.anchor_right = 0.45; _xp_bar.anchor_top = 0.0; _xp_bar.anchor_bottom = 1.0
 	xp_bg.add_child(_xp_bar)
 
-	# Needs panel: Stomach icon + Hunger, Water drop icon + Thirst, Heart icon + HP (1-to-1 with screenshot #2!)
+	# Needs panel: Food + Water (white APK digits) on left, ★ НАВЫКИ flush-right (1-to-1 with 14_apk_inventory.png!)
 	var nbar := PanelContainer.new()
 	nbar.anchor_left = 0.0; nbar.anchor_right = 1.0
 	nbar.offset_top = 48; nbar.offset_bottom = 90
 	nbar.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.09, 0.12, 0.11, 0.78), Color(0.26, 0.32, 0.29, 0.7), 1, 3))
 	right.add_child(nbar)
+	var nmg := MarginContainer.new()
+	nmg.add_theme_constant_override("margin_left", 12); nmg.add_theme_constant_override("margin_right", 6)
+	nmg.add_theme_constant_override("margin_top", 4); nmg.add_theme_constant_override("margin_bottom", 4)
+	nbar.add_child(nmg)
 	var nrow := HBoxContainer.new()
 	nrow.add_theme_constant_override("separation", 24)
-	nbar.add_child(nrow)
-	_food_lbl = _add_stat_chip(nrow, "Icon_Food", "100", Color(0.42, 0.92, 0.48))
-	_water_lbl = _add_stat_chip(nrow, "Icon_Symbol_Water", "100", Color(0.42, 0.92, 0.48))
-	_hp_lbl = _add_stat_chip(nrow, "Icon_Symbol_Health", "100/100", Color(0.92, 0.96, 0.92))
+	nmg.add_child(nrow)
+	_food_lbl = _add_stat_chip(nrow, "Icon_Food", "100", Color(0.96, 0.98, 0.96))
+	_water_lbl = _add_stat_chip(nrow, "Icon_Symbol_Water", "100", Color(0.96, 0.98, 0.96))
+	var n_spacer := Control.new()
+	n_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	nrow.add_child(n_spacer)
 	var skills_btn := Button.new()
-	skills_btn.text = AssetRegistry.tr_i2("ui_skills_title", "НАВЫКИ").to_upper()
-	skills_btn.custom_minimum_size = Vector2(118, 30)
-	skills_btn.add_theme_font_size_override("font_size", 14)
-	skills_btn.add_theme_color_override("font_color", Color(0.42, 0.92, 0.48))
-	skills_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.10, 0.16, 0.13, 0.90), Color(0.32, 0.72, 0.42, 0.85), 1, 2))
+	skills_btn.text = ""
+	skills_btn.custom_minimum_size = Vector2(146, 32)
+	skills_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.11, 0.32, 0.30, 0.92), Color(0.26, 0.78, 0.72, 0.90), 1, 2))
+	skills_btn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(Color(0.15, 0.42, 0.40, 0.96), Color(0.38, 0.92, 0.86, 1.0), 1, 2))
+	var sk_hb := HBoxContainer.new()
+	sk_hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sk_hb.alignment = BoxContainer.ALIGNMENT_CENTER
+	sk_hb.add_theme_constant_override("separation", 6)
+	sk_hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	skills_btn.add_child(sk_hb)
+	var sk_star := TextureRect.new()
+	sk_star.custom_minimum_size = Vector2(18, 18)
+	sk_star.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	sk_star.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiSpriteHelper.apply_sprite(sk_star, "Icon_Star")
+	sk_star.modulate = Color(0.98, 0.86, 0.32)
+	sk_hb.add_child(sk_star)
+	var sk_lbl := Label.new()
+	sk_lbl.text = AssetRegistry.tr_i2("ui_skills_title", "НАВЫКИ").to_upper()
+	sk_lbl.add_theme_font_size_override("font_size", 14)
+	sk_lbl.add_theme_color_override("font_color", Color(0.95, 0.98, 0.96))
+	if UiSpriteHelper.font_bold() != null:
+		sk_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	sk_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sk_hb.add_child(sk_lbl)
 	skills_btn.pressed.connect(func() -> void:
 		close_dialog()
 		InputHub.emit_action("toggle_perks")
@@ -233,19 +285,20 @@ func _build_layout() -> void:
 		l_col.add_child(h)
 		_equip_hosts[sname] = h
 
-	# Right equip column: head, torso, legs, feet
+	# Right equip column: head, torso, legs, feet (flush-right matching НАВЫКИ & stats bar!)
 	var r_col := VBoxContainer.new()
-	r_col.anchor_left = 0.80; r_col.anchor_right = 1.0
+	r_col.anchor_left = 0.82; r_col.anchor_right = 1.0
 	r_col.anchor_top = 0.16; r_col.anchor_bottom = 0.84
 	r_col.add_theme_constant_override("separation", 14)
 	right.add_child(r_col)
 	for sname in ["head", "torso", "legs", "feet"]:
 		var h := Control.new()
 		h.custom_minimum_size = Vector2(74, 74)
+		h.size_flags_horizontal = Control.SIZE_SHRINK_END
 		r_col.add_child(h)
 		_equip_hosts[sname] = h
 
-	# Bottom stats footer with official APK icons (Damage / Armor / Speed / Attack Speed — 1-to-1 with screenshot #2!)
+	# Bottom stats footer with exact APK order & resistance icons (1-to-1 with 14_apk_inventory.png!)
 	var sbar := PanelContainer.new()
 	sbar.anchor_left = 0.0; sbar.anchor_right = 1.0
 	sbar.anchor_top = 0.89; sbar.anchor_bottom = 0.99
@@ -253,12 +306,20 @@ func _build_layout() -> void:
 	right.add_child(sbar)
 	var srow := HBoxContainer.new()
 	srow.alignment = BoxContainer.ALIGNMENT_CENTER
-	srow.add_theme_constant_override("separation", 38)
+	srow.add_theme_constant_override("separation", 18)
 	sbar.add_child(srow)
-	_dmg_lbl = _add_stat_chip(srow, "Icon_Symbol_Damage", "15", Color(0.95, 0.97, 0.95))
-	_arm_lbl = _add_stat_chip(srow, "Icon_Symbol_Armor", "55", Color(0.95, 0.97, 0.95))
-	_spd_lbl = _add_stat_chip(srow, "Icon_speed", "40", Color(0.95, 0.97, 0.95))
-	_aspd_lbl = _add_stat_chip(srow, "Icon_Symbol_Speed_Attack", "8.0", Color(0.95, 0.97, 0.95))
+	_dmg_lbl = _add_stat_chip(srow, "Icon_Symbol_Damage", "6", Color(0.95, 0.97, 0.95), 17)
+	_aspd_lbl = _add_stat_chip(srow, "Icon_Symbol_Speed_Attack", "1.8", Color(0.95, 0.97, 0.95), 17)
+	_spd_lbl = _add_stat_chip(srow, "Icon_speed", "42", Color(0.95, 0.97, 0.95), 17)
+	var sdiv := ColorRect.new()
+	sdiv.custom_minimum_size = Vector2(1, 24)
+	sdiv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	sdiv.color = Color(0.55, 0.62, 0.58, 0.45)
+	srow.add_child(sdiv)
+	_arm_lbl = _add_stat_chip(srow, "Icon_Symbol_Armor", "11", Color(0.95, 0.97, 0.95), 17)
+	_cold_lbl = _add_stat_chip(srow, "Icon_Cold_Resist", "0", Color(0.84, 0.90, 0.94), 17)
+	_rad_lbl = _add_stat_chip(srow, "Icon_Radiation", "0", Color(0.84, 0.90, 0.94), 17)
+	_spore_lbl = _add_stat_chip(srow, "Icon_Spore_Armor", "0", Color(0.84, 0.90, 0.94), 17)
 
 	# Far-right vertical Close strip with rotated -90° "ЗАКРЫТЬ" (1-to-1 with live APK 14_apk_inventory.png!)
 	add_child(LootDialogView.make_close_strip(close_dialog))
@@ -292,7 +353,27 @@ func _setup_3d_preview() -> void:
 	_preview_vp.add_child(we)
 
 	_preview_pivot = Node3D.new()
+	_preview_pivot.rotation_degrees.y = -22.0
 	_preview_vp.add_child(_preview_pivot)
+	# Subtle grounded circular shadow disc beneath feet so 3D survivor never floats in empty space
+	var sh_disc := MeshInstance3D.new()
+	var sh_qm := PlaneMesh.new()
+	sh_qm.size = Vector2(1.15, 1.15)
+	sh_disc.mesh = sh_qm
+	sh_disc.position = Vector3(0.0, 0.005, 0.0)
+	var sh_sh := Shader.new()
+	sh_sh.code = """shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never;
+void fragment() {
+	float d = length(UV - vec2(0.5));
+	float a = smoothstep(0.48, 0.08, d) * 0.42;
+	ALBEDO = vec3(0.02, 0.03, 0.02);
+	ALPHA = a;
+}"""
+	var sh_m := ShaderMaterial.new()
+	sh_m.shader = sh_sh
+	sh_disc.material_override = sh_m
+	_preview_vp.add_child(sh_disc)
 	_preview_rig = RigBuilder.build_rig("survivor", false, true)
 	if not _preview_rig.is_empty():
 		_preview_pivot.add_child(_preview_rig["root"] as Node3D)
@@ -352,16 +433,22 @@ func _refresh() -> void:
 
 	var wd := player.equipment.get_weapon_def()
 	_lvl_lbl.text = "%02d  |  %s" % [WorldState.player_level, WorldState.player_name]
-	_next_lvl_lbl.text = str(WorldState.player_level + 1)
-	var xp_need := maxi(1, WorldState.get_xp_for_next_level())
-	_xp_bar.anchor_right = clampf(float(WorldState.player_xp) / float(xp_need), 0.05, 1.0)
+	_next_lvl_lbl.text = str(player.health.hp)
+	_xp_bar.anchor_right = clampf(float(player.health.hp) / float(maxi(1, player.health.max_hp)), 0.0, 1.0)
 	_food_lbl.text = str(int(player.status.hunger))
 	_water_lbl.text = str(int(player.status.thirst))
-	_hp_lbl.text = "%d/%d" % [player.health.hp, player.health.max_hp]
+	if _coins_lbl != null:
+		_coins_lbl.text = str(WorldState.coins)
 	_dmg_lbl.text = str(int(wd.get("damage", 6)))
 	_arm_lbl.text = str(int(player.equipment.get_total_armor()))
 	_spd_lbl.text = str(int(round((PlayerController.RUN_SPEED + player.equipment.get_move_speed_bonus()) * 10.0)))
 	_aspd_lbl.text = "%.1f" % EquipmentComp.get_weapon_attack_speed(wd)
+	if _cold_lbl != null:
+		_cold_lbl.text = str(int(round(player.equipment.get_cold_resist() * 100.0))) if player.equipment.has_method("get_cold_resist") else "0"
+	if _rad_lbl != null:
+		_rad_lbl.text = str(int(round(BunkerBravoZone.compute_player_rad_resist(player) * 100.0)))
+	if _spore_lbl != null:
+		_spore_lbl.text = "0"
 
 
 func on_slot_clicked(kind: String, id_or_idx: Variant, double_click: bool) -> void:
@@ -429,19 +516,20 @@ func _on_use_selected() -> void:
 	_refresh()
 
 
-func _add_stat_chip(parent: HBoxContainer, sprite_name: String, init_txt: String, col: Color) -> Label:
+func _add_stat_chip(parent: HBoxContainer, sprite_name: String, init_txt: String, col: Color, font_sz: int = 20) -> Label:
 	var hb := HBoxContainer.new()
-	hb.add_theme_constant_override("separation", 6)
+	hb.add_theme_constant_override("separation", 5)
 	hb.alignment = BoxContainer.ALIGNMENT_CENTER
 	parent.add_child(hb)
 	var ic := TextureRect.new()
-	ic.custom_minimum_size = Vector2(22, 22)
+	ic.custom_minimum_size = Vector2(20, 20) if font_sz < 20 else Vector2(22, 22)
+	ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	UiSpriteHelper.apply_sprite(ic, sprite_name)
 	ic.modulate = Color(0.92, 0.96, 0.92, 0.92)
 	hb.add_child(ic)
 	var lbl := Label.new()
 	lbl.text = init_txt
-	lbl.add_theme_font_size_override("font_size", 20)
+	lbl.add_theme_font_size_override("font_size", font_sz)
 	lbl.add_theme_color_override("font_color", col)
 	if UiSpriteHelper.font_bold() != null:
 		lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
@@ -524,6 +612,26 @@ class DragSlotControl extends Control:
 		var vis := UiSpriteHelper.make_item_slot_visual(data, Vector2(74, 74), false)
 		vis.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(vis)
+		if InventoryComp.is_slot_empty(data):
+			var ph_map := {
+				"weapon": "Icon_Weapon",
+				"backpack": "Icon_Backpack",
+				"quick_1": "Icon_QuickSlot",
+				"quick_2": "Icon_QuickSlot",
+				"head": "Icon_Head",
+				"torso": "Icon_Body",
+				"legs": "Icon_Legs",
+				"feet": "Icon_Boots",
+			}
+			var ph_spr := str(ph_map.get(sname, ""))
+			if not ph_spr.is_empty():
+				var ph := TextureRect.new()
+				ph.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				ph.offset_left = 14; ph.offset_top = 14; ph.offset_right = -14; ph.offset_bottom = -14
+				ph.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				ph.modulate = Color(0.62, 0.66, 0.64, 0.42)
+				UiSpriteHelper.apply_sprite(ph, ph_spr)
+				add_child(ph)
 
 	func _gui_input(ev: InputEvent) -> void:
 		# CRITICAL: NEVER call _refresh() / queue_free() on MOUSE_DOWN, otherwise Godot cancels _get_drag_data!

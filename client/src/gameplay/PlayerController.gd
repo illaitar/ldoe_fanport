@@ -102,6 +102,29 @@ func _ready() -> void:
 		anim_player = rig["anim_player"] as AnimationPlayer
 		hand_mount = rig["hand_mount"] as Node3D
 
+	# Soft grounded contact shadow disc (anchors survivor feet on bunker grates & lab floors where sun shadows are off!)
+	var bsh := MeshInstance3D.new()
+	bsh.name = "ContactBlobShadow"
+	var bq := QuadMesh.new()
+	bq.size = Vector2(0.92, 0.92)
+	bsh.mesh = bq
+	bsh.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+	bsh.position = Vector3(0.0, 0.025, 0.0)
+	bsh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var bsh_code := Shader.new()
+	bsh_code.code = """shader_type spatial;
+render_mode unshaded, cull_disabled, depth_draw_never;
+void fragment() {
+	float d = length(UV - vec2(0.5));
+	float a = smoothstep(0.49, 0.08, d);
+	ALBEDO = vec3(0.02, 0.03, 0.03);
+	ALPHA = a * a * 0.44;
+}"""
+	var bmat := ShaderMaterial.new()
+	bmat.shader = bsh_code
+	bsh.material_override = bmat
+	add_child(bsh)
+
 	InputHub.action_triggered.connect(_on_action_triggered)
 	var db := DragBoxCarrier.get_or_attach(self)
 	if db != null:
@@ -615,10 +638,10 @@ func _scan_sensors() -> void:
 	var wdef := equipment.get_weapon_def()
 	var wrange := float(wdef.get("range", 1.6))
 	var lock_dist := maxf(3.8, wrange + 1.4)
-	var best_e := _find_best_enemy(lock_dist)
+	var best_e := _find_best_enemy(lock_dist, true)
 	if best_e == null:
-		# Still lock onto any enemy actively chasing/aggroed within 8.5m
-		var near_e := _find_best_enemy(8.5)
+		# Still lock onto any enemy actively chasing/aggroed with line of sight within 8.5m
+		var near_e := _find_best_enemy(8.5, true)
 		if near_e != null and near_e is EnemyController and int((near_e as EnemyController).ai_state) >= 1:
 			best_e = near_e
 	if best_e != current_enemy_target:
@@ -634,14 +657,19 @@ func _scan_sensors() -> void:
 			target_ring.hide_ring()
 
 
-func _find_best_enemy(max_dist: float) -> Node3D:
+func _find_best_enemy(max_dist: float, require_los: bool = false) -> Node3D:
 	var best: Node3D = null
 	var best_d := max_dist
+	var space := get_world_3d().direct_space_state if (require_los and is_inside_tree()) else null
 	for n in get_tree().get_nodes_in_group("enemies"):
 		if n is Node3D and n.has_method("is_alive_enemy") and bool(n.call("is_alive_enemy")):
 			var en := n as Node3D
 			var d := Vector2(en.global_position.x - global_position.x, en.global_position.z - global_position.z).length()
 			if d < best_d:
+				if space != null and d > 2.2:
+					var los := CombatSystem.has_line_of_sight(space, global_position, en.global_position)
+					if not bool(los["clear"]):
+						continue
 				best_d = d
 				best = en
 	return best

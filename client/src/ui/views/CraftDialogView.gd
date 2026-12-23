@@ -52,7 +52,16 @@ func close_dialog() -> void:
 
 
 func _wire_apk() -> void:
-	var cb := UnityUiBuilder.get_button(_find_node(_apk_root, "ButtonClose"))
+	var close_ctrl := _find_node(_apk_root, "ButtonClose")
+	if close_ctrl != null:
+		var cbg := ColorRect.new()
+		cbg.name = "CloseStripBg"
+		cbg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		cbg.color = Color(0.08, 0.11, 0.11, 0.78)
+		cbg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		close_ctrl.add_child(cbg)
+		close_ctrl.move_child(cbg, 0)
+	var cb := UnityUiBuilder.get_button(close_ctrl)
 	if cb != null:
 		cb.pressed.connect(close_dialog)
 	var buy_b := _find_node(_apk_root, "ButtonBuy")
@@ -106,18 +115,22 @@ func _wire_apk() -> void:
 		_slider_count_lbl = Label.new()
 		_slider_count_lbl.text = "Количество: 1"
 		_slider_count_lbl.anchor_left = 0.0; _slider_count_lbl.anchor_right = 1.0
-		_slider_count_lbl.offset_top = -24; _slider_count_lbl.offset_bottom = -2
+		_slider_count_lbl.offset_top = -30; _slider_count_lbl.offset_bottom = -8
 		_slider_count_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_slider_count_lbl.add_theme_font_size_override("font_size", 16)
+		_slider_count_lbl.add_theme_font_size_override("font_size", 15)
 		_slider_count_lbl.add_theme_color_override("font_color", Color(0.86, 0.90, 0.86))
 		if UiSpriteHelper.font_bold() != null:
 			_slider_count_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
 		psb.add_child(_slider_count_lbl)
+	var bpanel := _find_node(_apk_root, "ButtonsPanel")
+	if bpanel != null:
+		bpanel.offset_top += 20.0
+		bpanel.offset_bottom += 20.0
 
 	# Align APK RecipesPanel flush-left under TitlePanel & fix ScrollView/Viewport/HeaderBg internal offsets!
 	var rp := _find_node(_apk_root, "RecipesPanel")
 	if rp != null:
-		rp.anchor_left = 0.035; rp.anchor_right = 0.545
+		rp.anchor_left = 0.035; rp.anchor_right = 0.505
 		rp.anchor_top = 0.12; rp.anchor_bottom = 0.94
 		rp.offset_left = 0; rp.offset_right = 0; rp.offset_top = 0; rp.offset_bottom = 0
 	var sv := _find_node(_apk_root, "Scroll View")
@@ -128,7 +141,7 @@ func _wire_apk() -> void:
 	var dp := _find_node(_apk_root, "DescriptionPanel")
 	if dp != null:
 		dp.anchor_left = 0.57; dp.anchor_right = 0.905
-		dp.anchor_top = 0.08; dp.anchor_bottom = 0.94
+		dp.anchor_top = 0.12; dp.anchor_bottom = 0.94
 		dp.offset_left = 0; dp.offset_right = 0; dp.offset_top = 0; dp.offset_bottom = 0
 	if _title_lbl != null:
 		_title_lbl.anchor_left = 0.05; _title_lbl.anchor_right = 0.95
@@ -155,8 +168,9 @@ func _wire_apk() -> void:
 		vp.add_child(sc)
 		_recipe_grid = GridContainer.new()
 		_recipe_grid.columns = 5
+		_recipe_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_recipe_grid.add_theme_constant_override("h_separation", 8)
-		_recipe_grid.add_theme_constant_override("v_separation", 8)
+		_recipe_grid.add_theme_constant_override("v_separation", 6)
 		sc.add_child(_recipe_grid)
 
 		# Category tabs with official APK icons along bottom of RecipesPanel (clean centered 20x20 icons, zero clipping!)
@@ -210,6 +224,11 @@ func _wire_apk() -> void:
 		var rc := _find_node(_apk_root, rc_nm)
 		if rc != null:
 			_ing_slots.append(rc)
+	for grp_nm in ["EmptyCells", "Resources", "RecipeHighlightContainer"]:
+		var gnode := _find_node(_apk_root, grp_nm)
+		if gnode != null:
+			gnode.offset_top -= 22.0
+			gnode.offset_bottom -= 22.0
 
 	var bp_plus := UnityUiBuilder.get_button(_find_node(_apk_root, "ButtonPlus"))
 	if bp_plus != null:
@@ -232,7 +251,7 @@ func _wire_apk() -> void:
 		_count_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		_count_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_count_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		_count_lbl.add_theme_font_size_override("font_size", 22)
+		_count_lbl.add_theme_font_size_override("font_size", 19)
 		_count_lbl.add_theme_color_override("font_color", Color.WHITE)
 		_count_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
 		_count_lbl.add_theme_constant_override("outline_size", 3)
@@ -266,7 +285,8 @@ func _rebuild_recipe_grid() -> void:
 		var unlocked := CraftingSystem.is_unlocked(r)
 		var can := player != null and CraftingSystem.can_craft(r, player.inventory)
 		var btn := Button.new()
-		btn.custom_minimum_size = Vector2(76, 76)
+		btn.custom_minimum_size = Vector2(96, 80)
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var is_sel := (str(r.get("id", "")) == sel_id)
 		var bg_c := Color(0.14, 0.16, 0.15, 0.94) if unlocked else Color(0.10, 0.12, 0.14, 0.92)
 		var border := Color(0.28, 0.88, 0.72) if is_sel else (Color(0.42, 0.72, 0.45) if can else (Color(0.76, 0.56, 0.22) if not unlocked else Color(0.28, 0.30, 0.30)))
@@ -279,16 +299,24 @@ func _rebuild_recipe_grid() -> void:
 		UiSpriteHelper.apply_item_icon(tr, out_id)
 		btn.add_child(tr)
 		if not unlocked:
+			var req_lvl := int(r.get("required_level", 1))
+			var can_learn := WorldState.player_level >= req_lvl
+			var pill := PanelContainer.new()
+			pill.anchor_left = 1.0; pill.anchor_right = 1.0
+			pill.anchor_top = 1.0; pill.anchor_bottom = 1.0
+			pill.offset_left = -46; pill.offset_right = -3
+			pill.offset_top = -19; pill.offset_bottom = -3
+			pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			pill.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.05, 0.07, 0.08, 0.88), Color(0.86, 0.66, 0.24, 0.75) if can_learn else Color(0.85, 0.26, 0.22, 0.75), 1, 2))
 			var lock_lbl := Label.new()
-			lock_lbl.text = "Ур.%d" % int(r.get("required_level", 1))
-			lock_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-			lock_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			lock_lbl.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-			lock_lbl.offset_right = -4; lock_lbl.offset_top = 2
-			lock_lbl.add_theme_font_size_override("font_size", 11)
-			lock_lbl.add_theme_color_override("font_color", Color(0.96, 0.78, 0.32) if WorldState.player_level >= int(r.get("required_level", 1)) else Color(0.95, 0.35, 0.30))
+			lock_lbl.text = "Изуч." if can_learn else ("Ур.%d" % req_lvl)
+			lock_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			lock_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			lock_lbl.add_theme_font_size_override("font_size", 10)
+			lock_lbl.add_theme_color_override("font_color", Color(0.98, 0.82, 0.36) if can_learn else Color(0.98, 0.42, 0.36))
 			lock_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			btn.add_child(lock_lbl)
+			pill.add_child(lock_lbl)
+			btn.add_child(pill)
 		var rec_copy := r
 		btn.pressed.connect(func() -> void:
 			_selected_recipe = rec_copy
