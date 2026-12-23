@@ -60,7 +60,7 @@ func _ready() -> void:
 	else:
 		_enemy_pivot.name = "EnemyChevrons"
 		_enemy_pivot.rotation_degrees.x = -90.0
-		_enemy_pivot.scale = Vector3(0.55, 0.55, 0.55)
+		_enemy_pivot.scale = Vector3(0.30, 0.30, 0.30)
 		for ch in _enemy_pivot.get_children():
 			if ch is MeshInstance3D:
 				var m_ov := (ch as MeshInstance3D).get_surface_override_material(0)

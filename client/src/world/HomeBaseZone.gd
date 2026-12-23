@@ -159,6 +159,8 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 
 	if not WorldState.home_intro_shown:
 		WorldState.home_intro_shown = true
+		if is_instance_valid(_player):
+			_player.rotation_degrees.y = -75.0
 		var intro_txt := AssetRegistry.tr_i2("tutor_first_phrase", "А-а, как же болит голова... Где я? Что происходит?")
 		EventBus.speech_bubble_requested.emit(intro_txt, 6.0)
 

@@ -612,7 +612,15 @@ func _scan_sensors() -> void:
 		nearest_interactable = best
 		EventBus.interact_target_changed.emit(best)
 
-	var best_e := _find_best_enemy(10.0)
+	var wdef := equipment.get_weapon_def()
+	var wrange := float(wdef.get("range", 1.6))
+	var lock_dist := maxf(3.8, wrange + 1.4)
+	var best_e := _find_best_enemy(lock_dist)
+	if best_e == null:
+		# Still lock onto any enemy actively chasing/aggroed within 8.5m
+		var near_e := _find_best_enemy(8.5)
+		if near_e != null and near_e is EnemyController and int((near_e as EnemyController).ai_state) >= 1:
+			best_e = near_e
 	if best_e != current_enemy_target:
 		current_enemy_target = best_e
 		EventBus.attack_target_changed.emit(best_e)
