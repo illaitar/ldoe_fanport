@@ -682,14 +682,21 @@ class BravoBossController extends EnemyController:
 		ring.position.y = 0.04
 		add_child(ring)
 
-	func receive_damage(raw_dmg: int, is_crit: bool, attacker: Node, armor_pen: float = 0.0) -> int:
+	func receive_damage(
+		raw_dmg: int,
+		is_crit: bool,
+		attacker: Node,
+		armor_pen: float = 0.0,
+		damage_modifier: float = 1.0,
+		crit_multiplier: float = 1.0
+	) -> int:
 		if not is_alive_enemy():
 			return 0
 		_aggroed = true
 		var armor := float(def.get("armor", 12.0))
 		if enemy_id == "cocoon" and shield_active:
 			armor = 95.0
-		var dealt := health.apply_damage(raw_dmg, armor, is_crit, attacker, false, armor_pen)
+		var dealt := health.apply_damage(raw_dmg, armor, is_crit, attacker, false, armor_pen, damage_modifier, crit_multiplier, false)
 		if ai_state == AiState.IDLE:
 			ai_state = AiState.CHASE
 		_evaluate_hp_phase_triggers()

@@ -125,6 +125,23 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 	EndgameVehiclesSystem.spawn_atv_prop(self, Vector3(-7.6, 0.0, 9.2), 25.0, func() -> void: request_atv.emit())
 	EndgameVehiclesSystem.spawn_boat_prop(self, Vector3(8.8, 0.0, 14.5), -15.0, func() -> void: request_boat.emit())
 
+	# Authentic Lv.1 starter roaming zombie beside the broken Pickup Truck (matching 05_home_base.png / 18_apk_combat.png)
+	if not WorldState.home_starter_zombie_killed and is_instance_valid(_player):
+		var sz := EnemyController.new()
+		sz.setup("roaming_zombie", "home_starter_zombie", -1, _player, nav_grid, vfx, false)
+		sz.position = Vector3(-4.6, 0.0, 7.6)
+		sz.rotation_degrees.y = 145.0
+		if sz.health != null:
+			sz.health.died.connect(func(_k: Node) -> void:
+				WorldState.home_starter_zombie_killed = true
+			)
+		add_child(sz)
+
+	if not WorldState.home_intro_shown:
+		WorldState.home_intro_shown = true
+		var intro_txt := AssetRegistry.tr_i2("tutor_first_phrase", "А-а, как же болит голова... Где я? Что происходит?")
+		EventBus.speech_bubble_requested.emit(intro_txt, 6.0)
+
 	# Perimeter trees, rocks, berry bushes, mushrooms & grass tufts
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 202612

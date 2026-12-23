@@ -524,6 +524,58 @@ func _run_all() -> void:
 	_check(has_ai_surv and has_wildlife, "Pine Grove spawns real AiSurvivorController & WildlifeController")
 	_check(zm.day_night != null, "ZoneManager runs live SunLight DayNightSystem")
 
+	# 6. Deep IL2CPP ARM64 Disassembly Parity Assertions (Combat, AI Kinematics, FuelWorkbench)
+	# 6a. IEEE-754 Banker's Rounding (RVA 0x7F45C9C / 0x451ACE0) & post-armor modifier/crit order (RVA 0x7F45C9C / 0x5E48D44)
+	_check(HealthComp.bankers_round(2.5) == 2 and HealthComp.bankers_round(3.5) == 4 and HealthComp.bankers_round(4.5) == 4, "IL2CPP C# Math.Round (Banker's half-to-even) exact: 2.5->2, 3.5->4, 4.5->4")
+	_check(HealthComp.compute_armor_mitigated(10.0, 50.0) == 2, "IL2CPP Banker's rounding on armor damage exact (10 @ 50 armor = 2.5 -> 2)")
+	_check(HealthComp.calculate_weapon_damage(20.0, 100.0, 0.0, 1.0, true, 1.5, true) == 15, "IL2CPP UseMercenaryFormula applies crit AFTER armor mitigation (20 @ 100 armor x1.5 = 15)")
+	_check(HealthComp.compute_mercenary_armor_mitigated(20.0, 100.0, 0.5) == 13, "IL2CPP UseMercenaryFormula honors armor penetration (20 @ 50 effArmor = 13.33 -> 13)")
+
+	# 6b. EnemyController.def['armor'] applied on armored enemies + Riot Zombie frontal shield
+	var riot_en := EnemyController.new()
+	zm.add_child(riot_en)
+	riot_en.setup("riot_zombie", "test_riot", -1, zm.player, zm.nav_grid, zm.vfx_pool, false)
+	var riot_dealt := riot_en.receive_damage(100, false, zm.player, 0.0)
+	_check(riot_dealt == 53, "IL2CPP EnemyController reads def['armor']=15 on riot_zombie (100 -> 53, not 100)")
+	riot_en.queue_free()
+
+	# 6c. ConeWeaponAttackLocationAction::CheckAngle/CheckTarget (RVA 0x453DEC4 / 0x453DD68)
+	_check(CombatSystem.is_in_cone_deg(Vector3.ZERO, Vector3(0.0, 0.0, 1.0), Vector3(1.0, 0.0, 3.0), 5.0, 21.0), "IL2CPP ConeWeaponAttack accepts target at 18.4 deg inside 21 deg shotgun half-cone")
+	_check(not CombatSystem.is_in_cone_deg(Vector3.ZERO, Vector3(0.0, 0.0, 1.0), Vector3(2.0, 0.0, 3.0), 5.0, 21.0), "IL2CPP ConeWeaponAttack rejects target at 33.7 deg outside 21 deg shotgun half-cone")
+	_check(not CombatSystem.is_in_cone_deg(Vector3.ZERO, Vector3(0.0, 0.0, 1.0), Vector3(0.0, 0.0, 6.0), 5.0, 21.0), "IL2CPP ConeWeaponAttack rejects target beyond squared range")
+
+	# 6d. JumpWeaponAttackLocationAction parabola & gravity duration (RVA 0x4567F40 / 0x4568FBC / 0x456965C)
+	var jh := EnemyController.calc_jump_height(Vector3.ZERO, Vector3(3.0, 0.0, 0.0), 0.55)
+	var jdur := EnemyController.calc_jump_duration(jh, 1.0)
+	var jmid := EnemyController.calc_jump_position(Vector3.ZERO, Vector3(3.0, 0.0, 0.0), jh, 0.5)
+	var jend := EnemyController.calc_jump_position(Vector3.ZERO, Vector3(3.0, 0.0, 0.0), jh, 1.0)
+	_check(absf(jh - 1.65) < 0.01 and absf(jdur - 2.0 * sqrt(2.0 * jh / 9.81)) < 0.001, "IL2CPP JumpWeaponAttack height (%.2fm) & gravity duration (%.3fs) exact" % [jh, jdur])
+	_check(absf(jmid.y - jh) < 0.001 and absf(jend.y) < 0.001 and absf(jend.x - 3.0) < 0.001, "IL2CPP JumpWeaponAttack 4*h*(t - t^2) parabola peaks at t=0.5 and lands cleanly")
+
+	# 6e. ChargeWeaponAttackLocationAction kinematics, CheckTargetAhead <= 90 deg, CheckCirclesIntersection (RVA 0x451A444 / 0x4539894 / 0x4539CE4)
+	var mt_short := EnemyController.calc_movement_time(14.0, 13.5, 4.0)
+	var mt_long := EnemyController.calc_movement_time(14.0, 13.5, 13.0)
+	_check(absf(mt_short - sqrt(8.0 / 14.0)) < 0.001 and mt_long > mt_short, "IL2CPP AttackHelper.CalcMovementTime exact piecewise kinematics (%.3fs / %.3fs)" % [mt_short, mt_long])
+	_check(EnemyController.is_charge_target_ahead(Vector3.ZERO, Vector3(0.0, 0.0, 1.0), Vector3(0.5, 0.0, 0.5)), "IL2CPP Charge CheckTargetAhead accepts target in front (45 deg <= 90 deg)")
+	_check(not EnemyController.is_charge_target_ahead(Vector3.ZERO, Vector3(0.0, 0.0, 1.0), Vector3(0.0, 0.0, -0.8)), "IL2CPP Charge CheckTargetAhead rejects target behind charger (180 deg > 90 deg)")
+	_check(EnemyController.check_charge_circles_intersection(Vector3.ZERO, Vector3(0.0, 0.0, 1.0), 0.95, Vector3(0.0, 0.0, 0.8), 0.40), "IL2CPP Charge CheckCirclesIntersection detects frontal overlap")
+	_check(not EnemyController.check_charge_circles_intersection(Vector3.ZERO, Vector3(0.0, 0.0, 1.0), 0.95, Vector3(0.0, 0.0, 2.0), 0.40), "IL2CPP Charge CheckCirclesIntersection rejects out-of-radius target")
+
+	# 6f. FuelWorkbench::InnerUpdate (RVA 0x5E7D85C) & Refuel (RVA 0x5E7BA90): 1-by-1 stack refuel + idle lit-log burnout
+	WorldState.home_workbenches["il2cpp_test_furnace"] = {
+		"out_id": "iron_bar", "out_per": 1, "dur": 4.0, "progress": 0.0,
+		"queued": 1, "ready": 0, "needs_fuel": true,
+		"fuel_sec": 0.0, "fuel_stack_count": 3, "fuel_unit_sec": 10.0,
+	}
+	WorldState._tick_workbenches(4.0)
+	var fwb1: Dictionary = WorldState.home_workbenches["il2cpp_test_furnace"] as Dictionary
+	var refuel_one_ok := int(fwb1.get("ready", 0)) == 1 and int(fwb1.get("fuel_stack_count", -1)) == 2 and absf(float(fwb1.get("fuel_sec", -1.0)) - 6.0) < 0.01
+	WorldState._tick_workbenches(8.0) # Idle: burns remaining 6s lit log to 0 WITHOUT popping next log from stack!
+	var fwb2: Dictionary = WorldState.home_workbenches["il2cpp_test_furnace"] as Dictionary
+	var idle_burn_ok := absf(float(fwb2.get("fuel_sec", -1.0))) < 0.01 and int(fwb2.get("fuel_stack_count", -1)) == 2
+	WorldState.home_workbenches.erase("il2cpp_test_furnace")
+	_check(refuel_one_ok and idle_burn_ok, "IL2CPP FuelWorkbench Refuel() pops 1 fuel unit & idle burns lit log without consuming stack")
+
 	zm.queue_free()
 	print("=== RESULT: %d PASSED, %d FAILED ===" % [_passed, _failed])
 	get_tree().quit(0 if _failed == 0 else 1)

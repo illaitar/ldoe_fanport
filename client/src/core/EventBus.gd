@@ -19,6 +19,7 @@ signal search_progress_changed(active: bool, progress: float, world_pos: Vector3
 signal damage_dealt(target: Node, amount: int, is_crit: bool, world_pos: Vector3)
 signal toast_requested(text: String)
 signal floating_delta_requested(text: String, is_alert: bool)
+signal speech_bubble_requested(text: String, duration: float)
 
 signal location_changed(location_id: String, sub_floor: int)
 signal travel_arrived(location_id: String)

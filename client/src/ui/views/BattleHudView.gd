@@ -52,6 +52,9 @@ var _minimap_vp: SubViewport = null
 var _minimap_cam: Camera3D = null
 var _quest_tracker_btn: Button = null
 var _quest_tracker_lbl: Label = null
+var _speech_panel: PanelContainer = null
+var _speech_lbl: Label = null
+var _speech_timer: float = 0.0
 var _mobile_layout: bool = true
 var _dmg_vignette: ColorRect = null
 var _status_vignette: ColorRect = null
@@ -462,6 +465,30 @@ func _build_hud() -> void:
 	_quest_tracker_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_quest_tracker_btn.add_child(_quest_tracker_lbl)
 
+	# 12. Authentic LDoE world-projected Survivor speech bubble (matching 05_home_base.png!)
+	_speech_panel = PanelContainer.new()
+	_speech_panel.name = "SurvivorSpeechBubble"
+	_speech_panel.visible = false
+	_speech_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_speech_panel.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.07, 0.08, 0.07, 0.78), Color(0.25, 0.27, 0.25, 0.35), 1, 2))
+	add_child(_speech_panel)
+	var sp_pad := MarginContainer.new()
+	sp_pad.add_theme_constant_override("margin_left", 12)
+	sp_pad.add_theme_constant_override("margin_right", 12)
+	sp_pad.add_theme_constant_override("margin_top", 7)
+	sp_pad.add_theme_constant_override("margin_bottom", 7)
+	sp_pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_speech_panel.add_child(sp_pad)
+	_speech_lbl = Label.new()
+	_speech_lbl.custom_minimum_size = Vector2(280, 0)
+	_speech_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_speech_lbl.add_theme_font_size_override("font_size", 15)
+	_speech_lbl.add_theme_color_override("font_color", Color(0.95, 0.96, 0.94))
+	if UiSpriteHelper.font_regular() != null:
+		_speech_lbl.add_theme_font_override("font", UiSpriteHelper.font_regular())
+	_speech_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sp_pad.add_child(_speech_lbl)
+
 
 func _build_live_minimap(mm_host: Control) -> void:
 	# Circular-masked SubViewport sharing main World3D + Battle.unity MiniMapCamera (ortho size=30, top-down)
@@ -555,8 +582,12 @@ func _connect_events() -> void:
 	EventBus.settings_changed.connect(func() -> void:
 		set_mobile_layout(WorldState.mobile_hud_enabled)
 	)
+	EventBus.speech_bubble_requested.connect(show_speech_bubble)
 	EventBus.location_changed.connect(func(lid: String, floor_i: int) -> void:
 		visible = (lid != "global_map")
+		if _speech_panel != null and lid != "home_base":
+			_speech_panel.visible = false
+			_speech_timer = 0.0
 		if _build_btn != null:
 			_build_btn.visible = (lid == "home_base")
 		if _minimap != null:
@@ -702,9 +733,39 @@ func push_notification(text: String, is_alert: bool = false) -> void:
 		EventBus.toast_requested.emit(text)
 
 
+func show_speech_bubble(text: String, duration: float = 5.5) -> void:
+	if _speech_panel == null or _speech_lbl == null or text.is_empty():
+		return
+	_speech_lbl.text = text
+	_speech_timer = maxf(1.0, duration)
+	_speech_panel.visible = true
+	_speech_panel.modulate.a = 1.0
+	_update_speech_bubble_pos()
+
+
+func _update_speech_bubble_pos() -> void:
+	if _speech_panel == null or not _speech_panel.visible:
+		return
+	var cam := get_viewport().get_camera_3d() if get_viewport() != null else null
+	var anchor := (player.global_position + Vector3(0.0, 2.45, 0.0)) if is_instance_valid(player) else Vector3(0.0, 2.45, 0.0)
+	var bsz := _speech_panel.get_combined_minimum_size()
+	if cam != null and not cam.is_position_behind(anchor):
+		var sp := cam.unproject_position(anchor)
+		_speech_panel.position = Vector2(clampf(sp.x - bsz.x * 0.5, 16.0, 1264.0 - bsz.x), clampf(sp.y - bsz.y - 8.0, 64.0, 640.0 - bsz.y))
+	else:
+		_speech_panel.position = Vector2(640.0 - bsz.x * 0.5, 210.0)
+
+
 func _process(delta: float) -> void:
 	if _search_active:
 		_update_search_bar_pos()
+	if _speech_timer > 0.0 and _speech_panel != null:
+		_speech_timer -= delta
+		_update_speech_bubble_pos()
+		if _speech_timer <= 0.0:
+			_speech_panel.visible = false
+		elif _speech_timer < 0.6:
+			_speech_panel.modulate.a = clampf(_speech_timer / 0.6, 0.0, 1.0)
 	if _dmg_vignette != null and _dmg_vignette_alpha > 0.001:
 		_dmg_vignette_alpha = maxf(0.0, _dmg_vignette_alpha - delta * 1.45)
 		_dmg_vignette.color = Color(0.75, 0.04, 0.04, _dmg_vignette_alpha)

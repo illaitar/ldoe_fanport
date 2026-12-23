@@ -133,11 +133,18 @@ class BigOneEnemy extends EnemyController:
 		_aggroed = true
 		ai_state = EnemyController.AiState.CHASE
 
-	func receive_damage(raw_dmg: int, is_crit: bool, attacker: Node, armor_pen: float = 0.0) -> int:
+	func receive_damage(
+		raw_dmg: int,
+		is_crit: bool,
+		attacker: Node,
+		armor_pen: float = 0.0,
+		damage_modifier: float = 1.0,
+		crit_multiplier: float = 1.0
+	) -> int:
 		if not is_alive_enemy():
 			return 0
 		_aggroed = true
-		var dealt := health.apply_damage(raw_dmg, BIG_ONE_ARMOR, is_crit, attacker, false, armor_pen)
+		var dealt := health.apply_damage(raw_dmg, BIG_ONE_ARMOR, is_crit, attacker, false, armor_pen, damage_modifier, crit_multiplier, false)
 		if ai_state == EnemyController.AiState.IDLE:
 			ai_state = EnemyController.AiState.CHASE
 		return dealt

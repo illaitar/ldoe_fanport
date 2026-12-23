@@ -33,7 +33,7 @@ static var _anim_lib_cache: Dictionary = {}  # rig_id -> AnimationLibrary
 static var _part_mat_cache: Dictionary = {}  # key -> Material
 
 
-static func build_rig(rig_id: String, cast_shadows: bool = true, ui_mode: bool = false) -> Dictionary:
+static func build_rig(rig_id: String, cast_shadows: bool = true, ui_mode: bool = false, enable_xray: bool = true) -> Dictionary:
 	var spec := AssetRegistry.get_rig_spec(rig_id)
 	if spec.is_empty():
 		return {}
@@ -99,7 +99,7 @@ static func build_rig(rig_id: String, cast_shadows: bool = true, ui_mode: bool =
 		if not mat_key.is_empty():
 			mat = MaterialFactory.get_material(mat_key)
 		if mat == null:
-			mat = _get_part_material(str(pt.get("tex_key", "")), pt.get("tint", null), rig_id, pname, ui_mode)
+			mat = _get_part_material(str(pt.get("tex_key", "")), pt.get("tint", null), rig_id, pname, ui_mode, enable_xray)
 		if mat != null:
 			for s_i in range(mesh.get_surface_count()):
 				mi.set_surface_override_material(s_i, mat)
@@ -304,8 +304,8 @@ static func attach_weapon(hand_mount: Node3D, prefab_id: String) -> Marker3D:
 	return muzzle
 
 
-static func _get_part_material(tex_key: String, tint: Variant, rig_id: String = "", part_name: String = "", ui_mode: bool = false) -> Material:
-	var ck := tex_key + "|" + str(tint) + "|" + rig_id + "|" + part_name + "|" + ("ui" if ui_mode else "w")
+static func _get_part_material(tex_key: String, tint: Variant, rig_id: String = "", part_name: String = "", ui_mode: bool = false, enable_xray: bool = true) -> Material:
+	var ck := tex_key + "|" + str(tint) + "|" + rig_id + "|" + part_name + "|" + ("ui" if ui_mode else ("wx" if enable_xray else "wnx"))
 	if _part_mat_cache.has(ck):
 		return _part_mat_cache[ck] as Material
 	var uv_sc := Vector2.ONE
@@ -333,7 +333,7 @@ static func _get_part_material(tex_key: String, tint: Variant, rig_id: String = 
 		var ta := tint as Array
 		col = Color(float(ta[0]) / 255.0, float(ta[1]) / 255.0, float(ta[2]) / 255.0, 1.0).lerp(Color.WHITE, 0.45)
 	var mat := MaterialFactory.make_character_material(tex_key, col, uv_sc, uv_off, ui_mode)
-	if rig_id == "survivor" and not ui_mode and ResourceLoader.exists("res://shaders/ldoe_xray.gdshader"):
+	if rig_id == "survivor" and not ui_mode and enable_xray and ResourceLoader.exists("res://shaders/ldoe_xray.gdshader"):
 		var xmat := ShaderMaterial.new()
 		xmat.shader = load("res://shaders/ldoe_xray.gdshader") as Shader
 		mat.next_pass = xmat

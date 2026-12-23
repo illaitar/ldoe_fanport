@@ -32,6 +32,7 @@ var _jump_start: Vector3 = Vector3.ZERO
 var _jump_target: Vector3 = Vector3.ZERO
 var _jump_elapsed: float = 0.0
 var _jump_duration: float = 0.55
+var _jump_height: float = 1.45
 var _turret_base_yaw: float = 0.0
 var _turret_yaw_init: bool = false
 var _turret_grenade_cd: float = 4.5
@@ -126,20 +127,88 @@ func interrupt_boss_feeding() -> bool:
 	return false
 
 
-func receive_damage(raw_dmg: int, is_crit: bool, attacker: Node, armor_pen: float = 0.0) -> int:
+func receive_damage(
+	raw_dmg: int,
+	is_crit: bool,
+	attacker: Node,
+	armor_pen: float = 0.0,
+	damage_modifier: float = 1.0,
+	crit_multiplier: float = 1.0
+) -> int:
 	if not is_alive_enemy():
 		return 0
 	_aggroed = true
-	var armor := 0.0
-	if enemy_id == "blind_one" and ai_state != AiState.STUNNED:
-		# Exact decompiled AttackHelper.ApplyArmorReduction (RVA 0x451ace0): 95 armor -> ~85% reduction until wall stun!
-		armor = 95.0
-	elif _hard_mode and enemy_id != "blind_one":
-		armor = 16.0
-	var dealt := health.apply_damage(raw_dmg, armor, is_crit, attacker, false, armor_pen)
+	var armor := float(def.get("armor", 0.0))
+	if enemy_id == "blind_one":
+		armor = 0.0 if ai_state == AiState.STUNNED else 95.0
+	elif _hard_mode:
+		armor = maxf(armor, 16.0)
+	var dealt := health.apply_damage(raw_dmg, armor, is_crit, attacker, false, armor_pen, damage_modifier, crit_multiplier, false)
 	if ai_state == AiState.IDLE:
 		ai_state = AiState.CHASE
 	return dealt
+
+
+static func calc_jump_height(start_pos: Vector3, finish_pos: Vector3, height_mod: float = 0.55) -> float:
+	# Exact JumpAttackFeasibilityHelper::CalcHeight (RVA 0x4567F40): distance(start, finish) * heightMod.
+	return clampf(start_pos.distance_to(finish_pos) * height_mod, 0.65, 2.2)
+
+
+static func calc_jump_duration(height: float, duration_mod: float = 1.0) -> float:
+	# Exact JumpWeaponAttackLocationAction::CalcJumpDuration (RVA 0x4568FBC): 2 * sqrt(2 * h / 9.81) * mod.
+	return maxf(0.18, 2.0 * sqrt(2.0 * maxf(0.05, height) / 9.81) * duration_mod)
+
+
+static func calc_jump_position(start_pos: Vector3, finish_pos: Vector3, height: float, t: float) -> Vector3:
+	# Exact JumpWeaponAttackLocationAction::GetNextFramePosition (RVA 0x456965C):
+	# pos = lerp(start, finish, t) + UP * height * 4 * (t - t^2)
+	var tc := clampf(t, 0.0, 1.0)
+	var p := start_pos.lerp(finish_pos, tc)
+	p.y += height * 4.0 * (tc - tc * tc)
+	return p
+
+
+static func calc_movement_time(accel: float, max_speed: float, distance: float) -> float:
+	# Exact AttackHelper::CalcMovementTime (RVA 0x451A444).
+	if accel <= 0.0 or max_speed <= 0.0 or distance <= 0.0:
+		return 0.0
+	var t_accel := max_speed / accel
+	var d_accel := 0.5 * accel * t_accel * t_accel
+	if d_accel < distance:
+		return t_accel + (distance - d_accel) / max_speed
+	return sqrt(2.0 * distance / accel)
+
+
+static func is_charge_target_ahead(source_pos: Vector3, charge_dir: Vector3, target_pos: Vector3) -> bool:
+	# Exact ChargeWeaponAttackLocationAction::CheckTargetAhead (RVA 0x4539894): angle <= 90.0 deg.
+	return CombatSystem.is_in_cone_deg(source_pos, charge_dir, target_pos, 9999.0, 90.0)
+
+
+static func check_charge_circles_intersection(
+	source_pos: Vector3,
+	charge_dir: Vector3,
+	charge_radius: float,
+	target_pos: Vector3,
+	target_radius: float
+) -> bool:
+	# Exact ChargeWeaponAttackLocationAction::CheckCirclesIntersection (RVA 0x4539CE4):
+	# 1. distSq(target, source) <= (chargeRadius + targetRadius)^2
+	# 2. swept circle centered at source - 0.75 * (2 * chargeRadius) * dir, radius (2*chargeRadius + targetRadius).
+	var dx := target_pos.x - source_pos.x
+	var dz := target_pos.z - source_pos.z
+	var r1 := charge_radius + target_radius
+	if dx * dx + dz * dz > r1 * r1:
+		return false
+	var d2 := charge_radius * 2.0
+	var dir_n := Vector3(charge_dir.x, 0.0, charge_dir.z)
+	if dir_n.length_squared() > 1e-10:
+		dir_n = dir_n.normalized()
+	var cx := source_pos.x + dir_n.x * d2 * (-0.75)
+	var cz := source_pos.z + dir_n.z * d2 * (-0.75)
+	var sdx := target_pos.x - cx
+	var sdz := target_pos.z - cz
+	var r2 := d2 + target_radius
+	return (sdx * sdx + sdz * sdz) <= (r2 * r2)
 
 
 func _physics_process(delta: float) -> void:
@@ -156,11 +225,11 @@ func _physics_process(delta: float) -> void:
 		_tick_turret(delta, to_p, dist)
 		return
 
-	# Exact decompiled ConeDetectorRequirement (RVA 0x4756ec8): frontal vision cone vs rear proximity!
+	# ConeDetectorRequirement (RVA 0x4752C60): 130 deg frontal vision cone (65 deg half-angle) vs rear proximity.
 	var aggro_r := float(def.get("aggro_radius", def.get("aggro_range", 8.5)))
 	var sneak_mult := float(def.get("sneak_aggro_mult", 0.45))
 	var efwd := Vector3(sin(rotation.y), 0.0, cos(rotation.y))
-	var in_front_cone := dist > 0.05 and efwd.dot(to_p.normalized()) >= 0.42 # ~130 deg frontal vision cone
+	var in_front_cone := dist > 0.05 and CombatSystem.is_in_cone_deg(global_position, efwd, player_ref.global_position, 9999.0, 65.0)
 	if player_ref.status != null and player_ref.status.is_stinky():
 		aggro_r *= 1.55
 	elif not _aggroed:
@@ -327,25 +396,23 @@ func _finish_special() -> void:
 	if enemy_id == "blind_one":
 		ai_state = AiState.CHARGE
 		_charge_speed = 6.5
-		_state_timer = 1.35
+		_state_timer = maxf(1.1, calc_movement_time(14.0, 13.5, 13.0))
 		_play_anim("charge")
 		return
 	if enemy_id in ["floater_bloater", "toxic_abomination"]:
-		# Enter parabolic Jump phase (JumpWeaponAttackLocationAction RVA 0x456d130)!
+		# JumpWeaponAttackLocationAction (RVA 0x4568C94, 0x4568FBC, 0x456965C)
 		_jump_start = global_position
 		_jump_target = _special_target_pos
 		_jump_elapsed = 0.0
-		_jump_duration = 0.45
+		_jump_height = calc_jump_height(_jump_start, _jump_target, 0.55)
+		_jump_duration = calc_jump_duration(_jump_height, 0.85)
 		ai_state = AiState.JUMP
 		return
 	if enemy_id == "toxic_spitter":
 		AudioHub.play_sfx("sounds_bravo_zombie_pod_boss_spit", -3.0)
-		# Exact ConeWeaponAttackLocationAction (RVA 0x4541d80): directional cone (range + halfAngle + wall LOS)!
-		var to_p := player_ref.global_position - global_position
-		to_p.y = 0.0
-		var d := to_p.length()
+		# ConeWeaponAttackLocationAction (RVA 0x453DD68 / 0x453DEC4): range + 28 deg half-angle + wall LOS.
 		var max_r := float(def.get("spit_range", 7.5))
-		var in_cone := d <= max_r and (d < 0.35 or to_p.normalized().dot(_special_dir) >= 0.8829) # 28 deg half-angle
+		var in_cone := CombatSystem.is_in_cone_deg(global_position, _special_dir, player_ref.global_position, max_r, 28.0)
 		if in_cone:
 			var slos := CombatSystem.has_line_of_sight(get_world_3d().direct_space_state, global_position, player_ref.global_position)
 			if bool(slos["clear"]):
@@ -359,9 +426,7 @@ func _finish_special() -> void:
 func _tick_jump_slam(delta: float) -> void:
 	_jump_elapsed += delta
 	var t := clampf(_jump_elapsed / maxf(0.1, _jump_duration), 0.0, 1.0)
-	var xz := _jump_start.lerp(_jump_target, t)
-	var arc_y := sin(t * PI) * 1.45
-	global_position = Vector3(xz.x, arc_y, xz.z)
+	global_position = calc_jump_position(_jump_start, _jump_target, _jump_height, t)
 	if t >= 1.0:
 		global_position = Vector3(_jump_target.x, 0.0, _jump_target.z)
 		AudioHub.play_sfx("sounds_zombie_tank_tower_jump_finish_01", -3.0)
@@ -374,17 +439,20 @@ func _tick_jump_slam(delta: float) -> void:
 
 func _tick_blind_one_charge(delta: float) -> void:
 	_state_timer -= delta
-	# Exact ChargeWeaponAttackLocationAction accelerating charge (UpdateSpeed)!
-	_charge_speed = minf(13.5, _charge_speed + delta * 14.0)
+	# AttackInMovementLocationActionBase`1::UpdateSpeed (RVA 0x7B208B0): accelerate while speed < maxSpeed.
+	if _charge_speed < 13.5:
+		_charge_speed = minf(13.5, _charge_speed + delta * 14.0)
 	velocity = _charge_dir * _charge_speed
 	move_and_slide()
 	global_position.y = 0.0
-	if global_position.distance_to(player_ref.global_position) < 1.35:
+	# ChargeWeaponAttackLocationAction::CheckTargetAhead (RVA 0x4539894) + CheckCirclesIntersection (RVA 0x4539CE4)
+	if is_charge_target_ahead(global_position, _charge_dir, player_ref.global_position) \
+		and check_charge_circles_intersection(global_position, _charge_dir, 0.95, player_ref.global_position, 0.40):
 		player_ref.receive_enemy_hit(45, false, self)
 		ai_state = AiState.CHASE
 		return
 	if get_slide_collision_count() > 0:
-		# Hit bunker wall -> STUNNED for 5.0s (armor drops to 0!)
+		# Hit bunker wall -> STUNNED for 5.0s (armor drops to 0)
 		ai_state = AiState.STUNNED
 		_state_timer = 5.0
 		EventBus.toast_requested.emit("Слепой оглушён о стену! Бейте сейчас (5 сек)!")
@@ -397,7 +465,6 @@ func _tick_turret(delta: float, to_p: Vector3, dist: float) -> void:
 	if not _turret_yaw_init:
 		_turret_base_yaw = rotation.y
 		_turret_yaw_init = true
-	# Tick active heavy turret telegraphed grenade flight regardless of LOS
 	if _turret_grenade_timer > 0.0:
 		_turret_grenade_timer -= delta
 		if _turret_grenade_timer <= 0.0:
@@ -405,13 +472,13 @@ func _tick_turret(delta: float, to_p: Vector3, dist: float) -> void:
 			var gd := Vector2(player_ref.global_position.x - _turret_grenade_pos.x, player_ref.global_position.z - _turret_grenade_pos.z).length()
 			if gd <= float(def.get("grenade_radius", 2.35)):
 				player_ref.receive_enemy_hit(int(def.get("grenade_damage", 45)), false, self)
-	if dist > float(def.get("aggro_range", 10.5)):
+	var max_r := float(def.get("aggro_range", 10.5))
+	var follow_angle := float(def.get("follow_angle", 75.0))
+	var base_fwd := Vector3(sin(_turret_base_yaw), 0.0, cos(_turret_base_yaw))
+	# TurretWeaponAttackLocationAction::HasTarget / CheckAngle (RVA 0x4656230 / 0x4656384)
+	if not CombatSystem.is_in_cone_deg(global_position, base_fwd, player_ref.global_position, max_r, follow_angle):
 		return
-	# Exact TurretWeaponAttackLocationAction::CheckAngle (RVA 0x4656230): FollowAngle sector check!
 	var want_yaw := atan2(to_p.x, to_p.z)
-	var yaw_diff := absf(wrapf(want_yaw - _turret_base_yaw, -PI, PI))
-	if yaw_diff > deg_to_rad(75.0):
-		return
 	var los := CombatSystem.has_line_of_sight(get_world_3d().direct_space_state, global_position, player_ref.global_position)
 	if not bool(los["clear"]):
 		return
@@ -472,7 +539,7 @@ func _on_died(_killer: Node) -> void:
 
 	# Direct corpse looting (NO fake chests!) + authentic Hard Mode specialist drops
 	_corpse_loot = ConfigDB.roll_loot(str(def.get("loot_table", "zombie_common")))
-	if _hard_mode and floor_idx >= 2:
+	if _hard_mode and floor_idx >= 2 and floor_idx <= 4:
 		if enemy_id == "blind_one":
 			_corpse_loot.append({"item_id": "coupon_red", "count": 10, "durability": 0})
 			_corpse_loot.append({"item_id": "bunker_notebook", "count": 3, "durability": 0})

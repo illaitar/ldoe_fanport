@@ -148,7 +148,7 @@ func _build_camera_and_lighting() -> void:
 func _build_player_pin() -> void:
 	_player_pin = Node3D.new()
 	_player_pin.name = "MapPlayerPin"
-	var rig := RigBuilder.build_rig("survivor", false, false)
+	var rig := RigBuilder.build_rig("survivor", false, false, false)
 	if not rig.is_empty():
 		var rr := rig["root"] as Node3D
 		rr.scale = Vector3(1.15, 1.15, 1.15)

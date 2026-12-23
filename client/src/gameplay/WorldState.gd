@@ -64,6 +64,8 @@ var horde_next_unix: int = 0
 var last_workbench_unix: int = 0
 
 # Home Base state
+var home_intro_shown: bool = false
+var home_starter_zombie_killed: bool = false
 var home_tiles: Dictionary = {}       # "x,z" -> {"floor": 1, "wall_n": 0, ...}
 var home_workbenches: Dictionary = {} # bench_id -> {"input":..., "output":..., "progress":...}
 var home_chests: Dictionary = {}      # chest_id -> Array[Dictionary]
@@ -334,31 +336,63 @@ func _process(delta: float) -> void:
 
 
 func _tick_workbenches(elapsed: float) -> void:
-	# Tick persistent timed Home Base workbench production queues (with fuel burn & 20-item output cap)!
+	# Exact libil2cpp.so FuelWorkbench::InnerUpdate (RVA 0x5E7D85C) & Refuel (RVA 0x5E7BA90):
+	# 1. While elapsed > 0 and recipe can run (queued > 0, ready < 20):
+	#    if fuel_sec <= 0: Refuel() pops 1 item from fuel_stack into fuel_sec (or stops work).
+	#    dt = min(elapsed, fuel_sec); burn fuel_sec -= dt; advance craft progress.
+	# 2. After loop: if elapsed > 0 and active fuel_sec > 0 (lit log in firebox),
+	#    fuel_sec = max(0.0, fuel_sec - elapsed) WITHOUT refueling a new log while idle.
+	if elapsed <= 0.0:
+		return
 	for bid in home_workbenches.keys():
 		var wb := home_workbenches[bid] as Dictionary
 		var q_cnt := int(wb.get("queued", 0))
 		var r_cnt := int(wb.get("ready", 0))
-		if q_cnt <= 0 or r_cnt >= 20:
-			continue
 		var needs_fuel := bool(wb.get("needs_fuel", false))
-		var fuel_sec := float(wb.get("fuel_sec", 0.0))
-		var rem_dt := elapsed
-		if needs_fuel:
-			if fuel_sec <= 0.0:
-				continue
-			rem_dt = minf(rem_dt, fuel_sec)
-			wb["fuel_sec"] = maxf(0.0, fuel_sec - rem_dt)
+		var fuel_sec := maxf(0.0, float(wb.get("fuel_sec", 0.0)))
+		var fuel_stack_cnt := maxi(0, int(wb.get("fuel_stack_count", 0)))
+		var fuel_unit_sec := maxf(1.0, float(wb.get("fuel_unit_sec", 20.0)))
 		var dur := maxf(1.0, float(wb.get("dur", 6.0)))
-		var prog := float(wb.get("progress", 0.0)) + rem_dt
-		var out_per := int(wb.get("out_per", 1))
-		while prog >= dur and q_cnt > 0 and r_cnt < 20:
-			prog -= dur
-			q_cnt -= 1
-			r_cnt = mini(20, r_cnt + out_per)
+		var prog := maxf(0.0, float(wb.get("progress", 0.0)))
+		var out_per := maxi(1, int(wb.get("out_per", 1)))
+		var rem_dt := elapsed
+
+		while rem_dt > 0.0 and q_cnt > 0 and r_cnt < 20:
+			if needs_fuel:
+				if fuel_sec <= 0.0:
+					if fuel_stack_cnt <= 0:
+						break
+					fuel_stack_cnt -= 1
+					fuel_sec = fuel_unit_sec
+					wb["fuel_max"] = fuel_sec
+				var step := minf(rem_dt, fuel_sec)
+				fuel_sec = maxf(0.0, fuel_sec - step)
+				rem_dt -= step
+				prog += step
+			else:
+				prog += rem_dt
+				rem_dt = 0.0
+
+			while prog >= dur and q_cnt > 0 and r_cnt < 20:
+				prog -= dur
+				q_cnt -= 1
+				r_cnt = mini(20, r_cnt + out_per)
+
+			if q_cnt <= 0 or r_cnt >= 20:
+				prog = 0.0
+				break
+
+		# Exact FuelWorkbench::InnerUpdate post-loop (0x5E81F3C..0x5E81F70): active lit fuel burns out while idle.
+		if needs_fuel and rem_dt > 0.0 and fuel_sec > 0.0:
+			fuel_sec = maxf(0.0, fuel_sec - rem_dt)
+
 		wb["queued"] = q_cnt
 		wb["ready"] = r_cnt
 		wb["progress"] = prog if (q_cnt > 0 and r_cnt < 20) else 0.0
+		if needs_fuel:
+			wb["fuel_sec"] = fuel_sec
+			if wb.has("fuel_stack_count") or fuel_stack_cnt > 0:
+				wb["fuel_stack_count"] = fuel_stack_cnt
 		home_workbenches[bid] = wb
 
 
@@ -539,6 +573,8 @@ func create_authentic_starter_inventory(inv: InventoryComp, equip: EquipmentComp
 	chopper_fuel = 0.0
 	bunker_code_known = false
 	bunker_unlocked = false
+	home_intro_shown = false
+	home_starter_zombie_killed = false
 	for sk in EquipmentComp.SLOTS:
 		equip.set_slot(sk, {})
 	inv.deserialize([])
@@ -634,6 +670,8 @@ func serialize() -> Dictionary:
 		"bunker_gas_valve_closed": bunker_gas_valve_closed,
 		"horde_next_unix": horde_next_unix,
 		"last_workbench_unix": int(Time.get_unix_time_from_system()),
+		"home_intro_shown": home_intro_shown,
+		"home_starter_zombie_killed": home_starter_zombie_killed,
 		"home_tiles": home_tiles,
 		"home_workbenches": home_workbenches,
 		"home_chests": home_chests,
@@ -730,6 +768,8 @@ func deserialize(d: Dictionary) -> void:
 	var offline_dt := clampf(float(int(Time.get_unix_time_from_system()) - last_workbench_unix), 0.0, 86400.0)
 	if offline_dt > 1.0:
 		_tick_workbenches(offline_dt)
+	home_intro_shown = bool(d.get("home_intro_shown", false))
+	home_starter_zombie_killed = bool(d.get("home_starter_zombie_killed", false))
 	home_tiles = (d.get("home_tiles", {}) as Dictionary).duplicate(true)
 	home_workbenches = (d.get("home_workbenches", {}) as Dictionary).duplicate(true)
 	home_chests = (d.get("home_chests", {}) as Dictionary).duplicate(true)

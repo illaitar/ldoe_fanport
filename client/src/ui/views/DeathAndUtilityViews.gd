@@ -1280,7 +1280,12 @@ func _rebuild_workbench_ui() -> void:
 	if _conv_fuel_cell != null:
 		_conv_fuel_cell.visible = needs_fuel
 		if needs_fuel:
-			_set_apk_cell_visual(_conv_fuel_cell, "wood_log" if fuel_sec > 0.0 else "", ("%dс" % int(fuel_sec)) if fuel_sec > 0.0 else "", fuel_sec > 0.0 and q_cnt > 0)
+			var f_stack := int(wb.get("fuel_stack_count", 0))
+			var f_id := str(wb.get("fuel_stack_id", "wood_log"))
+			var f_unit := float(wb.get("fuel_unit_sec", 20.0))
+			var total_fuel_s := fuel_sec + float(f_stack) * f_unit
+			var lbl_f := ("%d (%dс)" % [f_stack, int(total_fuel_s)]) if f_stack > 0 else (("%dс" % int(fuel_sec)) if fuel_sec > 0.0 else "")
+			_set_apk_cell_visual(_conv_fuel_cell, f_id if total_fuel_s > 0.0 else "", lbl_f, total_fuel_s > 0.0 and q_cnt > 0)
 	_set_apk_cell_visual(_conv_res_cell, out_id if r_cnt > 0 else "", str(r_cnt) if r_cnt > 0 else "")
 	if _conv_skip_lbl != null:
 		if r_cnt > 0:
@@ -1446,7 +1451,9 @@ func on_bench_item_dropped(inv_idx: int, target_kind: String) -> void:
 				_active_inv.remove_item(iid, use_n)
 				var cur_wb: Dictionary = (WorldState.home_workbenches.get(_active_bench, {}) as Dictionary).duplicate(true)
 				cur_wb["needs_fuel"] = true
-				cur_wb["fuel_sec"] = float(cur_wb.get("fuel_sec", 0.0)) + float(fo["sec"]) * float(use_n)
+				cur_wb["fuel_stack_id"] = iid
+				cur_wb["fuel_unit_sec"] = float(fo["sec"])
+				cur_wb["fuel_stack_count"] = int(cur_wb.get("fuel_stack_count", 0)) + use_n
 				WorldState.home_workbenches[_active_bench] = cur_wb
 				AudioHub.play_sfx("sounds_other_wood_drop", -4.0)
 				EventBus.toast_requested.emit("Загружено топливо: %d × %s" % [use_n, str(ConfigDB.get_item(iid).get("name", iid))])

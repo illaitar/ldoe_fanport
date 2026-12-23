@@ -41,8 +41,10 @@ var _attack_anim_timer: float = 0.0
 var _cast_active: bool = false
 var _cast_elapsed: float = 0.0
 var _cast_damage_time: float = 0.0
+var _cast_ending_time: float = 0.0
 var _cast_recoil_lock: float = 0.0
 var _cast_completed: bool = false
+var _attack_overshoot: float = 0.0
 var _cast_wdef: Dictionary = {}
 var _cast_target: Node3D = null
 var _cast_was_sneaking: bool = false
@@ -180,21 +182,28 @@ func _physics_process(delta: float) -> void:
 func _is_movement_locked_by_attack() -> bool:
 	if not _cast_active:
 		return false
-	return (not _cast_completed) or (_cast_elapsed < _cast_damage_time + _cast_recoil_lock)
+	if not _cast_completed:
+		return true
+	return _cast_elapsed < _cast_recoil_lock
 
 
 func _tick_attack_cast(delta: float) -> void:
+	# Exact WeaponAttackLocationAction`1::Update (RVA 0x7F43DC0), ProcessAttackCast (RVA 0x7F43ED4),
+	# and ProcessAttackEnding (RVA 0x7F43E78): subtract damage_time on cast, ending_time on finish,
+	# preserving sub-frame overflow up to 0.066s (2 frames @ 30fps, RVA 0x7F437C4).
 	_cast_elapsed += delta
-	# Keep facing target cleanly during windup (WeaponAttackLocationAction::LookAtTarget RVA 0x7F449F8)
 	if not _cast_completed and is_instance_valid(_cast_target):
 		var d := _cast_target.global_position - global_position
 		d.y = 0.0
 		if d.length_squared() > 0.001:
 			rotation.y = atan2(d.x, d.z)
 	if not _cast_completed and _cast_elapsed >= _cast_damage_time:
+		_cast_elapsed -= _cast_damage_time
 		_cast_completed = true
 		_execute_attack_cast_hit()
-	if _cast_completed and _cast_elapsed >= maxf(_attack_anim_timer, _cast_damage_time + _cast_recoil_lock):
+	if _cast_completed and _cast_elapsed >= _cast_ending_time:
+		_attack_overshoot = clampf(_cast_elapsed - _cast_ending_time, 0.0, 0.066)
+		_attack_cd = maxf(0.0, _attack_cd - _attack_overshoot)
 		_cast_active = false
 
 
@@ -204,9 +213,10 @@ func _execute_attack_cast_hit() -> void:
 	var target: Node3D = _cast_target if is_instance_valid(_cast_target) else _find_best_enemy(wrange + 1.2)
 	var muzzle_pos := muzzle_marker.global_position if is_instance_valid(muzzle_marker) else (global_position + Vector3(0.0, 1.22, 0.0) + Vector3(sin(rotation.y), 0.0, cos(rotation.y)) * 0.55)
 	var hit_target: Node3D = target if (is_instance_valid(target) and global_position.distance_to(target.global_position) <= wrange + 0.55) else null
-	_burst_shots += 1
-	_burst_reset_t = 0.42
-	CombatSystem.resolve_player_attack(self, hit_target, wdef, _cast_was_sneaking, equipment, vfx_pool, muzzle_pos, get_world_3d().direct_space_state, _burst_shots, inventory)
+	var res := CombatSystem.resolve_player_attack(self, hit_target, wdef, _cast_was_sneaking, equipment, vfx_pool, muzzle_pos, get_world_3d().direct_space_state, _burst_shots + 1, inventory)
+	if bool(res.get("fatigue_applied", false)):
+		_burst_shots += 1
+		_burst_reset_t = 0.42
 	if is_sneaking:
 		set_sneaking(false)
 
@@ -284,15 +294,18 @@ func perform_attack() -> void:
 			rotation.y = atan2(d.x, d.z)
 
 	var atk_spd := EquipmentComp.get_weapon_attack_speed(wdef)
-	_attack_cd = 1.0 / atk_spd
+	var cycle := 1.0 / atk_spd
 	var style := str(wdef.get("weapon_anim", wdef.get("anim_style", "1h")))
 	var def_dmg_t := 0.24 if style == "shotgun" else (0.05 if style == "rifle" else (0.08 if style == "pistol" else 0.20))
 	var def_rec_t := 0.14 if style == "shotgun" else (0.06 if style == "rifle" else (0.08 if style == "pistol" else 0.12))
-	_cast_damage_time = minf(float(wdef.get("damage_time", def_dmg_t)), _attack_cd * 0.48)
-	_cast_recoil_lock = minf(float(wdef.get("recoil_lock", def_rec_t)), _attack_cd * 0.35)
-	_attack_anim_timer = minf(0.80 if style == "shotgun" else 0.48, _attack_cd * 0.92)
+	_cast_damage_time = minf(float(wdef.get("damage_time", def_dmg_t)), cycle * 0.48)
+	_cast_ending_time = maxf(0.04, cycle - _cast_damage_time)
+	_cast_recoil_lock = minf(float(wdef.get("recoil_lock", def_rec_t)), _cast_ending_time * 0.65)
+	_attack_cd = maxf(0.0, cycle - _attack_overshoot)
+	_attack_anim_timer = minf(0.80 if style == "shotgun" else 0.48, cycle * 0.92)
 	_cast_active = true
-	_cast_elapsed = 0.0
+	_cast_elapsed = _attack_overshoot
+	_attack_overshoot = 0.0
 	_cast_completed = false
 	_cast_wdef = wdef
 	_cast_target = target
