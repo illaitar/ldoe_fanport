@@ -58,7 +58,7 @@ func stamp_box(pos: Vector3, size: Vector3, quat: Quaternion, blocked: bool) -> 
 
 func find_path(from_w: Vector3, to_w: Vector3) -> PackedVector3Array:
 	var out := PackedVector3Array()
-	var res := find_next_waypoint(from_w, to_w, 1400)
+	var res := find_next_waypoint(from_w, to_w, 8000)
 	if bool(res.get("reachable", false)):
 		out.append(res["pos"] as Vector3)
 		out.append(to_w)

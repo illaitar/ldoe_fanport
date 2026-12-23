@@ -40,15 +40,15 @@ const CANON_BUNKER_SPAWNS := {
 		{"type": "fast_biter", "pos": Vector3(26.0, 0.0, 33.0)},
 		{"type": "toxic_abomination", "pos": Vector3(34.0, 0.0, 33.0)},
 		{"type": "toxic_spitter", "pos": Vector3(31.0, 0.0, 27.0)},
-		{"type": "frenzied_giant", "pos": Vector3(49.0, 0.0, 30.0)},
-		{"type": "floater_bloater", "pos": Vector3(56.0, 0.0, 30.0)},
+		{"type": "frenzied_giant", "pos": Vector3(45.5, 0.0, 30.0)},
+		{"type": "floater_bloater", "pos": Vector3(44.0, 0.0, 26.0)},
 		{"type": "fast_biter", "pos": Vector3(17.0, 0.0, -5.0)},
 		{"type": "frenzied_giant", "pos": Vector3(38.0, 0.0, -4.0)},
 		{"type": "toxic_abomination", "pos": Vector3(0.0, 0.0, 43.0)},
 	],
 	3: [
 		{"type": "fast_biter", "pos": Vector3(-5.0, 0.0, 6.0)},
-		{"type": "toxic_spitter", "pos": Vector3(-9.0, 0.0, 14.0)},
+		{"type": "toxic_spitter", "pos": Vector3(-16.0, 0.0, 10.0)},
 		{"type": "floater_bloater", "pos": Vector3(-22.0, 0.0, 6.0)},
 		{"type": "frenzied_giant", "pos": Vector3(-22.0, 0.0, -10.0)},
 		{"type": "toxic_abomination", "pos": Vector3(-36.0, 0.0, -9.0)},
@@ -65,16 +65,16 @@ const CANON_BUNKER_SPAWNS := {
 		{"type": "blind_one", "pos": Vector3(-27.0, 0.0, 50.0), "hard_only": true},
 	],
 	4: [
-		{"type": "fast_biter", "pos": Vector3(-13.0, 0.0, 51.0)},
+		{"type": "fast_biter", "pos": Vector3(-9.0, 0.0, 51.0)},
 		{"type": "toxic_spitter", "pos": Vector3(-7.0, 0.0, 51.0)},
 		{"type": "bunker_heavy_turret", "pos": Vector3(1.0, 0.0, 51.0), "yaw": -90.0},
 		{"type": "floater_bloater", "pos": Vector3(11.0, 0.0, 49.0)},
 		{"type": "frenzied_giant", "pos": Vector3(22.0, 0.0, 49.0)},
 		{"type": "toxic_abomination", "pos": Vector3(33.0, 0.0, 49.0)},
-		{"type": "bunker_heavy_turret", "pos": Vector3(27.0, 0.0, 38.0), "yaw": 0.0},
+		{"type": "bunker_heavy_turret", "pos": Vector3(26.5, 0.0, 48.0), "yaw": 0.0},
 		{"type": "frenzied_giant", "pos": Vector3(12.0, 0.0, 40.0)},
-		{"type": "toxic_spitter", "pos": Vector3(-10.0, 0.0, 42.0)},
-		{"type": "floater_bloater", "pos": Vector3(-16.0, 0.0, 39.0)},
+		{"type": "toxic_spitter", "pos": Vector3(-4.0, 0.0, 49.0)},
+		{"type": "floater_bloater", "pos": Vector3(4.0, 0.0, 49.0)},
 		{"type": "frenzied_giant", "pos": Vector3(23.0, 0.0, 57.0)},
 		{"type": "toxic_abomination", "pos": Vector3(34.0, 0.0, 57.0)},
 		{"type": "frenzied_giant", "pos": Vector3(27.0, 0.0, 66.0)},
@@ -422,12 +422,26 @@ func _spawn_bunker_chests(spec: Dictionary) -> void:
 	if not ConfigDB.loot_tables.has(table):
 		table = "yellow_crate" if floor_idx <= 2 else "red_crate"
 	var idx := 0
+	var placed: Array[Vector2] = []
 	for ch_v in (spec.get("chests", []) as Array):
 		if not (ch_v is Dictionary):
 			continue
 		var cd := ch_v as Dictionary
 		var pa: Array = cd.get("pos", [0, 0, 0])
 		var pos := Vector3(float(pa[0]), 0.0, float(pa[2]))
+		# Filter off-map Unity prefab staging chests (e.g. (-90, 91.8) on Floor 3 and (-79, 58.6) on Floor 4)
+		if pos.x < -64.0 or pos.x > 64.0 or pos.z < -24.0 or pos.z > 74.0:
+			continue
+		# Deduplicate multi-mesh child entries stacked on the same chest
+		var p2 := Vector2(pos.x, pos.z)
+		var dup := false
+		for prev in placed:
+			if prev.distance_to(p2) < 1.35:
+				dup = true
+				break
+		if dup:
+			continue
+		placed.append(p2)
 		var lc := LootContainer.new()
 		# Mesh is already baked into Combined scene — empty prefab_id creates clean interactable overlay!
 		lc.setup("ch_%d_%d" % [floor_idx, idx], "Шкафчик бункера" if floor_idx == 1 else "Армейский ящик", "", table, floor_idx, 0.95)
@@ -445,7 +459,7 @@ func _spawn_bunker_enemies(spec: Dictionary, player: PlayerController, vfx: VfxP
 		var uid := "f%d_z%d" % [floor_idx, ti]
 		if WorldState.is_enemy_killed(floor_idx, uid):
 			continue
-		var pos := sd["pos"] as Vector3
+		var pos := _snap_to_open_cell(sd["pos"] as Vector3)
 		var etype := str(sd["type"])
 		var en := EnemyController.new()
 		en.setup(etype, uid, floor_idx, player, nav_grid, vfx, WorldState.bunker_hard_mode)
@@ -478,6 +492,22 @@ func _physics_process(_delta: float) -> void:
 	if absf(p.x) >= EXIT_BORDER_M or absf(p.z) >= EXIT_BORDER_M:
 		_exiting_to_map = true
 		request_exit_to_map.emit()
+
+
+func _snap_to_open_cell(p: Vector3) -> Vector3:
+	if nav_grid == null:
+		return p
+	var c0 := nav_grid.world_to_cell(p)
+	if not nav_grid.is_blocked_cell(c0.x, c0.y):
+		return p
+	for r in range(1, 10):
+		for dz in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				if abs(dx) != r and abs(dz) != r:
+					continue
+				if not nav_grid.is_blocked_cell(c0.x + dx, c0.y + dz):
+					return nav_grid.cell_to_world(Vector2i(c0.x + dx, c0.y + dz))
+	return p
 
 
 func _process(delta: float) -> void:

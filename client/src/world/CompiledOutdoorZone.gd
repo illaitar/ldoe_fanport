@@ -62,6 +62,14 @@ func build(loc_id: String, player: PlayerController, vfx: VfxPool, p_nav: NavGri
 	var max_x := float(b.get("max_x", 24.0))
 	var min_z := float(b.get("min_z", -24.0))
 	var max_z := float(b.get("max_z", 24.0))
+	# Strip stray out-of-bounds invisible fence fragments outside scene bounds (e.g. PD z=-38.6)
+	var col_root := get_node_or_null("StaticColliders")
+	if col_root != null:
+		for cs_ch in col_root.get_children():
+			if cs_ch is CollisionShape3D:
+				var cp := (cs_ch as CollisionShape3D).position
+				if cp.x < min_x - 0.4 or cp.x > max_x + 0.4 or cp.z < min_z - 0.4 or cp.z > max_z + 0.4:
+					(cs_ch as CollisionShape3D).disabled = true
 	nav_grid.setup(Vector2(min_x - 4.0, min_z - 4.0), Vector2(max_x + 4.0, max_z + 4.0), 0.5)
 
 	var eb: Array = _spec.get("exit_border", [24.2, 24.2]) as Array
@@ -245,6 +253,11 @@ func try_open_door(group_id: String, actor: Node3D) -> bool:
 
 	var style := str(g.get("swing_style", "hinge"))
 	var leaves: Array = g["leaves"] as Array
+	var mid := Vector3.ZERO
+	if leaves.size() >= 2:
+		for lv in leaves:
+			mid += (lv as Dictionary)["closed_pos"] as Vector3
+		mid /= float(leaves.size())
 	for li in range(leaves.size()):
 		var ld := leaves[li] as Dictionary
 		var leaf := ld["node"] as MeshInstance3D
@@ -252,10 +265,11 @@ func try_open_door(group_id: String, actor: Node3D) -> bool:
 			continue
 		var tw := leaf.create_tween()
 		if style == "double_slide":
-			var lname := str(ld["name"]).to_lower()
-			var sgn := -1.0 if ("left" in lname or "02" in lname or li >= 2) else 1.0
-			var slide_dir := leaf.global_transform.basis.x.normalized() * (0.85 * sgn)
-			tw.tween_property(leaf, "position", (ld["closed_pos"] as Vector3) + slide_dir, 0.38).set_trans(Tween.TRANS_SINE)
+			var base_p := ld["closed_pos"] as Vector3
+			var out_v := base_p - mid
+			out_v.y = 0.0
+			var slide_dir := (out_v.normalized() * 0.95) if out_v.length_squared() > 0.001 else (leaf.global_transform.basis.x.normalized() * (0.95 if li == 0 else -0.95))
+			tw.tween_property(leaf, "position", base_p + slide_dir, 0.38).set_trans(Tween.TRANS_SINE)
 		else:
 			var target_rot := float(ld["closed_rot_y"]) + deg_to_rad(95.0)
 			tw.tween_property(leaf, "rotation:y", target_rot, 0.36).set_trans(Tween.TRANS_SINE)

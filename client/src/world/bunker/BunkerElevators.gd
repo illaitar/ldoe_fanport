@@ -241,9 +241,11 @@ func setup_underground(p_floor: int, spec: Dictionary) -> Vector3:
 			continue
 		seen_kinds[key] = true
 
-		# Spawn player in front of Entrance elevator on Lobby, Cargo elevator on Floors 2-4
-		if (p_floor == 1 and kind == "entrance") or (p_floor >= 2 and kind == "cargo"):
+		# Spawn player in front of Entrance elevator on Lobby, or 1.2m clear of Cargo elevator wall on Floors 2-4!
+		if p_floor == 1 and kind == "entrance":
 			spawn_pos = pos
+		elif p_floor >= 2 and kind == "cargo":
+			spawn_pos = pos + Vector3(0.0, 0.0, -1.2)
 
 		var ic := InteractableComp.new()
 		ic.interact_id = "elev_%d_%s" % [p_floor, kind]

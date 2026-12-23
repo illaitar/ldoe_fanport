@@ -132,10 +132,10 @@ func _run_all() -> void:
 		var bd := zm.current_bunker.doors
 		_check(bd != null and bd.groups.size() > 0, "Bunker Floor %d doors loaded (%d groups)" % [fl, bd.groups.size() if bd != null else 0])
 
-		# Sealed/broken doors MUST refuse to open
+		# Permanently sealed off-map decorative doors MUST refuse to open
 		for gid in bd.groups.keys():
 			var g: Dictionary = bd.groups[gid] as Dictionary
-			if str(g["kind"]) in ["sealed", "broken"]:
+			if bd._is_permanently_sealed_decor(g):
 				sealed_tested += 1
 				if not bd.try_open_door(str(gid), zm.player):
 					sealed_refused += 1

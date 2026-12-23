@@ -147,6 +147,16 @@ func _compute_door_center(g: Dictionary) -> Vector3:
 	return Vector3(rp.x, 0.0, rp.z)
 
 
+func _is_permanently_sealed_decor(g: Dictionary) -> bool:
+	var kind := str(g.get("kind", "normal"))
+	if kind != "broken":
+		return false
+	# Lobby's far-north off-map decorative broken door dg_30 (z=38) is permanently sealed;
+	# Floor 4's in-bounds broken wing doors (dg_15, dg_42) are prying-openable progression doors!
+	var rp: Vector3 = g.get("root_pos", Vector3.ZERO) as Vector3
+	return floor_idx == 1 and rp.z > 30.0
+
+
 func try_open_door(group_id: String, actor: Node3D) -> bool:
 	if not groups.has(group_id):
 		return false
@@ -154,7 +164,7 @@ func try_open_door(group_id: String, actor: Node3D) -> bool:
 	if bool(g["open"]):
 		return true
 	var kind := str(g["kind"])
-	if kind == "sealed" or kind == "broken":
+	if _is_permanently_sealed_decor(g):
 		EventBus.toast_requested.emit("Дверь заклинила — её невозможно открыть")
 		AudioHub.play_sfx("sounds_other_open_bunker_alpha_stuck", -4.0)
 		return false
@@ -172,7 +182,7 @@ func try_open_door(group_id: String, actor: Node3D) -> bool:
 	_apply_open(g, false)
 	WorldState.mark_door_opened(floor_idx, group_id)
 	AudioHub.play_sfx("sounds_hydraulic_door", -3.0)
-	door_opened.emit(group_id, g["root_pos"] as Vector3)
+	door_opened.emit(group_id, g.get("center_pos", g["root_pos"]) as Vector3)
 	return true
 
 
@@ -230,7 +240,7 @@ func get_openable_door_probes() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for gid in groups.keys():
 		var g: Dictionary = groups[gid] as Dictionary
-		if str(g["kind"]) != "normal":
+		if _is_permanently_sealed_decor(g) or str(g["kind"]) in ["boss", "crowbar"]:
 			continue
 		var cspecs: Array = g["col_specs"] as Array
 		if cspecs.is_empty():
@@ -250,8 +260,8 @@ func get_openable_door_probes() -> Array[Dictionary]:
 
 func _label_for_kind(kind: String) -> String:
 	match kind:
-		"sealed": return "Закрыто (заклинило)"
-		"broken": return "Сломанная дверь"
+		"sealed": return "Открыть защитную дверь"
+		"broken": return "Взломать заклинившую дверь"
 		"boss": return "Дверь арены (Протокол)"
 		"crowbar": return "Взломать ломом"
 		"overseer": return "Дверь терминала"
