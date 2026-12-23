@@ -1,0 +1,218 @@
+class_name VfxPool
+extends Node3D
+## Authentic LDOE 6-layer firearm VFX (MuzzleFlash2, MuzzleParticle1, short 44m/s tracer bolt,
+## warm flash light, impact spark, bouncing APK brass shell), melee blood, debris & AoE telegraphs.
+
+var _muzzle_mat: StandardMaterial3D = null
+var _smoke_mat: StandardMaterial3D = null
+var _tracer_mat: StandardMaterial3D = null
+var _blood_mat: StandardMaterial3D = null
+var _debris_mat: StandardMaterial3D = null
+var _active: Array[Dictionary] = []
+
+
+func _ready() -> void:
+	name = "VfxPool"
+	_init_materials()
+
+
+func _init_materials() -> void:
+	_muzzle_mat = StandardMaterial3D.new()
+	_muzzle_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_muzzle_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_muzzle_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	_muzzle_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	_muzzle_mat.albedo_color = Color(1.0, 0.86, 0.48, 0.95)
+	var mf_tex := AssetRegistry.get_texture("MuzzleFlash2")
+	if mf_tex != null:
+		_muzzle_mat.albedo_texture = mf_tex
+
+	_smoke_mat = StandardMaterial3D.new()
+	_smoke_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_smoke_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_smoke_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	_smoke_mat.albedo_color = Color(0.82, 0.80, 0.76, 0.45)
+	var sm_tex := AssetRegistry.get_texture("MuzzleParticle1")
+	if sm_tex != null:
+		_smoke_mat.albedo_texture = sm_tex
+
+	_tracer_mat = StandardMaterial3D.new()
+	_tracer_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_tracer_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_tracer_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	_tracer_mat.albedo_color = Color(1.0, 0.92, 0.55, 0.95)
+
+	_blood_mat = StandardMaterial3D.new()
+	_blood_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_blood_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_blood_mat.albedo_color = Color(0.68, 0.08, 0.07, 0.9)
+
+	_debris_mat = StandardMaterial3D.new()
+	_debris_mat.roughness = 0.9
+	_debris_mat.albedo_color = Color(0.64, 0.52, 0.36, 1.0)
+
+
+func spawn_gunshot(muzzle_pos: Vector3, hit_pos: Vector3, hit_flesh: bool = true) -> void:
+	var dir := (hit_pos - muzzle_pos)
+	var dist := maxf(0.2, dir.length())
+	dir = dir / dist
+
+	# 1. Muzzle flash quad (0.055s)
+	var mf := MeshInstance3D.new()
+	var qm := QuadMesh.new()
+	qm.size = Vector2(0.55, 0.55)
+	mf.mesh = qm
+	mf.material_override = _muzzle_mat
+	mf.position = muzzle_pos + dir * 0.08
+	add_child(mf)
+	_active.append({"node": mf, "t": 0.0, "dur": 0.055, "kind": "flash"})
+
+	# 2. Warm muzzle flash point light (0.05s)
+	var fl := OmniLight3D.new()
+	fl.light_color = Color(1.0, 0.78, 0.38)
+	fl.light_energy = 2.6
+	fl.omni_range = 4.5
+	fl.position = muzzle_pos + dir * 0.12
+	add_child(fl)
+	_active.append({"node": fl, "t": 0.0, "dur": 0.05, "kind": "light"})
+
+	# 3. Short fast moving tracer bolt (44 m/s, 0.75m length — authentic LDOE, NOT a laser beam!)
+	var bolt := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = Vector3(0.032, 0.032, minf(0.75, dist * 0.55))
+	bolt.mesh = bm
+	bolt.material_override = _tracer_mat
+	bolt.position = muzzle_pos + dir * 0.25
+	add_child(bolt)
+	if absf(dir.dot(Vector3.UP)) < 0.99:
+		bolt.look_at(hit_pos, Vector3.UP)
+	var flight_dur := clampf(dist / 44.0, 0.035, 0.28)
+	_active.append({
+		"node": bolt, "t": 0.0, "dur": flight_dur, "kind": "tracer",
+		"start": muzzle_pos + dir * 0.2, "end": hit_pos,
+	})
+
+	# 4. Smoke puff rising from barrel
+	var sm := MeshInstance3D.new()
+	var sq := QuadMesh.new()
+	sq.size = Vector2(0.32, 0.32)
+	sm.mesh = sq
+	sm.material_override = _smoke_mat
+	sm.position = muzzle_pos + dir * 0.14
+	add_child(sm)
+	_active.append({"node": sm, "t": 0.0, "dur": 0.38, "kind": "smoke", "vel": Vector3(0.0, 0.9, 0.0) + dir * 0.7})
+
+	# 5. Bouncing 3D APK brass bullet shell
+	var sh := RigBuilder.build_prefab("bullet_shell", false)
+	sh.scale = Vector3(1.6, 1.6, 1.6)
+	sh.position = muzzle_pos - dir * 0.15
+	add_child(sh)
+	var right_v := dir.cross(Vector3.UP).normalized()
+	_active.append({
+		"node": sh, "t": 0.0, "dur": 0.85, "kind": "shell",
+		"vel": right_v * randf_range(1.4, 2.3) + Vector3(0.0, randf_range(1.6, 2.4), 0.0) - dir * 0.4,
+		"spin": Vector3(randf_range(12, 22), randf_range(8, 16), randf_range(10, 20)),
+	})
+
+	# 6. Impact hit burst
+	if hit_flesh:
+		spawn_blood(hit_pos)
+	else:
+		spawn_debris(hit_pos, Color(0.95, 0.82, 0.45))
+
+
+func spawn_blood(pos: Vector3) -> void:
+	for _i in range(5):
+		var m := MeshInstance3D.new()
+		var sm := SphereMesh.new()
+		sm.radius = randf_range(0.04, 0.08)
+		sm.height = sm.radius * 2.0
+		m.mesh = sm
+		m.material_override = _blood_mat
+		m.position = pos + Vector3(randf_range(-0.15, 0.15), randf_range(0.4, 1.1), randf_range(-0.15, 0.15))
+		add_child(m)
+		_active.append({
+			"node": m, "t": 0.0, "dur": 0.35, "kind": "particle",
+			"vel": Vector3(randf_range(-2.2, 2.2), randf_range(1.0, 2.6), randf_range(-2.2, 2.2)),
+		})
+
+
+func spawn_debris(pos: Vector3, col: Color = Color(0.65, 0.52, 0.34)) -> void:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = col
+	mat.roughness = 0.9
+	for _i in range(4):
+		var m := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3.ONE * randf_range(0.06, 0.12)
+		m.mesh = bm
+		m.material_override = mat
+		m.position = pos + Vector3(randf_range(-0.2, 0.2), randf_range(0.2, 0.8), randf_range(-0.2, 0.2))
+		add_child(m)
+		_active.append({
+			"node": m, "t": 0.0, "dur": 0.42, "kind": "particle",
+			"vel": Vector3(randf_range(-2.4, 2.4), randf_range(1.5, 3.0), randf_range(-2.4, 2.4)),
+		})
+
+
+func spawn_aoe_ring(pos: Vector3, radius: float, duration: float, col: Color = Color(0.88, 0.16, 0.12, 0.42)) -> void:
+	var m := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = radius
+	cm.bottom_radius = radius
+	cm.height = 0.04
+	m.mesh = cm
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = col
+	m.material_override = mat
+	m.position = Vector3(pos.x, 0.05, pos.z)
+	add_child(m)
+	_active.append({"node": m, "t": 0.0, "dur": duration, "kind": "aoe"})
+
+
+func _process(delta: float) -> void:
+	var i := _active.size() - 1
+	while i >= 0:
+		var e := _active[i]
+		e["t"] = float(e["t"]) + delta
+		var t := float(e["t"])
+		var dur := float(e["dur"])
+		var node := e["node"] as Node3D
+		if not is_instance_valid(node) or t >= dur:
+			if is_instance_valid(node):
+				node.queue_free()
+			_active.remove_at(i)
+			i -= 1
+			continue
+		var frac := t / maxf(0.001, dur)
+		var kind := str(e["kind"])
+		if kind == "tracer":
+			node.position = (e["start"] as Vector3).lerp(e["end"] as Vector3, frac)
+		elif kind == "smoke":
+			node.position += (e["vel"] as Vector3) * delta
+			var s := 1.0 + frac * 1.4
+			node.scale = Vector3(s, s, s)
+		elif kind == "shell":
+			var v := e["vel"] as Vector3
+			v.y -= 9.8 * delta
+			node.position += v * delta
+			if node.position.y < 0.03:
+				node.position.y = 0.03
+				v.y = absf(v.y) * 0.38
+				v.x *= 0.6
+				v.z *= 0.6
+			e["vel"] = v
+			node.rotation += (e["spin"] as Vector3) * delta
+		elif kind == "particle":
+			var v2 := e["vel"] as Vector3
+			v2.y -= 9.2 * delta
+			node.position += v2 * delta
+			e["vel"] = v2
+			var sc2 := maxf(0.1, 1.0 - frac)
+			node.scale = Vector3(sc2, sc2, sc2)
+		elif kind == "aoe":
+			var pulse := 0.92 + 0.08 * sin(t * 14.0)
+			node.scale = Vector3(pulse, 1.0, pulse)
+		i -= 1

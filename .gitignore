@@ -2,18 +2,26 @@
 .DS_Store
 .vscode/
 .idea/
+.superpowers/
 
-# Source APKs & local extraction scratch
+# Source APKs & local compilation / decompile artifacts
 *.apk
 *.apks
 *.obb
 .cache/
-tools/extractor/.venv/
-tools/extractor/__pycache__/
-tools/extractor/tmp/
-tools/extractor/catalog_index.json
-
-# Godot 4 generated cache & exports
-game/.godot/
+decompile/
+packs/
+superseded/
 export/
+
+# Python compiler venv & caches
+tools/apk_compiler/.venv/
+tools/apk_compiler/__pycache__/
+**/__pycache__/
+.pytest_cache/
+
+# Godot 4 generated cache & backups
+client/.godot/
 *.export_presets.cfg.bak
+
+scratch/

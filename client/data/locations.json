@@ -1,0 +1,81 @@
+{
+  "home_base": {
+    "id": "home_base",
+    "name": "Дом",
+    "kind": "home",
+    "danger": 0,
+    "preview_sprite": "Image_MyBase",
+    "desc": "Ваше убежище. Стройте стены, станки и храните припасы."
+  },
+  "pine_grove": {
+    "id": "pine_grove",
+    "name": "Сосновая роща",
+    "kind": "resource",
+    "biome": "pine",
+    "danger": 1,
+    "preview_sprite": "Image_Green_Forest",
+    "desc": "Спокойный лес. Дерево, ягоды, трава и слабые зомби."
+  },
+  "pine_forest": {
+    "id": "pine_forest",
+    "name": "Сосновый лес",
+    "kind": "resource",
+    "biome": "pine",
+    "danger": 2,
+    "preview_sprite": "Image_Yellow_Forest",
+    "desc": "Умеренная опасность. Больше руды, ящиков и толстяков."
+  },
+  "pine_wood": {
+    "id": "pine_wood",
+    "name": "Сосновая чаща",
+    "kind": "resource",
+    "biome": "pine",
+    "danger": 3,
+    "preview_sprite": "Image_Red_Forest",
+    "desc": "Высокая опасность. Токсичные зомби и ценные припасы."
+  },
+  "limestone_ridge": {
+    "id": "limestone_ridge",
+    "name": "Известняковый хребет",
+    "kind": "resource",
+    "biome": "stone",
+    "danger": 1,
+    "preview_sprite": "Image_Stones_t1",
+    "desc": "Залежи известняка и железной руды."
+  },
+  "limestone_cliffs": {
+    "id": "limestone_cliffs",
+    "name": "Известняковые утёсы",
+    "kind": "resource",
+    "biome": "stone",
+    "danger": 2,
+    "preview_sprite": "Image_Yellow_Stones",
+    "desc": "Богатые жилы железа под охраной токсичных плевунов."
+  },
+  "bunker_alfa": {
+    "id": "bunker_alfa",
+    "name": "Бункер «Альфа»",
+    "kind": "bunker",
+    "danger": 3,
+    "preview_sprite": "Image_MilitaryBase",
+    "desc": "Военный подземный комплекс. 4 уровня, талоны, турели и Слепой."
+  },
+  "airdrop": {
+    "id": "airdrop",
+    "name": "Гуманитарный груз",
+    "kind": "event",
+    "biome": "pine",
+    "danger": 2,
+    "preview_sprite": "Image_Plane",
+    "desc": "Сброшенный с самолёта ящик с оружием и медикаментами."
+  },
+  "trader": {
+    "id": "trader",
+    "name": "Торговец",
+    "kind": "trader",
+    "biome": "pine",
+    "danger": 0,
+    "preview_sprite": "Image_TraderLoc",
+    "desc": "Бродячий торговец Джо. Выгодный обмен редких вещей."
+  }
+}

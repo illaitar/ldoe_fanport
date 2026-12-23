@@ -1,0 +1,526 @@
+class_name PlayerController
+extends CharacterBody3D
+## Faithful LDOE survivor controller: isometric stick movement, walk/run gait hysteresis,
+## sneak 3x melee ambush, tool auto-equip, quick slots, auto-mode, and 120Hz smooth anims.
+
+enum State { IDLE, MOVE, ATTACK, HARVEST, SEARCH, DEAD }
+
+# Exact decompiled StatsCalculatorHelper.GetMoveSpeed (RVA 0x5E49384):
+# Barefoot base MoveSpeed = 4.0 m/s (displays as 40 via * 10.0), Dad boots +0.2 -> 42, Tactical +0.6 -> 46
+const WALK_SPEED: float = 2.2
+const RUN_SPEED: float = 4.0
+const SNEAK_SPEED: float = 2.0
+const GAIT_RUN_UP: float = 0.62
+const GAIT_RUN_DOWN: float = 0.48
+const ROT_SPEED: float = 16.0
+
+var state: State = State.IDLE
+var is_sneaking: bool = false
+var is_auto_mode: bool = false
+var is_running_gait: bool = false
+var camera_yaw_deg: float = 45.0
+
+var health: HealthComp = null
+var status: StatusComp = null
+var inventory: InventoryComp = null
+var equipment: EquipmentComp = null
+
+var rig: Dictionary = {}
+var anim_player: AnimationPlayer = null
+var hand_mount: Node3D = null
+var muzzle_marker: Marker3D = null
+var vfx_pool: VfxPool = null
+var target_ring: TargetRing = null
+var nav_grid: NavGrid = null
+
+var nearest_interactable: InteractableComp = null
+var current_enemy_target: Node3D = null
+
+var _attack_cd: float = 0.0
+var _attack_anim_timer: float = 0.0
+var _burst_shots: int = 0
+var _burst_reset_t: float = 0.0
+var _combo_idx: int = 0
+var _footstep_timer: float = 0.0
+var _active_harvest: Node3D = null
+var _harvest_timer: float = 0.0
+var _active_search: Node3D = null
+var _search_timer: float = 0.0
+var _search_duration: float = 1.0
+var _cur_anim: String = ""
+var _auto_path: PackedVector3Array = PackedVector3Array()
+var _auto_repath_t: float = 0.0
+
+
+func _ready() -> void:
+	name = "Player"
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	collision_layer = 4   # Layer 3 = Player
+	collision_mask = 1 | 2 # Collide with World + Closed Doors
+
+	var col := CollisionShape3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.34
+	cap.height = 1.72
+	col.shape = cap
+	col.position = Vector3(0.0, 0.86, 0.0)
+	add_child(col)
+
+	health = HealthComp.new()
+	health.max_hp = 100
+	health.hp = 100
+	add_child(health)
+	health.hp_changed.connect(func(hp: int, mhp: int) -> void: EventBus.player_hp_changed.emit(hp, mhp))
+	health.died.connect(_on_died)
+
+	status = StatusComp.new()
+	add_child(status)
+	status.needs_changed.connect(func(h: float, t: float, c: float) -> void: EventBus.player_needs_changed.emit(h, t, c))
+
+	inventory = InventoryComp.new()
+	add_child(inventory)
+	inventory.changed.connect(func() -> void: EventBus.inventory_changed.emit())
+
+	equipment = EquipmentComp.new()
+	add_child(equipment)
+	equipment.changed.connect(_on_equipment_changed)
+
+	rig = RigBuilder.build_rig("survivor", true)
+	if not rig.is_empty():
+		var rroot := rig["root"] as Node3D
+		add_child(rroot)
+		anim_player = rig["anim_player"] as AnimationPlayer
+		hand_mount = rig["hand_mount"] as Node3D
+
+	InputHub.action_triggered.connect(_on_action_triggered)
+	_on_equipment_changed()
+
+
+func _on_equipment_changed() -> void:
+	if not rig.is_empty():
+		RigBuilder.apply_survivor_outfit(rig["parts"] as Dictionary, equipment.equipped)
+		var wdef := equipment.get_weapon_def()
+		var pref := str(wdef.get("prefab", ""))
+		muzzle_marker = RigBuilder.attach_weapon(hand_mount, pref)
+	var wslot := equipment.get_slot("weapon")
+	var wid := str(wslot.get("item_id", "fists"))
+	var wdef2 := equipment.get_weapon_def()
+	EventBus.equipment_changed.emit()
+	EventBus.weapon_changed.emit(wid, int(wslot.get("durability", 0)), int(wdef2.get("durability", 0)))
+
+
+func _physics_process(delta: float) -> void:
+	if state == State.DEAD:
+		return
+	var is_cold_zone := (WorldState.current_location_id == "bunker_alfa" and WorldState.bunker_floor == 4 and not WorldState.bunker_warm_gen_fixed)
+	status.tick(delta, health, is_cold_zone, equipment.get_cold_resist() >= 0.45)
+	_attack_cd = maxf(0.0, _attack_cd - delta)
+	_attack_anim_timer = maxf(0.0, _attack_anim_timer - delta)
+	if _burst_reset_t > 0.0:
+		_burst_reset_t -= delta
+		if _burst_reset_t <= 0.0:
+			_burst_shots = 0
+
+	var move_in := InputHub.get_move_vector()
+	if move_in.length_squared() > 0.004:
+		if is_auto_mode:
+			set_auto_mode(false)
+		_cancel_timed_actions()
+		_move_with_input(move_in, delta)
+	elif is_auto_mode:
+		_tick_auto_mode(delta)
+	elif state == State.HARVEST:
+		_tick_harvest(delta)
+	elif state == State.SEARCH:
+		_tick_search(delta)
+	else:
+		velocity = Vector3.ZERO
+		if _attack_anim_timer <= 0.0:
+			state = State.IDLE
+		if InputHub.is_attack_held() and _attack_cd <= 0.0:
+			perform_attack()
+
+	_scan_sensors()
+	_update_animation()
+
+
+func _move_with_input(stick: Vector2, delta: float) -> void:
+	state = State.MOVE
+	var mag := clampf(stick.length(), 0.0, 1.0)
+	if is_running_gait:
+		if mag < GAIT_RUN_DOWN:
+			is_running_gait = false
+	else:
+		if mag >= GAIT_RUN_UP:
+			is_running_gait = true
+
+	var yaw_rad := deg_to_rad(camera_yaw_deg)
+	var fwd := Vector3(-sin(yaw_rad), 0.0, -cos(yaw_rad))
+	var right := Vector3(cos(yaw_rad), 0.0, -sin(yaw_rad))
+	var dir := (right * stick.x - fwd * stick.y)
+	if dir.length_squared() > 0.0001:
+		dir = dir.normalized()
+
+	var spd := SNEAK_SPEED if is_sneaking else ((RUN_SPEED + equipment.get_move_speed_bonus()) if is_running_gait else WALK_SPEED)
+	velocity = Vector3(dir.x * spd, 0.0, dir.z * spd)
+	move_and_slide()
+	global_position.y = 0.0
+
+	var target_yaw := atan2(dir.x, dir.z)
+	rotation.y = lerp_angle(rotation.y, target_yaw, minf(1.0, ROT_SPEED * delta))
+
+	_footstep_timer -= delta
+	if _footstep_timer <= 0.0:
+		_footstep_timer = 0.52 if is_sneaking else (0.31 if is_running_gait else 0.44)
+		AudioHub.play_sfx("sounds_character_footsteps_run" if is_running_gait and not is_sneaking else "sounds_character_footsteps_wood1", -11.0, randf_range(0.92, 1.08))
+
+
+func perform_attack() -> void:
+	if state == State.DEAD or _attack_cd > 0.0:
+		return
+	var wdef := equipment.get_weapon_def()
+	var wrange := float(wdef.get("range", 1.6))
+	var target := _find_best_enemy(wrange + 1.8)
+	current_enemy_target = target
+	EventBus.attack_target_changed.emit(target)
+
+	if is_instance_valid(target):
+		var d := target.global_position - global_position
+		d.y = 0.0
+		if d.length() > wrange + 0.35:
+			# Step toward enemy slightly if just outside melee reach
+			var step_dir := d.normalized()
+			rotation.y = atan2(step_dir.x, step_dir.z)
+		elif d.length_squared() > 0.001:
+			rotation.y = atan2(d.x, d.z)
+
+	var atk_spd := EquipmentComp.get_weapon_attack_speed(wdef)
+	_attack_cd = 1.0 / atk_spd
+	_attack_anim_timer = minf(0.48, _attack_cd * 0.9)
+	state = State.ATTACK
+
+	var muzzle_pos := muzzle_marker.global_position if is_instance_valid(muzzle_marker) else (global_position + Vector3(0.0, 1.22, 0.0) + Vector3(sin(rotation.y), 0.0, cos(rotation.y)) * 0.55)
+	var hit_target: Node3D = target if (is_instance_valid(target) and global_position.distance_to(target.global_position) <= wrange + 0.45) else null
+	_burst_shots += 1
+	_burst_reset_t = 0.42
+	var res := CombatSystem.resolve_player_attack(self, hit_target, wdef, is_sneaking, equipment, vfx_pool, muzzle_pos, get_world_3d().direct_space_state, _burst_shots)
+	if is_sneaking and bool(res.get("hit", false)):
+		set_sneaking(false)
+	_play_attack_anim(wdef)
+
+
+func _play_attack_anim(wdef: Dictionary) -> void:
+	if anim_player == null:
+		return
+	var style := str(wdef.get("weapon_anim", wdef.get("anim_style", "1h")))
+	var clip := "attack_1h"
+	if style == "pistol":
+		clip = "pistol_shoot"
+	elif style == "rifle":
+		clip = "rifle_shoot"
+	elif style == "unarmed":
+		var opts := ["attack_fist", "attack_fist_1", "attack_fist_2"]
+		clip = opts[_combo_idx % opts.size()]
+		_combo_idx += 1
+	else:
+		var opts1 := ["attack_1h", "attack_1h_1", "attack_1h_2"]
+		clip = opts1[_combo_idx % opts1.size()]
+		_combo_idx += 1
+	if anim_player.has_animation(clip):
+		_cur_anim = clip
+		anim_player.stop()
+		anim_player.play(clip, 0.05)
+
+
+func _update_animation() -> void:
+	if anim_player == null or state == State.DEAD:
+		return
+	if _attack_anim_timer > 0.0:
+		return
+	var wdef := equipment.get_weapon_def()
+	var style := str(wdef.get("weapon_anim", "1h"))
+	var want := "idle"
+	if state == State.HARVEST and is_instance_valid(_active_harvest):
+		var hk := str(_active_harvest.get("resource_kind"))
+		want = "chop" if hk == "tree" else ("mine" if hk in ["rock", "iron"] else "gather_hands")
+	elif state == State.SEARCH:
+		want = "loot"
+	elif state == State.MOVE:
+		if is_sneaking:
+			want = "sneak_walk"
+		elif style == "rifle" and anim_player.has_animation("rifle_run"):
+			want = "rifle_run" if is_running_gait else "rifle_walk"
+		elif style == "pistol" and anim_player.has_animation("pistol_run"):
+			want = "pistol_run" if is_running_gait else "pistol_walk"
+		else:
+			want = "run" if is_running_gait else "walk"
+	else:
+		if is_sneaking:
+			want = "sneak_idle"
+		elif style == "rifle" and anim_player.has_animation("rifle_idle"):
+			want = "rifle_idle"
+		elif style == "pistol" and anim_player.has_animation("pistol_idle"):
+			want = "pistol_idle"
+		elif style == "unarmed" and anim_player.has_animation("idle_unarmed"):
+			want = "idle_unarmed"
+		else:
+			want = "idle"
+	if want != _cur_anim and anim_player.has_animation(want):
+		_cur_anim = want
+		anim_player.play(want, 0.12)
+
+
+func set_sneaking(v: bool) -> void:
+	if is_sneaking == v:
+		return
+	is_sneaking = v
+	EventBus.player_sneak_changed.emit(is_sneaking)
+
+
+func set_auto_mode(v: bool) -> void:
+	if is_auto_mode == v:
+		return
+	is_auto_mode = v
+	_auto_path = PackedVector3Array()
+	EventBus.player_auto_changed.emit(is_auto_mode)
+
+
+func start_harvest(node: Node3D) -> void:
+	if not is_instance_valid(node):
+		return
+	var req_tool := str(node.get("required_tool"))
+	if not req_tool.is_empty():
+		if not _ensure_tool_equipped(req_tool):
+			var label := "топор" if req_tool == "hatchet" else "кирка"
+			EventBus.toast_requested.emit("Нужен %s!" % label)
+			return
+	_active_harvest = node
+	_harvest_timer = 0.0
+	state = State.HARVEST
+	var d := node.global_position - global_position
+	rotation.y = atan2(d.x, d.z)
+
+
+func start_search(container: Node3D, duration: float = 1.1) -> void:
+	if not is_instance_valid(container):
+		return
+	_active_search = container
+	_search_timer = 0.0
+	_search_duration = maxf(0.15, duration)
+	state = State.SEARCH
+	var d := container.global_position - global_position
+	rotation.y = atan2(d.x, d.z)
+	EventBus.search_progress_changed.emit(true, 0.0, container.global_position)
+
+
+func _tick_harvest(delta: float) -> void:
+	if not is_instance_valid(_active_harvest) or bool(_active_harvest.get("depleted")):
+		_cancel_timed_actions()
+		return
+	_harvest_timer += delta
+	var swing_time := float(_active_harvest.get("swing_time"))
+	EventBus.search_progress_changed.emit(true, clampf(_harvest_timer / maxf(0.2, swing_time), 0.0, 1.0), _active_harvest.global_position)
+	if _harvest_timer >= swing_time:
+		_harvest_timer = 0.0
+		_active_harvest.call("apply_hit", self)
+		if bool(_active_harvest.get("depleted")):
+			_cancel_timed_actions()
+
+
+func _tick_search(delta: float) -> void:
+	if not is_instance_valid(_active_search):
+		_cancel_timed_actions()
+		return
+	_search_timer += delta
+	EventBus.search_progress_changed.emit(true, clampf(_search_timer / _search_duration, 0.0, 1.0), _active_search.global_position)
+	if _search_timer >= _search_duration:
+		var c := _active_search
+		_cancel_timed_actions()
+		if c.has_method("finish_search"):
+			c.call("finish_search", self)
+
+
+func _cancel_timed_actions() -> void:
+	if _active_harvest != null or _active_search != null:
+		EventBus.search_progress_changed.emit(false, 0.0, Vector3.ZERO)
+	_active_harvest = null
+	_active_search = null
+	if state in [State.HARVEST, State.SEARCH]:
+		state = State.IDLE
+
+
+func _ensure_tool_equipped(tool_kind: String) -> bool:
+	var cur := equipment.get_slot("weapon")
+	var cid := str(cur.get("item_id", ""))
+	if cid == tool_kind or cid == ("iron_" + tool_kind):
+		return true
+	var idx := inventory.find_first("iron_" + tool_kind)
+	if idx < 0:
+		idx = inventory.find_first(tool_kind)
+	if idx >= 0:
+		return equipment.equip_from_inventory(inventory, idx, "weapon")
+	return false
+
+
+func use_quick_slot(slot_name: String) -> void:
+	var s := equipment.get_slot(slot_name)
+	if InventoryComp.is_slot_empty(s):
+		return
+	var iid := str(s["item_id"])
+	var def := ConfigDB.get_item(iid)
+	var cat := str(def.get("category", def.get("type", "")))
+	if cat == "weapon" or float(def.get("damage", 0)) > 0.0:
+		# Swap weapon with quick_2 extra pocket!
+		var cur_w := equipment.get_slot("weapon")
+		equipment.set_slot("weapon", s)
+		equipment.set_slot(slot_name, cur_w)
+		return
+	var heal_amt := int(def.get("heal_amount", def.get("heal", 0)))
+	var food_amt := float(def.get("hunger_restore", def.get("food", 0.0)))
+	var water_amt := float(def.get("thirst_restore", def.get("water", 0.0)))
+	if heal_amt > 0:
+		health.heal(heal_amt)
+		EventBus.floating_delta_requested.emit("+%d HP" % heal_amt, false)
+	if food_amt > 0.0:
+		status.eat(food_amt)
+	if water_amt > 0.0:
+		status.drink(water_amt)
+	var ret_item := str(def.get("return_item", ""))
+	if not ret_item.is_empty():
+		inventory.add_item(ret_item, 1)
+	var rem := int(s["count"]) - 1
+	if rem <= 0:
+		equipment.set_slot(slot_name, {})
+	else:
+		s["count"] = rem
+		equipment.set_slot(slot_name, s)
+
+
+func _on_action_triggered(action_name: String) -> void:
+	if state == State.DEAD:
+		return
+	match action_name:
+		"attack":
+			perform_attack()
+		"interact":
+			if is_instance_valid(nearest_interactable):
+				nearest_interactable.trigger(self)
+		"sneak_toggle":
+			set_sneaking(not is_sneaking)
+		"auto_toggle":
+			set_auto_mode(not is_auto_mode)
+		"quick_1":
+			use_quick_slot("quick_1")
+		"quick_2":
+			if WorldState.extra_pocket_unlocked:
+				use_quick_slot("quick_2")
+
+
+func _scan_sensors() -> void:
+	var best: InteractableComp = null
+	var best_d := 2.85
+	for n in get_tree().get_nodes_in_group("interactables"):
+		if n is InteractableComp and (n as InteractableComp).enabled:
+			var ic := n as InteractableComp
+			var d := Vector2(ic.global_position.x - global_position.x, ic.global_position.z - global_position.z).length()
+			if d <= ic.radius and d < best_d:
+				best_d = d
+				best = ic
+	if best != nearest_interactable:
+		nearest_interactable = best
+		EventBus.interact_target_changed.emit(best)
+
+	var best_e := _find_best_enemy(10.0)
+	if best_e != current_enemy_target:
+		current_enemy_target = best_e
+		EventBus.attack_target_changed.emit(best_e)
+
+	if target_ring != null:
+		if is_instance_valid(best):
+			target_ring.show_at(best.global_position, best.ring_radius, false)
+		elif is_instance_valid(best_e):
+			target_ring.show_at(best_e.global_position, 0.85, true)
+		else:
+			target_ring.hide_ring()
+
+
+func _find_best_enemy(max_dist: float) -> Node3D:
+	var best: Node3D = null
+	var best_d := max_dist
+	for n in get_tree().get_nodes_in_group("enemies"):
+		if n is Node3D and n.has_method("is_alive_enemy") and bool(n.call("is_alive_enemy")):
+			var en := n as Node3D
+			var d := Vector2(en.global_position.x - global_position.x, en.global_position.z - global_position.z).length()
+			if d < best_d:
+				best_d = d
+				best = en
+	return best
+
+
+func _tick_auto_mode(delta: float) -> void:
+	var en := _find_best_enemy(12.0)
+	var target_node: Node3D = en
+	var want_attack := true
+	if target_node == null:
+		want_attack = false
+		var best_d := 24.0
+		for n in get_tree().get_nodes_in_group("interactables"):
+			if n is InteractableComp and (n as InteractableComp).enabled and (n as InteractableComp).interact_kind == "resource":
+				var d := global_position.distance_to((n as Node3D).global_position)
+				if d < best_d:
+					best_d = d
+					target_node = n as Node3D
+	if target_node == null:
+		set_auto_mode(false)
+		return
+	var reach := float(equipment.get_weapon_def().get("range", 1.6)) if want_attack else 1.7
+	if global_position.distance_to(target_node.global_position) <= reach:
+		velocity = Vector3.ZERO
+		if want_attack:
+			perform_attack()
+		elif target_node is InteractableComp:
+			(target_node as InteractableComp).trigger(self)
+		return
+	_auto_repath_t -= delta
+	if _auto_repath_t <= 0.0 and nav_grid != null:
+		_auto_repath_t = 0.45
+		_auto_path = nav_grid.find_path(global_position, target_node.global_position)
+	var wp := target_node.global_position
+	if not _auto_path.is_empty():
+		while _auto_path.size() > 1 and global_position.distance_to(_auto_path[0]) < 0.45:
+			_auto_path.remove_at(0)
+		wp = _auto_path[0]
+	var dir := wp - global_position
+	dir.y = 0.0
+	if dir.length_squared() > 0.01:
+		dir = dir.normalized()
+		state = State.MOVE
+		is_running_gait = true
+		velocity = dir * (RUN_SPEED + equipment.get_move_speed_bonus())
+		move_and_slide()
+		global_position.y = 0.0
+		rotation.y = lerp_angle(rotation.y, atan2(dir.x, dir.z), minf(1.0, ROT_SPEED * delta))
+
+
+func receive_enemy_hit(raw_dmg: int, ignore_armor: bool = false, attacker: Node = null) -> int:
+	if state == State.DEAD:
+		return 0
+	var armor := equipment.get_total_armor()
+	var dealt := health.apply_damage(raw_dmg, armor, false, attacker, ignore_armor)
+	if dealt > 0 and not ignore_armor:
+		equipment.damage_random_armor(1)
+	if dealt > 0:
+		var cam := get_viewport().get_camera_3d() if get_viewport() != null else null
+		if cam is IsoCamera:
+			(cam as IsoCamera).add_shake(0.16)
+	EventBus.damage_dealt.emit(self, dealt, false, global_position)
+	return dealt
+
+
+func _on_died(_killer: Node) -> void:
+	state = State.DEAD
+	velocity = Vector3.ZERO
+	_cancel_timed_actions()
+	if anim_player != null and anim_player.has_animation("death"):
+		anim_player.play("death")
+	EventBus.player_died.emit()

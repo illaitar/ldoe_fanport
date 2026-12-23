@@ -1,0 +1,396 @@
+class_name EnemyController
+extends CharacterBody3D
+## Faithful LDOE enemy & boss controller: NavGrid pursuit through open doors,
+## stealth-aware aggro, Floater/Spitter/Abomination/Blind One specials, Turret & direct corpse loot!
+
+enum AiState { IDLE, CHASE, ATTACK, WINDUP, CHARGE, STUNNED, FEEDING, DEAD }
+
+var enemy_id: String = "roaming_zombie"
+var enemy_uid: String = ""
+var display_name: String = "Зомби"
+var floor_idx: int = -1
+var def: Dictionary = {}
+
+var ai_state: AiState = AiState.IDLE
+var health: HealthComp = null
+var rig: Dictionary = {}
+var anim_player: AnimationPlayer = null
+var nav_grid: NavGrid = null
+var vfx_pool: VfxPool = null
+var player_ref: PlayerController = null
+
+var _path: PackedVector3Array = PackedVector3Array()
+var _repath_t: float = 0.0
+var _attack_cd: float = 0.0
+var _special_cd: float = 4.5
+var _state_timer: float = 0.0
+var _charge_dir: Vector3 = Vector3.ZERO
+var _cur_anim: String = ""
+var _col_shape: CollisionShape3D = null
+var _corpse_loot: Array[Dictionary] = []
+var _corpse_interact: InteractableComp = null
+var _aggroed: bool = false
+var _hard_mode: bool = false
+var _boss_hit_counter: int = 0
+var _boss_feeds_used: int = 0
+var _boss_feed_accum: float = 0.0
+
+
+func setup(p_enemy_id: String, p_uid: String, p_floor: int, p_player: PlayerController, p_nav: NavGrid, p_vfx: VfxPool, hard_mode: bool = false) -> void:
+	enemy_id = p_enemy_id
+	enemy_uid = p_uid
+	floor_idx = p_floor
+	player_ref = p_player
+	nav_grid = p_nav
+	vfx_pool = p_vfx
+	_hard_mode = hard_mode
+	def = ConfigDB.get_enemy(enemy_id)
+	if def.is_empty():
+		def = {"name": "Зомби", "hp": 40, "damage": 6, "speed": 2.4, "aggro_range": 8.0, "attack_range": 1.45, "attack_speed": 1.0, "xp": 20, "rig": "roaming_zombie", "loot_table": "zombie_common"}
+	display_name = str(def.get("name", enemy_id))
+
+	var hp_mult := 1.50 if hard_mode else 1.0
+	var base_hp := float(def.get("max_hp", def.get("hp", 40)))
+	health = HealthComp.new()
+	health.max_hp = int(round(base_hp * hp_mult))
+	health.hp = health.max_hp
+	add_child(health)
+	health.died.connect(_on_died)
+
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	collision_layer = 8      # Layer 4 = Enemy
+	collision_mask = 1 | 2   # World + Closed Doors (passes cleanly through open doorways!)
+
+	_col_shape = CollisionShape3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.34 if not bool(def.get("is_turret", false)) else 0.55
+	cap.height = 1.70
+	_col_shape.shape = cap
+	_col_shape.position = Vector3(0.0, 0.85, 0.0)
+	add_child(_col_shape)
+
+	if bool(def.get("is_turret", false)):
+		var tnode := RigBuilder.build_prefab("bunker_turret", true)
+		add_child(tnode)
+	else:
+		rig = RigBuilder.build_rig(str(def.get("rig", "roaming_zombie")), true)
+		if not rig.is_empty():
+			add_child(rig["root"] as Node3D)
+			anim_player = rig["anim_player"] as AnimationPlayer
+			if enemy_id == "frenzied_giant":
+				(rig["root"] as Node3D).scale = Vector3(1.24, 1.24, 1.24)
+			elif enemy_id == "blind_one":
+				(rig["root"] as Node3D).scale = Vector3(1.18, 1.18, 1.18)
+
+	add_to_group("enemies")
+
+
+func is_alive_enemy() -> bool:
+	return ai_state != AiState.DEAD and health != null and health.is_alive()
+
+
+func is_unaware() -> bool:
+	return not _aggroed and ai_state == AiState.IDLE
+
+
+func alert_from_noise(_origin: Vector3) -> void:
+	if is_alive_enemy() and not bool(def.get("is_turret", false)):
+		_aggroed = true
+		if ai_state == AiState.IDLE:
+			ai_state = AiState.CHASE
+
+
+func interrupt_boss_feeding() -> bool:
+	if enemy_id == "blind_one" and ai_state == AiState.FEEDING:
+		ai_state = AiState.STUNNED
+		_state_timer = 4.0
+		EventBus.toast_requested.emit("Сирена сбила кормление Слепого! Он оглушён!")
+		return true
+	return false
+
+
+func receive_damage(raw_dmg: int, is_crit: bool, attacker: Node) -> int:
+	if not is_alive_enemy():
+		return 0
+	_aggroed = true
+	var armor := 0.0
+	if enemy_id == "blind_one" and ai_state != AiState.STUNNED:
+		armor = 95.0 # Exact 85% reduction via 0.06 formula until stunned against wall!
+	elif _hard_mode:
+		armor = 16.0 # Hard Mode armored infected (~49% reduction)
+	var dealt := health.apply_damage(raw_dmg, armor, is_crit, attacker, false)
+	if ai_state == AiState.IDLE:
+		ai_state = AiState.CHASE
+	return dealt
+
+
+func _physics_process(delta: float) -> void:
+	if ai_state == AiState.DEAD or not is_instance_valid(player_ref) or player_ref.state == PlayerController.State.DEAD:
+		return
+	_attack_cd = maxf(0.0, _attack_cd - delta)
+	_special_cd = maxf(0.0, _special_cd - delta)
+
+	var to_p := player_ref.global_position - global_position
+	to_p.y = 0.0
+	var dist := to_p.length()
+
+	if bool(def.get("is_turret", false)):
+		_tick_turret(delta, to_p, dist)
+		return
+
+	var aggro_r := float(def.get("aggro_radius", def.get("aggro_range", 8.5)))
+	var sneak_mult := float(def.get("sneak_aggro_mult", 0.45))
+	if player_ref.status != null and player_ref.status.is_stinky():
+		aggro_r *= 1.55
+	elif player_ref.is_sneaking and not _aggroed:
+		aggro_r *= sneak_mult
+	if not _aggroed and dist <= aggro_r:
+		var los := CombatSystem.has_line_of_sight(get_world_3d().direct_space_state, global_position, player_ref.global_position)
+		if bool(los["clear"]):
+			_aggroed = true
+			ai_state = AiState.CHASE
+
+	# Blind One authentic LDOE 70% / 40% HP corpse-feeding triggers (interruptible via alarm bells!)
+	if enemy_id == "blind_one" and ai_state in [AiState.CHASE, AiState.ATTACK]:
+		var hp_frac := float(health.hp) / float(maxi(1, health.max_hp))
+		if (_boss_feeds_used == 0 and hp_frac <= 0.70) or (_boss_feeds_used == 1 and hp_frac <= 0.40):
+			_boss_feeds_used += 1
+			ai_state = AiState.FEEDING
+			_state_timer = 10.0
+			_boss_feed_accum = 0.0
+			EventBus.toast_requested.emit("Слепой кормится (+HP)! Нажмите кнопку тревоги в зале!")
+
+	match ai_state:
+		AiState.IDLE:
+			velocity = Vector3.ZERO
+			_play_anim("idle")
+		AiState.FEEDING:
+			velocity = Vector3.ZERO
+			_state_timer -= delta
+			_boss_feed_accum += delta
+			_play_anim("idle")
+			if _boss_feed_accum >= 1.0:
+				_boss_feed_accum = 0.0
+				health.heal(12)
+				EventBus.damage_dealt.emit(self, -12, false, global_position)
+			if _state_timer <= 0.0:
+				ai_state = AiState.CHASE
+		AiState.STUNNED:
+			velocity = Vector3.ZERO
+			_state_timer -= delta
+			_play_anim("stun")
+			if _state_timer <= 0.0:
+				ai_state = AiState.CHASE
+		AiState.WINDUP:
+			velocity = Vector3.ZERO
+			_state_timer -= delta
+			if _state_timer <= 0.0:
+				_finish_special()
+		AiState.CHARGE:
+			_tick_blind_one_charge(delta)
+		AiState.CHASE:
+			_tick_chase(delta, to_p, dist)
+		AiState.ATTACK:
+			_state_timer -= delta
+			if _state_timer <= 0.0:
+				ai_state = AiState.CHASE
+
+
+func _tick_chase(delta: float, to_p: Vector3, dist: float) -> void:
+	var atk_r := float(def.get("attack_range", 1.5))
+	# Trigger boss/heavy special abilities (Blind One charges strictly after 5 melee strikes!)
+	if enemy_id == "blind_one" and _boss_hit_counter >= 5 and dist < 12.0:
+		_boss_hit_counter = 0
+		_charge_dir = to_p.normalized() if to_p.length_squared() > 0.01 else Vector3.FORWARD
+		rotation.y = atan2(_charge_dir.x, _charge_dir.z)
+		ai_state = AiState.WINDUP
+		_state_timer = 1.05
+		_special_cd = 6.5
+		if vfx_pool != null:
+			vfx_pool.spawn_aoe_ring(global_position + _charge_dir * 3.0, 1.35, 1.05, Color(0.95, 0.14, 0.10, 0.45))
+		return
+	elif _special_cd <= 0.0:
+		if enemy_id in ["floater_bloater", "toxic_abomination"] and dist <= float(def.get("aoe_radius", 3.2)):
+			var aoe_r := float(def.get("aoe_radius", 3.2))
+			var wind := float(def.get("aoe_telegraph", 1.1))
+			ai_state = AiState.WINDUP
+			_state_timer = wind
+			_special_cd = float(def.get("aoe_cooldown", 5.0))
+			if vfx_pool != null:
+				vfx_pool.spawn_aoe_ring(global_position, aoe_r, wind, Color(0.86, 0.25, 0.12, 0.42))
+			return
+		elif enemy_id == "toxic_spitter" and dist <= float(def.get("spit_range", 7.5)):
+			var wind_s := float(def.get("spit_windup", 0.65))
+			ai_state = AiState.WINDUP
+			_state_timer = wind_s
+			_special_cd = float(def.get("spit_cooldown", 3.4))
+			if vfx_pool != null:
+				vfx_pool.spawn_aoe_ring(player_ref.global_position, float(def.get("spit_radius", 1.5)), wind_s, Color(0.24, 0.82, 0.22, 0.45))
+			return
+
+	if dist <= atk_r:
+		velocity = Vector3.ZERO
+		if to_p.length_squared() > 0.001:
+			rotation.y = lerp_angle(rotation.y, atan2(to_p.x, to_p.z), minf(1.0, 14.0 * delta))
+		if _attack_cd <= 0.0:
+			var cd_val := float(def.get("attack_cooldown", 0.0))
+			_attack_cd = cd_val if cd_val > 0.05 else (1.0 / maxf(0.4, float(def.get("attack_speed", 1.0))))
+			ai_state = AiState.ATTACK
+			_state_timer = 0.45
+			_play_anim("attack")
+			player_ref.receive_enemy_hit(int(def.get("damage", 6)), false, self)
+			if enemy_id == "blind_one":
+				_boss_hit_counter += 1
+		return
+
+	# Smart NavGrid pursuit (zero wall sticking, walks cleanly through open doors!)
+	_repath_t -= delta
+	if _repath_t <= 0.0 and nav_grid != null:
+		_repath_t = 0.35
+		_path = nav_grid.find_path(global_position, player_ref.global_position)
+
+	var wp := player_ref.global_position
+	if not _path.is_empty():
+		while _path.size() > 1 and Vector2(_path[0].x - global_position.x, _path[0].z - global_position.z).length() < 0.42:
+			_path.remove_at(0)
+		wp = _path[0]
+
+	var dir := wp - global_position
+	dir.y = 0.0
+	if dir.length_squared() > 0.002:
+		dir = dir.normalized()
+		var base_spd := float(def.get("move_speed", def.get("speed", 2.5)))
+		var spd := base_spd * (1.15 if _hard_mode else 1.0)
+		velocity = dir * spd
+		move_and_slide()
+		global_position.y = 0.0
+		rotation.y = lerp_angle(rotation.y, atan2(dir.x, dir.z), minf(1.0, 12.0 * delta))
+		_play_anim("run" if spd >= 3.2 else "walk")
+	else:
+		_play_anim("idle")
+
+
+func _finish_special() -> void:
+	if enemy_id == "blind_one":
+		ai_state = AiState.CHARGE
+		_state_timer = 1.25
+		_play_anim("charge")
+		return
+	var dist := global_position.distance_to(player_ref.global_position)
+	if enemy_id in ["floater_bloater", "toxic_abomination"] and dist <= float(def.get("aoe_radius", 3.2)):
+		var aoe_dmg := int(def.get("aoe_damage", int(float(def.get("damage", 18)) * 2.5)))
+		player_ref.receive_enemy_hit(aoe_dmg, false, self)
+	elif enemy_id == "toxic_spitter" and dist <= float(def.get("spit_range", 7.5)):
+		var spit_dmg := int(def.get("spit_damage", int(def.get("damage", 14))))
+		player_ref.receive_enemy_hit(spit_dmg, false, self)
+		if player_ref.status != null:
+			player_ref.status.add_smell(25.0)
+	ai_state = AiState.CHASE
+
+
+func _tick_blind_one_charge(delta: float) -> void:
+	_state_timer -= delta
+	velocity = _charge_dir * 9.5
+	move_and_slide()
+	global_position.y = 0.0
+	if global_position.distance_to(player_ref.global_position) < 1.35:
+		player_ref.receive_enemy_hit(45, false, self)
+		ai_state = AiState.CHASE
+		return
+	if get_slide_collision_count() > 0:
+		# Hit bunker wall -> STUNNED for 5.0s (armor drops to 0!)
+		ai_state = AiState.STUNNED
+		_state_timer = 5.0
+		EventBus.toast_requested.emit("Слепой оглушён о стену! Бейте сейчас (5 сек)!")
+		return
+	if _state_timer <= 0.0:
+		ai_state = AiState.CHASE
+
+
+func _tick_turret(delta: float, to_p: Vector3, dist: float) -> void:
+	if dist > float(def.get("aggro_range", 10.5)):
+		return
+	var los := CombatSystem.has_line_of_sight(get_world_3d().direct_space_state, global_position, player_ref.global_position)
+	if not bool(los["clear"]):
+		return
+	rotation.y = lerp_angle(rotation.y, atan2(to_p.x, to_p.z), minf(1.0, 8.0 * delta))
+	if _attack_cd <= 0.0:
+		_attack_cd = 1.0 / maxf(1.0, float(def.get("attack_speed", 4.0)))
+		AudioHub.play_sfx("sounds_other_bunker_turret_fire", -4.0, randf_range(0.95, 1.05))
+		var muzzle := global_position + Vector3(0.0, 1.25, 0.0) + Vector3(sin(rotation.y), 0.0, cos(rotation.y)) * 0.65
+		if vfx_pool != null:
+			vfx_pool.spawn_gunshot(muzzle, player_ref.global_position + Vector3(0.0, 1.0, 0.0), true)
+		player_ref.receive_enemy_hit(int(def.get("damage", 12)), false, self)
+
+
+func _play_anim(want: String) -> void:
+	if anim_player == null or want == _cur_anim:
+		return
+	var chosen := want
+	if not anim_player.has_animation(chosen):
+		if chosen == "run" and anim_player.has_animation("walk"):
+			chosen = "walk"
+		elif chosen == "attack" and anim_player.has_animation("attack_claw"):
+			chosen = "attack_claw"
+		elif not anim_player.has_animation("idle"):
+			return
+		else:
+			chosen = "idle"
+	_cur_anim = chosen
+	anim_player.play(chosen, 0.12)
+
+
+func _on_died(_killer: Node) -> void:
+	ai_state = AiState.DEAD
+	velocity = Vector3.ZERO
+	if _col_shape != null:
+		_col_shape.disabled = true
+	if floor_idx >= 0 and not enemy_uid.is_empty():
+		WorldState.mark_enemy_killed(floor_idx, enemy_uid)
+	WorldState.add_xp(int(def.get("xp", 25)))
+	if bool(def.get("is_turret", false)):
+		AudioHub.play_sfx("sounds_other_bunker_turret_death", -2.0)
+	elif anim_player != null and anim_player.has_animation("death"):
+		anim_player.play("death")
+	else:
+		# Collapse neatly onto ground
+		var tw := create_tween()
+		tw.tween_property(self, "rotation_degrees:x", -84.0, 0.35)
+
+	# Direct corpse looting (NO fake chests!) + authentic Hard Mode specialist drops
+	_corpse_loot = ConfigDB.roll_loot(str(def.get("loot_table", "zombie_common")))
+	if _hard_mode and floor_idx >= 2:
+		if enemy_id == "blind_one":
+			_corpse_loot.append({"item_id": "coupon_red", "count": 10, "durability": 0})
+			_corpse_loot.append({"item_id": "bunker_notebook", "count": 3, "durability": 0})
+			_corpse_loot.append({"item_id": "floppy_disk", "count": 1, "durability": 0})
+		elif randf() < 0.65:
+			_corpse_loot.append({"item_id": "dog_tag" if randf() < 0.65 else "bunker_notebook", "count": 1, "durability": 0})
+	if not _corpse_loot.is_empty():
+		_corpse_interact = InteractableComp.new()
+		_corpse_interact.interact_id = "corpse_" + enemy_uid
+		_corpse_interact.interact_kind = "corpse"
+		_corpse_interact.display_name = display_name
+		_corpse_interact.radius = 2.0
+		_corpse_interact.ring_radius = 0.78
+		_corpse_interact.meta = {"corpse": self}
+		_corpse_interact.add_to_group("interactables")
+		add_child(_corpse_interact)
+		_corpse_interact.interacted.connect(func(actor: Node3D) -> void:
+			if actor is PlayerController:
+				(actor as PlayerController).start_search(self, 0.45)
+		)
+
+
+func get_loot_items() -> Array[Dictionary]:
+	return _corpse_loot
+
+
+func set_loot_items(items: Array[Dictionary]) -> void:
+	_corpse_loot = items
+	if _corpse_loot.is_empty() and _corpse_interact != null:
+		_corpse_interact.enabled = false
+
+
+func finish_search(_actor: Node3D) -> void:
+	EventBus.modal_opened.emit("loot_corpse:" + str(get_instance_id()))

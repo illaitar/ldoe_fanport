@@ -1,0 +1,288 @@
+class_name MaterialFactory
+extends RefCounted
+## Compiles APK Material JSON specs + zero-recompression LTX1 ASTC textures into
+## exact 1-to-1 Godot ports of LDoE's compiled Unity GLSL shaders (LDoEBuffer Trilight).
+
+static var _cache: Dictionary = {} # canon_key -> Material
+static var _shaders: Dictionary = {} # key -> Shader
+
+
+static func clear_cache() -> void:
+	_cache.clear()
+
+
+static func _sh(id: String) -> Shader:
+	if _shaders.has(id):
+		return _shaders[id] as Shader
+	var p := "res://shaders/%s.gdshader" % id
+	var s := load(p) as Shader
+	_shaders[id] = s
+	return s
+
+
+static func get_material(mat_key_or_name: String) -> Material:
+	if mat_key_or_name.is_empty():
+		return null
+	if _cache.has(mat_key_or_name):
+		return _cache[mat_key_or_name] as Material
+	var spec := AssetRegistry.get_material_spec(mat_key_or_name)
+	if spec.is_empty():
+		return null
+	var mat := build_from_spec(spec)
+	if mat != null:
+		_cache[mat_key_or_name] = mat
+	return mat
+
+
+static func _tex_and_st(texs: Dictionary, prop_name: String) -> Dictionary:
+	var entry: Dictionary = texs.get(prop_name, {}) as Dictionary
+	if entry.is_empty():
+		return {"tex": null, "v_flip": true, "st": Vector4(1.0, 1.0, 0.0, 0.0)}
+	var rec := AssetRegistry.get_texture_record(str(entry.get("tex", "")))
+	var sc: Array = entry.get("scale", [1.0, 1.0]) as Array
+	var of: Array = entry.get("offset", [0.0, 0.0]) as Array
+	return {
+		"tex": rec.get("tex", null) as Texture2D,
+		"v_flip": bool(rec.get("v_flip", true)),
+		"st": Vector4(float(sc[0]), float(sc[1]), float(of[0]), float(of[1])),
+	}
+
+
+static func _col(cols: Dictionary, prop_name: String, def_col: Color = Color.WHITE) -> Color:
+	if not cols.has(prop_name):
+		return def_col
+	var a: Array = cols[prop_name] as Array
+	if a.size() >= 4:
+		return Color(float(a[0]), float(a[1]), float(a[2]), float(a[3]))
+	if a.size() == 3:
+		return Color(float(a[0]), float(a[1]), float(a[2]), 1.0)
+	return def_col
+
+
+static func build_from_spec(spec: Dictionary) -> Material:
+	var nm := str(spec.get("name", "")).to_lower()
+	var sh_name := AssetRegistry.get_shader_name(str(spec.get("shader", "")))
+	var texs: Dictionary = spec.get("texs", {}) as Dictionary
+	var cols: Dictionary = spec.get("colors", {}) as Dictionary
+	var flts: Dictionary = spec.get("floats", {}) as Dictionary
+	var rq := int(spec.get("rq", -1))
+	var kw: Array = spec.get("kw", []) as Array
+
+	var main := _tex_and_st(texs, "_MainTex")
+	if main["tex"] == null:
+		main = _tex_and_st(texs, "_BaseMap")
+	var tint := _col(cols, "_Color", _col(cols, "_BaseColor", Color.WHITE))
+	var main_tex: Texture2D = main["tex"] as Texture2D
+	var main_st: Vector4 = main["st"] as Vector4
+	var flip_v_f := 0.0 if bool(main["v_flip"]) else 1.0
+
+	# 1. GlobalMap Ground / GroundOnTop / GroundOverWater (real 4-layer splat!)
+	if sh_name in ["LDoE/GlobalMap/Ground", "LDoE/GlobalMap/GroundOnTop", "LDoE/GlobalMap/GroundOverWater"]:
+		var sm := ShaderMaterial.new()
+		sm.shader = _sh("ldoe_globalmap_ground")
+		var t2 := _tex_and_st(texs, "_Tex2")
+		var t3 := _tex_and_st(texs, "_Tex3")
+		var t4 := _tex_and_st(texs, "_Tex4")
+		var tm := _tex_and_st(texs, "_Mask")
+		if main_tex != null: sm.set_shader_parameter("main_tex", main_tex)
+		if t2["tex"] != null: sm.set_shader_parameter("tex2", t2["tex"])
+		if t3["tex"] != null: sm.set_shader_parameter("tex3", t3["tex"])
+		if t4["tex"] != null: sm.set_shader_parameter("tex4", t4["tex"])
+		if tm["tex"] != null: sm.set_shader_parameter("mask_tex", tm["tex"])
+		sm.set_shader_parameter("main_st", main_st)
+		sm.set_shader_parameter("tex2_st", t2["st"])
+		sm.set_shader_parameter("tex3_st", t3["st"])
+		sm.set_shader_parameter("tex4_st", t4["st"])
+		sm.set_shader_parameter("mask_st", tm["st"])
+		sm.set_shader_parameter("has_tex3", t3["tex"] != null)
+		sm.set_shader_parameter("has_tex4", t4["tex"] != null)
+		sm.set_shader_parameter("is_ground_on_top", sh_name == "LDoE/GlobalMap/GroundOnTop")
+		return sm
+
+	# 2. GlobalMap Water
+	if sh_name == "LDoE/GlobalMap/Water":
+		var sm := ShaderMaterial.new()
+		sm.shader = _sh("ldoe_globalmap_water")
+		var dm := _tex_and_st(texs, "_DistortionMap")
+		var f1 := _tex_and_st(texs, "_FoamTex")
+		var f2 := _tex_and_st(texs, "_FoamTex2")
+		if main_tex != null: sm.set_shader_parameter("main_tex", main_tex)
+		if dm["tex"] != null: sm.set_shader_parameter("distortion_map", dm["tex"])
+		if f1["tex"] != null: sm.set_shader_parameter("foam_tex", f1["tex"])
+		if f2["tex"] != null: sm.set_shader_parameter("foam_tex2", f2["tex"])
+		sm.set_shader_parameter("main_st", main_st)
+		sm.set_shader_parameter("dist_st", dm["st"])
+		sm.set_shader_parameter("distortion_power", float(flts.get("_DistortionPower", 0.042)))
+		return sm
+
+	# 3. GlobalMap Parts (1,440 rocks/details/grasses with _Alpha texture)
+	if sh_name == "LDoE/GlobalMap/Parts":
+		var sm := ShaderMaterial.new()
+		sm.shader = _sh("ldoe_globalmap_parts")
+		var al := _tex_and_st(texs, "_Alpha")
+		if main_tex != null: sm.set_shader_parameter("main_tex", main_tex)
+		if al["tex"] != null: sm.set_shader_parameter("alpha_tex", al["tex"])
+		sm.set_shader_parameter("has_alpha", al["tex"] != null)
+		sm.set_shader_parameter("uv_scale", Vector2(main_st.x, main_st.y))
+		sm.set_shader_parameter("uv_offset", Vector2(main_st.z, main_st.w))
+		return sm
+
+	# 4. GlobalMap Objects / ObjectsWithOutline / Trees / Matcap
+	if sh_name in ["LDoE/GlobalMap/Objects", "LDoE/GlobalMap/ObjectsWithOutline", "LDoE/GlobalMap/Trees", "LDoE/GlobalMap/Matcap"]:
+		var sm := ShaderMaterial.new()
+		sm.shader = _sh("ldoe_globalmap_objects")
+		if main_tex != null: sm.set_shader_parameter("main_tex", main_tex)
+		sm.set_shader_parameter("tint_color", tint)
+		sm.set_shader_parameter("uv_scale", Vector2(main_st.x, main_st.y))
+		sm.set_shader_parameter("uv_offset", Vector2(main_st.z, main_st.w))
+		sm.set_shader_parameter("flip_v", flip_v_f)
+		return sm
+
+	# 5. GlobalMap SandDecal / DecalUV / TerrainDecal / Road
+	if sh_name in ["LDoE/GlobalMap/SandDecal", "LDoE/GlobalMap/DecalUV", "LDoE/TerrainDecal", "LDoE/Road"]:
+		var sm := ShaderMaterial.new()
+		sm.shader = _sh("ldoe_globalmap_decal")
+		var mk := _tex_and_st(texs, "_Mask")
+		var t2 := _tex_and_st(texs, "_Tex2")
+		if main_tex != null: sm.set_shader_parameter("main_tex", main_tex)
+		if mk["tex"] != null: sm.set_shader_parameter("mask_tex", mk["tex"])
+		if t2["tex"] != null: sm.set_shader_parameter("tex2", t2["tex"])
+		sm.set_shader_parameter("has_mask", mk["tex"] != null)
+		sm.set_shader_parameter("has_tex2", t2["tex"] != null)
+		sm.set_shader_parameter("use_world_xz", sh_name == "LDoE/GlobalMap/SandDecal")
+		sm.set_shader_parameter("is_global_map", sh_name.begins_with("LDoE/GlobalMap/"))
+		sm.set_shader_parameter("main_st", main_st)
+		sm.set_shader_parameter("mask_st", mk["st"])
+		sm.set_shader_parameter("tint_color", tint)
+		return sm
+
+	# 6. Outdoor 3-Layer Terrain (LDoE/Terrain)
+	if sh_name == "LDoE/Terrain":
+		var sm := ShaderMaterial.new()
+		sm.shader = _sh("ldoe_terrain")
+		var l0 := _tex_and_st(texs, "_Layer0")
+		var l1 := _tex_and_st(texs, "_Layer1")
+		var l2 := _tex_and_st(texs, "_Layer2")
+		var lm := _tex_and_st(texs, "_LayerMix")
+		if l0["tex"] != null: sm.set_shader_parameter("layer0_tex", l0["tex"])
+		if l1["tex"] != null: sm.set_shader_parameter("layer1_tex", l1["tex"])
+		if l2["tex"] != null: sm.set_shader_parameter("layer2_tex", l2["tex"])
+		if lm["tex"] != null: sm.set_shader_parameter("layer_mix_tex", lm["tex"])
+		sm.set_shader_parameter("layer0_st", l0["st"])
+		sm.set_shader_parameter("layer1_st", l1["st"])
+		sm.set_shader_parameter("layer2_st", l2["st"])
+		sm.set_shader_parameter("layer_mix_st", lm["st"])
+		sm.set_shader_parameter("use_procedural_splat", false)
+		return sm
+
+	# 7. Foliage (Trees, Bushes, Grass tufts)
+	if sh_name == "LDoE/Foliage":
+		var sm := ShaderMaterial.new()
+		sm.shader = _sh("ldoe_foliage")
+		var ar := _tex_and_st(texs, "_AlphaR")
+		if main_tex != null: sm.set_shader_parameter("main_tex", main_tex)
+		if ar["tex"] != null: sm.set_shader_parameter("alpha_r_tex", ar["tex"])
+		sm.set_shader_parameter("has_alpha_r", ar["tex"] != null)
+		sm.set_shader_parameter("tint_color", tint)
+		sm.set_shader_parameter("uv_scale", Vector2(main_st.x, main_st.y))
+		sm.set_shader_parameter("uv_offset", Vector2(main_st.z, main_st.w))
+		sm.set_shader_parameter("flip_v", flip_v_f)
+		return sm
+
+	# 8. Character (Survivor, Zombies, NPCs)
+	if sh_name == "LDoE/Character":
+		var sm := ShaderMaterial.new()
+		sm.shader = _sh("ldoe_character")
+		if main_tex != null: sm.set_shader_parameter("main_tex", main_tex)
+		sm.set_shader_parameter("tint_color", tint)
+		sm.set_shader_parameter("uv_scale", Vector2(main_st.x, main_st.y))
+		sm.set_shader_parameter("uv_offset", Vector2(main_st.z, main_st.w))
+		sm.set_shader_parameter("shininess", float(flts.get("_Shininess", 8.0)))
+		sm.set_shader_parameter("flip_v", flip_v_f)
+		return sm
+
+	# 9. VertexLit (2 Textures Mix)
+	if sh_name == "LDoE/VertexLit (2 Textures Mix)":
+		var sm := ShaderMaterial.new()
+		sm.shader = _sh("ldoe_vertexlit_2mix")
+		var m2 := _tex_and_st(texs, "_MainTex2")
+		var lm := _tex_and_st(texs, "_LayerMix")
+		if main_tex != null: sm.set_shader_parameter("main_tex", main_tex)
+		if m2["tex"] != null: sm.set_shader_parameter("main_tex2", m2["tex"])
+		if lm["tex"] != null: sm.set_shader_parameter("layer_mix_tex", lm["tex"])
+		sm.set_shader_parameter("main_st", main_st)
+		sm.set_shader_parameter("main2_st", m2["st"])
+		sm.set_shader_parameter("mix_st", lm["st"])
+		sm.set_shader_parameter("tint_color", tint)
+		sm.set_shader_parameter("smooth1", float(flts.get("_Smooth1", -0.2)))
+		sm.set_shader_parameter("smooth2", float(flts.get("_Smooth2", 0.2)))
+		return sm
+
+	# 10. Glass / Transparent / FogEffect / Particles / Color
+	var is_wall_occluder := "wallstransparent" in nm
+	if sh_name in ["LDoE/Glass", "LDoE/FogEffect", "LDoE/GlobalMap/WastelandClouds"] or (not is_wall_occluder and (("glass" in nm) or ("transparent" in nm) or rq >= 3000 or kw.has("_ALPHABLEND_ON"))):
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mat.albedo_color = tint
+		if main_tex != null:
+			mat.albedo_texture = main_tex
+			mat.uv1_scale = Vector3(main_st.x, main_st.y, 1.0)
+			mat.uv1_offset = Vector3(main_st.z, main_st.w, 0.0)
+		return mat
+
+	if sh_name == "LDoE/Color" and main_tex == null:
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.albedo_color = tint
+		return mat
+
+	# 11. Default: Exact LDoE/VertexLit (3,899 materials — Bunker, Home, Props, Weapons, Doors!)
+	var ar := _tex_and_st(texs, "_AlphaR")
+	if ar["tex"] == null:
+		ar = _tex_and_st(texs, "_AlphaTex")
+	var sm := ShaderMaterial.new()
+	sm.shader = _sh("ldoe_vertexlit")
+	if main_tex != null:
+		sm.set_shader_parameter("main_tex", main_tex)
+	if ar["tex"] != null:
+		sm.set_shader_parameter("alpha_r_tex", ar["tex"])
+		sm.set_shader_parameter("has_alpha_r", true)
+	var is_cutout := (not is_wall_occluder) and (("fence" in nm) or ("stencil" in nm) or ("cutout" in nm) or ("leaf" in nm) or kw.has("_ALPHATEST_ON") or (rq >= 2450 and rq < 3000))
+	sm.set_shader_parameter("alpha_cutout", is_cutout)
+	sm.set_shader_parameter("alpha_cutoff", float(flts.get("_Cutoff", 0.5)))
+	sm.set_shader_parameter("tint_color", Color(tint.r, tint.g, tint.b, 1.0 if not is_cutout else tint.a))
+	sm.set_shader_parameter("uv_scale", Vector2(main_st.x, main_st.y))
+	sm.set_shader_parameter("uv_offset", Vector2(main_st.z, main_st.w))
+	sm.set_shader_parameter("flip_v", flip_v_f)
+	return sm
+
+
+static func make_character_material(tex_key: String, tint: Color = Color.WHITE, uv_scale: Vector2 = Vector2.ONE, uv_offset: Vector2 = Vector2.ZERO, ui_mode: bool = false) -> ShaderMaterial:
+	var sm := ShaderMaterial.new()
+	sm.shader = _sh("ldoe_character_ui" if ui_mode else "ldoe_character")
+	var rec := AssetRegistry.get_texture_record(tex_key)
+	if not rec.is_empty():
+		sm.set_shader_parameter("main_tex", rec["tex"])
+		sm.set_shader_parameter("flip_v", 0.0 if bool(rec.get("v_flip", true)) else 1.0)
+	sm.set_shader_parameter("tint_color", tint)
+	sm.set_shader_parameter("uv_scale", uv_scale)
+	sm.set_shader_parameter("uv_offset", uv_offset)
+	return sm
+
+
+static func make_prop_material(tex_key: String, alpha_key: String = "", tint: Color = Color.WHITE, is_foliage: bool = false) -> ShaderMaterial:
+	var sm := ShaderMaterial.new()
+	sm.shader = _sh("ldoe_foliage" if is_foliage else "ldoe_vertexlit")
+	var rec := AssetRegistry.get_texture_record(tex_key)
+	if not rec.is_empty():
+		sm.set_shader_parameter("main_tex", rec["tex"])
+		sm.set_shader_parameter("flip_v", 0.0 if bool(rec.get("v_flip", true)) else 1.0)
+	if not alpha_key.is_empty():
+		var arec := AssetRegistry.get_texture_record(alpha_key)
+		if not arec.is_empty():
+			sm.set_shader_parameter("alpha_r_tex", arec["tex"])
+			sm.set_shader_parameter("has_alpha_r", true)
+	sm.set_shader_parameter("tint_color", tint)
+	return sm

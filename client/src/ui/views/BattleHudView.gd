@@ -1,0 +1,652 @@
+class_name BattleHudView
+extends Control
+## 1-to-1 LDOE Battle HUD using official APK HUD icon sprites (Joystick_Background, Button_Round,
+## Icon_Interact, Icon_Attack, Icon_SneakingOff/On, Icon_Auto, Icon_inventory, Icon_Blueprints, Icon_Build).
+
+var player: PlayerController = null
+var _joy_base: Control = null
+var _joy_knob: Control = null
+var _joy_active: bool = false
+var _joy_center: Vector2 = Vector2.ZERO
+var _joy_radius: float = 64.0
+
+var _hp_bar: ColorRect = null
+var _hp_lbl: Label = null
+var _lvl_lbl: Label = null
+var _enemy_panel: Control = null
+var _enemy_name: Label = null
+var _enemy_hp_lbl: Label = null
+var _enemy_bar: ColorRect = null
+var _search_panel: Control = null
+var _search_bar: ColorRect = null
+var _notify_box: VBoxContainer = null
+var _loc_lbl: Label = null
+var _weapon_icon: TextureRect = null
+var _q1_icon: TextureRect = null
+var _q1_cnt: Label = null
+var _q2_icon: TextureRect = null
+var _q2_cnt: Label = null
+var _sneak_icon: TextureRect = null
+var _use_glow: TextureRect = null
+var _auto_badge: ColorRect = null
+var _build_btn: Control = null
+var _minimap: Control = null
+var _desktop_hint: Label = null
+var _mobile_layout: bool = true
+var _dmg_vignette: ColorRect = null
+var _status_vignette: ColorRect = null
+var _dmg_vignette_alpha: float = 0.0
+
+
+func _ready() -> void:
+	name = "BattleHudView"
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_build_hud()
+	_connect_events()
+
+
+func bind_player(p: PlayerController) -> void:
+	player = p
+	_refresh_all()
+
+
+func _build_hud() -> void:
+	# 0. Authentic DamageVignetteController + Stealth/Freeze edge overlays (matching IL2CPP DamageVignetteController)
+	_status_vignette = ColorRect.new()
+	_status_vignette.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_status_vignette.color = Color(0.0, 0.0, 0.0, 0.0)
+	_status_vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_status_vignette)
+
+	_dmg_vignette = ColorRect.new()
+	_dmg_vignette.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_dmg_vignette.color = Color(0.75, 0.04, 0.04, 0.0)
+	_dmg_vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_dmg_vignette)
+
+	# 1. Top-Left Player HP Bar (1-to-1 with official LDOE screenshots #1 & #4)
+	var hp_wrap := Control.new()
+	hp_wrap.position = Vector2(20, 16)
+	hp_wrap.size = Vector2(266, 52)
+	hp_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(hp_wrap)
+
+	var pname := Label.new()
+	pname.text = "Никита"
+	pname.position = Vector2(2, 0)
+	pname.add_theme_font_size_override("font_size", 19)
+	pname.add_theme_color_override("font_color", Color(0.96, 0.97, 0.95))
+	pname.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	pname.add_theme_constant_override("outline_size", 3)
+	if UiSpriteHelper.font_bold() != null:
+		pname.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	hp_wrap.add_child(pname)
+
+	var hp_badge := ColorRect.new()
+	hp_badge.color = Color(0.28, 0.72, 0.26, 0.42)
+	hp_badge.position = Vector2(206, 0); hp_badge.size = Vector2(60, 23)
+	hp_wrap.add_child(hp_badge)
+	_hp_lbl = Label.new()
+	_hp_lbl.text = "100"
+	_hp_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_hp_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hp_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hp_lbl.add_theme_font_size_override("font_size", 18)
+	_hp_lbl.add_theme_color_override("font_color", Color.WHITE)
+	if UiSpriteHelper.font_bold() != null:
+		_hp_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	hp_badge.add_child(_hp_lbl)
+
+	var hp_bg := ColorRect.new()
+	hp_bg.color = Color(0.08, 0.10, 0.09, 0.78)
+	hp_bg.position = Vector2(0, 26); hp_bg.size = Vector2(266, 9)
+	hp_wrap.add_child(hp_bg)
+	_hp_bar = ColorRect.new()
+	_hp_bar.color = Color(0.32, 0.78, 0.28, 1.0)
+	_hp_bar.position = Vector2(1, 1); _hp_bar.size = Vector2(264, 7)
+	hp_bg.add_child(_hp_bar)
+
+	_loc_lbl = Label.new()
+	_loc_lbl.text = "Бункер «Альфа»"
+	_loc_lbl.position = Vector2(2, 38)
+	_loc_lbl.add_theme_font_size_override("font_size", 13)
+	_loc_lbl.add_theme_color_override("font_color", Color(0.86, 0.90, 0.84, 0.85))
+	_loc_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	_loc_lbl.add_theme_constant_override("outline_size", 2)
+	hp_wrap.add_child(_loc_lbl)
+
+	# 2. Top-Center Targeted Enemy HP Bar (1-to-1 with screenshot #4: "Бегун  80")
+	_enemy_panel = Control.new()
+	_enemy_panel.anchor_left = 0.5; _enemy_panel.anchor_right = 0.5
+	_enemy_panel.offset_left = -133; _enemy_panel.offset_right = 133
+	_enemy_panel.offset_top = 16; _enemy_panel.offset_bottom = 54
+	_enemy_panel.visible = false
+	_enemy_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_enemy_panel)
+
+	_enemy_name = Label.new()
+	_enemy_name.text = "Бегун"
+	_enemy_name.position = Vector2(2, 0)
+	_enemy_name.add_theme_font_size_override("font_size", 19)
+	_enemy_name.add_theme_color_override("font_color", Color(1.0, 0.96, 0.94))
+	_enemy_name.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	_enemy_name.add_theme_constant_override("outline_size", 3)
+	if UiSpriteHelper.font_bold() != null:
+		_enemy_name.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	_enemy_panel.add_child(_enemy_name)
+
+	var ebadge := ColorRect.new()
+	ebadge.color = Color(0.82, 0.28, 0.22, 0.55)
+	ebadge.position = Vector2(206, 0); ebadge.size = Vector2(60, 23)
+	_enemy_panel.add_child(ebadge)
+	_enemy_hp_lbl = Label.new()
+	_enemy_hp_lbl.text = "80"
+	_enemy_hp_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_enemy_hp_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_enemy_hp_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_enemy_hp_lbl.add_theme_font_size_override("font_size", 18)
+	_enemy_hp_lbl.add_theme_color_override("font_color", Color.WHITE)
+	if UiSpriteHelper.font_bold() != null:
+		_enemy_hp_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	ebadge.add_child(_enemy_hp_lbl)
+
+	var ebg := ColorRect.new()
+	ebg.color = Color(0.14, 0.09, 0.09, 0.78)
+	ebg.position = Vector2(0, 26); ebg.size = Vector2(266, 9)
+	_enemy_panel.add_child(ebg)
+	_enemy_bar = ColorRect.new()
+	_enemy_bar.color = Color(0.84, 0.30, 0.22, 1.0)
+	_enemy_bar.position = Vector2(1, 1); _enemy_bar.size = Vector2(264, 7)
+	ebg.add_child(_enemy_bar)
+
+	# 3. Top-Center Floating Notifications Stack
+	_notify_box = VBoxContainer.new()
+	_notify_box.anchor_left = 0.5; _notify_box.anchor_right = 0.5
+	_notify_box.offset_left = -240; _notify_box.offset_right = 240
+	_notify_box.offset_top = 64; _notify_box.offset_bottom = 210
+	_notify_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_notify_box)
+
+	# 4. Top-Right Circular Minimap Radar + Gear Icon
+	_minimap = MinimapRadar.new()
+	_minimap.anchor_left = 1.0; _minimap.anchor_right = 1.0
+	_minimap.offset_left = -188; _minimap.offset_right = -24
+	_minimap.offset_top = 16; _minimap.offset_bottom = 180
+	add_child(_minimap)
+
+	var gear := _make_flat_icon_btn("Icon_settings", Vector2(-50, 14), Vector2(34, 34), func() -> void: InputHub.emit_action("toggle_map"), false, true)
+	gear.modulate = Color(1, 1, 1, 0.85)
+
+	# 5. Bottom-Left Official APK Dpad Joystick + AUTO + Level
+	_joy_base = Control.new()
+	_joy_base.anchor_left = 0.0; _joy_base.anchor_top = 1.0; _joy_base.anchor_bottom = 1.0
+	_joy_base.offset_left = 70; _joy_base.offset_right = 238
+	_joy_base.offset_top = -238; _joy_base.offset_bottom = -70
+	add_child(_joy_base)
+	var jbg := TextureRect.new()
+	jbg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	jbg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not UiSpriteHelper.apply_sprite(jbg, "Joystick_Background"):
+		var fallback := Panel.new()
+		fallback.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		fallback.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(1, 1, 1, 0.14), Color(1, 1, 1, 0.45), 2, 84))
+		fallback.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_joy_base.add_child(fallback)
+	else:
+		jbg.modulate = Color(1, 1, 1, 0.72)
+		_joy_base.add_child(jbg)
+
+	_joy_knob = TextureRect.new()
+	_joy_knob.size = Vector2(64, 64)
+	_joy_knob.position = Vector2(52, 52)
+	_joy_knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not UiSpriteHelper.apply_sprite(_joy_knob as TextureRect, "Joystick_Controller"):
+		var fk := Panel.new()
+		fk.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		fk.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(1, 1, 1, 0.55), Color.WHITE, 2, 32))
+		fk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_joy_knob.add_child(fk)
+	else:
+		_joy_knob.modulate = Color(1, 1, 1, 0.88)
+	_joy_base.add_child(_joy_knob)
+
+	var auto_btn := _make_apk_round_btn("Icon_Auto", Vector2(10, -86), Vector2(76, 76), func() -> void: InputHub.emit_action("auto_toggle"), true)
+	var aic := auto_btn.get_node_or_null("_Icon") as TextureRect
+	if aic != null:
+		aic.offset_left = 18; aic.offset_top = 8; aic.offset_right = -18; aic.offset_bottom = -24
+	_auto_badge = ColorRect.new()
+	_auto_badge.color = Color(0.24, 0.92, 0.72, 0.30)
+	_auto_badge.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_auto_badge.visible = false
+	_auto_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	auto_btn.add_child(_auto_badge)
+	var albl := Label.new()
+	albl.text = "АВТО"
+	albl.anchor_left = 0.0; albl.anchor_right = 1.0; albl.anchor_top = 0.70; albl.anchor_bottom = 0.95
+	albl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	albl.add_theme_font_size_override("font_size", 11)
+	albl.add_theme_color_override("font_color", Color.WHITE)
+	albl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	auto_btn.add_child(albl)
+
+	_lvl_lbl = Label.new()
+	_lvl_lbl.text = AssetRegistry.tr_i2("ui_inventory_character_lvl", "Ур.") + " 18"
+	_lvl_lbl.anchor_top = 1.0; _lvl_lbl.anchor_bottom = 1.0
+	_lvl_lbl.offset_left = 104; _lvl_lbl.offset_top = -30; _lvl_lbl.offset_right = 175; _lvl_lbl.offset_bottom = -8
+	_lvl_lbl.add_theme_font_size_override("font_size", 14)
+	_lvl_lbl.add_theme_color_override("font_color", Color(0.95, 0.96, 0.94, 0.92))
+	_lvl_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	_lvl_lbl.add_theme_constant_override("outline_size", 2)
+	add_child(_lvl_lbl)
+
+	# Full-width slim bottom XP progress bar (1-to-1 with live APK 06_home_clean.png!)
+	var xp_bg := ColorRect.new()
+	xp_bg.anchor_left = 0.0; xp_bg.anchor_right = 1.0
+	xp_bg.anchor_top = 1.0; xp_bg.anchor_bottom = 1.0
+	xp_bg.offset_left = 160; xp_bg.offset_right = -210
+	xp_bg.offset_top = -18; xp_bg.offset_bottom = -14
+	xp_bg.color = Color(1.0, 1.0, 1.0, 0.24)
+	xp_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(xp_bg)
+	var xp_fill := ColorRect.new()
+	xp_fill.anchor_left = 0.0; xp_fill.anchor_right = 0.36
+	xp_fill.anchor_top = 0.0; xp_fill.anchor_bottom = 1.0
+	xp_fill.color = Color(0.24, 0.88, 0.84, 0.95)
+	xp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	xp_bg.add_child(xp_fill)
+
+	# 6. Bottom-Right Authentic APK Action Cluster (EXACT match to screenshots #1 & #4!)
+	# Sneak (bottom-right corner — real Icon_SneakingOff / Icon_SneakingOn!)
+	var sneak_btn := _make_apk_round_btn("Icon_SneakingOff", Vector2(-82, -82), Vector2(70, 70), func() -> void: InputHub.emit_action("sneak_toggle"), false)
+	_sneak_icon = sneak_btn.get_node_or_null("_Icon") as TextureRect
+
+	# Attack (large circle right-center — weapon icon or Icon_Attack fist + subtle teal rim!)
+	var atk_btn := _make_apk_round_btn("Icon_Attack", Vector2(-128, -220), Vector2(106, 106), func() -> void: pass, false)
+	var atk_rim := TextureRect.new()
+	atk_rim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	atk_rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiSpriteHelper.apply_sprite(atk_rim, "Button_Large_Glow")
+	atk_rim.modulate = Color(0.76, 0.96, 0.92, 0.42)
+	atk_btn.add_child(atk_rim)
+	var atk_click := atk_btn.get_node("_Click") as Button
+	atk_click.button_down.connect(func() -> void:
+		InputHub.set_attack_held(true)
+		InputHub.emit_action("attack")
+	)
+	atk_click.button_up.connect(func() -> void: InputHub.set_attack_held(false))
+	_weapon_icon = atk_btn.get_node("_Icon") as TextureRect
+
+	# Interact / Use (left-below Attack — real white hand Icon_Interact + teal ring!)
+	var use_btn := _make_apk_round_btn("Icon_Interact", Vector2(-216, -142), Vector2(82, 82), func() -> void: InputHub.emit_action("interact"), false)
+	_use_glow = TextureRect.new()
+	_use_glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_use_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiSpriteHelper.apply_sprite(_use_glow, "Button_Medium_Glow")
+	_use_glow.modulate = Color(0.24, 0.95, 0.82, 0.95)
+	_use_glow.visible = false
+	use_btn.add_child(_use_glow)
+
+	# Quick Slot 1 (left of Attack) & Quick Slot 2 (above Attack)
+	var q1_btn := _make_apk_round_btn("", Vector2(-224, -236), Vector2(70, 70), func() -> void: InputHub.emit_action("quick_1"), false)
+	_q1_icon = q1_btn.get_node("_Icon") as TextureRect
+	_q1_cnt = _add_corner_count(q1_btn)
+
+	var q2_btn := _make_apk_round_btn("", Vector2(-132, -310), Vector2(68, 68), func() -> void: InputHub.emit_action("quick_2"), false)
+	_q2_icon = q2_btn.get_node("_Icon") as TextureRect
+	_q2_cnt = _add_corner_count(q2_btn)
+
+	# Build button (above Attack, Home Base only — real Icon_Build hammer+saw!)
+	_build_btn = _make_apk_round_btn("Icon_Builder", Vector2(-100, -396), Vector2(74, 74), func() -> void: InputHub.emit_action("toggle_build"), false)
+	var bic := _build_btn.get_node_or_null("_Icon") as TextureRect
+	if bic != null and bic.texture == null:
+		UiSpriteHelper.apply_sprite(bic, "Icon_Build")
+	_build_btn.visible = false
+
+	# Bottom Flat White Silhouette Icons (EXACT match to screenshots #1 & #4: Backpack, Craft, Global Map!)
+	_make_flat_icon_btn("Icon_inventory", Vector2(-296, -74), Vector2(54, 54), func() -> void: InputHub.emit_action("toggle_inventory"), false, false)
+	_make_flat_icon_btn("Icon_Blueprints", Vector2(-368, -74), Vector2(54, 54), func() -> void: InputHub.emit_action("toggle_craft"), false, false)
+	_make_flat_icon_btn("Icon_MapModbike_Navigator", Vector2(-440, -74), Vector2(52, 52), func() -> void: InputHub.emit_action("toggle_map"), false, false)
+
+	# Search / Harvest progress bar
+	_search_panel = PanelContainer.new()
+	_search_panel.anchor_left = 0.5; _search_panel.anchor_right = 0.5
+	_search_panel.anchor_top = 0.72; _search_panel.anchor_bottom = 0.72
+	_search_panel.offset_left = -90; _search_panel.offset_right = 90
+	_search_panel.offset_top = -11; _search_panel.offset_bottom = 11
+	_search_panel.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.10, 0.12, 0.12, 0.88), Color(0.32, 0.85, 0.72, 0.9), 2, 4))
+	_search_panel.visible = false
+	add_child(_search_panel)
+	_search_bar = ColorRect.new()
+	_search_bar.color = Color(0.28, 0.84, 0.68, 1.0)
+	_search_bar.custom_minimum_size = Vector2(0, 12)
+	_search_panel.add_child(_search_bar)
+
+	# Desktop shortcut hint (F2 toggle)
+	_desktop_hint = Label.new()
+	_desktop_hint.text = "WASD: Ходьба | Space: Удар | E: Взять | C: Стелс | Q/R: Слоты | Tab: Рюкзак | K: Крафт | M: Карта | F2: HUD"
+	_desktop_hint.anchor_left = 0.5; _desktop_hint.anchor_right = 0.5; _desktop_hint.anchor_top = 1.0; _desktop_hint.anchor_bottom = 1.0
+	_desktop_hint.offset_left = -380; _desktop_hint.offset_right = 380; _desktop_hint.offset_top = -22; _desktop_hint.offset_bottom = -4
+	_desktop_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_desktop_hint.add_theme_font_size_override("font_size", 12)
+	_desktop_hint.add_theme_color_override("font_color", Color(0.90, 0.92, 0.88, 0.75))
+	_desktop_hint.visible = false
+	add_child(_desktop_hint)
+
+
+func _make_apk_round_btn(icon_sprite: String, offset_corner: Vector2, sz: Vector2, cb: Callable, left_anchor: bool) -> Control:
+	var wrap := Control.new()
+	wrap.anchor_left = 0.0 if left_anchor else 1.0
+	wrap.anchor_right = 0.0 if left_anchor else 1.0
+	wrap.anchor_top = 1.0; wrap.anchor_bottom = 1.0
+	wrap.offset_left = offset_corner.x
+	wrap.offset_top = offset_corner.y
+	wrap.offset_right = offset_corner.x + sz.x
+	wrap.offset_bottom = offset_corner.y + sz.y
+	add_child(wrap)
+
+	var bg := TextureRect.new()
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if UiSpriteHelper.apply_sprite(bg, "Button_Round"):
+		# Subtle translucent dark ring matching live APK 06_home_clean.png!
+		bg.modulate = Color(0.14, 0.16, 0.15, 0.56)
+	else:
+		var p := Panel.new()
+		p.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		p.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.12, 0.14, 0.13, 0.48), Color(0.88, 0.92, 0.88, 0.36), 2, int(sz.x * 0.5)))
+		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		wrap.add_child(p)
+	wrap.add_child(bg)
+	var ring := Panel.new()
+	ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ring.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0, 0, 0, 0), Color(0.92, 0.95, 0.92, 0.34), 2, int(sz.x * 0.5)))
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wrap.add_child(ring)
+
+	var ic := TextureRect.new()
+	ic.name = "_Icon"
+	ic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var pad := sz.x * 0.18
+	ic.offset_left = pad; ic.offset_top = pad; ic.offset_right = -pad; ic.offset_bottom = -pad
+	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not icon_sprite.is_empty():
+		UiSpriteHelper.apply_sprite(ic, icon_sprite)
+	wrap.add_child(ic)
+
+	var btn := Button.new()
+	btn.name = "_Click"
+	btn.flat = true
+	btn.focus_mode = Control.FOCUS_NONE
+	btn.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	btn.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	btn.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
+	btn.add_theme_stylebox_override("pressed", StyleBoxEmpty.new())
+	btn.pressed.connect(cb)
+	wrap.add_child(btn)
+	return wrap
+
+
+func _make_flat_icon_btn(icon_sprite: String, offset_corner: Vector2, sz: Vector2, cb: Callable, left_anchor: bool, top_anchor: bool) -> Control:
+	var wrap := Control.new()
+	wrap.anchor_left = 0.0 if left_anchor else 1.0
+	wrap.anchor_right = 0.0 if left_anchor else 1.0
+	wrap.anchor_top = 0.0 if top_anchor else 1.0
+	wrap.anchor_bottom = 0.0 if top_anchor else 1.0
+	wrap.offset_left = offset_corner.x
+	wrap.offset_top = offset_corner.y
+	wrap.offset_right = offset_corner.x + sz.x
+	wrap.offset_bottom = offset_corner.y + sz.y
+	add_child(wrap)
+
+	var ic := TextureRect.new()
+	ic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiSpriteHelper.apply_sprite(ic, icon_sprite)
+	wrap.add_child(ic)
+
+	var btn := Button.new()
+	btn.flat = true
+	btn.focus_mode = Control.FOCUS_NONE
+	btn.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	btn.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	btn.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
+	btn.add_theme_stylebox_override("pressed", StyleBoxEmpty.new())
+	btn.pressed.connect(cb)
+	wrap.add_child(btn)
+	return wrap
+
+
+func _add_corner_count(parent: Control) -> Label:
+	var l := Label.new()
+	l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	l.offset_right = -6; l.offset_bottom = -4
+	l.add_theme_font_size_override("font_size", 14)
+	l.add_theme_color_override("font_color", Color.WHITE)
+	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_constant_override("outline_size", 3)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(l)
+	return l
+
+
+func _connect_events() -> void:
+	EventBus.player_hp_changed.connect(func(hp: int, mhp: int) -> void:
+		_hp_lbl.text = str(hp)
+		_hp_bar.size.x = 264.0 * clampf(float(hp) / float(maxi(1, mhp)), 0.0, 1.0)
+	)
+	EventBus.damage_dealt.connect(func(target: Node, amt: int, _crit: bool, _wp: Vector3) -> void:
+		if target == player and amt > 0:
+			_dmg_vignette_alpha = minf(0.42, _dmg_vignette_alpha + 0.28)
+	)
+	EventBus.player_xp_changed.connect(func(lvl: int, _xp: int, _next: int) -> void:
+		_lvl_lbl.text = "Ур. %d" % lvl
+	)
+	EventBus.player_sneak_changed.connect(func(act: bool) -> void:
+		if _sneak_icon != null:
+			UiSpriteHelper.apply_sprite(_sneak_icon, "Icon_SneakingOn" if act else "Icon_SneakingOff")
+	)
+	EventBus.player_auto_changed.connect(func(act: bool) -> void: _auto_badge.visible = act)
+	EventBus.interact_target_changed.connect(func(t: Node) -> void:
+		if _use_glow != null:
+			_use_glow.visible = is_instance_valid(t)
+	)
+	EventBus.equipment_changed.connect(_refresh_equipment_icons)
+	EventBus.weapon_changed.connect(func(_id: String, _d: int, _md: int) -> void: _refresh_equipment_icons())
+	EventBus.attack_target_changed.connect(_on_enemy_target)
+	EventBus.search_progress_changed.connect(func(act: bool, prog: float, _wp: Vector3) -> void:
+		_search_panel.visible = act
+		_search_bar.custom_minimum_size.x = 172.0 * clampf(prog, 0.0, 1.0)
+	)
+	EventBus.toast_requested.connect(func(txt: String) -> void: push_notification(txt, false))
+	EventBus.floating_delta_requested.connect(func(txt: String, alert: bool) -> void: push_notification(txt, alert))
+	EventBus.location_changed.connect(func(lid: String, floor_i: int) -> void:
+		visible = (lid != "global_map")
+		if _build_btn != null:
+			_build_btn.visible = (lid == "home_base")
+		if lid == "bunker_alfa":
+			var fnames := ["Поверхность", "Лобби (Этаж 1)", "Этаж 2", "Этаж 3", "Этаж 4"]
+			_loc_lbl.text = "Бункер «Альфа» — %s" % fnames[clampi(floor_i, 0, 4)]
+		else:
+			_loc_lbl.text = str(ConfigDB.get_location(lid).get("name", lid))
+	)
+
+
+func _refresh_all() -> void:
+	if player == null:
+		return
+	_hp_lbl.text = str(player.health.hp)
+	_hp_bar.size.x = 264.0 * clampf(float(player.health.hp) / float(maxi(1, player.health.max_hp)), 0.0, 1.0)
+	_lvl_lbl.text = "Ур. %d" % WorldState.player_level
+	_refresh_equipment_icons()
+
+
+func _refresh_equipment_icons() -> void:
+	if player == null:
+		return
+	var w := player.equipment.get_slot("weapon")
+	if InventoryComp.is_slot_empty(w):
+		UiSpriteHelper.apply_sprite(_weapon_icon, "Icon_Attack")
+	else:
+		UiSpriteHelper.apply_item_icon(_weapon_icon, str(w.get("item_id", "")))
+	var q1 := player.equipment.get_slot("quick_1")
+	UiSpriteHelper.apply_item_icon(_q1_icon, str(q1.get("item_id", "")))
+	_q1_cnt.text = str(int(q1.get("count", 0))) if int(q1.get("count", 0)) > 1 else ""
+	var q2 := player.equipment.get_slot("quick_2")
+	UiSpriteHelper.apply_item_icon(_q2_icon, str(q2.get("item_id", "")))
+	_q2_cnt.text = str(int(q2.get("count", 0))) if int(q2.get("count", 0)) > 1 else ""
+
+
+func _on_enemy_target(target: Node) -> void:
+	if target == null or not is_instance_valid(target) or not (target is EnemyController):
+		_enemy_panel.visible = false
+		return
+	var en := target as EnemyController
+	if not en.is_alive_enemy():
+		_enemy_panel.visible = false
+		return
+	_enemy_panel.visible = true
+	_enemy_name.text = en.display_name
+	_enemy_hp_lbl.text = str(en.health.hp)
+	_enemy_bar.size.x = 264.0 * clampf(float(en.health.hp) / float(maxi(1, en.health.max_hp)), 0.0, 1.0)
+
+
+func push_notification(text: String, is_alert: bool = false) -> void:
+	var pc := PanelContainer.new()
+	pc.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.08, 0.10, 0.09, 0.72), Color(0.85, 0.3, 0.2, 0.6) if is_alert else Color(0.32, 0.78, 0.65, 0.45), 1, 4))
+	pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var lbl := Label.new()
+	lbl.text = text
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.add_theme_font_size_override("font_size", 16)
+	lbl.add_theme_color_override("font_color", Color(1.0, 0.78, 0.74) if is_alert else Color(0.94, 0.97, 0.93))
+	if UiSpriteHelper.font_bold() != null:
+		lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	pc.add_child(lbl)
+	_notify_box.add_child(pc)
+	var tw := create_tween()
+	tw.tween_interval(2.4)
+	tw.tween_property(pc, "modulate:a", 0.0, 0.45)
+	tw.tween_callback(pc.queue_free)
+
+
+func _process(delta: float) -> void:
+	if _dmg_vignette != null and _dmg_vignette_alpha > 0.001:
+		_dmg_vignette_alpha = maxf(0.0, _dmg_vignette_alpha - delta * 1.45)
+		_dmg_vignette.color = Color(0.75, 0.04, 0.04, _dmg_vignette_alpha)
+	if _status_vignette != null and player != null:
+		if player.status != null and player.status.is_freezing:
+			_status_vignette.color = Color(0.32, 0.70, 0.98, 0.16)
+		elif player.is_sneaking:
+			_status_vignette.color = Color(0.03, 0.06, 0.05, 0.14)
+		else:
+			_status_vignette.color = Color(0.0, 0.0, 0.0, 0.0)
+	if player != null and is_instance_valid(player.current_enemy_target):
+		_on_enemy_target(player.current_enemy_target)
+	if _minimap != null and player != null:
+		(_minimap as MinimapRadar).update_radar(player)
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and (event as InputEventKey).pressed and (event as InputEventKey).keycode == KEY_F2:
+		_mobile_layout = not _mobile_layout
+		_joy_base.visible = _mobile_layout
+		_desktop_hint.visible = not _mobile_layout
+	if not visible or InputHub.is_gameplay_blocked():
+		if _joy_active:
+			_reset_joystick()
+		return
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_LEFT:
+			if mb.pressed and _joy_base.get_global_rect().has_point(mb.position):
+				_joy_active = true
+				_joy_center = _joy_base.get_global_rect().get_center()
+				_update_joystick(mb.position)
+			elif not mb.pressed and _joy_active:
+				_reset_joystick()
+	elif event is InputEventMouseMotion and _joy_active:
+		_update_joystick((event as InputEventMouseMotion).position)
+
+
+func _update_joystick(screen_pos: Vector2) -> void:
+	var delta := screen_pos - _joy_center
+	if delta.length() > _joy_radius:
+		delta = delta.normalized() * _joy_radius
+	_joy_knob.position = Vector2(52, 52) + delta
+	InputHub.set_virtual_stick(delta / _joy_radius)
+
+
+func _reset_joystick() -> void:
+	_joy_active = false
+	_joy_knob.position = Vector2(52, 52)
+	InputHub.set_virtual_stick(Vector2.ZERO)
+
+
+class MinimapRadar extends Control:
+	var _player_pos: Vector3 = Vector3.ZERO
+	var _player_yaw: float = 0.0
+	var _cam_yaw: float = 45.0
+	var _dots: Array[Dictionary] = []
+
+	func update_radar(p: PlayerController) -> void:
+		_player_pos = p.global_position
+		_player_yaw = p.rotation.y
+		_cam_yaw = p.camera_yaw_deg
+		_dots.clear()
+		var tree := get_tree()
+		if tree == null:
+			return
+		for n in tree.get_nodes_in_group("enemies"):
+			if n is EnemyController:
+				var en := n as EnemyController
+				if en.is_alive_enemy() and en.visible:
+					_dots.append({"pos": en.global_position, "kind": "enemy", "col": Color(0.95, 0.24, 0.18)})
+		for n in tree.get_nodes_in_group("interactables"):
+			if n is InteractableComp and (n as InteractableComp).enabled:
+				var ic := n as InteractableComp
+				var k := "chest" if ic.interact_kind in ["chest", "terminal", "elevator"] else ("tree" if "сосн" in ic.display_name.to_lower() or "дерев" in ic.display_name.to_lower() else ("rock" if "кам" in ic.display_name.to_lower() or "руд" in ic.display_name.to_lower() else "other"))
+				var col := Color(0.96, 0.80, 0.26) if k == "chest" else (Color(0.42, 0.84, 0.44) if k == "tree" else (Color(0.76, 0.78, 0.74) if k == "rock" else Color(0.32, 0.88, 0.76)))
+				_dots.append({"pos": ic.global_position, "kind": k, "col": col})
+		queue_redraw()
+
+	func _draw() -> void:
+		var ctr := size * 0.5
+		var rad := minf(size.x, size.y) * 0.48
+		draw_circle(ctr, rad, Color(0.14, 0.17, 0.15, 0.72))
+		var d45 := rad * 0.7071
+		draw_line(ctr - Vector2(d45, d45), ctr + Vector2(d45, d45), Color(0.88, 0.92, 0.88, 0.18), 1.0)
+		draw_line(ctr - Vector2(-d45, d45), ctr + Vector2(-d45, d45), Color(0.88, 0.92, 0.88, 0.18), 1.0)
+		draw_arc(ctr, rad * 0.55, 0.0, TAU, 36, Color(0.88, 0.92, 0.88, 0.20), 1.0)
+		draw_arc(ctr, rad, 0.0, TAU, 48, Color(0.88, 0.92, 0.88, 0.80), 2.2)
+		var yaw_r := deg_to_rad(_cam_yaw)
+		var scale_px := rad / 22.0
+		for d in _dots:
+			var rel := (d["pos"] as Vector3) - _player_pos
+			var rx := rel.x * cos(yaw_r) - rel.z * sin(yaw_r)
+			var rz := rel.x * sin(yaw_r) + rel.z * cos(yaw_r)
+			var pt := Vector2(rx, rz) * scale_px
+			if pt.length() > rad - 6.0:
+				continue
+			var p := ctr + pt
+			var kind := str(d.get("kind", "other"))
+			var col := d["col"] as Color
+			if kind == "enemy":
+				# Authentic LDOE red teardrop enemy radar marker!
+				var drop := PackedVector2Array([p + Vector2(0, 6), p + Vector2(-4, -1), p + Vector2(0, -5), p + Vector2(4, -1)])
+				draw_colored_polygon(drop, col)
+			elif kind == "tree":
+				# Small pine triangle silhouette matching screenshot #1
+				var tri := PackedVector2Array([p + Vector2(0, -5.5), p + Vector2(-4.2, 3.5), p + Vector2(4.2, 3.5)])
+				draw_colored_polygon(tri, col)
+			elif kind == "chest":
+				draw_rect(Rect2(p - Vector2(3.5, 3.5), Vector2(7, 7)), col, true)
+			else:
+				draw_circle(p, 3.2, col)
+		var ang := -(_player_yaw - yaw_r) - PI * 0.5
+		var fwd := Vector2(cos(ang), sin(ang))
+		var perp := Vector2(-fwd.y, fwd.x)
+		var poly := PackedVector2Array([ctr + fwd * 8.5, ctr - fwd * 5.0 + perp * 5.2, ctr - fwd * 2.5, ctr - fwd * 5.0 - perp * 5.2])
+		draw_colored_polygon(poly, Color.WHITE)

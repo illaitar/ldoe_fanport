@@ -1,0 +1,193 @@
+class_name ZoneManager
+extends Node3D
+## Switches seamlessly between Bunker Alfa (Floors 0-4), Home Base, Resource Zones & 3D Global Map,
+## managing PlayerController, IsoCamera yaw (45 outdoor vs 135 underground), lighting & NavGrid.
+
+signal modal_requested(modal_kind: String, payload: Dictionary)
+signal zone_ready(location_id: String, sub_floor: int)
+
+var player: PlayerController = null
+var iso_cam: IsoCamera = null
+var vfx_pool: VfxPool = null
+var target_ring: TargetRing = null
+var nav_grid: NavGrid = null
+
+var active_zone: Node3D = null
+var global_map: GlobalMapWorld = null
+var current_bunker: BunkerZone = null
+var current_home: HomeBaseZone = null
+
+var _sun: DirectionalLight3D = null
+var _world_env: WorldEnvironment = null
+
+
+func _ready() -> void:
+	name = "ZoneManager"
+	_setup_lighting()
+
+	nav_grid = NavGrid.new()
+	vfx_pool = VfxPool.new()
+	add_child(vfx_pool)
+
+	target_ring = TargetRing.new()
+	add_child(target_ring)
+
+	player = PlayerController.new()
+	player.vfx_pool = vfx_pool
+	player.target_ring = target_ring
+	player.nav_grid = nav_grid
+	add_child(player)
+
+	iso_cam = IsoCamera.new()
+	iso_cam.target = player
+	add_child(iso_cam)
+
+
+func _setup_lighting() -> void:
+	_sun = DirectionalLight3D.new()
+	_sun.name = "MainSun"
+	_sun.shadow_enabled = true
+	_sun.directional_shadow_max_distance = 55.0
+	add_child(_sun)
+
+	_world_env = WorldEnvironment.new()
+	_world_env.name = "WorldEnv"
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	# Exact Unity LDoE Gamma color space -> LINEAR tonemapper (ZERO Filmic desaturation!)
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	_world_env.environment = env
+	add_child(_world_env)
+
+
+func load_location(loc_id: String, sub_floor: int = 0) -> void:
+	_clear_active()
+	if loc_id != "global_map":
+		WorldState.last_playable_location_id = loc_id
+	WorldState.current_location_id = loc_id
+	WorldState.bunker_floor = sub_floor
+	if player != null:
+		player.current_enemy_target = null
+		player.nearest_interactable = null
+	EventBus.attack_target_changed.emit(null)
+	EventBus.interact_target_changed.emit(null)
+
+	if loc_id == "global_map":
+		player.visible = false
+		player.set_physics_process(false)
+		iso_cam.current = false
+		_sun.visible = false
+		global_map = GlobalMapWorld.new()
+		add_child(global_map)
+		global_map.location_clicked.connect(func(lid: String) -> void:
+			modal_requested.emit("global_map_select", {"loc_id": lid})
+		)
+		EventBus.location_changed.emit("global_map", 0)
+		zone_ready.emit("global_map", 0)
+		return
+
+	_sun.visible = true
+	player.visible = true
+	player.set_physics_process(true)
+	iso_cam.current = true
+	var spawn := Vector3.ZERO
+	var is_underground := (loc_id == "bunker_alfa" and sub_floor >= 1)
+
+	if loc_id == "bunker_alfa":
+		current_bunker = BunkerZone.new()
+		add_child(current_bunker)
+		spawn = current_bunker.build_floor(sub_floor, player, vfx_pool, nav_grid)
+		active_zone = current_bunker
+		current_bunker.request_floor_change.connect(func(tf: int) -> void: load_location("bunker_alfa", tf))
+		current_bunker.request_open_lift.connect(func(ff: int) -> void: modal_requested.emit("lift", {"from_floor": ff}))
+		current_bunker.request_open_keypad.connect(func() -> void: modal_requested.emit("keypad", {}))
+		current_bunker.request_open_coupon_panel.connect(func(t: String) -> void: modal_requested.emit("coupon", {"tier": t}))
+		current_bunker.request_open_hardmode.connect(func() -> void: modal_requested.emit("hardmode", {}))
+		current_bunker.request_open_specialist.connect(func() -> void: modal_requested.emit("specialist", {}))
+		current_bunker.request_exit_to_map.connect(func() -> void: load_location("global_map", 0))
+	elif loc_id == "home_base":
+		current_home = HomeBaseZone.new()
+		add_child(current_home)
+		spawn = current_home.build(player, vfx_pool, nav_grid)
+		active_zone = current_home
+		current_home.request_exit_to_map.connect(func() -> void: load_location("global_map", 0))
+		current_home.request_workbench.connect(func(bk: String) -> void: modal_requested.emit("workbench", {"kind": bk}))
+	else:
+		var rz := ResourceZone.new()
+		add_child(rz)
+		spawn = rz.build(loc_id, player, vfx_pool, nav_grid)
+		active_zone = rz
+		rz.request_exit_to_map.connect(func() -> void: load_location("global_map", 0))
+		rz.request_trader_dialog.connect(func() -> void: modal_requested.emit("trader", {}))
+
+	_apply_zone_atmosphere(is_underground)
+	var yaw := 135.0 if is_underground else 45.0
+	iso_cam.set_camera_params(IsoCamera.DEFAULT_FOV, IsoCamera.DEFAULT_PITCH_DEG, yaw, IsoCamera.DEFAULT_DISTANCE)
+	player.camera_yaw_deg = yaw
+	player.global_position = Vector3(spawn.x, 0.0, spawn.z)
+	player.velocity = Vector3.ZERO
+	iso_cam.snap_to_target()
+
+	EventBus.location_changed.emit(loc_id, sub_floor)
+	zone_ready.emit(loc_id, sub_floor)
+
+
+func _apply_zone_atmosphere(is_underground: bool) -> void:
+	var env := _world_env.environment
+	if is_underground:
+		# Exact APK FixedSunLightSystemData/bunker.asset + BunkerBattle.unity!
+		_sun.rotation_degrees = Vector3(-88.0, 90.0, 0.0)
+		_sun.light_color = Color(0.890, 0.954, 1.000)
+		_sun.light_energy = 1.0
+		_sun.shadow_enabled = false
+		env.background_color = Color(0.05, 0.06, 0.07)
+		env.ambient_light_color = Color(0.200, 0.220, 0.250)
+		env.ambient_light_energy = 1.0
+		RenderingServer.global_shader_parameter_set("ldoe_sun_dir", Vector3(0.0, 1.0, 0.0))
+		RenderingServer.global_shader_parameter_set("ldoe_sun_color", Vector3(0.784, 0.831, 0.906))
+		RenderingServer.global_shader_parameter_set("ldoe_sun_mult", 0.38)
+		RenderingServer.global_shader_parameter_set("ldoe_ambient_sky", Vector3(0.320, 0.355, 0.405))
+		RenderingServer.global_shader_parameter_set("ldoe_ambient_equator", Vector3(0.471, 0.557, 0.613))
+		RenderingServer.global_shader_parameter_set("ldoe_ambient_ground", Vector3(0.514, 0.530, 0.547))
+		RenderingServer.global_shader_parameter_set("ldoe_fog_color", Vector3(0.06, 0.07, 0.08))
+		RenderingServer.global_shader_parameter_set("ldoe_fog_power", 0.0)
+	else:
+		# Warm golden daylight + crisp cool slate shadows matching live APK 05_home_base.png!
+		_sun.rotation_degrees = Vector3(-50.0, -70.0, 0.0)
+		_sun.light_color = Color(1.0, 0.94, 0.82)
+		_sun.light_energy = 1.0
+		_sun.shadow_enabled = true
+		env.background_color = Color(0.28, 0.34, 0.38)
+		env.ambient_light_color = Color(0.28, 0.33, 0.38)
+		env.ambient_light_energy = 1.0
+		RenderingServer.global_shader_parameter_set("ldoe_sun_dir", Vector3(0.604, 0.766, -0.219).normalized())
+		RenderingServer.global_shader_parameter_set("ldoe_sun_color", Vector3(0.95, 0.85, 0.68))
+		RenderingServer.global_shader_parameter_set("ldoe_sun_mult", 0.95)
+		RenderingServer.global_shader_parameter_set("ldoe_ambient_sky", Vector3(0.26, 0.31, 0.37))
+		RenderingServer.global_shader_parameter_set("ldoe_ambient_equator", Vector3(0.70, 0.68, 0.62))
+		RenderingServer.global_shader_parameter_set("ldoe_ambient_ground", Vector3(0.42, 0.38, 0.33))
+		RenderingServer.global_shader_parameter_set("ldoe_fog_color", Vector3(0.574, 0.412, 0.169))
+		RenderingServer.global_shader_parameter_set("ldoe_fog_power", 0.0)
+		RenderingServer.global_shader_parameter_set("ldoe_border_color", Color(0.082, 0.463, 0.133, 1.0))
+		RenderingServer.global_shader_parameter_set("ldoe_border_offset", Vector2(24.0, 24.0))
+		RenderingServer.global_shader_parameter_set("ldoe_chunk_size", 3.5)
+
+
+func _clear_active() -> void:
+	current_bunker = null
+	current_home = null
+	if is_instance_valid(active_zone):
+		active_zone.queue_free()
+		active_zone = null
+	if is_instance_valid(global_map):
+		global_map.queue_free()
+		global_map = null
+	# Clear stale interactables & enemies cleanly
+	for n in get_tree().get_nodes_in_group("interactables"):
+		if n.get_parent() != player:
+			n.remove_from_group("interactables")
+	for n in get_tree().get_nodes_in_group("enemies"):
+		n.remove_from_group("enemies")
+	if target_ring != null:
+		target_ring.hide_ring()

@@ -1,0 +1,197 @@
+class_name GlobalMapWorld
+extends Node3D
+## True 1-to-1 3D Global Map assembled directly from APK scene_GlobalMap (ALL 1,787 real meshes:
+## GlobalMapTerrain, PlaneSnow, PlaneSwamp, Water, Roads, SandDecals, Mountains, Trees, Landmarks),
+## rendered with exact decompiled LDoE/GlobalMap/* shaders & GlobalMap.unity camera/lighting.
+
+signal location_clicked(loc_id: String)
+
+var locations_pos: Dictionary = {} # loc_id -> Vector3
+var map_camera: Camera3D = null
+var _player_pin: Node3D = null
+var _route_mesh: MeshInstance3D = null
+var _selected_loc: String = ""
+var _cam_target: Vector3 = Vector3.ZERO
+var _dragging: bool = false
+
+
+func _ready() -> void:
+	name = "GlobalMapWorld"
+	_build_camera_and_lighting()
+	_build_map_geometry()
+	_build_player_pin()
+	focus_on_location(WorldState.last_playable_location_id, true)
+
+
+func _build_map_geometry() -> void:
+	var spec := AssetRegistry.get_scene_spec("global_map")
+	var loc_dict: Dictionary = spec.get("locations", {}) as Dictionary
+	for lid in loc_dict.keys():
+		var ld := loc_dict[lid] as Dictionary
+		var pa: Array = ld.get("pos", [0.0, 0.0, 0.0])
+		locations_pos[str(lid)] = Vector3(float(pa[0]), float(pa[1]), float(pa[2]))
+
+	var hb: Vector3 = locations_pos.get("home_base", Vector3.ZERO) as Vector3
+	if not locations_pos.has("airdrop"):
+		locations_pos["airdrop"] = hb + Vector3(8.5, 0.0, -7.2)
+	if not locations_pos.has("trader"):
+		locations_pos["trader"] = hb + Vector3(-9.2, 0.0, -5.8)
+
+	# Mount ALL real APK GlobalMap meshes (Plane=GlobalMapTerrain, PlaneSwamp, PlaneSnow, Water,
+	# GlobalMap_parts, Dirt, grunt_road, Outpost, Bunker, Trees, Mountains!) — ZERO fake PlaneMesh!
+	var geo := Node3D.new()
+	geo.name = "MapGeometry"
+	add_child(geo)
+	for ri_v in (spec.get("render_items", []) as Array):
+		if not (ri_v is Dictionary):
+			continue
+		var ri := ri_v as Dictionary
+		var nm := str(ri.get("name", "")).to_lower()
+		# Only skip invisible fog-of-war blocker masks / empty zone trigger domes
+		if "fogofwar" in nm or "outlineblocker" in nm or nm == "zone" or "cylinder" in nm:
+			continue
+		var mats: Array = ri.get("mats", []) as Array
+		if not mats.is_empty():
+			var ms := AssetRegistry.get_material_spec(str(mats[0]))
+			var shn := AssetRegistry.get_shader_name(str(ms.get("shader", "")))
+			if shn in ["LDoE/GlobalMap/FogOfWarZone", "LDoE/GlobalMap/Zone", "LDoE/FogEffect"]:
+				continue
+		SceneAssembler.build_render_item(ri, geo, false)
+
+	_route_mesh = MeshInstance3D.new()
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color(0.95, 0.84, 0.25, 0.92)
+	_route_mesh.material_override = mat
+	_route_mesh.visible = false
+	add_child(_route_mesh)
+
+
+func _build_camera_and_lighting() -> void:
+	# Exact GlobalMap.unity SceneCamera + RenderSettings + DirectionalLight!
+	map_camera = Camera3D.new()
+	map_camera.name = "GlobalMapCamera"
+	map_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	map_camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	map_camera.fov = 35.0
+	map_camera.near = 2.0
+	map_camera.far = 220.0
+	map_camera.current = true
+	add_child(map_camera)
+
+	# GlobalMap.unity DirectionalLight: col=[1.0, 0.99, 0.625] int=0.6 fwd=[0.612, -0.707, 0.354]
+	# GlobalMap.unity RenderSettings: fogCol=[0.574, 0.412, 0.169] (warm golden-amber map fill!)
+	RenderingServer.global_shader_parameter_set("ldoe_sun_dir", Vector3(0.612, 0.707, -0.354).normalized())
+	RenderingServer.global_shader_parameter_set("ldoe_sun_color", Vector3(0.600, 0.594, 0.375))
+	RenderingServer.global_shader_parameter_set("ldoe_sun_mult", 1.0)
+	RenderingServer.global_shader_parameter_set("ldoe_ambient_sky", Vector3(0.708, 0.815, 0.868))
+	RenderingServer.global_shader_parameter_set("ldoe_ambient_equator", Vector3(0.439, 0.466, 0.485))
+	RenderingServer.global_shader_parameter_set("ldoe_ambient_ground", Vector3(0.259, 0.259, 0.259))
+	RenderingServer.global_shader_parameter_set("ldoe_fog_color", Vector3(0.574, 0.412, 0.169))
+	RenderingServer.global_shader_parameter_set("ldoe_fog_power", 0.0)
+
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-45.0, -60.0, 0.0)
+	sun.light_color = Color(1.0, 0.99, 0.625)
+	sun.light_energy = 0.6
+	sun.shadow_enabled = false
+	add_child(sun)
+
+	var we := WorldEnvironment.new()
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.574, 0.412, 0.169)
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.708, 0.815, 0.868)
+	env.ambient_light_energy = 1.0
+	we.environment = env
+	add_child(we)
+
+
+func _build_player_pin() -> void:
+	_player_pin = Node3D.new()
+	_player_pin.name = "MapPlayerPin"
+	var rig := RigBuilder.build_rig("survivor", false, false)
+	if not rig.is_empty():
+		var rr := rig["root"] as Node3D
+		rr.scale = Vector3(1.15, 1.15, 1.15)
+		_player_pin.add_child(rr)
+	add_child(_player_pin)
+
+
+func focus_on_location(loc_id: String, snap: bool = false) -> void:
+	var p := get_location_pos(loc_id)
+	_cam_target = Vector3(p.x, 0.0, p.z)
+	if snap:
+		_update_camera_transform()
+
+
+func get_location_pos(loc_id: String) -> Vector3:
+	if locations_pos.has(loc_id):
+		return locations_pos[loc_id] as Vector3
+	return Vector3.ZERO
+
+
+func get_distance_between(from_loc: String, to_loc: String) -> float:
+	return get_location_pos(from_loc).distance_to(get_location_pos(to_loc))
+
+
+func set_route_preview(from_loc: String, to_loc: String) -> void:
+	_selected_loc = to_loc
+	if from_loc == to_loc or to_loc.is_empty():
+		_route_mesh.visible = false
+		return
+	var a := get_location_pos(from_loc) + Vector3(0.0, 0.35, 0.0)
+	var b := get_location_pos(to_loc) + Vector3(0.0, 0.35, 0.0)
+	var diff := b - a
+	var dist := diff.length()
+	if dist < 0.2:
+		_route_mesh.visible = false
+		return
+	var bm := BoxMesh.new()
+	bm.size = Vector3(0.28, 0.08, dist)
+	_route_mesh.mesh = bm
+	_route_mesh.position = (a + b) * 0.5
+	_route_mesh.look_at(b, Vector3.UP)
+	_route_mesh.visible = true
+
+
+func _process(delta: float) -> void:
+	if WorldState.travel_active and WorldState.travel_total > 0.01:
+		var frac := 1.0 - clampf(WorldState.travel_remaining / WorldState.travel_total, 0.0, 1.0)
+		var p0 := get_location_pos(WorldState.travel_from)
+		var p1 := get_location_pos(WorldState.travel_to)
+		_player_pin.position = p0.lerp(p1, frac) + Vector3(0.0, 0.15, 0.0)
+		var d := p1 - p0
+		if d.length_squared() > 0.01:
+			_player_pin.rotation.y = atan2(d.x, d.z)
+		_cam_target = _cam_target.lerp(_player_pin.position, minf(1.0, delta * 3.5))
+		set_route_preview(WorldState.travel_from, WorldState.travel_to)
+	else:
+		_player_pin.position = get_location_pos(WorldState.last_playable_location_id) + Vector3(0.0, 0.15, 0.0)
+	_update_camera_transform()
+
+
+func _update_camera_transform() -> void:
+	if map_camera == null:
+		return
+	# Exact GlobalMap.unity SceneCamera: pitch=-55 deg, dist=22.23m (elevated slightly to 26m for wide view)
+	var dist := 26.0
+	var pitch_rad := deg_to_rad(55.0)
+	var offset := Vector3(0.0, sin(pitch_rad) * dist, cos(pitch_rad) * dist)
+	map_camera.position = _cam_target + offset
+	map_camera.look_at(_cam_target, Vector3.UP)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_LEFT:
+			_dragging = mb.pressed
+	elif event is InputEventMouseMotion and _dragging:
+		var mm := event as InputEventMouseMotion
+		_cam_target.x = clampf(_cam_target.x - mm.relative.x * 0.065, -55.0, 55.0)
+		_cam_target.z = clampf(_cam_target.z - mm.relative.y * 0.065, -55.0, 55.0)

@@ -1,0 +1,528 @@
+{
+  "hatchet": {
+    "id": "hatchet",
+    "name": "Топор",
+    "description": "Инструмент для рубки деревьев.",
+    "output_item_id": "hatchet",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "wood_log",
+        "count": 3
+      },
+      {
+        "item_id": "stone",
+        "count": 3
+      }
+    ]
+  },
+  "pickaxe": {
+    "id": "pickaxe",
+    "name": "Кирка",
+    "description": "Инструмент для добычи камня и руды.",
+    "output_item_id": "pickaxe",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "wood_log",
+        "count": 3
+      },
+      {
+        "item_id": "stone",
+        "count": 3
+      }
+    ]
+  },
+  "spear": {
+    "id": "spear",
+    "name": "Копьё",
+    "description": "Простое деревянное копьё для боя.",
+    "output_item_id": "spear",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "wood_log",
+        "count": 3
+      }
+    ]
+  },
+  "basic_backpack": {
+    "id": "basic_backpack",
+    "name": "Простой рюкзак",
+    "description": "Добавляет 5 ячеек инвентаря.",
+    "output_item_id": "basic_backpack",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "cloth",
+        "count": 4
+      },
+      {
+        "item_id": "rope",
+        "count": 2
+      }
+    ]
+  },
+  "bandage": {
+    "id": "bandage",
+    "name": "Бинт",
+    "description": "Перевязка для быстрого лечения.",
+    "output_item_id": "bandage",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "cloth",
+        "count": 5
+      }
+    ]
+  },
+  "rag_shirt": {
+    "id": "rag_shirt",
+    "name": "Тряпичная рубаха",
+    "description": "Простая защита для торса.",
+    "output_item_id": "rag_shirt",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "cloth",
+        "count": 4
+      },
+      {
+        "item_id": "rope",
+        "count": 1
+      }
+    ]
+  },
+  "rag_pants": {
+    "id": "rag_pants",
+    "name": "Тряпичные штаны",
+    "description": "Простая защита для ног.",
+    "output_item_id": "rag_pants",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "cloth",
+        "count": 4
+      },
+      {
+        "item_id": "rope",
+        "count": 1
+      }
+    ]
+  },
+  "rag_cap": {
+    "id": "rag_cap",
+    "name": "Тряпичная кепка",
+    "description": "Лёгкий головной убор для базовой защиты.",
+    "output_item_id": "rag_cap",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "cloth",
+        "count": 3
+      },
+      {
+        "item_id": "rope",
+        "count": 1
+      }
+    ]
+  },
+  "rag_boots": {
+    "id": "rag_boots",
+    "name": "Тряпичные ботинки",
+    "description": "Простые ботинки для защиты ног.",
+    "output_item_id": "rag_boots",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "cloth",
+        "count": 3
+      },
+      {
+        "item_id": "rope",
+        "count": 1
+      }
+    ]
+  },
+  "cloth": {
+    "id": "cloth",
+    "name": "Ткань",
+    "description": "Плотное полотно из растительного волокна.",
+    "output_item_id": "cloth",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "plant_fiber",
+        "count": 2
+      }
+    ]
+  },
+  "rope": {
+    "id": "rope",
+    "name": "Верёвка",
+    "description": "Крепкая верёвка из растительного волокна.",
+    "output_item_id": "rope",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "plant_fiber",
+        "count": 2
+      }
+    ]
+  },
+  "small_box": {
+    "id": "small_box",
+    "name": "Малый ящик",
+    "description": "Устанавливается на домашней базе для хранения вещей.",
+    "output_item_id": "small_box",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "wood_log",
+        "count": 6
+      },
+      {
+        "item_id": "plant_fiber",
+        "count": 3
+      }
+    ]
+  },
+  "campfire": {
+    "id": "campfire",
+    "name": "Костёр",
+    "description": "Готовит морковное рагу и выжигает уголь на базе.",
+    "output_item_id": "campfire",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "wood_log",
+        "count": 5
+      },
+      {
+        "item_id": "stone",
+        "count": 5
+      }
+    ]
+  },
+  "wood_bench": {
+    "id": "wood_bench",
+    "name": "Столярный станок",
+    "description": "Пилит брёвна в сосновые доски на домашней базе.",
+    "output_item_id": "wood_bench",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "wood_log",
+        "count": 8
+      },
+      {
+        "item_id": "iron_ore",
+        "count": 3
+      }
+    ]
+  },
+  "furnace": {
+    "id": "furnace",
+    "name": "Плавильня",
+    "description": "Выплавляет железные слитки из руды и металлолома.",
+    "output_item_id": "furnace",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "stone",
+        "count": 10
+      },
+      {
+        "item_id": "iron_ore",
+        "count": 5
+      }
+    ]
+  },
+  "garden_bed": {
+    "id": "garden_bed",
+    "name": "Грядка",
+    "description": "Выращивает морковь из семян на домашней базе.",
+    "output_item_id": "garden_bed",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "wood_log",
+        "count": 5
+      },
+      {
+        "item_id": "plant_fiber",
+        "count": 5
+      }
+    ]
+  },
+  "rain_catcher": {
+    "id": "rain_catcher",
+    "name": "Водосборник",
+    "description": "Наполняет пустые бутылки дождевой водой.",
+    "output_item_id": "rain_catcher",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "wood_log",
+        "count": 6
+      },
+      {
+        "item_id": "cloth",
+        "count": 3
+      },
+      {
+        "item_id": "scrap_metal",
+        "count": 2
+      }
+    ]
+  },
+  "radio": {
+    "id": "radio",
+    "name": "Радио",
+    "description": "Ловит ежедневный код доступа в Бункер Альфа.",
+    "output_item_id": "radio",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "wood_log",
+        "count": 6
+      },
+      {
+        "item_id": "iron_ore",
+        "count": 4
+      },
+      {
+        "item_id": "scrap_metal",
+        "count": 3
+      }
+    ]
+  },
+  "sewing_table": {
+    "id": "sewing_table",
+    "name": "Швейный стол",
+    "description": "Производит плотную ткань из растительного волокна.",
+    "output_item_id": "sewing_table",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "wood_log",
+        "count": 8
+      },
+      {
+        "item_id": "plant_fiber",
+        "count": 6
+      }
+    ]
+  },
+  "leather": {
+    "id": "leather",
+    "name": "Кожа",
+    "description": "Выделанная кожа из сырой шкуры.",
+    "output_item_id": "leather",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "raw_hide",
+        "count": 2
+      }
+    ]
+  },
+  "nails": {
+    "id": "nails",
+    "name": "Гвозди",
+    "description": "Крепкие гвозди из железного слитка.",
+    "output_item_id": "nails",
+    "output_count": 2,
+    "ingredients": [
+      {
+        "item_id": "iron_bar",
+        "count": 1
+      }
+    ]
+  },
+  "crowbar": {
+    "id": "crowbar",
+    "name": "Монтировка",
+    "description": "Быстрое и прочное стальное оружие.",
+    "output_item_id": "crowbar",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "iron_bar",
+        "count": 3
+      },
+      {
+        "item_id": "leather",
+        "count": 2
+      }
+    ]
+  },
+  "baseball_bat": {
+    "id": "baseball_bat",
+    "name": "Бейсбольная бита",
+    "description": "Деревянная бита с кожаной обмоткой.",
+    "output_item_id": "baseball_bat",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "pine_plank",
+        "count": 4
+      },
+      {
+        "item_id": "duct_tape",
+        "count": 2
+      },
+      {
+        "item_id": "leather",
+        "count": 1
+      }
+    ]
+  },
+  "machete": {
+    "id": "machete",
+    "name": "Мачете",
+    "description": "Мощный клинок для красных зон и бункеров.",
+    "output_item_id": "machete",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "iron_bar",
+        "count": 8
+      },
+      {
+        "item_id": "pine_plank",
+        "count": 3
+      },
+      {
+        "item_id": "leather",
+        "count": 4
+      }
+    ]
+  },
+  "medkit": {
+    "id": "medkit",
+    "name": "Аптечка",
+    "description": "Мгновенно восстанавливает 100 ОЗ.",
+    "output_item_id": "medkit",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "bandage",
+        "count": 3
+      },
+      {
+        "item_id": "duct_tape",
+        "count": 1
+      }
+    ]
+  },
+  "military_backpack": {
+    "id": "military_backpack",
+    "name": "Военный рюкзак",
+    "description": "Добавляет 10 ячеек инвентаря.",
+    "output_item_id": "military_backpack",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "iron_bar",
+        "count": 5
+      },
+      {
+        "item_id": "cloth",
+        "count": 5
+      },
+      {
+        "item_id": "leather",
+        "count": 5
+      },
+      {
+        "item_id": "duct_tape",
+        "count": 3
+      }
+    ]
+  },
+  "thick_hat": {
+    "id": "thick_hat",
+    "name": "Плотная шапка",
+    "description": "Усиленная защита головы.",
+    "output_item_id": "thick_hat",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "cloth",
+        "count": 5
+      },
+      {
+        "item_id": "leather",
+        "count": 3
+      },
+      {
+        "item_id": "rope",
+        "count": 2
+      }
+    ]
+  },
+  "thick_jacket": {
+    "id": "thick_jacket",
+    "name": "Плотная куртка",
+    "description": "Усиленная защита корпуса.",
+    "output_item_id": "thick_jacket",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "cloth",
+        "count": 6
+      },
+      {
+        "item_id": "leather",
+        "count": 5
+      },
+      {
+        "item_id": "rope",
+        "count": 2
+      }
+    ]
+  },
+  "thick_pants": {
+    "id": "thick_pants",
+    "name": "Плотные штаны",
+    "description": "Усиленная защита ног.",
+    "output_item_id": "thick_pants",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "cloth",
+        "count": 5
+      },
+      {
+        "item_id": "leather",
+        "count": 4
+      },
+      {
+        "item_id": "rope",
+        "count": 2
+      }
+    ]
+  },
+  "thick_boots": {
+    "id": "thick_boots",
+    "name": "Плотные ботинки",
+    "description": "Усиленная обувь для опасных вылазок.",
+    "output_item_id": "thick_boots",
+    "output_count": 1,
+    "ingredients": [
+      {
+        "item_id": "cloth",
+        "count": 4
+      },
+      {
+        "item_id": "leather",
+        "count": 4
+      },
+      {
+        "item_id": "rope",
+        "count": 1
+      }
+    ]
+  }
+}

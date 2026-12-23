@@ -1,0 +1,245 @@
+class_name TerminalDialogView
+extends Control
+## 1-to-1 Bunker Alfa Keypad Terminal bound to APK d4925a3cb931c4678ee5c304be408cb0/TerminalDialog
+## and Hard Mode Security Terminal (18a1e217e895242d0a4efca518a41329/HardModeTerminalDialog).
+
+signal code_accepted()
+signal code_rejected()
+signal hardmode_activated()
+signal closed()
+
+const KEYPAD_PREFAB: String = "d4925a3cb931c4678ee5c304be408cb0/TerminalDialog"
+const HARDMODE_PREFAB: String = "18a1e217e895242d0a4efca518a41329/HardModeTerminalDialog"
+
+var _apk_root: Control = null
+var _hardmode_root: Control = null
+var _input_lbl: Label = null
+var _denied_lbl: Label = null
+var _hint_lbl: Label = null
+var _cursor: Control = null
+var _entered: String = ""
+var _blink_t: float = 0.0
+
+
+func _ready() -> void:
+	name = "TerminalDialogView"
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	visible = false
+	_build_keypad()
+	_build_hardmode()
+
+
+func open_keypad() -> void:
+	visible = true
+	if _hardmode_root != null:
+		_hardmode_root.visible = false
+	if _apk_root != null:
+		_apk_root.visible = true
+	_entered = ""
+	if _denied_lbl != null:
+		_denied_lbl.visible = false
+	_refresh_input()
+	if _hint_lbl != null:
+		_hint_lbl.text = "Код дня (радио/солдат): %s" % WorldState.bunker_code if WorldState.bunker_code_known else "Найдите код дня по радио или у солдата"
+	InputHub.set_gameplay_blocked(true)
+
+
+func open_hardmode() -> void:
+	visible = true
+	if _apk_root != null:
+		_apk_root.visible = false
+	if _hardmode_root != null:
+		_hardmode_root.visible = true
+		var cbtn := _find_node(_hardmode_root, "ButtonConfirm")
+		var sp := _find_node(_hardmode_root, "StatusPanel")
+		if cbtn != null:
+			cbtn.visible = not WorldState.bunker_hard_mode
+		if sp != null:
+			sp.visible = WorldState.bunker_hard_mode
+			var sl := _find_label(sp)
+			if sl != null:
+				sl.text = "ПРОТОКОЛ БЕЗОПАСНОСТИ АКТИВЕН"
+	InputHub.set_gameplay_blocked(true)
+
+
+func close_dialog() -> void:
+	visible = false
+	InputHub.set_gameplay_blocked(false)
+	closed.emit()
+
+
+func _build_keypad() -> void:
+	_apk_root = UnityUiBuilder.build_prefab(KEYPAD_PREFAB)
+	if _apk_root == null:
+		return
+	UnityUiBuilder.activate_dialog(_apk_root)
+	add_child(_apk_root)
+
+	_input_lbl = _find_node(_apk_root, "InputText") as Label
+	_denied_lbl = _find_node(_apk_root, "DeniedText") as Label
+	_cursor = _find_node(_apk_root, "InputCursor")
+	if _denied_lbl != null:
+		_denied_lbl.visible = false
+
+	var close_b := UnityUiBuilder.get_button(_find_node(_apk_root, "ButtonClose"))
+	if close_b != null:
+		close_b.pressed.connect(close_dialog)
+	var exit_b := UnityUiBuilder.get_button(_find_node(_apk_root, "ButtonExit"))
+	if exit_b != null:
+		exit_b.pressed.connect(close_dialog)
+	var ads_b := _find_node(_apk_root, "AdsButton Variant")
+	if ads_b != null:
+		ads_b.visible = false
+
+	var confirm_ctrl := _find_node(_apk_root, "ButtonConfirm")
+	var confirm_b := UnityUiBuilder.get_button(confirm_ctrl)
+	if confirm_b != null:
+		confirm_b.pressed.connect(_submit_code)
+	if confirm_ctrl != null:
+		confirm_ctrl.self_modulate = Color(0.18, 0.34, 0.22, 1.0)
+		var clbl := _find_label(confirm_ctrl)
+		if clbl != null:
+			clbl.add_theme_color_override("font_color", Color(0.84, 1.0, 0.80))
+
+	# Bind & style all 13 real APK keypad keys cleanly (dark terminal green keys + crisp phosphor digits!)
+	var key_map := [
+		["Key_1", "1"], ["Key_2", "2"], ["Key_3", "3"], ["Key_4", "4"],
+		["Key_5", "5"], ["Key_6", "6"], ["Key_7", "7"], ["Key_8", "8"],
+		["Key_9", "9"], ["Key_0", "0"], ["Key_Space", "_"], ["Key_Sharp", "#"], ["Key_Backspace", "←"],
+	]
+	for pair in key_map:
+		var kn: String = pair[0]
+		var ch: String = pair[1]
+		var kctrl := _find_node(_apk_root, kn)
+		if kctrl != null:
+			kctrl.self_modulate = Color(0.13, 0.20, 0.14, 1.0)
+			var kbg := Panel.new()
+			kbg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			kbg.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.11, 0.17, 0.12, 0.96), Color(0.36, 0.64, 0.40, 0.95), 2, 4))
+			kbg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			kctrl.add_child(kbg)
+			var lbl := Label.new()
+			lbl.text = ch
+			lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			lbl.add_theme_font_size_override("font_size", 28)
+			lbl.add_theme_color_override("font_color", Color(0.76, 1.0, 0.72))
+			if UiSpriteHelper.font_bold() != null:
+				lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+			lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			kbg.add_child(lbl)
+			var kb := UnityUiBuilder.get_button(kctrl)
+			if kb != null:
+				kb.pressed.connect(func() -> void: _on_key_press(ch))
+
+	_hint_lbl = Label.new()
+	_hint_lbl.anchor_left = 0.5; _hint_lbl.anchor_right = 0.5
+	_hint_lbl.anchor_top = 0.88; _hint_lbl.anchor_bottom = 0.88
+	_hint_lbl.offset_left = -240; _hint_lbl.offset_right = 240; _hint_lbl.offset_top = -16; _hint_lbl.offset_bottom = 16
+	_hint_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint_lbl.add_theme_font_size_override("font_size", 17)
+	_hint_lbl.add_theme_color_override("font_color", Color(0.58, 0.94, 0.62))
+	if UiSpriteHelper.font_bold() != null:
+		_hint_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	_apk_root.add_child(_hint_lbl)
+
+
+func _build_hardmode() -> void:
+	_hardmode_root = UnityUiBuilder.build_prefab(HARDMODE_PREFAB)
+	if _hardmode_root == null:
+		return
+	UnityUiBuilder.activate_dialog(_hardmode_root)
+	_hardmode_root.visible = false
+	add_child(_hardmode_root)
+	var cb := UnityUiBuilder.get_button(_find_node(_hardmode_root, "ButtonClose"))
+	if cb != null:
+		cb.pressed.connect(close_dialog)
+	var eb := _find_node(_hardmode_root, "ButtonExit")
+	if eb != null:
+		eb.visible = false
+	var act_ctrl := _find_node(_hardmode_root, "ButtonConfirm")
+	if act_ctrl != null:
+		act_ctrl.visible = true
+		var act := UnityUiBuilder.get_button(act_ctrl)
+		if act != null:
+			act.pressed.connect(func() -> void:
+				WorldState.reset_bunker_cycle(true)
+				EventBus.toast_requested.emit("Протокол безопасности активирован! Арена Слепого открыта на 3-м этаже.")
+				close_dialog()
+				hardmode_activated.emit()
+			)
+
+
+func _on_key_press(ch: String) -> void:
+	if _denied_lbl != null:
+		_denied_lbl.visible = false
+	if ch == "←":
+		if _entered.length() > 0:
+			_entered = _entered.substr(0, _entered.length() - 1)
+	elif _entered.length() < 8:
+		_entered += ch
+	_refresh_input()
+
+
+func _refresh_input() -> void:
+	if _input_lbl != null:
+		_input_lbl.text = _entered
+
+
+func _submit_code() -> void:
+	if _entered == WorldState.bunker_code:
+		close_dialog()
+		code_accepted.emit()
+	else:
+		if _denied_lbl != null:
+			_denied_lbl.visible = true
+		AudioHub.play_sfx("sounds_other_open_bunker_alpha_stuck", -3.0)
+		code_rejected.emit()
+		_entered = ""
+		_refresh_input()
+
+
+func _input(event: InputEvent) -> void:
+	if not visible or _apk_root == null or not _apk_root.visible:
+		return
+	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:
+		var kc := (event as InputEventKey).keycode
+		if kc >= KEY_0 and kc <= KEY_9:
+			_on_key_press(str(kc - KEY_0))
+			get_viewport().set_input_as_handled()
+		elif kc == KEY_BACKSPACE:
+			_on_key_press("←")
+			get_viewport().set_input_as_handled()
+		elif kc == KEY_ENTER or kc == KEY_KP_ENTER:
+			_submit_code()
+			get_viewport().set_input_as_handled()
+		elif kc == KEY_ESCAPE:
+			close_dialog()
+			get_viewport().set_input_as_handled()
+
+
+func _process(delta: float) -> void:
+	if visible and _cursor != null:
+		_blink_t += delta
+		_cursor.visible = fmod(_blink_t, 0.9) < 0.48
+
+
+func _find_label(root: Node) -> Label:
+	if root is Label:
+		return root as Label
+	for ch in root.get_children():
+		var hit := _find_label(ch)
+		if hit != null:
+			return hit
+	return null
+
+
+func _find_node(root: Node, target: String) -> Control:
+	if root.name == target and root is Control:
+		return root as Control
+	for ch in root.get_children():
+		var hit := _find_node(ch, target)
+		if hit != null:
+			return hit
+	return null

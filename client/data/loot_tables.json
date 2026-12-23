@@ -1,0 +1,1372 @@
+{
+  "zombie_common": {
+    "id": "zombie_common",
+    "min_drops": 1,
+    "entries": [
+      {
+        "item_id": "cloth",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "rope",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "berries",
+        "chance": 0.25,
+        "min_count": 1,
+        "max_count": 2
+      }
+    ]
+  },
+  "zombie_fat": {
+    "id": "zombie_fat",
+    "min_drops": 1,
+    "entries": [
+      {
+        "item_id": "cloth",
+        "chance": 0.9,
+        "min_count": 2,
+        "max_count": 3
+      },
+      {
+        "item_id": "rope",
+        "chance": 0.7,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "bandage",
+        "chance": 0.35,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "iron_ore",
+        "chance": 0.3,
+        "min_count": 1,
+        "max_count": 2
+      }
+    ]
+  },
+  "pine_crate": {
+    "id": "pine_crate",
+    "min_drops": 2,
+    "entries": [
+      {
+        "item_id": "wood_log",
+        "chance": 0.75,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "stone",
+        "chance": 0.65,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "cloth",
+        "chance": 0.6,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "rope",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "berries",
+        "chance": 0.5,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "bandage",
+        "chance": 0.3,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "iron_ore",
+        "chance": 0.4,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "water_bottle",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "canned_beans",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "carrot_seed",
+        "chance": 0.4,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "scrap_metal",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "rag_cap",
+        "chance": 0.15,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "rag_boots",
+        "chance": 0.15,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "zombie_toxic": {
+    "id": "zombie_toxic",
+    "min_drops": 1,
+    "entries": [
+      {
+        "item_id": "cloth",
+        "chance": 0.8,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "rope",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "raw_hide",
+        "chance": 0.35,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "duct_tape",
+        "chance": 0.25,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "zombie_toxic_fat": {
+    "id": "zombie_toxic_fat",
+    "min_drops": 2,
+    "entries": [
+      {
+        "item_id": "cloth",
+        "chance": 0.9,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "leather",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "duct_tape",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "nails",
+        "chance": 0.4,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "bandage",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 2
+      }
+    ]
+  },
+  "yellow_crate": {
+    "id": "yellow_crate",
+    "min_drops": 3,
+    "entries": [
+      {
+        "item_id": "iron_ore",
+        "chance": 0.7,
+        "min_count": 2,
+        "max_count": 5
+      },
+      {
+        "item_id": "pine_plank",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "raw_hide",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "leather",
+        "chance": 0.4,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "duct_tape",
+        "chance": 0.6,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "nails",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "rubber_parts",
+        "chance": 0.35,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "water_bottle",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "canned_beans",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "bandage",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "crowbar",
+        "chance": 0.25,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "baseball_bat",
+        "chance": 0.18,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "thick_boots",
+        "chance": 0.18,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "red_crate": {
+    "id": "red_crate",
+    "min_drops": 4,
+    "entries": [
+      {
+        "item_id": "iron_bar",
+        "chance": 0.6,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "leather",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "duct_tape",
+        "chance": 0.7,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "nails",
+        "chance": 0.65,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "rubber_parts",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "medkit",
+        "chance": 0.35,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "canned_beans",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "crowbar",
+        "chance": 0.28,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "machete",
+        "chance": 0.22,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "glock",
+        "chance": 0.22,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "thick_hat",
+        "chance": 0.2,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "thick_jacket",
+        "chance": 0.2,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "airdrop_crate": {
+    "id": "airdrop_crate",
+    "min_drops": 5,
+    "entries": [
+      {
+        "item_id": "glock",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "machete",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "baseball_bat",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "medkit",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "thick_jacket",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "thick_pants",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "leather",
+        "chance": 0.85,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "duct_tape",
+        "chance": 0.85,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "nails",
+        "chance": 0.8,
+        "min_count": 3,
+        "max_count": 6
+      },
+      {
+        "item_id": "rubber_parts",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "iron_bar",
+        "chance": 0.7,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "canned_beans",
+        "chance": 0.8,
+        "min_count": 2,
+        "max_count": 3
+      },
+      {
+        "item_id": "water_bottle",
+        "chance": 0.8,
+        "min_count": 2,
+        "max_count": 3
+      }
+    ]
+  },
+  "bunker_locker_loot": {
+    "id": "bunker_locker_loot",
+    "min_drops": 3,
+    "entries": [
+      {
+        "item_id": "coupon_green",
+        "chance": 0.95,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "coupon_yellow",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "bandage",
+        "chance": 0.7,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "scrap_metal",
+        "chance": 0.65,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "duct_tape",
+        "chance": 0.6,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "water_bottle",
+        "chance": 0.6,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "crowbar",
+        "chance": 0.35,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "bunker_vault_loot": {
+    "id": "bunker_vault_loot",
+    "min_drops": 5,
+    "entries": [
+      {
+        "item_id": "coupon_red",
+        "chance": 1.0,
+        "min_count": 3,
+        "max_count": 5
+      },
+      {
+        "item_id": "coupon_yellow",
+        "chance": 0.95,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "glock",
+        "chance": 0.85,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "machete",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "medkit",
+        "chance": 0.85,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "iron_bar",
+        "chance": 0.8,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "rubber_parts",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "thick_jacket",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "bunker_food": {
+    "id": "bunker_food",
+    "min_drops": 2,
+    "entries": [
+      {
+        "item_id": "canned_beans",
+        "chance": 0.85,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "water_bottle",
+        "chance": 0.85,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "carrot_stew",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "carrot",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "empty_bottle",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 2
+      }
+    ]
+  },
+  "bunker_drugs": {
+    "id": "bunker_drugs",
+    "min_drops": 3,
+    "entries": [
+      {
+        "item_id": "medkit",
+        "chance": 0.7,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "bandage",
+        "chance": 0.9,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "cloth",
+        "chance": 0.6,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "water_bottle",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "coupon_green",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 2
+      }
+    ]
+  },
+  "bunker_mechanic": {
+    "id": "bunker_mechanic",
+    "min_drops": 3,
+    "entries": [
+      {
+        "item_id": "iron_bar",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "scrap_metal",
+        "chance": 0.85,
+        "min_count": 2,
+        "max_count": 5
+      },
+      {
+        "item_id": "duct_tape",
+        "chance": 0.8,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "rubber_parts",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "bearings",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "transistor",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "engine_parts",
+        "chance": 0.4,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "gasoline",
+        "chance": 0.4,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "nails",
+        "chance": 0.7,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "crowbar",
+        "chance": 0.35,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "coupon_green",
+        "chance": 0.6,
+        "min_count": 1,
+        "max_count": 2
+      }
+    ]
+  },
+  "bunker_weapon": {
+    "id": "bunker_weapon",
+    "min_drops": 4,
+    "entries": [
+      {
+        "item_id": "glock",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "m16",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "ak47",
+        "chance": 0.25,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "machete",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "baseball_bat",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "crowbar",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "tactical_jacket",
+        "chance": 0.35,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "tactical_hat",
+        "chance": 0.3,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "coupon_yellow",
+        "chance": 0.8,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "coupon_red",
+        "chance": 0.6,
+        "min_count": 1,
+        "max_count": 2
+      }
+    ]
+  },
+  "bunker_chopper": {
+    "id": "bunker_chopper",
+    "min_drops": 4,
+    "entries": [
+      {
+        "item_id": "chopper_fork",
+        "chance": 0.3,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "chopper_wheel",
+        "chance": 0.35,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "chopper_gastank",
+        "chance": 0.2,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "engine_parts",
+        "chance": 0.85,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "bearings",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "transistor",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "gasoline",
+        "chance": 0.7,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "rubber_parts",
+        "chance": 0.9,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "iron_bar",
+        "chance": 0.85,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "duct_tape",
+        "chance": 0.8,
+        "min_count": 2,
+        "max_count": 3
+      },
+      {
+        "item_id": "coupon_red",
+        "chance": 0.85,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "coupon_yellow",
+        "chance": 0.8,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "medkit",
+        "chance": 0.6,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "bunker_ticket_easy": {
+    "id": "bunker_ticket_easy",
+    "min_drops": 2,
+    "entries": [
+      {
+        "item_id": "coupon_green",
+        "chance": 0.95,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "bandage",
+        "chance": 0.6,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "scrap_metal",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "water_bottle",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "canned_beans",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "duct_tape",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 2
+      }
+    ]
+  },
+  "bunker_ticket_normal": {
+    "id": "bunker_ticket_normal",
+    "min_drops": 3,
+    "entries": [
+      {
+        "item_id": "coupon_yellow",
+        "chance": 0.95,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "coupon_green",
+        "chance": 0.7,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "iron_bar",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "leather",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "duct_tape",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "bandage",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "crowbar",
+        "chance": 0.3,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "bunker_ticket_hard": {
+    "id": "bunker_ticket_hard",
+    "min_drops": 4,
+    "entries": [
+      {
+        "item_id": "coupon_red",
+        "chance": 0.95,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "coupon_yellow",
+        "chance": 0.85,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "medkit",
+        "chance": 0.6,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "machete",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "glock",
+        "chance": 0.35,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "m16",
+        "chance": 0.35,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "ak47",
+        "chance": 0.22,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "engine_parts",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "tactical_pants",
+        "chance": 0.3,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "swat_boots",
+        "chance": 0.18,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "iron_bar",
+        "chance": 0.7,
+        "min_count": 1,
+        "max_count": 3
+      }
+    ]
+  },
+  "bunker_trash": {
+    "id": "bunker_trash",
+    "min_drops": 2,
+    "entries": [
+      {
+        "item_id": "scrap_metal",
+        "chance": 0.8,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "cloth",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "rope",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "empty_bottle",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "duct_tape",
+        "chance": 0.35,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "bunker_toxic": {
+    "id": "bunker_toxic",
+    "min_drops": 4,
+    "entries": [
+      {
+        "item_id": "duct_tape",
+        "chance": 0.85,
+        "min_count": 2,
+        "max_count": 3
+      },
+      {
+        "item_id": "rubber_parts",
+        "chance": 0.8,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "nails",
+        "chance": 0.7,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "medkit",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "coupon_yellow",
+        "chance": 0.85,
+        "min_count": 2,
+        "max_count": 3
+      },
+      {
+        "item_id": "coupon_red",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 3
+      }
+    ]
+  },
+  "bunker_floor4_final": {
+    "id": "bunker_floor4_final",
+    "min_drops": 5,
+    "entries": [
+      {
+        "item_id": "coupon_red",
+        "chance": 1.0,
+        "min_count": 3,
+        "max_count": 5
+      },
+      {
+        "item_id": "coupon_yellow",
+        "chance": 0.95,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "sulphuric_acid",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "ak47",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "m16",
+        "chance": 0.6,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "swat_jacket",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "swat_hat",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "chopper_gastank",
+        "chance": 0.4,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "engine_parts",
+        "chance": 0.85,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "gasoline",
+        "chance": 0.8,
+        "min_count": 2,
+        "max_count": 3
+      },
+      {
+        "item_id": "medkit",
+        "chance": 0.9,
+        "min_count": 2,
+        "max_count": 3
+      },
+      {
+        "item_id": "military_backpack",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "bunker_burglar_vault": {
+    "id": "bunker_burglar_vault",
+    "min_drops": 5,
+    "entries": [
+      {
+        "item_id": "coupon_red",
+        "chance": 1.0,
+        "min_count": 3,
+        "max_count": 5
+      },
+      {
+        "item_id": "ak47",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "m16",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "swat_hat",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "swat_jacket",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "swat_pants",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "swat_boots",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "chopper_fork",
+        "chance": 0.4,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "chopper_gastank",
+        "chance": 0.35,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "engine_parts",
+        "chance": 0.9,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "medkit",
+        "chance": 0.9,
+        "min_count": 2,
+        "max_count": 3
+      }
+    ]
+  },
+  "zombie_frenzied_giant": {
+    "id": "zombie_frenzied_giant",
+    "min_drops": 2,
+    "entries": [
+      {
+        "item_id": "coupon_red",
+        "chance": 0.85,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "coupon_yellow",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "dog_tag",
+        "chance": 0.85,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "bunker_notebook",
+        "chance": 0.45,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "cloth",
+        "chance": 0.8,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "leather",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "duct_tape",
+        "chance": 0.4,
+        "min_count": 1,
+        "max_count": 2
+      }
+    ]
+  },
+  "zombie_blind_one": {
+    "id": "zombie_blind_one",
+    "min_drops": 4,
+    "entries": [
+      {
+        "item_id": "coupon_red",
+        "chance": 1.0,
+        "min_count": 10,
+        "max_count": 10
+      },
+      {
+        "item_id": "coupon_yellow",
+        "chance": 1.0,
+        "min_count": 5,
+        "max_count": 5
+      },
+      {
+        "item_id": "bunker_notebook",
+        "chance": 1.0,
+        "min_count": 2,
+        "max_count": 3
+      },
+      {
+        "item_id": "dog_tag",
+        "chance": 1.0,
+        "min_count": 3,
+        "max_count": 4
+      },
+      {
+        "item_id": "ak47",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "swat_jacket",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "engine_parts",
+        "chance": 0.85,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "medkit",
+        "chance": 0.9,
+        "min_count": 2,
+        "max_count": 3
+      },
+      {
+        "item_id": "military_backpack",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "turret_parts": [
+    {
+      "item": "iron_ore",
+      "min": 2,
+      "max": 4,
+      "chance": 0.9
+    },
+    {
+      "item": "transistor",
+      "min": 1,
+      "max": 2,
+      "chance": 0.7
+    },
+    {
+      "item": "bearings",
+      "min": 1,
+      "max": 2,
+      "chance": 0.7
+    },
+    {
+      "item": "coupon_red",
+      "min": 1,
+      "max": 1,
+      "chance": 0.4
+    }
+  ]
+}
