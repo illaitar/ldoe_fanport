@@ -382,6 +382,8 @@
     "id": "machete",
     "name": "Мачете",
     "description": "Мощный клинок для красных зон и бункеров.",
+    "required_level": 14,
+    "bp_cost": 2,
     "output_item_id": "machete",
     "output_count": 1,
     "ingredients": [
@@ -403,6 +405,8 @@
     "id": "medkit",
     "name": "Аптечка",
     "description": "Мгновенно восстанавливает 100 ОЗ.",
+    "required_level": 12,
+    "bp_cost": 1,
     "output_item_id": "medkit",
     "output_count": 1,
     "ingredients": [
@@ -420,6 +424,8 @@
     "id": "military_backpack",
     "name": "Военный рюкзак",
     "description": "Добавляет 10 ячеек инвентаря.",
+    "required_level": 16,
+    "bp_cost": 2,
     "output_item_id": "military_backpack",
     "output_count": 1,
     "ingredients": [
@@ -508,6 +514,8 @@
     "id": "thick_boots",
     "name": "Плотные ботинки",
     "description": "Усиленная обувь для опасных вылазок.",
+    "required_level": 14,
+    "bp_cost": 1,
     "output_item_id": "thick_boots",
     "output_count": 1,
     "ingredients": [
@@ -523,6 +531,120 @@
         "item_id": "rope",
         "count": 1
       }
+    ]
+  },
+  "iron_hatchet": {
+    "id": "iron_hatchet",
+    "name": "Железный топор",
+    "description": "Прочный топор для рубки сосны и дуба.",
+    "required_level": 15,
+    "bp_cost": 1,
+    "output_item_id": "iron_hatchet",
+    "output_count": 1,
+    "ingredients": [
+      {"item_id": "pine_plank", "count": 5},
+      {"item_id": "iron_bar", "count": 3},
+      {"item_id": "duct_tape", "count": 2},
+      {"item_id": "nails", "count": 3}
+    ]
+  },
+  "iron_pickaxe": {
+    "id": "iron_pickaxe",
+    "name": "Железная кирка",
+    "description": "Прочная кирка для добычи железной и медной руды.",
+    "required_level": 15,
+    "bp_cost": 1,
+    "output_item_id": "iron_pickaxe",
+    "output_count": 1,
+    "ingredients": [
+      {"item_id": "pine_plank", "count": 5},
+      {"item_id": "iron_bar", "count": 4},
+      {"item_id": "duct_tape", "count": 2},
+      {"item_id": "nails", "count": 3}
+    ]
+  },
+  "winter_hat": {
+    "id": "winter_hat",
+    "name": "Меховая шапка",
+    "description": "Защищает от холода на 4-м этаже бункера.",
+    "required_level": 18,
+    "bp_cost": 2,
+    "output_item_id": "winter_hat",
+    "output_count": 1,
+    "ingredients": [
+      {"item_id": "cloth", "count": 5},
+      {"item_id": "leather", "count": 4},
+      {"item_id": "raw_hide", "count": 4}
+    ]
+  },
+  "winter_jacket": {
+    "id": "winter_jacket",
+    "name": "Меховая куртка",
+    "description": "Тёплая куртка для морозильных камер.",
+    "required_level": 18,
+    "bp_cost": 2,
+    "output_item_id": "winter_jacket",
+    "output_count": 1,
+    "ingredients": [
+      {"item_id": "cloth", "count": 6},
+      {"item_id": "leather", "count": 6},
+      {"item_id": "raw_hide", "count": 6}
+    ]
+  },
+  "winter_pants": {
+    "id": "winter_pants",
+    "name": "Меховые штаны",
+    "description": "Утеплённые штаны с высокой защитой от холода.",
+    "required_level": 18,
+    "bp_cost": 2,
+    "output_item_id": "winter_pants",
+    "output_count": 1,
+    "ingredients": [
+      {"item_id": "cloth", "count": 5},
+      {"item_id": "leather", "count": 5},
+      {"item_id": "raw_hide", "count": 5}
+    ]
+  },
+  "winter_boots": {
+    "id": "winter_boots",
+    "name": "Меховые сапоги",
+    "description": "Тёплые сапоги для зимних вылазок.",
+    "required_level": 18,
+    "bp_cost": 2,
+    "output_item_id": "winter_boots",
+    "output_count": 1,
+    "ingredients": [
+      {"item_id": "cloth", "count": 4},
+      {"item_id": "leather", "count": 4},
+      {"item_id": "raw_hide", "count": 4}
+    ]
+  },
+  "swat_hat": {
+    "id": "swat_hat",
+    "name": "Шлем спецназа",
+    "description": "Штурмовой шлем высшего класса защиты.",
+    "required_level": 22,
+    "bp_cost": 3,
+    "output_item_id": "swat_hat",
+    "output_count": 1,
+    "ingredients": [
+      {"item_id": "steel_plate", "count": 3},
+      {"item_id": "leather", "count": 5},
+      {"item_id": "cloth", "count": 5}
+    ]
+  },
+  "swat_jacket": {
+    "id": "swat_jacket",
+    "name": "Бронежилет спецназа",
+    "description": "Максимальная защита корпуса SWAT.",
+    "required_level": 24,
+    "bp_cost": 3,
+    "output_item_id": "swat_jacket",
+    "output_count": 1,
+    "ingredients": [
+      {"item_id": "steel_plate", "count": 5},
+      {"item_id": "leather", "count": 8},
+      {"item_id": "duct_tape", "count": 4}
     ]
   }
 }

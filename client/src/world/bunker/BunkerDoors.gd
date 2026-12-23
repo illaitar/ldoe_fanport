@@ -119,10 +119,11 @@ func try_open_door(group_id: String, actor: Node3D) -> bool:
 		return false
 	if kind == "crowbar" and actor is PlayerController:
 		var pc := actor as PlayerController
-		var has_cb := pc.inventory.count_item("crowbar") > 0 or str(pc.equipment.get_slot("weapon").get("item_id", "")) == "crowbar"
-		if not has_cb:
+		var used_cb := pc.equipment.consume_tool_durability("crowbar", pc.inventory, 5)
+		if not used_cb:
 			EventBus.toast_requested.emit("Нужен лом, чтобы взломать дверь")
 			return false
+		EventBus.toast_requested.emit("Дверь взломана ломом (-5 прочности)")
 	_apply_open(g, false)
 	WorldState.mark_door_opened(floor_idx, group_id)
 	AudioHub.play_sfx("sounds_hydraulic_door", -3.0)

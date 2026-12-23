@@ -50,14 +50,14 @@ func setup_surface(spec: Dictionary) -> void:
 	var dur := float(_elev_anim.get("duration", 7.267))
 	apply_surface_pose(dur if WorldState.bunker_unlocked else 0.0)
 
-	# Surface Keypad Terminal next to shaft
+	# Surface Keypad Terminal at exact APK BunkerComputer position (-4.62, 0.0, 3.32) inside bunker hall!
 	var term_ic := InteractableComp.new()
 	term_ic.interact_id = "bunker_surface_keypad"
 	term_ic.interact_kind = "terminal"
 	term_ic.display_name = "Терминал бункера «Альфа»"
-	term_ic.radius = 2.4
+	term_ic.radius = 2.6
 	term_ic.ring_radius = 0.85
-	term_ic.position = _elev_root.position + Vector3(-2.6, 0.0, 2.2)
+	term_ic.position = Vector3(-4.62, 0.0, 3.32)
 	term_ic.add_to_group("interactables")
 	add_child(term_ic)
 	term_ic.interacted.connect(func(_actor: Node3D) -> void: keypad_requested.emit())

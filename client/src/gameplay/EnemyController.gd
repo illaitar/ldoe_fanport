@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## Faithful LDOE enemy & boss controller: NavGrid pursuit through open doors,
 ## stealth-aware aggro, Floater/Spitter/Abomination/Blind One specials, Turret & direct corpse loot!
 
-enum AiState { IDLE, CHASE, ATTACK, WINDUP, CHARGE, STUNNED, FEEDING, DEAD }
+enum AiState { IDLE, CHASE, ATTACK, WINDUP, JUMP, CHARGE, STUNNED, FEEDING, DEAD }
 
 var enemy_id: String = "roaming_zombie"
 var enemy_uid: String = ""
@@ -25,6 +25,19 @@ var _attack_cd: float = 0.0
 var _special_cd: float = 4.5
 var _state_timer: float = 0.0
 var _charge_dir: Vector3 = Vector3.ZERO
+var _charge_speed: float = 6.0
+var _special_target_pos: Vector3 = Vector3.ZERO
+var _special_dir: Vector3 = Vector3.FORWARD
+var _jump_start: Vector3 = Vector3.ZERO
+var _jump_target: Vector3 = Vector3.ZERO
+var _jump_elapsed: float = 0.0
+var _jump_duration: float = 0.55
+var _turret_base_yaw: float = 0.0
+var _turret_yaw_init: bool = false
+var _turret_grenade_cd: float = 4.5
+var _turret_grenade_timer: float = 0.0
+var _turret_grenade_pos: Vector3 = Vector3.ZERO
+var _boss_corpse_pos: Vector3 = Vector3.ZERO
 var _cur_anim: String = ""
 var _col_shape: CollisionShape3D = null
 var _corpse_loot: Array[Dictionary] = []
@@ -71,6 +84,8 @@ func setup(p_enemy_id: String, p_uid: String, p_floor: int, p_player: PlayerCont
 
 	if bool(def.get("is_turret", false)):
 		var tnode := RigBuilder.build_prefab("bunker_turret", true)
+		if bool(def.get("is_heavy_turret", false)):
+			tnode.scale = Vector3(1.22, 1.22, 1.22)
 		add_child(tnode)
 	else:
 		rig = RigBuilder.build_rig(str(def.get("rig", "roaming_zombie")), true)
@@ -90,6 +105,8 @@ func is_alive_enemy() -> bool:
 
 
 func is_unaware() -> bool:
+	if bool(def.get("boss", false)) or bool(def.get("is_turret", false)):
+		return false
 	return not _aggroed and ai_state == AiState.IDLE
 
 
@@ -109,16 +126,17 @@ func interrupt_boss_feeding() -> bool:
 	return false
 
 
-func receive_damage(raw_dmg: int, is_crit: bool, attacker: Node) -> int:
+func receive_damage(raw_dmg: int, is_crit: bool, attacker: Node, armor_pen: float = 0.0) -> int:
 	if not is_alive_enemy():
 		return 0
 	_aggroed = true
 	var armor := 0.0
 	if enemy_id == "blind_one" and ai_state != AiState.STUNNED:
-		armor = 95.0 # Exact 85% reduction via 0.06 formula until stunned against wall!
-	elif _hard_mode:
-		armor = 16.0 # Hard Mode armored infected (~49% reduction)
-	var dealt := health.apply_damage(raw_dmg, armor, is_crit, attacker, false)
+		# Exact decompiled AttackHelper.ApplyArmorReduction (RVA 0x451ace0): 95 armor -> ~85% reduction until wall stun!
+		armor = 95.0
+	elif _hard_mode and enemy_id != "blind_one":
+		armor = 16.0
+	var dealt := health.apply_damage(raw_dmg, armor, is_crit, attacker, false, armor_pen)
 	if ai_state == AiState.IDLE:
 		ai_state = AiState.CHASE
 	return dealt
@@ -138,19 +156,25 @@ func _physics_process(delta: float) -> void:
 		_tick_turret(delta, to_p, dist)
 		return
 
+	# Exact decompiled ConeDetectorRequirement (RVA 0x4756ec8): frontal vision cone vs rear proximity!
 	var aggro_r := float(def.get("aggro_radius", def.get("aggro_range", 8.5)))
 	var sneak_mult := float(def.get("sneak_aggro_mult", 0.45))
+	var efwd := Vector3(sin(rotation.y), 0.0, cos(rotation.y))
+	var in_front_cone := dist > 0.05 and efwd.dot(to_p.normalized()) >= 0.42 # ~130 deg frontal vision cone
 	if player_ref.status != null and player_ref.status.is_stinky():
 		aggro_r *= 1.55
-	elif player_ref.is_sneaking and not _aggroed:
-		aggro_r *= sneak_mult
+	elif not _aggroed:
+		if player_ref.is_sneaking:
+			aggro_r *= (sneak_mult if in_front_cone else (sneak_mult * 0.55))
+		elif not in_front_cone:
+			aggro_r *= 0.62
 	if not _aggroed and dist <= aggro_r:
 		var los := CombatSystem.has_line_of_sight(get_world_3d().direct_space_state, global_position, player_ref.global_position)
 		if bool(los["clear"]):
 			_aggroed = true
 			ai_state = AiState.CHASE
 
-	# Blind One authentic LDOE 70% / 40% HP corpse-feeding triggers (interruptible via alarm bells!)
+	# Blind One authentic LDOE 70% / 40% HP corpse-feeding triggers (walks to arena corpse, interruptible via AlarmBox!)
 	if enemy_id == "blind_one" and ai_state in [AiState.CHASE, AiState.ATTACK]:
 		var hp_frac := float(health.hp) / float(maxi(1, health.max_hp))
 		if (_boss_feeds_used == 0 and hp_frac <= 0.70) or (_boss_feeds_used == 1 and hp_frac <= 0.40):
@@ -158,21 +182,32 @@ func _physics_process(delta: float) -> void:
 			ai_state = AiState.FEEDING
 			_state_timer = 10.0
 			_boss_feed_accum = 0.0
-			EventBus.toast_requested.emit("Слепой кормится (+HP)! Нажмите кнопку тревоги в зале!")
+			_boss_corpse_pos = Vector3(-28.6, 0.0, 51.0)
+			EventBus.toast_requested.emit("Слепой бежит кормиться (+HP)! Нажмите кнопку тревоги на стене!")
 
 	match ai_state:
 		AiState.IDLE:
 			velocity = Vector3.ZERO
 			_play_anim("idle")
 		AiState.FEEDING:
-			velocity = Vector3.ZERO
 			_state_timer -= delta
-			_boss_feed_accum += delta
-			_play_anim("idle")
-			if _boss_feed_accum >= 1.0:
-				_boss_feed_accum = 0.0
-				health.heal(12)
-				EventBus.damage_dealt.emit(self, -12, false, global_position)
+			var to_c := _boss_corpse_pos - global_position
+			to_c.y = 0.0
+			if to_c.length() > 1.2:
+				var cdir := to_c.normalized()
+				velocity = cdir * 4.2
+				move_and_slide()
+				global_position.y = 0.0
+				rotation.y = lerp_angle(rotation.y, atan2(cdir.x, cdir.z), minf(1.0, 10.0 * delta))
+				_play_anim("run")
+			else:
+				velocity = Vector3.ZERO
+				_boss_feed_accum += delta
+				_play_anim("idle")
+				if _boss_feed_accum >= 0.75:
+					_boss_feed_accum = 0.0
+					health.heal(15)
+					EventBus.damage_dealt.emit(self, -15, false, global_position)
 			if _state_timer <= 0.0:
 				ai_state = AiState.CHASE
 		AiState.STUNNED:
@@ -186,6 +221,8 @@ func _physics_process(delta: float) -> void:
 			_state_timer -= delta
 			if _state_timer <= 0.0:
 				_finish_special()
+		AiState.JUMP:
+			_tick_jump_slam(delta)
 		AiState.CHARGE:
 			_tick_blind_one_charge(delta)
 		AiState.CHASE:
@@ -206,26 +243,39 @@ func _tick_chase(delta: float, to_p: Vector3, dist: float) -> void:
 		ai_state = AiState.WINDUP
 		_state_timer = 1.05
 		_special_cd = 6.5
+		AudioHub.play_sfx("sounds_zombie_blind_tank_aggression", -2.0)
 		if vfx_pool != null:
 			vfx_pool.spawn_aoe_ring(global_position + _charge_dir * 3.0, 1.35, 1.05, Color(0.95, 0.14, 0.10, 0.45))
 		return
 	elif _special_cd <= 0.0:
-		if enemy_id in ["floater_bloater", "toxic_abomination"] and dist <= float(def.get("aoe_radius", 3.2)):
+		if enemy_id in ["floater_bloater", "toxic_abomination"] and dist <= float(def.get("aoe_radius", 3.2)) + 1.8:
 			var aoe_r := float(def.get("aoe_radius", 3.2))
-			var wind := float(def.get("aoe_telegraph", 1.1))
+			var wind := float(def.get("aoe_telegraph", 0.95))
+			# Exact JumpWeaponAttackLocationAction (RVA 0x456d130): leap toward player's spot at windup!
+			var jump_vec := player_ref.global_position - global_position
+			jump_vec.y = 0.0
+			var jlen := minf(jump_vec.length(), 3.0)
+			_special_target_pos = global_position + (jump_vec.normalized() * jlen if jump_vec.length_squared() > 0.04 else Vector3.ZERO)
+			var jlos := CombatSystem.has_line_of_sight(get_world_3d().direct_space_state, global_position, _special_target_pos)
+			if not bool(jlos["clear"]):
+				_special_target_pos = global_position
 			ai_state = AiState.WINDUP
 			_state_timer = wind
 			_special_cd = float(def.get("aoe_cooldown", 5.0))
 			if vfx_pool != null:
-				vfx_pool.spawn_aoe_ring(global_position, aoe_r, wind, Color(0.86, 0.25, 0.12, 0.42))
+				vfx_pool.spawn_aoe_ring(_special_target_pos, aoe_r, wind + _jump_duration, Color(0.86, 0.25, 0.12, 0.42))
 			return
 		elif enemy_id == "toxic_spitter" and dist <= float(def.get("spit_range", 7.5)):
 			var wind_s := float(def.get("spit_windup", 0.65))
+			# Exact ConeWeaponAttackLocationAction (RVA 0x4541d80): lock directional acid cone!
+			_special_dir = to_p.normalized() if to_p.length_squared() > 0.01 else Vector3.FORWARD
+			_special_target_pos = global_position + _special_dir * minf(dist, float(def.get("spit_range", 7.5)) * 0.65)
+			rotation.y = atan2(_special_dir.x, _special_dir.z)
 			ai_state = AiState.WINDUP
 			_state_timer = wind_s
 			_special_cd = float(def.get("spit_cooldown", 3.4))
 			if vfx_pool != null:
-				vfx_pool.spawn_aoe_ring(player_ref.global_position, float(def.get("spit_radius", 1.5)), wind_s, Color(0.24, 0.82, 0.22, 0.45))
+				vfx_pool.spawn_aoe_ring(global_position + _special_dir * 3.0, 1.85, wind_s, Color(0.24, 0.82, 0.22, 0.45))
 			return
 
 	if dist <= atk_r:
@@ -261,6 +311,9 @@ func _tick_chase(delta: float, to_p: Vector3, dist: float) -> void:
 		dir = dir.normalized()
 		var base_spd := float(def.get("move_speed", def.get("speed", 2.5)))
 		var spd := base_spd * (1.15 if _hard_mode else 1.0)
+		# Authentic Hard Mode Frenzied Giant low-HP sprint ramp (<35% HP -> sprints!)
+		if _hard_mode and enemy_id == "frenzied_giant" and float(health.hp) <= float(health.max_hp) * 0.35:
+			spd = maxf(spd * 1.85, 3.85)
 		velocity = dir * spd
 		move_and_slide()
 		global_position.y = 0.0
@@ -273,24 +326,57 @@ func _tick_chase(delta: float, to_p: Vector3, dist: float) -> void:
 func _finish_special() -> void:
 	if enemy_id == "blind_one":
 		ai_state = AiState.CHARGE
-		_state_timer = 1.25
+		_charge_speed = 6.5
+		_state_timer = 1.35
 		_play_anim("charge")
 		return
-	var dist := global_position.distance_to(player_ref.global_position)
-	if enemy_id in ["floater_bloater", "toxic_abomination"] and dist <= float(def.get("aoe_radius", 3.2)):
-		var aoe_dmg := int(def.get("aoe_damage", int(float(def.get("damage", 18)) * 2.5)))
-		player_ref.receive_enemy_hit(aoe_dmg, false, self)
-	elif enemy_id == "toxic_spitter" and dist <= float(def.get("spit_range", 7.5)):
-		var spit_dmg := int(def.get("spit_damage", int(def.get("damage", 14))))
-		player_ref.receive_enemy_hit(spit_dmg, false, self)
-		if player_ref.status != null:
-			player_ref.status.add_smell(25.0)
+	if enemy_id in ["floater_bloater", "toxic_abomination"]:
+		# Enter parabolic Jump phase (JumpWeaponAttackLocationAction RVA 0x456d130)!
+		_jump_start = global_position
+		_jump_target = _special_target_pos
+		_jump_elapsed = 0.0
+		_jump_duration = 0.45
+		ai_state = AiState.JUMP
+		return
+	if enemy_id == "toxic_spitter":
+		AudioHub.play_sfx("sounds_bravo_zombie_pod_boss_spit", -3.0)
+		# Exact ConeWeaponAttackLocationAction (RVA 0x4541d80): directional cone (range + halfAngle + wall LOS)!
+		var to_p := player_ref.global_position - global_position
+		to_p.y = 0.0
+		var d := to_p.length()
+		var max_r := float(def.get("spit_range", 7.5))
+		var in_cone := d <= max_r and (d < 0.35 or to_p.normalized().dot(_special_dir) >= 0.8829) # 28 deg half-angle
+		if in_cone:
+			var slos := CombatSystem.has_line_of_sight(get_world_3d().direct_space_state, global_position, player_ref.global_position)
+			if bool(slos["clear"]):
+				var spit_dmg := int(def.get("spit_damage", int(def.get("damage", 14))))
+				player_ref.receive_enemy_hit(spit_dmg, false, self)
+				if player_ref.status != null:
+					player_ref.status.add_smell(25.0)
 	ai_state = AiState.CHASE
+
+
+func _tick_jump_slam(delta: float) -> void:
+	_jump_elapsed += delta
+	var t := clampf(_jump_elapsed / maxf(0.1, _jump_duration), 0.0, 1.0)
+	var xz := _jump_start.lerp(_jump_target, t)
+	var arc_y := sin(t * PI) * 1.45
+	global_position = Vector3(xz.x, arc_y, xz.z)
+	if t >= 1.0:
+		global_position = Vector3(_jump_target.x, 0.0, _jump_target.z)
+		AudioHub.play_sfx("sounds_zombie_tank_tower_jump_finish_01", -3.0)
+		var d := Vector2(player_ref.global_position.x - global_position.x, player_ref.global_position.z - global_position.z).length()
+		if d <= float(def.get("aoe_radius", 3.2)):
+			var aoe_dmg := int(def.get("aoe_damage", int(float(def.get("damage", 18)) * 2.5)))
+			player_ref.receive_enemy_hit(aoe_dmg, false, self)
+		ai_state = AiState.CHASE
 
 
 func _tick_blind_one_charge(delta: float) -> void:
 	_state_timer -= delta
-	velocity = _charge_dir * 9.5
+	# Exact ChargeWeaponAttackLocationAction accelerating charge (UpdateSpeed)!
+	_charge_speed = minf(13.5, _charge_speed + delta * 14.0)
+	velocity = _charge_dir * _charge_speed
 	move_and_slide()
 	global_position.y = 0.0
 	if global_position.distance_to(player_ref.global_position) < 1.35:
@@ -308,12 +394,36 @@ func _tick_blind_one_charge(delta: float) -> void:
 
 
 func _tick_turret(delta: float, to_p: Vector3, dist: float) -> void:
+	if not _turret_yaw_init:
+		_turret_base_yaw = rotation.y
+		_turret_yaw_init = true
+	# Tick active heavy turret telegraphed grenade flight regardless of LOS
+	if _turret_grenade_timer > 0.0:
+		_turret_grenade_timer -= delta
+		if _turret_grenade_timer <= 0.0:
+			AudioHub.play_sfx("sounds_weapons_shotgun", 0.0, 0.68)
+			var gd := Vector2(player_ref.global_position.x - _turret_grenade_pos.x, player_ref.global_position.z - _turret_grenade_pos.z).length()
+			if gd <= float(def.get("grenade_radius", 2.35)):
+				player_ref.receive_enemy_hit(int(def.get("grenade_damage", 45)), false, self)
 	if dist > float(def.get("aggro_range", 10.5)):
+		return
+	# Exact TurretWeaponAttackLocationAction::CheckAngle (RVA 0x4656230): FollowAngle sector check!
+	var want_yaw := atan2(to_p.x, to_p.z)
+	var yaw_diff := absf(wrapf(want_yaw - _turret_base_yaw, -PI, PI))
+	if yaw_diff > deg_to_rad(75.0):
 		return
 	var los := CombatSystem.has_line_of_sight(get_world_3d().direct_space_state, global_position, player_ref.global_position)
 	if not bool(los["clear"]):
 		return
-	rotation.y = lerp_angle(rotation.y, atan2(to_p.x, to_p.z), minf(1.0, 8.0 * delta))
+	rotation.y = lerp_angle(rotation.y, want_yaw, minf(1.0, 8.0 * delta))
+	if bool(def.get("is_heavy_turret", false)):
+		_turret_grenade_cd = maxf(0.0, _turret_grenade_cd - delta)
+		if _turret_grenade_cd <= 0.0 and _turret_grenade_timer <= 0.0:
+			_turret_grenade_cd = float(def.get("grenade_cooldown", 5.0))
+			_turret_grenade_timer = float(def.get("grenade_windup", 1.25))
+			_turret_grenade_pos = player_ref.global_position
+			if vfx_pool != null:
+				vfx_pool.spawn_aoe_ring(_turret_grenade_pos, float(def.get("grenade_radius", 2.35)), _turret_grenade_timer, Color(1.0, 0.22, 0.14, 0.55))
 	if _attack_cd <= 0.0:
 		_attack_cd = 1.0 / maxf(1.0, float(def.get("attack_speed", 4.0)))
 		AudioHub.play_sfx("sounds_other_bunker_turret_fire", -4.0, randf_range(0.95, 1.05))
@@ -350,12 +460,13 @@ func _on_died(_killer: Node) -> void:
 	WorldState.add_xp(int(def.get("xp", 25)))
 	if bool(def.get("is_turret", false)):
 		AudioHub.play_sfx("sounds_other_bunker_turret_death", -2.0)
-	elif anim_player != null and anim_player.has_animation("death"):
-		anim_player.play("death")
 	else:
-		# Collapse neatly onto ground
-		var tw := create_tween()
-		tw.tween_property(self, "rotation_degrees:x", -84.0, 0.35)
+		AudioHub.play_sfx("sounds_zombie_death", -4.0, randf_range(0.9, 1.1))
+		if anim_player != null and anim_player.has_animation("death"):
+			anim_player.play("death")
+		else:
+			var tw := create_tween()
+			tw.tween_property(self, "rotation_degrees:x", -84.0, 0.35)
 
 	# Direct corpse looting (NO fake chests!) + authentic Hard Mode specialist drops
 	_corpse_loot = ConfigDB.roll_loot(str(def.get("loot_table", "zombie_common")))
@@ -364,8 +475,10 @@ func _on_died(_killer: Node) -> void:
 			_corpse_loot.append({"item_id": "coupon_red", "count": 10, "durability": 0})
 			_corpse_loot.append({"item_id": "bunker_notebook", "count": 3, "durability": 0})
 			_corpse_loot.append({"item_id": "floppy_disk", "count": 1, "durability": 0})
-		elif randf() < 0.65:
-			_corpse_loot.append({"item_id": "dog_tag" if randf() < 0.65 else "bunker_notebook", "count": 1, "durability": 0})
+		elif randf() < 0.75:
+			var roll := randf()
+			var drop_id := "bunker_chevron" if roll < 0.45 else ("dog_tag" if roll < 0.80 else "bunker_notebook")
+			_corpse_loot.append({"item_id": drop_id, "count": 1, "durability": 0})
 	if not _corpse_loot.is_empty():
 		_corpse_interact = InteractableComp.new()
 		_corpse_interact.interact_id = "corpse_" + enemy_uid

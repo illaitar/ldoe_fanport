@@ -64,6 +64,25 @@ func find_first(item_id: String) -> int:
 	return -1
 
 
+func can_add_item(item_id: String, amount: int = 1) -> bool:
+	if amount <= 0 or item_id.is_empty():
+		return true
+	var def := ConfigDB.get_item(item_id)
+	if def.is_empty():
+		return false
+	var max_stack := maxi(1, int(def.get("max_stack", 20)))
+	_ensure_size(_capacity)
+	var room_total := 0
+	for i in range(_capacity):
+		if is_slot_empty(_slots[i]):
+			room_total += max_stack
+		elif max_stack > 1 and str(_slots[i].get("item_id", "")) == item_id:
+			room_total += maxi(0, max_stack - int(_slots[i].get("count", 0)))
+		if room_total >= amount:
+			return true
+	return false
+
+
 func add_item(item_id: String, amount: int = 1, durability: int = -1) -> int:
 	if amount <= 0 or item_id.is_empty():
 		return 0

@@ -41,15 +41,16 @@ func _run_all() -> void:
 	_check(ak_sfx != null and conv_sfx != null and open_sfx != null, "APK MP3 audio streams load cleanly")
 
 	# ConfigDB 100% item icon resolution
-	_check(ConfigDB.items.size() >= 74, "ConfigDB items >= 74 (%d)" % ConfigDB.items.size())
-	_check(ConfigDB.recipes.size() >= 30, "ConfigDB recipes >= 30 (%d)" % ConfigDB.recipes.size())
-	_check(ConfigDB.enemies.size() >= 8, "ConfigDB enemies >= 8 (%d)" % ConfigDB.enemies.size())
+	_check(ConfigDB.items.size() >= 95, "ConfigDB items >= 95 (%d)" % ConfigDB.items.size())
+	_check(ConfigDB.recipes.size() >= 38, "ConfigDB recipes >= 38 (%d)" % ConfigDB.recipes.size())
+	_check(ConfigDB.enemies.size() >= 9, "ConfigDB enemies >= 9 (%d)" % ConfigDB.enemies.size())
 	var broken_icons := 0
 	for iid in ConfigDB.items.keys():
 		var sk := str((ConfigDB.items[iid] as Dictionary).get("icon_sprite", ""))
 		if sk.is_empty() or (AssetRegistry.get_sprite(sk).is_empty() and AssetRegistry.get_texture(sk) == null):
 			broken_icons += 1
-	_check(broken_icons == 0, "All 75 items resolve to real APK ASTC sprites (broken=%d)" % broken_icons)
+	_check(broken_icons == 0, "All %d items resolve to real APK ASTC sprites (broken=%d)" % [ConfigDB.items.size(), broken_icons])
+	_check(str(ConfigDB.get_item("shotgun").get("slot", "")) == "weapon", "Shotgun defines explicit weapon slot")
 
 	# 2. Layer 1-2: Rigs, Animations & ECS
 	var surv := RigBuilder.build_rig("survivor", false)
@@ -108,11 +109,13 @@ func _run_all() -> void:
 	WorldState.create_bunker_starter_inventory(zm.player.inventory, zm.player.equipment)
 	await get_tree().process_frame
 
-	# Check Surface Floor 0 + Elevator 5-part anim
+	# Check Surface Floor 0 + Elevator 5-part anim + Walkable path from Spawn OUTSIDE gates -> Keypad INSIDE!
 	zm.load_location("bunker_alfa", 0)
 	await get_tree().physics_frame
 	_check(zm.current_bunker != null and zm.current_bunker.elevators != null, "Bunker Surface Floor 0 built")
-	_check(zm.player.global_position.z > 8.5, "Surface spawns player OUTSIDE bunker (z=%.1f)" % zm.player.global_position.z)
+	_check(zm.player.global_position.z < -12.0, "Surface spawns player OUTSIDE bunker KPP gates (z=%.1f)" % zm.player.global_position.z)
+	var surf_path := zm.nav_grid.find_path(zm.player.global_position, Vector3(-3.5, 0.0, 3.0))
+	_check(not surf_path.is_empty(), "Surface player can walk from KPP spawn into Bunker Keypad hall (%d waypoints)" % surf_path.size())
 
 	# Check Underground Floors 1..4: 100% openable door Jolt & NavGrid passability + sealed door refusal!
 	var total_openable := 0
@@ -184,20 +187,151 @@ func _run_all() -> void:
 			if (ic_n as InteractableComp).interact_id == "lobby_specialist_npc": has_specialist = true
 	_check(has_shower and has_specialist, "Bunker Lobby Shower & Specialist NPC mounted")
 
-	# Check AK-47 attack_speed from cooldown + StatusComp smell/shower + Blind One feeding interrupt
+	# Check AK-47 attack_speed + IL2CPP smell >= 100 + Bunker Shower water_bottle -> empty_bottle + Blind One
 	var ak_spd := EquipmentComp.get_weapon_attack_speed(ConfigDB.get_item("ak47"))
 	_check(absf(ak_spd - 8.0) < 0.05, "AK-47 real attack speed == 8.0/s (got %.2f)" % ak_spd)
+	zm.player.status.wash_clean()
 	zm.player.status.add_smell(70.0)
-	_check(zm.player.status.is_stinky(), "StatusComp marks player stinky at >= 60 smell")
+	_check(not zm.player.status.is_stinky(), "IL2CPP CleanlinessStatusChecker: 70 smell is NOT stinky yet")
+	zm.player.status.add_smell(35.0)
+	_check(zm.player.status.is_stinky(), "IL2CPP CleanlinessStatusChecker: >= 100 smell marks player stinky")
 	zm.player.status.wash_clean()
 	_check(not zm.player.status.is_stinky(), "Bunker Shower wash_clean resets smell to 0")
 
+	# Backpack non-empty unequip guard & slot compatibility + 3-tier WeaponBroken auto-swap + All-Armor durability
+	var eq_test := zm.player.equipment
+	var inv_test := zm.player.inventory
+	inv_test.deserialize([])
+	eq_test.set_slot("backpack", {"item_id": "military_backpack", "count": 1, "durability": 0})
+	inv_test.set_capacity(InventoryComp.BASE_POCKET_SLOTS + eq_test.get_bonus_slots())
+	inv_test.set_slot(12, {"item_id": "wood_log", "count": 5, "durability": 0})
+	_check(not eq_test.unequip_to_inventory(inv_test, "backpack"), "Backpack guard blocks unequipping while slots >= 10 hold items")
+	inv_test.set_slot(12, {})
+	_check(eq_test.unequip_to_inventory(inv_test, "backpack") and inv_test.get_capacity() == 10, "Backpack unequips cleanly once empty and shrinks capacity to 10")
+	_check(not EquipmentComp.can_equip_in_slot("wood_log", "head") and EquipmentComp.can_equip_in_slot("gas_mask", "head"), "Equipment slot compatibility strictly enforced (rejects wood_log in head, accepts gas_mask)")
+
+	# Exact IL2CPP TryToSwitchWeapon 3-tier priority (quick_1 -> quick_2 -> inventory)
+	eq_test.set_slot("weapon", {"item_id": "crowbar", "count": 1, "durability": 1})
+	eq_test.set_slot("quick_1", {"item_id": "machete", "count": 1, "durability": 80})
+	eq_test.set_slot("quick_2", {"item_id": "glock", "count": 1, "durability": 80})
+	inv_test.add_item("ak47", 1)
+	_check(eq_test.consume_weapon_durability(1, inv_test) and str(eq_test.get_slot("weapon").get("item_id", "")) == "machete", "IL2CPP TryToSwitchWeapon Priority 1: swaps from quick_1")
+	eq_test.set_slot("weapon", {"item_id": "crowbar", "count": 1, "durability": 1})
+	_check(eq_test.consume_weapon_durability(1, inv_test) and str(eq_test.get_slot("weapon").get("item_id", "")) == "glock", "IL2CPP TryToSwitchWeapon Priority 2: swaps from quick_2")
+	eq_test.set_slot("weapon", {"item_id": "crowbar", "count": 1, "durability": 1})
+	_check(eq_test.consume_weapon_durability(1, inv_test) and str(eq_test.get_slot("weapon").get("item_id", "")) == "ak47", "IL2CPP TryToSwitchWeapon Priority 3: swaps from inventory")
+
+	# Exact IL2CPP ChangeArmorDurability (RVA 0x5E436F4): ALL 4 armor slots degrade simultaneously!
+	eq_test.set_slot("head", {"item_id": "tactical_hat", "count": 1, "durability": 100})
+	eq_test.set_slot("torso", {"item_id": "tactical_jacket", "count": 1, "durability": 100})
+	eq_test.set_slot("legs", {"item_id": "tactical_pants", "count": 1, "durability": 100})
+	eq_test.set_slot("feet", {"item_id": "tactical_boots", "count": 1, "durability": 100})
+	eq_test.damage_all_armor(3)
+	_check(int(eq_test.get_slot("head")["durability"]) == 97 and int(eq_test.get_slot("torso")["durability"]) == 97 and int(eq_test.get_slot("legs")["durability"]) == 97 and int(eq_test.get_slot("feet")["durability"]) == 97, "IL2CPP ChangeArmorDurability degrades ALL 4 worn armor pieces simultaneously")
+
+	# Exact IL2CPP TagToolFinder: never replaces equipped weapon & uses stone hatchet before iron_hatchet!
+	inv_test.deserialize([])
+	eq_test.set_slot("weapon", {"item_id": "ak47", "count": 1, "durability": 100})
+	inv_test.add_item("iron_hatchet", 1)
+	inv_test.add_item("hatchet", 1)
+	var tool_found := eq_test.find_tool("hatchet", inv_test, 1)
+	_check(str(tool_found.get("item_id", "")) == "hatchet" and eq_test.consume_tool_durability("hatchet", inv_test, 1) and str(eq_test.get_slot("weapon").get("item_id", "")) == "ak47", "IL2CPP TagToolFinder uses basic hatchet first without replacing equipped AK-47")
+
+	# Gas Mask immunity & durability wear + Floor 4 exact 3 frost room bounds
+	eq_test.set_slot("head", {"item_id": "gas_mask", "count": 1, "durability": 50})
+	_check(eq_test.has_gas_mask() and not eq_test.damage_gas_mask(1) and int(eq_test.get_slot("head")["durability"]) == 49, "Gas Mask detected and degrades cleanly on gas tick")
+	_check(BunkerZone.is_pos_in_frost_room(Vector3(-20.0, 0.0, 51.0)) and not BunkerZone.is_pos_in_frost_room(Vector3(0.0, 0.0, 0.0)), "Floor 4 freezing localized strictly to 3 APK frost rooms")
+
+	# Blueprint unlocking & consume-before-add full-inventory craft
+	WorldState.blueprint_points = 10
+	WorldState.player_level = 18
+	WorldState.unlocked_recipes.erase("machete")
+	var mach_r := ConfigDB.get_recipe("machete")
+	_check((not CraftingSystem.is_unlocked(mach_r)) and WorldState.unlock_recipe(mach_r) and CraftingSystem.is_unlocked(mach_r), "Blueprint unlock system gates and unlocks Machete with BP points")
+	inv_test.deserialize([])
+	inv_test.set_capacity(10)
+	for fi in range(8):
+		inv_test.set_slot(fi, {"item_id": "rope", "count": 20, "durability": 0})
+	inv_test.set_slot(8, {"item_id": "wood_log", "count": 3, "durability": 0})
+	inv_test.set_slot(9, {"item_id": "stone", "count": 3, "durability": 0})
+	_check(CraftingSystem.craft_recipe(ConfigDB.get_recipe("hatchet"), inv_test, 1) == 1 and inv_test.count_item("hatchet") == 1, "IL2CPP RecipeDescription.Make crafts cleanly into freed slot when inventory is full")
+
+	# QuickSlot last water_bottle returns empty_bottle even when inventory is full!
+	inv_test.deserialize([])
+	inv_test.set_capacity(10)
+	for bi in range(10):
+		inv_test.set_slot(bi, {"item_id": "rope", "count": 20, "durability": 0})
+	eq_test.set_slot("quick_1", {"item_id": "water_bottle", "count": 1, "durability": 0})
+	inv_test.set_slot(0, {}) # 1 free pocket slot to receive empty_bottle
+	zm.player.use_quick_slot("quick_1")
+	_check(InventoryComp.is_slot_empty(eq_test.get_slot("quick_1")) and inv_test.count_item("empty_bottle") == 1, "QuickSlot water_bottle consumes stack and returns empty_bottle cleanly")
+
+	# Daily deterministic Bunker Code & 48h timer + Hard Mode preserving remaining timer
+	var code_day := WorldState.compute_daily_bunker_code(1766500000)
+	_check(code_day.length() == 5 and code_day == WorldState.compute_daily_bunker_code(1766500100), "IL2CPP CodeLocation deterministic daily 5-digit Bunker code exact")
+	WorldState.bunker_unlocked = false
+	WorldState.bunker_reset_unix = 0
+	WorldState.unlock_bunker_cycle()
+	var t_unlock := WorldState.bunker_reset_unix
+	WorldState.activate_bunker_hard_mode()
+	_check(WorldState.bunker_unlocked and WorldState.bunker_hard_mode and WorldState.bunker_reset_unix == t_unlock, "Bunker 48h timer starts on code unlock and Hard Mode preserves remaining timer")
+
+	# Verify underground enemy spawns on Floors 2, 3 (with Blind One in Hard Mode!) and 4 (with Heavy Turrets!)
+	zm.load_location("bunker_alfa", 2)
+	await get_tree().physics_frame
+	var f2_enemies := get_tree().get_nodes_in_group("enemies").size()
+	_check(f2_enemies >= 12, "Bunker Floor 2 spawns authentic underground enemies (%d)" % f2_enemies)
+	zm.load_location("bunker_alfa", 3)
+	await get_tree().physics_frame
+	var f3_enemies := get_tree().get_nodes_in_group("enemies")
+	var has_blind := false
+	for en in f3_enemies:
+		if en is EnemyController and (en as EnemyController).enemy_id == "blind_one":
+			has_blind = true
+	_check(f3_enemies.size() >= 14 and has_blind, "Bunker Floor 3 Hard Mode spawns enemies (%d) + Blind One boss" % f3_enemies.size())
+	zm.load_location("bunker_alfa", 4)
+	await get_tree().physics_frame
+	var f4_heavy := 0
+	for en in get_tree().get_nodes_in_group("enemies"):
+		if en is EnemyController and (en as EnemyController).enemy_id == "bunker_heavy_turret":
+			f4_heavy += 1
+	_check(f4_heavy >= 2, "Bunker Floor 4 spawns >= 2 Heavy Turrets (%d)" % f4_heavy)
+
+	# Dodgeable Toxic Spitter directional cone & Blind One no-sneak-crit + feeding interrupt
 	var bo_ctrl := EnemyController.new()
 	bo_ctrl.setup("blind_one", "test_bo", 3, zm.player, zm.nav_grid, zm.vfx_pool, true)
-	_check(bo_ctrl.health.max_hp == 1500, "Blind One Hard Mode max_hp loaded from enemies.json == 1500 (got %d)" % bo_ctrl.health.max_hp)
+	_check(bo_ctrl.health.max_hp == 1500 and not bo_ctrl.is_unaware(), "Blind One Hard Mode max_hp == 1500 and immune to sneak ambush")
 	bo_ctrl.ai_state = EnemyController.AiState.FEEDING
 	_check(bo_ctrl.interrupt_boss_feeding() and bo_ctrl.ai_state == EnemyController.AiState.STUNNED, "Blind One feeding interrupted cleanly by alarm -> STUNNED")
 	bo_ctrl.queue_free()
+	var sp_ctrl := EnemyController.new()
+	add_child(sp_ctrl)
+	sp_ctrl.setup("toxic_spitter", "test_sp", -1, zm.player, zm.nav_grid, zm.vfx_pool, false)
+	sp_ctrl.global_position = Vector3(0.0, 0.0, 0.0)
+	sp_ctrl._special_dir = Vector3(0.0, 0.0, 1.0)
+	zm.player.global_position = Vector3(3.5, 0.0, 3.0) # Sidestepped 49 deg out of 28-deg acid cone!
+	var hp_pre_spit := zm.player.health.hp
+	sp_ctrl._finish_special()
+	_check(zm.player.health.hp == hp_pre_spit, "Toxic Spitter directional acid cone dodged cleanly by sidestepping")
+	sp_ctrl.queue_free()
+
+	# Death & Player Corpse Recovery (persistent zone) vs Full-Drop (resettable resource zone)!
+	WorldState.player_corpses.clear()
+	WorldState.create_bunker_starter_inventory(zm.player.inventory, zm.player.equipment)
+	var corpse_saved := WorldState.record_player_death("bunker_alfa", 1, Vector3(2.0, 0.0, 2.0), zm.player.inventory, zm.player.equipment)
+	_check(corpse_saved and not WorldState.get_corpse_at("bunker_alfa", 1).is_empty() and zm.player.inventory.get_capacity() == 10, "Death in Bunker Alfa saves recoverable Player Corpse and clears carried gear")
+	zm.load_location("bunker_alfa", 1)
+	await get_tree().physics_frame
+	var spawned_corpse := false
+	for ic_c in get_tree().get_nodes_in_group("interactables"):
+		if ic_c is InteractableComp and (ic_c as InteractableComp).interact_id == "player_corpse_bunker_alfa_1":
+			spawned_corpse = true
+	_check(spawned_corpse, "Re-entering Bunker Lobby spawns lootable Player Corpse with dropped gear")
+	zm.player.inventory.add_item("wood_log", 5)
+	var full_drop_corpse := WorldState.record_player_death("pine_grove", 0, Vector3.ZERO, zm.player.inventory, zm.player.equipment)
+	_check((not full_drop_corpse) and WorldState.get_corpse_at("pine_grove", 0).is_empty() and zm.player.inventory.count_item("wood_log") == 0, "Death in resettable Pine Grove performs full drop without corpse")
+	WorldState.create_bunker_starter_inventory(zm.player.inventory, zm.player.equipment)
+
 	var fb_ctrl := EnemyController.new()
 	fb_ctrl.setup("fast_biter", "test_fb", 2, zm.player, zm.nav_grid, zm.vfx_pool, false)
 	_check(fb_ctrl.health.max_hp == 80, "Fast Biter normal max_hp == 80 (got %d)" % fb_ctrl.health.max_hp)
@@ -215,9 +349,48 @@ func _run_all() -> void:
 		and zm.current_home.build_sys.place_piece(bpos, "upgrade", zm.player.inventory) \
 		and zm.current_home.build_sys.place_piece(bpos, "demolish", zm.player.inventory)
 	_check(built_ok, "Home Base Build Mode (floor/window/upgrade/demolish) works cleanly")
+	# Lv.4 Steel upgrade & 24h Horde attack protection
+	zm.player.inventory.deserialize([])
+	zm.player.inventory.add_item("wood_log", 20)
+	zm.player.inventory.add_item("pine_plank", 10)
+	zm.player.inventory.add_item("stone", 10)
+	zm.player.inventory.add_item("steel_plate", 10)
+	var steel_pos := Vector3(7.0, 0.0, 5.0)
+	var lv4_ok := zm.current_home.build_sys.place_piece(steel_pos, "floor", zm.player.inventory) \
+		and zm.current_home.build_sys.place_piece(steel_pos, "wall", zm.player.inventory) \
+		and zm.current_home.build_sys.place_piece(steel_pos, "upgrade", zm.player.inventory) \
+		and zm.current_home.build_sys.place_piece(steel_pos, "upgrade", zm.player.inventory) \
+		and zm.current_home.build_sys.place_piece(steel_pos, "upgrade", zm.player.inventory)
+	_check(lv4_ok, "Home Base upgrades cleanly all the way to Lv.4 Steel (Floor_04/Wall_04)")
+	var horde_brk := WorldState.trigger_horde_attack()
+	_check(horde_brk >= 0, "IL2CPP HordeDestroyBase 24h Horde attack sweeps base cleanly (broken=%d)" % horde_brk)
+
+	# Fuel Workbench pause when empty -> burns fuel -> produces output!
+	WorldState.home_workbenches["campfire"] = {"out_id": "steak", "out_per": 1, "dur": 2.0, "queued": 1, "ready": 0, "progress": 0.0, "needs_fuel": true, "fuel_sec": 0.0}
+	WorldState._tick_workbenches(3.0)
+	var paused_no_fuel := int((WorldState.home_workbenches["campfire"] as Dictionary).get("ready", 0)) == 0
+	(WorldState.home_workbenches["campfire"] as Dictionary)["fuel_sec"] = 20.0
+	WorldState._tick_workbenches(2.5)
+	_check(paused_no_fuel and int((WorldState.home_workbenches["campfire"] as Dictionary).get("ready", 0)) == 1, "FuelWorkbench pauses without fuel and produces Steak when fueled")
+
 	WorldState.home_workbenches["wood_workbench"] = {"out_id": "pine_plank", "out_per": 1, "dur": 2.0, "queued": 1, "ready": 0, "progress": 0.0}
 	WorldState._process(2.5)
 	_check(int((WorldState.home_workbenches["wood_workbench"] as Dictionary).get("ready", 0)) == 1, "Timed Home Base workbench queue produces output cleanly")
+
+	# Chopper assembly, refuel & partial-fuel Ride+Walk split!
+	WorldState.chopper_built = false
+	WorldState.chopper_parts = {"chopper_wheel": 2, "chopper_fork": 1, "chopper_gastank": 0, "engine_parts": 10}
+	zm.player.inventory.add_item("chopper_gastank", 1)
+	zm.player.inventory.add_item("gasoline", 2)
+	_check(WorldState.add_chopper_part("chopper_gastank", zm.player.inventory) and WorldState.chopper_built, "Chopper assembly finishes cleanly when final Gas Tank installed")
+	WorldState.chopper_fuel = 5.0
+	_check(WorldState.refuel_chopper(zm.player.inventory) and WorldState.chopper_fuel == 30.0, "Chopper refuel adds +25 fuel cleanly")
+
+	# All 4 new playable locations load cleanly (Motel, Gas Station, Police Station + Wave Arena, Floppy Forest)!
+	for extra_loc in ["motel", "gas_station", "police_station", "floppy_forest"]:
+		zm.load_location(extra_loc, 0)
+		await get_tree().physics_frame
+		_check(zm.active_zone != null and get_tree().get_nodes_in_group("enemies").size() >= 4, "Playable zone '%s' built with enemies & loot" % extra_loc)
 
 	# Check HardModeTerminalDialog button overlay wiring
 	var tv := TerminalDialogView.new()
@@ -267,6 +440,13 @@ func _run_all() -> void:
 	_check(boosted and WorldState.travel_mode == "run" and WorldState.energy < e_before and WorldState.current_location_id == "global_map", "Global Map Boost converts Walk -> Run and deducts energy cleanly")
 	WorldState._process(10.0)
 	_check((not WorldState.travel_active) and WorldState.last_playable_location_id == "pine_grove" and WorldState.current_location_id == "global_map", "Global Map arrival updates last_playable_location_id while remaining on Global Map")
+
+	WorldState.chopper_built = true
+	WorldState.chopper_fuel = 4.0 # Partial fuel ride+walk split test!
+	WorldState.last_playable_location_id = "home_base"
+	var ride_ok := WorldState.start_travel("bunker_alfa", false, 20.0, true)
+	_check(ride_ok and WorldState.travel_mode == "ride" and WorldState.chopper_fuel == 0.0, "IL2CPP GlobalMapMovement::Ride partial-fuel ride+walk split works")
+	WorldState.cancel_travel()
 
 	# Verify new APK views instantiate cleanly with wired controls
 	var gv := GlobalMapView.new()

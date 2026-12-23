@@ -20,6 +20,7 @@ var _count_lbl: Label = null
 var _cat_filter: String = "all"
 var _cat_btns: Dictionary = {}
 var _slider_count_lbl: Label = null
+var _bp_pts_lbl: Label = null
 
 
 func _ready() -> void:
@@ -72,6 +73,18 @@ func _wire_apk() -> void:
 
 	_title_lbl = _find_node(_apk_root, "Title") as Label
 	_desc_lbl = _find_node(_apk_root, "LabelDescription") as Label
+	# Show live Blueprint Points badge top-center of Craft dialog (matching LDoE PointsCounter)
+	_bp_pts_lbl = Label.new()
+	_bp_pts_lbl.text = "Очки чертежей: 15"
+	_bp_pts_lbl.anchor_left = 0.04; _bp_pts_lbl.anchor_right = 0.54
+	_bp_pts_lbl.anchor_top = 0.0; _bp_pts_lbl.anchor_bottom = 0.0
+	_bp_pts_lbl.offset_top = 26; _bp_pts_lbl.offset_bottom = 52
+	_bp_pts_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_bp_pts_lbl.add_theme_font_size_override("font_size", 17)
+	_bp_pts_lbl.add_theme_color_override("font_color", Color(0.45, 0.94, 0.86))
+	if UiSpriteHelper.font_bold() != null:
+		_bp_pts_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	_apk_root.add_child(_bp_pts_lbl)
 	var bp := _find_node(_apk_root, "BluePrint")
 	if bp != null:
 		# Hide APK placeholder BluePrint/Icon so default hammer badge never peeks behind our item icon!
@@ -195,7 +208,7 @@ func _wire_apk() -> void:
 	var bp_plus := UnityUiBuilder.get_button(_find_node(_apk_root, "ButtonPlus"))
 	if bp_plus != null:
 		bp_plus.pressed.connect(func() -> void:
-			_craft_count = mini(10, _craft_count + 1)
+			_craft_count = mini(20, _craft_count + 1) # Exact MaxCraftCountAtOnce = 20 (RVA 0x5217C90)
 			_refresh_selected()
 		)
 	var bp_minus := UnityUiBuilder.get_button(_find_node(_apk_root, "ButtonMinus"))
@@ -236,24 +249,40 @@ func _rebuild_recipe_grid() -> void:
 			Color(0.28, 0.88, 0.80, 1.0) if active else Color(0.32, 0.42, 0.40, 0.9), 2 if active else 1, 4))
 	for ch in _recipe_grid.get_children():
 		ch.queue_free()
+	if _bp_pts_lbl != null:
+		_bp_pts_lbl.text = "Ур. %d  |  Очки чертежей: %d" % [WorldState.player_level, WorldState.blueprint_points]
 	var sel_id := str(_selected_recipe.get("id", ""))
 	for r in ConfigDB.recipes:
 		var out_id := str(r.get("output_item_id", r.get("id", "")))
 		var def := ConfigDB.get_item(out_id)
 		if not _matches_filter(out_id, def):
 			continue
+		var unlocked := CraftingSystem.is_unlocked(r)
 		var can := player != null and CraftingSystem.can_craft(r, player.inventory)
 		var btn := Button.new()
 		btn.custom_minimum_size = Vector2(76, 76)
 		var is_sel := (str(r.get("id", "")) == sel_id)
-		var border := Color(0.28, 0.88, 0.72) if is_sel else (Color(0.42, 0.72, 0.45) if can else Color(0.28, 0.30, 0.30))
-		btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.14, 0.16, 0.15, 0.94), border, 2 if is_sel else 1, 4))
+		var bg_c := Color(0.14, 0.16, 0.15, 0.94) if unlocked else Color(0.10, 0.12, 0.14, 0.92)
+		var border := Color(0.28, 0.88, 0.72) if is_sel else (Color(0.42, 0.72, 0.45) if can else (Color(0.76, 0.56, 0.22) if not unlocked else Color(0.28, 0.30, 0.30)))
+		btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(bg_c, border, 2 if is_sel else 1, 4))
 		var tr := TextureRect.new()
 		tr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		tr.offset_left = 6; tr.offset_top = 6; tr.offset_right = -6; tr.offset_bottom = -6
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tr.modulate = Color.WHITE if unlocked else Color(0.55, 0.60, 0.65, 0.80)
 		UiSpriteHelper.apply_item_icon(tr, out_id)
 		btn.add_child(tr)
+		if not unlocked:
+			var lock_lbl := Label.new()
+			lock_lbl.text = "Ур.%d" % int(r.get("required_level", 1))
+			lock_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			lock_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			lock_lbl.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+			lock_lbl.offset_right = -4; lock_lbl.offset_top = 2
+			lock_lbl.add_theme_font_size_override("font_size", 11)
+			lock_lbl.add_theme_color_override("font_color", Color(0.96, 0.78, 0.32) if WorldState.player_level >= int(r.get("required_level", 1)) else Color(0.95, 0.35, 0.30))
+			lock_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			btn.add_child(lock_lbl)
 		var rec_copy := r
 		btn.pressed.connect(func() -> void:
 			_selected_recipe = rec_copy
@@ -304,20 +333,41 @@ func _refresh_selected() -> void:
 		else:
 			host.visible = false
 
-	var ok := player != null and CraftingSystem.can_craft(_selected_recipe, player.inventory)
+	var unlocked := CraftingSystem.is_unlocked(_selected_recipe)
+	var ok := false
+	if unlocked:
+		ok = player != null and CraftingSystem.can_craft(_selected_recipe, player.inventory)
+	else:
+		ok = CraftingSystem.can_unlock(_selected_recipe)
 	if _craft_btn != null:
 		_craft_btn.disabled = not ok
 	if _slider_count_lbl != null:
-		_slider_count_lbl.text = "Количество: %d" % _craft_count
+		if unlocked:
+			_slider_count_lbl.text = "Количество: %d" % _craft_count
+		else:
+			var req_l := int(_selected_recipe.get("required_level", 1))
+			var cost_bp := int(_selected_recipe.get("bp_cost", 1))
+			_slider_count_lbl.text = "Нужен Ур. %d  |  Стоимость: %d очк." % [req_l, cost_bp]
 	if _count_lbl != null:
-		_count_lbl.text = "СОЗДАТЬ (x%d)" % _craft_count if _craft_count > 1 else "СОЗДАТЬ"
+		if unlocked:
+			_count_lbl.text = "СОЗДАТЬ (x%d)" % _craft_count if _craft_count > 1 else "СОЗДАТЬ"
+		else:
+			var req_l2 := int(_selected_recipe.get("required_level", 1))
+			if WorldState.player_level < req_l2:
+				_count_lbl.text = "НУЖЕН УР. %d" % req_l2
+			else:
+				_count_lbl.text = "ИЗУЧИТЬ (%d ОЧК.)" % int(_selected_recipe.get("bp_cost", 1))
 
 
 func _on_craft_pressed() -> void:
-	if player != null and not _selected_recipe.is_empty():
+	if player == null or _selected_recipe.is_empty():
+		return
+	if not CraftingSystem.is_unlocked(_selected_recipe):
+		WorldState.unlock_recipe(_selected_recipe)
+	else:
 		CraftingSystem.craft_recipe(_selected_recipe, player.inventory, _craft_count)
-		_rebuild_recipe_grid()
-		_refresh_selected()
+	_rebuild_recipe_grid()
+	_refresh_selected()
 
 
 func _matches_filter(out_id: String, def: Dictionary) -> bool:

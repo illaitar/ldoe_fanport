@@ -52,8 +52,8 @@ func _run_audit() -> void:
 	await _snap("audit_02_keypad.png")
 	term_v.close_dialog()
 
-	# 3. Surface Elevator Risen (t = 7.267s)
-	zm.player.global_position = Vector3(1.0, 0.0, 10.5)
+	# 3. Surface Elevator Risen (t = 7.267s) inside Bunker Alfa surface hall!
+	zm.player.global_position = Vector3(-1.5, 0.0, 1.2)
 	zm.iso_cam.snap_to_target()
 	zm.current_bunker.elevators.apply_surface_pose(7.267)
 	WorldState.bunker_unlocked = true
@@ -77,16 +77,19 @@ func _run_audit() -> void:
 	await _snap("audit_06_lift.png")
 	lift_v.close_dialog()
 
-	# 7. Bunker Floor 2 + Open Door + Live AK-47 Gunshot VFX + FPS Benchmark
+	# 7. Bunker Floor 2 + Real Underground Zombie + Live AK-47 Gunshot Smoke VFX + FPS Benchmark!
 	zm.load_location("bunker_alfa", 2)
 	await _wait_frames(12)
+	# Move into open Floor 2 corridor facing real spawned zombie so muzzle flash + soft smoke puff are center-screen!
+	zm.player.global_position = Vector3(0.0, 0.0, 6.2)
+	zm.player.rotation.y = 0.0
+	zm.iso_cam.snap_to_target()
 	if zm.current_bunker.fog != null:
-		zm.current_bunker.fog.reveal_near(zm.player.global_position, 14.0)
-	# Fire live AK-47 burst along the open hallway (+Z/+X) to capture 6-layer gunshot VFX!
+		zm.current_bunker.fog.reveal_near(zm.player.global_position, 14.0, zm.nav_grid)
 	var fwd := Vector3(0.0, 0.0, 1.0)
 	var muzzle := zm.player.global_position + Vector3(0.0, 1.25, 0.0) + fwd * 0.55
-	zm.vfx_pool.spawn_gunshot(muzzle, muzzle + fwd * 4.5, false)
-	await _wait_frames(2)
+	zm.vfx_pool.spawn_gunshot(muzzle, Vector3(0.0, 1.0, 9.0), true)
+	await _wait_frames(3)
 	await _snap("audit_07_floor2_combat.png")
 
 	# Uncapped-like FPS measurement in Bunker Floor 2 (60 frames)
@@ -115,7 +118,11 @@ func _run_audit() -> void:
 
 	var map_v: GlobalMapView = main.get("map_view") as GlobalMapView
 	if map_v != null:
-		map_v.open_location_dialog("pine_grove")
+		WorldState.chopper_built = true
+		WorldState.chopper_fuel = 140.0
+		WorldState.floppy_unlocked = true
+		map_v.bind_map(zm.global_map)
+		map_v.open_location_dialog("police_station")
 		await _wait_frames(8)
 		await _snap("audit_10b_goto_dialog.png")
 		map_v.open_location_dialog(WorldState.last_playable_location_id)
@@ -219,8 +226,8 @@ func _run_audit() -> void:
 		if zm.current_home != null and zm.current_home.build_sys != null:
 			zm.current_home.build_sys.set_build_mode(false)
 
-		# 16. Split-Screen Workbench (Stoлярный станок)
-		util_v.open_workbench("wood_workbench", zm.player.inventory)
+		# 16. Split-Screen Fuel Workbench (Костёр с топливом)
+		util_v.open_workbench("campfire", zm.player.inventory)
 		await _wait_frames(8)
 		await _snap("audit_16_workbench.png")
 		util_v.close_utility()
@@ -229,6 +236,20 @@ func _run_audit() -> void:
 		util_v.open_trader(zm.player.inventory)
 		await _wait_frames(8)
 		await _snap("audit_17_trader.png")
+		util_v.close_utility()
+
+		# 18. Motel & 19. Police Station + 20. Chopper Assembly Dialog
+		zm.load_location("motel", 0)
+		await _wait_frames(10)
+		await _snap("audit_18_motel.png")
+
+		zm.load_location("police_station", 0)
+		await _wait_frames(10)
+		await _snap("audit_19_police_station.png")
+
+		util_v.open_chopper(zm.player.inventory)
+		await _wait_frames(8)
+		await _snap("audit_20_chopper.png")
 		util_v.close_utility()
 
 	print("=== LIVE METAL AUDIT COMPLETE ===")

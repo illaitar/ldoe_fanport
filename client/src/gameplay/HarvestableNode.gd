@@ -76,20 +76,24 @@ func setup(kind: String, vfx: VfxPool) -> void:
 	)
 
 
-func apply_hit(player: PlayerController) -> void:
+func apply_hit(player: PlayerController) -> bool:
 	if depleted:
-		return
+		return false
+	# Exact ResourceObjectModel.CheckUse (RVA 0x5C3E550): check inventory space BEFORE damaging node!
+	if not player.inventory.can_add_item(yield_item, yield_per_hit):
+		EventBus.toast_requested.emit("Инвентарь полон!")
+		return false
+	if not required_tool.is_empty():
+		if not player.equipment.consume_tool_durability(required_tool, player.inventory, 1):
+			var label := "топор" if required_tool == "hatchet" else "кирка"
+			EventBus.toast_requested.emit("Нужен %s!" % label)
+			return false
 	hits_left -= 1
 	var added := player.inventory.add_item(yield_item, yield_per_hit)
 	if added > 0:
 		var def := ConfigDB.get_item(yield_item)
 		EventBus.floating_delta_requested.emit("+%d %s" % [added, str(def.get("name", yield_item))], false)
 		WorldState.add_xp(10)
-	else:
-		EventBus.toast_requested.emit("Инвентарь полон!")
-
-	if not required_tool.is_empty():
-		player.equipment.consume_weapon_durability(1)
 	if _vfx != null:
 		var col := Color(0.55, 0.38, 0.22) if resource_kind == "tree" else Color(0.65, 0.65, 0.62)
 		_vfx.spawn_debris(global_position, col)
@@ -110,3 +114,4 @@ func apply_hit(player: PlayerController) -> void:
 		else:
 			_visual_full.visible = false
 			collision_layer = 0
+	return true

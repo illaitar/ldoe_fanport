@@ -112,8 +112,9 @@ func _on_equipment_changed() -> void:
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
 		return
-	var is_cold_zone := (WorldState.current_location_id == "bunker_alfa" and WorldState.bunker_floor == 4 and not WorldState.bunker_warm_gen_fixed)
-	status.tick(delta, health, is_cold_zone, equipment.get_cold_resist() >= 0.45)
+	var is_cold_zone := (WorldState.current_location_id == "bunker_alfa" and WorldState.bunker_floor == 4 and not WorldState.bunker_warm_gen_fixed and BunkerZone.is_pos_in_frost_room(global_position))
+	var needs_running := (WorldState.current_location_id != "global_map")
+	status.tick(delta, health, is_cold_zone, equipment.get_cold_resist(), needs_running)
 	_attack_cd = maxf(0.0, _attack_cd - delta)
 	_attack_anim_timer = maxf(0.0, _attack_anim_timer - delta)
 	if _burst_reset_t > 0.0:
@@ -162,6 +163,9 @@ func _move_with_input(stick: Vector2, delta: float) -> void:
 		dir = dir.normalized()
 
 	var spd := SNEAK_SPEED if is_sneaking else ((RUN_SPEED + equipment.get_move_speed_bonus()) if is_running_gait else WALK_SPEED)
+	# Exact ColdStatusChecker (RVA 0x4BDB010): freezing slows survivor movement by 35%!
+	if status != null and status.is_freezing:
+		spd *= 0.65
 	velocity = Vector3(dir.x * spd, 0.0, dir.z * spd)
 	move_and_slide()
 	global_position.y = 0.0
@@ -172,7 +176,14 @@ func _move_with_input(stick: Vector2, delta: float) -> void:
 	_footstep_timer -= delta
 	if _footstep_timer <= 0.0:
 		_footstep_timer = 0.52 if is_sneaking else (0.31 if is_running_gait else 0.44)
-		AudioHub.play_sfx("sounds_character_footsteps_run" if is_running_gait and not is_sneaking else "sounds_character_footsteps_wood1", -11.0, randf_range(0.92, 1.08))
+		var underground := (WorldState.current_location_id == "bunker_alfa" and WorldState.bunker_floor >= 1)
+		var step_sfx := ""
+		if underground:
+			var r_i := 1 + (randi() % 4)
+			step_sfx = ("sounds_character_concrete_invisible_footsteps%d" % (1 + (randi() % 2))) if is_sneaking else ("sounds_character_concrete_footsteps%d" % r_i)
+		else:
+			step_sfx = "audio_sounds_character_footsteps_stealth_bush4" if is_sneaking else ("sounds_character_footsteps5" if is_running_gait else "sounds_character_footsteps_wood1")
+		AudioHub.play_sfx(step_sfx, -12.0 if is_sneaking else -9.5, randf_range(0.92, 1.08))
 
 
 func perform_attack() -> void:
@@ -203,8 +214,9 @@ func perform_attack() -> void:
 	var hit_target: Node3D = target if (is_instance_valid(target) and global_position.distance_to(target.global_position) <= wrange + 0.45) else null
 	_burst_shots += 1
 	_burst_reset_t = 0.42
-	var res := CombatSystem.resolve_player_attack(self, hit_target, wdef, is_sneaking, equipment, vfx_pool, muzzle_pos, get_world_3d().direct_space_state, _burst_shots)
-	if is_sneaking and bool(res.get("hit", false)):
+	var res := CombatSystem.resolve_player_attack(self, hit_target, wdef, is_sneaking, equipment, vfx_pool, muzzle_pos, get_world_3d().direct_space_state, _burst_shots, inventory)
+	# Exact DropStealthBySpellCastSystem: swinging/firing immediately cancels stealth!
+	if is_sneaking:
 		set_sneaking(false)
 	_play_attack_anim(wdef)
 
@@ -290,10 +302,13 @@ func start_harvest(node: Node3D) -> void:
 		return
 	var req_tool := str(node.get("required_tool"))
 	if not req_tool.is_empty():
-		if not _ensure_tool_equipped(req_tool):
+		if not equipment.has_tool(req_tool, inventory):
 			var label := "топор" if req_tool == "hatchet" else "кирка"
 			EventBus.toast_requested.emit("Нужен %s!" % label)
 			return
+		# Temporarily show tool in hand visual WITHOUT unequipping active weapon (GatheringLocationAction RVA 0x455ACAC)!
+		if hand_mount != null:
+			RigBuilder.attach_weapon(hand_mount, req_tool)
 	_active_harvest = node
 	_harvest_timer = 0.0
 	state = State.HARVEST
@@ -322,8 +337,14 @@ func _tick_harvest(delta: float) -> void:
 	EventBus.search_progress_changed.emit(true, clampf(_harvest_timer / maxf(0.2, swing_time), 0.0, 1.0), _active_harvest.global_position)
 	if _harvest_timer >= swing_time:
 		_harvest_timer = 0.0
-		_active_harvest.call("apply_hit", self)
-		if bool(_active_harvest.get("depleted")):
+		var req_tool := str(_active_harvest.get("required_tool"))
+		if not req_tool.is_empty() and not equipment.has_tool(req_tool, inventory):
+			_cancel_timed_actions()
+			return
+		var ok := bool(_active_harvest.call("apply_hit", self))
+		if not ok or bool(_active_harvest.get("depleted")):
+			_cancel_timed_actions()
+		elif not req_tool.is_empty() and not equipment.has_tool(req_tool, inventory):
 			_cancel_timed_actions()
 
 
@@ -341,39 +362,45 @@ func _tick_search(delta: float) -> void:
 
 
 func _cancel_timed_actions() -> void:
+	var was_harvest := (_active_harvest != null)
 	if _active_harvest != null or _active_search != null:
 		EventBus.search_progress_changed.emit(false, 0.0, Vector3.ZERO)
 	_active_harvest = null
 	_active_search = null
+	if was_harvest and hand_mount != null:
+		# Restore equipped weapon visual after gathering completes (GatheringLocationAction.Completed)!
+		var wdef := equipment.get_weapon_def()
+		muzzle_marker = RigBuilder.attach_weapon(hand_mount, str(wdef.get("prefab", "")))
 	if state in [State.HARVEST, State.SEARCH]:
 		state = State.IDLE
 
 
-func _ensure_tool_equipped(tool_kind: String) -> bool:
-	var cur := equipment.get_slot("weapon")
-	var cid := str(cur.get("item_id", ""))
-	if cid == tool_kind or cid == ("iron_" + tool_kind):
-		return true
-	var idx := inventory.find_first("iron_" + tool_kind)
-	if idx < 0:
-		idx = inventory.find_first(tool_kind)
-	if idx >= 0:
-		return equipment.equip_from_inventory(inventory, idx, "weapon")
-	return false
+func _has_tool_available(tool_kind: String) -> bool:
+	return equipment.has_tool(tool_kind, inventory)
 
 
 func use_quick_slot(slot_name: String) -> void:
+	if slot_name == "quick_2" and not WorldState.extra_pocket_unlocked:
+		EventBus.toast_requested.emit("Дополнительный карман заблокирован!")
+		return
 	var s := equipment.get_slot(slot_name)
 	if InventoryComp.is_slot_empty(s):
 		return
 	var iid := str(s["item_id"])
 	var def := ConfigDB.get_item(iid)
 	var cat := str(def.get("category", def.get("type", "")))
-	if cat == "weapon" or float(def.get("damage", 0)) > 0.0:
-		# Swap weapon with quick_2 extra pocket!
-		var cur_w := equipment.get_slot("weapon")
-		equipment.set_slot("weapon", s)
-		equipment.set_slot(slot_name, cur_w)
+	# Authentic LDoE throwable grenade (M67: 200 AoE damage in 4.5m radius!)
+	var throw_dmg := int(def.get("throw_damage", 0))
+	if throw_dmg > 0:
+		_throw_grenade(def, slot_name, s)
+		return
+	# Exact UseQuickSlotLocationAction.FindEquipInventoryCell (RVA 0x570899C): supports weapons, tools AND armor!
+	var allowed := EquipmentComp.get_item_allowed_slots(iid)
+	if not allowed.is_empty() and allowed[0] in ["weapon", "head", "torso", "legs", "feet"]:
+		var dst_slot := allowed[0]
+		var cur_e := equipment.get_slot(dst_slot)
+		equipment.set_slot(dst_slot, s)
+		equipment.set_slot(slot_name, cur_e)
 		return
 	var heal_amt := int(def.get("heal_amount", def.get("heal", 0)))
 	var food_amt := float(def.get("hunger_restore", def.get("food", 0.0)))
@@ -385,15 +412,59 @@ func use_quick_slot(slot_name: String) -> void:
 		status.eat(food_amt)
 	if water_amt > 0.0:
 		status.drink(water_amt)
-	var ret_item := str(def.get("return_item", ""))
-	if not ret_item.is_empty():
-		inventory.add_item(ret_item, 1)
+	if iid == "bandage":
+		AudioHub.play_sfx("sync_sounds_bandage", -3.0)
+	elif iid == "medkit":
+		AudioHub.play_sfx("sounds_other_medicine", -3.0)
+	elif water_amt > food_amt:
+		AudioHub.play_sfx("sounds_character_drink", -3.0)
+	else:
+		AudioHub.play_sfx("sounds_other_medicament", -4.0)
+	# Decrement/clear stack BEFORE adding return_item (empty_bottle) so full inventory never drops the bottle!
 	var rem := int(s["count"]) - 1
 	if rem <= 0:
 		equipment.set_slot(slot_name, {})
 	else:
 		s["count"] = rem
 		equipment.set_slot(slot_name, s)
+	var ret_item := str(def.get("return_item", ""))
+	if not ret_item.is_empty():
+		inventory.add_item(ret_item, 1)
+
+
+func _throw_grenade(def: Dictionary, slot_name: String, slot_data: Dictionary) -> void:
+	var dmg := int(def.get("throw_damage", 200))
+	var rad := float(def.get("throw_radius", 4.5))
+	var target := _find_best_enemy(9.0)
+	var impact := target.global_position if is_instance_valid(target) else (global_position + Vector3(sin(rotation.y), 0.0, cos(rotation.y)) * 4.5)
+	if is_instance_valid(target):
+		var d := impact - global_position
+		d.y = 0.0
+		if d.length_squared() > 0.01:
+			rotation.y = atan2(d.x, d.z)
+	if vfx_pool != null:
+		vfx_pool.spawn_aoe_ring(impact, rad, 0.55, Color(1.0, 0.45, 0.12, 0.65))
+		vfx_pool.spawn_debris(impact, Color(0.85, 0.45, 0.18))
+	AudioHub.play_sfx("sounds_weapons_shotgun", 1.0, 0.65)
+	var hits := 0
+	var space := get_world_3d().direct_space_state
+	for n in get_tree().get_nodes_in_group("enemies"):
+		if n is Node3D and n.has_method("is_alive_enemy") and bool(n.call("is_alive_enemy")):
+			var en := n as Node3D
+			var dist := Vector2(en.global_position.x - impact.x, en.global_position.z - impact.z).length()
+			if dist <= rad:
+				var los := CombatSystem.has_line_of_sight(space, impact, en.global_position)
+				if bool(los["clear"]) and en.has_method("receive_damage"):
+					var dealt: int = en.call("receive_damage", dmg, true, self)
+					EventBus.damage_dealt.emit(en, dealt, true, en.global_position)
+					hits += 1
+	var rem := int(slot_data["count"]) - 1
+	if rem <= 0:
+		equipment.set_slot(slot_name, {})
+	else:
+		slot_data["count"] = rem
+		equipment.set_slot(slot_name, slot_data)
+	EventBus.toast_requested.emit("Граната! Задето врагов: %d" % hits)
 
 
 func _on_action_triggered(action_name: String) -> void:
@@ -458,22 +529,51 @@ func _find_best_enemy(max_dist: float) -> Node3D:
 
 
 func _tick_auto_mode(delta: float) -> void:
-	var en := _find_best_enemy(12.0)
+	# If actively harvesting or searching, let the timed action finish cleanly
+	if state == State.HARVEST:
+		_tick_harvest(delta)
+		return
+	if state == State.SEARCH:
+		_tick_search(delta)
+		return
+
+	var en := _find_best_enemy(14.0)
 	var target_node: Node3D = en
 	var want_attack := true
 	if target_node == null:
 		want_attack = false
 		var best_d := 24.0
 		for n in get_tree().get_nodes_in_group("interactables"):
-			if n is InteractableComp and (n as InteractableComp).enabled and (n as InteractableComp).interact_kind == "resource":
-				var d := global_position.distance_to((n as Node3D).global_position)
+			if not (n is InteractableComp) or not (n as InteractableComp).enabled:
+				continue
+			var ic := n as InteractableComp
+			if ic.interact_kind == "resource":
+				var parent_res := ic.get_parent()
+				var req_tool := str(parent_res.get("required_tool")) if parent_res != null and parent_res.get("required_tool") != null else ""
+				if not _has_tool_available(req_tool):
+					continue # Real LDoE Auto-Mode: skip trees/rocks if player lacks hatchet/pickaxe!
+				var d := global_position.distance_to(ic.global_position)
 				if d < best_d:
 					best_d = d
-					target_node = n as Node3D
+					target_node = ic
+			elif ic.interact_kind in ["chest", "corpse"]:
+				var par := ic.get_parent()
+				if par != null and par.has_method("get_loot_items"):
+					var li: Array = par.call("get_loot_items") as Array
+					if li.is_empty():
+						continue
+					# Don't re-open already-searched chests in auto mode
+					if par.get("searched") != null and bool(par.get("searched")):
+						continue
+					var d2 := global_position.distance_to(ic.global_position)
+					if d2 < best_d:
+						best_d = d2
+						target_node = ic
 	if target_node == null:
 		set_auto_mode(false)
+		EventBus.toast_requested.emit("Авто-режим завершён: нет доступных целей.")
 		return
-	var reach := float(equipment.get_weapon_def().get("range", 1.6)) if want_attack else 1.7
+	var reach := float(equipment.get_weapon_def().get("range", 1.6)) if want_attack else 1.85
 	if global_position.distance_to(target_node.global_position) <= reach:
 		velocity = Vector3.ZERO
 		if want_attack:

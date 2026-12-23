@@ -77,5 +77,42 @@
     "danger": 0,
     "preview_sprite": "Image_TraderLoc",
     "desc": "Бродячий торговец Джо. Выгодный обмен редких вещей."
+  },
+  "motel": {
+    "id": "motel",
+    "name": "Мотель",
+    "kind": "motel",
+    "biome": "stone",
+    "danger": 1,
+    "preview_sprite": "Image_Motel",
+    "desc": "Заброшенный придорожный мотель. Гарантированная граната, пружины и детали."
+  },
+  "gas_station": {
+    "id": "gas_station",
+    "name": "Заправка",
+    "kind": "gas_station",
+    "biome": "stone",
+    "danger": 1,
+    "preview_sprite": "Image_GasStation",
+    "desc": "Старая автозаправка. Канистры бензина и запчасти для сборки чоппера."
+  },
+  "police_station": {
+    "id": "police_station",
+    "name": "Полицейский участок",
+    "kind": "police_station",
+    "biome": "stone",
+    "danger": 3,
+    "preview_sprite": "Image_PoliceStation",
+    "desc": "Блэкпорт ПУ. Арена волн зомби и терминал обмена полицейских карт на пушки и броню."
+  },
+  "floppy_forest": {
+    "id": "floppy_forest",
+    "name": "Схрон по дискете",
+    "kind": "floppy",
+    "biome": "pine",
+    "danger": 3,
+    "preview_sprite": "Image_Infected",
+    "requires_floppy": true,
+    "desc": "Секретные координаты от Специалиста бункера. Элитный ящик с C4, сталью и оружием."
   }
 }

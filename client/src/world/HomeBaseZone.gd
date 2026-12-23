@@ -5,6 +5,7 @@ extends Node3D
 
 signal request_exit_to_map()
 signal request_workbench(bench_kind: String)
+signal request_chopper()
 
 const EXIT_BORDER_M: float = 24.2
 
@@ -79,6 +80,60 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 	home_chest.setup("home_chest_0", "Сундук базы", "crate", "yellow_crate", -1, 0.4)
 	home_chest.position = Vector3(1.5, 0.08, -1.5)
 	add_child(home_chest)
+
+	# Authentic Chopper Motorcycle right outside Home Base cabin (real APK Chopper mesh Khaki + khaki texture!)
+	var bike_pos := Vector3(-1.4, 0.0, 8.2)
+	var bike_mesh := AssetRegistry.get_mesh("Khaki")
+	if bike_mesh == null:
+		bike_mesh = AssetRegistry.get_mesh("Army")
+	if bike_mesh != null:
+		var bmi := MeshInstance3D.new()
+		bmi.name = "ChopperVisual"
+		bmi.mesh = bike_mesh
+		bmi.position = bike_pos
+		bmi.rotation_degrees.y = 48.0
+		var bmat := MaterialFactory.make_prop_material("khaki")
+		for si in range(bike_mesh.get_surface_count()):
+			bmi.set_surface_override_material(si, bmat)
+		add_child(bmi)
+	var bike_ic := InteractableComp.new()
+	bike_ic.interact_id = "home_chopper"
+	bike_ic.interact_kind = "workbench"
+	bike_ic.display_name = "Чоппер (сборка / заправка)"
+	bike_ic.radius = 2.5
+	bike_ic.ring_radius = 1.05
+	bike_ic.position = bike_pos
+	bike_ic.add_to_group("interactables")
+	add_child(bike_ic)
+	bike_ic.interacted.connect(func(_actor: Node3D) -> void: request_chopper.emit())
+
+	# Authentic Home Base Outdoor Shower (CleanlinessStructureController: uses 2 water_bottles -> 2 empty_bottles!)
+	var shower_pos := Vector3(-5.8, 0.0, 5.2)
+	var shower_pref := RigBuilder.build_prefab("rain_catcher", true)
+	shower_pref.position = shower_pos
+	add_child(shower_pref)
+	var sh_ic := InteractableComp.new()
+	sh_ic.interact_id = "home_shower"
+	sh_ic.interact_kind = "workbench"
+	sh_ic.display_name = "Душ базы (2 бутылки воды — смыть запах)"
+	sh_ic.radius = 2.4
+	sh_ic.ring_radius = 0.9
+	sh_ic.position = shower_pos
+	sh_ic.add_to_group("interactables")
+	add_child(sh_ic)
+	sh_ic.interacted.connect(func(actor: Node3D) -> void:
+		if actor is PlayerController:
+			var pc := actor as PlayerController
+			if pc.inventory.count_item("water_bottle") < 2:
+				EventBus.toast_requested.emit("Для домашнего душа нужно 2 бутылки воды!")
+				return
+			pc.inventory.remove_item("water_bottle", 2)
+			pc.inventory.add_item("empty_bottle", 2)
+			if pc.status != null:
+				pc.status.wash_clean()
+			AudioHub.play_sfx("sounds_other_water", -4.0)
+			EventBus.toast_requested.emit("Вы помылись (-2 воды, +2 пустых бутылки). Запах смыт!")
+	)
 
 	# Perimeter trees, rocks, berry bushes & grass tufts
 	var rng := RandomNumberGenerator.new()

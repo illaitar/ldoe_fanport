@@ -2,11 +2,16 @@ extends Node
 ## Autoload: WorldState — persistent world, travel, energy, Home Base, and Bunker Alfa 48h cycle state.
 
 const MAX_ENERGY: int = 200
+const MAX_CHOPPER_FUEL: float = 200.0
 const ENERGY_REGEN_SEC: float = 300.0 # Exact LDoE 1 energy / 5 min (200 max)
 const BUNKER_CYCLE_SEC: int = 48 * 3600
+const HORDE_CYCLE_SEC: int = 24 * 3600
 const GLOBAL_WALK_SPEED: float = 1.55
 const GLOBAL_RUN_SPEED: float = 11.5
+const GLOBAL_RIDE_SPEED: float = 22.0
 const GLOBAL_SEC_PER_ENERGY: float = 0.85
+const PERSISTENT_CORPSE_LOCATIONS := ["home_base", "bunker_alfa", "motel", "police_station", "gas_station", "floppy_forest"]
+const CHOPPER_REQUIRED_PARTS := {"chopper_wheel": 2, "chopper_fork": 1, "chopper_gastank": 1, "engine_parts": 10}
 
 var current_location_id: String = "bunker_alfa"
 var last_playable_location_id: String = "bunker_alfa"
@@ -15,7 +20,19 @@ var energy: float = 180.0
 var coins: int = 25
 var player_level: int = 18
 var player_xp: int = 120
+var blueprint_points: int = 15
+var unlocked_recipes: Dictionary = {}
 var extra_pocket_unlocked: bool = true
+
+# Chopper motorcycle & world progression state
+var chopper_built: bool = false
+var chopper_parts: Dictionary = {"chopper_wheel": 1, "chopper_fork": 0, "chopper_gastank": 0, "engine_parts": 4}
+var chopper_fuel: float = 50.0
+var floppy_unlocked: bool = false
+var police_wave_best: int = 0
+var player_corpses: Dictionary = {} # "loc:floor" -> {"pos": [x, z], "items": Array[Dictionary]}
+var last_death_had_corpse: bool = false
+var last_death_loc_name: String = ""
 
 # Bunker Alfa state
 var bunker_code: String = "42917"
@@ -29,6 +46,9 @@ var bunker_opened_conveyors: Dictionary = {}   # "green"|"yellow"|"red" -> true
 var bunker_container_states: Dictionary = {}   # "floor:chest_id" -> Array[Dictionary]
 var bunker_killed_ids: Dictionary = {}         # "floor:enemy_id" -> true
 var bunker_warm_gen_fixed: bool = false
+var bunker_gas_valve_closed: bool = false
+var horde_next_unix: int = 0
+var last_workbench_unix: int = 0
 
 # Home Base state
 var home_tiles: Dictionary = {}       # "x,z" -> {"floor": 1, "wall_n": 0, ...}
@@ -51,8 +71,208 @@ var target_fps: int = 120
 
 
 func _ready() -> void:
+	bunker_code = compute_daily_bunker_code()
+	if horde_next_unix <= 0:
+		horde_next_unix = int(Time.get_unix_time_from_system()) + HORDE_CYCLE_SEC
+	if last_workbench_unix <= 0:
+		last_workbench_unix = int(Time.get_unix_time_from_system())
+	_ensure_starter_blueprints()
+
+
+static func compute_daily_bunker_code(unix_sec: int = -1) -> String:
+	# Exact deterministic daily code from CodeLocation (RVA 0x5e32754): changes every 86400s UTC!
+	var now_s := unix_sec if unix_sec >= 0 else int(Time.get_unix_time_from_system())
+	var period := int(now_s / 86400)
+	var out := ""
+	for i in range(5):
+		var seed_v := int((period * 2654435761 + i * i * 40503 + 1013904223) & 0x7FFFFFFF)
+		var digit := int((seed_v >> 8) % 10)
+		out += str(digit)
+	return out
+
+
+func unlock_bunker_cycle() -> void:
+	# Exact CodeLocation.Enter (RVA 0x5e33420): 48h timer starts ONLY when entering the valid daily code!
+	if not bunker_unlocked:
+		bunker_unlocked = true
+		bunker_reset_unix = int(Time.get_unix_time_from_system()) + BUNKER_CYCLE_SEC
+		EventBus.bunker_state_changed.emit()
+
+
+func activate_bunker_hard_mode() -> void:
+	# Exact HardModeTerminalDialog: resets Floors 2-4 into Hard Mode while PRESERVING remaining 48h timer!
+	bunker_hard_mode = true
+	bunker_opened_doors.clear()
+	bunker_killed_ids.clear()
+	bunker_warm_gen_fixed = false
+	bunker_gas_valve_closed = false
+	for k in bunker_container_states.keys().duplicate():
+		if not str(k).begins_with("0:") and not str(k).begins_with("1:"):
+			bunker_container_states.erase(k)
 	if bunker_reset_unix <= 0:
 		bunker_reset_unix = int(Time.get_unix_time_from_system()) + BUNKER_CYCLE_SEC
+	EventBus.bunker_state_changed.emit()
+
+
+func trigger_horde_attack() -> int:
+	# Exact HordeDestroyLogic.HordeDestroyBase (RVA 0x5dbee40):
+	# Sweeps 1 random edge of Home Base; Lv.1-2 wood walls break, Lv.3 Stone & Lv.4 Steel block the Horde!
+	var power := 6
+	var broken := 0
+	var edge_keys := ["wall_s", "wall_n", "wall_e", "wall_w"]
+	var pick_edge: String = edge_keys[randi() % edge_keys.size()]
+	for tile_k in home_tiles.keys():
+		if power <= 0:
+			break
+		var td := (home_tiles[tile_k] as Dictionary).duplicate(true)
+		var wv := int(td.get(pick_edge, 0))
+		if wv in [1, 2, 10, 20]: # Lv.1-2 wood wall, window, or wood door
+			var cost := 2 if wv == 1 else 3
+			if power >= cost:
+				td.erase(pick_edge)
+				home_tiles[tile_k] = td
+				power -= cost
+				broken += 1
+		elif wv >= 3 and wv <= 4:
+			# Lv.3 Stone / Lv.4 Steel completely stops Horde!
+			power = 0
+			break
+	horde_next_unix = int(Time.get_unix_time_from_system()) + HORDE_CYCLE_SEC
+	EventBus.world_state_changed.emit()
+	return broken
+
+
+func _ensure_starter_blueprints() -> void:
+	if not unlocked_recipes.is_empty():
+		return
+	for rid in [
+		"hatchet", "pickaxe", "spear", "basic_backpack", "bandage",
+		"rag_cap", "rag_shirt", "rag_pants", "rag_boots",
+		"cloth", "rope", "small_box", "campfire", "wood_bench",
+		"furnace", "garden_bed", "rain_catcher", "radio", "sewing_table",
+		"leather", "nails", "crowbar", "baseball_bat",
+	]:
+		unlocked_recipes[rid] = true
+
+
+func is_recipe_unlocked(recipe_id: String) -> bool:
+	_ensure_starter_blueprints()
+	return bool(unlocked_recipes.get(recipe_id, false))
+
+
+func unlock_recipe(recipe: Dictionary) -> bool:
+	var rid := str(recipe.get("id", ""))
+	if rid.is_empty():
+		return false
+	if is_recipe_unlocked(rid):
+		return true
+	var req_lvl := int(recipe.get("required_level", 1))
+	var bp_cost := int(recipe.get("bp_cost", 1))
+	if player_level < req_lvl:
+		EventBus.toast_requested.emit("Требуется уровень %d!" % req_lvl)
+		return false
+	if blueprint_points < bp_cost:
+		EventBus.toast_requested.emit("Недостаточно очков чертежей (%d/%d)!" % [blueprint_points, bp_cost])
+		return false
+	blueprint_points -= bp_cost
+	unlocked_recipes[rid] = true
+	AudioHub.play_sfx("sounds_character_craft_success", -3.0)
+	EventBus.toast_requested.emit("Чертёж «%s» изучен!" % str(recipe.get("name", rid)))
+	EventBus.world_state_changed.emit()
+	return true
+
+
+func add_chopper_part(item_id: String, inv: InventoryComp) -> bool:
+	if chopper_built or not CHOPPER_REQUIRED_PARTS.has(item_id):
+		return false
+	var need := int(CHOPPER_REQUIRED_PARTS[item_id])
+	var cur := int(chopper_parts.get(item_id, 0))
+	if cur >= need:
+		EventBus.toast_requested.emit("Эта деталь уже установлена полностью!")
+		return false
+	if inv.count_item(item_id) <= 0:
+		EventBus.toast_requested.emit("Нет нужной детали в инвентаре!")
+		return false
+	inv.remove_item(item_id, 1)
+	chopper_parts[item_id] = cur + 1
+	AudioHub.play_sfx("sounds_builder_landing", -3.0)
+	var all_done := true
+	for k in CHOPPER_REQUIRED_PARTS.keys():
+		if int(chopper_parts.get(k, 0)) < int(CHOPPER_REQUIRED_PARTS[k]):
+			all_done = false
+			break
+	if all_done:
+		chopper_built = true
+		chopper_fuel = maxf(chopper_fuel, 60.0)
+		AudioHub.play_sfx("sounds_chopper_start_engine", -2.0)
+		EventBus.toast_requested.emit("Чоппер собран! На глобальной карте открыта кнопка «Ехать»!")
+	else:
+		EventBus.toast_requested.emit("Деталь установлена в чоппер (%d/%d)" % [cur + 1, need])
+	EventBus.world_state_changed.emit()
+	return true
+
+
+func refuel_chopper(inv: InventoryComp) -> bool:
+	if chopper_fuel >= MAX_CHOPPER_FUEL:
+		EventBus.toast_requested.emit("Бак чоппера уже полон!")
+		return false
+	if inv.count_item("gasoline") <= 0:
+		EventBus.toast_requested.emit("Нужен бензин в инвентаре!")
+		return false
+	inv.remove_item("gasoline", 1)
+	chopper_fuel = minf(MAX_CHOPPER_FUEL, chopper_fuel + 25.0)
+	AudioHub.play_sfx("sounds_character_drink", -4.0)
+	EventBus.toast_requested.emit("Чоппер заправлен (+25 топлива: %d/%d)" % [int(chopper_fuel), int(MAX_CHOPPER_FUEL)])
+	EventBus.world_state_changed.emit()
+	return true
+
+
+func record_player_death(loc_id: String, floor_idx: int, death_pos: Vector3, inv: InventoryComp, equip: EquipmentComp) -> bool:
+	var dropped: Array[Dictionary] = []
+	if inv != null:
+		for i in range(inv.get_capacity()):
+			var s := inv.get_slot(i)
+			if not InventoryComp.is_slot_empty(s):
+				dropped.append(s.duplicate(true))
+				inv.set_slot(i, {})
+	if equip != null:
+		for sk in EquipmentComp.SLOTS:
+			var es := equip.get_slot(sk)
+			if not InventoryComp.is_slot_empty(es):
+				dropped.append(es.duplicate(true))
+				equip.set_slot(sk, {})
+	if inv != null:
+		inv.set_capacity(InventoryComp.BASE_POCKET_SLOTS)
+
+	last_death_loc_name = str(ConfigDB.get_location(loc_id).get("name", loc_id))
+	var persistent := loc_id in PERSISTENT_CORPSE_LOCATIONS
+	last_death_had_corpse = persistent and not dropped.is_empty()
+	if persistent and not dropped.is_empty():
+		var key := "%s:%d" % [loc_id, floor_idx]
+		player_corpses[key] = {
+			"pos": [death_pos.x, death_pos.z],
+			"items": dropped,
+		}
+		EventBus.world_state_changed.emit()
+		return true
+	EventBus.world_state_changed.emit()
+	return false
+
+
+func get_corpse_at(loc_id: String, floor_idx: int) -> Dictionary:
+	var key := "%s:%d" % [loc_id, floor_idx]
+	return (player_corpses.get(key, {}) as Dictionary).duplicate(true)
+
+
+func set_corpse_items(loc_id: String, floor_idx: int, items: Array[Dictionary]) -> void:
+	var key := "%s:%d" % [loc_id, floor_idx]
+	if items.is_empty():
+		player_corpses.erase(key)
+	elif player_corpses.has(key):
+		var c := player_corpses[key] as Dictionary
+		c["items"] = items.duplicate(true)
+		player_corpses[key] = c
+	EventBus.world_state_changed.emit()
 
 
 func _process(delta: float) -> void:
@@ -67,19 +287,55 @@ func _process(delta: float) -> void:
 				bunker_floor = 0
 			EventBus.travel_arrived.emit(travel_to)
 			EventBus.world_state_changed.emit()
-	# Tick persistent timed Home Base workbench production queues!
+	# Check Bunker Alfa 48h cycle expiration (CodeLocation: relocks elevator & clears underground corpses!)
+	var now_u := int(Time.get_unix_time_from_system())
+	bunker_code = compute_daily_bunker_code(now_u)
+	if bunker_unlocked and bunker_reset_unix > 0 and now_u >= bunker_reset_unix:
+		reset_bunker_cycle(false)
+		bunker_unlocked = false
+		bunker_reset_unix = 0
+		for ck in player_corpses.keys().duplicate():
+			if str(ck).begins_with("bunker_alfa:"):
+				player_corpses.erase(ck)
+		EventBus.toast_requested.emit("Цикл Бункера «Альфа» истёк! Введите новый код дня.")
+	# Check 24h Zombie Horde arrival
+	if horde_next_unix > 0 and now_u >= horde_next_unix:
+		var brk := trigger_horde_attack()
+		if brk > 0:
+			EventBus.toast_requested.emit("Орда зомби атаковала базу! Разрушено деревянных стен: %d." % brk)
+		else:
+			EventBus.toast_requested.emit("Орда зомби прошла мимо — укреплённые стены выдержали!")
+	_tick_workbenches(delta)
+	last_workbench_unix = now_u
+
+
+func _tick_workbenches(elapsed: float) -> void:
+	# Tick persistent timed Home Base workbench production queues (with fuel burn & 20-item output cap)!
 	for bid in home_workbenches.keys():
 		var wb := home_workbenches[bid] as Dictionary
 		var q_cnt := int(wb.get("queued", 0))
-		if q_cnt > 0:
-			var dur := maxf(1.0, float(wb.get("dur", 6.0)))
-			var prog := float(wb.get("progress", 0.0)) + delta
-			if prog >= dur:
-				prog -= dur
-				wb["queued"] = q_cnt - 1
-				wb["ready"] = int(wb.get("ready", 0)) + int(wb.get("out_per", 1))
-			wb["progress"] = prog if int(wb["queued"]) > 0 else 0.0
-			home_workbenches[bid] = wb
+		var r_cnt := int(wb.get("ready", 0))
+		if q_cnt <= 0 or r_cnt >= 20:
+			continue
+		var needs_fuel := bool(wb.get("needs_fuel", false))
+		var fuel_sec := float(wb.get("fuel_sec", 0.0))
+		var rem_dt := elapsed
+		if needs_fuel:
+			if fuel_sec <= 0.0:
+				continue
+			rem_dt = minf(rem_dt, fuel_sec)
+			wb["fuel_sec"] = maxf(0.0, fuel_sec - rem_dt)
+		var dur := maxf(1.0, float(wb.get("dur", 6.0)))
+		var prog := float(wb.get("progress", 0.0)) + rem_dt
+		var out_per := int(wb.get("out_per", 1))
+		while prog >= dur and q_cnt > 0 and r_cnt < 20:
+			prog -= dur
+			q_cnt -= 1
+			r_cnt = mini(20, r_cnt + out_per)
+		wb["queued"] = q_cnt
+		wb["ready"] = r_cnt
+		wb["progress"] = prog if (q_cnt > 0 and r_cnt < 20) else 0.0
+		home_workbenches[bid] = wb
 
 
 func get_xp_for_next_level() -> int:
@@ -93,16 +349,27 @@ func add_xp(amount: int) -> void:
 	while player_xp >= get_xp_for_next_level():
 		player_xp -= get_xp_for_next_level()
 		player_level += 1
-		EventBus.toast_requested.emit("Новый уровень: %d!" % player_level)
+		blueprint_points += 3
+		AudioHub.play_sfx("sounds_character_level_up", -2.0)
+		EventBus.toast_requested.emit("Новый уровень: %d! (+3 очка чертежей)" % player_level)
 	EventBus.player_xp_changed.emit(player_level, player_xp, get_xp_for_next_level())
 
 
 func get_bunker_reset_remaining_str() -> String:
+	if not bunker_unlocked or bunker_reset_unix <= 0:
+		return "Закрыт"
 	var rem := maxi(0, bunker_reset_unix - int(Time.get_unix_time_from_system()))
 	var h := rem / 3600
 	var m := (rem % 3600) / 60
 	var s := rem % 60
 	return "%02d:%02d:%02d" % [h, m, s]
+
+
+func get_horde_remaining_str() -> String:
+	var rem := maxi(0, horde_next_unix - int(Time.get_unix_time_from_system()))
+	var h := rem / 3600
+	var m := (rem % 3600) / 60
+	return "%02d:%02d" % [h, m]
 
 
 func is_door_opened(floor_idx: int, group_id: String) -> bool:
@@ -128,6 +395,8 @@ func reset_bunker_cycle(hard_mode: bool = false) -> void:
 	bunker_opened_conveyors.clear()
 	bunker_container_states.clear()
 	bunker_killed_ids.clear()
+	bunker_warm_gen_fixed = false
+	bunker_gas_valve_closed = false
 	bunker_reset_unix = int(Time.get_unix_time_from_system()) + BUNKER_CYCLE_SEC
 	EventBus.bunker_state_changed.emit()
 
@@ -139,26 +408,49 @@ static func calc_travel_stats(dist_units: float) -> Dictionary:
 	var d := maxf(1.0, dist_units)
 	var walk_sec := minf(86400.0, ceilf(d / GLOBAL_WALK_SPEED))
 	var run_sec := clampf(ceilf(d / GLOBAL_RUN_SPEED), 1.4, 3.5)
+	var ride_sec := clampf(ceilf(d / GLOBAL_RIDE_SPEED), 0.9, 2.2)
 	var ecost := mini(MAX_ENERGY, maxi(4, int(ceilf(walk_sec / GLOBAL_SEC_PER_ENERGY))))
-	return {"walk_sec": walk_sec, "run_sec": run_sec, "energy_cost": ecost}
+	var fcost := maxi(2, int(ceilf(d * 0.65)))
+	return {"walk_sec": walk_sec, "run_sec": run_sec, "ride_sec": ride_sec, "energy_cost": ecost, "fuel_cost": fcost}
 
 
-func start_travel(to_loc: String, run_mode: bool, dist_units: float) -> bool:
+func start_travel(to_loc: String, run_mode: bool, dist_units: float, ride_mode: bool = false) -> bool:
 	if to_loc == last_playable_location_id and not travel_active:
 		return true
 	var st := calc_travel_stats(dist_units)
-	var energy_cost := int(st["energy_cost"])
-	if run_mode:
+	if ride_mode:
+		if not chopper_built:
+			EventBus.toast_requested.emit("Сначала соберите чоппер на домашней базе!")
+			return false
+		var fcost := int(st["fuel_cost"])
+		if chopper_fuel <= 0.0:
+			EventBus.toast_requested.emit("Бак чоппера пуст! Заправьте бензином на базе.")
+			return false
+		# Exact GlobalMapMovement::Ride (RVA 0x5dc9750): partial-fuel ride+walk split!
+		if chopper_fuel >= float(fcost):
+			chopper_fuel -= float(fcost)
+			travel_total = float(st["ride_sec"])
+			travel_mode = "ride"
+		else:
+			var ride_frac := clampf(chopper_fuel / float(maxi(1, fcost)), 0.05, 0.95)
+			chopper_fuel = 0.0
+			travel_total = float(st["ride_sec"]) * ride_frac + float(st["walk_sec"]) * (1.0 - ride_frac)
+			travel_mode = "ride"
+			EventBus.toast_requested.emit("Топлива хватило на %d%% пути — остаток пешком!" % int(ride_frac * 100.0))
+		AudioHub.play_sfx("sounds_chopper_start_engine", -3.0)
+	elif run_mode:
+		var energy_cost := int(st["energy_cost"])
 		if int(energy) < energy_cost:
 			EventBus.toast_requested.emit("Недостаточно энергии (%d/%d)" % [int(energy), energy_cost])
 			return false
 		energy -= float(energy_cost)
 		travel_total = float(st["run_sec"])
+		travel_mode = "run"
 	else:
 		travel_total = float(st["walk_sec"])
+		travel_mode = "walk"
 	travel_from = last_playable_location_id
 	travel_to = to_loc
-	travel_mode = "run" if run_mode else "walk"
 	travel_remaining = travel_total
 	travel_active = true
 	EventBus.world_state_changed.emit()
@@ -219,6 +511,9 @@ func create_bunker_starter_inventory(inv: InventoryComp, equip: EquipmentComp) -
 	inv.add_item("coupon_red", 35)
 	inv.add_item("medkit", 10)
 	inv.add_item("berries", 20)
+	inv.add_item("water_bottle", 4)
+	inv.add_item("gas_mask", 1)
+	inv.add_item("grenade", 3)
 	inv.add_item("wood_log", 20)
 	inv.add_item("stone", 20)
 	inv.add_item("iron_ore", 12)
@@ -235,7 +530,15 @@ func serialize() -> Dictionary:
 		"coins": coins,
 		"player_level": player_level,
 		"player_xp": player_xp,
+		"blueprint_points": blueprint_points,
+		"unlocked_recipes": unlocked_recipes,
 		"extra_pocket_unlocked": extra_pocket_unlocked,
+		"chopper_built": chopper_built,
+		"chopper_parts": chopper_parts,
+		"chopper_fuel": chopper_fuel,
+		"floppy_unlocked": floppy_unlocked,
+		"police_wave_best": police_wave_best,
+		"player_corpses": player_corpses,
 		"bunker_code": bunker_code,
 		"bunker_code_known": bunker_code_known,
 		"bunker_unlocked": bunker_unlocked,
@@ -247,6 +550,9 @@ func serialize() -> Dictionary:
 		"bunker_container_states": bunker_container_states,
 		"bunker_killed_ids": bunker_killed_ids,
 		"bunker_warm_gen_fixed": bunker_warm_gen_fixed,
+		"bunker_gas_valve_closed": bunker_gas_valve_closed,
+		"horde_next_unix": horde_next_unix,
+		"last_workbench_unix": int(Time.get_unix_time_from_system()),
 		"home_tiles": home_tiles,
 		"home_workbenches": home_workbenches,
 		"home_chests": home_chests,
@@ -266,7 +572,18 @@ func deserialize(d: Dictionary) -> void:
 	coins = int(d.get("coins", 25))
 	player_level = int(d.get("player_level", 18))
 	player_xp = int(d.get("player_xp", 120))
+	blueprint_points = int(d.get("blueprint_points", 15))
+	unlocked_recipes = (d.get("unlocked_recipes", {}) as Dictionary).duplicate(true)
+	_ensure_starter_blueprints()
 	extra_pocket_unlocked = bool(d.get("extra_pocket_unlocked", true))
+	chopper_built = bool(d.get("chopper_built", false))
+	var cp_in: Variant = d.get("chopper_parts", null)
+	if cp_in is Dictionary and not (cp_in as Dictionary).is_empty():
+		chopper_parts = (cp_in as Dictionary).duplicate(true)
+	chopper_fuel = float(d.get("chopper_fuel", 50.0))
+	floppy_unlocked = bool(d.get("floppy_unlocked", false))
+	police_wave_best = int(d.get("police_wave_best", 0))
+	player_corpses = (d.get("player_corpses", {}) as Dictionary).duplicate(true)
 	bunker_code = str(d.get("bunker_code", "42917"))
 	bunker_code_known = bool(d.get("bunker_code_known", true))
 	bunker_unlocked = bool(d.get("bunker_unlocked", false))
@@ -278,6 +595,14 @@ func deserialize(d: Dictionary) -> void:
 	bunker_container_states = (d.get("bunker_container_states", {}) as Dictionary).duplicate(true)
 	bunker_killed_ids = (d.get("bunker_killed_ids", {}) as Dictionary).duplicate(true)
 	bunker_warm_gen_fixed = bool(d.get("bunker_warm_gen_fixed", false))
+	bunker_gas_valve_closed = bool(d.get("bunker_gas_valve_closed", false))
+	horde_next_unix = int(d.get("horde_next_unix", int(Time.get_unix_time_from_system()) + HORDE_CYCLE_SEC))
+	last_workbench_unix = int(d.get("last_workbench_unix", int(Time.get_unix_time_from_system())))
+	bunker_code = compute_daily_bunker_code()
+	# Offline wall-clock workbench catch-up (Workbench<T> RVA 0x80FCAA8)!
+	var offline_dt := clampf(float(int(Time.get_unix_time_from_system()) - last_workbench_unix), 0.0, 86400.0)
+	if offline_dt > 1.0:
+		_tick_workbenches(offline_dt)
 	home_tiles = (d.get("home_tiles", {}) as Dictionary).duplicate(true)
 	home_workbenches = (d.get("home_workbenches", {}) as Dictionary).duplicate(true)
 	home_chests = (d.get("home_chests", {}) as Dictionary).duplicate(true)

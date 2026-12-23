@@ -90,7 +90,21 @@ func _connect_signals() -> void:
 		var txt := ("-%d!" % amt) if is_crit else ("-%d" % amt)
 		dmg_popups.spawn(wp, txt, col, is_crit)
 	)
-	EventBus.player_died.connect(func() -> void: util_views.show_death())
+	EventBus.player_died.connect(func() -> void:
+		var has_corpse := WorldState.record_player_death(
+			WorldState.current_location_id,
+			WorldState.bunker_floor,
+			zone_mgr.player.global_position,
+			zone_mgr.player.inventory,
+			zone_mgr.player.equipment
+		)
+		if has_corpse:
+			EventBus.toast_requested.emit("Вы погибли! Вещи остались в вашем теле — вернитесь и заберите их.")
+		else:
+			EventBus.toast_requested.emit("Вы погибли во временной зоне — снаряжение утеряно.")
+		save_game()
+		util_views.show_death()
+	)
 	EventBus.modal_opened.connect(_on_eventbus_modal)
 	EventBus.toast_requested.connect(func(txt: String) -> void: _push_toast(txt, false))
 	EventBus.floating_delta_requested.connect(func(txt: String, alert: bool) -> void: _push_toast(txt, alert))
@@ -136,6 +150,8 @@ func _connect_signals() -> void:
 		zone_mgr.player.health.reset(100)
 		zone_mgr.player.status.hunger = 100.0
 		zone_mgr.player.status.thirst = 100.0
+		zone_mgr.player.status.cold = 0.0
+		zone_mgr.player.status.wash_clean()
 		zone_mgr.player.state = PlayerController.State.IDLE
 		zone_mgr.load_location("home_base", 0)
 	)
@@ -157,6 +173,10 @@ func _on_modal_requested(kind: String, payload: Dictionary) -> void:
 			util_views.open_trader(zone_mgr.player.inventory)
 		"workbench":
 			util_views.open_workbench(str(payload.get("kind", "campfire")), zone_mgr.player.inventory)
+		"chopper":
+			util_views.open_chopper(zone_mgr.player.inventory)
+		"police_terminal":
+			util_views.open_police_terminal(zone_mgr.player.inventory)
 		"global_map_select":
 			if map_view != null:
 				map_view.open_location_dialog(str(payload.get("loc_id", "")))

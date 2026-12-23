@@ -358,15 +358,17 @@ func on_slot_dropped(src: Dictionary, dst_kind: String, dst_id: Variant) -> void
 	elif skind == "inv" and dst_kind == "equip":
 		player.equipment.equip_from_inventory(player.inventory, int(src["idx"]), str(dst_id))
 	elif skind == "equip" and dst_kind == "inv":
-		var eslot := str(src["slot"])
-		var cur_eq := player.equipment.get_slot(eslot)
-		var dst_idx := int(dst_id)
-		var cur_inv := player.inventory.get_slot(dst_idx)
-		if InventoryComp.is_slot_empty(cur_inv):
-			player.inventory.set_slot(dst_idx, cur_eq)
-			player.equipment.set_slot(eslot, {})
-		else:
-			player.equipment.equip_from_inventory(player.inventory, dst_idx, eslot)
+		player.equipment.unequip_to_inventory(player.inventory, str(src["slot"]), int(dst_id))
+	elif skind == "equip" and dst_kind == "equip":
+		var es_a := str(src["slot"])
+		var es_b := str(dst_id)
+		if es_a != es_b:
+			var ia := player.equipment.get_slot(es_a)
+			var ib := player.equipment.get_slot(es_b)
+			if (InventoryComp.is_slot_empty(ia) or EquipmentComp.can_equip_in_slot(str(ia["item_id"]), es_b)) \
+					and (InventoryComp.is_slot_empty(ib) or EquipmentComp.can_equip_in_slot(str(ib["item_id"]), es_a)):
+				player.equipment.set_slot(es_a, ib)
+				player.equipment.set_slot(es_b, ia)
 	_refresh()
 
 
@@ -388,15 +390,16 @@ func _on_use_selected() -> void:
 			player.status.eat(food_amt)
 		if water_amt > 0.0:
 			player.status.drink(water_amt)
-		var ret_item := str(def.get("return_item", ""))
-		if not ret_item.is_empty():
-			player.inventory.add_item(ret_item, 1)
 		var rem := int(slot["count"]) - 1
 		if rem <= 0:
 			player.inventory.set_slot(_selected_inv_idx, {})
 		else:
 			slot["count"] = rem
 			player.inventory.set_slot(_selected_inv_idx, slot)
+		# Decrement/clear BEFORE adding return_item (empty_bottle) so full inventory keeps the bottle!
+		var ret_item := str(def.get("return_item", ""))
+		if not ret_item.is_empty():
+			player.inventory.add_item(ret_item, 1)
 	else:
 		player.equipment.equip_from_inventory(player.inventory, _selected_inv_idx)
 	_refresh()
@@ -445,7 +448,14 @@ func _on_sort_selected() -> void:
 		if not InventoryComp.is_slot_empty(s):
 			items.append(s.duplicate(true))
 		player.inventory.set_slot(i, {})
-	items.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return str(a["item_id"]) < str(b["item_id"]))
+	var cat_order := {"weapon": 0, "tool": 1, "armor": 2, "backpack": 3, "consumable": 4, "furniture": 5, "workbench": 6, "resource": 7}
+	items.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var ca := int(cat_order.get(str(ConfigDB.get_item(str(a["item_id"])).get("category", "resource")), 7))
+		var cb := int(cat_order.get(str(ConfigDB.get_item(str(b["item_id"])).get("category", "resource")), 7))
+		if ca != cb:
+			return ca < cb
+		return str(a["item_id"]) < str(b["item_id"])
+	)
 	for it in items:
 		player.inventory.add_item(str(it["item_id"]), int(it["count"]), int(it.get("durability", -1)))
 	_selected_inv_idx = -1

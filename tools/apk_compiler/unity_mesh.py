@@ -34,22 +34,28 @@ def _extract_vertex_streams(mesh_obj: Any) -> dict[str, np.ndarray] | None:
         return None
 
     # Unity left-handed (+X, +Y, +Z) -> Godot right-handed (-X, +Y, +Z)
-    pos = np.asarray(mh.m_Vertices, dtype=np.float32).reshape(-1, 3)
-    if pos.shape[0] != vcount:
+    pos_raw = np.asarray(mh.m_Vertices, dtype=np.float32)
+    if pos_raw.size < vcount * 3 or pos_raw.size % vcount != 0:
         return None
+    pos = pos_raw.reshape(vcount, -1)[:, :3].copy()
     pos[:, 0] = -pos[:, 0]
     streams: dict[str, np.ndarray] = {"pos": pos}
 
     if mh.m_Normals and len(mh.m_Normals) == vcount:
-        nrm = np.asarray(mh.m_Normals, dtype=np.float32).reshape(vcount, 3)
-        nrm[:, 0] = -nrm[:, 0]
-        streams["normal"] = nrm
+        nrm_raw = np.asarray(mh.m_Normals, dtype=np.float32)
+        if nrm_raw.size >= vcount * 3 and nrm_raw.size % vcount == 0:
+            # Unity 6 often stores normals as half4/snorm8x4 -> (vcount, 4); keep xyz!
+            nrm = nrm_raw.reshape(vcount, -1)[:, :3].copy()
+            nrm[:, 0] = -nrm[:, 0]
+            streams["normal"] = nrm
 
     if mh.m_Tangents and len(mh.m_Tangents) == vcount:
-        tan = np.asarray(mh.m_Tangents, dtype=np.float32).reshape(vcount, 4)
-        tan[:, 0] = -tan[:, 0]
-        tan[:, 3] = -tan[:, 3]
-        streams["tangent"] = tan
+        tan_raw = np.asarray(mh.m_Tangents, dtype=np.float32)
+        if tan_raw.size >= vcount * 4 and tan_raw.size % vcount == 0:
+            tan = tan_raw.reshape(vcount, -1)[:, :4].copy()
+            tan[:, 0] = -tan[:, 0]
+            tan[:, 3] = -tan[:, 3]
+            streams["tangent"] = tan
 
     # Keep Unity UV.y NATIVE (bottom-up) so zero-recompression ASTC_6x6 LTX1 textures sample identically!
     if mh.m_UV0 and len(mh.m_UV0) == vcount:

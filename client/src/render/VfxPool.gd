@@ -3,8 +3,10 @@ extends Node3D
 ## Authentic LDOE 6-layer firearm VFX (MuzzleFlash2, MuzzleParticle1, short 44m/s tracer bolt,
 ## warm flash light, impact spark, bouncing APK brass shell), melee blood, debris & AoE telegraphs.
 
-var _muzzle_mat: StandardMaterial3D = null
-var _smoke_mat: StandardMaterial3D = null
+var _muzzle_mat: ShaderMaterial = null
+var _smoke_shader: Shader = null
+var _smoke_tex: Texture2D = null
+var _smoke_alpha_tex: Texture2D = null
 var _tracer_mat: StandardMaterial3D = null
 var _blood_mat: StandardMaterial3D = null
 var _debris_mat: StandardMaterial3D = null
@@ -17,24 +19,26 @@ func _ready() -> void:
 
 
 func _init_materials() -> void:
-	_muzzle_mat = StandardMaterial3D.new()
-	_muzzle_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_muzzle_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_muzzle_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	_muzzle_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	_muzzle_mat.albedo_color = Color(1.0, 0.86, 0.48, 0.95)
-	var mf_tex := AssetRegistry.get_texture("MuzzleFlash2")
-	if mf_tex != null:
-		_muzzle_mat.albedo_texture = mf_tex
+	_smoke_shader = load("res://shaders/ldoe_vfx_particle.gdshader") as Shader
 
-	_smoke_mat = StandardMaterial3D.new()
-	_smoke_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_smoke_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_smoke_mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	_smoke_mat.albedo_color = Color(0.82, 0.80, 0.76, 0.45)
-	var sm_tex := AssetRegistry.get_texture("MuzzleParticle1")
-	if sm_tex != null:
-		_smoke_mat.albedo_texture = sm_tex
+	# Authentic additive/luma-masked muzzle flash (zero black box!)
+	_muzzle_mat = ShaderMaterial.new()
+	_muzzle_mat.shader = _smoke_shader
+	var mf_tex := AssetRegistry.get_texture("MuzzleFlash2")
+	if mf_tex == null:
+		mf_tex = AssetRegistry.get_texture("MuzzleFlash1")
+	if mf_tex != null:
+		_muzzle_mat.set_shader_parameter("main_tex", mf_tex)
+	_muzzle_mat.set_shader_parameter("has_alpha_tex", false)
+	_muzzle_mat.set_shader_parameter("use_luma_alpha", true)
+	_muzzle_mat.set_shader_parameter("tint_color", Color(1.0, 0.88, 0.50, 0.96))
+	_muzzle_mat.set_shader_parameter("fade", 1.0)
+
+	# Authentic APK Smoke + Smoke_Alpha (zero black square background!)
+	_smoke_tex = AssetRegistry.get_texture("Smoke")
+	if _smoke_tex == null:
+		_smoke_tex = AssetRegistry.get_texture("MuzzleParticle1")
+	_smoke_alpha_tex = AssetRegistry.get_texture("Smoke_Alpha")
 
 	_tracer_mat = StandardMaterial3D.new()
 	_tracer_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -92,15 +96,33 @@ func spawn_gunshot(muzzle_pos: Vector3, hit_pos: Vector3, hit_flesh: bool = true
 		"start": muzzle_pos + dir * 0.2, "end": hit_pos,
 	})
 
-	# 4. Smoke puff rising from barrel
-	var sm := MeshInstance3D.new()
-	var sq := QuadMesh.new()
-	sq.size = Vector2(0.32, 0.32)
-	sm.mesh = sq
-	sm.material_override = _smoke_mat
-	sm.position = muzzle_pos + dir * 0.14
-	add_child(sm)
-	_active.append({"node": sm, "t": 0.0, "dur": 0.38, "kind": "smoke", "vel": Vector3(0.0, 0.9, 0.0) + dir * 0.7})
+	# 4. Soft billowing smoke puffs rising from barrel (APK Smoke + Smoke_Alpha, smooth alpha fade, ZERO black box!)
+	for si in range(2):
+		var sm := MeshInstance3D.new()
+		var sq := QuadMesh.new()
+		var base_sz := 0.28 + float(si) * 0.08
+		sq.size = Vector2(base_sz, base_sz)
+		sm.mesh = sq
+		var smat := ShaderMaterial.new()
+		smat.shader = _smoke_shader
+		if _smoke_tex != null:
+			smat.set_shader_parameter("main_tex", _smoke_tex)
+		if _smoke_alpha_tex != null:
+			smat.set_shader_parameter("alpha_tex", _smoke_alpha_tex)
+			smat.set_shader_parameter("has_alpha_tex", true)
+			smat.set_shader_parameter("use_luma_alpha", false)
+		else:
+			smat.set_shader_parameter("has_alpha_tex", false)
+			smat.set_shader_parameter("use_luma_alpha", true)
+		smat.set_shader_parameter("tint_color", Color(0.88, 0.86, 0.82, 0.58))
+		smat.set_shader_parameter("fade", 1.0)
+		sm.material_override = smat
+		sm.position = muzzle_pos + dir * (0.14 + float(si) * 0.10) + Vector3(randf_range(-0.04, 0.04), randf_range(-0.02, 0.04), randf_range(-0.04, 0.04))
+		add_child(sm)
+		_active.append({
+			"node": sm, "mat": smat, "t": 0.0, "dur": 0.36 + float(si) * 0.12, "kind": "smoke",
+			"vel": Vector3(randf_range(-0.25, 0.25), 0.75 + float(si) * 0.25, randf_range(-0.25, 0.25)) + dir * (0.55 - float(si) * 0.15),
+		})
 
 	# 5. Bouncing 3D APK brass bullet shell
 	var sh := RigBuilder.build_prefab("bullet_shell", false)
@@ -192,8 +214,11 @@ func _process(delta: float) -> void:
 			node.position = (e["start"] as Vector3).lerp(e["end"] as Vector3, frac)
 		elif kind == "smoke":
 			node.position += (e["vel"] as Vector3) * delta
-			var s := 1.0 + frac * 1.4
+			var s := 1.0 + frac * 1.55
 			node.scale = Vector3(s, s, s)
+			var smat: Variant = e.get("mat", null)
+			if smat is ShaderMaterial:
+				(smat as ShaderMaterial).set_shader_parameter("fade", maxf(0.0, 1.0 - frac * frac))
 		elif kind == "shell":
 			var v := e["vel"] as Vector3
 			v.y -= 9.8 * delta

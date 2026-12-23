@@ -113,6 +113,7 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 		active_zone = current_home
 		current_home.request_exit_to_map.connect(func() -> void: load_location("global_map", 0))
 		current_home.request_workbench.connect(func(bk: String) -> void: modal_requested.emit("workbench", {"kind": bk}))
+		current_home.request_chopper.connect(func() -> void: modal_requested.emit("chopper", {}))
 	else:
 		var rz := ResourceZone.new()
 		add_child(rz)
@@ -120,14 +121,27 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 		active_zone = rz
 		rz.request_exit_to_map.connect(func() -> void: load_location("global_map", 0))
 		rz.request_trader_dialog.connect(func() -> void: modal_requested.emit("trader", {}))
+		rz.request_police_terminal.connect(func() -> void: modal_requested.emit("police_terminal", {}))
+		rz.request_chopper.connect(func() -> void: modal_requested.emit("chopper", {}))
 
 	_apply_zone_atmosphere(is_underground)
-	var yaw := 135.0 if is_underground else 45.0
+	var yaw := 135.0 if is_underground else (225.0 if (loc_id == "bunker_alfa" and sub_floor == 0) else 45.0)
 	iso_cam.set_camera_params(IsoCamera.DEFAULT_FOV, IsoCamera.DEFAULT_PITCH_DEG, yaw, IsoCamera.DEFAULT_DISTANCE)
 	player.camera_yaw_deg = yaw
 	player.global_position = Vector3(spawn.x, 0.0, spawn.z)
 	player.velocity = Vector3.ZERO
 	iso_cam.snap_to_target()
+
+	# Spawn recoverable Player Corpse if player previously died in this persistent zone/floor!
+	var corpse := WorldState.get_corpse_at(loc_id, sub_floor)
+	if not corpse.is_empty() and is_instance_valid(active_zone):
+		var citems: Array = corpse.get("items", []) as Array
+		var cpos_a: Array = corpse.get("pos", [spawn.x, spawn.z]) as Array
+		if not citems.is_empty() and cpos_a.size() >= 2:
+			var pc := LootContainer.new()
+			pc.setup_player_corpse(loc_id, sub_floor, citems)
+			pc.position = Vector3(float(cpos_a[0]), 0.0, float(cpos_a[1]))
+			active_zone.add_child(pc)
 
 	EventBus.location_changed.emit(loc_id, sub_floor)
 	zone_ready.emit(loc_id, sub_floor)

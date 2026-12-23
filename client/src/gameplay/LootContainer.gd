@@ -9,6 +9,7 @@ var search_time: float = 1.15
 var searched: bool = false
 var items: Array[Dictionary] = []
 var persist_floor: int = -1
+var _player_corpse_loc: String = ""
 
 var _visual: Node3D = null
 var _interact: InteractableComp = null
@@ -49,13 +50,54 @@ func setup(p_id: String, p_name: String, prefab_id: String, p_table: String, p_f
 	)
 
 
+func setup_player_corpse(loc_id: String, p_floor: int, corpse_items: Array) -> void:
+	container_id = "player_corpse_%s_%d" % [loc_id, p_floor]
+	display_name = "Ваше тело (снаряжение)"
+	loot_table = ""
+	persist_floor = p_floor
+	_player_corpse_loc = loc_id
+	search_time = 0.45
+	searched = true
+	items.clear()
+	for v in corpse_items:
+		if v is Dictionary and not InventoryComp.is_slot_empty(v as Dictionary):
+			items.append((v as Dictionary).duplicate(true))
+
+	var rig := RigBuilder.build_rig("survivor", false, false)
+	if not rig.is_empty():
+		var rr := rig["root"] as Node3D
+		rr.position = Vector3(0.0, 0.16, 0.0)
+		rr.rotation_degrees = Vector3(90.0, 28.0, 0.0)
+		add_child(rr)
+		_visual = rr
+
+	_interact = InteractableComp.new()
+	_interact.interact_id = container_id
+	_interact.interact_kind = "corpse"
+	_interact.display_name = display_name
+	_interact.radius = 2.4
+	_interact.ring_radius = 0.95
+	_interact.add_to_group("interactables")
+	add_child(_interact)
+	_interact.interacted.connect(func(actor: Node3D) -> void:
+		if actor is PlayerController:
+			(actor as PlayerController).start_search(self, 0.35)
+	)
+
+
 func get_loot_items() -> Array[Dictionary]:
 	return items
 
 
 func set_loot_items(new_items: Array[Dictionary]) -> void:
 	items = new_items
-	if persist_floor >= 0:
+	if not _player_corpse_loc.is_empty():
+		WorldState.set_corpse_items(_player_corpse_loc, persist_floor, items)
+		if items.is_empty():
+			if _interact != null:
+				_interact.enabled = false
+			visible = false
+	elif persist_floor >= 0:
 		WorldState.bunker_container_states["%d:%s" % [persist_floor, container_id]] = items.duplicate(true)
 
 

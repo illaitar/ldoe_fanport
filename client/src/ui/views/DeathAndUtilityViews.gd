@@ -17,13 +17,19 @@ const BUILDER_BTNS_PREFAB: String = "be294776db2c4a0e72b051698d15b26d/BuilderBut
 const TRADER_PREFAB: String = "ba9c7c790f12a45a0186ecaa3edf3d40/ExchangeTraderPanel"
 
 const BENCH_CATALOG := {
-	"campfire":       {"title": "КОСТЁР",           "recipes": [{"in_id": "carrot", "in_cnt": 2, "out_id": "carrot_stew", "out_cnt": 1, "dur": 5.0}, {"in_id": "wood_log", "in_cnt": 2, "out_id": "charcoal", "out_cnt": 2, "dur": 6.0}]},
-	"wood_workbench": {"title": "СТОЛЯРНЫЙ СТАНОК", "recipes": [{"in_id": "wood_log", "in_cnt": 1, "out_id": "pine_plank", "out_cnt": 1, "dur": 4.0}]},
-	"smeltery":       {"title": "ПЛАВИЛЬНЯ",        "recipes": [{"in_id": "iron_ore", "in_cnt": 2, "out_id": "iron_bar", "out_cnt": 1, "dur": 6.0}, {"in_id": "scrap_metal", "in_cnt": 3, "out_id": "iron_bar", "out_cnt": 1, "dur": 5.0}]},
-	"sewing_table":   {"title": "ШВЕЙНЫЙ СТОЛ",     "recipes": [{"in_id": "plant_fiber", "in_cnt": 2, "out_id": "cloth", "out_cnt": 1, "dur": 4.0}, {"in_id": "raw_hide", "in_cnt": 2, "out_id": "leather", "out_cnt": 1, "dur": 5.0}]},
-	"rain_catcher":   {"title": "ВОДОСБОРНИК",      "recipes": [{"in_id": "empty_bottle", "in_cnt": 1, "out_id": "water_bottle", "out_cnt": 1, "dur": 5.0}]},
-	"garden_bed":     {"title": "ГРЯДКА",           "recipes": [{"in_id": "carrot_seed", "in_cnt": 1, "out_id": "carrot", "out_cnt": 2, "dur": 6.0}]},
+	"campfire":       {"title": "КОСТЁР",           "needs_fuel": true,  "recipes": [{"in_id": "raw_meat", "in_cnt": 1, "out_id": "steak", "out_cnt": 1, "dur": 4.5}, {"in_id": "carrot", "in_cnt": 2, "out_id": "carrot_stew", "out_cnt": 1, "dur": 5.0}, {"in_id": "wood_log", "in_cnt": 2, "out_id": "charcoal", "out_cnt": 2, "dur": 6.0}]},
+	"wood_workbench": {"title": "СТОЛЯРНЫЙ СТАНОК", "needs_fuel": false, "recipes": [{"in_id": "wood_log", "in_cnt": 1, "out_id": "pine_plank", "out_cnt": 1, "dur": 4.0}]},
+	"smeltery":       {"title": "ПЛАВИЛЬНЯ",        "needs_fuel": true,  "recipes": [{"in_id": "iron_ore", "in_cnt": 2, "out_id": "iron_bar", "out_cnt": 1, "dur": 6.0}, {"in_id": "scrap_metal", "in_cnt": 3, "out_id": "iron_bar", "out_cnt": 1, "dur": 5.0}, {"in_id": "iron_bar", "in_cnt": 3, "out_id": "steel_bar", "out_cnt": 1, "dur": 8.0}]},
+	"sewing_table":   {"title": "ШВЕЙНЫЙ СТОЛ",     "needs_fuel": false, "recipes": [{"in_id": "plant_fiber", "in_cnt": 2, "out_id": "cloth", "out_cnt": 1, "dur": 4.0}, {"in_id": "raw_hide", "in_cnt": 2, "out_id": "leather", "out_cnt": 1, "dur": 5.0}]},
+	"rain_catcher":   {"title": "ВОДОСБОРНИК",      "needs_fuel": false, "recipes": [{"in_id": "empty_bottle", "in_cnt": 1, "out_id": "water_bottle", "out_cnt": 1, "dur": 5.0}]},
+	"garden_bed":     {"title": "ГРЯДКА",           "needs_fuel": false, "recipes": [{"in_id": "carrot_seed", "in_cnt": 1, "out_id": "carrot", "out_cnt": 2, "dur": 6.0}]},
 }
+
+const FUEL_OPTIONS := [
+	{"id": "wood_log", "sec": 20.0, "label": "+Бревно (20с)"},
+	{"id": "pine_plank", "sec": 35.0, "label": "+Доска (35с)"},
+	{"id": "charcoal", "sec": 60.0, "label": "+Уголь (60с)"},
+]
 
 const TRADER_DEALS := [
 	{"in_id": "wood_log", "in_cnt": 10, "out_id": "glock", "out_cnt": 1},
@@ -42,6 +48,7 @@ const BUILD_PIECES := [
 
 # DeathDialog
 var _death_root: Control = null
+var _death_info_lbl: Label = null
 
 # Split-screen Workbench / Specialist Dialog
 var _split_root: Control = null
@@ -107,9 +114,26 @@ func _build_death_dialog() -> void:
 			respawn_requested.emit()
 		)
 		_death_root.add_child(rb)
+		_death_info_lbl = Label.new()
+		_death_info_lbl.anchor_left = 0.5; _death_info_lbl.anchor_right = 0.5
+		_death_info_lbl.anchor_top = 0.65; _death_info_lbl.anchor_bottom = 0.65
+		_death_info_lbl.offset_left = -340; _death_info_lbl.offset_right = 340
+		_death_info_lbl.offset_top = -24; _death_info_lbl.offset_bottom = 24
+		_death_info_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_death_info_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		_death_info_lbl.add_theme_font_size_override("font_size", 18)
+		_death_info_lbl.add_theme_color_override("font_color", Color(1.0, 0.88, 0.78))
+		if UiSpriteHelper.font_bold() != null:
+			_death_info_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+		_death_root.add_child(_death_info_lbl)
 
 
 func show_death() -> void:
+	if _death_info_lbl != null:
+		if WorldState.last_death_had_corpse:
+			_death_info_lbl.text = "Ваши вещи остались в вашем теле в локации «%s». Вернитесь, чтобы забрать их (1 тело на зону)!" % WorldState.last_death_loc_name
+		else:
+			_death_info_lbl.text = "Вы погибли во временной локации «%s» — вещи не подлежат восстановлению." % WorldState.last_death_loc_name
 	if _death_root != null:
 		_death_root.visible = true
 		InputHub.set_gameplay_blocked(true)
@@ -516,8 +540,9 @@ func _rebuild_specialist_ui(inv: InventoryComp) -> void:
 	pbg.add_child(pfill)
 
 	for pair in [
-		{"id": "dog_tag", "pts": 15, "name": "Сдать Армейский жетон (+15 реп.)"},
-		{"id": "bunker_notebook", "pts": 35, "name": "Сдать Записную книжку (+35 реп.)"},
+		{"id": "bunker_chevron", "pts": 5, "name": "Сдать Шеврон бойца (+5 реп.)"},
+		{"id": "dog_tag", "pts": 15, "name": "Сдать Жетон бойца (+15 реп.)"},
+		{"id": "bunker_notebook", "pts": 35, "name": "Сдать Блокнот специалиста (+35 реп.)"},
 	]:
 		var iid: String = pair["id"]
 		var pts: int = pair["pts"]
@@ -531,12 +556,163 @@ func _rebuild_specialist_ui(inv: InventoryComp) -> void:
 			var new_tier := WorldState.bunker_specialist_rep / 100
 			if new_tier > old_tier:
 				inv.add_item("floppy_disk", 1)
-				EventBus.toast_requested.emit("Награда Специалиста: получена «Дискета с координатами»!")
+				AudioHub.play_sfx("sounds_character_level_up", -2.0)
+				EventBus.toast_requested.emit("Награда Специалиста (Ур.%d): получена «Дискета с координатами»!" % (new_tier + 1))
 			else:
 				EventBus.toast_requested.emit("Репутация Специалиста +%d (%d/100)" % [pts, WorldState.bunker_specialist_rep % 100])
 			_rebuild_specialist_ui(inv)
 		)
 		_split_body.add_child(card)
+
+	# Authentic Floppy Disk Coordinate Terminal: consumes floppy_disk -> opens Floppy Forest on Global Map!
+	var have_floppy := inv.count_item("floppy_disk")
+	var floppy_card := _make_recipe_card(
+		"floppy_disk", 1, "c4_explosive", 1,
+		"Расшифровать Дискету с координатами",
+		"Открывает секретный лес со схроном на глобальной карте (есть: %d)" % have_floppy,
+		"ВВОД",
+		have_floppy > 0,
+		func() -> void:
+			if inv.count_item("floppy_disk") <= 0:
+				return
+			inv.remove_item("floppy_disk", 1)
+			WorldState.floppy_unlocked = true
+			AudioHub.play_sfx("sounds_character_craft_success", -2.0)
+			EventBus.toast_requested.emit("Координаты расшифрованы! На глобальной карте открыт «Схрон по дискете»!")
+			EventBus.world_state_changed.emit()
+			_rebuild_specialist_ui(inv)
+	)
+	_split_body.add_child(floppy_card)
+
+
+func open_chopper(inv: InventoryComp) -> void:
+	_active_bench = ""
+	_active_inv = inv
+	if _trader_root != null:
+		_trader_root.visible = false
+	_split_title.text = "ЧОППЕР — СБОРКА И ЗАПРАВКА"
+	_rebuild_chopper_ui(inv)
+	_split_root.visible = true
+	InputHub.set_gameplay_blocked(true)
+
+
+func _rebuild_chopper_ui(inv: InventoryComp) -> void:
+	_populate_inv_grid(_split_inv_grid, inv)
+	for ch in _split_body.get_children():
+		ch.queue_free()
+	_split_sub.text = ("Статус: СОБРАН (готов к поездкам!)  |  Топливо: %d / %d" % [int(WorldState.chopper_fuel), int(WorldState.MAX_CHOPPER_FUEL)]) if WorldState.chopper_built else "Установите все детали, чтобы открыть кнопку «Ехать» на глобальной карте."
+
+	if not WorldState.chopper_built:
+		for pid in ["chopper_wheel", "chopper_fork", "chopper_gastank", "engine_parts"]:
+			var need := int(WorldState.CHOPPER_REQUIRED_PARTS[pid])
+			var cur := int(WorldState.chopper_parts.get(pid, 0))
+			var have := inv.count_item(pid)
+			var pname := str(ConfigDB.get_item(pid).get("name", pid))
+			var card := _make_recipe_card(
+				pid, 1, pid, need,
+				"%s (%d / %d)" % [pname, cur, need],
+				"В инвентаре: %d" % have,
+				"УСТАНОВИТЬ" if cur < need else "ГОТОВО",
+				cur < need and have > 0,
+				func() -> void:
+					WorldState.add_chopper_part(pid, inv)
+					_rebuild_chopper_ui(inv)
+			)
+			_split_body.add_child(card)
+	# Fuel gauge + Refuel card
+	var fbg := ColorRect.new()
+	fbg.custom_minimum_size = Vector2(0, 14)
+	fbg.color = Color(0.08, 0.11, 0.10, 0.92)
+	_split_body.add_child(fbg)
+	var ffill := ColorRect.new()
+	ffill.anchor_left = 0.0; ffill.anchor_top = 0.0; ffill.anchor_bottom = 1.0
+	ffill.anchor_right = clampf(WorldState.chopper_fuel / WorldState.MAX_CHOPPER_FUEL, 0.0, 1.0)
+	ffill.color = Color(0.95, 0.65, 0.18, 1.0)
+	fbg.add_child(ffill)
+
+	var gas_have := inv.count_item("gasoline")
+	var fuel_card := _make_recipe_card(
+		"gasoline", 1, "gasoline", 1,
+		"Заправить бак (+25 топлива)",
+		"Топливо: %d/%d  |  Канистр бензина: %d" % [int(WorldState.chopper_fuel), int(WorldState.MAX_CHOPPER_FUEL), gas_have],
+		"ЗАПРАВИТЬ",
+		gas_have > 0 and WorldState.chopper_fuel < WorldState.MAX_CHOPPER_FUEL,
+		func() -> void:
+			WorldState.refuel_chopper(inv)
+			_rebuild_chopper_ui(inv)
+	)
+	_split_body.add_child(fuel_card)
+
+
+func open_police_terminal(inv: InventoryComp) -> void:
+	_active_bench = ""
+	_active_inv = inv
+	if _trader_root != null:
+		_trader_root.visible = false
+	_split_title.text = "ПОЛИЦЕЙСКИЙ УЧАСТОК — ТЕРМИНАЛ КАРТ"
+	_rebuild_police_ui(inv)
+	_split_root.visible = true
+	InputHub.set_gameplay_blocked(true)
+
+
+func _rebuild_police_ui(inv: InventoryComp) -> void:
+	_populate_inv_grid(_split_inv_grid, inv)
+	for ch in _split_body.get_children():
+		ch.queue_free()
+	_split_sub.text = "Рекорд волн Арены: %d  |  Обменивайте карты ПУ на снаряжение или повышайте ранг" % WorldState.police_wave_best
+
+	for pair in [
+		{"in_id": "police_badge_brown", "in_cnt": 1, "table": "police_chest_brown", "icon": "crowbar", "title": "Коричневый ящик ПУ (1 карта)"},
+		{"in_id": "police_badge_green", "in_cnt": 1, "table": "police_chest_green", "icon": "glock", "title": "Зелёный ящик ПУ (1 карта)"},
+		{"in_id": "police_badge_blue",  "in_cnt": 1, "table": "police_chest_blue",  "icon": "ak47", "title": "Синий элитный ящик ПУ (1 карта)"},
+	]:
+		var bid := str(pair["in_id"])
+		var have := inv.count_item(bid)
+		var tbl := str(pair["table"])
+		var card := _make_recipe_card(
+			bid, 1, str(pair["icon"]), 1,
+			str(pair["title"]),
+			"В наличии: %d карт" % have,
+			"ОТКРЫТЬ",
+			have >= 1,
+			func() -> void:
+				if inv.count_item(bid) <= 0:
+					return
+				inv.remove_item(bid, 1)
+				var rolled := ConfigDB.roll_loot(tbl)
+				var got := 0
+				for it in rolled:
+					got += inv.add_item(str(it["item_id"]), int(it["count"]))
+				AudioHub.play_sfx("sounds_loot_metal_open", -2.0)
+				EventBus.toast_requested.emit("Ящик ПУ открыт! Получено предметов: %d" % got)
+				_rebuild_police_ui(inv)
+		)
+		_split_body.add_child(card)
+
+	# Authentic 10-to-1 Blackport PD Inspector badge upgrade!
+	for up in [
+		{"from": "police_badge_brown", "to": "police_badge_green", "title": "Обмен 10 Коричневых → 1 Зелёная"},
+		{"from": "police_badge_green", "to": "police_badge_blue",  "title": "Обмен 10 Зелёных → 1 Синяя"},
+	]:
+		var fid := str(up["from"])
+		var tid := str(up["to"])
+		var fhave := inv.count_item(fid)
+		var ucard := _make_recipe_card(
+			fid, 10, tid, 1,
+			str(up["title"]),
+			"В наличии: %d / 10" % fhave,
+			"ОБМЕН",
+			fhave >= 10,
+			func() -> void:
+				if inv.count_item(fid) < 10:
+					return
+				inv.remove_item(fid, 10)
+				inv.add_item(tid, 1)
+				AudioHub.play_sfx("sounds_character_craft_success", -2.0)
+				EventBus.toast_requested.emit("Карта ПУ повышена!")
+				_rebuild_police_ui(inv)
+		)
+		_split_body.add_child(ucard)
 
 
 func open_workbench(bench_kind: String, inv: InventoryComp) -> void:
@@ -554,12 +730,14 @@ func _rebuild_workbench_ui() -> void:
 		return
 	_populate_inv_grid(_split_inv_grid, _active_inv)
 	var cfg: Dictionary = BENCH_CATALOG.get(_active_bench, BENCH_CATALOG["wood_workbench"])
+	var needs_fuel := bool(cfg.get("needs_fuel", false))
 	_split_title.text = str(cfg["title"])
 	var wb: Dictionary = WorldState.home_workbenches.get(_active_bench, {}) as Dictionary
 	var q_cnt := int(wb.get("queued", 0))
 	var r_cnt := int(wb.get("ready", 0))
+	var fuel_sec := float(wb.get("fuel_sec", 0.0))
 	var out_id := str(wb.get("out_id", ""))
-	_split_sub.text = "В очереди: %d  |  Готово к выдаче: %d" % [q_cnt, r_cnt]
+	_split_sub.text = ("В очереди: %d  |  Готово: %d  |  Топливо: %.0f с" % [q_cnt, r_cnt, fuel_sec]) if needs_fuel else ("В очереди: %d  |  Готово к выдаче: %d" % [q_cnt, r_cnt])
 	for ch in _split_body.get_children():
 		ch.queue_free()
 
@@ -584,6 +762,37 @@ func _rebuild_workbench_ui() -> void:
 	_bench_prog_fill.color = Color(0.24, 0.86, 0.76, 1.0)
 	pbg.add_child(_bench_prog_fill)
 
+	# Authentic LDoE Fuel Slot bar for Campfire & Smeltery!
+	if needs_fuel:
+		var frow := HBoxContainer.new()
+		frow.add_theme_constant_override("separation", 6)
+		pvb.add_child(frow)
+		for fo_v in FUEL_OPTIONS:
+			var fo := fo_v as Dictionary
+			var fid := str(fo["id"])
+			var fsec := float(fo["sec"])
+			var fhave := _active_inv.count_item(fid)
+			var fb := Button.new()
+			fb.text = "%s [%d]" % [str(fo["label"]), fhave]
+			fb.disabled = fhave <= 0
+			fb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			fb.custom_minimum_size = Vector2(0, 34)
+			fb.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.46, 0.24, 0.10, 0.95), Color(0.95, 0.62, 0.22), 1, 3))
+			fb.add_theme_stylebox_override("disabled", UiSpriteHelper.make_panel_style(Color(0.18, 0.18, 0.18, 0.7), Color(0.3, 0.3, 0.3, 0.5), 1, 3))
+			fb.add_theme_font_size_override("font_size", 12)
+			fb.pressed.connect(func() -> void:
+				if _active_inv.count_item(fid) <= 0:
+					return
+				_active_inv.remove_item(fid, 1)
+				var cur_wb: Dictionary = (WorldState.home_workbenches.get(_active_bench, {}) as Dictionary).duplicate(true)
+				cur_wb["needs_fuel"] = true
+				cur_wb["fuel_sec"] = float(cur_wb.get("fuel_sec", 0.0)) + fsec
+				WorldState.home_workbenches[_active_bench] = cur_wb
+				EventBus.toast_requested.emit("Добавлено топливо (+%.0f с)" % fsec)
+				_rebuild_workbench_ui()
+			)
+			frow.add_child(fb)
+
 	if r_cnt > 0 and not out_id.is_empty():
 		var take_b := Button.new()
 		take_b.text = "◄  ЗАБРАТЬ ГОТОВОЕ: %d × %s" % [r_cnt, str(ConfigDB.get_item(out_id).get("name", out_id))]
@@ -593,10 +802,13 @@ func _rebuild_workbench_ui() -> void:
 		if UiSpriteHelper.font_bold() != null:
 			take_b.add_theme_font_override("font", UiSpriteHelper.font_bold())
 		take_b.pressed.connect(func() -> void:
-			_active_inv.add_item(out_id, r_cnt)
-			wb["ready"] = 0
+			var added := _active_inv.add_item(out_id, r_cnt)
+			wb["ready"] = maxi(0, r_cnt - added)
 			WorldState.home_workbenches[_active_bench] = wb
-			EventBus.toast_requested.emit("Получено %d × %s" % [r_cnt, str(ConfigDB.get_item(out_id).get("name", out_id))])
+			if added > 0:
+				EventBus.toast_requested.emit("Получено %d × %s" % [added, str(ConfigDB.get_item(out_id).get("name", out_id))])
+			else:
+				EventBus.toast_requested.emit("Инвентарь полон! Освободите место, чтобы забрать предметы.")
 			_rebuild_workbench_ui()
 		)
 		_split_body.add_child(take_b)
@@ -624,9 +836,18 @@ func _rebuild_workbench_ui() -> void:
 				cur["out_id"] = o_id
 				cur["out_per"] = o_cnt
 				cur["dur"] = dur
+				cur["needs_fuel"] = needs_fuel
+				if needs_fuel and float(cur.get("fuel_sec", 0.0)) <= 0.0:
+					# Auto-load 1 wood log as starter fuel if player has wood_log!
+					if _active_inv.count_item("wood_log") > 0:
+						_active_inv.remove_item("wood_log", 1)
+						cur["fuel_sec"] = 20.0
 				cur["queued"] = int(cur.get("queued", 0)) + 1
 				WorldState.home_workbenches[_active_bench] = cur
-				EventBus.toast_requested.emit("Запущено производство на верстаке!")
+				if needs_fuel and float(cur.get("fuel_sec", 0.0)) <= 0.0:
+					EventBus.toast_requested.emit("В очереди — добавьте топливо (брёвна/уголь), чтобы запустить огонь!")
+				else:
+					EventBus.toast_requested.emit("Запущено производство на верстаке!")
 				_rebuild_workbench_ui()
 		)
 		_split_body.add_child(card)
@@ -637,15 +858,21 @@ func _process(_delta: float) -> void:
 		var wb: Dictionary = WorldState.home_workbenches.get(_active_bench, {}) as Dictionary
 		var q_cnt := int(wb.get("queued", 0))
 		var r_cnt := int(wb.get("ready", 0))
-		if q_cnt > 0:
+		var nf := bool(wb.get("needs_fuel", false))
+		var fsec := float(wb.get("fuel_sec", 0.0))
+		if q_cnt > 0 and nf and fsec <= 0.0:
+			_bench_status_lbl.text = "Нет топлива! Добавьте брёвна, доски или уголь (очередь: %d)" % q_cnt
+			if _bench_prog_fill != null:
+				_bench_prog_fill.anchor_right = 0.0
+		elif q_cnt > 0:
 			var dur := maxf(1.0, float(wb.get("dur", 6.0)))
 			var prog := clampf(float(wb.get("progress", 0.0)), 0.0, dur)
 			var rem := maxf(0.0, dur - prog)
-			_bench_status_lbl.text = "В работе... осталось %.1f с (в очереди: %d, готово: %d)" % [rem, q_cnt, r_cnt]
+			_bench_status_lbl.text = ("В работе... %.1f с  |  Топливо: %.0f с  (очередь: %d)" % [rem, fsec, q_cnt]) if nf else ("В работе... осталось %.1f с (в очереди: %d, готово: %d)" % [rem, q_cnt, r_cnt])
 			if _bench_prog_fill != null:
 				_bench_prog_fill.anchor_right = clampf(prog / dur, 0.0, 1.0)
 		else:
-			_bench_status_lbl.text = "Очередь пуста (готово к выдаче: %d)" % r_cnt
+			_bench_status_lbl.text = ("Очередь пуста (готово: %d  |  Топливо: %.0f с)" % [r_cnt, fsec]) if nf else ("Очередь пуста (готово к выдаче: %d)" % r_cnt)
 			if _bench_prog_fill != null:
 				_bench_prog_fill.anchor_right = 0.0
 		if r_cnt > 0 and _split_body.get_child_count() <= (BENCH_CATALOG.get(_active_bench, BENCH_CATALOG["wood_workbench"])["recipes"] as Array).size() + 1:

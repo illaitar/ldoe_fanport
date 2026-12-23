@@ -65,7 +65,7 @@ func rebuild_all() -> void:
 				if gz == -2:
 					entry["wall_n"] = 1
 				if gz == 1:
-					entry["wall_s"] = 2 if gx == 0 else 1 # framed doorway on south center
+					entry["wall_s"] = 20 if gx == 0 else 1 # framed doorway (20) on south center
 				if gx == -2:
 					entry["wall_w"] = 1
 				if gx == 1:
@@ -88,10 +88,34 @@ func place_piece(world_pos: Vector3, kind: String, inv: InventoryComp) -> bool:
 		if td.is_empty():
 			EventBus.toast_requested.emit("Здесь нечего сносить")
 			return false
+		# Authentic LDoE smart demolish: remove wall/door/window on nearest edge first, floor last, with partial refund!
+		var wall_val := int(td.get(side_key, 0))
+		if wall_val > 0:
+			td.erase(side_key)
+			WorldState.home_tiles[key] = td
+			inv.add_item("wood_log", 1)
+			rebuild_all()
+			AudioHub.play_sfx("sounds_builder_destroy", -2.0)
+			EventBus.toast_requested.emit("Стена снесена (+1 бревно)")
+			return true
+		var any_wall := ""
+		for sk in ["wall_n", "wall_s", "wall_w", "wall_e"]:
+			if int(td.get(sk, 0)) > 0:
+				any_wall = sk
+				break
+		if not any_wall.is_empty():
+			td.erase(any_wall)
+			WorldState.home_tiles[key] = td
+			inv.add_item("wood_log", 1)
+			rebuild_all()
+			AudioHub.play_sfx("sounds_builder_destroy", -2.0)
+			EventBus.toast_requested.emit("Стена снесена (+1 бревно)")
+			return true
 		WorldState.home_tiles.erase(key)
+		inv.add_item("wood_log", 1)
 		rebuild_all()
-		AudioHub.play_sfx("audio_sounds_loot_wood", -2.0)
-		EventBus.toast_requested.emit("Секция снесена")
+		AudioHub.play_sfx("sounds_builder_destroy", -2.0)
+		EventBus.toast_requested.emit("Пол снесён (+1 бревно)")
 		return true
 
 	if kind == "upgrade":
@@ -99,8 +123,8 @@ func place_piece(world_pos: Vector3, kind: String, inv: InventoryComp) -> bool:
 		if flv <= 0:
 			EventBus.toast_requested.emit("Сначала постройте пол")
 			return false
-		if flv >= 3:
-			EventBus.toast_requested.emit("Максимальный уровень (3)")
+		if flv >= 4:
+			EventBus.toast_requested.emit("Максимальный уровень (4 — Сталь)")
 			return false
 		if flv == 1:
 			if inv.count_item("pine_plank") < 3 and inv.count_item("wood_log") < 5:
@@ -108,19 +132,27 @@ func place_piece(world_pos: Vector3, kind: String, inv: InventoryComp) -> bool:
 				return false
 			if inv.count_item("pine_plank") >= 3: inv.remove_item("pine_plank", 3)
 			else: inv.remove_item("wood_log", 5)
-		else:
+		elif flv == 2:
 			if inv.count_item("stone") < 6:
-				EventBus.toast_requested.emit("Ур.3: нужно 6 Известняка")
+				EventBus.toast_requested.emit("Ур.3 (Камень): нужно 6 Известняка")
 				return false
 			inv.remove_item("stone", 6)
+		else:
+			if inv.count_item("steel_plate") < 4 and inv.count_item("steel_bar") < 5:
+				EventBus.toast_requested.emit("Ур.4 (Сталь): нужно 4 Стальных пластины или 5 Стальных слитков")
+				return false
+			if inv.count_item("steel_plate") >= 4: inv.remove_item("steel_plate", 4)
+			else: inv.remove_item("steel_bar", 5)
 		td["floor"] = flv + 1
 		for sk in ["wall_n", "wall_s", "wall_w", "wall_e"]:
 			var wv := int(td.get(sk, 0))
-			if wv in [1, 2]:
-				td[sk] = mini(3, wv + 1)
+			if wv in [1, 2, 3]:
+				td[sk] = mini(4, wv + 1)
+			elif wv == 20:
+				td[sk] = 21 # Upgraded Lv.2+ door!
 		WorldState.home_tiles[key] = td
 		rebuild_all()
-		AudioHub.play_sfx("audio_sounds_loot_wood", -1.5)
+		AudioHub.play_sfx("sounds_builder_landing", -1.5)
 		EventBus.toast_requested.emit("Улучшено до уровня %d!" % (flv + 1))
 		return true
 
@@ -142,7 +174,7 @@ func place_piece(world_pos: Vector3, kind: String, inv: InventoryComp) -> bool:
 		td[side_key] = 20 # 20 = door!
 	WorldState.home_tiles[key] = td
 	rebuild_all()
-	AudioHub.play_sfx("audio_sounds_loot_wood", -2.0)
+	AudioHub.play_sfx("sounds_builder_landing", -2.0)
 	return true
 
 
@@ -171,7 +203,7 @@ func _spawn_tile(key: String, td: Dictionary) -> void:
 	root.position = Vector3(cx, 0.0, cz)
 	add_child(root)
 
-	var flv := clampi(int(td.get("floor", 0)), 0, 3)
+	var flv := clampi(int(td.get("floor", 0)), 0, 4)
 	if flv > 0:
 		var fmesh := "Floor_0%d" % flv
 		var fsc := 0.91 if flv == 1 else (0.93 if flv == 2 else 0.95)
@@ -192,8 +224,8 @@ func _spawn_tile(key: String, td: Dictionary) -> void:
 			continue
 		var wpos := pair[1] as Vector3
 		var ry := float(pair[2])
-		if (pair[0] == "wall_s" and wlv == 2) or wlv == 20:
-			_spawn_home_door(root, wpos, ry)
+		if (pair[0] == "wall_s" and wlv == 2) or wlv in [20, 21]:
+			_spawn_home_door(root, wpos, ry, 2 if wlv == 21 else 1)
 		elif wlv == 10:
 			_spawn_apk_mesh(root, "Wall_Window_01", wpos + Vector3(0.0, -0.06, 0.0), ry, Vector3(0.96, 1.0, 1.0))
 			var sbw := StaticBody3D.new()
@@ -206,7 +238,7 @@ func _spawn_tile(key: String, td: Dictionary) -> void:
 			sbw.add_child(csw)
 			root.add_child(sbw)
 		else:
-			var wmesh := "Wall_0%d" % clampi(wlv, 1, 3)
+			var wmesh := "Wall_0%d" % clampi(wlv, 1, 4)
 			var wy := -0.10 if wlv == 1 else (-0.04 if wlv == 2 else 0.0)
 			_spawn_apk_mesh(root, wmesh, wpos + Vector3(0.0, wy, 0.0), ry, Vector3(0.96, 1.0, 1.0))
 			var sb := StaticBody3D.new()
@@ -220,20 +252,22 @@ func _spawn_tile(key: String, td: Dictionary) -> void:
 			root.add_child(sb)
 
 
-func _spawn_home_door(parent: Node3D, pos: Vector3, rot_y_deg: float) -> void:
+func _spawn_home_door(parent: Node3D, pos: Vector3, rot_y_deg: float, tier: int = 1) -> void:
 	var holder := Node3D.new()
 	holder.position = pos
 	holder.rotation_degrees.y = rot_y_deg
 	parent.add_child(holder)
 
-	# Authentic APK Wall_Doorway_01 frame seated flush onto the floor + hinged Door_01 at y=0.97!
-	_spawn_apk_mesh(holder, "Wall_Doorway_01", Vector3(0.0, -0.06, 0.0), 0.0, Vector3(0.96, 1.0, 1.0))
+	# Authentic APK Wall_Doorway_01/02 frame seated flush onto the floor + hinged Door_01/02 at y=0.97!
+	var frame_mesh := "Wall_Door_02" if (tier >= 2 and AssetRegistry.get_mesh("Wall_Door_02") != null) else "Wall_Doorway_01"
+	var leaf_mesh := "Door_02" if (tier >= 2 and AssetRegistry.get_mesh("Door_02") != null) else "Door_01"
+	_spawn_apk_mesh(holder, frame_mesh, Vector3(0.0, -0.06, 0.0), 0.0, Vector3(0.96, 1.0, 1.0))
 	var open_half := 0.43 * 0.96
 	var pivot := Node3D.new()
 	pivot.position = Vector3(-open_half, 0.97, 0.0)
 	holder.add_child(pivot)
 	var leaf_sx := (open_half * 2.0) / 0.858
-	_spawn_apk_mesh(pivot, "Door_01", Vector3.ZERO, 0.0, Vector3(leaf_sx, 1.0, 1.0))
+	_spawn_apk_mesh(pivot, leaf_mesh, Vector3.ZERO, 0.0, Vector3(leaf_sx, 1.0, 1.0))
 
 	# Left & right door jamb static colliders + toggleable center leaf blocker
 	var jamb_w := maxf(0.18, TILE_SIZE * 0.5 - open_half)

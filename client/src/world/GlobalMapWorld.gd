@@ -18,6 +18,7 @@ const CANON_LOCATIONS_POS := {
 	"motel": Vector3(7.66, 0.0, 13.48),
 	"police_station": Vector3(6.29, 0.0, 1.18),
 	"gas_station": Vector3(-11.68, 0.0, 14.73),
+	"floppy_forest": Vector3(-18.2, 0.0, 10.5),
 	"airdrop": Vector3(8.5, 0.0, -7.2),
 	"trader": Vector3(-9.2, 0.0, -5.8),
 }
@@ -25,6 +26,7 @@ const CANON_LOCATIONS_POS := {
 var locations_pos: Dictionary = {} # loc_id -> Vector3
 var map_camera: Camera3D = null
 var _player_pin: Node3D = null
+var _pin_bike: Node3D = null
 var _pin_anim: AnimationPlayer = null
 var _pin_clip: String = ""
 var _route_mesh: MeshInstance3D = null
@@ -140,6 +142,19 @@ func _build_player_pin() -> void:
 		_player_pin.add_child(rr)
 		_pin_anim = rig.get("anim_player", null) as AnimationPlayer
 		_play_pin_anim("idle", 1.0)
+	var bm := AssetRegistry.get_mesh("Khaki")
+	if bm == null:
+		bm = AssetRegistry.get_mesh("Army")
+	if bm != null:
+		var bmi := MeshInstance3D.new()
+		bmi.mesh = bm
+		bmi.scale = Vector3(0.75, 0.75, 0.75)
+		var bmat := MaterialFactory.make_prop_material("khaki")
+		for si in range(bm.get_surface_count()):
+			bmi.set_surface_override_material(si, bmat)
+		bmi.visible = false
+		_player_pin.add_child(bmi)
+		_pin_bike = bmi
 	add_child(_player_pin)
 
 
@@ -205,11 +220,17 @@ func _process(delta: float) -> void:
 			_player_pin.rotation.y = atan2(d.x, d.z)
 		_cam_target = _cam_target.lerp(_player_pin.position, minf(1.0, delta * 3.5))
 		set_route_preview(WorldState.travel_from, WorldState.travel_to)
-		if WorldState.travel_mode == "run":
+		if _pin_bike != null:
+			_pin_bike.visible = (WorldState.travel_mode == "ride")
+		if WorldState.travel_mode == "ride":
+			_play_pin_anim("idle", 1.0)
+		elif WorldState.travel_mode == "run":
 			_play_pin_anim("run", 1.35)
 		else:
 			_play_pin_anim("walk", 0.95)
 	else:
+		if _pin_bike != null:
+			_pin_bike.visible = false
 		_player_pin.position = get_location_pos(WorldState.last_playable_location_id) + Vector3(0.0, 0.15, 0.0)
 		_play_pin_anim("idle", 1.0)
 	_update_camera_transform()

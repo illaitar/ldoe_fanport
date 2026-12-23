@@ -13,6 +13,13 @@ var _joy_radius: float = 64.0
 var _hp_bar: ColorRect = null
 var _hp_lbl: Label = null
 var _lvl_lbl: Label = null
+var _xp_fill: ColorRect = null
+var _debuff_row: HBoxContainer = null
+var _debuff_hunger: TextureRect = null
+var _debuff_thirst: TextureRect = null
+var _debuff_stink: TextureRect = null
+var _debuff_cold: TextureRect = null
+var _debuff_gasmask: TextureRect = null
 var _enemy_panel: Control = null
 var _enemy_name: Label = null
 var _enemy_hp_lbl: Label = null
@@ -116,6 +123,18 @@ func _build_hud() -> void:
 	_loc_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
 	_loc_lbl.add_theme_constant_override("outline_size", 2)
 	hp_wrap.add_child(_loc_lbl)
+
+	# Authentic LDoE HUD survival debuff icons (Hunger, Thirst, Stink, Freeze/Cold, GasMask)
+	_debuff_row = HBoxContainer.new()
+	_debuff_row.position = Vector2(2, 58)
+	_debuff_row.add_theme_constant_override("separation", 6)
+	_debuff_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hp_wrap.add_child(_debuff_row)
+	_debuff_hunger = _make_debuff_icon("Icon_HungerTime", Color(1.0, 0.72, 0.28))
+	_debuff_thirst = _make_debuff_icon("Icon_ThirstTime", Color(0.36, 0.78, 1.0))
+	_debuff_stink = _make_debuff_icon("Icon_Stink", Color(0.55, 0.92, 0.34))
+	_debuff_cold = _make_debuff_icon("Icon_Freeze", Color(0.52, 0.86, 1.0))
+	_debuff_gasmask = _make_debuff_icon("Icon_GasMask", Color(0.75, 0.95, 0.78))
 
 	# 2. Top-Center Targeted Enemy HP Bar (1-to-1 with screenshot #4: "Бегун  80")
 	_enemy_panel = Control.new()
@@ -242,12 +261,12 @@ func _build_hud() -> void:
 	xp_bg.color = Color(1.0, 1.0, 1.0, 0.24)
 	xp_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(xp_bg)
-	var xp_fill := ColorRect.new()
-	xp_fill.anchor_left = 0.0; xp_fill.anchor_right = 0.36
-	xp_fill.anchor_top = 0.0; xp_fill.anchor_bottom = 1.0
-	xp_fill.color = Color(0.24, 0.88, 0.84, 0.95)
-	xp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	xp_bg.add_child(xp_fill)
+	_xp_fill = ColorRect.new()
+	_xp_fill.anchor_left = 0.0; _xp_fill.anchor_right = 0.36
+	_xp_fill.anchor_top = 0.0; _xp_fill.anchor_bottom = 1.0
+	_xp_fill.color = Color(0.24, 0.88, 0.84, 0.95)
+	_xp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	xp_bg.add_child(_xp_fill)
 
 	# 6. Bottom-Right Authentic APK Action Cluster (EXACT match to screenshots #1 & #4!)
 	# Sneak (bottom-right corner — real Icon_SneakingOff / Icon_SneakingOn!)
@@ -438,8 +457,10 @@ func _connect_events() -> void:
 		if target == player and amt > 0:
 			_dmg_vignette_alpha = minf(0.42, _dmg_vignette_alpha + 0.28)
 	)
-	EventBus.player_xp_changed.connect(func(lvl: int, _xp: int, _next: int) -> void:
+	EventBus.player_xp_changed.connect(func(lvl: int, xp: int, next_xp: int) -> void:
 		_lvl_lbl.text = "Ур. %d" % lvl
+		if _xp_fill != null:
+			_xp_fill.anchor_right = clampf(float(xp) / float(maxi(1, next_xp)), 0.0, 1.0)
 	)
 	EventBus.player_sneak_changed.connect(func(act: bool) -> void:
 		if _sneak_icon != null:
@@ -496,7 +517,36 @@ func _refresh_all() -> void:
 	_hp_lbl.text = str(player.health.hp)
 	_hp_bar.size.x = 264.0 * clampf(float(player.health.hp) / float(maxi(1, player.health.max_hp)), 0.0, 1.0)
 	_lvl_lbl.text = "Ур. %d" % WorldState.player_level
+	if _xp_fill != null:
+		_xp_fill.anchor_right = clampf(float(WorldState.player_xp) / float(maxi(1, WorldState.get_xp_for_next_level())), 0.0, 1.0)
 	_refresh_equipment_icons()
+	_refresh_debuff_icons()
+
+
+func _make_debuff_icon(sprite_name: String, tint: Color) -> TextureRect:
+	var tr := TextureRect.new()
+	tr.custom_minimum_size = Vector2(28, 28)
+	tr.visible = false
+	tr.modulate = tint
+	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiSpriteHelper.apply_sprite(tr, sprite_name)
+	_debuff_row.add_child(tr)
+	return tr
+
+
+func _refresh_debuff_icons() -> void:
+	if player == null or player.status == null:
+		return
+	if _debuff_hunger != null:
+		_debuff_hunger.visible = player.status.hunger <= 25.0
+	if _debuff_thirst != null:
+		_debuff_thirst.visible = player.status.thirst <= 25.0
+	if _debuff_stink != null:
+		_debuff_stink.visible = player.status.is_stinky()
+	if _debuff_cold != null:
+		_debuff_cold.visible = player.status.cold >= 35.0
+	if _debuff_gasmask != null:
+		_debuff_gasmask.visible = player.equipment != null and player.equipment.has_gas_mask()
 
 
 func _refresh_equipment_icons() -> void:
@@ -561,6 +611,7 @@ func _process(delta: float) -> void:
 			_status_vignette.color = Color(0.0, 0.0, 0.0, 0.0)
 	if player != null and is_instance_valid(player.current_enemy_target):
 		_on_enemy_target(player.current_enemy_target)
+	_refresh_debuff_icons()
 	if _minimap != null and player != null:
 		(_minimap as MinimapRadar).update_radar(player)
 

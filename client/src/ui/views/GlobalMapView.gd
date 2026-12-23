@@ -20,6 +20,9 @@ var _energy_bar: Control = null
 var _energy_bar_max_w: float = 200.0
 var _energy_txt: Label = null
 var _energy_timer: Label = null
+var _fuel_panel: Control = null
+var _fuel_txt: Label = null
+var _fuel_bar: Control = null
 var _coins_txt: Label = null
 var _loc_status_lbl: Label = null
 var _loc_name_lbl: Label = null
@@ -46,9 +49,17 @@ var _goto_notify: Control = null
 var _goto_notify_lbl: Label = null
 var _goto_btn_enter: Control = null
 var _goto_btns_panel: Control = null
+var _goto_btn_ride: Control = null
+var _goto_btn_run: Control = null
+var _goto_btn_walk: Control = null
+var _goto_ride_cost_lbl: Label = null
+var _goto_ride_time_lbl: Label = null
 var _goto_run_cost_lbl: Label = null
 var _goto_run_time_lbl: Label = null
 var _goto_walk_time_lbl: Label = null
+var _goto_fuel_panel: Control = null
+var _goto_fuel_txt: Label = null
+var _goto_fuel_bar: Control = null
 
 var _selected_loc: String = ""
 var _dialog_open: bool = false
@@ -141,7 +152,7 @@ func _build_map_ui() -> void:
 		"GoToSquad", "ImageConteiner", "Button_Chat", "Button_Social", "Danger_GrowthFundTest",
 		"ImgSeparator (2)", "Events", "ImgSeparator (1)", "Button_EndGameShop", "Button_Season",
 		"Button_Calendar", "Button_Acts", "Button_Store", "Button_Inbox", "ButtonSwitchCharacters",
-		"Panel_Fuel", "GroupAndQuestsContainer", "ButtonStore", "Notification", "ShortcutTip",
+		"GroupAndQuestsContainer", "ButtonStore", "Notification", "ShortcutTip",
 	]:
 		var arr: Variant = _map_ui_built.by_name.get(hide_nm, [])
 		if arr is Array:
@@ -168,6 +179,17 @@ func _build_map_ui() -> void:
 		var elbl := UnityUiBuilder.find_node(pe, "Label") as Label
 		if elbl != null:
 			elbl.text = AssetRegistry.tr_i2("ui_globalmap_energy", "Энергия")
+
+	# Bind Panel_Fuel (shown when Chopper is built!)
+	_fuel_panel = _map_ui_built.find_first("Panel_Fuel")
+	if _fuel_panel != null:
+		_fuel_bar = UnityUiBuilder.find_node(_fuel_panel, "Fuel_Bar")
+		var fimg := UnityUiBuilder.find_node(_fuel_panel, "Image")
+		if fimg != null:
+			_fuel_txt = UnityUiBuilder.find_label(fimg)
+		if _fuel_txt == null:
+			_fuel_txt = UnityUiBuilder.find_label(_fuel_panel)
+		_fuel_panel.visible = WorldState.chopper_built
 
 	# Bind CurrencyPanel
 	var cp := _map_ui_built.find_first("CurrencyPanel")
@@ -275,9 +297,9 @@ func _build_goto_dialog() -> void:
 	_goto_root.visible = false
 	add_child(_goto_root)
 
-	# Hide unused panels in GoToDialogNew
+	# Hide unused panels in GoToDialogNew (keep Panel_Fuel & ButtonRide bound for Chopper!)
 	for hide_nm in [
-		"Panel_Fuel", "LockedPanel", "ButtonSkip", "ButtonRide", "DefencePanel",
+		"LockedPanel", "ButtonSkip", "DefencePanel",
 		"WeatherPanel", "AutoPassingButtons", "Buttons", "BossPanel", "QuestPanel",
 		"RewardsPanel", "GuaranteedTitle", "GuaranteedRewards", "OptionalTitle", "OptionalRewards",
 		"ButtonStore",
@@ -307,6 +329,15 @@ func _build_goto_dialog() -> void:
 		var cp := UnityUiBuilder.find_node(pc, "CurrencyPanel")
 		if cp != null:
 			_goto_coins_txt = UnityUiBuilder.find_node(cp, "Count") as Label
+		_goto_fuel_panel = UnityUiBuilder.find_node(pc, "Panel_Fuel")
+		if _goto_fuel_panel != null:
+			_goto_fuel_bar = UnityUiBuilder.find_node(_goto_fuel_panel, "Fuel_Bar")
+			var fim := UnityUiBuilder.find_node(_goto_fuel_panel, "Image")
+			if fim != null:
+				_goto_fuel_txt = UnityUiBuilder.find_label(fim)
+			if _goto_fuel_txt == null:
+				_goto_fuel_txt = UnityUiBuilder.find_label(_goto_fuel_panel)
+			_goto_fuel_panel.visible = WorldState.chopper_built
 
 	# InfoPanel nodes (apply authentic LDOE dark olive-slate tint instead of untinted white UIGradient base!)
 	var ip := _goto_built.find_first("InfoPanel")
@@ -382,7 +413,35 @@ func _build_goto_dialog() -> void:
 
 		_goto_btns_panel = UnityUiBuilder.find_node(mp, "ButtonsPanel")
 		if _goto_btns_panel != null:
+			_goto_btn_ride = UnityUiBuilder.find_node(_goto_btns_panel, "ButtonRide")
+			if _goto_btn_ride != null:
+				var pr_r := UnityUiBuilder.find_node(_goto_btn_ride, "PriceRoot")
+				if pr_r != null:
+					_goto_ride_cost_lbl = UnityUiBuilder.find_node(pr_r, "Count") as Label
+					var pic_r := UnityUiBuilder.find_node(pr_r, "Icon")
+					if _goto_ride_cost_lbl != null:
+						_goto_ride_cost_lbl.anchor_left = 0.0; _goto_ride_cost_lbl.anchor_right = 0.62
+						_goto_ride_cost_lbl.anchor_top = 0.0; _goto_ride_cost_lbl.anchor_bottom = 1.0
+						_goto_ride_cost_lbl.offset_left = 0; _goto_ride_cost_lbl.offset_right = 0; _goto_ride_cost_lbl.offset_top = 0; _goto_ride_cost_lbl.offset_bottom = 0
+						_goto_ride_cost_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+						_goto_ride_cost_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+					if pic_r != null:
+						pic_r.anchor_left = 0.66; pic_r.anchor_right = 0.96
+						pic_r.anchor_top = 0.05; pic_r.anchor_bottom = 0.95
+						pic_r.offset_left = 0; pic_r.offset_right = 0; pic_r.offset_top = 0; pic_r.offset_bottom = 0
+				_goto_ride_time_lbl = UnityUiBuilder.find_node(_goto_btn_ride, "TimeDrive") as Label
+				if _goto_ride_time_lbl == null:
+					_goto_ride_time_lbl = UnityUiBuilder.find_node(_goto_btn_ride, "TimeRide") as Label
+				var rtxt0 := UnityUiBuilder.find_node(_goto_btn_ride, "Text") as Label
+				if rtxt0 != null:
+					rtxt0.text = "Ехать"
+				var brb := UnityUiBuilder.get_button(_goto_btn_ride)
+				if brb != null:
+					brb.pressed.connect(func() -> void: _start_travel(false, true))
+				_goto_btn_ride.visible = WorldState.chopper_built
+
 			var brun := UnityUiBuilder.find_node(_goto_btns_panel, "ButtonRun")
+			_goto_btn_run = brun
 			if brun != null:
 				# Center Run & Walk cleanly as a symmetric pair when Chopper Ride is hidden
 				brun.anchor_left = 0.5; brun.anchor_right = 0.5
@@ -407,28 +466,30 @@ func _build_goto_dialog() -> void:
 					rtxt.text = "Бежать"
 				var rb := UnityUiBuilder.get_button(brun)
 				if rb != null:
-					rb.pressed.connect(func() -> void: _start_travel(true))
+					rb.pressed.connect(func() -> void: _start_travel(true, false))
 
 			var bwalk := UnityUiBuilder.find_node(_goto_btns_panel, "ButtonWalk")
+			_goto_btn_walk = bwalk
 			if bwalk != null:
 				bwalk.anchor_left = 0.5; bwalk.anchor_right = 0.5
 				bwalk.offset_left = 21.0; bwalk.offset_right = 155.0
 				var iwalk := UnityUiBuilder.find_node(bwalk, "IconWalk")
 				if iwalk != null:
+					# APK sets scale=(-1, 1) with pivot (0.5, 0.5); reset Godot scale to (1, 1) and flip_h so it stays dead-center!
+					iwalk.scale = Vector2.ONE
+					if iwalk is TextureRect:
+						(iwalk as TextureRect).flip_h = true
 					iwalk.anchor_left = 0.5; iwalk.anchor_right = 0.5
 					iwalk.anchor_top = 0.5; iwalk.anchor_bottom = 0.5
 					iwalk.offset_left = -20.0; iwalk.offset_right = 20.0
 					iwalk.offset_top = -30.0; iwalk.offset_bottom = 30.0
-					var bg_w := iwalk.get_parent() as Control
-					if bg_w != null and bg_w.name == "BG":
-						iwalk.position = Vector2((bg_w.size.x - 40.0) * 0.5, (bg_w.size.y - 60.0) * 0.5)
 				_goto_walk_time_lbl = UnityUiBuilder.find_node(bwalk, "TimeWalk") as Label
 				var wtxt := UnityUiBuilder.find_node(bwalk, "Text") as Label
 				if wtxt != null:
 					wtxt.text = "Идти"
 				var wb := UnityUiBuilder.get_button(bwalk)
 				if wb != null:
-					wb.pressed.connect(func() -> void: _start_travel(false))
+					wb.pressed.connect(func() -> void: _start_travel(false, false))
 
 
 func _refresh_goto_dialog() -> void:
@@ -450,7 +511,7 @@ func _refresh_goto_dialog() -> void:
 		_goto_skulls[i].modulate = dcol
 
 	if _goto_fulldrop != null:
-		_goto_fulldrop.visible = (danger >= 2)
+		_goto_fulldrop.visible = (danger >= 2) and not (_selected_loc in WorldState.PERSISTENT_CORPSE_LOCATIONS)
 
 	var cur_loc := WorldState.last_playable_location_id
 	var here := (_selected_loc == cur_loc) and not WorldState.travel_active
@@ -466,6 +527,22 @@ func _refresh_goto_dialog() -> void:
 	if not here and map_world != null:
 		var dist := map_world.get_distance_between(cur_loc, _selected_loc)
 		var st := WorldState.calc_travel_stats(dist)
+		var has_bike := WorldState.chopper_built
+		if _goto_btn_ride != null:
+			_goto_btn_ride.visible = has_bike
+			if has_bike:
+				_goto_btn_ride.anchor_left = 0.5; _goto_btn_ride.anchor_right = 0.5
+				_goto_btn_ride.offset_left = -222.0; _goto_btn_ride.offset_right = -88.0
+		if _goto_btn_run != null:
+			_goto_btn_run.offset_left = -67.0 if has_bike else -155.0
+			_goto_btn_run.offset_right = 67.0 if has_bike else -21.0
+		if _goto_btn_walk != null:
+			_goto_btn_walk.offset_left = 88.0 if has_bike else 21.0
+			_goto_btn_walk.offset_right = 222.0 if has_bike else 155.0
+		if _goto_ride_cost_lbl != null:
+			_goto_ride_cost_lbl.text = str(int(st["fuel_cost"]))
+		if _goto_ride_time_lbl != null:
+			_goto_ride_time_lbl.text = "%d с" % int(ceilf(float(st["ride_sec"])))
 		if _goto_run_cost_lbl != null:
 			_goto_run_cost_lbl.text = str(int(st["energy_cost"]))
 		if _goto_run_time_lbl != null:
@@ -474,11 +551,11 @@ func _refresh_goto_dialog() -> void:
 			_goto_walk_time_lbl.text = "%d с" % int(st["walk_sec"])
 
 
-func _start_travel(run_mode: bool) -> void:
+func _start_travel(run_mode: bool, ride_mode: bool = false) -> void:
 	if map_world == null or _selected_loc.is_empty():
 		return
 	var dist := map_world.get_distance_between(WorldState.last_playable_location_id, _selected_loc)
-	var ok := WorldState.start_travel(_selected_loc, run_mode, dist)
+	var ok := WorldState.start_travel(_selected_loc, run_mode, dist, ride_mode)
 	if ok:
 		close_location_dialog()
 		_update_hud_labels()
@@ -497,6 +574,8 @@ func _rebuild_pins() -> void:
 	_pins.clear()
 	for lid in ConfigDB.locations.keys():
 		var ld := ConfigDB.get_location(str(lid))
+		if bool(ld.get("requires_floppy", false)) and not WorldState.floppy_unlocked:
+			continue
 		var danger := int(ld.get("danger", 0))
 		var col := Color(0.22, 0.72, 0.44) if danger <= 1 else (Color(0.88, 0.68, 0.16) if danger == 2 else Color(0.88, 0.24, 0.20))
 		var icon_nm := "Map_IconHome" if str(lid) == "home_base" else ("Map_IconEvent" if str(lid) in ["airdrop", "trader"] else "Map_IconZombie")
@@ -538,7 +617,17 @@ func _rebuild_pins() -> void:
 func _update_hud_labels() -> void:
 	var e_frac := clampf(WorldState.energy / float(WorldState.MAX_ENERGY), 0.0, 1.0)
 	var e_str := str(int(WorldState.energy))
-	var t_str := "Бункер: %s" % WorldState.get_bunker_reset_remaining_str()
+	var t_str := "Бункер: %s  |  Орда: %s" % [WorldState.get_bunker_reset_remaining_str(), WorldState.get_horde_remaining_str()]
+	var f_frac := clampf(WorldState.chopper_fuel / WorldState.MAX_CHOPPER_FUEL, 0.0, 1.0)
+	var f_str := str(int(WorldState.chopper_fuel))
+	if _fuel_panel != null:
+		_fuel_panel.visible = WorldState.chopper_built
+		if _fuel_txt != null: _fuel_txt.text = f_str
+		if _fuel_bar != null: _fuel_bar.anchor_right = f_frac
+	if _goto_fuel_panel != null:
+		_goto_fuel_panel.visible = WorldState.chopper_built
+		if _goto_fuel_txt != null: _goto_fuel_txt.text = f_str
+		if _goto_fuel_bar != null: _goto_fuel_bar.anchor_right = f_frac
 	if _energy_txt != null:
 		_energy_txt.text = e_str
 	if _energy_bar != null:
@@ -565,7 +654,7 @@ func _update_hud_labels() -> void:
 
 	_travel_bar.visible = WorldState.travel_active
 	if WorldState.travel_active:
-		var mode_s := "Бег" if WorldState.travel_mode == "run" else "Ходьба"
+		var mode_s := "Чоппер" if WorldState.travel_mode == "ride" else ("Бег" if WorldState.travel_mode == "run" else "Ходьба")
 		_travel_lbl.text = "%s → %s: %.1f с" % [mode_s, active_name, WorldState.travel_remaining]
 		var can_boost := (WorldState.travel_mode == "walk")
 		_boost_btn.visible = can_boost

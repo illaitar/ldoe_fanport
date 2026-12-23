@@ -164,7 +164,7 @@ func _build_hardmode() -> void:
 		var act := UnityUiBuilder.get_button(act_ctrl)
 		if act != null:
 			act.pressed.connect(func() -> void:
-				WorldState.reset_bunker_cycle(true)
+				WorldState.activate_bunker_hard_mode()
 				EventBus.toast_requested.emit("Протокол безопасности активирован! Арена Слепого открыта на 3-м этаже.")
 				close_dialog()
 				hardmode_activated.emit()
@@ -189,6 +189,7 @@ func _refresh_input() -> void:
 
 func _submit_code() -> void:
 	if _entered == WorldState.bunker_code:
+		WorldState.unlock_bunker_cycle()
 		close_dialog()
 		code_accepted.emit()
 	else:
