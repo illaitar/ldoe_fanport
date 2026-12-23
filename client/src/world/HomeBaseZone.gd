@@ -6,10 +6,16 @@ extends Node3D
 signal request_exit_to_map()
 signal request_workbench(bench_kind: String)
 signal request_chopper()
+signal request_recycler(fid: String)
+signal request_acid_bath(fid: String)
+signal request_gunsmith(fid: String)
+signal request_furniture_ui(fid: String)
 
 const EXIT_BORDER_M: float = 24.2
 
 var build_sys: BaseBuildSystem = null
+var furniture_sys: BaseFurnitureSystem = null
+var chopper: ChopperController = null
 var nav_grid: NavGrid = null
 var spawn_pos: Vector3 = Vector3(0.0, 0.0, 6.2)
 var _player: PlayerController = null
@@ -25,6 +31,13 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 
 	add_child(BunkerZone._make_wasteland_ground(64.0))
 
+	# Mount compiled Location_Home_2022 approach road & perimeter trees/bushes!
+	if not AssetRegistry.get_scene_spec("home_ruins").is_empty():
+		var ruins_root := Node3D.new()
+		ruins_root.name = "HomeRuinsEnv"
+		add_child(ruins_root)
+		SceneAssembler.assemble_scene("home_ruins", ruins_root, true)
+
 	build_sys = BaseBuildSystem.new()
 	add_child(build_sys)
 
@@ -35,93 +48,33 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 	truck.rotation_degrees.y = 32.0
 	add_child(truck)
 
-	# Radio Station -> reveals daily Bunker Alfa code
-	var radio := RigBuilder.build_prefab("radio_station", true)
-	radio.position = Vector3(-1.4, 0.08, -1.2)
-	add_child(radio)
-	var radio_ic := InteractableComp.new()
-	radio_ic.interact_id = "home_radio"
-	radio_ic.interact_kind = "radio"
-	radio_ic.display_name = "CB-Радио (код бункера)"
-	radio_ic.radius = 2.2
-	radio_ic.position = Vector3(-1.4, 0.0, -1.2)
-	radio_ic.add_to_group("interactables")
-	add_child(radio_ic)
-	radio_ic.interacted.connect(func(_actor: Node3D) -> void:
+	# Free-placement BaseFurnitureSystem (Chests Tier 1-4, Workbenches, Radio, Shower, Recycler, Acid Bath, Gunsmith Bench, Spike Traps!)
+	furniture_sys = BaseFurnitureSystem.new()
+	add_child(furniture_sys)
+	if WorldState.home_furniture_data.is_empty():
+		furniture_sys.migrate_starter_home_base(WorldState.home_tiles)
+		WorldState.home_furniture_data = furniture_sys.to_save_dict()
+	else:
+		furniture_sys.from_save_dict(WorldState.home_furniture_data, true)
+	furniture_sys.furniture_changed.connect(func() -> void:
+		WorldState.home_furniture_data = furniture_sys.to_save_dict()
+	)
+	furniture_sys.workbench_requested.connect(func(bk: String, _fid: String) -> void: request_workbench.emit(bk))
+	furniture_sys.recycler_requested.connect(func(fid: String) -> void: request_recycler.emit(fid))
+	furniture_sys.acid_bath_requested.connect(func(fid: String) -> void:
+		if is_instance_valid(_player):
+			var db := DragBoxCarrier.get_or_attach(_player)
+			if db != null and db.get_carried_cargo() == "infected_box":
+				if furniture_sys.acid_bath_insert_drag_box(fid, "infected_box"):
+					db.consume_carried_cargo()
+		request_acid_bath.emit(fid)
+	)
+	furniture_sys.gunsmith_requested.connect(func(fid: String) -> void: request_gunsmith.emit(fid))
+	furniture_sys.radio_requested.connect(func(_fid: String) -> void:
 		WorldState.bunker_code_known = true
 		EventBus.toast_requested.emit("Радиопередача: Код бункера «Альфа» сегодня — %s" % WorldState.bunker_code)
 	)
-
-	# Workbenches around base
-	for bcfg in [
-		{"id": "campfire",       "name": "Костёр",          "pos": Vector3(6.2, 0.0, 4.2)},
-		{"id": "wood_workbench", "name": "Столярный станок","pos": Vector3(6.8, 0.0, -1.5)},
-		{"id": "smeltery",       "name": "Плавильня",       "pos": Vector3(6.8, 0.0, -4.8)},
-		{"id": "sewing_table",   "name": "Швейный стол",    "pos": Vector3(-5.8, 0.0, -2.5)},
-		{"id": "rain_catcher",   "name": "Водосборник",     "pos": Vector3(-6.2, 0.0, 1.8)},
-		{"id": "garden_bed",     "name": "Грядка",          "pos": Vector3(2.8, 0.0, 7.6)},
-	]:
-		var pref := RigBuilder.build_prefab(str(bcfg["id"]), true)
-		pref.position = bcfg["pos"] as Vector3
-		add_child(pref)
-		var bic := InteractableComp.new()
-		bic.interact_id = "bench_" + str(bcfg["id"])
-		bic.interact_kind = "workbench"
-		bic.display_name = str(bcfg["name"])
-		bic.radius = 2.2
-		bic.position = bcfg["pos"] as Vector3
-		bic.add_to_group("interactables")
-		add_child(bic)
-		var bid := str(bcfg["id"])
-		bic.interacted.connect(func(_actor: Node3D) -> void: request_workbench.emit(bid))
-
-	# Starter home chest inside cabin
-	var home_chest := LootContainer.new()
-	home_chest.setup("home_chest_0", "Сундук базы", "crate", "yellow_crate", -1, 0.4)
-	home_chest.position = Vector3(1.5, 0.08, -1.5)
-	add_child(home_chest)
-
-	# Authentic Chopper Motorcycle right outside Home Base cabin (real APK Chopper mesh Khaki + khaki texture!)
-	var bike_pos := Vector3(-1.4, 0.0, 8.2)
-	var bike_mesh := AssetRegistry.get_mesh("Khaki")
-	if bike_mesh == null:
-		bike_mesh = AssetRegistry.get_mesh("Army")
-	if bike_mesh != null:
-		var bmi := MeshInstance3D.new()
-		bmi.name = "ChopperVisual"
-		bmi.mesh = bike_mesh
-		bmi.position = bike_pos
-		bmi.rotation_degrees.y = 48.0
-		var bmat := MaterialFactory.make_prop_material("khaki")
-		for si in range(bike_mesh.get_surface_count()):
-			bmi.set_surface_override_material(si, bmat)
-		add_child(bmi)
-	var bike_ic := InteractableComp.new()
-	bike_ic.interact_id = "home_chopper"
-	bike_ic.interact_kind = "workbench"
-	bike_ic.display_name = "Чоппер (сборка / заправка)"
-	bike_ic.radius = 2.5
-	bike_ic.ring_radius = 1.05
-	bike_ic.position = bike_pos
-	bike_ic.add_to_group("interactables")
-	add_child(bike_ic)
-	bike_ic.interacted.connect(func(_actor: Node3D) -> void: request_chopper.emit())
-
-	# Authentic Home Base Outdoor Shower (CleanlinessStructureController: uses 2 water_bottles -> 2 empty_bottles!)
-	var shower_pos := Vector3(-5.8, 0.0, 5.2)
-	var shower_pref := RigBuilder.build_prefab("rain_catcher", true)
-	shower_pref.position = shower_pos
-	add_child(shower_pref)
-	var sh_ic := InteractableComp.new()
-	sh_ic.interact_id = "home_shower"
-	sh_ic.interact_kind = "workbench"
-	sh_ic.display_name = "Душ базы (2 бутылки воды — смыть запах)"
-	sh_ic.radius = 2.4
-	sh_ic.ring_radius = 0.9
-	sh_ic.position = shower_pos
-	sh_ic.add_to_group("interactables")
-	add_child(sh_ic)
-	sh_ic.interacted.connect(func(actor: Node3D) -> void:
+	furniture_sys.shower_requested.connect(func(_fid: String, actor: Node3D) -> void:
 		if actor is PlayerController:
 			var pc := actor as PlayerController
 			if pc.inventory.count_item("water_bottle") < 2:
@@ -133,6 +86,20 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 				pc.status.wash_clean()
 			AudioHub.play_sfx("sounds_other_water", -4.0)
 			EventBus.toast_requested.emit("Вы помылись (-2 воды, +2 пустых бутылки). Запах смыт!")
+	)
+
+	# Real drivable 3D ChopperController right outside Home Base cabin (Khaki mesh + physics + trunk + rear cargo rack!)
+	chopper = ChopperController.new()
+	add_child(chopper)
+	chopper.global_position = Vector3(-1.4, 0.0, 8.2)
+	chopper.rotation_degrees.y = 48.0
+	chopper.setup(vfx, WorldState.chopper_trunk, int(WorldState.chopper_trunk.get("capacity", 4)))
+	chopper.assembly_requested.connect(func(_c: ChopperController) -> void: request_chopper.emit())
+	chopper.request_exit_to_map_mounted.connect(func() -> void:
+		if not _exiting_to_map:
+			_exiting_to_map = true
+			WorldState.arrived_by_chopper = true
+			request_exit_to_map.emit()
 	)
 
 	# Perimeter trees, rocks, berry bushes & grass tufts

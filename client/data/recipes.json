@@ -542,10 +542,22 @@
     "output_item_id": "iron_hatchet",
     "output_count": 1,
     "ingredients": [
-      {"item_id": "pine_plank", "count": 5},
-      {"item_id": "iron_bar", "count": 3},
-      {"item_id": "duct_tape", "count": 2},
-      {"item_id": "nails", "count": 3}
+      {
+        "item_id": "pine_plank",
+        "count": 5
+      },
+      {
+        "item_id": "iron_bar",
+        "count": 3
+      },
+      {
+        "item_id": "duct_tape",
+        "count": 2
+      },
+      {
+        "item_id": "nails",
+        "count": 3
+      }
     ]
   },
   "iron_pickaxe": {
@@ -557,10 +569,22 @@
     "output_item_id": "iron_pickaxe",
     "output_count": 1,
     "ingredients": [
-      {"item_id": "pine_plank", "count": 5},
-      {"item_id": "iron_bar", "count": 4},
-      {"item_id": "duct_tape", "count": 2},
-      {"item_id": "nails", "count": 3}
+      {
+        "item_id": "pine_plank",
+        "count": 5
+      },
+      {
+        "item_id": "iron_bar",
+        "count": 4
+      },
+      {
+        "item_id": "duct_tape",
+        "count": 2
+      },
+      {
+        "item_id": "nails",
+        "count": 3
+      }
     ]
   },
   "winter_hat": {
@@ -572,9 +596,18 @@
     "output_item_id": "winter_hat",
     "output_count": 1,
     "ingredients": [
-      {"item_id": "cloth", "count": 5},
-      {"item_id": "leather", "count": 4},
-      {"item_id": "raw_hide", "count": 4}
+      {
+        "item_id": "cloth",
+        "count": 5
+      },
+      {
+        "item_id": "leather",
+        "count": 4
+      },
+      {
+        "item_id": "raw_hide",
+        "count": 4
+      }
     ]
   },
   "winter_jacket": {
@@ -586,9 +619,18 @@
     "output_item_id": "winter_jacket",
     "output_count": 1,
     "ingredients": [
-      {"item_id": "cloth", "count": 6},
-      {"item_id": "leather", "count": 6},
-      {"item_id": "raw_hide", "count": 6}
+      {
+        "item_id": "cloth",
+        "count": 6
+      },
+      {
+        "item_id": "leather",
+        "count": 6
+      },
+      {
+        "item_id": "raw_hide",
+        "count": 6
+      }
     ]
   },
   "winter_pants": {
@@ -600,9 +642,18 @@
     "output_item_id": "winter_pants",
     "output_count": 1,
     "ingredients": [
-      {"item_id": "cloth", "count": 5},
-      {"item_id": "leather", "count": 5},
-      {"item_id": "raw_hide", "count": 5}
+      {
+        "item_id": "cloth",
+        "count": 5
+      },
+      {
+        "item_id": "leather",
+        "count": 5
+      },
+      {
+        "item_id": "raw_hide",
+        "count": 5
+      }
     ]
   },
   "winter_boots": {
@@ -614,9 +665,18 @@
     "output_item_id": "winter_boots",
     "output_count": 1,
     "ingredients": [
-      {"item_id": "cloth", "count": 4},
-      {"item_id": "leather", "count": 4},
-      {"item_id": "raw_hide", "count": 4}
+      {
+        "item_id": "cloth",
+        "count": 4
+      },
+      {
+        "item_id": "leather",
+        "count": 4
+      },
+      {
+        "item_id": "raw_hide",
+        "count": 4
+      }
     ]
   },
   "swat_hat": {
@@ -628,9 +688,18 @@
     "output_item_id": "swat_hat",
     "output_count": 1,
     "ingredients": [
-      {"item_id": "steel_plate", "count": 3},
-      {"item_id": "leather", "count": 5},
-      {"item_id": "cloth", "count": 5}
+      {
+        "item_id": "steel_plate",
+        "count": 3
+      },
+      {
+        "item_id": "leather",
+        "count": 5
+      },
+      {
+        "item_id": "cloth",
+        "count": 5
+      }
     ]
   },
   "swat_jacket": {
@@ -642,9 +711,166 @@
     "output_item_id": "swat_jacket",
     "output_count": 1,
     "ingredients": [
-      {"item_id": "steel_plate", "count": 5},
-      {"item_id": "leather", "count": 8},
-      {"item_id": "duct_tape", "count": 4}
+      {
+        "item_id": "steel_plate",
+        "count": 5
+      },
+      {
+        "item_id": "leather",
+        "count": 8
+      },
+      {
+        "item_id": "duct_tape",
+        "count": 4
+      }
+    ]
+  },
+  "iron_plate": {
+    "id": "iron_plate",
+    "name": "Железная пластина",
+    "description": "Прочная листовая сталь для сундуков и станков.",
+    "output_item_id": "iron_plate",
+    "output_count": 1,
+    "category": "base",
+    "unlock_level": 10,
+    "bp_cost": 1,
+    "ingredients": [
+      {
+        "item_id": "iron_bar",
+        "count": 2
+      }
+    ]
+  },
+  "recycler": {
+    "id": "recycler",
+    "name": "Переработчик",
+    "description": "Разбирает электронику, пушки и вещи на редкие ресурсы.",
+    "output_item_id": "recycler",
+    "output_count": 1,
+    "category": "base",
+    "unlock_level": 14,
+    "bp_cost": 2,
+    "ingredients": [
+      {
+        "item_id": "pine_plank",
+        "count": 10
+      },
+      {
+        "item_id": "iron_bar",
+        "count": 10
+      },
+      {
+        "item_id": "bolts",
+        "count": 5
+      },
+      {
+        "item_id": "scrap_metal",
+        "count": 8
+      }
+    ]
+  },
+  "gunsmith_bench": {
+    "id": "gunsmith_bench",
+    "name": "Оружейный стол",
+    "description": "Сборка и установка модификаций на оружие.",
+    "output_item_id": "gunsmith_bench",
+    "output_count": 1,
+    "category": "base",
+    "unlock_level": 12,
+    "bp_cost": 2,
+    "ingredients": [
+      {
+        "item_id": "pine_plank",
+        "count": 12
+      },
+      {
+        "item_id": "iron_bar",
+        "count": 12
+      },
+      {
+        "item_id": "bolts",
+        "count": 8
+      },
+      {
+        "item_id": "duct_tape",
+        "count": 4
+      }
+    ]
+  },
+  "acid_bath": {
+    "id": "acid_bath",
+    "name": "Кислотная ванна",
+    "description": "Очищает заражённые ящики с помощью кислоты и фильтров.",
+    "output_item_id": "acid_bath",
+    "output_count": 1,
+    "category": "base",
+    "unlock_level": 18,
+    "bp_cost": 3,
+    "ingredients": [
+      {
+        "item_id": "iron_plate",
+        "count": 10
+      },
+      {
+        "item_id": "steel_bar",
+        "count": 4
+      },
+      {
+        "item_id": "rubber_parts",
+        "count": 6
+      },
+      {
+        "item_id": "air_filter",
+        "count": 3
+      }
+    ]
+  },
+  "spike_trap": {
+    "id": "spike_trap",
+    "name": "Колья-ловушка",
+    "description": "Оборонительные колья против Орды и зомби.",
+    "output_item_id": "spike_trap",
+    "output_count": 1,
+    "category": "base",
+    "unlock_level": 6,
+    "bp_cost": 1,
+    "ingredients": [
+      {
+        "item_id": "wood_log",
+        "count": 6
+      },
+      {
+        "item_id": "rope",
+        "count": 2
+      },
+      {
+        "item_id": "scrap_metal",
+        "count": 2
+      }
+    ]
+  },
+  "shower": {
+    "id": "shower",
+    "name": "Душ",
+    "description": "Смывает запах с помощью 2 бутылок воды.",
+    "output_item_id": "shower",
+    "output_count": 1,
+    "category": "base",
+    "unlock_level": 4,
+    "bp_cost": 1,
+    "ingredients": [
+      {
+        "item_id": "wood_log",
+        "count": 5
+      },
+      {
+        "item_id": "scrap_metal",
+        "count": 3
+      },
+      {
+        "item_id": "water_bottle",
+        "count": 2
+      }
     ]
   }
 }

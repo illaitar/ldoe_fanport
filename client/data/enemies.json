@@ -140,5 +140,50 @@
     "grenade_cooldown": 5.0,
     "prefab": "bunker_turret",
     "loot_table": "turret_parts"
+  },
+  "savage_giant": {
+    "id": "savage_giant",
+    "name": "Дикий гигант",
+    "max_hp": 300,
+    "damage": 35,
+    "attack_cooldown": 1.5,
+    "attack_range": 1.85,
+    "move_speed": 2.9,
+    "aggro_radius": 9.0,
+    "sneak_aggro_mult": 0.45,
+    "scale_mult": 1.15,
+    "loot_table": "zombie_frenzied_giant",
+    "rig": "frenzied_giant"
+  },
+  "ravager": {
+    "id": "ravager",
+    "name": "Разоритель",
+    "max_hp": 1000,
+    "damage": 40,
+    "armor": 10,
+    "attack_cooldown": 1.6,
+    "attack_range": 2.1,
+    "move_speed": 2.6,
+    "aggro_radius": 10.0,
+    "sneak_aggro_mult": 0.5,
+    "scale_mult": 1.25,
+    "is_boss": true,
+    "loot_table": "zombie_frenzied_giant",
+    "rig": "toxic_abomination"
+  },
+  "riot_zombie": {
+    "id": "riot_zombie",
+    "name": "Зомби-полицейский со щитом",
+    "max_hp": 250,
+    "damage": 18,
+    "armor": 15,
+    "attack_cooldown": 1.35,
+    "attack_range": 1.6,
+    "move_speed": 2.4,
+    "aggro_radius": 8.5,
+    "sneak_aggro_mult": 0.45,
+    "has_riot_shield": true,
+    "loot_table": "police_zombie_drop",
+    "rig": "floater_bloater"
   }
 }

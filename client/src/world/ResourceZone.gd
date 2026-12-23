@@ -154,6 +154,25 @@ func _build_resource_biome(biome: String, danger: int, rng: RandomNumberGenerato
 		en.rotation.y = rng.randf() * TAU
 		add_child(en)
 
+	# Authentic AI Survivor bots (heal <45% HP, flee <25%, drop lootable corpse with partial-durability gear!)
+	var bot_cnt := 2 if danger >= 3 else 1
+	for bi in range(bot_cnt):
+		var bot := AiSurvivorController.new()
+		bot.position = pick_spot.call(4.5)
+		add_child(bot)
+		bot.setup(danger, "%s_bot_%d" % [location_id, bi], player, nav_grid, vfx)
+
+	# Authentic Wildlife (Deer stealth ambush, Wolf/Rabid Wolf aggro, Fox) using real APK animal meshes!
+	var wildlife_list: Array[String] = ["deer", "deer", "wolf" if danger < 2 else "rabid_wolf"]
+	if biome == "pine":
+		wildlife_list.append("fox")
+	for wi in range(wildlife_list.size()):
+		var wl := WildlifeController.new()
+		wl.position = pick_spot.call(4.0)
+		add_child(wl)
+		wl.setup(wildlife_list[wi], "%s_wl_%d" % [location_id, wi], player, nav_grid, vfx)
+		wl.effect_system = WorldState.perks
+
 
 func _build_airdrop(rng: RandomNumberGenerator, player: PlayerController, vfx: VfxPool) -> void:
 	spawn_pos = Vector3(0.0, 0.0, 9.2)
@@ -390,6 +409,8 @@ func _build_floppy_forest(rng: RandomNumberGenerator, player: PlayerController, 
 	drop.setup("floppy_main_chest", "Схрон по дискете (элитный лут)", "airdrop_crate", "floppy_chest", -1, 1.6)
 	drop.position = Vector3(0.0, 0.0, -2.0)
 	add_child(drop)
+	# Carryable Infected Box (DragBoxEffect -> load onto Chopper rear rack -> Acid Bath at Home Base!)
+	DragBoxCarrier.spawn_world_pickup("infected_box", self, Vector3(2.2, 0.0, -1.6))
 	for zi in range(7):
 		var ang := float(zi) * TAU / 7.0
 		var en := EnemyController.new()

@@ -17,6 +17,10 @@ var _input_lbl: Label = null
 var _denied_lbl: Label = null
 var _hint_lbl: Label = null
 var _cursor: Control = null
+var _cursor_base_left: float = 0.0
+var _cursor_w: float = 18.0
+var _confirm_ctrl: Control = null
+var _confirm_lbl: Label = null
 var _entered: String = ""
 var _blink_t: float = 0.0
 
@@ -78,6 +82,9 @@ func _build_keypad() -> void:
 	_input_lbl = _find_node(_apk_root, "InputText") as Label
 	_denied_lbl = _find_node(_apk_root, "DeniedText") as Label
 	_cursor = _find_node(_apk_root, "InputCursor")
+	if _cursor != null:
+		_cursor_base_left = _cursor.offset_left
+		_cursor_w = maxf(16.0, _cursor.offset_right - _cursor.offset_left)
 	if _denied_lbl != null:
 		_denied_lbl.visible = false
 
@@ -91,15 +98,13 @@ func _build_keypad() -> void:
 	if ads_b != null:
 		ads_b.visible = false
 
-	var confirm_ctrl := _find_node(_apk_root, "ButtonConfirm")
-	var confirm_b := UnityUiBuilder.get_button(confirm_ctrl)
+	_confirm_ctrl = _find_node(_apk_root, "ButtonConfirm")
+	var confirm_b := UnityUiBuilder.get_button(_confirm_ctrl)
 	if confirm_b != null:
 		confirm_b.pressed.connect(_submit_code)
-	if confirm_ctrl != null:
-		confirm_ctrl.self_modulate = Color(0.18, 0.34, 0.22, 1.0)
-		var clbl := _find_label(confirm_ctrl)
-		if clbl != null:
-			clbl.add_theme_color_override("font_color", Color(0.84, 1.0, 0.80))
+	if _confirm_ctrl != null:
+		_confirm_lbl = _find_label(_confirm_ctrl)
+		_update_confirm_visual()
 
 	# Bind & style all 13 real APK keypad keys cleanly (dark terminal green keys + crisp phosphor digits!)
 	var key_map := [
@@ -179,12 +184,49 @@ func _on_key_press(ch: String) -> void:
 			_entered = _entered.substr(0, _entered.length() - 1)
 	elif _entered.length() < 8:
 		_entered += ch
+	AudioHub.play_sfx("sounds_button_click", -8.0)
+	_blink_t = 0.0
 	_refresh_input()
 
 
 func _refresh_input() -> void:
 	if _input_lbl != null:
 		_input_lbl.text = _entered
+	if _cursor != null:
+		var text_w := 0.0
+		if _input_lbl != null and not _entered.is_empty():
+			var fnt := _input_lbl.get_theme_font("font")
+			if fnt == null:
+				fnt = UiSpriteHelper.font_bold()
+			var fsz := _input_lbl.get_theme_font_size("font_size")
+			if fsz <= 0:
+				fsz = 40
+			if fnt != null:
+				text_w = fnt.get_string_size(_entered, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x
+			else:
+				text_w = float(_entered.length()) * 24.0
+		_cursor.offset_left = _cursor_base_left + text_w + (4.0 if text_w > 0.0 else 0.0)
+		_cursor.offset_right = _cursor.offset_left + _cursor_w
+		_cursor.visible = true
+	_update_confirm_visual()
+
+
+func _update_confirm_visual() -> void:
+	if _confirm_ctrl == null:
+		return
+	var n := _entered.length()
+	if n >= 5:
+		_confirm_ctrl.self_modulate = Color(0.54, 1.0, 0.44, 1.0)
+		if _confirm_lbl != null:
+			_confirm_lbl.add_theme_color_override("font_color", Color(0.06, 0.12, 0.07))
+	elif n > 0:
+		_confirm_ctrl.self_modulate = Color(0.32, 0.62, 0.34, 0.92)
+		if _confirm_lbl != null:
+			_confirm_lbl.add_theme_color_override("font_color", Color(0.86, 1.0, 0.84))
+	else:
+		_confirm_ctrl.self_modulate = Color(0.20, 0.28, 0.22, 0.72)
+		if _confirm_lbl != null:
+			_confirm_lbl.add_theme_color_override("font_color", Color(0.55, 0.66, 0.58))
 
 
 func _submit_code() -> void:

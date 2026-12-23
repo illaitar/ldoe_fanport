@@ -11,7 +11,9 @@ var _elev_parts: Dictionary = {}
 var _elev_anim: Dictionary = {}
 var _anim_playing: bool = false
 var _anim_t: float = 0.0
+var _riding: bool = false
 var _elev_interact: InteractableComp = null
+var _underground_doors: Array[MeshInstance3D] = []
 
 
 func setup_surface(spec: Dictionary) -> void:
@@ -76,6 +78,24 @@ func setup_surface(spec: Dictionary) -> void:
 	_elev_interact.interacted.connect(func(_actor: Node3D) -> void: lift_requested.emit(0))
 
 
+func get_surface_exit_spawn() -> Vector3:
+	if _elev_root != null:
+		return _elev_root.position + Vector3(0.0, 0.0, 2.3)
+	return Vector3(1.0, 0.0, 6.3)
+
+
+func play_surface_arrival_doors() -> void:
+	if _elev_anim.is_empty():
+		return
+	var dur := float(_elev_anim.get("duration", 7.267))
+	# Start at risen cabin with doors shut (~82% of clip), smoothly slide doors open!
+	var t_start := dur * 0.80
+	apply_surface_pose(t_start)
+	AudioHub.play_sfx("sounds_hydraulic_door", -3.0)
+	var tw := create_tween()
+	tw.tween_method(apply_surface_pose, t_start, dur, 0.65).set_trans(Tween.TRANS_SINE)
+
+
 func play_surface_open_animation() -> void:
 	if _elev_anim.is_empty():
 		WorldState.bunker_unlocked = true
@@ -87,8 +107,54 @@ func play_surface_open_animation() -> void:
 	AudioHub.play_sfx("sounds_other_open_bunker_alpha", -1.0)
 	var cam := get_viewport().get_camera_3d()
 	if cam is IsoCamera:
-		(cam as IsoCamera).add_shake(0.55)
+		var icam := cam as IsoCamera
+		icam.add_shake(0.55)
+		if _elev_root != null:
+			icam.set_cinematic_focus(_elev_root.global_position + Vector3(0.0, 0.8, 0.0))
 	EventBus.toast_requested.emit("Код принят! Подъём лифта бункера «Альфа»...")
+
+
+func play_elevator_ride(player: Node3D, going_down: bool, on_complete: Callable) -> void:
+	if _riding:
+		return
+	_riding = true
+	InputHub.set_gameplay_blocked(true)
+	AudioHub.play_sfx("sounds_hydraulic_door", -3.0)
+	var cam := get_viewport().get_camera_3d()
+	var tw := create_tween()
+	if floor_idx == 0 and _elev_root != null:
+		# Step into surface elevator cabin, close doors, lower cabin into shaft!
+		if is_instance_valid(player):
+			tw.tween_property(player, "global_position", _elev_root.global_position + Vector3(0.0, 0.0, 0.25), 0.35).set_trans(Tween.TRANS_SINE)
+		var dur := float(_elev_anim.get("duration", 7.267))
+		if not _elev_anim.is_empty():
+			tw.tween_method(apply_surface_pose, dur, dur * 0.78, 0.45).set_trans(Tween.TRANS_SINE)
+		tw.tween_callback(func() -> void:
+			AudioHub.play_sfx("sounds_other_open_bunker_alpha", -4.0)
+			if cam is IsoCamera:
+				(cam as IsoCamera).add_shake(0.32)
+		)
+		var start_y := _elev_root.position.y
+		tw.tween_property(_elev_root, "position:y", start_y - 2.35, 0.65).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		if is_instance_valid(player):
+			tw.parallel().tween_property(player, "global_position:y", -2.35, 0.65).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	else:
+		# Underground elevator door slide + cabin rumble transition!
+		tw.tween_callback(func() -> void:
+			AudioHub.play_sfx("sounds_other_open_bunker_alpha", -5.0)
+			if cam is IsoCamera:
+				(cam as IsoCamera).add_shake(0.28)
+		)
+		for dm in _underground_doors:
+			if is_instance_valid(dm):
+				tw.parallel().tween_property(dm, "position:y", dm.position.y + (-0.25 if going_down else 0.25), 0.55).set_trans(Tween.TRANS_SINE)
+		tw.tween_interval(0.75)
+	tw.tween_callback(func() -> void:
+		_riding = false
+		InputHub.set_gameplay_blocked(false)
+		if on_complete.is_valid():
+			on_complete.call()
+	)
 
 
 func play_surface_stuck_shake() -> void:
@@ -114,6 +180,9 @@ func _process(delta: float) -> void:
 		WorldState.bunker_unlocked = true
 		if _elev_interact != null:
 			_elev_interact.enabled = true
+		var cam := get_viewport().get_camera_3d()
+		if cam is IsoCamera:
+			(cam as IsoCamera).clear_cinematic_focus()
 		EventBus.toast_requested.emit("Лифт готов! Подойдите к кабине для спуска.")
 		EventBus.bunker_state_changed.emit()
 
@@ -162,7 +231,9 @@ func setup_underground(p_floor: int, spec: Dictionary) -> Vector3:
 
 		# Render elevator door mesh if present
 		if el.has("door") and el["door"] is Dictionary:
-			SceneAssembler.build_render_item(el["door"] as Dictionary, self, true)
+			var dmi := SceneAssembler.build_render_item(el["door"] as Dictionary, self, true)
+			if dmi != null:
+				_underground_doors.append(dmi)
 
 		# Avoid duplicate overlapping triggers of the same elevator kind
 		var key := "%s_%d_%d" % [kind, int(round(pos.x * 0.5)), int(round(pos.z * 0.5))]

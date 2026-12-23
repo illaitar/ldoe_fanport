@@ -46,6 +46,7 @@ func setup(p_floor: int, spec: Dictionary, assembled_doors: Array, p_nav: NavGri
 	door_body.collision_mask = 0
 	add_child(door_body)
 
+	var unpaired_idx := 0
 	for dc_v in (spec.get("door_colliders", []) as Array):
 		if not (dc_v is Dictionary):
 			continue
@@ -73,26 +74,51 @@ func setup(p_floor: int, spec: Dictionary, assembled_doors: Array, p_nav: NavGri
 			if d < best_d:
 				best_d = d
 				best_gid = str(gid)
-		if not best_gid.is_empty():
-			var g: Dictionary = groups[best_gid] as Dictionary
-			(g["colliders"] as Array).append(cs)
-			(g["col_specs"] as Array).append({"pos": dpos, "size": dsz, "quat": dq})
-			if nav_grid != null:
-				nav_grid.stamp_box(dpos, dsz, dq, true)
+		if best_gid.is_empty():
+			# Recover unnamed APK doorways (e.g., 3 north Lobby locker doors at z=16!) so they never stay permanently blocked!
+			unpaired_idx += 1
+			best_gid = "dg_recovered_%d" % unpaired_idx
+			groups[best_gid] = {
+				"group_id": best_gid,
+				"kind": "normal",
+				"root_pos": Vector3(dpos.x, 0.0, dpos.z),
+				"leaves": [],
+				"colliders": [],
+				"col_specs": [],
+				"open": false,
+				"interact": null,
+			}
+			# Grab any nearby door MeshInstance3D inside parent StaticWorld so it visibly slides open too
+			var pnode := get_parent()
+			if pnode != null:
+				var sw := pnode.get_node_or_null("StaticWorld")
+				if sw != null:
+					for ch in sw.get_children():
+						if ch is MeshInstance3D:
+							var cmi := ch as MeshInstance3D
+							if Vector2(cmi.position.x - dpos.x, cmi.position.z - dpos.z).length() < 1.25 and absf(cmi.position.y - 0.95) < 1.2:
+								var mb := cmi.get_aabb().size
+								if mb.y > 1.3 and mb.y < 3.2 and minf(mb.x, mb.z) < 0.65:
+									(groups[best_gid]["leaves"] as Array).append({"node": cmi, "closed_pos": cmi.position, "name": cmi.name})
+		var g: Dictionary = groups[best_gid] as Dictionary
+		(g["colliders"] as Array).append(cs)
+		(g["col_specs"] as Array).append({"pos": dpos, "size": dsz, "quat": dq})
+		if nav_grid != null:
+			nav_grid.stamp_box(dpos, dsz, dq, true)
 
-	# 3. Attach InteractableComp for openable doorways & restore persisted open doors
+	# 3. Attach InteractableComp centered on actual doorway geometry & restore persisted open doors
 	for gid in groups.keys():
 		var g: Dictionary = groups[gid] as Dictionary
 		var kind := str(g["kind"])
-		var rp: Vector3 = g["root_pos"] as Vector3
-		# Pure decorative/broken/sealed doors still show toast if interacted, never open!
+		var center_xz := _compute_door_center(g)
+		g["center_pos"] = center_xz
 		var ic := InteractableComp.new()
 		ic.interact_id = "door_" + str(gid)
 		ic.interact_kind = "door"
 		ic.display_name = _label_for_kind(kind)
-		ic.radius = 2.25
-		ic.ring_radius = 0.85
-		ic.position = Vector3(rp.x, 0.0, rp.z)
+		ic.radius = 1.65 if (kind == "sealed" or kind == "broken") else 2.25
+		ic.ring_radius = 0.72 if (kind == "sealed" or kind == "broken") else 0.85
+		ic.position = Vector3(center_xz.x, 0.0, center_xz.z)
 		ic.add_to_group("interactables")
 		add_child(ic)
 		g["interact"] = ic
@@ -100,6 +126,25 @@ func setup(p_floor: int, spec: Dictionary, assembled_doors: Array, p_nav: NavGri
 
 		if WorldState.is_door_opened(floor_idx, str(gid)):
 			_apply_open(g, true)
+
+
+func _compute_door_center(g: Dictionary) -> Vector3:
+	var cspecs: Array = g.get("col_specs", []) as Array
+	if not cspecs.is_empty():
+		var acc := Vector3.ZERO
+		for cs_v in cspecs:
+			acc += (cs_v as Dictionary)["pos"] as Vector3
+		acc /= float(cspecs.size())
+		return Vector3(acc.x, 0.0, acc.z)
+	var leaves: Array = g.get("leaves", []) as Array
+	if not leaves.is_empty():
+		var acc2 := Vector3.ZERO
+		for lv in leaves:
+			acc2 += (lv as Dictionary)["closed_pos"] as Vector3
+		acc2 /= float(leaves.size())
+		return Vector3(acc2.x, 0.0, acc2.z)
+	var rp: Vector3 = g["root_pos"] as Vector3
+	return Vector3(rp.x, 0.0, rp.z)
 
 
 func try_open_door(group_id: String, actor: Node3D) -> bool:
@@ -143,13 +188,36 @@ func _apply_open(g: Dictionary, instant: bool) -> void:
 			var cspec := cspec_v as Dictionary
 			nav_grid.stamp_box(cspec["pos"] as Vector3, (cspec["size"] as Vector3) + Vector3(0.45, 0.0, 0.45), cspec["quat"] as Quaternion, false)
 	var leaves: Array = g["leaves"] as Array
+	# Compute exact geometric outward slide direction so mirrored Unity->Godot double doors ALWAYS open outward!
+	var mid := Vector3.ZERO
+	if leaves.size() >= 2:
+		for lv in leaves:
+			mid += (lv as Dictionary)["closed_pos"] as Vector3
+		mid /= float(leaves.size())
+	else:
+		mid = g.get("center_pos", g["root_pos"]) as Vector3
 	for li in range(leaves.size()):
 		var ld := leaves[li] as Dictionary
 		var leaf := ld["node"] as MeshInstance3D
 		var base_p := ld["closed_pos"] as Vector3
-		var lname := str(ld["name"]).to_lower()
-		var slide_sign := -1.0 if ("left" in lname or li == 0) else 1.0
-		var slide_dir := leaf.global_transform.basis.x.normalized() * (1.15 * slide_sign)
+		var slide_dir := Vector3.ZERO
+		if leaves.size() >= 2:
+			var out_v := base_p - mid
+			out_v.y = 0.0
+			if out_v.length_squared() > 0.001:
+				slide_dir = out_v.normalized() * 1.18
+			else:
+				var sgn := 1.0 if li == 0 else -1.0
+				slide_dir = leaf.global_transform.basis.x.normalized() * (1.18 * sgn)
+		else:
+			# Single leaf slides along its doorway axis away from the doorway center into the wall pocket
+			var axis := leaf.global_transform.basis.x
+			axis.y = 0.0
+			axis = axis.normalized() if axis.length_squared() > 0.001 else Vector3(1, 0, 0)
+			var delta_v := base_p - (g["root_pos"] as Vector3)
+			delta_v.y = 0.0
+			var sgn := 1.0 if delta_v.dot(axis) >= 0.0 else -1.0
+			slide_dir = axis * (1.18 * sgn)
 		var target_p := base_p + slide_dir
 		if instant:
 			leaf.position = target_p

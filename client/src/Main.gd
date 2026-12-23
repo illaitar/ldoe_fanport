@@ -14,6 +14,8 @@ var coupon_view: BunkerCouponView = null
 var map_view: GlobalMapView = null
 var settings_view: SettingsDialogView = null
 var util_views: DeathAndUtilityViews = null
+var base_views: BaseAdvancedViews = null
+var perk_view: PerkModalView = null
 var _toast_box: VBoxContainer = null
 
 
@@ -58,6 +60,13 @@ func _ready() -> void:
 
 	settings_view = SettingsDialogView.new()
 	ui_layer.add_child(settings_view)
+
+	base_views = BaseAdvancedViews.new()
+	add_child(base_views)
+
+	perk_view = PerkModalView.new()
+	add_child(perk_view)
+	perk_view.perk_selected.connect(func(_pid: String) -> void: save_game())
 
 	# Always-visible global toast stack (works in zones, on Global Map, and over modals!)
 	_toast_box = VBoxContainer.new()
@@ -112,8 +121,15 @@ func _connect_signals() -> void:
 	settings_view.save_requested.connect(save_game)
 
 	lift_view.floor_selected.connect(func(tf: int) -> void:
-		util_views.flash_loading("ПЕРЕХОД НА ЭТАЖ %d..." % tf)
-		zone_mgr.load_location("bunker_alfa", tf)
+		if zone_mgr.current_bunker != null and zone_mgr.current_bunker.elevators != null:
+			var going_dn := tf > WorldState.bunker_floor
+			zone_mgr.current_bunker.elevators.play_elevator_ride(zone_mgr.player, going_dn, func() -> void:
+				util_views.flash_loading("ПЕРЕХОД НА ЭТАЖ %d..." % tf)
+				zone_mgr.load_location("bunker_alfa", tf)
+			)
+		else:
+			util_views.flash_loading("ПЕРЕХОД НА ЭТАЖ %d..." % tf)
+			zone_mgr.load_location("bunker_alfa", tf)
 	)
 	term_view.code_accepted.connect(func() -> void:
 		if zone_mgr.current_bunker != null and zone_mgr.current_bunker.elevators != null:
@@ -177,6 +193,20 @@ func _on_modal_requested(kind: String, payload: Dictionary) -> void:
 			util_views.open_chopper(zone_mgr.player.inventory)
 		"police_terminal":
 			util_views.open_police_terminal(zone_mgr.player.inventory)
+		"recycler":
+			if zone_mgr.current_home != null and zone_mgr.current_home.furniture_sys != null and base_views != null:
+				base_views.open_recycler(zone_mgr.current_home.furniture_sys, str(payload.get("fid", "")), zone_mgr.player.inventory)
+		"acid_bath":
+			if zone_mgr.current_home != null and zone_mgr.current_home.furniture_sys != null and base_views != null:
+				base_views.open_acid_bath(zone_mgr.current_home.furniture_sys, str(payload.get("fid", "")), zone_mgr.player.inventory)
+		"gunsmith":
+			if base_views != null:
+				var wslot := zone_mgr.player.equipment.get_slot("weapon")
+				var wid := str(wslot.get("item_id", "glock"))
+				base_views.open_gunsmith(WorldState.weapon_mods, zone_mgr.player.inventory, wid)
+		"furniture":
+			if zone_mgr.current_home != null and zone_mgr.current_home.furniture_sys != null and base_views != null:
+				base_views.open_furniture_panel(zone_mgr.current_home.furniture_sys, zone_mgr.player.inventory, str(payload.get("fid", "")))
 		"global_map_select":
 			if map_view != null:
 				map_view.open_location_dialog(str(payload.get("loc_id", "")))
@@ -184,8 +214,22 @@ func _on_modal_requested(kind: String, payload: Dictionary) -> void:
 
 func _on_eventbus_modal(mname: String) -> void:
 	if mname == "bunker_surface_exit":
-		util_views.flash_loading("ПОДЪЁМ НА ПОВЕРХНОСТЬ...")
-		zone_mgr.load_location("bunker_alfa", 0)
+		if zone_mgr.current_bunker != null and zone_mgr.current_bunker.elevators != null:
+			zone_mgr.current_bunker.elevators.play_elevator_ride(zone_mgr.player, false, func() -> void:
+				util_views.flash_loading("ПОДЪЁМ НА ПОВЕРХНОСТЬ...")
+				zone_mgr.load_location("bunker_alfa", 0)
+			)
+		else:
+			util_views.flash_loading("ПОДЪЁМ НА ПОВЕРХНОСТЬ...")
+			zone_mgr.load_location("bunker_alfa", 0)
+	elif mname == "level_up_perk":
+		if perk_view != null and WorldState.perks != null:
+			perk_view.open_for(WorldState.perks)
+	elif mname.begins_with("chopper_trunk:"):
+		var cid := int(mname.split(":")[1])
+		var ch_obj := instance_from_id(cid)
+		if ch_obj is Node:
+			loot_view.open_for(zone_mgr.player, ch_obj as Node, "Багажник чоппера")
 	elif mname.begins_with("loot_container:") or mname.begins_with("loot_corpse:"):
 		var oid := int(mname.split(":")[1])
 		var obj := instance_from_id(oid)
@@ -221,6 +265,16 @@ func _on_global_action(action_name: String) -> void:
 				hud.set_build_mode_active(next_bm)
 			else:
 				EventBus.toast_requested.emit("Строительство доступно только на домашней базе!")
+		"toggle_furniture":
+			if zone_mgr.current_home != null and zone_mgr.current_home.furniture_sys != null and base_views != null:
+				_close_all_modals()
+				base_views.open_furniture_panel(zone_mgr.current_home.furniture_sys, zone_mgr.player.inventory)
+			else:
+				EventBus.toast_requested.emit("Мебель можно расставлять только на домашней базе!")
+		"toggle_perks":
+			if perk_view != null and WorldState.perks != null:
+				_close_all_modals()
+				perk_view.open_for(WorldState.perks)
 		"escape":
 			if map_view != null and map_view.is_location_dialog_open():
 				map_view.close_location_dialog()
@@ -236,6 +290,8 @@ func _close_all_modals() -> void:
 	if term_view.visible: term_view.close_dialog()
 	if coupon_view.visible: coupon_view.close_dialog()
 	if settings_view.visible: settings_view.close_dialog()
+	if base_views != null: base_views.close_all()
+	if perk_view != null: perk_view.close_modal()
 	if map_view != null and map_view.is_location_dialog_open(): map_view.close_location_dialog()
 	util_views.close_utility()
 

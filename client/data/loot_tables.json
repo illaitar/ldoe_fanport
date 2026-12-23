@@ -1385,83 +1385,426 @@
     "id": "motel_chest",
     "min_drops": 4,
     "entries": [
-      {"item_id": "grenade", "chance": 1.0, "min_count": 1, "max_count": 2},
-      {"item_id": "bandage", "chance": 0.85, "min_count": 2, "max_count": 4},
-      {"item_id": "duct_tape", "chance": 0.75, "min_count": 1, "max_count": 3},
-      {"item_id": "spring", "chance": 0.75, "min_count": 1, "max_count": 3},
-      {"item_id": "crowbar", "chance": 0.55, "min_count": 1, "max_count": 1},
-      {"item_id": "canned_beans", "chance": 0.7, "min_count": 1, "max_count": 2},
-      {"item_id": "water_bottle", "chance": 0.7, "min_count": 1, "max_count": 2},
-      {"item_id": "rubber_parts", "chance": 0.65, "min_count": 1, "max_count": 3}
+      {
+        "item_id": "grenade",
+        "chance": 1.0,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "bandage",
+        "chance": 0.85,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "duct_tape",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "spring",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "crowbar",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "canned_beans",
+        "chance": 0.7,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "water_bottle",
+        "chance": 0.7,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "rubber_parts",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 3
+      }
     ]
   },
   "gas_station_chest": {
     "id": "gas_station_chest",
     "min_drops": 4,
     "entries": [
-      {"item_id": "gasoline", "chance": 0.95, "min_count": 2, "max_count": 4},
-      {"item_id": "engine_parts", "chance": 0.8, "min_count": 1, "max_count": 3},
-      {"item_id": "chopper_wheel", "chance": 0.4, "min_count": 1, "max_count": 1},
-      {"item_id": "chopper_fork", "chance": 0.35, "min_count": 1, "max_count": 1},
-      {"item_id": "chopper_gastank", "chance": 0.25, "min_count": 1, "max_count": 1},
-      {"item_id": "rubber_parts", "chance": 0.8, "min_count": 2, "max_count": 4},
-      {"item_id": "bearings", "chance": 0.75, "min_count": 2, "max_count": 4},
-      {"item_id": "spring", "chance": 0.65, "min_count": 1, "max_count": 3}
+      {
+        "item_id": "gasoline",
+        "chance": 0.95,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "engine_parts",
+        "chance": 0.8,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "chopper_wheel",
+        "chance": 0.4,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "chopper_fork",
+        "chance": 0.35,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "chopper_gastank",
+        "chance": 0.25,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "rubber_parts",
+        "chance": 0.8,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "bearings",
+        "chance": 0.75,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "spring",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 3
+      }
     ]
   },
   "police_chest_brown": {
     "id": "police_chest_brown",
     "min_drops": 4,
     "entries": [
-      {"item_id": "crowbar", "chance": 0.75, "min_count": 1, "max_count": 1},
-      {"item_id": "bandage", "chance": 0.9, "min_count": 2, "max_count": 4},
-      {"item_id": "thick_jacket", "chance": 0.5, "min_count": 1, "max_count": 1},
-      {"item_id": "spring", "chance": 0.75, "min_count": 1, "max_count": 3},
-      {"item_id": "canned_beans", "chance": 0.7, "min_count": 1, "max_count": 2},
-      {"item_id": "police_badge_brown", "chance": 0.5, "min_count": 1, "max_count": 2}
+      {
+        "item_id": "crowbar",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "bandage",
+        "chance": 0.9,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "thick_jacket",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "spring",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "canned_beans",
+        "chance": 0.7,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "police_badge_brown",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 2
+      }
     ]
   },
   "police_chest_green": {
     "id": "police_chest_green",
     "min_drops": 5,
     "entries": [
-      {"item_id": "glock", "chance": 0.9, "min_count": 1, "max_count": 1},
-      {"item_id": "machete", "chance": 0.75, "min_count": 1, "max_count": 1},
-      {"item_id": "tactical_jacket", "chance": 0.65, "min_count": 1, "max_count": 1},
-      {"item_id": "tactical_pants", "chance": 0.65, "min_count": 1, "max_count": 1},
-      {"item_id": "medkit", "chance": 0.85, "min_count": 1, "max_count": 2},
-      {"item_id": "grenade", "chance": 0.55, "min_count": 1, "max_count": 2},
-      {"item_id": "carbon_fiber", "chance": 0.5, "min_count": 1, "max_count": 2}
+      {
+        "item_id": "glock",
+        "chance": 0.9,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "machete",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "tactical_jacket",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "tactical_pants",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "medkit",
+        "chance": 0.85,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "grenade",
+        "chance": 0.55,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "carbon_fiber",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 2
+      }
     ]
   },
   "police_chest_blue": {
     "id": "police_chest_blue",
     "min_drops": 6,
     "entries": [
-      {"item_id": "ak47", "chance": 0.85, "min_count": 1, "max_count": 1},
-      {"item_id": "m16", "chance": 0.8, "min_count": 1, "max_count": 1},
-      {"item_id": "shotgun", "chance": 0.75, "min_count": 1, "max_count": 1},
-      {"item_id": "swat_jacket", "chance": 0.7, "min_count": 1, "max_count": 1},
-      {"item_id": "swat_hat", "chance": 0.7, "min_count": 1, "max_count": 1},
-      {"item_id": "grenade", "chance": 0.8, "min_count": 2, "max_count": 3},
-      {"item_id": "carbon_fiber", "chance": 0.85, "min_count": 2, "max_count": 3},
-      {"item_id": "medkit", "chance": 0.9, "min_count": 2, "max_count": 3}
+      {
+        "item_id": "ak47",
+        "chance": 0.85,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "m16",
+        "chance": 0.8,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "shotgun",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "swat_jacket",
+        "chance": 0.7,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "swat_hat",
+        "chance": 0.7,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "grenade",
+        "chance": 0.8,
+        "min_count": 2,
+        "max_count": 3
+      },
+      {
+        "item_id": "carbon_fiber",
+        "chance": 0.85,
+        "min_count": 2,
+        "max_count": 3
+      },
+      {
+        "item_id": "medkit",
+        "chance": 0.9,
+        "min_count": 2,
+        "max_count": 3
+      }
     ]
   },
   "floppy_chest": {
     "id": "floppy_chest",
     "min_drops": 6,
     "entries": [
-      {"item_id": "ak47", "chance": 0.9, "min_count": 1, "max_count": 1},
-      {"item_id": "shotgun", "chance": 0.85, "min_count": 1, "max_count": 1},
-      {"item_id": "katana", "chance": 0.8, "min_count": 1, "max_count": 1},
-      {"item_id": "c4_explosive", "chance": 0.95, "min_count": 1, "max_count": 2},
-      {"item_id": "steel_bar", "chance": 0.95, "min_count": 2, "max_count": 4},
-      {"item_id": "steel_plate", "chance": 0.85, "min_count": 2, "max_count": 3},
-      {"item_id": "sulphuric_acid", "chance": 0.9, "min_count": 1, "max_count": 2},
-      {"item_id": "swat_jacket", "chance": 0.75, "min_count": 1, "max_count": 1},
-      {"item_id": "swat_pants", "chance": 0.75, "min_count": 1, "max_count": 1},
-      {"item_id": "gas_mask", "chance": 0.7, "min_count": 1, "max_count": 1}
+      {
+        "item_id": "ak47",
+        "chance": 0.9,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "shotgun",
+        "chance": 0.85,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "katana",
+        "chance": 0.8,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "c4_explosive",
+        "chance": 0.95,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "steel_bar",
+        "chance": 0.95,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "steel_plate",
+        "chance": 0.85,
+        "min_count": 2,
+        "max_count": 3
+      },
+      {
+        "item_id": "sulphuric_acid",
+        "chance": 0.9,
+        "min_count": 1,
+        "max_count": 2
+      },
+      {
+        "item_id": "swat_jacket",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "swat_pants",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "gas_mask",
+        "chance": 0.7,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "farm_barn_chest": {
+    "id": "farm_barn_chest",
+    "min_drops": 4,
+    "entries": [
+      {
+        "item_id": "steel_bar",
+        "chance": 0.9,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "copper_bar",
+        "chance": 0.9,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "factory_parts",
+        "chance": 0.85,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "chopper_fork",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "m16",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "medkit",
+        "chance": 0.9,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "oak_plank",
+        "chance": 0.85,
+        "min_count": 3,
+        "max_count": 6
+      }
+    ]
+  },
+  "farm_chest": {
+    "id": "farm_chest",
+    "min_drops": 3,
+    "entries": [
+      {
+        "item_id": "bolts",
+        "chance": 0.9,
+        "min_count": 3,
+        "max_count": 7
+      },
+      {
+        "item_id": "iron_plate",
+        "chance": 0.75,
+        "min_count": 1,
+        "max_count": 3
+      },
+      {
+        "item_id": "duct_tape",
+        "chance": 0.85,
+        "min_count": 2,
+        "max_count": 5
+      },
+      {
+        "item_id": "bandage",
+        "chance": 0.8,
+        "min_count": 2,
+        "max_count": 4
+      },
+      {
+        "item_id": "machete",
+        "chance": 0.5,
+        "min_count": 1,
+        "max_count": 1
+      }
+    ]
+  },
+  "police_zombie_drop": {
+    "id": "police_zombie_drop",
+    "min_drops": 1,
+    "entries": [
+      {
+        "item_id": "police_badge_brown",
+        "chance": 0.65,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "police_badge_green",
+        "chance": 0.25,
+        "min_count": 1,
+        "max_count": 1
+      },
+      {
+        "item_id": "cloth",
+        "chance": 0.7,
+        "min_count": 1,
+        "max_count": 2
+      }
     ]
   }
 }

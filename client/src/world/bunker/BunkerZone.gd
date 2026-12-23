@@ -105,7 +105,7 @@ var _fog_timer: float = 0.0
 var _exiting_to_map: bool = false
 
 
-func build_floor(p_floor: int, player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
+func build_floor(p_floor: int, player: PlayerController, vfx: VfxPool, p_nav: NavGrid, from_underground: bool = false) -> Vector3:
 	floor_idx = clampi(p_floor, 0, 4)
 	_player = player
 	_exiting_to_map = false
@@ -113,11 +113,11 @@ func build_floor(p_floor: int, player: PlayerController, vfx: VfxPool, p_nav: Na
 	name = "BunkerFloor_%d" % floor_idx
 
 	if floor_idx == 0:
-		return _build_surface(player, vfx)
+		return _build_surface(player, vfx, from_underground)
 	return _build_underground(player, vfx)
 
 
-func _build_surface(player: PlayerController, vfx: VfxPool) -> Vector3:
+func _build_surface(player: PlayerController, vfx: VfxPool, from_underground: bool = false) -> Vector3:
 	var spec := AssetRegistry.get_scene_spec("bunker_surface")
 	nav_grid.setup(Vector2(-32.0, -32.0), Vector2(32.0, 32.0), 0.5)
 
@@ -160,7 +160,9 @@ func _build_surface(player: PlayerController, vfx: VfxPool) -> Vector3:
 	add_child(elevators)
 	elevators.setup_surface(spec)
 	elevators.keypad_requested.connect(func() -> void: request_open_keypad.emit())
-	elevators.lift_requested.connect(func(_f: int) -> void: request_floor_change.emit(1))
+	elevators.lift_requested.connect(func(_f: int) -> void:
+		elevators.play_elevator_ride(_player, true, func() -> void: request_floor_change.emit(1))
+	)
 
 	# Surface outdoor military locker outside KPP entrance (clear of fence colliders!)
 	var locker := LootContainer.new()
@@ -204,8 +206,13 @@ func _build_surface(player: PlayerController, vfx: VfxPool) -> Vector3:
 		en.position = z_spots[zi]
 		add_child(en)
 
-	# Spawn OUTSIDE Bunker Alfa checkpoint gates facing the front ARMY facade, KPP, doorway & interior!
-	spawn_pos = Vector3(0.0, 0.0, -14.0)
+	# Coming UP from Lobby spawns right outside the Surface Elevator inside the bunker hall;
+	# arriving from Global Map spawns outside the KPP entrance gates (z=-14.0)!
+	if from_underground and elevators != null:
+		spawn_pos = elevators.get_surface_exit_spawn()
+		elevators.play_surface_arrival_doors()
+	else:
+		spawn_pos = Vector3(0.0, 0.0, -14.0)
 	return spawn_pos
 
 

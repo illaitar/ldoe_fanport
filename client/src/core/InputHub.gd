@@ -93,5 +93,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			emit_action("toggle_build")
 		KEY_F:
 			emit_action("auto_toggle")
+		KEY_N:
+			emit_action("toggle_furniture")
+		KEY_G:
+			emit_action("drop_cargo")
+		KEY_V:
+			emit_action("active_skill")
+		KEY_P:
+			emit_action("toggle_perks")
 		KEY_ESCAPE:
 			emit_action("escape")

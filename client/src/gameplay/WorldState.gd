@@ -10,7 +10,7 @@ const GLOBAL_WALK_SPEED: float = 1.55
 const GLOBAL_RUN_SPEED: float = 11.5
 const GLOBAL_RIDE_SPEED: float = 22.0
 const GLOBAL_SEC_PER_ENERGY: float = 0.85
-const PERSISTENT_CORPSE_LOCATIONS := ["home_base", "bunker_alfa", "motel", "police_station", "gas_station", "floppy_forest"]
+const PERSISTENT_CORPSE_LOCATIONS := ["home_base", "bunker_alfa", "motel", "police_station", "gas_station", "floppy_forest", "farm"]
 const CHOPPER_REQUIRED_PARTS := {"chopper_wheel": 2, "chopper_fork": 1, "chopper_gastank": 1, "engine_parts": 10}
 
 var current_location_id: String = "bunker_alfa"
@@ -28,11 +28,18 @@ var extra_pocket_unlocked: bool = true
 var chopper_built: bool = false
 var chopper_parts: Dictionary = {"chopper_wheel": 1, "chopper_fork": 0, "chopper_gastank": 0, "engine_parts": 4}
 var chopper_fuel: float = 50.0
+var chopper_trunk: Dictionary = {"capacity": 4, "slots": [], "rear_cargo": ""}
+var arrived_by_chopper: bool = false
 var floppy_unlocked: bool = false
 var police_wave_best: int = 0
 var player_corpses: Dictionary = {} # "loc:floor" -> {"pos": [x, z], "items": Array[Dictionary]}
 var last_death_had_corpse: bool = false
 var last_death_loc_name: String = ""
+var home_furniture_data: Dictionary = {}
+var weapon_mods: WeaponModSystem = WeaponModSystem.new()
+var perks: PerkAndEffectSystem = PerkAndEffectSystem.new()
+var event_director: GlobalEventDirector = GlobalEventDirector.new()
+var day_night_hour: float = 10.5
 
 # Bunker Alfa state
 var bunker_code: String = "42917"
@@ -282,6 +289,7 @@ func _process(delta: float) -> void:
 		travel_remaining = maxf(0.0, travel_remaining - delta)
 		if travel_remaining <= 0.0:
 			travel_active = false
+			arrived_by_chopper = (travel_mode == "ride")
 			last_playable_location_id = travel_to
 			if last_playable_location_id == "bunker_alfa":
 				bunker_floor = 0
@@ -306,6 +314,13 @@ func _process(delta: float) -> void:
 		else:
 			EventBus.toast_requested.emit("Орда зомби прошла мимо — укреплённые стены выдержали!")
 	_tick_workbenches(delta)
+	if weapon_mods != null:
+		weapon_mods.tick_cooldowns(delta)
+	if event_director != null:
+		var ev_res := event_director.tick(now_u, energy, chopper_built)
+		for ev in (ev_res.get("spawned", []) as Array):
+			if ev is Dictionary:
+				EventBus.toast_requested.emit("На карте появилось событие: %s!" % str((ev as Dictionary).get("name", "")))
 	last_workbench_unix = now_u
 
 
@@ -350,8 +365,11 @@ func add_xp(amount: int) -> void:
 		player_xp -= get_xp_for_next_level()
 		player_level += 1
 		blueprint_points += 3
+		if perks != null:
+			perks.pending_perk_points += 1
+			EventBus.modal_opened.emit("level_up_perk")
 		AudioHub.play_sfx("sounds_character_level_up", -2.0)
-		EventBus.toast_requested.emit("Новый уровень: %d! (+3 очка чертежей)" % player_level)
+		EventBus.toast_requested.emit("Новый уровень: %d! (+3 очка чертежей, доступен навык!)" % player_level)
 	EventBus.player_xp_changed.emit(player_level, player_xp, get_xp_for_next_level())
 
 
@@ -422,7 +440,7 @@ func start_travel(to_loc: String, run_mode: bool, dist_units: float, ride_mode: 
 		if not chopper_built:
 			EventBus.toast_requested.emit("Сначала соберите чоппер на домашней базе!")
 			return false
-		var fcost := int(st["fuel_cost"])
+		var fcost := maxi(1, int(round(float(int(st["fuel_cost"])) * (perks.get_fuel_cost_multiplier() if perks != null else 1.0))))
 		if chopper_fuel <= 0.0:
 			EventBus.toast_requested.emit("Бак чоппера пуст! Заправьте бензином на базе.")
 			return false
@@ -536,6 +554,13 @@ func serialize() -> Dictionary:
 		"chopper_built": chopper_built,
 		"chopper_parts": chopper_parts,
 		"chopper_fuel": chopper_fuel,
+		"chopper_trunk": chopper_trunk,
+		"arrived_by_chopper": arrived_by_chopper,
+		"home_furniture_data": home_furniture_data,
+		"weapon_mods": weapon_mods.to_save_dict() if weapon_mods != null else {},
+		"perks": perks.to_save_dict() if perks != null else {},
+		"global_events": event_director.to_save_dict() if event_director != null else {},
+		"day_night_hour": day_night_hour,
 		"floppy_unlocked": floppy_unlocked,
 		"police_wave_best": police_wave_best,
 		"player_corpses": player_corpses,
@@ -581,6 +606,23 @@ func deserialize(d: Dictionary) -> void:
 	if cp_in is Dictionary and not (cp_in as Dictionary).is_empty():
 		chopper_parts = (cp_in as Dictionary).duplicate(true)
 	chopper_fuel = float(d.get("chopper_fuel", 50.0))
+	var ct_in: Variant = d.get("chopper_trunk", null)
+	if ct_in is Dictionary and not (ct_in as Dictionary).is_empty():
+		chopper_trunk = (ct_in as Dictionary).duplicate(true)
+	arrived_by_chopper = bool(d.get("arrived_by_chopper", false))
+	var hf_in: Variant = d.get("home_furniture_data", null)
+	if hf_in is Dictionary:
+		home_furniture_data = (hf_in as Dictionary).duplicate(true)
+	var wm_in: Variant = d.get("weapon_mods", null)
+	if wm_in is Dictionary and weapon_mods != null:
+		weapon_mods.from_save_dict(wm_in as Dictionary)
+	var pk_in: Variant = d.get("perks", null)
+	if pk_in is Dictionary and perks != null:
+		perks.from_save_dict(pk_in as Dictionary)
+	var ge_in: Variant = d.get("global_events", null)
+	if ge_in is Dictionary and event_director != null:
+		event_director.from_save_dict(ge_in as Dictionary)
+	day_night_hour = float(d.get("day_night_hour", 10.5))
 	floppy_unlocked = bool(d.get("floppy_unlocked", false))
 	police_wave_best = int(d.get("police_wave_best", 0))
 	player_corpses = (d.get("player_corpses", {}) as Dictionary).duplicate(true)

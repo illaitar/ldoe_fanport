@@ -93,6 +93,9 @@ func _ready() -> void:
 		hand_mount = rig["hand_mount"] as Node3D
 
 	InputHub.action_triggered.connect(_on_action_triggered)
+	var db := DragBoxCarrier.get_or_attach(self)
+	if db != null:
+		db.player_applies_speed_mult = true
 	_on_equipment_changed()
 
 
@@ -112,9 +115,18 @@ func _on_equipment_changed() -> void:
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
 		return
+	if WorldState.perks != null:
+		WorldState.perks.tick(delta, health)
+		var want_max_hp := 100 + WorldState.perks.get_bonus_max_hp()
+		if health.max_hp != want_max_hp:
+			var diff_hp := want_max_hp - health.max_hp
+			health.max_hp = want_max_hp
+			if diff_hp > 0:
+				health.hp = mini(health.max_hp, health.hp + diff_hp)
 	var is_cold_zone := (WorldState.current_location_id == "bunker_alfa" and WorldState.bunker_floor == 4 and not WorldState.bunker_warm_gen_fixed and BunkerZone.is_pos_in_frost_room(global_position))
 	var needs_running := (WorldState.current_location_id != "global_map")
-	status.tick(delta, health, is_cold_zone, equipment.get_cold_resist(), needs_running)
+	var cold_res := equipment.get_cold_resist() + (1.0 - WorldState.perks.get_cold_rate_multiplier() if WorldState.perks != null else 0.0)
+	status.tick(delta, health, is_cold_zone, clampf(cold_res, 0.0, 0.95), needs_running)
 	_attack_cd = maxf(0.0, _attack_cd - delta)
 	_attack_anim_timer = maxf(0.0, _attack_anim_timer - delta)
 	if _burst_reset_t > 0.0:
@@ -162,7 +174,15 @@ func _move_with_input(stick: Vector2, delta: float) -> void:
 	if dir.length_squared() > 0.0001:
 		dir = dir.normalized()
 
+	var db_c := DragBoxCarrier.get_or_attach(self)
+	var carrying_heavy := (db_c != null and db_c.is_carrying())
+	if carrying_heavy:
+		is_running_gait = false
 	var spd := SNEAK_SPEED if is_sneaking else ((RUN_SPEED + equipment.get_move_speed_bonus()) if is_running_gait else WALK_SPEED)
+	if carrying_heavy:
+		spd = (RUN_SPEED + equipment.get_move_speed_bonus()) * db_c.get_move_speed_multiplier()
+	if WorldState.perks != null:
+		spd *= WorldState.perks.get_move_speed_multiplier()
 	# Exact ColdStatusChecker (RVA 0x4BDB010): freezing slows survivor movement by 35%!
 	if status != null and status.is_freezing:
 		spd *= 0.65
@@ -189,7 +209,15 @@ func _move_with_input(stick: Vector2, delta: float) -> void:
 func perform_attack() -> void:
 	if state == State.DEAD or _attack_cd > 0.0:
 		return
+	var db_c := DragBoxCarrier.get_or_attach(self)
+	if db_c != null and not db_c.can_attack():
+		EventBus.toast_requested.emit("Положите тяжёлый груз, чтобы атаковать!")
+		return
 	var wdef := equipment.get_weapon_def()
+	if WorldState.weapon_mods != null:
+		var wid := str(wdef.get("id", ""))
+		if not wid.is_empty():
+			wdef = WorldState.weapon_mods.compute_modified_stats(wid, wdef)
 	var wrange := float(wdef.get("range", 1.6))
 	var target := _find_best_enemy(wrange + 1.8)
 	current_enemy_target = target
@@ -433,8 +461,10 @@ func use_quick_slot(slot_name: String) -> void:
 
 
 func _throw_grenade(def: Dictionary, slot_name: String, slot_data: Dictionary) -> void:
-	var dmg := int(def.get("throw_damage", 200))
-	var rad := float(def.get("throw_radius", 4.5))
+	var g_dmg_mult := WorldState.perks.get_grenade_damage_multiplier() if WorldState.perks != null else 1.0
+	var g_rad_bonus := WorldState.perks.get_grenade_range_bonus() if WorldState.perks != null else 0.0
+	var dmg := int(round(float(int(def.get("throw_damage", 200))) * g_dmg_mult))
+	var rad := float(def.get("throw_radius", 4.5)) + g_rad_bonus
 	var target := _find_best_enemy(9.0)
 	var impact := target.global_position if is_instance_valid(target) else (global_position + Vector3(sin(rotation.y), 0.0, cos(rotation.y)) * 4.5)
 	if is_instance_valid(target):
@@ -485,6 +515,13 @@ func _on_action_triggered(action_name: String) -> void:
 		"quick_2":
 			if WorldState.extra_pocket_unlocked:
 				use_quick_slot("quick_2")
+		"active_skill":
+			if WorldState.perks != null:
+				WorldState.perks.trigger_active_skill(health)
+		"drop_cargo":
+			var db_d := DragBoxCarrier.get_or_attach(self)
+			if db_d != null and db_d.is_carrying():
+				db_d.drop_cargo()
 
 
 func _scan_sensors() -> void:
@@ -604,6 +641,9 @@ func _tick_auto_mode(delta: float) -> void:
 
 func receive_enemy_hit(raw_dmg: int, ignore_armor: bool = false, attacker: Node = null) -> int:
 	if state == State.DEAD:
+		return 0
+	if WorldState.perks != null and WorldState.perks.is_invulnerable():
+		EventBus.floating_delta_requested.emit("УКЛОНЕНИЕ", false)
 		return 0
 	var armor := equipment.get_total_armor()
 	var dealt := health.apply_damage(raw_dmg, armor, false, attacker, ignore_armor)

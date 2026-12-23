@@ -19,6 +19,7 @@ const CANON_LOCATIONS_POS := {
 	"police_station": Vector3(6.29, 0.0, 1.18),
 	"gas_station": Vector3(-11.68, 0.0, 14.73),
 	"floppy_forest": Vector3(-18.2, 0.0, 10.5),
+	"farm": Vector3(-5.5, 0.0, 12.2),
 	"airdrop": Vector3(8.5, 0.0, -7.2),
 	"trader": Vector3(-9.2, 0.0, -5.8),
 }

@@ -566,17 +566,21 @@ func _refresh_equipment_icons() -> void:
 
 
 func _on_enemy_target(target: Node) -> void:
-	if target == null or not is_instance_valid(target) or not (target is EnemyController):
+	if target == null or not is_instance_valid(target) or not target.has_method("is_alive_enemy"):
 		_enemy_panel.visible = false
 		return
-	var en := target as EnemyController
-	if not en.is_alive_enemy():
+	if not bool(target.call("is_alive_enemy")):
+		_enemy_panel.visible = false
+		return
+	var th: HealthComp = target.get("health") as HealthComp
+	if th == null:
 		_enemy_panel.visible = false
 		return
 	_enemy_panel.visible = true
-	_enemy_name.text = en.display_name
-	_enemy_hp_lbl.text = str(en.health.hp)
-	_enemy_bar.size.x = 264.0 * clampf(float(en.health.hp) / float(maxi(1, en.health.max_hp)), 0.0, 1.0)
+	var dname := str(target.get("display_name")) if target.get("display_name") != null else str(target.get("enemy_name"))
+	_enemy_name.text = dname
+	_enemy_hp_lbl.text = str(th.hp)
+	_enemy_bar.size.x = 264.0 * clampf(float(th.hp) / float(maxi(1, th.max_hp)), 0.0, 1.0)
 
 
 func push_notification(text: String, is_alert: bool = false) -> void:
@@ -667,10 +671,11 @@ class MinimapRadar extends Control:
 		if tree == null:
 			return
 		for n in tree.get_nodes_in_group("enemies"):
-			if n is EnemyController:
-				var en := n as EnemyController
-				if en.is_alive_enemy() and en.visible:
-					_dots.append({"pos": en.global_position, "kind": "enemy", "col": Color(0.95, 0.24, 0.18)})
+			if n is Node3D and n.has_method("is_alive_enemy"):
+				var en := n as Node3D
+				if bool(en.call("is_alive_enemy")) and en.visible:
+					var col_e := Color(0.96, 0.62, 0.16) if en is WildlifeController else Color(0.95, 0.24, 0.18)
+					_dots.append({"pos": en.global_position, "kind": "enemy", "col": col_e})
 		for n in tree.get_nodes_in_group("interactables"):
 			if n is InteractableComp and (n as InteractableComp).enabled:
 				var ic := n as InteractableComp

@@ -114,5 +114,14 @@
     "preview_sprite": "Image_Infected",
     "requires_floppy": true,
     "desc": "Секретные координаты от Специалиста бункера. Элитный ящик с C4, сталью и оружием."
+  },
+  "farm": {
+    "id": "farm",
+    "name": "Ферма у Кривого Ручья",
+    "kind": "farm",
+    "biome": "pine",
+    "danger": 3,
+    "preview_sprite": "Image_Farm",
+    "desc": "Заброшенная ферма с амбаром, дикими гигантами и Разорителем. Ценные чертежи модов и сталь."
   }
 }

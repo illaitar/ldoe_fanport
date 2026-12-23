@@ -46,6 +46,8 @@ static func resolve_player_attack(
 	# Firearm path: STRICT wall/door raycast — never shoots through walls!
 	if is_firearm:
 		var noise_r := 11.0 if wid == "glock" else 14.5
+		if bool(weapon_def.get("silenced", false)):
+			noise_r *= 0.35
 		_alert_enemies_by_noise(player, noise_r, space_state)
 		var wrange := float(weapon_def.get("range", 10.0))
 		var fwd := Vector3(sin(player.rotation.y), 0.0, cos(player.rotation.y))
@@ -60,9 +62,10 @@ static func resolve_player_attack(
 				vfx.spawn_gunshot(muzzle_pos, los["hit_pos"] as Vector3, false)
 			return {"hit": false, "blocked": true, "damage": 0, "crit": false}
 
-		# Authentic LDOE automatic rifle fatigue spread miss chance (escalates per sustained round!)
+		# Authentic LDOE automatic rifle fatigue spread miss chance (escalates per sustained round, mitigated by Weapon Mods stability!)
 		if wid in ["ak47", "m16"] and burst_count >= 5 and is_instance_valid(target):
-			var fatigue_miss := clampf(float(burst_count - 4) * 0.045, 0.045, 0.28)
+			var stab := clampf(float(weapon_def.get("spread_stability", 0.0)), 0.0, 0.85)
+			var fatigue_miss := clampf(float(burst_count - 4) * 0.045, 0.045, 0.28) * (1.0 - stab)
 			if randf() < fatigue_miss:
 				if vfx != null:
 					var miss_p := aim_pos + Vector3(randf_range(-0.9, 0.9), 1.0, randf_range(-0.9, 0.9))
@@ -109,6 +112,12 @@ static func resolve_player_attack(
 			return {"hit": false, "blocked": false, "damage": 0, "crit": false}
 		var is_f_crit := randf() < crit_chance
 		var f_raw := int(round(float(base_dmg) * crit_mult)) if is_f_crit else base_dmg
+		# Authentic ShieldArmedCharacterExtension (RVA 0x4BD0E40): Riot Zombie frontal 75% shield mitigation!
+		if target.get("enemy_def") is Dictionary and bool((target.get("enemy_def") as Dictionary).get("has_riot_shield", false)):
+			var sh_res := PerkAndEffectSystem.compute_riot_shield_damage(f_raw, target.global_position, Vector3(sin(target.rotation.y), 0.0, cos(target.rotation.y)), player.global_position, true)
+			f_raw = int(sh_res.get("damage", f_raw))
+			if bool(sh_res.get("blocked", false)):
+				AudioHub.play_sfx(str(sh_res.get("sfx", "sounds_police_station_shield_damage")), -4.0)
 		var dealt_f: int = target.call("receive_damage", f_raw, is_f_crit, player, armor_pen)
 		EventBus.damage_dealt.emit(target, dealt_f, is_f_crit, target.global_position)
 		return {"hit": true, "blocked": false, "damage": dealt_f, "crit": is_f_crit}

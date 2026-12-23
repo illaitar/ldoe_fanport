@@ -21,7 +21,16 @@ var yaw_deg: float = DEFAULT_YAW_DEG
 var pitch_deg: float = DEFAULT_PITCH_DEG
 var offset: Vector3 = Vector3.ZERO
 var _shake_trauma: float = 0.0
+var _cinematic_focus: Variant = null
 var _rng := RandomNumberGenerator.new()
+
+
+func set_cinematic_focus(world_pos: Vector3) -> void:
+	_cinematic_focus = world_pos
+
+
+func clear_cinematic_focus() -> void:
+	_cinematic_focus = null
 
 
 func _init() -> void:
@@ -71,10 +80,16 @@ func screen_to_world_move(stick: Vector2) -> Vector3:
 
 func _process(delta: float) -> void:
 	if target == null or not is_instance_valid(target):
-		return
-	var origin := (target.get_global_transform_interpolated().origin if target.is_inside_tree() else target.global_position) + Vector3(0.0, TARGET_Y_OFFSET, 0.0)
+		if _cinematic_focus == null:
+			return
+	var origin := Vector3.ZERO
+	if _cinematic_focus is Vector3:
+		origin = (_cinematic_focus as Vector3) + Vector3(0.0, TARGET_Y_OFFSET, 0.0)
+	elif target != null and is_instance_valid(target):
+		origin = (target.get_global_transform_interpolated().origin if target.is_inside_tree() else target.global_position) + Vector3(0.0, TARGET_Y_OFFSET, 0.0)
 	var desired := origin + offset
-	var alpha := 1.0 - exp(-follow_speed * maxf(delta, 0.0))
+	var spd := 4.5 if _cinematic_focus is Vector3 else follow_speed
+	var alpha := 1.0 - exp(-spd * maxf(delta, 0.0))
 	global_position = global_position.lerp(desired, alpha)
 	if _shake_trauma > 0.001:
 		var mag := _shake_trauma * _shake_trauma * 0.40

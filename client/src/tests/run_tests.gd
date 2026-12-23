@@ -464,6 +464,66 @@ func _run_all() -> void:
 	sv.close_dialog()
 	sv.queue_free()
 
+	# Verify ALL 4 Live Bunker Alfa fixes + ALL 4 Subagent Integrations end-to-end!
+	# 1. Keypad cursor advances & ButtonConfirm lights up on 5 digits
+	var kv := TerminalDialogView.new()
+	add_child(kv)
+	kv.open_keypad()
+	var c0_x := kv._cursor.offset_left if kv._cursor != null else 0.0
+	var b0_g := kv._confirm_ctrl.self_modulate.g if kv._confirm_ctrl != null else 0.0
+	for ch in ["1", "2", "3", "4", "5"]:
+		kv._on_key_press(ch)
+	var c5_x := kv._cursor.offset_left if kv._cursor != null else 0.0
+	var b5_g := kv._confirm_ctrl.self_modulate.g if kv._confirm_ctrl != null else 0.0
+	_check(c5_x > c0_x + 20.0, "TerminalDialogView InputCursor moves right on digit entry (%.1f -> %.1f)" % [c0_x, c5_x])
+	_check(b5_g > b0_g + 0.5, "TerminalDialogView ButtonConfirm lights up green on 5 digits (g: %.2f -> %.2f)" % [b0_g, b5_g])
+	kv.close_dialog()
+	kv.queue_free()
+
+	# 2. Bunker Lobby -> Surface elevator spawns player at Surface Elevator (z > 0), NOT KPP entrance (z = -14)!
+	zm.load_location("bunker_alfa", 1)
+	await get_tree().physics_frame
+	_check(zm.current_bunker != null and zm.current_bunker.doors != null and zm.current_bunker.doors.groups.size() >= 13, "Bunker Lobby recovers all 3 unnamed north doors (groups=%d)" % (zm.current_bunker.doors.groups.size() if zm.current_bunker != null and zm.current_bunker.doors != null else 0))
+	# Verify double door dg_21 opens OUTWARD (leaves move FURTHER apart, not crossing inward!)
+	if zm.current_bunker != null and zm.current_bunker.doors != null and zm.current_bunker.doors.groups.has("dg_21"):
+		var dg21: Dictionary = zm.current_bunker.doors.groups["dg_21"] as Dictionary
+		var lvs: Array = dg21.get("leaves", []) as Array
+		if lvs.size() >= 2:
+			var n0 := (lvs[0] as Dictionary)["node"] as Node3D
+			var n1 := (lvs[1] as Dictionary)["node"] as Node3D
+			var sep_closed := n0.position.distance_to(n1.position)
+			zm.current_bunker.doors._apply_open(dg21, true)
+			var sep_open := n0.position.distance_to(n1.position)
+			_check(sep_open > sep_closed + 1.5, "Bunker double door dg_21 slides OUTWARD cleanly (sep %.2fm -> %.2fm)" % [sep_closed, sep_open])
+	zm.load_location("bunker_alfa", 0)
+	await get_tree().physics_frame
+	_check(zm.player.global_position.z > 0.0, "Ascending Lobby -> Surface spawns at Surface Elevator (z=%.1f), not KPP gate" % zm.player.global_position.z)
+
+	# 3. All 4 Compiled Real APK Outdoor Scenes (motel, gas_station, police_station, farm) load via CompiledOutdoorZone!
+	for cloc in ["motel", "gas_station", "police_station", "farm"]:
+		zm.load_location(cloc, 0)
+		await get_tree().physics_frame
+		_check(zm.active_zone is CompiledOutdoorZone, "Location '%s' loads real compiled APK 3D scene via CompiledOutdoorZone" % cloc)
+
+	# 4. Home Base mounts real BaseFurnitureSystem + drivable ChopperController + Location_Home_2022 ruins!
+	zm.load_location("home_base", 0)
+	await get_tree().physics_frame
+	_check(zm.current_home != null and zm.current_home.furniture_sys != null and zm.current_home.chopper != null, "Home Base mounts BaseFurnitureSystem and drivable ChopperController")
+	_check(zm.current_home != null and zm.current_home.get_node_or_null("HomeRuinsEnv") != null, "Home Base mounts compiled Location_Home_2022 ruins")
+
+	# 5. Resource Zone spawns live AiSurvivorController + WildlifeController + DayNightSystem active!
+	zm.load_location("pine_grove", 0)
+	await get_tree().physics_frame
+	var has_ai_surv := false
+	var has_wildlife := false
+	for ch in zm.active_zone.get_children():
+		if ch is AiSurvivorController:
+			has_ai_surv = true
+		elif ch is WildlifeController:
+			has_wildlife = true
+	_check(has_ai_surv and has_wildlife, "Pine Grove spawns real AiSurvivorController & WildlifeController")
+	_check(zm.day_night != null, "ZoneManager runs live SunLight DayNightSystem")
+
 	zm.queue_free()
 	print("=== RESULT: %d PASSED, %d FAILED ===" % [_passed, _failed])
 	get_tree().quit(0 if _failed == 0 else 1)

@@ -238,19 +238,42 @@ func _run_audit() -> void:
 		await _snap("audit_17_trader.png")
 		util_v.close_utility()
 
-		# 18. Motel & 19. Police Station + 20. Chopper Assembly Dialog
+		# 18. Compiled Real APK Motel, 19. Blackport PD, 20. Crooked Creek Farm, 21. Gas Station, 22. Perk Modal & Gunsmith!
 		zm.load_location("motel", 0)
-		await _wait_frames(10)
+		await _wait_frames(12)
 		await _snap("audit_18_motel.png")
 
 		zm.load_location("police_station", 0)
-		await _wait_frames(10)
+		await _wait_frames(12)
 		await _snap("audit_19_police_station.png")
+
+		zm.load_location("farm", 0)
+		await _wait_frames(12)
+		await _snap("audit_21_farm.png")
+
+		zm.load_location("gas_station", 0)
+		await _wait_frames(12)
+		await _snap("audit_22_gas_station.png")
 
 		util_v.open_chopper(zm.player.inventory)
 		await _wait_frames(8)
 		await _snap("audit_20_chopper.png")
 		util_v.close_utility()
+
+		var pv: PerkModalView = main.get("perk_view") as PerkModalView
+		if pv != null and WorldState.perks != null:
+			WorldState.perks.pending_perk_points = 1
+			pv.open_for(WorldState.perks)
+			await _wait_frames(8)
+			await _snap("audit_23_perks.png")
+			pv.close_modal()
+
+		var bv: BaseAdvancedViews = main.get("base_views") as BaseAdvancedViews
+		if bv != null and WorldState.weapon_mods != null:
+			bv.open_gunsmith(WorldState.weapon_mods, zm.player.inventory, "glock")
+			await _wait_frames(8)
+			await _snap("audit_24_gunsmith.png")
+			bv.close_all()
 
 	print("=== LIVE METAL AUDIT COMPLETE ===")
 	get_tree().quit(0)

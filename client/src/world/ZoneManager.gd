@@ -16,6 +16,7 @@ var active_zone: Node3D = null
 var global_map: GlobalMapWorld = null
 var current_bunker: BunkerZone = null
 var current_home: HomeBaseZone = null
+var day_night: DayNightSystem = null
 
 var _sun: DirectionalLight3D = null
 var _world_env: WorldEnvironment = null
@@ -24,6 +25,12 @@ var _world_env: WorldEnvironment = null
 func _ready() -> void:
 	name = "ZoneManager"
 	_setup_lighting()
+
+	day_night = DayNightSystem.new()
+	add_child(day_night)
+	day_night.bind_scene_lights(_sun, _world_env)
+	day_night.set_hour(WorldState.day_night_hour)
+	day_night.time_updated.connect(func(h: float, _clk: String) -> void: WorldState.day_night_hour = h)
 
 	nav_grid = NavGrid.new()
 	vfx_pool = VfxPool.new()
@@ -62,7 +69,12 @@ func _setup_lighting() -> void:
 
 
 func load_location(loc_id: String, sub_floor: int = 0) -> void:
+	var prev_loc := WorldState.current_location_id
+	var prev_floor := WorldState.bunker_floor
+	var from_underground := (loc_id == "bunker_alfa" and sub_floor == 0 and prev_loc == "bunker_alfa" and prev_floor >= 1)
 	_clear_active()
+	if iso_cam != null:
+		iso_cam.clear_cinematic_focus()
 	if loc_id != "global_map":
 		WorldState.last_playable_location_id = loc_id
 	WorldState.current_location_id = loc_id
@@ -74,6 +86,8 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 	EventBus.interact_target_changed.emit(null)
 
 	if loc_id == "global_map":
+		if day_night != null:
+			day_night.set_indoor_override(true)
 		player.visible = false
 		player.set_physics_process(false)
 		iso_cam.current = false
@@ -97,7 +111,7 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 	if loc_id == "bunker_alfa":
 		current_bunker = BunkerZone.new()
 		add_child(current_bunker)
-		spawn = current_bunker.build_floor(sub_floor, player, vfx_pool, nav_grid)
+		spawn = current_bunker.build_floor(sub_floor, player, vfx_pool, nav_grid, from_underground)
 		active_zone = current_bunker
 		current_bunker.request_floor_change.connect(func(tf: int) -> void: load_location("bunker_alfa", tf))
 		current_bunker.request_open_lift.connect(func(ff: int) -> void: modal_requested.emit("lift", {"from_floor": ff}))
@@ -114,6 +128,19 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 		current_home.request_exit_to_map.connect(func() -> void: load_location("global_map", 0))
 		current_home.request_workbench.connect(func(bk: String) -> void: modal_requested.emit("workbench", {"kind": bk}))
 		current_home.request_chopper.connect(func() -> void: modal_requested.emit("chopper", {}))
+		current_home.request_recycler.connect(func(fid: String) -> void: modal_requested.emit("recycler", {"fid": fid}))
+		current_home.request_acid_bath.connect(func(fid: String) -> void: modal_requested.emit("acid_bath", {"fid": fid}))
+		current_home.request_gunsmith.connect(func(fid: String) -> void: modal_requested.emit("gunsmith", {"fid": fid}))
+		current_home.request_furniture_ui.connect(func(fid: String) -> void: modal_requested.emit("furniture", {"fid": fid}))
+	elif CompiledOutdoorZone.has_compiled_scene(loc_id):
+		var coz := CompiledOutdoorZone.new()
+		add_child(coz)
+		spawn = coz.build(loc_id, player, vfx_pool, nav_grid)
+		active_zone = coz
+		coz.request_exit_to_map.connect(func() -> void: load_location("global_map", 0))
+		coz.request_trader_dialog.connect(func() -> void: modal_requested.emit("trader", {}))
+		coz.request_police_terminal.connect(func() -> void: modal_requested.emit("police_terminal", {}))
+		coz.request_chopper.connect(func() -> void: modal_requested.emit("chopper", {}))
 	else:
 		var rz := ResourceZone.new()
 		add_child(rz)
@@ -124,7 +151,19 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 		rz.request_police_terminal.connect(func() -> void: modal_requested.emit("police_terminal", {}))
 		rz.request_chopper.connect(func() -> void: modal_requested.emit("chopper", {}))
 
+	# Park real drivable Chopper near entrance on outdoor zones (CompiledOutdoorZone mounts its own exact chopper_pos!)
+	if not is_underground and loc_id != "home_base" and not (active_zone is CompiledOutdoorZone) and WorldState.chopper_built and WorldState.arrived_by_chopper and is_instance_valid(active_zone):
+		var ch_park := ChopperController.new()
+		active_zone.add_child(ch_park)
+		ch_park.global_position = Vector3(spawn.x + 3.2, 0.0, spawn.z)
+		ch_park.rotation.y = deg_to_rad(-25.0)
+		ch_park.setup(vfx_pool, WorldState.chopper_trunk, int(WorldState.chopper_trunk.get("capacity", 4)))
+		ch_park.assembly_requested.connect(func(_c: ChopperController) -> void: modal_requested.emit("chopper", {}))
+		ch_park.request_exit_to_map_mounted.connect(func() -> void: load_location("global_map", 0))
+
 	_apply_zone_atmosphere(is_underground)
+	if day_night != null:
+		day_night.set_indoor_override(is_underground)
 	var yaw := 135.0 if is_underground else (225.0 if (loc_id == "bunker_alfa" and sub_floor == 0) else 45.0)
 	iso_cam.set_camera_params(IsoCamera.DEFAULT_FOV, IsoCamera.DEFAULT_PITCH_DEG, yaw, IsoCamera.DEFAULT_DISTANCE)
 	player.camera_yaw_deg = yaw
@@ -192,9 +231,17 @@ func _clear_active() -> void:
 	current_bunker = null
 	current_home = null
 	if is_instance_valid(active_zone):
+		active_zone.set_physics_process(false)
+		active_zone.set_process(false)
+		if active_zone.get_parent() == self:
+			remove_child(active_zone)
 		active_zone.queue_free()
 		active_zone = null
 	if is_instance_valid(global_map):
+		global_map.set_physics_process(false)
+		global_map.set_process(false)
+		if global_map.get_parent() == self:
+			remove_child(global_map)
 		global_map.queue_free()
 		global_map = null
 	# Clear stale interactables & enemies cleanly
