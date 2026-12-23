@@ -1865,19 +1865,14 @@ func migrate_starter_home_base(home_tiles: Variant = null) -> void:
 		return
 	var tiles := _resolve_tiles(home_tiles)
 	if tiles.is_empty():
-		for gx in range(-2, 2):
-			for gz in range(-2, 2):
-				tiles["%d,%d" % [gx, gz]] = {"floor": 1}
+		tiles = BaseBuildSystem.build_authentic_starter_tiles()
+	# Exact 1-to-1 Lv.1 APK ruined starter house interactables (verified against 41_inspect_house.png minimap):
+	# Campfire outside NW of house (-3,-1), Small Box inside (-2,-2), Woodworking Bench (-2,-4), Radio (-1,-4).
 	var defaults := [
-		["small_box", 0, -1, 0],
-		["radio_station", -1, -1, 0],
-		["wood_workbench", 1, -1, 0],
-		["smeltery", 1, 0, 0],
-		["sewing_table", -2, -1, 0],
-		["campfire", 3, 2, 0],
-		["rain_catcher", -3, 1, 0],
-		["garden_bed", 1, 3, 0],
-		["shower", -3, 2, 0],
+		["campfire", -3, -1, 0],
+		["small_box", -2, -2, 1],
+		["wood_workbench", -2, -4, 0],
+		["radio_station", -1, -4, 0],
 	]
 	for d in defaults:
 		var k := str(d[0])
@@ -1885,7 +1880,17 @@ func migrate_starter_home_base(home_tiles: Variant = null) -> void:
 		var gz := int(d[2])
 		var rot := int(d[3])
 		if can_place_furniture(k, gx, gz, tiles):
-			place_furniture(k, gx, gz, rot, tiles)
+			var fid := place_furniture(k, gx, gz, rot, tiles)
+			if k == "small_box" and not fid.is_empty() and furniture.has(fid):
+				var fentry := furniture[fid] as Dictionary
+				fentry["items"] = [
+					{"item_id": "basic_backpack", "count": 1, "durability": 0},
+					{"item_id": "water_bottle", "count": 2, "durability": 0},
+					{"item_id": "berries", "count": 5, "durability": 0},
+					{"item_id": "hatchet", "count": 1, "durability": 50},
+					{"item_id": "pickaxe", "count": 1, "durability": 50},
+				]
+				furniture[fid] = fentry
 
 
 func to_save_dict() -> Dictionary:

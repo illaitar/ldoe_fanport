@@ -318,7 +318,7 @@ func _run_all() -> void:
 	var sys_mig = FurnSys.new()
 	host.add_child(sys_mig)
 	sys_mig.migrate_starter_home_base({})
-	_check(sys_mig.furniture.size() >= 8, "Starter Home Base migration populates %d authentic stations & chests" % sys_mig.furniture.size())
+	_check(sys_mig.furniture.size() == 4, "Starter Home Base migration populates %d authentic APK starter interactables" % sys_mig.furniture.size())
 
 	var views = AdvViews.new()
 	root.add_child(views)

@@ -64,13 +64,14 @@ func _run() -> void:
 	zm.iso_cam.snap_to_target()
 	await _snap("01_home_lv1_intro_bubble.png")
 
-	# 2. Loot broken Pickup Truck, equip baseball bat + backpack + bandages, and defeat starter zombie!
+	# 2. Loot broken Old Pickup Truck (1-to-1 APK: Baseball Bat + 3 Bandages), equip bat & bandages, and defeat starter zombie!
 	var truck: LootContainer = null
 	for ch in zm.current_home.get_children():
 		if ch is LootContainer and (ch as LootContainer).container_id == "home_pickup_truck":
 			truck = ch as LootContainer
 			break
-	_check(truck != null and truck.get_loot_items().size() >= 5, "Broken Pickup Truck holds Lv.1 starter kit (%d items)" % (truck.get_loot_items().size() if truck != null else 0))
+	_check(zm.current_home.bike_workbench != null and zm.current_home.chopper == null, "Lv.1 Concrete Garage holds unbuilt Chopper Workbench (no pre-built Chopper)")
+	_check(truck != null and truck.get_loot_items().size() == 2, "Old Pickup Truck holds exact APK Lv.1 loot (Bat + 3 Bandages, got %d items)" % (truck.get_loot_items().size() if truck != null else 0))
 	if truck != null:
 		for it in truck.get_loot_items().duplicate(true):
 			p.inventory.add_item(str(it["item_id"]), int(it.get("count", 1)), int(it.get("durability", -1)))
@@ -78,14 +79,12 @@ func _run() -> void:
 		for idx in range(p.inventory.get_capacity()):
 			var sl := p.inventory.get_slot(idx)
 			var iid := str(sl.get("item_id", ""))
-			if iid == "basic_backpack":
-				p.equipment.equip_from_inventory(p.inventory, idx, "backpack")
-			elif iid == "baseball_bat":
+			if iid == "baseball_bat":
 				p.equipment.equip_from_inventory(p.inventory, idx, "weapon")
 			elif iid == "bandage":
 				p.equipment.equip_from_inventory(p.inventory, idx, "quick_1")
-	_check(str(p.equipment.get_slot("weapon").get("item_id", "")) == "baseball_bat", "Equipped Baseball Bat from Pickup Truck")
-	_check(p.inventory.get_capacity() >= 15, "Equipped Basic Backpack expanded inventory (%d slots)" % p.inventory.get_capacity())
+	_check(str(p.equipment.get_slot("weapon").get("item_id", "")) == "baseball_bat", "Equipped Baseball Bat from Old Pickup Truck")
+	_check(str(p.equipment.get_slot("quick_1").get("item_id", "")) == "bandage", "Equipped Bandages from Old Pickup Truck")
 
 	if starter_z != null:
 		p.global_position = starter_z.global_position + Vector3(1.15, 0.0, 0.45)

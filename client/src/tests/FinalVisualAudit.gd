@@ -31,11 +31,25 @@ func _run() -> void:
 
 	var zm: ZoneManager = main.get("zone_mgr") as ZoneManager
 	var p: PlayerController = zm.player
-	# 0. Authentic 1-to-1 Lv.1 Home Base Start (right on fresh Main.tscn boot, next to broken Pickup Truck!)
+	# 0. Authentic 1-to-1 Lv.1 Home Base Start (right on fresh Main.tscn boot, next to Old Pickup Truck!)
 	for _i in range(6):
 		await get_tree().physics_frame
 	zm.iso_cam.snap_to_target()
 	await _snap("00_authentic_lv1_start.png")
+
+	# 0a. Authentic 1-to-1 Lv.1 Ruined Starter House (same angle as 41_inspect_house.png!)
+	p.global_position = Vector3(-1.1, 0.0, 0.6)
+	p.rotation_degrees.y = 180.0
+	zm.iso_cam.snap_to_target()
+	await get_tree().physics_frame
+	await _snap("00b_home_lv1_house.png")
+
+	# 0a2. Authentic 1-to-1 Lv.1 Concrete Garage + Berry Bush + Broken Stone Wall (same angle as 25_after_berries.png!)
+	p.global_position = Vector3(5.6, 0.0, 2.2)
+	p.rotation_degrees.y = 180.0
+	zm.iso_cam.snap_to_target()
+	await get_tree().physics_frame
+	await _snap("00c_home_lv1_garage.png")
 
 	# 0b. Authentic 1-to-1 Inventory Screen (Lv.1 starter outfit + 3D Survivor + SKILLS button!)
 	main.inv_view.open_for(p)
@@ -56,22 +70,24 @@ func _run() -> void:
 	p.inventory.add_item("air_filter", 2)
 	p.inventory.add_item("infected_box", 1)
 
-	# 1. Home Base Fixed: solid walls on all 4 sides, closed chest lid, solid Radio + cyan TargetRing ABOVE floor, assembled Chopper!
+	# 1. Home Base Fixed: verify Radio collider inside back room (-1,-4) + assembled Chopper outside Concrete Garage!
 	zm.load_location("home_base", 0)
 	for _i in range(6):
 		await get_tree().physics_frame
-	# Walk player right next to Radio (-1, -1) -> world (-1.0, 0.0, -1.0) and verify Radio collider blocks passing through!
-	p.global_position = Vector3(-1.0, 0.0, 0.55)
+	# Walk player toward Radio at (-1, -4) -> world (-1.0, 0.16, -7.0) and verify Radio collider blocks passing through!
+	p.global_position = Vector3(-1.0, 0.16, -5.4)
 	p.rotation_degrees.y = 180.0
 	zm.iso_cam.snap_to_target()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	# Test walking directly into Radio (should stop at collider, NOT pass through!)
 	for _step in range(25):
 		p.velocity = Vector3(0.0, 0.0, -4.5)
 		p.move_and_slide()
-	print("RADIO_COLLIDER_TEST: player_z=%.2f (radio_center_z=-1.00, blocked=%s)" % [p.global_position.z, str(p.global_position.z > -0.65)])
+	print("RADIO_COLLIDER_TEST: player_z=%.2f (radio_center_z=-7.00, blocked=%s)" % [p.global_position.z, str(p.global_position.z > -6.65)])
 	print("TARGET_RING_TEST: visible=%s y=%.2f nearest=%s" % [str(zm.target_ring.visible), zm.target_ring.global_position.y, str(p.nearest_interactable.display_name if p.nearest_interactable != null else "NONE")])
+	p.global_position = Vector3(5.0, 0.0, 4.2)
+	zm.iso_cam.snap_to_target()
+	await get_tree().physics_frame
 	await _snap("01_home_base_fixed.png")
 
 	# 2. 1-to-1 APK DeathDialog (clean, zero overlapping buttons, zero raw I2 keys!)
@@ -105,7 +121,7 @@ func _run() -> void:
 	# 6. 1-to-1 APK RecyclingPanel
 	var fsys: BaseFurnitureSystem = zm.current_home.furniture_sys
 	var rec_fid := ""
-	for cand in [Vector2i(0, 0), Vector2i(0, 1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, -1)]:
+	for cand in [Vector2i(-1, -2), Vector2i(-1, -3), Vector2i(-2, -3), Vector2i(1, -1), Vector2i(2, -1)]:
 		if fsys.can_place_furniture("recycler", cand.x, cand.y, WorldState.home_tiles):
 			rec_fid = fsys.place_furniture("recycler", cand.x, cand.y, 0, WorldState.home_tiles)
 			break

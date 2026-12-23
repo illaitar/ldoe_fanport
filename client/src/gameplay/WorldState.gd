@@ -66,6 +66,7 @@ var last_workbench_unix: int = 0
 # Home Base state
 var home_intro_shown: bool = false
 var home_starter_zombie_killed: bool = false
+var home_house_zombie_killed: bool = false
 var home_tiles: Dictionary = {}       # "x,z" -> {"floor": 1, "wall_n": 0, ...}
 var home_workbenches: Dictionary = {} # bench_id -> {"input":..., "output":..., "progress":...}
 var home_chests: Dictionary = {}      # chest_id -> Array[Dictionary]
@@ -575,6 +576,9 @@ func create_authentic_starter_inventory(inv: InventoryComp, equip: EquipmentComp
 	bunker_unlocked = false
 	home_intro_shown = false
 	home_starter_zombie_killed = false
+	home_house_zombie_killed = false
+	home_tiles.clear()
+	home_furniture_data.clear()
 	for sk in EquipmentComp.SLOTS:
 		equip.set_slot(sk, {})
 	inv.deserialize([])
@@ -672,6 +676,7 @@ func serialize() -> Dictionary:
 		"last_workbench_unix": int(Time.get_unix_time_from_system()),
 		"home_intro_shown": home_intro_shown,
 		"home_starter_zombie_killed": home_starter_zombie_killed,
+		"home_house_zombie_killed": home_house_zombie_killed,
 		"home_tiles": home_tiles,
 		"home_workbenches": home_workbenches,
 		"home_chests": home_chests,
@@ -690,12 +695,12 @@ func deserialize(d: Dictionary) -> void:
 	bunker_floor = int(d.get("bunker_floor", 0))
 	energy = float(d.get("energy", 180.0))
 	coins = int(d.get("coins", 25))
-	player_level = int(d.get("player_level", 18))
-	player_xp = int(d.get("player_xp", 120))
-	blueprint_points = int(d.get("blueprint_points", 15))
+	player_level = int(d.get("player_level", 1))
+	player_xp = int(d.get("player_xp", 0))
+	blueprint_points = int(d.get("blueprint_points", 1))
 	unlocked_recipes = (d.get("unlocked_recipes", {}) as Dictionary).duplicate(true)
 	_ensure_starter_blueprints()
-	extra_pocket_unlocked = bool(d.get("extra_pocket_unlocked", true))
+	extra_pocket_unlocked = bool(d.get("extra_pocket_unlocked", false))
 	chopper_built = bool(d.get("chopper_built", false))
 	var cp_in: Variant = d.get("chopper_parts", null)
 	if cp_in is Dictionary and not (cp_in as Dictionary).is_empty():
@@ -770,6 +775,7 @@ func deserialize(d: Dictionary) -> void:
 		_tick_workbenches(offline_dt)
 	home_intro_shown = bool(d.get("home_intro_shown", false))
 	home_starter_zombie_killed = bool(d.get("home_starter_zombie_killed", false))
+	home_house_zombie_killed = bool(d.get("home_house_zombie_killed", false))
 	home_tiles = (d.get("home_tiles", {}) as Dictionary).duplicate(true)
 	home_workbenches = (d.get("home_workbenches", {}) as Dictionary).duplicate(true)
 	home_chests = (d.get("home_chests", {}) as Dictionary).duplicate(true)

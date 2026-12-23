@@ -197,11 +197,25 @@ def main() -> None:
             prefabs["enemy_target_arrows"] = arrows
             added["enemy_target_arrows"] = len(arrows)
 
-        # 2. Boat, ATV, Dog Enclosure, Gunsmith, Recycler, AcidBath real APK prefabs!
+        # 2. Boat, ATV, Dog Enclosure + Authentic 1-to-1 Home Base APK prefabs!
         prefab_specs = [
             ("boat_full", "Assets/ContentAddressable/Content/Vehicles/Boat/Prefabs/Boat.prefab", "Boat", ("minimap", "collider", "obstacle", "sfx")),
             ("atv_full", "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Structures/Collection/Builder_Collection_ATV.prefab", "Builder_Collection_ATV", ("minimap", "broken", "collider", "obstacle", "sfx")),
             ("dog_enclosure", "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Structures/Collection/Builder_Collection_Dog_Enclosure.prefab", "Builder_Collection_Dog_Enclosure", ("minimap", "broken", "collider", "obstacle", "sfx")),
+            ("old_pickup_car", "Assets/ContentAddressable/Locations/Prefabs/LocationScreen/Terrain/ChestsPrefabs/Pickup_Car.prefab", "Pickup_Car", ("minimap", "broken", "collider", "obstacle", "checker", "sfx")),
+            ("home_sofa", "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Builder_Decor/Builder_Decor_Sofa.prefab", "Builder_Decor_Sofa", ("minimap", "broken", "collider", "obstacle", "sfx")),
+            ("home_dining_table", "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Builder_Decor/Builder_Decor_Table.prefab", "Builder_Decor_Table", ("minimap", "broken", "collider", "obstacle", "sfx")),
+            ("home_floor_01", "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Base/Home_Structures_Floor_01.prefab", "Home_Structures_Floor_01", ("minimap", "broken", "scheme", "collider", "obstacle", "sfx")),
+            ("home_floor_02", "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Base/Home_Structures_Floor_02.prefab", "Home_Structures_Floor_02", ("minimap", "broken", "scheme", "collider", "obstacle", "sfx")),
+            ("home_floor_03", "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Base/Home_Structures_Floor_03.prefab", "Home_Structures_Floor_03", ("minimap", "broken", "scheme", "collider", "obstacle", "sfx")),
+            ("home_floor_04", "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Base/Home_Structures_Floor_04.prefab", "Home_Structures_Floor_04", ("minimap", "broken", "scheme", "collider", "obstacle", "sfx")),
+            ("home_wall_01", "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Base/Home_Structures_Wall_01.prefab", "Home_Structures_Wall_01", ("minimap", "broken", "scheme", "collider", "obstacle", "sfx")),
+            ("home_wall_02", "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Base/Home_Structures_Wall_02.prefab", "Home_Structures_Wall_02", ("minimap", "broken", "scheme", "collider", "obstacle", "sfx")),
+            ("home_wall_03", "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Base/Home_Structures_Wall_03.prefab", "Home_Structures_Wall_03", ("minimap", "broken", "scheme", "collider", "obstacle", "sfx")),
+            ("home_wall_04", "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Base/Home_Structures_Wall_04.prefab", "Home_Structures_Wall_04", ("minimap", "broken", "scheme", "collider", "obstacle", "sfx")),
+            ("home_window_01", "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Base/Home_Structures_Wall_Windows_01.prefab", "Home_Structures_Wall_Windows_01", ("minimap", "broken", "scheme", "collider", "obstacle", "sfx")),
+            ("home_window_02", "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Base/Home_Structures_Wall_Windows_02.prefab", "Home_Structures_Wall_Windows_02", ("minimap", "broken", "scheme", "collider", "obstacle", "sfx")),
+            ("home_window_03", "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Base/Home_Structures_Wall_Windows_03.prefab", "Home_Structures_Wall_Windows_03", ("minimap", "broken", "scheme", "collider", "obstacle", "sfx")),
         ]
         for pid, cpath, rname, skips in prefab_specs:
             if cpath not in bc:
@@ -211,6 +225,44 @@ def main() -> None:
             if pts:
                 prefabs[pid] = pts
                 added[pid] = len(pts)
+
+        # 3. Broken walls (MeshBroken only) for authentic ruined starter house & concrete garage
+        for lv in range(1, 5):
+            cpath = f"Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Base/Home_Structures_Wall_0{lv}.prefab"
+            if cpath not in bc:
+                continue
+            env = UnityPy.load(zf.read(f"assets/aa/Android/{bc[cpath]}"))
+            pts = _extract_prefab_parts(env, f"Home_Structures_Wall_0{lv}", skip_substrs=("minimap", "scheme", "collider", "obstacle", "sfx"), include_inactive=False)
+            bpts = [p for p in pts if p["name"] == "MeshBroken"]
+            if bpts:
+                prefabs[f"home_wall_0{lv}_broken"] = bpts
+                added[f"home_wall_0{lv}_broken"] = len(bpts)
+
+        # 4. Doorway frames & hinged Door leaves split cleanly for proximity swing animation
+        for lv in (1, 2):
+            cpath = f"Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Base/Home_Structures_Wall_Doorway_0{lv}.prefab"
+            if cpath not in bc:
+                continue
+            env = UnityPy.load(zf.read(f"assets/aa/Android/{bc[cpath]}"))
+            pts = _extract_prefab_parts(env, f"Home_Structures_Wall_Doorway_0{lv}", skip_substrs=("minimap", "broken", "scheme", "collider", "obstacle", "sfx"), include_inactive=False)
+            frame_pts = [p for p in pts if p["name"] == "Mesh"]
+            door_pts = [dict(p, pos=[0.0, 0.0, 0.0]) for p in pts if p["name"] == "Door"]
+            if frame_pts:
+                prefabs[f"home_doorway_0{lv}"] = frame_pts
+                added[f"home_doorway_0{lv}"] = len(frame_pts)
+            if door_pts:
+                prefabs[f"home_door_0{lv}"] = door_pts
+                added[f"home_door_0{lv}"] = len(door_pts)
+
+        # 5. Unbuilt Chopper Garage Workbench (Workbench submesh only, centered on 2x2 pad)
+        bike_cp = "Assets/ContentAddressable/Locations/Prefabs/Builder_Home/Structures/Collection/Builder_Collection_Bike.prefab"
+        if bike_cp in bc:
+            env = UnityPy.load(zf.read(f"assets/aa/Android/{bc[bike_cp]}"))
+            pts = _extract_prefab_parts(env, "Builder_Collection_Bike", skip_substrs=("minimap", "broken", "collider", "obstacle", "sfx"), include_inactive=False)
+            wb_pts = [dict(p, pos=[0.0, 0.0, 0.0]) for p in pts if p["name"] == "Workbench"]
+            if wb_pts:
+                prefabs["home_bike_workbench"] = wb_pts
+                added["home_bike_workbench"] = len(wb_pts)
 
     tmp_path = PACKS_DIR / "scenes.ldoepak.new"
     w = lpk.LpkWriter(tmp_path, zstd_level=6)

@@ -502,6 +502,7 @@ func _build_live_minimap(mm_host: Control) -> void:
 
 	_minimap_cam = Camera3D.new()
 	_minimap_cam.name = "MiniMapCamera"
+	_minimap_cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_minimap_cam.projection = Camera3D.PROJECTION_ORTHOGONAL
 	_minimap_cam.size = 38.0
 	_minimap_cam.near = 1.0

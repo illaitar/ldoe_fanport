@@ -505,11 +505,17 @@ func _run_all() -> void:
 		await get_tree().physics_frame
 		_check(zm.active_zone is CompiledOutdoorZone, "Location '%s' loads real compiled APK 3D scene via CompiledOutdoorZone" % cloc)
 
-	# 4. Home Base mounts real BaseFurnitureSystem + drivable ChopperController + Location_Home_2022 ruins!
+	# 4. Home Base mounts authentic Lv.1 Ruined House + Concrete Garage (unbuilt Bike Workbench at Lv.1, drivable Chopper once assembled, NO Settlement ruins!)
+	WorldState.chopper_built = false
+	WorldState.home_tiles.clear()
 	zm.load_location("home_base", 0)
 	await get_tree().physics_frame
-	_check(zm.current_home != null and zm.current_home.furniture_sys != null and zm.current_home.chopper != null, "Home Base mounts BaseFurnitureSystem and drivable ChopperController")
-	_check(zm.current_home != null and zm.current_home.get_node_or_null("HomeRuinsEnv") != null, "Home Base mounts compiled Location_Home_2022 ruins")
+	_check(zm.current_home != null and zm.current_home.furniture_sys != null and zm.current_home.bike_workbench != null and zm.current_home.chopper == null, "Lv.1 Home Base mounts BaseFurnitureSystem and unbuilt Bike Workbench (no pre-built Chopper)")
+	_check(zm.current_home != null and zm.current_home.get_node_or_null("HomeRuinsEnv") == null and WorldState.home_tiles.size() == 16, "Home Base uses authentic 16-tile APK Ruined House + Concrete Garage (no Location_Home_2022 Settlement ruins)")
+	WorldState.chopper_built = true
+	zm.load_location("home_base", 0)
+	await get_tree().physics_frame
+	_check(zm.current_home != null and zm.current_home.chopper != null, "Assembled Home Base spawns drivable ChopperController outside garage")
 
 	# 5. Resource Zone spawns live AiSurvivorController + WildlifeController + DayNightSystem active!
 	zm.load_location("pine_grove", 0)
