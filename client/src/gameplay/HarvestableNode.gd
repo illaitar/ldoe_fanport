@@ -75,8 +75,9 @@ func setup(kind: String, vfx: VfxPool) -> void:
 		_visual_full = RigBuilder.build_prefab(full_pref, col_r > 0.0)
 		add_child(_visual_full)
 	if not empty_pref.is_empty():
-		_visual_empty = RigBuilder.build_prefab(empty_pref, false)
-		_visual_empty.visible = false
+		_visual_empty = RigBuilder.build_prefab(empty_pref, kind == "tree")
+		# In APK tree prefabs (tree0.prefab), Remains (stump, y=0..0.54) stays active underneath Resource (trunk/canopy, y=0.515..7.59)!
+		_visual_empty.visible = (kind == "tree")
 		add_child(_visual_empty)
 
 	if col_r > 0.0:

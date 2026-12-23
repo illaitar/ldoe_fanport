@@ -279,51 +279,72 @@ func _build_quest_tracker() -> void:
 	_quest_panel.name = "QuestTrackerPanel"
 	_quest_panel.anchor_left = 0.0; _quest_panel.anchor_right = 0.0
 	_quest_panel.anchor_top = 0.0; _quest_panel.anchor_bottom = 0.0
-	_quest_panel.offset_left = 0.0; _quest_panel.offset_top = 92.0
-	_quest_panel.offset_right = 316.0; _quest_panel.offset_bottom = 160.0
+	_quest_panel.offset_left = 0.0; _quest_panel.offset_top = 86.0
+	_quest_panel.offset_right = 310.0; _quest_panel.offset_bottom = 158.0
 	_quest_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_quest_panel)
 
-	# Real APK Bg_Quest_Gradient fade (smooth dark fade on left -> transparent on right, zero harsh box!)
-	var grad := _make_sprite_rect("Bg_Quest_Gradient", Color(0.06, 0.07, 0.06, 0.56), false)
+	# Smooth uniform horizontal fade (dark left -> transparent right, matching 05_home_base.png!)
+	var gtex := GradientTexture2D.new()
+	gtex.width = 256
+	gtex.height = 4
+	gtex.fill = GradientTexture2D.FILL_LINEAR
+	gtex.fill_from = Vector2(0.0, 0.5)
+	gtex.fill_to = Vector2(1.0, 0.5)
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.62, 1.0])
+	g.colors = PackedColorArray([Color(0.07, 0.09, 0.08, 0.56), Color(0.07, 0.09, 0.08, 0.36), Color(0.07, 0.09, 0.08, 0.0)])
+	gtex.gradient = g
+	var grad := TextureRect.new()
+	grad.texture = gtex
+	grad.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	grad.stretch_mode = TextureRect.STRETCH_SCALE
 	grad.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	grad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_quest_panel.add_child(grad)
 
 	_quest_title_lbl = _make_font_label("Обустройство", 15, Color(0.97, 0.76, 0.16, 0.98), false)
-	_quest_title_lbl.position = Vector2(54.0, 10.0)
+	_quest_title_lbl.position = Vector2(54.0, 14.0)
 	_quest_title_lbl.size = Vector2(210.0, 22.0)
 	_quest_panel.add_child(_quest_title_lbl)
 
-	_quest_task_lbl = _make_font_label("◆  Обыщите старый пикап", 13, Color(0.95, 0.96, 0.94, 0.94), false)
-	_quest_task_lbl.position = Vector2(54.0, 34.0)
-	_quest_task_lbl.size = Vector2(214.0, 24.0)
+	_quest_task_lbl = _make_font_label("◆  Обыщите старый пикап", 13, Color(0.95, 0.96, 0.94, 0.95), false)
+	_quest_task_lbl.position = Vector2(54.0, 38.0)
+	_quest_task_lbl.size = Vector2(212.0, 22.0)
 	_quest_task_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_quest_panel.add_child(_quest_task_lbl)
 
 	# Click main quest body -> open Quests dialog
 	var click_area := Control.new()
 	click_area.position = Vector2(0.0, 0.0)
-	click_area.size = Vector2(268.0, 68.0)
+	click_area.size = Vector2(268.0, 72.0)
 	_quest_panel.add_child(click_area)
 	_attach_click(click_area, func() -> void: InputHub.emit_action("toggle_quests"))
 
-	# Right << collapse chevron (exact 05_home_base.png detail!)
+	# Real APK QuestListNew/ButtonQuests/ArrowPanel double chevron (2x Arrow_Chat @ alpha 0.35 & 0.80)
 	var col_btn := Control.new()
-	col_btn.position = Vector2(270.0, 14.0)
+	col_btn.position = Vector2(268.0, 19.0)
 	col_btn.size = Vector2(34.0, 34.0)
 	_quest_panel.add_child(col_btn)
-	_quest_collapse_lbl = _make_font_label("«", 22, Color(0.94, 0.96, 0.94, 0.80), false)
-	_quest_collapse_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_quest_collapse_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_quest_collapse_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	col_btn.add_child(_quest_collapse_lbl)
+	var arr_back := _make_sprite_rect("Arrow_Chat", Color(1.0, 1.0, 1.0, 0.35), true)
+	arr_back.position = Vector2(6.0, 9.0)
+	arr_back.size = Vector2(10.0, 16.0)
+	arr_back.flip_h = true
+	col_btn.add_child(arr_back)
+	var arr_front := _make_sprite_rect("Arrow_Chat", Color(1.0, 1.0, 1.0, 0.82), true)
+	arr_front.position = Vector2(14.0, 9.0)
+	arr_front.size = Vector2(10.0, 16.0)
+	arr_front.flip_h = true
+	col_btn.add_child(arr_front)
+	_quest_collapse_lbl = null
 	_attach_click(col_btn, func() -> void:
 		_quest_collapsed = not _quest_collapsed
 		_quest_title_lbl.visible = not _quest_collapsed
 		_quest_task_lbl.visible = not _quest_collapsed
-		_quest_collapse_lbl.text = "»" if _quest_collapsed else "«"
+		arr_back.flip_h = not _quest_collapsed
+		arr_front.flip_h = not _quest_collapsed
 		_quest_panel.offset_left = -256.0 if _quest_collapsed else 0.0
-		_quest_panel.offset_right = 60.0 if _quest_collapsed else 316.0
+		_quest_panel.offset_right = 54.0 if _quest_collapsed else 310.0
 	)
 
 
