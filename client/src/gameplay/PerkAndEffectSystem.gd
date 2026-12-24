@@ -115,7 +115,7 @@ const PERK_DEFS := {
 	"sprint": {
 		"id": "sprint",
 		"name": "Спринт",
-		"description": "Активный навык: +40% к скорости бега на 5 сек (перезарядка 45 с).",
+		"description": "Активный навык: +40% к скорости бега на 5 с (перезарядка 45 с).",
 		"max_rank": 1,
 		"rarity": "rare",
 		"active": true,

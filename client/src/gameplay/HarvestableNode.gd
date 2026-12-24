@@ -56,7 +56,7 @@ func setup(kind: String, vfx: VfxPool, prefab_override: String = "") -> void:
 		"berry":
 			required_tool = ""; yield_item = "berries"; hits_left = 1; yield_per_hit = 3; swing_time = 0.75; disp = "Куст ягод"
 		"fiber":
-			required_tool = ""; yield_item = "fiber"; hits_left = 1; yield_per_hit = 2; swing_time = 0.55; disp = "Трава"
+			required_tool = ""; yield_item = "plant_fiber"; hits_left = 1; yield_per_hit = 2; swing_time = 0.55; disp = "Трава"
 		"wood":
 			required_tool = ""; yield_item = "wood_log"; hits_left = 1; yield_per_hit = 1; swing_time = 0.45; disp = "Бревно"
 		"stone":
@@ -139,7 +139,7 @@ func apply_hit(player: PlayerController) -> bool:
 	if depleted:
 		return false
 	# Exact ResourceObjectModel.CheckUse (RVA 0x5C3E550): check inventory space BEFORE damaging node!
-	if not player.inventory.can_add_item(yield_item, yield_per_hit):
+	if not player.inventory.can_add_item(yield_item, 1):
 		EventBus.toast_requested.emit("Инвентарь полон!")
 		return false
 	if not required_tool.is_empty():

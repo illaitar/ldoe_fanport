@@ -535,7 +535,7 @@ func compute_modified_stats(weapon_id: String, base_stats: Dictionary) -> Dictio
 	var base_spd := float(base_stats.get("attack_speed", (1.0 / maxf(0.05, base_cd))))
 	var base_range := float(base_stats.get("range", 1.8))
 	var base_dur := float(base_stats.get("durability", 100))
-	var base_stab := float(base_stats.get("spread_stability", 0.0))
+	var base_stab := float(base_stats.get("spread_stability", 0.55 if base_range > 3.0 else 0.80))
 
 	var dmg_add := 0.0
 	var dmg_pct := 0.0

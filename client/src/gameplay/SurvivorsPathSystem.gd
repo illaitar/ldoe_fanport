@@ -44,7 +44,7 @@ const QUEST_CATALOG: Array[Dictionary] = [
 		"act": 1,
 		"order": 2,
 		"title": "Добыча камня",
-		"description": "Добудьте 10 кусков известняка на базе или в хребте.",
+		"description": "Добудьте 10 кусков известняка на базе или на Известняковом хребте.",
 		"tasks": [
 			{"event": "harvest", "targets": ["stone"], "required": 10, "label": "Известняк"},
 		],
@@ -59,7 +59,7 @@ const QUEST_CATALOG: Array[Dictionary] = [
 		"act": 1,
 		"order": 3,
 		"title": "Первые инструменты",
-		"description": "Скрафтите Топор и Простой рюкзак для первых вылазок.",
+		"description": "Создайте Топор и Простой рюкзак для первых вылазок.",
 		"tasks": [
 			{"event": "craft", "targets": ["hatchet"], "required": 1, "label": "Топор"},
 			{"event": "craft", "targets": ["basic_backpack"], "required": 1, "label": "Простой рюкзак"},
@@ -92,7 +92,7 @@ const QUEST_CATALOG: Array[Dictionary] = [
 		"title": "Голос в эфире",
 		"description": "Соберите CB-Радио и прослушайте ежедневный код Бункера «Альфа».",
 		"tasks": [
-			{"event": "craft", "targets": ["radio"], "required": 1, "label": "Скрафтить Радио"},
+			{"event": "craft", "targets": ["radio"], "required": 1, "label": "Создать Радио"},
 			{"event": "radio_read_code", "targets": ["bunker_alfa", "any"], "required": 1, "label": "Узнать код Бункера"},
 		],
 		"reward": {
@@ -279,9 +279,9 @@ const QUEST_CATALOG: Array[Dictionary] = [
 		"act": 4,
 		"order": 17,
 		"title": "Электрический генератор",
-		"description": "Скрафтите Электрический генератор для питания северной радиовышки.",
+		"description": "Создайте Электрический генератор для питания северной радиовышки.",
 		"tasks": [
-			{"event": "craft", "targets": ["generator"], "required": 1, "label": "Скрафтить Генератор"},
+			{"event": "craft", "targets": ["generator"], "required": 1, "label": "Создать Генератор"},
 		],
 		"reward": {
 			"items": [{"item_id": "engine_parts", "count": 5}, {"item_id": "bolts", "count": 15}],

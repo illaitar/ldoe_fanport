@@ -467,11 +467,11 @@ func _spawn_bunker_chests(spec: Dictionary) -> void:
 		# Filter off-map Unity prefab staging chests (Floor 2 (28,-31), Floor 3 (-90,91.8), Floor 4 (-79,58.6))
 		if pos.x < -64.0 or pos.x > 64.0 or pos.z < -24.0 or pos.z > 74.0:
 			continue
-		# Deduplicate multi-mesh child entries stacked on the same chest (0.75m preserves adjacent lockers!)
+		# Deduplicate multi-mesh child entries stacked on the same chest (0.55m preserves adjacent lockers!)
 		var p2 := Vector2(pos.x, pos.z)
 		var dup := false
 		for prev in placed:
-			if prev.distance_to(p2) < 0.75:
+			if prev.distance_to(p2) < 0.55:
 				dup = true
 				break
 		if dup:
@@ -482,6 +482,15 @@ func _spawn_bunker_chests(spec: Dictionary) -> void:
 		var ctable := table
 		if "locker" in cname_raw:
 			disp_nm = "Шкафчик бункера"
+		elif "cupboard" in cname_raw:
+			disp_nm = "Шкаф бункера"
+		elif "fridge" in cname_raw:
+			disp_nm = "Холодильник"
+			ctable = "green_crate"
+		elif "laundry" in cname_raw:
+			disp_nm = "Стиральная машина"
+		elif "distributing" in cname_raw:
+			disp_nm = "Раздаточный стол"
 		elif "toolbox" in cname_raw:
 			disp_nm = "Ящик с инструментами"
 			ctable = "yellow_crate" if floor_idx <= 2 else "red_crate"
@@ -492,12 +501,13 @@ func _spawn_bunker_chests(spec: Dictionary) -> void:
 			disp_nm = "Ящик бункера"
 		elif "chest_small" in cname_raw:
 			disp_nm = "Малый ящик"
-		elif "chest_large" in cname_raw:
+		elif "chest_large" in cname_raw or "drag_box" in cname_raw:
 			disp_nm = "Большой ящик"
 			ctable = "red_crate" if floor_idx >= 3 else "yellow_crate"
 		var lc := LootContainer.new()
+		var r_rad := 0.86 if ("vending" in cname_raw or "laundry" in cname_raw or "locker" in cname_raw or "fridge" in cname_raw or "toolbox" in cname_raw or "bin" in cname_raw) else 0.90
 		# Mesh is already baked into Combined scene — empty prefab_id creates clean interactable overlay!
-		lc.setup("ch_%d_%d" % [floor_idx, idx], disp_nm, "", ctable, floor_idx, 0.95)
+		lc.setup("ch_%d_%d" % [floor_idx, idx], disp_nm, "", ctable, floor_idx, 0.95, r_rad)
 		lc.position = pos
 		add_child(lc)
 		idx += 1

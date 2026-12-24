@@ -47,9 +47,9 @@ static func make_ldoe_dialog_backdrop() -> TextureRect:
 	var grad := Gradient.new()
 	grad.offsets = PackedFloat32Array([0.0, 0.52, 1.0])
 	grad.colors = PackedColorArray([
-		Color(0.27, 0.28, 0.22, 0.94),
-		Color(0.21, 0.24, 0.21, 0.95),
-		Color(0.15, 0.22, 0.21, 0.96),
+		Color(0.24, 0.25, 0.20, 0.992),
+		Color(0.18, 0.21, 0.19, 0.994),
+		Color(0.13, 0.19, 0.18, 0.996),
 	])
 	var gt := GradientTexture2D.new()
 	gt.gradient = grad
@@ -84,28 +84,37 @@ static func make_vertical_section_label(txt: String) -> Control:
 
 
 static func make_close_strip(cb: Callable) -> Button:
-	# Authentic far-right translucent vertical Close strip (✕ + rotated -90° ЗАКРЫТЬ)
+	# Authentic far-right translucent vertical Close strip (APK Icon_Close + rotated -90° ЗАКРЫТЬ)
 	var close_btn := Button.new()
 	close_btn.text = ""
 	close_btn.anchor_left = 0.928; close_btn.anchor_right = 1.0
 	close_btn.anchor_top = 0.0; close_btn.anchor_bottom = 1.0
-	close_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.11, 0.14, 0.14, 0.72), Color(0.28, 0.34, 0.33, 0.45), 1, 0))
-	close_btn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(Color(0.16, 0.21, 0.20, 0.85), Color(0.35, 0.45, 0.43, 0.65), 1, 0))
+	close_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.11, 0.14, 0.14, 0.78), Color(0.28, 0.36, 0.34, 0.50), 1, 0))
+	close_btn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(Color(0.16, 0.22, 0.21, 0.88), Color(0.36, 0.48, 0.45, 0.72), 1, 0))
 	close_btn.pressed.connect(cb)
-	var cx := Label.new()
-	cx.text = "✕"
-	cx.anchor_left = 0.0; cx.anchor_right = 1.0; cx.offset_top = 20; cx.offset_bottom = 58
-	cx.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	cx.add_theme_font_size_override("font_size", 28)
-	cx.add_theme_color_override("font_color", Color(0.84, 0.86, 0.84))
+	var cx := TextureRect.new()
+	cx.anchor_left = 0.5; cx.anchor_right = 0.5
+	cx.anchor_top = 0.0; cx.anchor_bottom = 0.0
+	cx.offset_left = -15; cx.offset_right = 15
+	cx.offset_top = 24; cx.offset_bottom = 54
 	cx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not UiSpriteHelper.apply_sprite(cx, "Icon_Close"):
+		var fb_x := Label.new()
+		fb_x.text = "X"
+		fb_x.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		fb_x.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		fb_x.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		fb_x.add_theme_font_size_override("font_size", 24)
+		cx.add_child(fb_x)
+	else:
+		cx.modulate = Color(0.88, 0.90, 0.88, 0.95)
 	close_btn.add_child(cx)
 	var cvl := Label.new()
 	cvl.text = AssetRegistry.tr_i2("ui_close_button", "Закрыть").to_upper()
 	cvl.position = Vector2(30, 178)
 	cvl.rotation_degrees = -90.0
 	cvl.add_theme_font_size_override("font_size", 19)
-	cvl.add_theme_color_override("font_color", Color(0.80, 0.82, 0.80))
+	cvl.add_theme_color_override("font_color", Color(0.84, 0.86, 0.84))
 	if UiSpriteHelper.font_regular() != null:
 		cvl.add_theme_font_override("font", UiSpriteHelper.font_regular())
 	cvl.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -169,22 +178,23 @@ func _build_layout() -> void:
 	_bag_grid.add_theme_constant_override("v_separation", 5)
 	bag_scroll.add_child(_bag_grid)
 
-	# Bottom left action bar: ПРИМЕНИТЬ | РАЗДЕЛИТЬ | СОРТ | УДАЛИТЬ
+	# Bottom left action bar: ПРИМЕНИТЬ | РАЗДЕЛИТЬ | СОРТ (Icon_Combine) | УДАЛИТЬ (Icon_Delete)
 	var lact := HBoxContainer.new()
 	lact.add_theme_constant_override("separation", 8)
 	left.add_child(lact)
 	_use_btn = _make_flat_btn(AssetRegistry.tr_i2("ui_inventory_use_button", "Применить").to_upper(), Vector2(138, 44), Color(0.20, 0.22, 0.20, 0.85), Color(0.45, 0.48, 0.44, 0.75), _on_use_selected)
 	_split_btn = _make_flat_btn(AssetRegistry.tr_i2("ui_inventory_split_button", "Разделить").to_upper(), Vector2(138, 44), Color(0.20, 0.22, 0.20, 0.85), Color(0.45, 0.48, 0.44, 0.75), _on_split_selected)
-	var sort_inv := _make_flat_btn("⊞", Vector2(54, 44), Color(0.11, 0.34, 0.34, 0.92), Color(0.24, 0.72, 0.70, 0.95), _on_sort_inventory)
-	_del_btn = _make_flat_btn("🗑", Vector2(54, 44), Color(0.20, 0.22, 0.20, 0.85), Color(0.45, 0.48, 0.44, 0.75), _on_delete_selected)
+	var sort_inv := _make_icon_btn("Icon_Combine", Vector2(54, 44), Color(0.20, 0.22, 0.20, 0.85), Color(0.45, 0.48, 0.44, 0.75), Color(0.90, 0.94, 0.92, 0.95), _on_sort_inventory)
+	_del_btn = _make_icon_btn("Icon_Delete", Vector2(54, 44), Color(0.20, 0.22, 0.20, 0.85), Color(0.45, 0.48, 0.44, 0.75), Color(0.86, 0.88, 0.86, 0.85), _on_delete_selected)
 	lact.add_child(_use_btn)
 	lact.add_child(_split_btn)
 	lact.add_child(sort_inv)
 	lact.add_child(_del_btn)
 
-	# RIGHT PANEL: Authentic APK LootPanel (Crate icon + teal title ribbon + 5-col grid + TAKE ALL / SORT / PUT ALL)
+	# RIGHT PANEL: Authentic APK LootPanelDragBox chrome — aligned 390px width matching 74x74 left inventory grid!
 	var right := VBoxContainer.new()
-	right.anchor_left = 0.485; right.anchor_right = 0.90
+	right.anchor_left = 0.50; right.anchor_right = 0.50
+	right.offset_left = 0.0; right.offset_right = 390.0
 	right.anchor_top = 0.05; right.anchor_bottom = 0.94
 	right.add_theme_constant_override("separation", 10)
 	add_child(right)
@@ -193,21 +203,24 @@ func _build_layout() -> void:
 	rhdr.add_theme_constant_override("separation", 10)
 	right.add_child(rhdr)
 	var cic := TextureRect.new()
-	cic.custom_minimum_size = Vector2(30, 30)
-	UiSpriteHelper.apply_sprite(cic, "Icon_Craft_Furniture")
+	cic.custom_minimum_size = Vector2(32, 32)
+	cic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if not UiSpriteHelper.apply_sprite(cic, "Icon_loot"):
+		UiSpriteHelper.apply_sprite(cic, "Icon_Craft_Furniture")
 	rhdr.add_child(cic)
 	var title_bg := PanelContainer.new()
-	title_bg.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.12, 0.36, 0.35, 0.88), Color(0.20, 0.56, 0.54, 0.65), 1, 0))
+	title_bg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title_bg.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.12, 0.36, 0.35, 0.90), Color(0.24, 0.68, 0.66, 0.75), 1, 0))
 	rhdr.add_child(title_bg)
 	_title_lbl = Label.new()
 	_title_lbl.text = "ЯЩИК"
 	_title_lbl.add_theme_font_size_override("font_size", 21)
 	_title_lbl.add_theme_color_override("font_color", Color(0.95, 0.97, 0.96))
-	if UiSpriteHelper.font_regular() != null:
-		_title_lbl.add_theme_font_override("font", UiSpriteHelper.font_regular())
+	if UiSpriteHelper.font_bold() != null:
+		_title_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
 	var tpad := MarginContainer.new()
-	tpad.add_theme_constant_override("margin_left", 10); tpad.add_theme_constant_override("margin_right", 14)
-	tpad.add_theme_constant_override("margin_top", 2); tpad.add_theme_constant_override("margin_bottom", 2)
+	tpad.add_theme_constant_override("margin_left", 12); tpad.add_theme_constant_override("margin_right", 14)
+	tpad.add_theme_constant_override("margin_top", 4); tpad.add_theme_constant_override("margin_bottom", 4)
 	tpad.add_child(_title_lbl)
 	title_bg.add_child(tpad)
 
@@ -220,18 +233,32 @@ func _build_layout() -> void:
 	_loot_grid.add_theme_constant_override("v_separation", 5)
 	lscroll.add_child(_loot_grid)
 
-	# Bottom right action bar: [◄ ВЗЯТЬ ВСЁ] [⊞] [ПОЛОЖИТЬ ВСЁ ►] (1-to-1 with 13_apk_loot_open.png!)
+	# Bottom right action bar: [ВЗЯТЬ ВСЁ] [Icon_Combine] [ПОЛОЖИТЬ ВСЁ] (flush 390px width matching header & 5x5 grid!)
 	var ract := HBoxContainer.new()
 	ract.add_theme_constant_override("separation", 8)
 	right.add_child(ract)
-	var take_all := _make_flat_btn("◄  " + AssetRegistry.tr_i2("ui_inventory_take_all_button", "Взять всё").to_upper(), Vector2(182, 46), Color(0.10, 0.42, 0.42, 0.95), Color(0.26, 0.84, 0.82, 1.0), _take_all)
-	var sort_loot := _make_flat_btn("⊞", Vector2(54, 46), Color(0.10, 0.36, 0.36, 0.92), Color(0.24, 0.72, 0.70, 0.95), _on_sort_loot)
-	var put_all := _make_flat_btn(AssetRegistry.tr_i2("ui_inventory_put_all_button", "Положить всё").to_upper() + "  ►", Vector2(182, 46), Color(0.20, 0.22, 0.20, 0.88), Color(0.45, 0.48, 0.44, 0.75), _put_all)
+	var take_all := _make_flat_btn(AssetRegistry.tr_i2("ui_inventory_take_all_button", "Взять всё").to_upper(), Vector2(160, 46), Color(0.10, 0.42, 0.42, 0.96), Color(0.26, 0.84, 0.82, 1.0), _take_all)
+	take_all.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var sort_loot := _make_icon_btn("Icon_Combine", Vector2(54, 46), Color(0.10, 0.36, 0.36, 0.94), Color(0.24, 0.72, 0.70, 0.96), Color.WHITE, _on_sort_loot)
+	var put_all := _make_flat_btn(AssetRegistry.tr_i2("ui_inventory_put_all_button", "Положить всё").to_upper(), Vector2(185, 46), Color(0.20, 0.22, 0.20, 0.88), Color(0.45, 0.48, 0.44, 0.78), _put_all)
+	put_all.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ract.add_child(take_all)
 	ract.add_child(sort_loot)
 	ract.add_child(put_all)
 
 	add_child(make_close_strip(close_dialog))
+
+
+func _make_icon_btn(sprite_name: String, sz: Vector2, bg: Color, border: Color, icon_tint: Color, cb: Callable) -> Button:
+	var b := _make_flat_btn("", sz, bg, border, cb)
+	var ic := TextureRect.new()
+	ic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ic.offset_left = 11; ic.offset_top = 8; ic.offset_right = -11; ic.offset_bottom = -8
+	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiSpriteHelper.apply_sprite(ic, sprite_name)
+	ic.modulate = icon_tint
+	b.add_child(ic)
+	return b
 
 
 func _make_flat_btn(txt: String, sz: Vector2, bg: Color, border: Color, cb: Callable) -> Button:
@@ -344,8 +371,9 @@ class LootDragSlotControl extends Control:
 	func setup(kind: String, idx: int, data: Dictionary, selected: bool, locked: bool, owner_v: LootDialogView) -> void:
 		_kind = kind; _idx = idx; _data = data; _locked = locked; _owner_view = owner_v
 		mouse_filter = Control.MOUSE_FILTER_STOP
-		custom_minimum_size = Vector2(74, 74)
-		var vis := UiSpriteHelper.make_item_slot_visual(data, Vector2(74, 74), selected)
+		var csz := Vector2(74, 74)
+		custom_minimum_size = csz
+		var vis := UiSpriteHelper.make_item_slot_visual(data, csz, selected)
 		vis.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if locked:
 			vis.modulate = Color(0.55, 0.58, 0.54, 0.50)

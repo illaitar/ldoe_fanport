@@ -431,8 +431,26 @@ func set_auto_mode(v: bool) -> void:
 	EventBus.player_auto_changed.emit(is_auto_mode)
 
 
+func _can_harvest_node(node: Node) -> bool:
+	if not is_instance_valid(node) or bool(node.get("depleted")):
+		return false
+	var req_tool := str(node.get("required_tool")) if node.get("required_tool") != null else ""
+	if not req_tool.is_empty() and not _has_tool_available(req_tool):
+		return false
+	var yitem := str(node.get("yield_item")) if node.get("yield_item") != null else ""
+	if not yitem.is_empty() and inventory != null and not inventory.can_add_item(yitem, 1):
+		return false
+	return true
+
+
 func start_harvest(node: Node3D) -> void:
-	if not is_instance_valid(node):
+	if not is_instance_valid(node) or bool(node.get("depleted")):
+		return
+	var yitem := str(node.get("yield_item")) if node.get("yield_item") != null else ""
+	if not yitem.is_empty() and inventory != null and not inventory.can_add_item(yitem, 1):
+		EventBus.toast_requested.emit("Инвентарь полон!")
+		if is_auto_mode:
+			set_auto_mode(false)
 		return
 	var req_tool := str(node.get("required_tool"))
 	if not req_tool.is_empty():
@@ -708,6 +726,7 @@ func _tick_auto_mode(delta: float) -> void:
 	var en := _find_best_enemy(14.0)
 	var target_node: Node3D = en
 	var want_attack := true
+	var skipped_inv_full := false
 	if target_node == null:
 		want_attack = false
 		var best_d := 24.0
@@ -717,9 +736,15 @@ func _tick_auto_mode(delta: float) -> void:
 			var ic := n as InteractableComp
 			if ic.interact_kind == "resource":
 				var parent_res := ic.get_parent()
-				var req_tool := str(parent_res.get("required_tool")) if parent_res != null and parent_res.get("required_tool") != null else ""
+				if parent_res == null or bool(parent_res.get("depleted")):
+					continue
+				var req_tool := str(parent_res.get("required_tool")) if parent_res.get("required_tool") != null else ""
 				if not _has_tool_available(req_tool):
-					continue # Real LDoE Auto-Mode: skip trees/rocks if player lacks hatchet/pickaxe!
+					continue
+				var yitem := str(parent_res.get("yield_item")) if parent_res.get("yield_item") != null else ""
+				if not yitem.is_empty() and inventory != null and not inventory.can_add_item(yitem, 1):
+					skipped_inv_full = true
+					continue
 				var d := global_position.distance_to(ic.global_position)
 				if d < best_d:
 					best_d = d
@@ -730,8 +755,16 @@ func _tick_auto_mode(delta: float) -> void:
 					var li: Array = par.call("get_loot_items") as Array
 					if li.is_empty():
 						continue
-					# Don't re-open already-searched chests in auto mode
 					if par.get("searched") != null and bool(par.get("searched")):
+						continue
+					var any_fits := false
+					for item_v in li:
+						if item_v is Dictionary and not InventoryComp.is_slot_empty(item_v as Dictionary):
+							if inventory == null or inventory.can_add_item(str((item_v as Dictionary).get("item_id", "")), 1):
+								any_fits = true
+								break
+					if not any_fits:
+						skipped_inv_full = true
 						continue
 					var d2 := global_position.distance_to(ic.global_position)
 					if d2 < best_d:
@@ -739,7 +772,7 @@ func _tick_auto_mode(delta: float) -> void:
 						target_node = ic
 	if target_node == null:
 		set_auto_mode(false)
-		EventBus.toast_requested.emit("Авто-режим завершён: нет доступных целей.")
+		EventBus.toast_requested.emit("Инвентарь полон! Авто-режим остановлен." if skipped_inv_full else "Авто-режим завершён: нет доступных целей.")
 		return
 	var reach := float(equipment.get_weapon_def().get("range", 1.6)) if want_attack else 1.85
 	if global_position.distance_to(target_node.global_position) <= reach:

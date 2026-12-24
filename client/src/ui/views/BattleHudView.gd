@@ -599,13 +599,13 @@ func _build_bottom_xp_bar() -> void:
 	_lvl_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lvl_row.add_child(_lvl_lbl)
 
-	# Sleek 4px horizontal XP track along the bottom margin
+	# Sleek 5px horizontal XP track along the bottom margin with crisp dark backing over grass
 	_xp_track = ColorRect.new()
 	_xp_track.anchor_left = 0.0; _xp_track.anchor_right = 1.0
 	_xp_track.anchor_top = 1.0; _xp_track.anchor_bottom = 1.0
 	_xp_track.offset_left = 0.0; _xp_track.offset_right = 0.0
-	_xp_track.offset_top = -5.0; _xp_track.offset_bottom = -1.0
-	(_xp_track as ColorRect).color = Color(1.0, 1.0, 1.0, 0.22)
+	_xp_track.offset_top = -6.0; _xp_track.offset_bottom = -1.0
+	(_xp_track as ColorRect).color = Color(0.05, 0.07, 0.06, 0.68)
 	_xp_track.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	exp_p.add_child(_xp_track)
 
@@ -613,7 +613,7 @@ func _build_bottom_xp_bar() -> void:
 	_xp_fill.anchor_left = 0.0; _xp_fill.anchor_right = 0.0
 	_xp_fill.anchor_top = 0.0; _xp_fill.anchor_bottom = 1.0
 	_xp_fill.offset_left = 0.0; _xp_fill.offset_right = 0.0
-	_xp_fill.color = Color(0.08, 0.72, 0.70, 0.95)
+	_xp_fill.color = Color(0.16, 0.84, 0.80, 0.98)
 	_xp_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_xp_track.add_child(_xp_fill)
 
@@ -642,15 +642,15 @@ func _build_bottom_right_controls() -> void:
 	atk_btn.add_child(inner_ring)
 
 	_weapon_dur_bg = ColorRect.new()
-	_weapon_dur_bg.position = Vector2(26.0, 86.0)
-	_weapon_dur_bg.size = Vector2(56.0, 4.0)
-	(_weapon_dur_bg as ColorRect).color = Color(0.0, 0.0, 0.0, 0.50)
+	_weapon_dur_bg.position = Vector2(36.0, 84.0)
+	_weapon_dur_bg.size = Vector2(36.0, 4.0)
+	(_weapon_dur_bg as ColorRect).color = Color(0.0, 0.0, 0.0, 0.62)
 	_weapon_dur_bg.visible = false
 	_weapon_dur_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	atk_btn.add_child(_weapon_dur_bg)
 	_weapon_dur_bar = ColorRect.new()
 	_weapon_dur_bar.position = Vector2(0.0, 0.0)
-	_weapon_dur_bar.size = Vector2(56.0, 4.0)
+	_weapon_dur_bar.size = Vector2(36.0, 4.0)
 	_weapon_dur_bar.color = Color(0.32, 0.85, 0.42, 0.95)
 	_weapon_dur_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_weapon_dur_bg.add_child(_weapon_dur_bar)
@@ -748,26 +748,20 @@ func _build_bottom_right_controls() -> void:
 	_q2_btn.add_child(_q2_cnt)
 	_attach_click(_q2_btn, func() -> void: InputHub.emit_action("quick_2"))
 
-	# 5. Secondary Bottom Utility Icon Row (left of Use button, right above XP bar — 1-to-1 with 05_home_base.png!)
+	# 5. Secondary Bottom Utility Icon Row (left of Use button, evenly spaced cleanly above XP bar)
 	var sec_row := HBoxContainer.new()
 	sec_row.name = "SecondaryButtonsPanel"
 	sec_row.anchor_left = 1.0; sec_row.anchor_right = 1.0
 	sec_row.anchor_top = 1.0; sec_row.anchor_bottom = 1.0
-	sec_row.offset_left = -436.0; sec_row.offset_right = -218.0
-	sec_row.offset_top = -78.0; sec_row.offset_bottom = -40.0
+	sec_row.offset_left = -436.0; sec_row.offset_right = -222.0
+	sec_row.offset_top = -84.0; sec_row.offset_bottom = -46.0
 	sec_row.alignment = BoxContainer.ALIGNMENT_END
-	sec_row.add_theme_constant_override("separation", 14)
+	sec_row.add_theme_constant_override("separation", 20)
 	sec_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(sec_row)
 	_combat_widgets.append(sec_row)
 
 	_add_sec_icon_btn(sec_row, "Button_Acts", "Icon_Trophy_Road", func() -> void: InputHub.emit_action("toggle_quests"))
-	var sep := ColorRect.new()
-	sep.custom_minimum_size = Vector2(1.0, 22.0)
-	sep.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	sep.color = Color(1.0, 1.0, 1.0, 0.25)
-	sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	sec_row.add_child(sep)
 	_add_sec_icon_btn(sec_row, "Button_Craft", "Icon_Blueprints", func() -> void: InputHub.emit_action("toggle_craft"))
 	_add_sec_icon_btn(sec_row, "Button_Backpack", "Icon_inventory", func() -> void: InputHub.emit_action("toggle_inventory"))
 
@@ -953,15 +947,15 @@ func _refresh_equipment_icons() -> void:
 			_weapon_icon.offset_top = -22.0; _weapon_icon.offset_bottom = 22.0
 		else:
 			UiSpriteHelper.apply_item_icon(_weapon_icon, str(w.get("item_id", "")))
-			_weapon_icon.offset_left = -36.0; _weapon_icon.offset_right = 36.0
-			_weapon_icon.offset_top = -36.0; _weapon_icon.offset_bottom = 36.0
+			_weapon_icon.offset_left = -30.0; _weapon_icon.offset_right = 30.0
+			_weapon_icon.offset_top = -36.0; _weapon_icon.offset_bottom = 24.0
 	if _weapon_dur_bg != null and _weapon_dur_bar != null:
 		var wdef := player.equipment.get_weapon_def()
 		var mdur := int(wdef.get("durability", 0))
 		if mdur > 0 and not InventoryComp.is_slot_empty(w):
 			_weapon_dur_bg.visible = true
 			var df := clampf(float(w.get("durability", mdur)) / float(mdur), 0.0, 1.0)
-			_weapon_dur_bar.size.x = 56.0 * df
+			_weapon_dur_bar.size.x = 36.0 * df
 			_weapon_dur_bar.color = Color(0.92, 0.28, 0.20) if df <= 0.25 else Color(0.32, 0.85, 0.42)
 		else:
 			_weapon_dur_bg.visible = false
@@ -1336,7 +1330,7 @@ class ApkMinimapView extends Control:
 			# 3b. Concrete Garage 2x2 cyan Bike Workbench pad (Builder_Furniture_Back2x2)
 			if _has_bike_wb:
 				var bpos := _world_to_mm(_bike_wb_pos, ctr, scale_px, cos_y, sin_y)
-				if (bpos - ctr).length() <= rad + tile_px * 1.5:
+				if (bpos - ctr).length() <= rad - tile_px * 0.75:
 					draw_set_transform(bpos, yaw_r, Vector2.ONE)
 					_draw_icon("builder_furniture_back2x2", Vector2.ZERO, Vector2(tile_px * 2.0, tile_px * 2.0))
 					draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
@@ -1344,7 +1338,7 @@ class ApkMinimapView extends Control:
 			# 3c. Static Decor (Sofa, Dining Table -> warm orange isometric squares!)
 			for dp in _decor_positions:
 				var dmm := _world_to_mm(dp, ctr, scale_px, cos_y, sin_y)
-				if (dmm - ctr).length() <= rad + tile_px:
+				if (dmm - ctr).length() <= rad - tile_px * 0.75:
 					_draw_icon("builder_decor", dmm, Vector2(tile_px * 1.05, tile_px * 1.05))
 
 			# 3d. Walls & Doors (intact solid/window -> builder_wall, door -> green builder_door!)
@@ -1375,21 +1369,23 @@ class ApkMinimapView extends Control:
 					_draw_icon(wkey, Vector2.ZERO, Vector2(tile_px + 3.0 * ui_s, wall_t))
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
-			# 3e. Upright white wrench icon centered over the 2x2 Bike Workbench pad
+			# 3e. Upright white wrench icon centered over the 2x2 Bike Workbench pad (strictly inside white rim!)
 			if _has_bike_wb:
 				var bpos2 := _world_to_mm(_bike_wb_pos, ctr, scale_px, cos_y, sin_y)
-				if (bpos2 - ctr).length() <= rad - 6.0 * ui_s:
+				if (bpos2 - ctr).length() <= rad - 16.0 * ui_s:
 					_draw_icon("builder_workbench", bpos2, Vector2(21.0, 21.0) * ui_s)
 
-		# 4. World Entities sorted by priority (rocks/trees -> chests/benches -> vehicles -> enemies!)
+		# 4. World Entities sorted by priority (strictly inside white circular rim — zero poke-through!)
 		_icons.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["prio"]) < int(b["prio"]))
 		for it in _icons:
 			var mm := _world_to_mm(it["pos"] as Vector3, ctr, scale_px, cos_y, sin_y)
-			if (mm - ctr).length() > rad - 5.0 * ui_s:
+			var isz := (it["sz"] as Vector2) * ui_s
+			var margin_r := maxf(isz.x, isz.y) * 0.52 + 4.0 * ui_s
+			if (mm - ctr).length() > rad - margin_r:
 				continue
 			if bool(it.get("pulse", false)):
 				draw_arc(mm, 15.0 * ui_s, 0.0, TAU, 36, Color(1.0, 1.0, 1.0, 0.30), 1.4 * ui_s, true)
-			_draw_icon(str(it["key"]), mm, (it["sz"] as Vector2) * ui_s)
+			_draw_icon(str(it["key"]), mm, isz)
 
 		# 5. Crisp APK Player Arrow right at center (rotated accurately to player facing!)
 		var fx := sin(_player_yaw)

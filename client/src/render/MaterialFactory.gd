@@ -97,6 +97,7 @@ static func build_from_spec(spec: Dictionary) -> Material:
 		sm.set_shader_parameter("has_tex3", t3["tex"] != null)
 		sm.set_shader_parameter("has_tex4", t4["tex"] != null)
 		sm.set_shader_parameter("is_ground_on_top", sh_name == "LDoE/GlobalMap/GroundOnTop")
+		sm.set_shader_parameter("is_ground_over_water", sh_name == "LDoE/GlobalMap/GroundOverWater")
 		return sm
 
 	# 2. GlobalMap Water
@@ -361,12 +362,18 @@ static func build_from_spec(spec: Dictionary) -> Material:
 	sm.set_shader_parameter("uv_offset", Vector2(main_st.z, main_st.w))
 	sm.set_shader_parameter("flip_v", flip_v_f)
 	var em_col := _col(cols, "_EmissionColor", _col(cols, "_EmisColor", Color(0.0, 0.0, 0.0, 0.0)))
-	var em_val := float(flts.get("_EmitValue", 0.0))
-	if em_val <= 0.001 and (em_col.r + em_col.g + em_col.b) > 0.01 and kw.has("_EMISSION"):
-		em_val = 1.0
-	if em_val > 0.001:
-		sm.set_shader_parameter("emission_color", Vector3(em_col.r, em_col.g, em_col.b))
-		sm.set_shader_parameter("emit_value", em_val)
+	var has_em_kw := kw.has("_EMISSION") or kw.has("EMISSION_ON") or kw.has("_EMISSION_ON")
+	var em_tex := _tex_and_st(texs, "_EmitTex")
+	if has_em_kw:
+		var em_val := float(flts.get("_EmitValue", 0.0))
+		if em_val <= 0.001 and (em_col.r + em_col.g + em_col.b) > 0.01:
+			em_val = 1.0
+		if em_val > 0.001:
+			if em_tex["tex"] != null:
+				sm.set_shader_parameter("emit_tex", em_tex["tex"])
+				sm.set_shader_parameter("has_emit_tex", true)
+			sm.set_shader_parameter("emission_color", Vector3(em_col.r, em_col.g, em_col.b))
+			sm.set_shader_parameter("emit_value", em_val)
 	return sm
 
 

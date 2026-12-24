@@ -15,16 +15,35 @@ var _visual: Node3D = null
 var _interact: InteractableComp = null
 
 
-func setup(p_id: String, p_name: String, prefab_id: String, p_table: String, p_floor: int = -1, p_search_time: float = 1.15) -> void:
+func setup(p_id: String, p_name: String, prefab_id: String, p_table: String, p_floor: int = -1, p_search_time: float = 1.15, p_ring_radius: float = 0.9) -> void:
 	container_id = p_id
 	display_name = p_name
 	loot_table = p_table
 	persist_floor = p_floor
 	search_time = p_search_time
 
+	var interact_local_pos := Vector3.ZERO
 	if not prefab_id.is_empty():
 		_visual = RigBuilder.build_prefab(prefab_id, true)
 		add_child(_visual)
+		var has_box := false
+		var merged := AABB()
+		for ch in _visual.get_children():
+			if ch is MeshInstance3D:
+				var mi := ch as MeshInstance3D
+				if mi.mesh == null or "parachute" in mi.name.to_lower():
+					continue
+				var b := mi.transform * mi.mesh.get_aabb()
+				if not has_box:
+					merged = b
+					has_box = true
+				else:
+					merged = merged.merge(b)
+		if has_box:
+			var cx := merged.position.x + merged.size.x * 0.5
+			var cz := merged.position.z + merged.size.z * 0.5
+			if absf(cx) > 0.08 or absf(cz) > 0.08:
+				interact_local_pos = Vector3(cx, 0.0, cz)
 
 	var state_key := "%d:%s" % [persist_floor, container_id]
 	if persist_floor >= 0 and WorldState.bunker_container_states.has(state_key):
@@ -41,7 +60,8 @@ func setup(p_id: String, p_name: String, prefab_id: String, p_table: String, p_f
 	_interact.interact_kind = "chest"
 	_interact.display_name = display_name
 	_interact.radius = 2.2
-	_interact.ring_radius = 0.9
+	_interact.ring_radius = p_ring_radius
+	_interact.position = interact_local_pos
 	_interact.add_to_group("interactables")
 	add_child(_interact)
 	_interact.interacted.connect(func(actor: Node3D) -> void:

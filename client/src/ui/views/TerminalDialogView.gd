@@ -44,7 +44,7 @@ func open_keypad() -> void:
 		_denied_lbl.visible = false
 	_refresh_input()
 	if _hint_lbl != null:
-		_hint_lbl.text = "Код дня (радио/солдат): %s" % WorldState.bunker_code if WorldState.bunker_code_known else "Найдите код дня по радио или у солдата"
+		_hint_lbl.text = "Записанный код с радио: %s" % WorldState.bunker_code if WorldState.bunker_code_known else "Узнайте дневной код доступа по радио на базе"
 	InputHub.set_gameplay_blocked(true)
 
 
@@ -88,9 +88,9 @@ func _build_keypad() -> void:
 	if _denied_lbl != null:
 		_denied_lbl.visible = false
 
-	var close_b := UnityUiBuilder.get_button(_find_node(_apk_root, "ButtonClose"))
-	if close_b != null:
-		close_b.pressed.connect(close_dialog)
+	var apk_close := _find_node(_apk_root, "ButtonClose")
+	if apk_close != null:
+		apk_close.visible = false
 	var exit_b := UnityUiBuilder.get_button(_find_node(_apk_root, "ButtonExit"))
 	if exit_b != null:
 		exit_b.pressed.connect(close_dialog)
@@ -98,25 +98,71 @@ func _build_keypad() -> void:
 	if ads_b != null:
 		ads_b.visible = false
 
+	# Frame the 5-digit code input cleanly matching keypad width, with clear vertical gap below "Введите пароль:"
+	if _input_lbl != null and _input_lbl.get_parent() is Control:
+		var k1 := _find_node(_apk_root, "Key_1")
+		var k7 := _find_node(_apk_root, "Key_7")
+		_input_lbl.offset_top += 8.0
+		_input_lbl.offset_bottom += 12.0
+		if k1 != null and k7 != null:
+			_input_lbl.offset_left = k1.offset_left + 10.0
+			_input_lbl.offset_right = k7.offset_right - 10.0
+		_input_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		var inp_box := Panel.new()
+		inp_box.name = "CodeSlotBox"
+		inp_box.anchor_left = _input_lbl.anchor_left; inp_box.anchor_right = _input_lbl.anchor_right
+		inp_box.anchor_top = _input_lbl.anchor_top; inp_box.anchor_bottom = _input_lbl.anchor_bottom
+		inp_box.offset_left = (k1.offset_left if k1 != null else (_input_lbl.offset_left - 10.0))
+		inp_box.offset_right = (k7.offset_right if k7 != null else (_input_lbl.offset_right + 10.0))
+		inp_box.offset_top = _input_lbl.offset_top - 4.0; inp_box.offset_bottom = _input_lbl.offset_bottom + 4.0
+		inp_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		inp_box.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.06, 0.11, 0.07, 0.85), Color(0.32, 0.68, 0.36, 0.85), 2, 4))
+		_input_lbl.get_parent().add_child(inp_box)
+		_input_lbl.get_parent().move_child(inp_box, _input_lbl.get_index())
+	if _cursor != null:
+		_cursor.visible = false
+
 	_confirm_ctrl = _find_node(_apk_root, "ButtonConfirm")
 	var confirm_b := UnityUiBuilder.get_button(_confirm_ctrl)
 	if confirm_b != null:
 		confirm_b.pressed.connect(_submit_code)
 	if _confirm_ctrl != null:
-		_confirm_lbl = _find_label(_confirm_ctrl)
+		# Hide Unity's raw square white 1px border image behind our rounded ConfirmPhosphorBg!
+		_confirm_ctrl.self_modulate = Color(0.0, 0.0, 0.0, 0.0)
+		for ch in _confirm_ctrl.get_children():
+			if ch is Label or (ch is Control and not (ch is BaseButton)):
+				(ch as Control).visible = false
+		var cbg := Panel.new()
+		cbg.name = "ConfirmPhosphorBg"
+		cbg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		cbg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_confirm_ctrl.add_child(cbg)
+		_confirm_lbl = Label.new()
+		_confirm_lbl.text = "ПРИНЯТЬ"
+		_confirm_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_confirm_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_confirm_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_confirm_lbl.add_theme_font_size_override("font_size", 21)
+		if UiSpriteHelper.font_bold() != null:
+			_confirm_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+		_confirm_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cbg.add_child(_confirm_lbl)
 		_update_confirm_visual()
 
-	# Bind & style all 13 real APK keypad keys cleanly (dark terminal green keys + crisp phosphor digits!)
+	# Bind & style all 13 real APK keypad keys cleanly (standard C / * / ← keys, zero overlap!)
 	var key_map := [
 		["Key_1", "1"], ["Key_2", "2"], ["Key_3", "3"], ["Key_4", "4"],
 		["Key_5", "5"], ["Key_6", "6"], ["Key_7", "7"], ["Key_8", "8"],
-		["Key_9", "9"], ["Key_0", "0"], ["Key_Space", "_"], ["Key_Sharp", "#"], ["Key_Backspace", "←"],
+		["Key_9", "9"], ["Key_0", "0"], ["Key_Space", "C"], ["Key_Sharp", "*"], ["Key_Backspace", "←"],
 	]
 	for pair in key_map:
 		var kn: String = pair[0]
 		var ch: String = pair[1]
 		var kctrl := _find_node(_apk_root, kn)
 		if kctrl != null:
+			for old_ch in kctrl.get_children():
+				if old_ch is Label or (old_ch is Control and not (old_ch is BaseButton)):
+					(old_ch as Control).visible = false
 			kctrl.self_modulate = Color(0.13, 0.20, 0.14, 1.0)
 			var kbg := Panel.new()
 			kbg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -138,8 +184,10 @@ func _build_keypad() -> void:
 			if kb != null:
 				kb.pressed.connect(func() -> void: _on_key_press(ch))
 
+	_apk_root.add_child(LootDialogView.make_close_strip(close_dialog))
+
 	_hint_lbl = Label.new()
-	_hint_lbl.anchor_left = 0.5; _hint_lbl.anchor_right = 0.5
+	_hint_lbl.anchor_left = 0.464; _hint_lbl.anchor_right = 0.464
 	_hint_lbl.anchor_top = 0.88; _hint_lbl.anchor_bottom = 0.88
 	_hint_lbl.offset_left = -240; _hint_lbl.offset_right = 240; _hint_lbl.offset_top = -16; _hint_lbl.offset_bottom = 16
 	_hint_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -179,10 +227,12 @@ func _build_hardmode() -> void:
 func _on_key_press(ch: String) -> void:
 	if _denied_lbl != null:
 		_denied_lbl.visible = false
-	if ch == "←":
+	if ch == "C":
+		_entered = ""
+	elif ch == "←":
 		if _entered.length() > 0:
 			_entered = _entered.substr(0, _entered.length() - 1)
-	elif _entered.length() < 8:
+	elif ch != "*" and _entered.length() < 8:
 		_entered += ch
 	AudioHub.play_sfx("sounds_button_click", -8.0)
 	_blink_t = 0.0
@@ -191,23 +241,15 @@ func _on_key_press(ch: String) -> void:
 
 func _refresh_input() -> void:
 	if _input_lbl != null:
-		_input_lbl.text = _entered
+		if _entered.is_empty():
+			_input_lbl.text = "• • • • •"
+			_input_lbl.add_theme_color_override("font_color", Color(0.46, 0.78, 0.50, 0.82))
+		else:
+			_input_lbl.text = _entered
+			_input_lbl.add_theme_color_override("font_color", Color(0.78, 1.0, 0.74, 1.0))
 	if _cursor != null:
-		var text_w := 0.0
-		if _input_lbl != null and not _entered.is_empty():
-			var fnt := _input_lbl.get_theme_font("font")
-			if fnt == null:
-				fnt = UiSpriteHelper.font_bold()
-			var fsz := _input_lbl.get_theme_font_size("font_size")
-			if fsz <= 0:
-				fsz = 40
-			if fnt != null:
-				text_w = fnt.get_string_size(_entered, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x
-			else:
-				text_w = float(_entered.length()) * 24.0
-		_cursor.offset_left = _cursor_base_left + text_w + (4.0 if text_w > 0.0 else 0.0)
+		_cursor.offset_left = _cursor_base_left + float(_entered.length()) * _cursor_w
 		_cursor.offset_right = _cursor.offset_left + _cursor_w
-		_cursor.visible = true
 	_update_confirm_visual()
 
 
@@ -215,18 +257,17 @@ func _update_confirm_visual() -> void:
 	if _confirm_ctrl == null:
 		return
 	var n := _entered.length()
-	if n >= 5:
-		_confirm_ctrl.self_modulate = Color(0.54, 1.0, 0.44, 1.0)
-		if _confirm_lbl != null:
-			_confirm_lbl.add_theme_color_override("font_color", Color(0.06, 0.12, 0.07))
-	elif n > 0:
-		_confirm_ctrl.self_modulate = Color(0.32, 0.62, 0.34, 0.92)
-		if _confirm_lbl != null:
-			_confirm_lbl.add_theme_color_override("font_color", Color(0.86, 1.0, 0.84))
-	else:
-		_confirm_ctrl.self_modulate = Color(0.20, 0.28, 0.22, 0.72)
-		if _confirm_lbl != null:
-			_confirm_lbl.add_theme_color_override("font_color", Color(0.55, 0.66, 0.58))
+	var cbg := _confirm_ctrl.get_node_or_null("ConfirmPhosphorBg") as Panel
+	if cbg != null:
+		if n >= 5:
+			cbg.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.16, 0.48, 0.20, 0.98), Color(0.48, 1.0, 0.46, 1.0), 2, 4))
+		elif n > 0:
+			cbg.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.12, 0.30, 0.16, 0.96), Color(0.36, 0.78, 0.40, 0.95), 2, 4))
+		else:
+			cbg.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.10, 0.18, 0.12, 0.95), Color(0.32, 0.60, 0.36, 0.92), 2, 4))
+	_confirm_ctrl.self_modulate = Color(0.16, 0.96, 0.24, 0.0) if n >= 5 else (Color(0.12, 0.45, 0.16, 0.0) if n > 0 else Color(0.10, 0.18, 0.12, 0.0))
+	if _confirm_lbl != null:
+		_confirm_lbl.add_theme_color_override("font_color", Color.WHITE if n >= 5 else Color(0.76, 0.98, 0.74))
 
 
 func _submit_code() -> void:

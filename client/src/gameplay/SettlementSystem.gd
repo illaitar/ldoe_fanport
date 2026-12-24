@@ -30,7 +30,7 @@ const BUILDING_ORDER: Array[String] = [
 const BUILDINGS := {
 	"headquarters": {
 		"name": "Штаб",
-		"role": "Лимит уровней всех построек и открытие регионов экспедиций",
+		"role": "Лимит уровней цехов и казармы (кроме Подстанции), открытие регионов экспедиций",
 		"power_prod": [0, 0, 0, 0],
 		"water_prod": [0, 0, 0, 0],
 		"power_use": [1, 2, 3, 4],
@@ -328,25 +328,29 @@ func can_upgrade_building(bid: String, inv: InventoryComp = null) -> Dictionary:
 	if cur_lv >= MAX_BUILDING_LEVEL:
 		return {"ok": false, "reason": "Максимальный уровень (Ур.4)"}
 	var next_lv := cur_lv + 1
+	var reasons: Array[String] = []
 	if bid != "headquarters" and bid != "substation" and next_lv > get_building_level("headquarters"):
-		return {"ok": false, "reason": "Требуется Штаб Ур.%d" % next_lv}
+		reasons.append("Требуется Штаб Ур. %d" % next_lv)
 	if bid != "substation":
 		var proj := get_utility_balance({bid: next_lv})
 		if not bool(proj["is_powered"]) or not bool(proj["is_watered"]):
-			return {
-				"ok": false,
-				"reason": "Недостаточно энергии/воды (%d/%d Вт, %d/%d Л) — улучшите Подстанцию!" % [
-					int(proj["power_demand"]), int(proj["power_supply"]),
-					int(proj["water_demand"]), int(proj["water_supply"]),
-				],
-			}
+			reasons.append("Недостаточно энергии/воды (%d/%d Вт, %d/%d л)" % [
+				int(proj["power_demand"]), int(proj["power_supply"]),
+				int(proj["water_demand"]), int(proj["water_supply"]),
+			])
 	if inv != null:
+		var missing: Array[String] = []
 		for c in get_upgrade_cost(bid):
 			var iid := str(c["item_id"])
 			var need := int(c["count"])
-			if inv.count_item(iid) < need:
+			var have := inv.count_item(iid)
+			if have < need:
 				var iname := str(ConfigDB.get_item(iid).get("name", iid))
-				return {"ok": false, "reason": "Не хватает: %s (%d/%d)" % [iname, inv.count_item(iid), need]}
+				missing.append("%s (%d/%d)" % [iname, have, need])
+		if not missing.is_empty():
+			reasons.append("Не хватает: " + ", ".join(missing))
+	if not reasons.is_empty():
+		return {"ok": false, "reason": " • ".join(reasons)}
 	return {"ok": true, "reason": ""}
 
 

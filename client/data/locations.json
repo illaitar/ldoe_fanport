@@ -40,7 +40,16 @@
 		"biome": "pine",
 		"danger": 3.0,
 		"preview_sprite": "Image_Red_Forest",
-		"desc": "Высокая опасность. Токсичные зомби и ценные припасы."
+		"desc": "Высокая опасность. Густой тёмный лес, токсичные зомби и ценные припасы."
+	},
+	"factory": {
+		"id": "factory",
+		"name": "Заброшенная фабрика",
+		"kind": "resource",
+		"biome": "stone",
+		"danger": 2.0,
+		"preview_sprite": "Image_Factory",
+		"desc": "Старая промышленная фабрика. Электроника, болты, металл и заражённые рабочие."
 	},
 	"limestone_ridge": {
 		"id": "limestone_ridge",

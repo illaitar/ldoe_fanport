@@ -128,17 +128,18 @@ def main() -> None:
     mkeys = _read_pack_keys(PACKS_DIR / "meshes.ldoepak")
     matkeys = _read_pack_keys(PACKS_DIR / "materials.ldoepak")
 
-    # Exact Unity GlobalMapLocations child name -> playable Godot location_id
+    # Exact Unity GlobalMapLocations child name -> playable Godot location_id (1-to-1 LDoE 1.55.2!)
     LOC_NAME_MAP = {
         "MainBase": "home_base",
         "Trees_01_1": "pine_grove",
         "Trees_01_2": "pine_forest",
-        "Trees_01_3": "pine_wood",
+        "Trees_01_3": "factory",
+        "Boss_12": "pine_wood",
         "Stones_01_5": "limestone_ridge",
         "Stones_01_6": "limestone_spires",
         "Stones_01_7": "limestone_cliffs",
         "Shelter_01_8": "bunker_alfa",
-        "Shelter_02_19": "bunker_bravo",
+        "Shelter_01_60": "bunker_bravo",
         "Motel": "motel",
         "New_Gas_Station_01": "gas_station",
         "PoliceStation": "police_station",
@@ -164,12 +165,22 @@ def main() -> None:
         "WastelandWall_lines_blocker", "OutlineBlocker",
     }
 
+    idx_json = json.loads((PACKS_DIR / "index.json").read_text())
+    spr_name_by_key: dict[str, str] = {}
+    for sn, sv in idx_json.get("sprite_by_name", {}).items():
+        if isinstance(sv, list):
+            for k in sv:
+                spr_name_by_key[k] = sn
+        else:
+            spr_name_by_key[sv] = sn
+
     with zipfile.ZipFile(apk_path, "r") as zf:
         env = UnityPy.load(zf.read(f"assets/aa/Android/{GLOBAL_MAP_SCENE_BUNDLE}"))
         gos = {o.path_id: o.read() for o in env.objects if o.type.name == "GameObject"}
         tfs = {o.path_id: o.read() for o in env.objects if o.type.name == "Transform"}
         mfs: dict[int, str] = {}
         mrs: dict[int, list[str]] = {}
+        srs: dict[int, dict[str, Any]] = {}
         for o in env.objects:
             if o.type.name == "MeshFilter":
                 d = o.read()
@@ -178,11 +189,19 @@ def main() -> None:
                 d = o.read()
                 if getattr(d, "m_Enabled", True):
                     mrs[d.m_GameObject.path_id] = [_pptr_ref(o.assets_file, m) for m in d.m_Materials]
+            elif o.type.name == "SpriteRenderer":
+                d = o.read()
+                sref = _pptr_ref(o.assets_file, d.m_Sprite)
+                c = d.m_Color
+                srs[d.m_GameObject.path_id] = {
+                    "sprite": spr_name_by_key.get(sref, sref),
+                    "color": [round(float(c.r), 3), round(float(c.g), 3), round(float(c.b), 3), round(float(c.a), 3)],
+                }
 
         render_items: list[dict[str, Any]] = []
         locations: dict[str, Any] = {}
 
-        def walk(pid: int, parent_m: np.ndarray, allow_tiers: bool, group_tag: str) -> None:
+        def walk(pid: int, parent_m: np.ndarray, allow_tiers: bool, group_tag: str, cur_loc_id: str = "") -> None:
             t = tfs[pid]
             gpid = t.m_GameObject.path_id
             g = gos[gpid]
@@ -191,14 +210,26 @@ def main() -> None:
             act = getattr(g, "m_IsActive", True)
             if not act and not (allow_tiers and nm.endswith("_Points")):
                 return
-            if nm in SKIP_NAMES or "fogofwar" in ln or "outlineblocker" in ln or "marker" == ln:
+            if nm in SKIP_NAMES or "fogofwar" in ln or "outlineblocker" in ln:
                 return
 
             cur_m = parent_m @ _trs_mat(t.m_LocalPosition, t.m_LocalRotation, t.m_LocalScale)
 
+            if ln == "marker":
+                if cur_loc_id and cur_loc_id in locations:
+                    mpos, _mq, _ms = _mat_to_godot_trs(cur_m)
+                    sr = srs.get(gpid, {})
+                    locations[cur_loc_id]["marker_pos"] = mpos
+                    if sr:
+                        locations[cur_loc_id]["marker_sprite"] = sr.get("sprite", "Map_Point")
+                        locations[cur_loc_id]["marker_color"] = sr.get("color", [1.0, 1.0, 1.0, 1.0])
+                return
+
+            next_loc = cur_loc_id
             if allow_tiers and nm in LOC_NAME_MAP and LOC_NAME_MAP[nm] not in locations:
                 gpos, _gq, _gs = _mat_to_godot_trs(cur_m)
-                locations[LOC_NAME_MAP[nm]] = {"pos": gpos, "unity_name": nm}
+                next_loc = LOC_NAME_MAP[nm]
+                locations[next_loc] = {"pos": gpos, "unity_name": nm}
 
             if gpid in mfs and gpid in mrs:
                 mref = mfs[gpid]
@@ -217,7 +248,7 @@ def main() -> None:
 
             for ch in t.m_Children:
                 if ch.path_id in tfs:
-                    walk(ch.path_id, cur_m, allow_tiers, group_tag)
+                    walk(ch.path_id, cur_m, allow_tiers, group_tag, next_loc)
 
         for pid, t in tfs.items():
             if t.m_Father.path_id == 0:

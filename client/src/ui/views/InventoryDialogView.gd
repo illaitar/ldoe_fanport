@@ -153,7 +153,6 @@ func _build_layout() -> void:
 	_use_btn = _make_action_btn(AssetRegistry.tr_i2("ui_inventory_use_button", "Применить").to_upper(), Vector2(130, 44), _on_use_selected)
 	_split_btn = _make_action_btn(AssetRegistry.tr_i2("ui_inventory_split_button", "Разделить").to_upper(), Vector2(130, 44), _on_split_selected)
 	var sort_btn := _make_action_btn("", Vector2(52, 44), _on_sort_selected)
-	sort_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.11, 0.34, 0.34, 0.92), Color(0.24, 0.72, 0.70, 0.95), 2, 0))
 	var sort_ic := TextureRect.new()
 	sort_ic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	sort_ic.offset_left = 11; sort_ic.offset_top = 8; sort_ic.offset_right = -11; sort_ic.offset_bottom = -8
@@ -419,17 +418,14 @@ func _refresh() -> void:
 		cell.setup_equip(str(sname), player.equipment.get_slot(str(sname)), self)
 		host.add_child(cell)
 
-	# Sync 3D preview outfit, weapon & matching idle stance!
+	# Sync 3D preview outfit & upright relaxed standing stance (authentic LDoE unarmed showcase — zero weapon clipping!)
 	if not _preview_rig.is_empty():
 		RigBuilder.apply_survivor_outfit(_preview_rig["parts"] as Dictionary, player.equipment.equipped)
-		var wdef := player.equipment.get_weapon_def()
-		RigBuilder.attach_weapon(_preview_rig["hand_mount"] as Node3D, str(wdef.get("prefab", "")))
+		RigBuilder.attach_weapon(_preview_rig["hand_mount"] as Node3D, "")
 		var ap := _preview_rig["anim_player"] as AnimationPlayer
 		if ap != null:
-			var st := str(wdef.get("weapon_anim", "1h"))
-			var clip := "shotgun_idle" if (st == "shotgun" and ap.has_animation("shotgun_idle")) else ("rifle_idle" if (st == "rifle" and ap.has_animation("rifle_idle")) else ("pistol_idle" if (st == "pistol" and ap.has_animation("pistol_idle")) else "idle"))
-			if ap.has_animation(clip):
-				ap.play(clip)
+			if ap.has_animation("idle"):
+				ap.play("idle")
 
 	var wd := player.equipment.get_weapon_def()
 	_lvl_lbl.text = "%02d  |  %s" % [WorldState.player_level, WorldState.player_name]

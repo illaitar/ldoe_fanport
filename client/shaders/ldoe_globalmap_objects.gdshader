@@ -32,7 +32,7 @@ void fragment() {
 		uv.y = 1.0 - uv.y;
 	}
 	vec3 base = texture(main_tex, uv * uv_scale + uv_offset).rgb * tint_color.rgb;
-	// Exact LDoE/GlobalMap/Objects lines 183-185: albedo * (vs_COLOR0 + _FogColor)
-	vec3 lit = v_sun_lit + ldoe_fog_color;
-	ALBEDO = srgb_to_linear(clamp(base * lit, 0.0, 1.5));
+	// Exact LDoE/GlobalMap/Objects: crisp sunlit relief over cool ambient fill
+	vec3 lit = v_sun_lit * 1.12 + ldoe_fog_color * 0.92;
+	ALBEDO = srgb_to_linear(clamp(base * lit, 0.0, 1.35));
 }

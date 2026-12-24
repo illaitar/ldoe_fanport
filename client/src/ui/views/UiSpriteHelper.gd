@@ -57,12 +57,12 @@ static func make_panel_style(bg: Color, border: Color = Color(0.32, 0.36, 0.34, 
 	return sb
 
 
-static func make_item_slot_visual(slot_data: Dictionary, cell_size: Vector2 = Vector2(68, 68), selected: bool = false, placeholder_sprite: String = "") -> PanelContainer:
+static func make_item_slot_visual(slot_data: Dictionary, cell_size: Vector2 = Vector2(68, 68), selected: bool = false, placeholder_sprite: String = "", show_durability: bool = true) -> PanelContainer:
 	var pc := PanelContainer.new()
 	pc.custom_minimum_size = cell_size
 	pc.size = cell_size
-	var border := Color(0.28, 0.85, 0.72, 1.0) if selected else Color(0.28, 0.32, 0.30, 0.95)
-	pc.add_theme_stylebox_override("panel", make_panel_style(Color(0.14, 0.16, 0.15, 0.92), border, 2 if selected else 1, 3))
+	var border := Color(0.28, 0.85, 0.72, 1.0) if selected else Color(0.36, 0.42, 0.40, 0.95)
+	pc.add_theme_stylebox_override("panel", make_panel_style(Color(0.13, 0.16, 0.15, 0.92), border, 2 if selected else 1, 3))
 
 	var box := Control.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -98,7 +98,7 @@ static func make_item_slot_visual(slot_data: Dictionary, cell_size: Vector2 = Ve
 		var def := ConfigDB.get_item(iid)
 		var max_dur := int(def.get("durability", 0))
 		var cur_dur := int(slot_data.get("durability", 0))
-		if max_dur > 0:
+		if show_durability and max_dur > 0:
 			var frac := clampf(float(cur_dur) / float(max_dur), 0.0, 1.0)
 			var bar_bg := ColorRect.new()
 			bar_bg.color = Color(0.06, 0.07, 0.07, 0.9)

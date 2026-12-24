@@ -407,6 +407,12 @@ func _close_all_modals() -> void:
 	util_views.close_utility()
 
 
+func _process(_delta: float) -> void:
+	if _toast_box != null:
+		var blocked := InputHub.is_gameplay_blocked()
+		_toast_box.visible = not blocked
+
+
 func _clear_toasts() -> void:
 	if _toast_box == null:
 		return

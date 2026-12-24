@@ -141,14 +141,14 @@ const LAB_THREATS := {
 	"threat_iron_skin": {
 		"id": "threat_iron_skin",
 		"name": "Железная шкура",
-		"desc": "Запас здоровья врагов Лаборатории увеличен на +30%",
+		"desc": "Запас здоровья врагов Лаборатории увеличен на 30%",
 		"icon_sprite": "Icon_Threat_Increased_Health",
 		"enemy_hp_mult": 1.30,
 	},
 	"threat_bloodlust": {
 		"id": "threat_bloodlust",
 		"name": "Жажда крови",
-		"desc": "Враги наносят на +25% больше урона в ближнем бою",
+		"desc": "Враги наносят на 25% больше урона в ближнем бою",
 		"icon_sprite": "Icon_Threat_Increased_Damage",
 		"enemy_dmg_mult": 1.25,
 	},
@@ -169,7 +169,7 @@ const LAB_THREATS := {
 	"threat_boss_enrage": {
 		"id": "threat_boss_enrage",
 		"name": "Ярость прототипов",
-		"desc": "Боссы Секторов A1 и A2 получают +20% HP и +15% урона",
+		"desc": "Боссы Секторов A1 и A2 получают +20% ОЗ и +15% урона",
 		"icon_sprite": "Icon_Threat_Boss_Damage_And_Hp",
 		"boss_hp_mult": 1.20,
 		"boss_dmg_mult": 1.15,

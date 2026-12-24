@@ -53,11 +53,11 @@ const NOISE_WAVES := {
 const RAIDER_TASK_POOL: Array[Dictionary] = [
 	{"id": "rt_kill_pine_wood", "title": "Убить 15 зомби в Сосновой чаще", "event": "kill_in_zone", "target": "pine_wood", "required": 15},
 	{"id": "rt_clear_alfa_f2", "title": "Зачистить 2-й этаж Бункера «Альфа»", "event": "clear_floor", "target": "bunker_alfa_2", "required": 1},
-	{"id": "rt_craft_iron_hatchets", "title": "Скрафтить 3 железных топора", "event": "craft", "target": "iron_hatchet", "required": 3},
+	{"id": "rt_craft_iron_hatchets", "title": "Создать 3 железных топора", "event": "craft", "target": "iron_hatchet", "required": 3},
 	{"id": "rt_open_motel_chests", "title": "Открыть 3 ящика в Мотеле", "event": "open_chest", "target": "motel", "required": 3},
 	{"id": "rt_make_iron_plates", "title": "Сделать 5 железных пластин", "event": "craft", "target": "iron_plate", "required": 5},
 	{"id": "rt_kill_cliffs", "title": "Убить 20 зомби в Известняковых утёсах", "event": "kill_in_zone", "target": "limestone_cliffs", "required": 20},
-	{"id": "rt_craft_medkits", "title": "Скрафтить 5 аптечек", "event": "craft", "target": "medkit", "required": 5},
+	{"id": "rt_craft_medkits", "title": "Создать 5 аптечек", "event": "craft", "target": "medkit", "required": 5},
 	{"id": "rt_clear_farm", "title": "Зачистить амбар на Ферме", "event": "clear_room", "target": "farm_barn", "required": 1},
 	{"id": "rt_kill_giant", "title": "Убить 2 Яростных гигантов", "event": "kill_enemy", "target": "frenzied_giant", "required": 2},
 ]

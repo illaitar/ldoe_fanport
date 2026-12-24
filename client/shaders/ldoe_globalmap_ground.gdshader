@@ -19,6 +19,7 @@ uniform vec4 mask_st = vec4(0.02, 0.02, 0.0, 0.0);
 uniform bool has_tex3 = true;
 uniform bool has_tex4 = true;
 uniform bool is_ground_on_top = false;
+uniform bool is_ground_over_water = false;
 
 varying vec4 v_uv01;
 varying vec4 v_uv23;
@@ -51,16 +52,23 @@ void fragment() {
 	float m = clamp(texture(mask_tex, v_uvm).r, 0.0, 1.0);
 	vec3 c1 = texture(main_tex, v_uv01.xy).rgb;
 	vec3 c2 = texture(tex2, v_uv01.zw).rgb;
+	// Explored GlobalMap terrain uses crisp green grass (_Tex2) & sandy coast (_MainTex) with subtle organic noise variation
+	// (_Tex3/_Tex4 are Unity's unexplored brown fog-of-war textures, so keep only a gentle 8% organic dirt breakup!)
 	vec3 c3 = has_tex3 ? texture(tex3, v_uv23.xy).rgb : c1;
 	vec3 c4 = has_tex4 ? texture(tex4, v_uv23.zw).rgb : c2;
-	vec3 hi = mix(c2, c4, m * 0.45);
-	vec3 lo = mix(c1, c3, m * 0.45);
-	// Exact LDoE/GlobalMap/Ground line 223: blend sand/coast (lo) -> grass/inland (hi) by vertex color alpha!
+	vec3 hi = mix(c2, c4, m * 0.10);
+	vec3 lo = mix(c1, c3, m * 0.12);
 	vec3 base = mix(lo, hi, v_vcol.a);
 	vec3 lit = v_sun_lit + ldoe_fog_color;
-	ALBEDO = srgb_to_linear(clamp(base * lit, 0.0, 1.5));
+	ALBEDO = srgb_to_linear(clamp(base * lit, 0.0, 1.35));
 	if (is_ground_on_top) {
 		float a = clamp(v_vcol.r * 1.4 - m * 0.35, 0.0, 1.0);
+		if (a < 0.04) {
+			discard;
+		}
+		ALPHA = a;
+	} else if (is_ground_over_water) {
+		float a = smoothstep(0.02, 0.30, v_vcol.a);
 		if (a < 0.04) {
 			discard;
 		}

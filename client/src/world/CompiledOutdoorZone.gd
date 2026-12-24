@@ -23,6 +23,7 @@ var _exit_half_x: float = 24.2
 var _exit_half_z: float = 24.2
 var _exiting_to_map: bool = false
 var _fog_timer: float = 0.0
+var _last_fog_pos: Vector3 = Vector3(1e9, 0.0, 1e9)
 var _door_groups: Dictionary = {}
 var _arena_wave: int = 0
 var _arena_active: bool = false
@@ -482,8 +483,10 @@ func _process(delta: float) -> void:
 	if fog == null or not is_instance_valid(_player):
 		return
 	_fog_timer += delta
-	if _fog_timer >= 0.25:
+	var moved_far := _player.global_position.distance_squared_to(_last_fog_pos) > 0.25
+	if _fog_timer >= 0.25 or moved_far:
 		_fog_timer = 0.0
+		_last_fog_pos = _player.global_position
 		fog.reveal_near(_player.global_position, 8.5, nav_grid)
 
 

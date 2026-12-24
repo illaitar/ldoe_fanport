@@ -56,10 +56,10 @@ void fragment() {
 	vec3 half_v = normalize(normalize(v_view_dir) + normalize(ldoe_sun_dir));
 	float ndh = clamp(dot(wn, half_v), 0.0, 1.0);
 	float spec = pow(ndh, 28.0) * 0.35;
-	vec3 foam_col = vec3(foam) * vec3(0.48, 0.53, 0.35) * (1.0 - spec) * 0.45;
-	vec3 water_base = vec3(0.28, 0.44, 0.46);
+	vec3 foam_col = vec3(foam) * vec3(0.62, 0.72, 0.76) * (1.0 - spec) * 0.45;
+	vec3 water_base = vec3(0.24, 0.48, 0.56);
 	vec3 lit = v_sun_lit + ldoe_fog_color;
-	vec3 col = water_base * lit + foam_col + vec3(spec) * vec3(0.70, 0.70, 0.35);
+	vec3 col = water_base * lit + foam_col + vec3(spec) * vec3(0.76, 0.82, 0.80);
 	ALBEDO = srgb_to_linear(clamp(col, 0.0, 1.0));
 	float edge_fade = clamp((1.0 - v_shore) * 8.0, 0.0, 1.0);
 	edge_fade = edge_fade * edge_fade * (3.0 - 2.0 * edge_fade);

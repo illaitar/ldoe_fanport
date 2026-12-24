@@ -13,7 +13,9 @@ global uniform float ldoe_fog_power;
 
 uniform sampler2D main_tex : filter_linear_mipmap, repeat_enable;
 uniform sampler2D alpha_r_tex : filter_linear_mipmap, repeat_enable;
+uniform sampler2D emit_tex : filter_linear_mipmap, repeat_enable;
 uniform bool has_alpha_r = false;
+uniform bool has_emit_tex = false;
 uniform bool alpha_cutout = false;
 uniform float alpha_cutoff = 0.5;
 uniform vec4 tint_color = vec4(1.0, 1.0, 1.0, 1.0);
@@ -27,6 +29,7 @@ uniform float emit_value = 0.0;
 varying vec3 v_sun_lit;
 varying vec3 v_world_normal;
 varying float v_fog_f;
+varying vec2 v_tuv;
 
 vec3 srgb_to_linear(vec3 c) {
 	vec3 lo = c / 12.92;
@@ -64,6 +67,7 @@ void fragment() {
 		uv.y = 1.0 - uv.y;
 	}
 	vec2 tuv = uv * uv_scale + uv_offset;
+	v_tuv = tuv;
 	vec4 tex = texture(main_tex, tuv);
 	if (has_alpha_r) {
 		float a = texture(alpha_r_tex, tuv).r * tint_color.a;
@@ -86,7 +90,8 @@ void light() {
 		float acne_fade = acne_t * acne_t * (3.0 - 2.0 * acne_t);
 		float sh = mix(0.28, 1.0, ATTENUATION * acne_fade + (1.0 - acne_fade) * 0.35);
 		vec3 lit_srgb = v_sun_lit * sh + ldoe_ambient_sky;
-		vec3 col_srgb = ALBEDO * lit_srgb + emission_color * emit_value;
+		vec3 em_mask = has_emit_tex ? texture(emit_tex, v_tuv).rgb : vec3(1.0);
+		vec3 col_srgb = ALBEDO * lit_srgb + em_mask * emission_color * emit_value;
 		col_srgb = mix(ldoe_fog_color, col_srgb, v_fog_f);
 		SPECULAR_LIGHT += srgb_to_linear(clamp(col_srgb, 0.0, 1.5));
 	} else {

@@ -62,7 +62,7 @@ const BREEDS := {
 		"adult_mat": "dog",
 		"adult_tex": "dog_black_brown",
 		"puppy_tex": "Puppy1",
-		"adult_sprite": "puppy_sable",
+		"adult_sprite": "adult_sable",
 		"puppy_sprite": "puppy_black",
 		"base_bite_damage": 5,
 		"bark_sfx": "sounds_dog_bark1",

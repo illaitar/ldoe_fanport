@@ -11,6 +11,7 @@ const DOOR_SWING_SPEED_DEG: float = 340.0
 
 var _doors: Array[Dictionary] = []
 var _grid_overlay: Node3D = null
+var _ghost_tile: MeshInstance3D = null
 var build_mode: bool = false
 var selected_tool: String = "floor"
 
@@ -49,6 +50,24 @@ func set_build_mode(active: bool) -> void:
 	build_mode = active
 	if _grid_overlay != null:
 		_grid_overlay.visible = active
+	if active:
+		_sync_ghost_to_player()
+
+
+func update_ghost(world_pos: Vector3) -> void:
+	if _ghost_tile == null:
+		return
+	var gx := int(floor(world_pos.x / TILE_SIZE))
+	var gz := int(floor(world_pos.z / TILE_SIZE))
+	_ghost_tile.position = Vector3((float(gx) + 0.5) * TILE_SIZE, 0.11, (float(gz) + 0.5) * TILE_SIZE)
+
+
+func _sync_ghost_to_player() -> void:
+	if not build_mode or _ghost_tile == null:
+		return
+	var p := get_tree().get_first_node_in_group("player") as Node3D
+	if p != null:
+		update_ghost(p.global_position)
 
 
 func _build_grid_overlay() -> void:
@@ -72,6 +91,39 @@ func _build_grid_overlay() -> void:
 		im.surface_add_vertex(Vector3(12.0, 0.08, v))
 	im.surface_end()
 	_grid_overlay.add_child(mi)
+
+	# Glowing 2m x 2m placement ghost tile preview on the active target grid cell!
+	_ghost_tile = MeshInstance3D.new()
+	_ghost_tile.name = "BuildPlacementGhost"
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(TILE_SIZE - 0.08, TILE_SIZE - 0.08)
+	_ghost_tile.mesh = pm
+	var gmat := StandardMaterial3D.new()
+	gmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	gmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	gmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	gmat.albedo_color = Color(0.22, 0.96, 0.72, 0.48)
+	_ghost_tile.material_override = gmat
+	_ghost_tile.position = Vector3(1.0, 0.11, 11.0)
+	_grid_overlay.add_child(_ghost_tile)
+
+	var rim_im := ImmediateMesh.new()
+	var rim_mi := MeshInstance3D.new()
+	rim_mi.mesh = rim_im
+	var rmat := StandardMaterial3D.new()
+	rmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rmat.albedo_color = Color(0.45, 1.0, 0.85, 1.0)
+	rim_mi.material_override = rmat
+	var h := (TILE_SIZE - 0.06) * 0.5
+	rim_im.surface_begin(Mesh.PRIMITIVE_LINE_STRIP)
+	rim_im.surface_add_vertex(Vector3(-h, 0.02, -h))
+	rim_im.surface_add_vertex(Vector3(h, 0.02, -h))
+	rim_im.surface_add_vertex(Vector3(h, 0.02, h))
+	rim_im.surface_add_vertex(Vector3(-h, 0.02, h))
+	rim_im.surface_add_vertex(Vector3(-h, 0.02, -h))
+	rim_im.surface_end()
+	_ghost_tile.add_child(rim_mi)
+
 	add_child(_grid_overlay)
 
 
@@ -343,9 +395,11 @@ func _spawn_home_door(parent: Node3D, pos: Vector3, rot_y_deg: float, tier: int 
 
 
 func _process(delta: float) -> void:
+	var player := get_tree().get_root().find_child("Player", true, false) as Node3D
+	if build_mode and player != null:
+		update_ghost(player.global_position)
 	if _doors.is_empty():
 		return
-	var player := get_tree().get_root().find_child("Player", true, false) as Node3D
 	for d in _doors:
 		var holder := d["holder"] as Node3D
 		var pivot := d["pivot"] as Node3D

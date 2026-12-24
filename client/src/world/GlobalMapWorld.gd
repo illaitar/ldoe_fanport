@@ -9,19 +9,20 @@ signal location_clicked(loc_id: String)
 # Exact APK GlobalMap.unity + Kefir global_maps['0'].map_points world coords (Godot x = -Unity.x, z = +Unity.z)
 const CANON_LOCATIONS_POS := {
 	"home_base": Vector3(0.0, 0.0, 0.0),
-	"settlement": Vector3(-2.46, 0.0, 2.68),
+	"settlement": Vector3(-3.25, 0.0, 3.05),
 	"pine_grove": Vector3(-8.63, 0.0, 0.32),
 	"pine_forest": Vector3(-9.67, 0.0, 10.09),
-	"pine_wood": Vector3(-4.17, 0.0, 15.70),
+	"factory": Vector3(-4.17, 0.0, 15.70),
+	"pine_wood": Vector3(-18.90, 0.0, 14.40),
 	"limestone_ridge": Vector3(7.85, 0.0, -4.40),
 	"limestone_spires": Vector3(13.93, 0.0, 2.14),
 	"limestone_cliffs": Vector3(20.80, 0.0, -2.31),
 	"bunker_alfa": Vector3(-19.65, 0.0, -1.95),
-	"bunker_bravo": Vector3(16.54, 0.0, -14.65),
+	"bunker_bravo": Vector3(-9.45, 0.0, 23.48),
 	"motel": Vector3(7.66, 0.0, 13.48),
 	"police_station": Vector3(-33.20, 0.0, 2.60),
 	"gas_station": Vector3(-11.68, 0.0, 14.73),
-	"floppy_forest": Vector3(-18.20, 0.0, 10.50),
+	"floppy_forest": Vector3(-16.20, 0.0, 7.50),
 	"farm": Vector3(14.53, 0.0, 14.77),
 	"airdrop": Vector3(4.80, 0.0, -9.80),
 	"trader": Vector3(-11.50, 0.0, -7.80),
@@ -41,6 +42,7 @@ const CANON_LOCATIONS_POS := {
 }
 
 var locations_pos: Dictionary = {} # loc_id -> Vector3
+var locations_meta: Dictionary = {} # loc_id -> Dictionary (marker_pos, marker_sprite, marker_color)
 var map_camera: Camera3D = null
 var _player_pin: Node3D = null
 var _pin_bike: Node3D = null
@@ -50,6 +52,7 @@ var _route_root: Node3D = null
 var _route_mat: StandardMaterial3D = null
 var _selected_loc: String = ""
 var _cam_target: Vector3 = Vector3.ZERO
+var _cam_dist: float = 24.5
 var _dragging: bool = false
 var _press_pos: Vector2 = Vector2.ZERO
 var _drag_dist: float = 0.0
@@ -66,8 +69,10 @@ func _ready() -> void:
 func _build_map_geometry() -> void:
 	var spec := AssetRegistry.get_scene_spec("global_map")
 	var loc_dict: Dictionary = spec.get("locations", {}) as Dictionary
+	locations_meta.clear()
 	for lid in loc_dict.keys():
 		var ld := loc_dict[lid] as Dictionary
+		locations_meta[str(lid)] = ld
 		var pa: Array = ld.get("pos", [0.0, 0.0, 0.0])
 		var v := Vector3(float(pa[0]), float(pa[1]), float(pa[2]))
 		if str(lid) != "home_base" and v.length_squared() < 0.01:
@@ -88,14 +93,17 @@ func _build_map_geometry() -> void:
 			continue
 		var ri := ri_v as Dictionary
 		var nm := str(ri.get("name", "")).to_lower()
-		# Skip Unity fog-of-war blocker masks, sketch-paper outline overlays (LDoE/GlobalMap/ObjectOutline), and zone domes
-		if "fogofwar" in nm or "outlineblocker" in nm or nm == "zone" or "cylinder" in nm or nm.ends_with("_lines") or nm.ends_with("_line") or nm.ends_with("_overlay") or nm.ends_with("_outline"):
+		# Skip Unity fog-of-war blocker masks, sketch-paper outline overlays, island water collars, and zone domes
+		if "fogofwar" in nm or "outlineblocker" in nm or nm == "zone" or "cylinder" in nm or nm.ends_with("_lines") or nm.ends_with("_line") or nm.ends_with("_overlay") or nm.ends_with("_outline") or nm.ends_with("_simplified") or nm.ends_with("_water") or "_overlay_" in nm or "_outline_" in nm:
 			continue
 		var mats: Array = ri.get("mats", []) as Array
 		if not mats.is_empty():
 			var ms := AssetRegistry.get_material_spec(str(mats[0]))
+			var mnm := str(ms.get("name", "")).to_lower()
 			var shn := AssetRegistry.get_shader_name(str(ms.get("shader", "")))
 			if shn in ["LDoE/GlobalMap/FogOfWarZone", "LDoE/GlobalMap/Zone", "LDoE/GlobalMap/ObjectOutline", "LDoE/FogEffect"]:
+				continue
+			if "mushroomsdecal" in mnm or (shn == "LDoE/TerrainDecal" and not (ms.get("texs", {}) as Dictionary).has("_MainTex")):
 				continue
 		SceneAssembler.build_render_item(ri, geo, false)
 
@@ -105,44 +113,44 @@ func _build_map_geometry() -> void:
 	add_child(_route_root)
 	_route_mat = StandardMaterial3D.new()
 	_route_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_route_mat.albedo_color = Color(0.98, 0.88, 0.34, 0.95)
+	_route_mat.albedo_color = Color(0.96, 0.97, 0.92, 0.95)
 	_route_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 
 
 func _build_camera_and_lighting() -> void:
-	# Exact GlobalMap.unity SceneCamera + RenderSettings + DirectionalLight!
+	# Exact GlobalMap.unity SceneCamera: Perspective FOV 35.0, Pitch 55.0 deg, Dist ~24m!
 	map_camera = Camera3D.new()
 	map_camera.name = "GlobalMapCamera"
 	map_camera.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	map_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	map_camera.size = 16.5
-	map_camera.near = 0.5
+	map_camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	map_camera.fov = 35.0
+	map_camera.near = 2.0
 	map_camera.far = 160.0
 	map_camera.current = true
 	add_child(map_camera)
 
-	# GlobalMap.unity DirectionalLight: col=[1.0, 0.99, 0.625] int=0.6 fwd=[0.612, -0.707, 0.354]
-	# GlobalMap.unity RenderSettings: fogCol=[0.574, 0.412, 0.169] (warm golden-amber map fill!)
+	# Authentic crisp daylight GlobalMap lighting: warm DirectionalLight + cool sky ambient fill
+	# (ldoe_fog_color acts as the ambient base in LDoE/GlobalMap/* shaders; cool neutral-sky fill preserves lush green grass & crisp grey rock!)
 	RenderingServer.global_shader_parameter_set("ldoe_sun_dir", Vector3(0.612, 0.707, -0.354).normalized())
-	RenderingServer.global_shader_parameter_set("ldoe_sun_color", Vector3(0.600, 0.594, 0.375))
+	RenderingServer.global_shader_parameter_set("ldoe_sun_color", Vector3(0.56, 0.54, 0.44))
 	RenderingServer.global_shader_parameter_set("ldoe_sun_mult", 1.0)
 	RenderingServer.global_shader_parameter_set("ldoe_ambient_sky", Vector3(0.708, 0.815, 0.868))
 	RenderingServer.global_shader_parameter_set("ldoe_ambient_equator", Vector3(0.439, 0.466, 0.485))
 	RenderingServer.global_shader_parameter_set("ldoe_ambient_ground", Vector3(0.259, 0.259, 0.259))
-	RenderingServer.global_shader_parameter_set("ldoe_fog_color", Vector3(0.574, 0.412, 0.169))
+	RenderingServer.global_shader_parameter_set("ldoe_fog_color", Vector3(0.58, 0.65, 0.69))
 	RenderingServer.global_shader_parameter_set("ldoe_fog_power", 0.0)
 
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-45.0, -60.0, 0.0)
-	sun.light_color = Color(1.0, 0.99, 0.625)
-	sun.light_energy = 0.6
+	sun.light_color = Color(1.0, 0.97, 0.86)
+	sun.light_energy = 0.65
 	sun.shadow_enabled = false
 	add_child(sun)
 
 	var we := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.574, 0.412, 0.169)
+	env.background_color = Color(0.24, 0.34, 0.36)
 	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.708, 0.815, 0.868)
@@ -205,6 +213,14 @@ func get_location_pos(loc_id: String) -> Vector3:
 	if locations_pos.has(loc_id):
 		return locations_pos[loc_id] as Vector3
 	return Vector3.ZERO
+
+
+func get_marker_pos(loc_id: String) -> Vector3:
+	return get_location_pos(loc_id) + Vector3(0.0, 1.45, 0.0)
+
+
+func get_marker_meta(loc_id: String) -> Dictionary:
+	return locations_meta.get(loc_id, {}) as Dictionary
 
 
 func get_distance_between(from_loc: String, to_loc: String) -> float:
@@ -289,10 +305,9 @@ func _process(delta: float) -> void:
 func _update_camera_transform() -> void:
 	if map_camera == null:
 		return
-	# Orthogonal GlobalMap camera (+55 deg X pitch -> 100% vertical upright pines & landmarks across entire map!)
-	var dist := 42.0
+	# Exact GlobalMap.unity SceneCamera: Perspective FOV 35, +55 deg X pitch!
 	var pitch_rad := deg_to_rad(55.0)
-	var offset := Vector3(0.0, sin(pitch_rad) * dist, -cos(pitch_rad) * dist)
+	var offset := Vector3(0.0, sin(pitch_rad) * _cam_dist, -cos(pitch_rad) * _cam_dist)
 	map_camera.position = _cam_target + offset
 	map_camera.look_at(_cam_target, Vector3.UP)
 
@@ -303,7 +318,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
-		if mb.button_index == MOUSE_BUTTON_LEFT:
+		if mb.button_index == MOUSE_BUTTON_WHEEL_UP and mb.pressed:
+			_cam_dist = clampf(_cam_dist - 1.8, 17.5, 34.0)
+		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.pressed:
+			_cam_dist = clampf(_cam_dist + 1.8, 17.5, 34.0)
+		elif mb.button_index == MOUSE_BUTTON_LEFT:
 			if mb.pressed:
 				_dragging = true
 				_press_pos = mb.position
@@ -316,8 +335,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and _dragging:
 		var mm := event as InputEventMouseMotion
 		_drag_dist += mm.relative.length()
-		_cam_target.x = clampf(_cam_target.x + mm.relative.x * 0.065, -55.0, 55.0)
-		_cam_target.z = clampf(_cam_target.z + mm.relative.y * 0.065, -55.0, 55.0)
+		var pan_k := 0.022 * (_cam_dist / 24.5)
+		_cam_target.x = clampf(_cam_target.x + mm.relative.x * pan_k, -55.0, 55.0)
+		_cam_target.z = clampf(_cam_target.z + mm.relative.y * pan_k * 1.25, -55.0, 55.0)
 
 
 func _try_pick_3d_location(screen_pos: Vector2) -> void:
