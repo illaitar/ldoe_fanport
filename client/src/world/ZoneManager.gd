@@ -35,6 +35,10 @@ func _ready() -> void:
 	day_night.bind_scene_lights(_sun, _world_env)
 	day_night.set_hour(WorldState.day_night_hour)
 	day_night.time_updated.connect(func(h: float, _clk: String) -> void: WorldState.day_night_hour = h)
+	day_night.phase_changed.connect(func(_p: String, is_n: bool) -> void:
+		if is_instance_valid(player) and not day_night.is_indoor_override():
+			player.set_torch_enabled(is_n)
+	)
 
 	nav_grid = NavGrid.new()
 	vfx_pool = VfxPool.new()
@@ -95,6 +99,9 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 	if loc_id == "global_map":
 		if day_night != null:
 			day_night.set_indoor_override(true)
+		if is_instance_valid(player):
+			player.set_torch_enabled(false)
+		_apply_zone_audio("global_map", 0, false)
 		player.visible = false
 		player.set_physics_process(false)
 		iso_cam.current = false
@@ -205,11 +212,14 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 			(ch_n as ChopperController).mounted_changed.connect(_on_chopper_mounted_changed)
 
 	_apply_zone_atmosphere(is_underground, loc_id)
+	_apply_zone_audio(loc_id, sub_floor, is_underground)
 	if day_night != null:
 		day_night.set_indoor_override(is_underground)
 		if not is_underground:
-			var cycle_nm := "Winter" if "winter" in loc_id else ("Swamp" if "swamp" in loc_id else ("Autumn" if "oak" in loc_id else "Common"))
+			var cycle_nm := "Winter" if "winter" in loc_id else ("Swamp" if ("swamp" in loc_id or "ash" in loc_id) else ("Autumn" if "oak" in loc_id else "Common"))
 			day_night.set_cycle_preset(cycle_nm)
+	if is_instance_valid(player):
+		player.set_torch_enabled(is_underground or (day_night != null and day_night.is_night()))
 	var yaw := 135.0 if is_underground else (225.0 if ((loc_id == "bunker_alfa" or loc_id == "bunker_bravo") and sub_floor == 0) else 45.0)
 	iso_cam.set_camera_params(IsoCamera.DEFAULT_FOV, IsoCamera.DEFAULT_PITCH_DEG, yaw, IsoCamera.DEFAULT_DISTANCE)
 	player.camera_yaw_deg = yaw
@@ -236,6 +246,7 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 			pc.position = Vector3(float(cpos_a[0]), 0.0, float(cpos_a[1]))
 			active_zone.add_child(pc)
 
+	WorldState.notify_progression_event("visit_location", loc_id, 1)
 	EventBus.location_changed.emit(loc_id, sub_floor)
 	zone_ready.emit(loc_id, sub_floor)
 
@@ -248,10 +259,11 @@ func _apply_zone_atmosphere(is_underground: bool, loc_id: String = "") -> void:
 		if day_night != null and day_night.apply_fixed_preset(fixed_key):
 			return
 		# Exact APK FixedSunLightSystemData/bunker.asset + BunkerBattle.unity!
-		_sun.rotation_degrees = Vector3(-88.0, 90.0, 0.0)
+		_sun.rotation_degrees = Vector3(-68.0, 90.0, 0.0)
 		_sun.light_color = Color(0.890, 0.954, 1.000)
 		_sun.light_energy = 1.0
-		_sun.shadow_enabled = false
+		_sun.shadow_enabled = true
+		_sun.shadow_opacity = 0.52
 		env.background_color = Color(0.05, 0.06, 0.07)
 		env.ambient_light_color = Color(0.200, 0.220, 0.250)
 		env.ambient_light_energy = 1.0
@@ -285,6 +297,46 @@ func _apply_zone_atmosphere(is_underground: bool, loc_id: String = "") -> void:
 		RenderingServer.global_shader_parameter_set("ldoe_chunk_size", 3.5)
 
 
+func _apply_zone_audio(loc_id: String, sub_floor: int, is_underground: bool) -> void:
+	var music_key := "music_resources_location"
+	var amb_key := "sounds_ambient_wasteland"
+	var amb_db := -18.0
+	if loc_id == "global_map":
+		music_key = "music_Unknown"
+		amb_key = "audio_sounds_weather_wind"
+		amb_db = -21.0
+	elif loc_id in ["home_base", "settlement"]:
+		music_key = "audio_music_home_district_1"
+		amb_key = "sounds_ambient_shelter"
+		amb_db = -19.0
+	elif is_underground:
+		music_key = "audio_music_cave" if loc_id == "sewers" else "music_DangerZone"
+		amb_key = "sounds_ambient_dungeon"
+		amb_db = -16.0
+	elif "winter" in loc_id:
+		music_key = "music_winter_locations"
+		amb_key = "sounds_ambient_winter"
+		amb_db = -17.0
+	elif "swamp" in loc_id or "ash" in loc_id:
+		music_key = "audio_music_swamp"
+		amb_key = "sounds_ambience_swamp"
+		amb_db = -17.0
+	elif "oak" in loc_id:
+		music_key = "music_oak_locations"
+		amb_key = "sounds_ambient_wasteland"
+	elif loc_id in ["port", "dead_island"]:
+		music_key = "audio_music_port"
+		amb_key = "audio_sounds_weather_wind"
+	elif loc_id in ["factory", "gas_station", "police_station", "raid_base"]:
+		music_key = "audio_music_factory"
+		amb_key = "sounds_ambient_wasteland"
+	elif loc_id in ["farm", "motel", "bunker_alfa", "bunker_bravo"]:
+		music_key = "music_Despair"
+		amb_key = "sounds_ambient_wasteland"
+	AudioHub.play_music(music_key, -15.0)
+	AudioHub.play_ambient(amb_key, amb_db)
+
+
 func _on_chopper_mounted_changed(is_mounted: bool, _rider: PlayerController) -> void:
 	if iso_cam != null:
 		iso_cam.follow_distance = (IsoCamera.DEFAULT_DISTANCE + 4.5) if is_mounted else IsoCamera.DEFAULT_DISTANCE
@@ -302,6 +354,8 @@ func _physics_process(_delta: float) -> void:
 
 func _clear_active() -> void:
 	zone_unloading.emit()
+	if is_instance_valid(player) and player.health != null:
+		player.health.max_hp_cap = -1
 	current_bunker = null
 	current_bravo = null
 	current_endgame = null
@@ -328,3 +382,5 @@ func _clear_active() -> void:
 		n.remove_from_group("enemies")
 	if target_ring != null:
 		target_ring.hide_ring()
+	if vfx_pool != null:
+		vfx_pool.clear_all()

@@ -26,6 +26,11 @@ vec3 srgb_to_linear(vec3 c) {
 }
 
 void vertex() {
+	vec3 wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	float sway_h = clamp((VERTEX.y - 0.35) * 0.35, 0.0, 1.0);
+	float phase = wp.x * 0.65 + wp.z * 0.45;
+	VERTEX.x += sin(TIME * 1.85 + phase) * 0.055 * sway_h;
+	VERTEX.z += cos(TIME * 1.45 + phase * 1.3) * 0.038 * sway_h;
 	vec3 wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	float ndl = max(dot(wn, normalize(ldoe_sun_dir)), 0.0);
 	float sun_t = min(ndl, 1.0);
@@ -58,5 +63,12 @@ void light() {
 		float sh = mix(0.32, 1.0, ATTENUATION);
 		vec3 lit_srgb = v_sun_lit * sh + ldoe_ambient_sky;
 		SPECULAR_LIGHT += srgb_to_linear(clamp(ALBEDO * lit_srgb, 0.0, 1.5));
+	} else {
+		float ndl = max(dot(NORMAL, LIGHT), 0.0);
+		float att = clamp(ATTENUATION, 0.0, 1.0);
+		vec3 raw_add = LIGHT_COLOR * (att * ndl * 0.22);
+		float luma = dot(raw_add, vec3(0.2126729, 0.7151522, 0.0721750));
+		vec3 sat_add = clamp(mix(vec3(luma), raw_add, 1.7), vec3(0.0), vec3(0.75));
+		SPECULAR_LIGHT += srgb_to_linear(ALBEDO) * sat_add;
 	}
 }

@@ -582,6 +582,84 @@ func _run_all() -> void:
 	WorldState.home_workbenches.erase("il2cpp_test_furnace")
 	_check(refuel_one_ok and idle_burn_ok, "IL2CPP FuelWorkbench Refuel() pops 1 fuel unit & idle burns lit log without consuming stack")
 
+	# 7. Wave 1-4 Codebase Audit Regression Suite
+	# 7a. DragBoxCarrier public API (Acid Bath crash fix)
+	var dbc := DragBoxCarrier.get_or_attach(zm.player)
+	_check(dbc != null and dbc.has_method("get_carried_cargo") and dbc.has_method("consume_carried_cargo"), "Wave 1: DragBoxCarrier exposes get_carried_cargo() & consume_carried_cargo()")
+
+	# 7b. Bunker Bravo floor scene mapping (matching APK FLOOR 02/04 stencils) & radiation max_hp_cap (no infinite HP heal!)
+	_check(str(BunkerBravoZone.FLOOR_SCENES.get(2, "")) == "bravo_floor4" and str(BunkerBravoZone.FLOOR_SCENES.get(4, "")) == "bravo_floor2", "Wave 1: BunkerBravoZone FLOOR_SCENES matches APK FLOOR 02 (bravo_floor4) & FLOOR 04 (bravo_floor2) stencils")
+	zm.player.health.reset(100)
+	zm.player.health.max_hp_cap = 70
+	zm.player.health.hp = 60
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	_check(zm.player.health.hp <= 70 and zm.player.health.hp == 60, "Wave 1: HealthComp.max_hp_cap prevents radiation heal loop (hp=%d, cap=%d)" % [zm.player.health.hp, zm.player.health.max_hp_cap])
+	zm.player.health.max_hp_cap = -1
+
+	# 7c. Offline workbench catch-up & Home Pickup Truck survival across 48h Bunker Alfa reset
+	WorldState.home_pickup_loot = [{"item_id": "wood_log", "count": 7}]
+	WorldState.reset_bunker_cycle(false)
+	_check(WorldState.home_pickup_loot.size() == 1 and int((WorldState.home_pickup_loot[0] as Dictionary).get("count", 0)) == 7, "Wave 1: Home Pickup Truck loot survives 48h Bunker Alfa reset")
+	var wb_save := WorldState.serialize()
+	wb_save["last_workbench_unix"] = int(Time.get_unix_time_from_system()) - 30
+	wb_save["home_workbenches"] = {
+		"offline_test_bench": {"out_id": "plank", "out_per": 1, "dur": 5.0, "progress": 0.0, "queued": 3, "ready": 0, "needs_fuel": false}
+	}
+	WorldState.home_workbenches.clear()
+	WorldState.deserialize(wb_save)
+	var owb: Dictionary = WorldState.home_workbenches.get("offline_test_bench", {}) as Dictionary
+	_check(int(owb.get("ready", 0)) == 3 and int(owb.get("queued", -1)) == 0, "Wave 1: WorldState.deserialize() runs offline workbench catch-up AFTER restoring home_workbenches")
+	WorldState.home_workbenches.erase("offline_test_bench")
+
+	# 7d. All recipes follow canonical schema & puppy_box exists
+	var bad_recipes := 0
+	for r_v in ConfigDB.recipes:
+		var rd := r_v as Dictionary
+		if str(rd.get("output_item_id", "")).is_empty() or int(rd.get("output_count", 0)) <= 0 or not (rd.get("ingredients", null) is Array):
+			bad_recipes += 1
+	_check(bad_recipes == 0 and ConfigDB.recipes.size() >= 45, "Wave 1: All %d recipes match canonical output_item_id/ingredients schema (bad=%d)" % [ConfigDB.recipes.size(), bad_recipes])
+	_check(not ConfigDB.get_item("puppy_box").is_empty(), "Wave 1: puppy_box item registered in ConfigDB")
+
+	# 7e. NavGrid multi-waypoint A* around obstacle + door cell isolation from static walls
+	var ng := NavGrid.new()
+	ng.setup(Vector2(-10.0, -10.0), Vector2(10.0, 10.0))
+	ng.stamp_box(Vector3(0.0, 1.0, 0.0), Vector3(0.6, 2.0, 6.0), Quaternion.IDENTITY, true)
+	var path_around := ng.find_path(Vector3(-2.5, 0.0, 0.0), Vector3(2.5, 0.0, 0.0))
+	_check(path_around.size() >= 3, "Wave 2: NavGrid.find_path() returns full multi-waypoint path around wall (pts=%d)" % path_around.size())
+	var d_idx := ng.register_door_box(Vector3(0.0, 1.0, 0.0), Vector3(1.2, 2.0, 1.2), Quaternion.IDENTITY)
+	ng.set_door_open(d_idx, true)
+	var c0 := ng.world_to_cell(Vector3.ZERO)
+	_check(ng.is_blocked_cell(c0.x, c0.y), "Wave 2: Opening NavGrid door never clears overlapping static wall cells")
+
+	# 7f. Unity 6 m_ValidKeywords populated in packs/materials.ldoepak
+	var m_emit := AssetRegistry.get_material_spec("BunkerSet11_Baked")
+	var m_baked := AssetRegistry.get_material_spec("BunkerBravo_level_0_lamp")
+	_check((m_emit.get("kw", []) as Array).has("EMISSION") and (m_baked.get("kw", []) as Array).has("VERTEXCOLOR_BAKEDLIGHT"), "Wave 3: packs/materials.ldoepak contains real Unity 6 m_ValidKeywords (EMISSION, VERTEXCOLOR_BAKEDLIGHT)")
+
+	# 7g. AudioHub dedicated buses & PlayerController AudioListener3D & zone music/ambient
+	AudioHub.apply_audio_settings(true, false)
+	var mus_bus := AudioServer.get_bus_index(AudioHub.BUS_MUSIC)
+	var sfx_bus := AudioServer.get_bus_index(AudioHub.BUS_SFX)
+	var bus_iso_ok := mus_bus >= 0 and sfx_bus >= 0 and AudioServer.is_bus_mute(mus_bus) and not AudioServer.is_bus_mute(sfx_bus)
+	AudioHub.apply_audio_settings(true, true)
+	_check(bus_iso_ok, "Wave 3: AudioHub isolates Music & SFX buses cleanly")
+	_check(zm.player.get_node_or_null("PlayerAudioListener") is AudioListener3D, "Wave 3: PlayerController mounts active AudioListener3D")
+	_check(not AudioHub.current_music_key.is_empty() and not AudioHub.current_ambient_key.is_empty(), "Wave 3: ZoneManager sets zone-specific music ('%s') & ambient ('%s')" % [AudioHub.current_music_key, AudioHub.current_ambient_key])
+
+	# 7h. Wave 4 Survivor 7-set armors, 3 backpacks, Riot Zombie shield & directional VFX
+	var sparts: Dictionary = zm.player.rig.get("parts", {}) as Dictionary
+	_check(sparts.has("ManWinter_Torso") and sparts.has("ManRad_Head") and sparts.has("ManCbrn_Torso"), "Wave 4: Survivor rig includes skinned Winter, Rad, and CBRN armor sets")
+	_check(sparts.has("BackpackBasic") and sparts.has("BackpackMilitary") and sparts.has("BackpackTactical"), "Wave 4: Survivor rig mounts all 3 distinct APK 3D backpack tiers")
+	var riot_chk := RigBuilder.build_rig("riot_zombie", false)
+	_check((riot_chk.get("parts", {}) as Dictionary).has("RiotShield3D"), "Wave 4: Riot Zombie rig attaches authentic APK RiotShield3D mesh")
+	if riot_chk.has("root"):
+		(riot_chk["root"] as Node).queue_free()
+	zm.vfx_pool.spawn_cone_telegraph(Vector3.ZERO, Vector3.FORWARD, 6.0, 28.0, 0.2)
+	zm.vfx_pool.spawn_line_telegraph(Vector3.ZERO, Vector3.FORWARD, 9.0, 1.8, 0.2)
+	zm.vfx_pool.spawn_explosion(Vector3.ZERO, 2.5)
+	_check(zm.vfx_pool._active.size() >= 3, "Wave 4: VfxPool spawns cone telegraph, line telegraph & explosion VFX")
+
 	zm.queue_free()
 	print("=== RESULT: %d PASSED, %d FAILED ===" % [_passed, _failed])
 	get_tree().quit(0 if _failed == 0 else 1)

@@ -120,25 +120,81 @@ static func build_rig(rig_id: String, cast_shadows: bool = true, ui_mode: bool =
 		hand_mount.name = "WeaponMount"
 		ba.add_child(hand_mount)
 
-	# 3D Backpack socket on survivor spine (M_spine_3_jnt) — authentic ASTC army0_backpack + exact LDoE/Character shader!
+	# 3D Backpack sockets on survivor spine (M_spine_3_jnt) — distinct authentic APK meshes/textures for all 3 tiers!
 	if rig_id == "survivor" and skel.find_bone("M_spine_3_jnt") >= 0:
 		var spine_idx := skel.find_bone("M_spine_3_jnt")
 		var bpa := BoneAttachment3D.new()
 		bpa.name = "BackAttach"
 		bpa.bone_name = "M_spine_3_jnt"
 		skel.add_child(bpa)
-		var bp_mesh := AssetRegistry.get_mesh("ManArmy0_Backpack")
-		if bp_mesh != null:
+		var bp_rest_inv := skel.get_bone_global_rest(spine_idx).affine_inverse()
+		var surv_parts := AssetRegistry.get_survivor_parts()
+		var bp_specs := [
+			["BackpackBasic", "5_Backpack_0_Naked_0", "ManNaked_Backpack_1", "naked_backpack"],
+			["BackpackMilitary", "5_Backpack_1_Army0_0", "ManArmy0_Backpack", "army0_backpack"],
+			["BackpackTactical", "5_Backpack_3_SWAT_0", "ManKevlar0_Backpack_1", "swat_backpack"],
+		]
+		for bs in bp_specs:
+			var bnode_name := str(bs[0])
+			var so_key := str(bs[1])
+			var fb_mesh := str(bs[2])
+			var fb_tex := str(bs[3])
+			var so_e: Dictionary = surv_parts.get(so_key, {}) as Dictionary
+			var bp_mesh := AssetRegistry.get_mesh(str(so_e.get("mesh", "")))
+			if bp_mesh == null:
+				bp_mesh = AssetRegistry.get_mesh(fb_mesh)
+			if bp_mesh == null:
+				bp_mesh = AssetRegistry.get_mesh("ManArmy0_Backpack")
+			if bp_mesh == null:
+				continue
 			var bpmi := MeshInstance3D.new()
-			bpmi.name = "Backpack3D"
+			bpmi.name = bnode_name
 			bpmi.mesh = bp_mesh
-			bpmi.transform = skel.get_bone_global_rest(spine_idx).affine_inverse()
+			bpmi.transform = bp_rest_inv
+			bpmi.visible = false
 			bpmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			var bmat := MaterialFactory.make_character_material("army0_backpack", Color.WHITE, Vector2(2.0, 2.0), Vector2(-1.0, -1.0), ui_mode)
+			var bp_tex := str(so_e.get("tex", ""))
+			if bp_tex.is_empty():
+				bp_tex = fb_tex
+			var bmat := MaterialFactory.make_character_material(bp_tex, Color.WHITE, Vector2(2.0, 2.0), Vector2(-1.0, -1.0), ui_mode)
+			if not ui_mode and enable_xray and ResourceLoader.exists("res://shaders/ldoe_xray.gdshader"):
+				var bxmat := ShaderMaterial.new()
+				bxmat.shader = load("res://shaders/ldoe_xray.gdshader") as Shader
+				bmat.next_pass = bxmat
 			for si in range(bp_mesh.get_surface_count()):
 				bpmi.set_surface_override_material(si, bmat)
 			bpa.add_child(bpmi)
-			part_nodes["Backpack3D"] = bpmi
+			part_nodes[bnode_name] = bpmi
+		if part_nodes.has("BackpackMilitary"):
+			part_nodes["Backpack3D"] = part_nodes["BackpackMilitary"]
+
+	# Riot Zombie authentic hand-held police riot shield (shield_2: 0.50m x 0.87m centered!) on left forearm
+	if rig_id == "riot_zombie":
+		var sh_bone := "L_arm_2_jnt" if skel.find_bone("L_arm_2_jnt") >= 0 else ("L_arm_3_jnt" if skel.find_bone("L_arm_3_jnt") >= 0 else "")
+		if not sh_bone.is_empty():
+			var sh_mesh := AssetRegistry.get_mesh("shield_2")
+			if sh_mesh == null:
+				sh_mesh = AssetRegistry.get_mesh("Shield")
+			if sh_mesh != null:
+				var sba := BoneAttachment3D.new()
+				sba.name = "ShieldAttach"
+				sba.bone_name = sh_bone
+				skel.add_child(sba)
+				var smi := MeshInstance3D.new()
+				smi.name = "RiotShield3D"
+				smi.mesh = sh_mesh
+				smi.position = Vector3(0.08, 0.05, 0.08)
+				smi.rotation_degrees = Vector3(0.0, 90.0, 0.0)
+				smi.scale = Vector3(1.15, 1.15, 1.15)
+				smi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				var smat := MaterialFactory.get_material("Shield_Diffuse_Item")
+				if smat == null:
+					smat = MaterialFactory.make_prop_material("Shield_Diffuse", "", Color.WHITE, false)
+				if smat != null:
+					for si in range(sh_mesh.get_surface_count()):
+						smi.set_surface_override_material(si, smat)
+				sba.add_child(smi)
+				part_nodes["RiotShield3D"] = smi
 
 	# 120Hz smooth AnimationPlayer (PROCESS_IDLE prevents 60Hz stepped animation jitter!)
 	var anim_player := AnimationPlayer.new()
@@ -258,63 +314,102 @@ static func apply_survivor_outfit(parts: Dictionary, equip: Dictionary) -> void:
 	var body_id := str((equip.get("torso", equip.get("body", {})) as Dictionary).get("item_id", ""))
 	var legs_id := str((equip.get("legs", {}) as Dictionary).get("item_id", ""))
 	var feet_id := str((equip.get("feet", {}) as Dictionary).get("item_id", ""))
+	var full_cbrn := (body_id == "cbrn_suit")
+	var full_rad := (body_id == "rad_suit")
 
 	# Head
-	if head_id.begins_with("swat_") and parts.has("ManSwat_Head"):
+	if (head_id.begins_with("cbrn_") or (head_id.is_empty() and full_cbrn)) and parts.has("ManCbrn_Head"):
+		(parts["ManCbrn_Head"] as Node3D).visible = true
+	elif (head_id == "gas_mask" or head_id.begins_with("rad_") or (head_id.is_empty() and full_rad)) and parts.has("ManRad_Head"):
+		(parts["ManRad_Head"] as Node3D).visible = true
+	elif head_id.begins_with("swat_") and parts.has("ManSwat_Head"):
 		(parts["ManSwat_Head"] as Node3D).visible = true
 	elif head_id.begins_with("tactical_") and parts.has("ManTactical_Head"):
 		(parts["ManTactical_Head"] as Node3D).visible = true
-	elif (head_id.begins_with("army_") or head_id.begins_with("military_")) and parts.has("ManArmy0_Head"):
+	elif head_id.begins_with("winter_") and parts.has("ManWinter_Head"):
+		(parts["ManWinter_Head"] as Node3D).visible = true
+	elif head_id.begins_with("thick_") and parts.has("ManSurvivor0_Head"):
+		(parts["ManSurvivor0_Head"] as Node3D).visible = true
+	elif (head_id.begins_with("rag_") or head_id.begins_with("army_") or head_id.begins_with("military_")) and parts.has("ManArmy0_Head"):
 		(parts["ManArmy0_Head"] as Node3D).visible = true
 	elif not head_id.is_empty() and parts.has("ManSurvivor0_Head"):
 		(parts["ManSurvivor0_Head"] as Node3D).visible = true
-	else:
-		if parts.has("ManNaked_Hair1"):
-			(parts["ManNaked_Hair1"] as Node3D).visible = true
+	elif parts.has("ManNaked_Hair1"):
+		(parts["ManNaked_Hair1"] as Node3D).visible = true
 
 	# Torso
-	if body_id.begins_with("swat_") and parts.has("ManSwat_Torso"):
+	if body_id.begins_with("cbrn_") and parts.has("ManCbrn_Torso"):
+		(parts["ManCbrn_Torso"] as Node3D).visible = true
+	elif body_id.begins_with("rad_") and parts.has("ManRad_Torso"):
+		(parts["ManRad_Torso"] as Node3D).visible = true
+	elif body_id.begins_with("swat_") and parts.has("ManSwat_Torso"):
 		(parts["ManSwat_Torso"] as Node3D).visible = true
 	elif body_id.begins_with("tactical_") and parts.has("ManTactical_Torso"):
 		(parts["ManTactical_Torso"] as Node3D).visible = true
-	elif not body_id.is_empty() and not body_id.begins_with("rag_") and parts.has("ManSurvivor0_Torso"):
+	elif body_id.begins_with("winter_") and parts.has("ManWinter_Torso"):
+		(parts["ManWinter_Torso"] as Node3D).visible = true
+	elif body_id.begins_with("thick_") and parts.has("ManSurvivor0_Torso"):
 		(parts["ManSurvivor0_Torso"] as Node3D).visible = true
-	elif parts.has("ManBasic0_Torso"):
+	elif body_id.begins_with("rag_") and parts.has("ManBasic0_Torso"):
 		(parts["ManBasic0_Torso"] as Node3D).visible = true
+	elif not body_id.is_empty() and parts.has("ManSurvivor0_Torso"):
+		(parts["ManSurvivor0_Torso"] as Node3D).visible = true
 	elif parts.has("ManNaked_Torso"):
 		(parts["ManNaked_Torso"] as Node3D).visible = true
 
 	# Legs
-	if legs_id.begins_with("swat_") and parts.has("ManSwat_Legs"):
+	if (legs_id.begins_with("cbrn_") or (legs_id.is_empty() and full_cbrn)) and parts.has("ManCbrn_Legs"):
+		(parts["ManCbrn_Legs"] as Node3D).visible = true
+	elif (legs_id.begins_with("rad_") or (legs_id.is_empty() and full_rad)) and parts.has("ManRad_Legs"):
+		(parts["ManRad_Legs"] as Node3D).visible = true
+	elif legs_id.begins_with("swat_") and parts.has("ManSwat_Legs"):
 		(parts["ManSwat_Legs"] as Node3D).visible = true
 	elif legs_id.begins_with("tactical_") and parts.has("ManTactical_Legs"):
 		(parts["ManTactical_Legs"] as Node3D).visible = true
-	elif not legs_id.is_empty() and not legs_id.begins_with("rag_") and parts.has("ManSurvivor0_Legs"):
+	elif legs_id.begins_with("winter_") and parts.has("ManWinter_Legs"):
+		(parts["ManWinter_Legs"] as Node3D).visible = true
+	elif legs_id.begins_with("thick_") and parts.has("ManSurvivor0_Legs"):
 		(parts["ManSurvivor0_Legs"] as Node3D).visible = true
-	elif parts.has("ManBasic0_Legs"):
+	elif legs_id.begins_with("rag_") and parts.has("ManBasic0_Legs"):
 		(parts["ManBasic0_Legs"] as Node3D).visible = true
+	elif not legs_id.is_empty() and parts.has("ManSurvivor0_Legs"):
+		(parts["ManSurvivor0_Legs"] as Node3D).visible = true
 	elif parts.has("ManNaked_Legs"):
 		(parts["ManNaked_Legs"] as Node3D).visible = true
 
 	# Feet
-	if feet_id.begins_with("swat_") and parts.has("ManSwat_Feet"):
+	if (feet_id.begins_with("cbrn_") or (feet_id.is_empty() and full_cbrn)) and parts.has("ManCbrn_Feet"):
+		(parts["ManCbrn_Feet"] as Node3D).visible = true
+	elif (feet_id.begins_with("rad_") or (feet_id.is_empty() and full_rad)) and parts.has("ManRad_Feet"):
+		(parts["ManRad_Feet"] as Node3D).visible = true
+	elif feet_id.begins_with("swat_") and parts.has("ManSwat_Feet"):
 		(parts["ManSwat_Feet"] as Node3D).visible = true
 	elif feet_id.begins_with("tactical_") and parts.has("ManTactical_Feet"):
 		(parts["ManTactical_Feet"] as Node3D).visible = true
-	elif not feet_id.is_empty() and not feet_id.begins_with("rag_") and parts.has("ManSurvivor0_Feet"):
+	elif feet_id.begins_with("winter_") and parts.has("ManWinter_Feet"):
+		(parts["ManWinter_Feet"] as Node3D).visible = true
+	elif feet_id.begins_with("thick_") and parts.has("ManSurvivor0_Feet"):
 		(parts["ManSurvivor0_Feet"] as Node3D).visible = true
-	elif parts.has("ManBasic0_Feet"):
+	elif feet_id.begins_with("rag_") and parts.has("ManBasic0_Feet"):
 		(parts["ManBasic0_Feet"] as Node3D).visible = true
+	elif not feet_id.is_empty() and parts.has("ManSurvivor0_Feet"):
+		(parts["ManSurvivor0_Feet"] as Node3D).visible = true
 	elif parts.has("ManNaked_Feet"):
 		(parts["ManNaked_Feet"] as Node3D).visible = true
 
-	# Backpack 3D mesh on back
-	if parts.has("Backpack3D"):
-		var bp_id := str((equip.get("backpack", {}) as Dictionary).get("item_id", ""))
-		(parts["Backpack3D"] as Node3D).visible = not bp_id.is_empty()
+	# Distinct 3D Backpack mesh per tier (basic / military / tactical)
+	var bp_id := str((equip.get("backpack", {}) as Dictionary).get("item_id", ""))
+	if bp_id == "tactical_backpack" and parts.has("BackpackTactical"):
+		(parts["BackpackTactical"] as Node3D).visible = true
+	elif bp_id == "military_backpack" and parts.has("BackpackMilitary"):
+		(parts["BackpackMilitary"] as Node3D).visible = true
+	elif not bp_id.is_empty() and parts.has("BackpackBasic"):
+		(parts["BackpackBasic"] as Node3D).visible = true
+	elif not bp_id.is_empty() and parts.has("Backpack3D"):
+		(parts["Backpack3D"] as Node3D).visible = true
 
 
-static func attach_weapon(hand_mount: Node3D, prefab_id: String) -> Marker3D:
+static func attach_weapon(hand_mount: Node3D, prefab_id: String, enable_xray: bool = true) -> Marker3D:
 	if hand_mount == null:
 		return null
 	for ch in hand_mount.get_children():
@@ -327,10 +422,34 @@ static func attach_weapon(hand_mount: Node3D, prefab_id: String) -> Marker3D:
 	wnode.rotation_degrees = cfg.get("rot", Vector3(-80.0, 90.0, 0.0)) as Vector3
 	var sc := float(cfg.get("scale", 1.0))
 	wnode.scale = Vector3(sc, sc, sc)
+	if enable_xray and ResourceLoader.exists("res://shaders/ldoe_xray.gdshader"):
+		var xsh := load("res://shaders/ldoe_xray.gdshader") as Shader
+		for ch in wnode.get_children():
+			if ch is MeshInstance3D:
+				var cmi := ch as MeshInstance3D
+				for si in range(cmi.mesh.get_surface_count() if cmi.mesh != null else 0):
+					var m := cmi.get_surface_override_material(si)
+					if m != null:
+						var dup := m.duplicate() as Material
+						var xm := ShaderMaterial.new()
+						xm.shader = xsh
+						dup.next_pass = xm
+						cmi.set_surface_override_material(si, dup)
 	hand_mount.add_child(wnode)
 	var muzzle := Marker3D.new()
 	muzzle.name = "MuzzleTip"
-	muzzle.position = cfg.get("muzzle", Vector3(0.0, 0.06, 0.4)) as Vector3
+	var mpos: Vector3 = cfg.get("muzzle", Vector3(0.0, 0.06, 0.4)) as Vector3
+	if not cfg.has("muzzle"):
+		var wa := AssetRegistry.get_weapon_assets()
+		if wa.has(prefab_id):
+			for mod_v in ((wa[prefab_id] as Dictionary).get("modules", []) as Array):
+				for sfx_v in ((mod_v as Dictionary).get("sfxs", []) as Array):
+					var sd := sfx_v as Dictionary
+					if "muzzle" in str(sd.get("id", "")).to_lower() or int(sd.get("type", 0)) == 1:
+						var pa: Array = sd.get("pos", [0.0, 0.06, 0.4]) as Array
+						mpos = Vector3(-float(pa[0]), float(pa[1]), float(pa[2]))
+						break
+	muzzle.position = mpos
 	wnode.add_child(muzzle)
 	return muzzle
 
@@ -360,7 +479,7 @@ static func _get_part_material(tex_key: String, tint: Variant, rig_id: String = 
 			uv_sc = Vector2(2.0, 2.0)
 			uv_off = Vector2(-1.0, -1.0)
 	var col := Color.WHITE
-	if tint is Array and (tint as Array).size() >= 3:
+	if tint is Array and (tint as Array).size() >= 3 and not ("naked_legs" in part_name.to_lower()):
 		var ta := tint as Array
 		col = Color(float(ta[0]) / 255.0, float(ta[1]) / 255.0, float(ta[2]) / 255.0, 1.0).lerp(Color.WHITE, 0.45)
 	var mat := MaterialFactory.make_character_material(tex_key, col, uv_sc, uv_off, ui_mode)

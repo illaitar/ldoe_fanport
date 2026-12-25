@@ -728,8 +728,26 @@ def main() -> None:
     manifest = json.loads(raw_manifest)
     targets = [t for t in manifest["targets"] if t["kind"] == "glb_model" and t.get("skinned", False)]
 
-    # Append authentic APK Chopper / ATV / Boat riding + Shotgun clips to survivor rig!
+    # Append authentic APK Chopper / ATV / Boat riding + Shotgun clips + Winter/Rad/CBRN armor sets to survivor rig!
     surv_target = next(t for t in targets if t["id"] == "survivor")
+    _head_b = "598e5fae198fd134ef3b86f5dc427893.bundle"
+    _torso_b = "9dfdb0bfb0d233854cc6f0bf6151a4db.bundle"
+    _legs_b = "f482935ef1d34943f5bcf1e890a09c1a.bundle"
+    _feet_b = "5e1e6a11a7d8bb659e43fb69f66af0ca.bundle"
+    surv_target["parts"].extend([
+        {"node_name": "ManWinter_Head", "mesh": "ManPolar0_Head_1", "bundle": _head_b, "texture": {"name": "polar0_man_head"}},
+        {"node_name": "ManWinter_Torso", "mesh": "ManPolar0_Torso_1", "bundle": _torso_b, "texture": {"name": "polar0_man_torso"}},
+        {"node_name": "ManWinter_Legs", "mesh": "ManPolar0_Legs_1", "bundle": _legs_b, "texture": {"name": "polar0_man_legs"}},
+        {"node_name": "ManWinter_Feet", "mesh": "ManPolar0_Feet_1", "bundle": _feet_b, "texture": {"name": "polar0_man_feet"}},
+        {"node_name": "ManRad_Head", "mesh": "ManAntiradSuit0_Head_1", "bundle": _head_b, "texture": {"name": "antiradsuit0_man_head"}},
+        {"node_name": "ManRad_Torso", "mesh": "ManAntiradSuit0_Torso_1", "bundle": _torso_b, "texture": {"name": "antiradsuit0_man_torso"}},
+        {"node_name": "ManRad_Legs", "mesh": "ManAntiradSuit0_Legs_1", "bundle": _legs_b, "texture": {"name": "antiradsuit0_man_legs"}},
+        {"node_name": "ManRad_Feet", "mesh": "ManAntiradSuit0_Feet_1", "bundle": _feet_b, "texture": {"name": "antiradsuit0_man_feet"}},
+        {"node_name": "ManCbrn_Head", "mesh": "ManAntiradSuit1_Head_1", "bundle": _head_b, "texture": {"name": "antiradsuit1_man_head"}},
+        {"node_name": "ManCbrn_Torso", "mesh": "ManAntiradSuit1_Torso_1", "bundle": _torso_b, "texture": {"name": "antiradsuit1_man_torso"}},
+        {"node_name": "ManCbrn_Legs", "mesh": "ManAntiradSuit1_Legs_1", "bundle": _legs_b, "texture": {"name": "antiradsuit1_man_legs"}},
+        {"node_name": "ManCbrn_Feet", "mesh": "ManAntiradSuit1_Feet_1", "bundle": _feet_b, "texture": {"name": "antiradsuit1_man_feet"}},
+    ])
     _veh_bundle = "b49927c39d5933b4b0a8ec471039ac33.bundle"
     surv_target["animations"].extend([
         {"name": "bike_stand", "bundle": _veh_bundle, "clip": "bike_stand", "strip_root_xz": False},

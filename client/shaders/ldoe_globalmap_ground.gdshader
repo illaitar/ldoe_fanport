@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_back, unshaded;
+render_mode cull_back, depth_draw_opaque;
 
 // Exact 1-to-1 port of Unity LDoE/GlobalMap/Ground & GroundOnTop (decompiled GLSL ES 3.00!)
 global uniform vec3 ldoe_sun_dir;
@@ -59,8 +59,9 @@ void fragment() {
 	vec3 hi = mix(c2, c4, m * 0.10);
 	vec3 lo = mix(c1, c3, m * 0.12);
 	vec3 base = mix(lo, hi, v_vcol.a);
-	vec3 lit = v_sun_lit + ldoe_fog_color;
-	ALBEDO = srgb_to_linear(clamp(base * lit, 0.0, 1.35));
+	ALBEDO = base;
+	ROUGHNESS = 1.0;
+	METALLIC = 0.0;
 	if (is_ground_on_top) {
 		float a = clamp(v_vcol.r * 1.4 - m * 0.35, 0.0, 1.0);
 		if (a < 0.04) {
@@ -73,5 +74,13 @@ void fragment() {
 			discard;
 		}
 		ALPHA = a;
+	}
+}
+
+void light() {
+	if (LIGHT_IS_DIRECTIONAL) {
+		float sh = mix(0.42, 1.0, ATTENUATION);
+		vec3 lit = v_sun_lit * sh + ldoe_fog_color;
+		SPECULAR_LIGHT += srgb_to_linear(clamp(ALBEDO * lit, 0.0, 1.35));
 	}
 }

@@ -231,12 +231,38 @@ func _run() -> void:
 		img_shot.save_png(_out_abs.path_join("10_pine_mushrooms_shotgun.png"))
 		print("SAVED 10_pine_mushrooms_shotgun.png")
 
-	# 11. Wave-2 Bunker Bravo Floor 2 (APK 3D scene + Radiation HUD)
+	# 11. Wave-2/3/4 Bunker Bravo Floor 2 (APK 3D scene + Unity 6 Emission + CBRN Armor + Tactical Backpack!)
 	zm.load_location("bunker_bravo", 2)
+	p.equipment.set_slot("head", {"item_id": "cbrn_helmet", "count": 1, "durability": 100})
+	p.equipment.set_slot("torso", {"item_id": "cbrn_jacket", "count": 1, "durability": 100})
+	p.equipment.set_slot("legs", {"item_id": "cbrn_pants", "count": 1, "durability": 100})
+	p.equipment.set_slot("feet", {"item_id": "cbrn_boots", "count": 1, "durability": 100})
+	p.equipment.set_slot("backpack", {"item_id": "tactical_backpack", "count": 1, "durability": 100})
+	p._on_equipment_changed()
 	for _i in range(6):
 		await get_tree().physics_frame
 	zm.iso_cam.snap_to_target()
 	await _snap("11_bunker_bravo_f2.png")
+
+	# 11b. Wave-4 Winter Fur Armor + Riot Zombie with Shield + Cone Telegraph on Winter Pine Forest!
+	zm.load_location("winter_pine_forest", 0)
+	p.equipment.set_slot("head", {"item_id": "winter_hat", "count": 1, "durability": 100})
+	p.equipment.set_slot("torso", {"item_id": "winter_jacket", "count": 1, "durability": 100})
+	p.equipment.set_slot("legs", {"item_id": "winter_pants", "count": 1, "durability": 100})
+	p.equipment.set_slot("feet", {"item_id": "winter_boots", "count": 1, "durability": 100})
+	p.equipment.set_slot("backpack", {"item_id": "military_backpack", "count": 1, "durability": 100})
+	p._on_equipment_changed()
+	var riot_demo := EnemyController.new()
+	zm.active_zone.add_child(riot_demo)
+	riot_demo.setup("riot_zombie", "demo_riot", -1, p, zm.nav_grid, zm.vfx_pool, false)
+	riot_demo.global_position = p.global_position + Vector3(2.6, 0.0, -2.0)
+	riot_demo.rotation_degrees.y = -40.0
+	p.rotation_degrees.y = 128.0
+	zm.vfx_pool.spawn_cone_telegraph(riot_demo.global_position, (p.global_position - riot_demo.global_position).normalized(), 4.5, 24.0, 2.0, Color(0.92, 0.16, 0.12, 0.88))
+	for _i in range(6):
+		await get_tree().physics_frame
+	zm.iso_cam.snap_to_target()
+	await _snap("11b_winter_armor_riot_shield.png")
 
 	# 12. Wave-2 Genesis Lab (515 APK meshes!) + Global Map 1-to-1
 	zm.load_location("genesis_lab", 0)

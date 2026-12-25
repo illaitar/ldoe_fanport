@@ -2615,5 +2615,14 @@
 		"thirst_restore": 2,
 		"icon_sprite": "food_mushroom_normal",
 		"description": "Свежий лесной гриб. Можно съесть сырым или использовать в готовке."
+	},
+	"puppy_box": {
+		"id": "puppy_box",
+		"name": "Ящик со щенком",
+		"description": "Найденный щенок. Откройте в Вольере для собак на домашней базе.",
+		"category": "resource",
+		"max_stack": 5,
+		"durability": 0,
+		"icon_sprite": "dog_box"
 	}
 }

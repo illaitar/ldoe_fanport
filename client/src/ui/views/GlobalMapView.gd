@@ -343,7 +343,7 @@ func _build_travel_bar() -> void:
 		_boost_btn.add_theme_font_override("font", UiSpriteHelper.font_bold())
 	_boost_btn.pressed.connect(func() -> void:
 		if WorldState.boost_active_travel():
-			AudioHub.play_sfx("sounds_other_ui_click", -4.0)
+			AudioHub.play_sfx("audio_sounds_terminal_click", -4.0)
 			_update_hud_labels()
 	)
 	hb.add_child(_boost_btn)
@@ -778,10 +778,23 @@ func _start_travel(run_mode: bool, ride_mode: bool = false) -> void:
 			EventBus.toast_requested.emit(str(vgate.get("reason", "Требуется специальный транспорт!")))
 			return
 	var dist := map_world.get_distance_between(WorldState.last_playable_location_id, _selected_loc)
-	var ok := WorldState.start_travel(_selected_loc, run_mode, dist, ride_mode)
+	var is_veh_zone := _selected_loc in ["swamp_marsh", "ash_grove", "sand_quarry", "dead_island"]
+	var ok := false
+	if is_veh_zone and WorldState.endgame_vehicles != null:
+		# Consume ONLY ATV/Boat fuel (do not double-bill Chopper fuel or Player energy)
+		if WorldState.endgame_vehicles.consume_travel_fuel(_selected_loc):
+			var st := WorldState.calc_travel_stats(dist)
+			WorldState.travel_from = WorldState.last_playable_location_id
+			WorldState.travel_to = _selected_loc
+			WorldState.travel_mode = "ride"
+			WorldState.travel_total = float(st["ride_sec"])
+			WorldState.travel_remaining = WorldState.travel_total
+			WorldState.travel_active = true
+			EventBus.world_state_changed.emit()
+			ok = true
+	else:
+		ok = WorldState.start_travel(_selected_loc, run_mode, dist, ride_mode)
 	if ok:
-		if WorldState.endgame_vehicles != null and _selected_loc in ["swamp_marsh", "ash_grove", "sand_quarry", "dead_island"]:
-			WorldState.endgame_vehicles.consume_travel_fuel(_selected_loc)
 		close_location_dialog()
 		_update_hud_labels()
 
@@ -804,15 +817,18 @@ func _rebuild_pins() -> void:
 		var lid_s := str(lid)
 		if lid_s in ["sewers", "genesis_lab"]:
 			continue
-		if lid_s == "raid_base" and (WorldState.raid_sys == null or not WorldState.raid_sys.raid_unlocked):
+		if lid_s == "raid_base" and (WorldState.raid_sys == null or not WorldState.raid_sys.raid_base_unlocked):
 			continue
 		var ld := ConfigDB.get_location(lid_s)
 		if bool(ld.get("requires_floppy", false)) and not WorldState.floppy_unlocked:
 			continue
+		if bool(ld.get("is_dynamic_event", false)):
+			if WorldState.event_director == null or not WorldState.event_director.is_event_active(lid_s):
+				continue
 
 		var danger := int(ld.get("danger", 0))
 		var is_hex := lid_s in ["home_base", "settlement", "raid_base"]
-		var is_event := lid_s in ["airdrop", "trader"]
+		var is_event := lid_s in ["airdrop", "trader", "rest_stop", "destroyed_convoy"]
 		var tint := Color.WHITE
 		var spr_nm := "Map_Point"
 		if lid_s == "home_base":

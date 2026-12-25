@@ -75,6 +75,7 @@ func redeem_tier(tier_id: String, inv: InventoryComp) -> bool:
 		return false
 	inv.remove_item(cid, cost)
 	WorldState.bunker_opened_conveyors[tier_id] = true
+	WorldState.notify_progression_event("open_coupon_crate", tier_id, 1)
 	EventBus.floating_delta_requested.emit("-%d %s" % [cost, str(ConfigDB.get_item(cid).get("name", "талонов"))], false)
 	_spawn_crate(tier_id, false)
 	EventBus.bunker_state_changed.emit()

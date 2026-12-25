@@ -124,8 +124,6 @@ static func build_from_spec(spec: Dictionary) -> Material:
 		if main_tex != null: sm.set_shader_parameter("main_tex", main_tex)
 		if al["tex"] != null: sm.set_shader_parameter("alpha_tex", al["tex"])
 		sm.set_shader_parameter("has_alpha", al["tex"] != null)
-		sm.set_shader_parameter("uv_scale", Vector2(main_st.x, main_st.y))
-		sm.set_shader_parameter("uv_offset", Vector2(main_st.z, main_st.w))
 		return sm
 
 	# 3b. GlobalMap ObjectOutline (Unity fog-of-war sketch overlay — invisible when fog is cleared!)
@@ -148,8 +146,8 @@ static func build_from_spec(spec: Dictionary) -> Material:
 		sm.set_shader_parameter("flip_v", flip_v_f)
 		return sm
 
-	# 5. GlobalMap SandDecal / DecalUV / TerrainDecal / Road
-	if sh_name in ["LDoE/GlobalMap/SandDecal", "LDoE/GlobalMap/DecalUV", "LDoE/TerrainDecal", "LDoE/Road"]:
+	# 5. GlobalMap SandDecal / DecalUV (unshaded) vs outdoor TerrainDecal / Road (lit!)
+	if sh_name in ["LDoE/GlobalMap/SandDecal", "LDoE/GlobalMap/DecalUV"]:
 		var sm := ShaderMaterial.new()
 		sm.shader = _sh("ldoe_globalmap_decal")
 		var mk := _tex_and_st(texs, "_Mask")
@@ -160,7 +158,22 @@ static func build_from_spec(spec: Dictionary) -> Material:
 		sm.set_shader_parameter("has_mask", mk["tex"] != null)
 		sm.set_shader_parameter("has_tex2", t2["tex"] != null)
 		sm.set_shader_parameter("use_world_xz", sh_name == "LDoE/GlobalMap/SandDecal")
-		sm.set_shader_parameter("is_global_map", sh_name.begins_with("LDoE/GlobalMap/"))
+		sm.set_shader_parameter("is_global_map", true)
+		sm.set_shader_parameter("main_st", main_st)
+		sm.set_shader_parameter("mask_st", mk["st"])
+		sm.set_shader_parameter("tint_color", tint)
+		return sm
+
+	if sh_name in ["LDoE/TerrainDecal", "LDoE/Road"]:
+		var sm := ShaderMaterial.new()
+		sm.shader = _sh("ldoe_terrain_decal")
+		var mk := _tex_and_st(texs, "_Mask")
+		var t2 := _tex_and_st(texs, "_Tex2")
+		if main_tex != null: sm.set_shader_parameter("main_tex", main_tex)
+		if mk["tex"] != null: sm.set_shader_parameter("mask_tex", mk["tex"])
+		if t2["tex"] != null: sm.set_shader_parameter("tex2", t2["tex"])
+		sm.set_shader_parameter("has_mask", mk["tex"] != null)
+		sm.set_shader_parameter("has_tex2", t2["tex"] != null)
 		sm.set_shader_parameter("main_st", main_st)
 		sm.set_shader_parameter("mask_st", mk["st"])
 		sm.set_shader_parameter("tint_color", tint)
@@ -199,7 +212,17 @@ static func build_from_spec(spec: Dictionary) -> Material:
 		sm.set_shader_parameter("flip_v", flip_v_f)
 		return sm
 
-	# 8. Character (Survivor, Zombies, NPCs)
+	# 8. Character / CharacterUI (Survivor, Zombies, NPCs, Inventory 3D preview)
+	if sh_name == "LDoE/CharacterUI":
+		var sm := ShaderMaterial.new()
+		sm.shader = _sh("ldoe_character_ui")
+		if main_tex != null: sm.set_shader_parameter("main_tex", main_tex)
+		sm.set_shader_parameter("tint_color", tint)
+		sm.set_shader_parameter("uv_scale", Vector2(main_st.x, main_st.y))
+		sm.set_shader_parameter("uv_offset", Vector2(main_st.z, main_st.w))
+		sm.set_shader_parameter("flip_v", flip_v_f)
+		return sm
+
 	if sh_name == "LDoE/Character":
 		var sm := ShaderMaterial.new()
 		sm.shader = _sh("ldoe_character")
@@ -325,7 +348,8 @@ static func build_from_spec(spec: Dictionary) -> Material:
 
 	var is_wall_occluder := "wallstransparent" in nm
 	var has_sep_alpha := texs.has("_AlphaR") or texs.has("_AlphaTex")
-	if not has_sep_alpha and (sh_name in ["LDoE/Glass", "LDoE/FogEffect", "LDoE/GlobalMap/WastelandClouds"] or (not is_wall_occluder and (("glass" in nm) or ("transparent" in nm) or rq >= 3000 or kw.has("_ALPHABLEND_ON")))):
+	var kw_alpha_blend := kw.has("_ALPHABLEND_ON") or (kw.has("ALPHA") and kw.has("USE_ALPHA_FROM_MAINTEX") and rq >= 2900)
+	if not has_sep_alpha and (sh_name in ["LDoE/Glass", "LDoE/FogEffect", "LDoE/GlobalMap/WastelandClouds"] or (not is_wall_occluder and (("glass" in nm) or ("transparent" in nm) or rq >= 3000 or kw_alpha_blend))):
 		var mat := StandardMaterial3D.new()
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -354,26 +378,37 @@ static func build_from_spec(spec: Dictionary) -> Material:
 	if ar["tex"] != null:
 		sm.set_shader_parameter("alpha_r_tex", ar["tex"])
 		sm.set_shader_parameter("has_alpha_r", true)
-	var is_cutout := (not is_wall_occluder) and (has_sep_alpha or ("fence" in nm) or ("stencil" in nm) or ("cutout" in nm) or ("leaf" in nm) or kw.has("_ALPHATEST_ON") or (rq >= 2450 and rq < 3000))
+	var is_cutout := (not is_wall_occluder) and (has_sep_alpha or ("fence" in nm) or ("stencil" in nm) or ("cutout" in nm) or ("leaf" in nm) or kw.has("CLIP") or kw.has("_ALPHATEST_ON") or (rq >= 2450 and rq < 3000))
 	sm.set_shader_parameter("alpha_cutout", is_cutout)
 	sm.set_shader_parameter("alpha_cutoff", float(flts.get("_Cutoff", 0.5)))
 	sm.set_shader_parameter("tint_color", Color(tint.r, tint.g, tint.b, 1.0 if not is_cutout else tint.a))
 	sm.set_shader_parameter("uv_scale", Vector2(main_st.x, main_st.y))
 	sm.set_shader_parameter("uv_offset", Vector2(main_st.z, main_st.w))
 	sm.set_shader_parameter("flip_v", flip_v_f)
+	if kw.has("VERTEXCOLOR_BAKEDLIGHT") or kw.has("BAKEDPOINTLIGHT"):
+		sm.set_shader_parameter("use_vertex_color", 1.0)
+		sm.set_shader_parameter("vertex_color_intensity", clampf(float(flts.get("_VertexColorIntensity", 1.0)) * 0.30, 0.08, 0.45))
 	var em_col := _col(cols, "_EmissionColor", _col(cols, "_EmisColor", Color(0.0, 0.0, 0.0, 0.0)))
-	var has_em_kw := kw.has("_EMISSION") or kw.has("EMISSION_ON") or kw.has("_EMISSION_ON")
+	var has_em_kw := kw.has("EMISSION") or kw.has("EMISSION_UV2") or kw.has("_EMISSION") or kw.has("EMISSION_ON") or kw.has("_EMISSION_ON") or kw.has("VERTEXCOLOR_NEON")
 	var em_tex := _tex_and_st(texs, "_EmitTex")
+	if em_tex["tex"] == null:
+		em_tex = _tex_and_st(texs, "_EmissionTex")
 	if has_em_kw:
 		var em_val := float(flts.get("_EmitValue", 0.0))
-		if em_val <= 0.001 and (em_col.r + em_col.g + em_col.b) > 0.01:
-			em_val = 1.0
+		if em_val <= 0.001 and (em_col.r + em_col.g + em_col.b) > 0.02 and not kw.has("EMISSION_UV2"):
+			em_val = 0.65
 		if em_val > 0.001:
-			if em_tex["tex"] != null:
+			var has_et := em_tex["tex"] != null
+			if has_et:
 				sm.set_shader_parameter("emit_tex", em_tex["tex"])
 				sm.set_shader_parameter("has_emit_tex", true)
-			sm.set_shader_parameter("emission_color", Vector3(em_col.r, em_col.g, em_col.b))
-			sm.set_shader_parameter("emit_value", em_val)
+			var use_uv2 := kw.has("EMISSION_UV2") and float(flts.get("_UVChannelEmission", 1.0)) >= 0.5
+			sm.set_shader_parameter("use_emit_uv2", use_uv2)
+			var ec_vec := Vector3(em_col.r, em_col.g, em_col.b)
+			if has_et and (ec_vec.x + ec_vec.y + ec_vec.z) <= 0.02:
+				ec_vec = Vector3(1.0, 1.0, 1.0)
+			sm.set_shader_parameter("emission_color", ec_vec)
+			sm.set_shader_parameter("emit_value", clampf(em_val, 0.0, 1.35))
 	return sm
 
 

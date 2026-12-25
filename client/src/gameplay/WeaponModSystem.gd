@@ -470,6 +470,7 @@ func assemble_mod(mod_id: String, inv: InventoryComp) -> bool:
 		var ing := ing_v as Dictionary
 		inv.remove_item(str(ing["item_id"]), int(ing["count"]))
 	assembled_mods[mod_id] = true
+	WorldState.notify_progression_event("unlock_weapon_mod", mod_id, 1)
 	AudioHub.play_sfx("sounds_character_craft_success", -2.0)
 	EventBus.toast_requested.emit("Модификация «%s» собрана!" % get_mod_display_name(mod_id))
 	return true

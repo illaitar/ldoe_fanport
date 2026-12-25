@@ -453,6 +453,21 @@ func _refresh_dog_kennel() -> void:
 				EventBus.toast_requested.emit(str(fres.get("reason", "")))
 			_refresh_dog_kennel()
 		, cnt > 0))
+	var box_cnt := _active_inv.count_item("puppy_box") if _active_inv != null else 0
+	if box_cnt > 0:
+		_dog_feed_btns_row.add_child(_make_btn("Щенок (%d)" % box_cnt, Vector2(106, 34), true, func() -> void:
+			if _active_inv == null or _active_inv.count_item("puppy_box") <= 0:
+				return
+			_active_inv.remove_item("puppy_box", 1)
+			var breeds := ["shepherd", "shepherd", "husky", "corgi"]
+			var br: String = breeds[randi() % breeds.size()]
+			var g := "male" if (randi() % 2) == 0 else "female"
+			var pup := _kennel.adopt_puppy(br, g, 1)
+			if not pup.is_empty():
+				AudioHub.play_sfx("sounds_puppy_voice1", -3.0)
+				EventBus.toast_requested.emit("Выпущен щенок: %s (%s)!" % [str(pup.get("name", "Щенок")), "Самец" if g == "male" else "Самка"])
+			_refresh_dog_kennel()
+		, true))
 
 	# Compact Active Kennel Bonuses summary line
 	var b := _kennel.get_active_trait_bonuses()

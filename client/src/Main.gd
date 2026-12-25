@@ -101,9 +101,9 @@ func _ready() -> void:
 		zone_mgr.load_location("raid_base", 0)
 	)
 	if WorldState.raid_sys != null:
-		WorldState.raid_sys.noise_changed.connect(func(n_val: int, _delta: int, _src: String) -> void:
+		WorldState.raid_sys.noise_changed.connect(func(n_val: int, max_n: int) -> void:
 			if prog_views != null:
-				prog_views.update_noise_hud(n_val, 100)
+				prog_views.update_noise_hud(n_val, max_n)
 		)
 
 	# 1-to-1 APK GeneralPushNotification / NotifyHud toast container (wide Gradient_TwoWays fade bar, zero teal box!)
@@ -189,6 +189,7 @@ func _connect_signals() -> void:
 			zone_mgr.current_bunker.elevators.play_surface_open_animation()
 		else:
 			WorldState.bunker_unlocked = true
+		WorldState.notify_progression_event("bunker_unlock", "bunker_alfa", 1)
 		save_game()
 	)
 	term_view.code_rejected.connect(func() -> void:
@@ -220,11 +221,14 @@ func _connect_signals() -> void:
 		zone_mgr.load_location(lid, 0)
 	)
 	util_views.respawn_requested.connect(func() -> void:
-		zone_mgr.player.health.reset(100)
+		var bonus_hp := WorldState.perks.get_bonus_max_hp() if WorldState.perks != null else 0
+		zone_mgr.player.health.reset(100 + bonus_hp)
 		zone_mgr.player.status.hunger = 100.0
 		zone_mgr.player.status.thirst = 100.0
 		zone_mgr.player.status.cold = 0.0
 		zone_mgr.player.status.wash_clean()
+		if WorldState.perks != null:
+			WorldState.perks.clear_effects()
 		zone_mgr.player.state = PlayerController.State.IDLE
 		zone_mgr.load_location("home_base", 0)
 	)
@@ -495,6 +499,8 @@ func _load_or_init_save() -> void:
 		zone_mgr.player.inventory.deserialize(data["inventory"] as Array)
 	if data.has("status"):
 		zone_mgr.player.status.deserialize(data["status"] as Dictionary)
+	var perk_max_hp := 100 + (WorldState.perks.get_bonus_max_hp() if WorldState.perks != null else 0)
+	zone_mgr.player.health.max_hp = perk_max_hp
 	if data.has("hp"):
 		zone_mgr.player.health.hp = clampi(int(data["hp"]), 1, zone_mgr.player.health.max_hp)
 

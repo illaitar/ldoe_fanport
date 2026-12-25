@@ -4,16 +4,17 @@ from __future__ import annotations
 import struct
 from typing import Any
 
-# Godot 4.8 Image.Format constants (verified directly via ClassDB on Godot 4.8 stable)
+# LTX1 wire-format IDs matching packs/textures.ldoepak and AssetRegistry.gd:114-119 remap
+# (Legacy Godot 4.3 enum IDs preserved on disk so AssetRegistry decodes both old and newly packed LTX1 identically.)
 GODOT_FORMAT_L8 = 0
 GODOT_FORMAT_R8 = 0  # FORMAT_L8 / R8 compatible 1-byte channel
 GODOT_FORMAT_RGB8 = 4
 GODOT_FORMAT_RGBA8 = 5
-GODOT_FORMAT_ETC2_RGB8 = 30
-GODOT_FORMAT_ETC2_RGBA8 = 31
-GODOT_FORMAT_ETC2_RGB8A1 = 32
-GODOT_FORMAT_ASTC_4x4 = 35
-GODOT_FORMAT_ASTC_8x8 = 37
+GODOT_FORMAT_ETC2_RGB8 = 35
+GODOT_FORMAT_ETC2_RGBA8 = 36
+GODOT_FORMAT_ETC2_RGB8A1 = 37
+GODOT_FORMAT_ASTC_4x4 = 39
+GODOT_FORMAT_ASTC_8x8 = 41
 GODOT_FORMAT_ASTC_6x6 = 47
 
 # Unity TextureFormat int -> (godot_fmt, block_w, block_h, block_bytes)

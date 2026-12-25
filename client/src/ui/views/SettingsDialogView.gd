@@ -342,6 +342,6 @@ func _refresh_visuals() -> void:
 
 
 static func apply_runtime_settings() -> void:
-	AudioServer.set_bus_mute(0, not WorldState.sound_enabled)
+	AudioHub.apply_audio_settings(WorldState.sound_enabled, WorldState.music_enabled)
 	Engine.max_fps = 0 if WorldState.target_fps > 60 else 60
 	EventBus.settings_changed.emit()

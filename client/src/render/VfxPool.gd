@@ -5,6 +5,7 @@ extends Node3D
 
 var _muzzle_mat: ShaderMaterial = null
 var _smoke_shader: Shader = null
+var _telegraph_shader: Shader = null
 var _smoke_tex: Texture2D = null
 var _smoke_alpha_tex: Texture2D = null
 var _tracer_mat: StandardMaterial3D = null
@@ -18,8 +19,17 @@ func _ready() -> void:
 	_init_materials()
 
 
+func clear_all() -> void:
+	for e in _active:
+		var node: Variant = e.get("node", null)
+		if node is Node and is_instance_valid(node):
+			(node as Node).queue_free()
+	_active.clear()
+
+
 func _init_materials() -> void:
 	_smoke_shader = load("res://shaders/ldoe_vfx_particle.gdshader") as Shader
+	_telegraph_shader = load("res://shaders/ldoe_telegraph.gdshader") as Shader
 
 	# Warm fiery orange-gold muzzle flash (clean radial burst, zero green texture artifact!)
 	_muzzle_mat = ShaderMaterial.new()
@@ -48,6 +58,21 @@ func _init_materials() -> void:
 	_debris_mat = StandardMaterial3D.new()
 	_debris_mat.roughness = 0.9
 	_debris_mat.albedo_color = Color(0.64, 0.52, 0.36, 1.0)
+
+
+func _make_smoke_material(tint: Color) -> ShaderMaterial:
+	var smat := ShaderMaterial.new()
+	smat.shader = _smoke_shader
+	if _smoke_tex != null and _smoke_alpha_tex != null:
+		smat.set_shader_parameter("procedural_puff", false)
+		smat.set_shader_parameter("main_tex", _smoke_tex)
+		smat.set_shader_parameter("alpha_tex", _smoke_alpha_tex)
+		smat.set_shader_parameter("has_alpha_tex", true)
+	else:
+		smat.set_shader_parameter("procedural_puff", true)
+	smat.set_shader_parameter("tint_color", tint)
+	smat.set_shader_parameter("fade", 1.0)
+	return smat
 
 
 func spawn_gunshot(muzzle_pos: Vector3, hit_pos: Vector3, hit_flesh: bool = true) -> void:
@@ -90,18 +115,14 @@ func spawn_gunshot(muzzle_pos: Vector3, hit_pos: Vector3, hit_flesh: bool = true
 		"start": muzzle_pos + dir * 0.2, "end": hit_pos,
 	})
 
-	# 4. Soft billowing smoke puffs rising from barrel (APK Smoke + Smoke_Alpha, smooth alpha fade, ZERO black box!)
+	# 4. Soft billowing smoke puffs rising from barrel (real APK Smoke + Smoke_Alpha textures)
 	for si in range(2):
 		var sm := MeshInstance3D.new()
 		var sq := QuadMesh.new()
 		var base_sz := 0.28 + float(si) * 0.08
 		sq.size = Vector2(base_sz, base_sz)
 		sm.mesh = sq
-		var smat := ShaderMaterial.new()
-		smat.shader = _smoke_shader
-		smat.set_shader_parameter("procedural_puff", true)
-		smat.set_shader_parameter("tint_color", Color(0.88, 0.86, 0.82, 0.52))
-		smat.set_shader_parameter("fade", 1.0)
+		var smat := _make_smoke_material(Color(0.88, 0.86, 0.82, 0.56))
 		sm.material_override = smat
 		sm.position = muzzle_pos + dir * (0.14 + float(si) * 0.10) + Vector3(randf_range(-0.04, 0.04), randf_range(-0.02, 0.04), randf_range(-0.04, 0.04))
 		add_child(sm)
@@ -173,22 +194,22 @@ func spawn_shotgun_blast(muzzle_pos: Vector3, dir: Vector3, range_m: float, hit_
 		})
 
 	# Heavier billowing white-grey powder smoke
-	for si in range(3):
+	for si in range(4):
 		var sm := MeshInstance3D.new()
 		var sq := QuadMesh.new()
-		var base_sz := 0.38 + float(si) * 0.12
+		var base_sz := 0.52 + float(si) * 0.16
 		sq.size = Vector2(base_sz, base_sz)
 		sm.mesh = sq
 		var smat := ShaderMaterial.new()
 		smat.shader = _smoke_shader
 		smat.set_shader_parameter("procedural_puff", true)
-		smat.set_shader_parameter("tint_color", Color(0.90, 0.88, 0.84, 0.56))
+		smat.set_shader_parameter("tint_color", Color(0.92, 0.90, 0.86, 0.72))
 		smat.set_shader_parameter("fade", 1.0)
 		sm.material_override = smat
-		sm.position = muzzle_pos + fwd * (0.18 + float(si) * 0.14)
+		sm.position = muzzle_pos + fwd * (0.28 + float(si) * 0.22) + Vector3(0.0, 0.05 * float(si), 0.0)
 		add_child(sm)
 		_active.append({
-			"node": sm, "mat": smat, "t": 0.0, "dur": 0.44 + float(si) * 0.12, "kind": "smoke",
+			"node": sm, "mat": smat, "t": 0.0, "dur": 0.52 + float(si) * 0.12, "kind": "smoke",
 			"vel": Vector3(randf_range(-0.4, 0.4), 0.72 + float(si) * 0.2, randf_range(-0.4, 0.4)) + fwd * (0.9 - float(si) * 0.2),
 		})
 
@@ -197,19 +218,68 @@ func spawn_shotgun_blast(muzzle_pos: Vector3, dir: Vector3, range_m: float, hit_
 
 
 func spawn_blood(pos: Vector3) -> void:
-	for _i in range(5):
+	# Textured/billboarded crimson mist puffs + ground splatter decal (zero solid red balls!)
+	for i in range(4):
 		var m := MeshInstance3D.new()
-		var sm := SphereMesh.new()
-		sm.radius = randf_range(0.04, 0.08)
-		sm.height = sm.radius * 2.0
-		m.mesh = sm
-		m.material_override = _blood_mat
-		m.position = pos + Vector3(randf_range(-0.15, 0.15), randf_range(0.4, 1.1), randf_range(-0.15, 0.15))
+		var qm := QuadMesh.new()
+		var sz := randf_range(0.16, 0.28)
+		qm.size = Vector2(sz, sz)
+		m.mesh = qm
+		var bmat := _make_smoke_material(Color(0.62, 0.05, 0.04, 0.82))
+		m.material_override = bmat
+		m.position = pos + Vector3(randf_range(-0.18, 0.18), randf_range(0.45, 1.05), randf_range(-0.18, 0.18))
 		add_child(m)
 		_active.append({
-			"node": m, "t": 0.0, "dur": 0.35, "kind": "particle",
-			"vel": Vector3(randf_range(-2.2, 2.2), randf_range(1.0, 2.6), randf_range(-2.2, 2.2)),
+			"node": m, "mat": bmat, "t": 0.0, "dur": 0.28 + float(i) * 0.04, "kind": "smoke",
+			"vel": Vector3(randf_range(-1.6, 1.6), randf_range(0.4, 1.2), randf_range(-1.6, 1.6)),
 		})
+	var puddle := MeshInstance3D.new()
+	var pq := QuadMesh.new()
+	var psz := randf_range(0.42, 0.72)
+	pq.size = Vector2(psz, psz)
+	puddle.mesh = pq
+	puddle.rotation_degrees = Vector3(-90.0, randf_range(0.0, 360.0), 0.0)
+	puddle.position = Vector3(pos.x + randf_range(-0.18, 0.18), 0.035, pos.z + randf_range(-0.18, 0.18))
+	var pmat := StandardMaterial3D.new()
+	pmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	pmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	pmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	pmat.albedo_color = Color(0.42, 0.04, 0.04, 0.58)
+	if _smoke_alpha_tex != null:
+		pmat.albedo_texture = _smoke_alpha_tex
+	puddle.material_override = pmat
+	add_child(puddle)
+	_active.append({"node": puddle, "std_mat": pmat, "t": 0.0, "dur": 4.5, "kind": "decal"})
+
+
+func spawn_explosion(pos: Vector3, radius: float = 3.0) -> void:
+	var fl := OmniLight3D.new()
+	fl.light_color = Color(1.0, 0.58, 0.18)
+	fl.light_energy = 6.5
+	fl.omni_range = maxf(6.0, radius * 2.4)
+	fl.position = Vector3(pos.x, 1.2, pos.z)
+	add_child(fl)
+	_active.append({"node": fl, "t": 0.0, "dur": 0.18, "kind": "light"})
+
+	spawn_aoe_ring(pos, radius, 0.35, Color(1.0, 0.42, 0.10, 0.55))
+
+	for i in range(6):
+		var sm := MeshInstance3D.new()
+		var sq := QuadMesh.new()
+		var base_sz := randf_range(0.65, 1.15)
+		sq.size = Vector2(base_sz, base_sz)
+		sm.mesh = sq
+		var is_fire := i < 3
+		var smat := _make_smoke_material(Color(1.0, 0.56, 0.16, 0.88) if is_fire else Color(0.24, 0.22, 0.20, 0.72))
+		sm.material_override = smat
+		sm.position = Vector3(pos.x + randf_range(-0.5, 0.5), 0.35 + float(i) * 0.12, pos.z + randf_range(-0.5, 0.5))
+		add_child(sm)
+		_active.append({
+			"node": sm, "mat": smat, "t": 0.0, "dur": (0.32 if is_fire else 0.72) + randf_range(0.0, 0.15), "kind": "smoke",
+			"vel": Vector3(randf_range(-1.4, 1.4), randf_range(1.4, 2.8), randf_range(-1.4, 1.4)),
+		})
+	spawn_debris(pos, Color(0.88, 0.48, 0.18))
 
 
 func spawn_debris(pos: Vector3, col: Color = Color(0.65, 0.52, 0.34)) -> void:
@@ -230,21 +300,73 @@ func spawn_debris(pos: Vector3, col: Color = Color(0.65, 0.52, 0.34)) -> void:
 		})
 
 
-func spawn_aoe_ring(pos: Vector3, radius: float, duration: float, col: Color = Color(0.88, 0.16, 0.12, 0.42)) -> void:
+func _make_telegraph_mat(shape_mode: int, col: Color) -> ShaderMaterial:
+	var smat := ShaderMaterial.new()
+	smat.shader = _telegraph_shader
+	smat.set_shader_parameter("shape_mode", shape_mode)
+	smat.set_shader_parameter("base_color", Color(col.r, col.g, col.b, maxf(0.75, col.a)))
+	smat.set_shader_parameter("border_color", Color(minf(1.0, col.r + 0.18), minf(1.0, col.g + 0.18), minf(1.0, col.b + 0.12), 0.96))
+	smat.set_shader_parameter("fill_frac", 0.0)
+	return smat
+
+
+func spawn_aoe_ring(pos: Vector3, radius: float, duration: float, col: Color = Color(0.90, 0.16, 0.12, 0.85)) -> void:
 	var m := MeshInstance3D.new()
-	var cm := CylinderMesh.new()
-	cm.top_radius = radius
-	cm.bottom_radius = radius
-	cm.height = 0.04
-	m.mesh = cm
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = col
+	var qm := QuadMesh.new()
+	qm.size = Vector2(radius * 2.0, radius * 2.0)
+	m.mesh = qm
+	m.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+	var mat := _make_telegraph_mat(0, col)
 	m.material_override = mat
 	m.position = Vector3(pos.x, 0.05, pos.z)
 	add_child(m)
-	_active.append({"node": m, "t": 0.0, "dur": duration, "kind": "aoe"})
+	_active.append({"node": m, "mat": mat, "t": 0.0, "dur": duration, "kind": "aoe"})
+
+
+func spawn_cone_telegraph(origin: Vector3, dir: Vector3, range_m: float, half_angle_deg: float, duration: float, col: Color = Color(0.92, 0.18, 0.12, 0.85)) -> void:
+	var fwd := Vector3(dir.x, 0.0, dir.z)
+	fwd = fwd.normalized() if fwd.length_squared() > 0.001 else Vector3.FORWARD
+	var segs := 24
+	var half_rad := deg_to_rad(clampf(half_angle_deg, 5.0, 85.0))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(segs):
+		var u0 := float(i) / float(segs)
+		var u1 := float(i + 1) / float(segs)
+		var a0 := lerpf(-half_rad, half_rad, u0)
+		var a1 := lerpf(-half_rad, half_rad, u1)
+		var p0 := Vector3(sin(a0) * range_m, 0.0, cos(a0) * range_m)
+		var p1 := Vector3(sin(a1) * range_m, 0.0, cos(a1) * range_m)
+		st.set_uv(Vector2((u0 + u1) * 0.5, 0.0))
+		st.add_vertex(Vector3.ZERO)
+		st.set_uv(Vector2(u1, 1.0))
+		st.add_vertex(p1)
+		st.set_uv(Vector2(u0, 1.0))
+		st.add_vertex(p0)
+	var mesh := st.commit()
+	var m := MeshInstance3D.new()
+	m.mesh = mesh
+	var mat := _make_telegraph_mat(1, col)
+	m.material_override = mat
+	m.position = Vector3(origin.x, 0.06, origin.z) + fwd * 0.38
+	m.rotation.y = atan2(fwd.x, fwd.z)
+	add_child(m)
+	_active.append({"node": m, "mat": mat, "t": 0.0, "dur": duration, "kind": "aoe"})
+
+
+func spawn_line_telegraph(origin: Vector3, dir: Vector3, length_m: float, width_m: float, duration: float, col: Color = Color(0.94, 0.16, 0.12, 0.88)) -> void:
+	var fwd := Vector3(dir.x, 0.0, dir.z)
+	fwd = fwd.normalized() if fwd.length_squared() > 0.001 else Vector3.FORWARD
+	var m := MeshInstance3D.new()
+	var qm := QuadMesh.new()
+	qm.size = Vector2(width_m, length_m)
+	m.mesh = qm
+	var mat := _make_telegraph_mat(2, col)
+	m.material_override = mat
+	m.position = Vector3(origin.x, 0.06, origin.z) + fwd * (0.35 + length_m * 0.5)
+	m.rotation = Vector3(-PI * 0.5, atan2(fwd.x, fwd.z), 0.0)
+	add_child(m)
+	_active.append({"node": m, "mat": mat, "t": 0.0, "dur": duration, "kind": "aoe"})
 
 
 func _process(delta: float) -> void:
@@ -291,6 +413,13 @@ func _process(delta: float) -> void:
 			var sc2 := maxf(0.1, 1.0 - frac)
 			node.scale = Vector3(sc2, sc2, sc2)
 		elif kind == "aoe":
-			var pulse := 0.92 + 0.08 * sin(t * 14.0)
-			node.scale = Vector3(pulse, 1.0, pulse)
+			var tmat: Variant = e.get("mat", null)
+			if tmat is ShaderMaterial:
+				(tmat as ShaderMaterial).set_shader_parameter("fill_frac", clampf(frac, 0.0, 1.0))
+		elif kind == "decal":
+			var dmat: Variant = e.get("std_mat", null)
+			if dmat is StandardMaterial3D:
+				var c := (dmat as StandardMaterial3D).albedo_color
+				c.a = 0.58 * clampf(1.0 - maxf(0.0, (frac - 0.65) / 0.35), 0.0, 1.0)
+				(dmat as StandardMaterial3D).albedo_color = c
 		i -= 1

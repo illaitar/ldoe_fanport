@@ -720,7 +720,7 @@ const NEW_LOCATIONS_SNIPPET := {
 		"id": "oak_woods",
 		"name": "Дубовая роща",
 		"kind": "resource",
-		"biome": "pine",
+		"biome": "oak",
 		"danger": 3,
 		"preview_sprite": "Image_Oaks_Forest",
 		"requires_watchtower": "north",
@@ -825,6 +825,9 @@ static func reset_state() -> void:
 		"fog_cleared_regions": {},
 		"unlocked_locations": {},
 	}
+	if WorldState != null:
+		for zid in ENDGAME_ZONE_IDS:
+			WorldState.clear_zone_persistence(zid)
 
 
 static func serialize_state() -> Dictionary:
@@ -837,6 +840,9 @@ static func deserialize_state(d: Dictionary) -> void:
 		if d.has(k):
 			var v: Variant = d[k]
 			state[k] = v.duplicate(true) if (v is Dictionary or v is Array) else v
+	if bool(state.get("motorboat_built", false)) and WorldState != null and WorldState.endgame_vehicles != null:
+		WorldState.endgame_vehicles.boat_built = true
+		WorldState.endgame_vehicles.boat_fuel = maxf(WorldState.endgame_vehicles.boat_fuel, 60.0)
 
 
 static func register_endgame_configs() -> void:
@@ -944,7 +950,7 @@ func build(loc_id: String, player: PlayerController, vfx: VfxPool, p_nav: NavGri
 		add_child(ground)
 		call_deferred("_apply_border_shader")
 
-	for c_v in (_spec.get("colliders", []) as Array):
+	for c_v in (assembled.get("valid_colliders", _spec.get("colliders", [])) as Array):
 		if not (c_v is Dictionary):
 			continue
 		var cd := c_v as Dictionary
@@ -1057,6 +1063,7 @@ func _assemble_from_spec(spec: Dictionary) -> Dictionary:
 	col_body.collision_layer = 1
 	col_body.collision_mask = 1
 	add_child(col_body)
+	var valid_colliders: Array[Dictionary] = []
 	for c_v in (spec.get("colliders", []) as Array):
 		if not (c_v is Dictionary):
 			continue
@@ -1075,6 +1082,7 @@ func _assemble_from_spec(spec: Dictionary) -> Dictionary:
 					break
 			if not backed:
 				continue
+		valid_colliders.append(cd)
 		var cs := CollisionShape3D.new()
 		var bs := BoxShape3D.new()
 		bs.size = csize
@@ -1088,13 +1096,14 @@ func _assemble_from_spec(spec: Dictionary) -> Dictionary:
 	add_child(lights_root)
 	var light_budget := 0
 	for l_v in (spec.get("lights", []) as Array):
-		if not (l_v is Dictionary) or light_budget >= 32:
+		if not (l_v is Dictionary) or light_budget >= 96:
 			continue
 		var ld := l_v as Dictionary
-		if int(ld.get("type", 2)) == 2:
+		var lt := int(ld.get("type", 2))
+		var pa: Array = ld.get("pos", [0.0, 2.5, 0.0]) as Array
+		var ca: Array = ld.get("color", [1.0, 0.95, 0.85]) as Array
+		if lt == 2:
 			var pl := OmniLight3D.new()
-			var pa: Array = ld.get("pos", [0.0, 2.5, 0.0]) as Array
-			var ca: Array = ld.get("color", [1.0, 0.95, 0.85]) as Array
 			pl.position = Vector3(float(pa[0]), float(pa[1]), float(pa[2]))
 			pl.light_color = Color(float(ca[0]), float(ca[1]), float(ca[2]))
 			pl.light_energy = clampf(float(ld.get("energy", 1.0)) * 0.85, 0.3, 2.4)
@@ -1102,12 +1111,28 @@ func _assemble_from_spec(spec: Dictionary) -> Dictionary:
 			pl.shadow_enabled = false
 			lights_root.add_child(pl)
 			light_budget += 1
+		elif lt == 0:
+			var sl := SpotLight3D.new()
+			sl.position = Vector3(float(pa[0]), float(pa[1]), float(pa[2]))
+			if ld.has("quat"):
+				var qa: Array = ld.get("quat", [0.0, 0.0, 0.0, 1.0]) as Array
+				sl.quaternion = Quaternion(float(qa[0]), float(qa[1]), float(qa[2]), float(qa[3])).normalized()
+			else:
+				sl.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+			sl.light_color = Color(float(ca[0]), float(ca[1]), float(ca[2]))
+			sl.light_energy = clampf(float(ld.get("energy", 1.0)) * 0.85, 0.3, 2.4)
+			sl.spot_range = clampf(float(ld.get("range", 10.0)), 4.0, 18.0)
+			sl.spot_angle = clampf(float(ld.get("spot_angle", 50.0)) * 0.5, 14.0, 72.0)
+			sl.shadow_enabled = false
+			lights_root.add_child(sl)
+			light_budget += 1
 
 	return {
 		"spec": spec,
 		"doors": door_nodes,
 		"rooms": room_nodes,
 		"colliders": col_body,
+		"valid_colliders": valid_colliders,
 	}
 
 
@@ -1365,6 +1390,7 @@ func _setup_npcs() -> void:
 
 
 func _setup_chests() -> void:
+	var persist_fl := 0 if WorldState.ZONE_CYCLE_SEC.has(location_id) else -1
 	for ch_v in (_spec.get("chests", []) as Array):
 		if not (ch_v is Dictionary):
 			continue
@@ -1378,14 +1404,17 @@ func _setup_chests() -> void:
 			str(cd.get("name", "Ящик")),
 			str(cd.get("prefab", "crate")),
 			tbl,
-			-1,
-			1.05
+			persist_fl,
+			1.05,
+			0.9,
+			location_id if persist_fl >= 0 else ""
 		)
 		var guar: Array = cd.get("guaranteed_items", []) as Array
-		for gi_v in guar:
-			var gid := str(gi_v)
-			if not gid.is_empty() and ConfigDB.items.has(gid) and not _chest_has_item(lc, gid):
-				lc.items.append({"item_id": gid, "count": 1, "durability": int(ConfigDB.get_item(gid).get("durability", 0))})
+		if not lc.searched:
+			for gi_v in guar:
+				var gid := str(gi_v)
+				if not gid.is_empty() and ConfigDB.items.has(gid) and not _chest_has_item(lc, gid):
+					lc.items.append({"item_id": gid, "count": 1, "durability": int(ConfigDB.get_item(gid).get("durability", 0))})
 		lc.position = cpos
 		add_child(lc)
 		_spawned_chests.append(lc)
@@ -1400,15 +1429,20 @@ func _chest_has_item(lc: LootContainer, item_id: String) -> bool:
 
 func _setup_enemies() -> void:
 	var spawns: Array = _spec.get("enemy_spawns", []) as Array
+	var persist_fl := 0 if WorldState.ZONE_CYCLE_SEC.has(location_id) else -1
 	for ei in range(spawns.size()):
 		if not (spawns[ei] is Dictionary):
 			continue
 		var ed := spawns[ei] as Dictionary
+		var euid := "%s_z_%d" % [location_id, ei]
+		if persist_fl >= 0 and WorldState.is_zone_enemy_killed(location_id, persist_fl, euid):
+			continue
 		var pa: Array = ed.get("pos", [0.0, 0.0, 0.0]) as Array
 		var epos := Vector3(float(pa[0]), 0.0, float(pa[2]))
 		var etype := _resolve_enemy_type(str(ed.get("type", "roaming_zombie")), str(ed.get("fallback", "roaming_zombie")))
 		var en := EnemyController.new()
-		en.setup(etype, "%s_z_%d" % [location_id, ei], -1, _player, nav_grid, _vfx, false)
+		en.persist_zone = location_id if persist_fl >= 0 else ""
+		en.setup(etype, euid, persist_fl, _player, nav_grid, _vfx, false)
 		en.position = epos
 		en.rotation_degrees.y = float(ed.get("yaw", 0.0))
 		en.set_meta("sector", str(ed.get("sector", "")))
@@ -1447,7 +1481,7 @@ static func pack_delivery_crate(crate_id: String, inv: InventoryComp) -> Diction
 	var packed: Array = state.get("port_packed_crates", []) as Array
 	packed.append(crate_id)
 	state["port_packed_crates"] = packed
-	AudioHub.play_sfx("sounds_builder_landing", -4.0)
+	AudioHub.play_sfx("audio_sounds_builder_landing", -4.0)
 	EventBus.toast_requested.emit("Ящик «%s» упакован для доставки (%d на погрузке)." % [str(cfg["name"]), packed.size()])
 	return {"ok": true, "crate_id": crate_id, "packed_count": packed.size()}
 
@@ -1506,6 +1540,7 @@ static func dispatch_delivery(route_id: String, inv: InventoryComp, insured: boo
 		str(route["name"]), str(ev["title"]), rep_gain, prev_lvl, cur_lvl, base_coins
 	]
 	state["port_last_delivery_log"] = log_txt
+	WorldState.notify_progression_event("port_delivery", route_id, 1)
 	AudioHub.play_sfx("audio_sounds_interface_cargo_delivered", -3.0)
 	if cur_lvl > prev_lvl:
 		AudioHub.play_sfx("sounds_character_level_up", -3.0)
@@ -1608,11 +1643,16 @@ func interact_motorboat_dock(actor: Node3D) -> Dictionary:
 			break
 	if complete:
 		state["motorboat_built"] = true
+		if WorldState != null and WorldState.endgame_vehicles != null:
+			WorldState.endgame_vehicles.boat_built = true
+			WorldState.endgame_vehicles.boat_fuel = maxf(WorldState.endgame_vehicles.boat_fuel, 60.0)
+			WorldState.endgame_vehicles.vehicle_changed.emit("boat")
+		WorldState.notify_progression_event("assemble_vehicle", "motorboat", 1)
 		AudioHub.play_sfx("audio_sounds_port_boat_incoming", -2.0)
-		EventBus.toast_requested.emit("Моторная лодка собрана! Взаимодействуйте с причалом для отплытия.")
+		EventBus.toast_requested.emit("Моторная лодка собрана! Открыты Песчаный карьер и Мёртвый остров.")
 		return {"ok": true, "built": true, "installed": installed}
 	if installed > 0:
-		AudioHub.play_sfx("sounds_builder_landing", -3.0)
+		AudioHub.play_sfx("audio_sounds_builder_landing", -3.0)
 		EventBus.toast_requested.emit("Установлено деталей в моторную лодку: +%d." % installed)
 	else:
 		EventBus.toast_requested.emit("Нужны детали катера из Канализации порта (винт, насос, стекло, шланг).")
@@ -1746,6 +1786,10 @@ func _apply_lab_modifiers_to_spawned_enemies() -> void:
 	var tcfg: Dictionary = LAB_THREATS[tid] as Dictionary
 	var hp_mult := float(tcfg.get("enemy_hp_mult", 1.0))
 	var boss_hp_mult := float(tcfg.get("boss_hp_mult", 1.0))
+	var dmg_mult := float(tcfg.get("enemy_dmg_mult", 1.0))
+	var boss_dmg_mult := float(tcfg.get("boss_dmg_mult", 1.0))
+	var extra_armor := 15 if tid == "threat_thorns" else 0
+	var explosive := bool(tcfg.get("explosive_death", false))
 	for en in _spawned_enemies:
 		if not is_instance_valid(en) or not en.is_alive_enemy() or en.health == null:
 			continue
@@ -1756,6 +1800,15 @@ func _apply_lab_modifiers_to_spawned_enemies() -> void:
 		if mult > 1.001:
 			en.health.max_hp = int(round(float(en.health.max_hp) * mult))
 			en.health.hp = en.health.max_hp
+		var dmult := dmg_mult * (boss_dmg_mult if is_boss else 1.0)
+		if dmult > 1.001 or extra_armor > 0:
+			en.def = en.def.duplicate(true)
+			if dmult > 1.001:
+				en.def["damage"] = maxi(1, int(round(float(en.def.get("damage", 15)) * dmult)))
+			if extra_armor > 0:
+				en.def["armor"] = int(en.def.get("armor", 0)) + extra_armor
+		if explosive:
+			en.set_meta("explosive_death", true)
 		en.set_meta("lab_mod_applied", true)
 
 
@@ -1823,6 +1876,7 @@ func try_install_generator(actor: Node3D) -> Dictionary:
 	AudioHub.play_sfx("sounds_other_diesel_generator_start", -2.0)
 	AudioHub.play_sfx("audio_sounds_belltower_alarm", -3.0)
 	var horde_cnt := _spawn_watchtower_horde_wave()
+	WorldState.notify_progression_event("deliver_cargo", "watchtower_generator", 1)
 	watchtower_unlocked.emit(region, unlocked_list)
 	EventBus.world_state_changed.emit()
 	EventBus.toast_requested.emit("Вышка запитана! Туман рассеян — открыт %s! Осторожно: шум привлёк орду (%d зомби)!" % [

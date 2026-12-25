@@ -38,11 +38,14 @@ void vertex() {
 	float gnd_t = max(0.5 - ndl, 0.0) * 2.0;
 	vec3 hemi = mix(ldoe_ambient_equator, ldoe_sun_color, sun_t);
 	hemi = mix(hemi, ldoe_ambient_ground, gnd_t);
-	v_sun_lit = hemi * ldoe_sun_color * ldoe_sun_mult;
+	v_sun_lit = hemi * ldoe_sun_mult;
 	v_blend_v = COLOR.r;
 	vec3 wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float dist = length(CAMERA_POSITION_WORLD - wp);
-	v_fog_f = clamp(1.0 - smoothstep(25.0, 55.0, dist) * ldoe_fog_power, 0.0, 1.0);
+	float far_f = clamp(1.0 - smoothstep(25.0, 55.0, dist) * ldoe_fog_power, 0.0, 1.0);
+	float h_ramp = clamp((wp.y - 2.0) * -0.5, 0.0, 1.0);
+	float height_f = max(1.0 - ldoe_fog_power * 0.45 * h_ramp, 1.0 - ldoe_fog_power);
+	v_fog_f = clamp(far_f * height_f, 0.0, 1.0);
 }
 
 void fragment() {
@@ -64,5 +67,12 @@ void light() {
 		vec3 lit_srgb = v_sun_lit * sh + ldoe_ambient_sky;
 		vec3 col_srgb = mix(ldoe_fog_color, ALBEDO * lit_srgb, v_fog_f);
 		SPECULAR_LIGHT += srgb_to_linear(clamp(col_srgb, 0.0, 1.5));
+	} else {
+		float ndl = max(dot(NORMAL, LIGHT), 0.0);
+		float att = clamp(ATTENUATION, 0.0, 1.0);
+		vec3 raw_add = LIGHT_COLOR * (att * ndl * 0.22);
+		float luma = dot(raw_add, vec3(0.2126729, 0.7151522, 0.0721750));
+		vec3 sat_add = clamp(mix(vec3(luma), raw_add, 1.7), vec3(0.0), vec3(0.75));
+		SPECULAR_LIGHT += srgb_to_linear(ALBEDO) * sat_add;
 	}
 }

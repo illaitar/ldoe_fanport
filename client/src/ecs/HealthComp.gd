@@ -8,6 +8,7 @@ signal healed(amount: int)
 signal died(killer: Node)
 
 @export var max_hp: int = 100
+var max_hp_cap: int = -1
 var hp: int = 100
 var dead: bool = false
 var invulnerable: bool = false
@@ -18,6 +19,7 @@ func _ready() -> void:
 
 
 func reset(new_max_hp: int = -1) -> void:
+	max_hp_cap = -1
 	if new_max_hp > 0:
 		max_hp = new_max_hp
 	hp = max_hp

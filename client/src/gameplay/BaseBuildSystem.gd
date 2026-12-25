@@ -222,7 +222,8 @@ func place_piece(world_pos: Vector3, kind: String, inv: InventoryComp) -> bool:
 				td[sk] = 21
 		WorldState.home_tiles[key] = td
 		rebuild_all()
-		AudioHub.play_sfx("sounds_builder_landing", -1.5)
+		WorldState.notify_progression_event("build", "upgrade", 1)
+		AudioHub.play_sfx("audio_sounds_builder_landing", -1.5)
 		EventBus.toast_requested.emit("Улучшено до уровня %d!" % (flv + 1))
 		return true
 
@@ -244,7 +245,8 @@ func place_piece(world_pos: Vector3, kind: String, inv: InventoryComp) -> bool:
 		td[side_key] = 20
 	WorldState.home_tiles[key] = td
 	rebuild_all()
-	AudioHub.play_sfx("sounds_builder_landing", -2.0)
+	WorldState.notify_progression_event("build", kind, 1)
+	AudioHub.play_sfx("audio_sounds_builder_landing", -2.0)
 	return true
 
 

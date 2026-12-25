@@ -23,6 +23,8 @@ uniform vec2 uv_scale = vec2(1.0, 1.0);
 uniform vec2 uv_offset = vec2(0.0, 0.0);
 uniform float flip_v = 0.0;
 uniform float use_vertex_color = 0.0;
+uniform float vertex_color_intensity = 0.35;
+uniform bool use_emit_uv2 = false;
 uniform vec3 emission_color = vec3(0.0, 0.0, 0.0);
 uniform float emit_value = 0.0;
 
@@ -30,6 +32,7 @@ varying vec3 v_sun_lit;
 varying vec3 v_world_normal;
 varying float v_fog_f;
 varying vec2 v_tuv;
+varying vec2 v_emit_uv;
 
 vec3 srgb_to_linear(vec3 c) {
 	vec3 lo = c / 12.92;
@@ -49,9 +52,14 @@ void vertex() {
 	vec3 hemi = mix(ldoe_ambient_equator, ldoe_sun_color, sun_t);
 	hemi = mix(hemi, ldoe_ambient_ground, gnd_t);
 	v_sun_lit = hemi * ldoe_sun_mult;
-	if (use_vertex_color > 0.5) {
-		v_sun_lit += COLOR.rgb * 0.35;
+	if (use_vertex_color > 0.5 && length(vec3(1.0) - COLOR.rgb) > 0.015) {
+		v_sun_lit += COLOR.rgb * vertex_color_intensity;
 	}
+	vec2 euv = use_emit_uv2 ? UV2 : UV;
+	if (flip_v > 0.5) {
+		euv.y = 1.0 - euv.y;
+	}
+	v_emit_uv = use_emit_uv2 ? euv : (euv * uv_scale + uv_offset);
 
 	// Exact LDoE__VertexLit_lit.glsl height fog + far fog product (lines 291-309)
 	float dist = length(CAMERA_POSITION_WORLD - wp);
@@ -90,7 +98,7 @@ void light() {
 		float acne_fade = acne_t * acne_t * (3.0 - 2.0 * acne_t);
 		float sh = mix(0.28, 1.0, ATTENUATION * acne_fade + (1.0 - acne_fade) * 0.35);
 		vec3 lit_srgb = v_sun_lit * sh + ldoe_ambient_sky;
-		vec3 em_mask = has_emit_tex ? texture(emit_tex, v_tuv).rgb : vec3(1.0);
+		vec3 em_mask = has_emit_tex ? texture(emit_tex, v_emit_uv).rgb : vec3(1.0);
 		vec3 col_srgb = ALBEDO * lit_srgb + em_mask * emission_color * emit_value;
 		col_srgb = mix(ldoe_fog_color, col_srgb, v_fog_f);
 		SPECULAR_LIGHT += srgb_to_linear(clamp(col_srgb, 0.0, 1.5));

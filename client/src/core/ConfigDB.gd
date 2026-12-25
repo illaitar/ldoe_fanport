@@ -107,8 +107,13 @@ func roll_loot(table_id: String) -> Array[Dictionary]:
 			continue
 		var e := e_v as Dictionary
 		var ch := float(e.get("chance", 1.0))
-		if ch < 0.50 and WorldState.dog_kennel != null:
-			ch = minf(1.0, ch + WorldState.dog_kennel.get_bloodhound_bonus())
+		if ch < 0.50:
+			var bh := 0.0
+			if WorldState.dog_kennel != null:
+				bh += WorldState.dog_kennel.get_bloodhound_bonus()
+			if WorldState.perks != null:
+				bh += WorldState.perks.get_rare_loot_bonus()
+			ch = minf(1.0, ch + bh)
 		if randf() <= ch:
 			var iid := str(e.get("item_id", e.get("item", "")))
 			if not iid.is_empty() and items.has(iid):

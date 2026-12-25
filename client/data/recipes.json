@@ -876,85 +876,110 @@
 	"dog_enclosure": {
 		"id": "dog_enclosure",
 		"name": "Вольер для собак",
-		"result": "dog_enclosure",
-		"result_count": 1,
-		"required_level": 10,
-		"bp_cost": 1,
-		"ingredients": {
-			"pine_plank": 15,
-			"iron_bar": 10,
-			"rope": 10,
-			"nails": 10
-		}
+		"description": "Постройка на базе для выращивания щенков и разведения собак.",
+		"output_item_id": "dog_enclosure",
+		"output_count": 1.0,
+		"category": "base",
+		"required_level": 10.0,
+		"bp_cost": 1.0,
+		"ingredients": [
+			{"item_id": "pine_plank", "count": 15.0},
+			{"item_id": "iron_bar", "count": 10.0},
+			{"item_id": "rope", "count": 10.0},
+			{"item_id": "nails", "count": 10.0}
+		]
 	},
 	"dog_treat": {
 		"id": "dog_treat",
 		"name": "Лакомство для собак",
-		"result": "dog_treat",
-		"result_count": 2,
-		"required_level": 12,
-		"bp_cost": 1,
-		"ingredients": {
-			"raw_meat": 2,
-			"corn": 1
-		}
+		"description": "Восстанавливает выносливость компаньону «Верный друг».",
+		"output_item_id": "dog_treat",
+		"output_count": 2.0,
+		"required_level": 12.0,
+		"bp_cost": 1.0,
+		"ingredients": [
+			{"item_id": "raw_meat", "count": 2.0},
+			{"item_id": "corn", "count": 1.0}
+		]
+	},
+	"generator": {
+		"id": "generator",
+		"name": "Электрогенератор",
+		"description": "Тяжёлый генератор для запуска сторожевых вышек и Бункера «Браво».",
+		"output_item_id": "generator",
+		"output_count": 1.0,
+		"category": "base",
+		"required_level": 18.0,
+		"bp_cost": 2.0,
+		"ingredients": [
+			{"item_id": "iron_bar", "count": 12.0},
+			{"item_id": "rubber_parts", "count": 8.0},
+			{"item_id": "bolts", "count": 12.0},
+			{"item_id": "engine_parts", "count": 4.0},
+			{"item_id": "gasoline", "count": 2.0}
+		]
 	},
 	"ash_plank": {
 		"id": "ash_plank",
 		"name": "Ясеневая доска",
-		"result": "ash_plank",
-		"result_count": 1,
-		"required_level": 24,
-		"bp_cost": 1,
-		"ingredients": {
-			"ash_log": 2
-		}
+		"description": "Обработанная доска ясеня для топовых укреплений.",
+		"output_item_id": "ash_plank",
+		"output_count": 1.0,
+		"required_level": 24.0,
+		"bp_cost": 1.0,
+		"ingredients": [
+			{"item_id": "ash_log", "count": 2.0}
+		]
 	},
 	"peat_briquette": {
 		"id": "peat_briquette",
 		"name": "Топливный брикет",
-		"result": "peat_briquette",
-		"result_count": 2,
-		"required_level": 22,
-		"bp_cost": 1,
-		"ingredients": {
-			"peat": 3
-		}
+		"description": "Спрессованный торф для плавильни.",
+		"output_item_id": "peat_briquette",
+		"output_count": 2.0,
+		"required_level": 22.0,
+		"bp_cost": 1.0,
+		"ingredients": [
+			{"item_id": "peat", "count": 3.0}
+		]
 	},
 	"glass": {
 		"id": "glass",
 		"name": "Стекло",
-		"result": "glass",
-		"result_count": 2,
-		"required_level": 20,
-		"bp_cost": 1,
-		"ingredients": {
-			"sand": 3,
-			"quartz": 2
-		}
+		"description": "Закалённое стекло из кварца и песка.",
+		"output_item_id": "glass",
+		"output_count": 2.0,
+		"required_level": 20.0,
+		"bp_cost": 1.0,
+		"ingredients": [
+			{"item_id": "sand", "count": 3.0},
+			{"item_id": "quartz", "count": 2.0}
+		]
 	},
 	"fiberglass": {
 		"id": "fiberglass",
 		"name": "Стекловолокно",
-		"result": "fiberglass",
-		"result_count": 1,
-		"required_level": 24,
-		"bp_cost": 2,
-		"ingredients": {
-			"glass": 2,
-			"rubber_parts": 1
-		}
+		"description": "Композитный материал для катера и лаборатории.",
+		"output_item_id": "fiberglass",
+		"output_count": 1.0,
+		"required_level": 24.0,
+		"bp_cost": 2.0,
+		"ingredients": [
+			{"item_id": "glass", "count": 2.0},
+			{"item_id": "rubber_parts", "count": 1.0}
+		]
 	},
 	"titanium_bar": {
 		"id": "titanium_bar",
 		"name": "Титановый слиток",
-		"result": "titanium_bar",
-		"result_count": 1,
-		"required_level": 28,
-		"bp_cost": 2,
-		"ingredients": {
-			"titanium_ore": 4,
-			"peat_briquette": 2
-		}
+		"description": "Сверхпрочный титановый сплав высшего тира.",
+		"output_item_id": "titanium_bar",
+		"output_count": 1.0,
+		"required_level": 28.0,
+		"bp_cost": 2.0,
+		"ingredients": [
+			{"item_id": "titanium_ore", "count": 4.0},
+			{"item_id": "peat_briquette", "count": 2.0}
+		]
 	}
 }

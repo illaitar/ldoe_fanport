@@ -24,8 +24,8 @@ const REPUTATION_PANEL_PREFAB: String = "b6c8b93373f31ae3132c4a23470ebed6/Genera
 
 const BENCH_CATALOG := {
 	"campfire":       {"title": "КОСТЁР",           "needs_fuel": true,  "recipes": [{"in_id": "raw_meat", "in_cnt": 1, "out_id": "steak", "out_cnt": 1, "dur": 4.5}, {"in_id": "carrot", "in_cnt": 2, "out_id": "carrot_stew", "out_cnt": 1, "dur": 5.0}, {"in_id": "wood_log", "in_cnt": 2, "out_id": "charcoal", "out_cnt": 2, "dur": 6.0}]},
-	"wood_workbench": {"title": "СТОЛЯРНЫЙ СТАНОК", "needs_fuel": false, "recipes": [{"in_id": "wood_log", "in_cnt": 1, "out_id": "pine_plank", "out_cnt": 1, "dur": 4.0}]},
-	"smeltery":       {"title": "ПЛАВИЛЬНЯ",        "needs_fuel": true,  "recipes": [{"in_id": "iron_ore", "in_cnt": 2, "out_id": "iron_bar", "out_cnt": 1, "dur": 6.0}, {"in_id": "scrap_metal", "in_cnt": 3, "out_id": "iron_bar", "out_cnt": 1, "dur": 5.0}, {"in_id": "iron_bar", "in_cnt": 3, "out_id": "steel_bar", "out_cnt": 1, "dur": 8.0}]},
+	"wood_workbench": {"title": "СТОЛЯРНЫЙ СТАНОК", "needs_fuel": false, "recipes": [{"in_id": "wood_log", "in_cnt": 1, "out_id": "pine_plank", "out_cnt": 1, "dur": 4.0}, {"in_id": "oak_log", "in_cnt": 2, "out_id": "oak_plank", "out_cnt": 1, "dur": 6.0}, {"in_id": "ash_log", "in_cnt": 2, "out_id": "ash_plank", "out_cnt": 1, "dur": 7.0}]},
+	"smeltery":       {"title": "ПЛАВИЛЬНЯ",        "needs_fuel": true,  "recipes": [{"in_id": "iron_ore", "in_cnt": 2, "out_id": "iron_bar", "out_cnt": 1, "dur": 6.0}, {"in_id": "scrap_metal", "in_cnt": 3, "out_id": "iron_bar", "out_cnt": 1, "dur": 5.0}, {"in_id": "copper_ore", "in_cnt": 2, "out_id": "copper_bar", "out_cnt": 1, "dur": 7.0}, {"in_id": "iron_bar", "in_cnt": 2, "out_id": "iron_plate", "out_cnt": 1, "dur": 6.0}, {"in_id": "iron_bar", "in_cnt": 3, "out_id": "steel_bar", "out_cnt": 1, "dur": 8.0}]},
 	"sewing_table":   {"title": "ШВЕЙНЫЙ СТОЛ",     "needs_fuel": false, "recipes": [{"in_id": "plant_fiber", "in_cnt": 2, "out_id": "cloth", "out_cnt": 1, "dur": 4.0}, {"in_id": "raw_hide", "in_cnt": 2, "out_id": "leather", "out_cnt": 1, "dur": 5.0}]},
 	"rain_catcher":   {"title": "ВОДОСБОРНИК",      "needs_fuel": false, "recipes": [{"in_id": "empty_bottle", "in_cnt": 1, "out_id": "water_bottle", "out_cnt": 1, "dur": 5.0}]},
 	"garden_bed":     {"title": "ГРЯДКА",           "needs_fuel": false, "recipes": [{"in_id": "carrot_seed", "in_cnt": 1, "out_id": "carrot", "out_cnt": 2, "dur": 6.0}]},
@@ -1456,7 +1456,7 @@ func _build_apk_shower_dialog() -> void:
 			_shower_player.inventory.add_item("empty_bottle", 2)
 			if _shower_player.status != null:
 				_shower_player.status.wash_clean()
-			AudioHub.play_sfx("sounds_other_water", -4.0)
+			AudioHub.play_sfx("audio_sounds_port_water_pump", -4.0)
 			EventBus.toast_requested.emit("Вы помылись (-2 воды, +2 пустых бутылки). Запах смыт!")
 			close_utility()
 		)
@@ -1835,8 +1835,10 @@ func _refresh_trader_ui() -> void:
 	prod_row.add_theme_constant_override("separation", 14)
 	_trader_prod_box.add_child(prod_row)
 
-	for i in range(TRADER_DEALS.size()):
-		var d := TRADER_DEALS[i] as Dictionary
+	var deals := _get_active_trader_deals()
+	_trader_sel_idx = clampi(_trader_sel_idx, 0, maxi(0, deals.size() - 1))
+	for i in range(deals.size()):
+		var d := deals[i] as Dictionary
 		var idx := i
 		var sel := (idx == _trader_sel_idx)
 		var in_slot := {"item_id": str(d["in_id"]), "count": int(d["in_cnt"]), "durability": 0}
@@ -1858,7 +1860,7 @@ func _refresh_trader_ui() -> void:
 		pay_row.add_child(p_col)
 		prod_row.add_child(_make_clickable_slot(out_slot, sel, func() -> void: _trader_sel_idx = idx; _refresh_trader_ui()))
 
-	var cur := TRADER_DEALS[_trader_sel_idx] as Dictionary
+	var cur := deals[_trader_sel_idx] as Dictionary
 	var need_id := str(cur["in_id"])
 	var need_cnt := int(cur["in_cnt"])
 	var out_id2 := str(cur["out_id"])
@@ -1875,10 +1877,34 @@ func _refresh_trader_ui() -> void:
 		_trader_trade_ctrl.modulate = Color.WHITE if can_trade else Color(0.55, 0.55, 0.55, 0.72)
 
 
+func _get_active_trader_deals() -> Array[Dictionary]:
+	var deals: Array[Dictionary] = []
+	if WorldState.event_director != null and WorldState.event_director.is_event_active("trader"):
+		var tev := WorldState.event_director.get_event("trader")
+		var offer: Variant = tev.get("trade_offer", null)
+		if offer is Dictionary:
+			var give_arr: Array = (offer as Dictionary).get("give", []) as Array
+			var rec: Dictionary = (offer as Dictionary).get("receive", {}) as Dictionary
+			if not give_arr.is_empty() and not rec.is_empty():
+				var g0 := give_arr[0] as Dictionary
+				deals.append({
+					"in_id": str(g0.get("item_id", "pine_plank")),
+					"in_cnt": int(g0.get("count", 10)),
+					"out_id": str(rec.get("item_id", "glock")),
+					"out_cnt": int(rec.get("count", 1)),
+				})
+	for td in TRADER_DEALS:
+		deals.append((td as Dictionary).duplicate())
+	return deals
+
+
 func _execute_trader_deal() -> void:
 	if _active_inv == null:
 		return
-	var d := TRADER_DEALS[_trader_sel_idx] as Dictionary
+	var deals := _get_active_trader_deals()
+	if deals.is_empty():
+		return
+	var d := deals[clampi(_trader_sel_idx, 0, deals.size() - 1)] as Dictionary
 	var in_id := str(d["in_id"])
 	var in_cnt := int(d["in_cnt"])
 	var out_id := str(d["out_id"])
@@ -2391,7 +2417,7 @@ func on_bench_item_dropped(inv_idx: int, target_kind: String) -> void:
 				cur_wb["fuel_unit_sec"] = float(fo["sec"])
 				cur_wb["fuel_stack_count"] = int(cur_wb.get("fuel_stack_count", 0)) + use_n
 				WorldState.home_workbenches[_active_bench] = cur_wb
-				AudioHub.play_sfx("sounds_other_wood_drop", -4.0)
+				AudioHub.play_sfx("audio_sounds_loot_wood", -4.0)
 				EventBus.toast_requested.emit("Загружено топливо: %d × %s" % [use_n, str(ConfigDB.get_item(iid).get("name", iid))])
 				_rebuild_workbench_ui()
 				return
@@ -2466,6 +2492,7 @@ func _rebuild_police_ui(inv: InventoryComp) -> void:
 				for it in rolled:
 					got += inv.add_item(str(it["item_id"]), int(it["count"]))
 				AudioHub.play_sfx("sounds_loot_metal_open", -2.0)
+				WorldState.notify_progression_event("exchange_badge", bid, 1)
 				EventBus.toast_requested.emit("Ящик ПУ открыт! Получено предметов: %d" % got)
 				_rebuild_police_ui(inv)
 		)

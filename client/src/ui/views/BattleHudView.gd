@@ -48,6 +48,10 @@ var _q1_cnt: Label = null
 var _q2_btn: Control = null
 var _q2_icon: TextureRect = null
 var _q2_cnt: Label = null
+var _active_skill_btn: Control = null
+var _active_skill_lbl: Label = null
+var _weapon_skill_btn: Control = null
+var _weapon_skill_lbl: Label = null
 var _sneak_icon: TextureRect = null
 var _use_btn: Control = null
 var _use_glow: TextureRect = null
@@ -748,6 +752,51 @@ func _build_bottom_right_controls() -> void:
 	_q2_btn.add_child(_q2_cnt)
 	_attach_click(_q2_btn, func() -> void: InputHub.emit_action("quick_2"))
 
+	# 4b. Active Perk Skill (V) & Weapon Mod Active Skill (X) buttons (auto-hidden until unlocked/equipped)
+	var ask := _make_round_hud_button(
+		"Button_ActiveSkill", 58.0,
+		Color(0.14, 0.28, 0.34, 0.65),
+		"Button_Medium_Glow", Color(0.36, 0.90, 0.86, 0.72),
+		"Icon_ActiveSkill", Vector2(34.0, 34.0), Color.WHITE
+	)
+	_active_skill_btn = ask["root"] as Control
+	_active_skill_btn.anchor_left = 1.0; _active_skill_btn.anchor_right = 1.0
+	_active_skill_btn.anchor_top = 1.0; _active_skill_btn.anchor_bottom = 1.0
+	_active_skill_btn.offset_left = -268.0; _active_skill_btn.offset_right = -210.0
+	_active_skill_btn.offset_top = -176.0; _active_skill_btn.offset_bottom = -118.0
+	_active_skill_btn.visible = false
+	add_child(_active_skill_btn)
+	_combat_widgets.append(_active_skill_btn)
+	_active_skill_lbl = _make_font_label("V", 12, Color(0.95, 0.98, 0.95), true)
+	_active_skill_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_active_skill_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_active_skill_lbl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	_active_skill_lbl.offset_bottom = -4.0
+	_active_skill_btn.add_child(_active_skill_lbl)
+	_attach_click(_active_skill_btn, func() -> void: InputHub.emit_action("active_skill"))
+
+	var wsk := _make_round_hud_button(
+		"Button_WeaponSkill", 58.0,
+		Color(0.34, 0.18, 0.12, 0.65),
+		"Button_Medium_Glow", Color(0.98, 0.64, 0.24, 0.78),
+		"Icon_Attack", Vector2(34.0, 34.0), Color(1.0, 0.88, 0.52)
+	)
+	_weapon_skill_btn = wsk["root"] as Control
+	_weapon_skill_btn.anchor_left = 1.0; _weapon_skill_btn.anchor_right = 1.0
+	_weapon_skill_btn.anchor_top = 1.0; _weapon_skill_btn.anchor_bottom = 1.0
+	_weapon_skill_btn.offset_left = -246.0; _weapon_skill_btn.offset_right = -188.0
+	_weapon_skill_btn.offset_top = -254.0; _weapon_skill_btn.offset_bottom = -196.0
+	_weapon_skill_btn.visible = false
+	add_child(_weapon_skill_btn)
+	_combat_widgets.append(_weapon_skill_btn)
+	_weapon_skill_lbl = _make_font_label("X", 12, Color(1.0, 0.92, 0.72), true)
+	_weapon_skill_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_weapon_skill_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_weapon_skill_lbl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	_weapon_skill_lbl.offset_bottom = -4.0
+	_weapon_skill_btn.add_child(_weapon_skill_lbl)
+	_attach_click(_weapon_skill_btn, func() -> void: InputHub.emit_action("weapon_skill"))
+
 	# 5. Secondary Bottom Utility Icon Row (left of Use button, evenly spaced cleanly above XP bar)
 	var sec_row := HBoxContainer.new()
 	sec_row.name = "SecondaryButtonsPanel"
@@ -1098,6 +1147,23 @@ func _process(delta: float) -> void:
 	if player != null:
 		if is_instance_valid(player.current_enemy_target):
 			_on_enemy_target(player.current_enemy_target)
+		if _active_skill_btn != null and WorldState.perks != null:
+			var has_ask := not WorldState.perks.equipped_active_skill.is_empty() and WorldState.perks.get_perk_rank(WorldState.perks.equipped_active_skill) > 0
+			_active_skill_btn.visible = has_ask
+			if has_ask and _active_skill_lbl != null:
+				var acd := WorldState.perks.active_skill_cooldown
+				_active_skill_lbl.text = ("%ds" % int(ceilf(acd))) if acd > 0.1 else "V"
+				_active_skill_btn.modulate = Color(0.6, 0.6, 0.6, 0.85) if acd > 0.1 else Color.WHITE
+		if _weapon_skill_btn != null and WorldState.weapon_mods != null:
+			var wslot := player.equipment.get_slot("weapon")
+			var wid := str(wslot.get("item_id", ""))
+			var sk_dict := WorldState.weapon_mods.get_active_skill_for_weapon(wid) if not wid.is_empty() else {}
+			var wsk_id := str(sk_dict.get("id", ""))
+			_weapon_skill_btn.visible = not wsk_id.is_empty()
+			if not wsk_id.is_empty() and _weapon_skill_lbl != null:
+				var wcd := WorldState.weapon_mods.get_skill_cooldown_remaining(wsk_id)
+				_weapon_skill_lbl.text = ("%ds" % int(ceilf(wcd))) if wcd > 0.1 else "X"
+				_weapon_skill_btn.modulate = Color(0.6, 0.6, 0.6, 0.85) if wcd > 0.1 else Color.WHITE
 		elif _enemy_bar_obj != null and _enemy_bar_obj.visible:
 			_enemy_bar_obj.visible = false
 	_refresh_debuff_icons()

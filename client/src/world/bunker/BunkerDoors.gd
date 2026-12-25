@@ -103,8 +103,12 @@ func setup(p_floor: int, spec: Dictionary, assembled_doors: Array, p_nav: NavGri
 		var g: Dictionary = groups[best_gid] as Dictionary
 		(g["colliders"] as Array).append(cs)
 		(g["col_specs"] as Array).append({"pos": dpos, "size": dsz, "quat": dq})
+		if not g.has("door_nav_ids"):
+			g["door_nav_ids"] = []
 		if nav_grid != null:
-			nav_grid.stamp_box(dpos, dsz, dq, true)
+			var didx := nav_grid.register_door_box(dpos, dsz, dq)
+			if didx >= 0:
+				(g["door_nav_ids"] as Array).append(didx)
 
 	# 3. Attach InteractableComp centered on actual doorway geometry & restore persisted open doors
 	for gid in groups.keys():
@@ -172,6 +176,17 @@ func try_open_door(group_id: String, actor: Node3D) -> bool:
 		EventBus.toast_requested.emit("Доступно только в режиме протокола безопасности")
 		AudioHub.play_sfx("sounds_other_open_bunker_alpha_stuck", -4.0)
 		return false
+	if kind.begins_with("burglar_"):
+		var req_lv := int(kind.trim_prefix("burglar_"))
+		if WorldState.perks == null or not WorldState.perks.can_unlock_burglar_lock(req_lv):
+			EventBus.toast_requested.emit("Требуется навык «Взломщик» Ур.%d!" % req_lv)
+			AudioHub.play_sfx("sounds_other_open_bunker_alpha_stuck", -4.0)
+			return false
+	if kind == "hacker":
+		if WorldState.perks == null or not WorldState.perks.has_hacker():
+			EventBus.toast_requested.emit("Требуется навык «Хакер» для взлома терминала!")
+			AudioHub.play_sfx("sounds_other_open_bunker_alpha_stuck", -4.0)
+			return false
 	if kind == "crowbar" and actor is PlayerController:
 		var pc := actor as PlayerController
 		var used_cb := pc.equipment.consume_tool_durability("crowbar", pc.inventory, 5)
@@ -194,9 +209,14 @@ func _apply_open(g: Dictionary, instant: bool) -> void:
 	for cs_v in (g["colliders"] as Array):
 		(cs_v as CollisionShape3D).disabled = true
 	if nav_grid != null:
-		for cspec_v in (g["col_specs"] as Array):
-			var cspec := cspec_v as Dictionary
-			nav_grid.stamp_box(cspec["pos"] as Vector3, (cspec["size"] as Vector3) + Vector3(0.45, 0.0, 0.45), cspec["quat"] as Quaternion, false)
+		var dids: Array = g.get("door_nav_ids", []) as Array
+		if not dids.is_empty():
+			for did_v in dids:
+				nav_grid.set_door_open(int(did_v), true)
+		else:
+			for cspec_v in (g["col_specs"] as Array):
+				var cspec := cspec_v as Dictionary
+				nav_grid.stamp_box(cspec["pos"] as Vector3, (cspec["size"] as Vector3) + Vector3(0.45, 0.0, 0.45), cspec["quat"] as Quaternion, false)
 	var leaves: Array = g["leaves"] as Array
 	# Compute exact geometric outward slide direction so mirrored Unity->Godot double doors ALWAYS open outward!
 	var mid := Vector3.ZERO

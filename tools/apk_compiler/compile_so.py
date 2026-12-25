@@ -178,6 +178,8 @@ def main() -> None:
                         "equator_color": _col(tt.get("equatorColor")),
                         "ground_color": _col(tt.get("groundColor")),
                         "shadows_color": _col(tt.get("shadowsColor")),
+                        "shadow_strength": round(float(tt.get("shadowStrength", 0.6)), 4),
+                        "acne_fade": bool(tt.get("isShadowsAcneFaded", False)),
                         "bg_color": _col(tt.get("cameraBackgroundColor")),
                         "fog_enabled": bool(tt.get("fogEnabled", False)),
                         "fog_dist": _vec2(tt.get("fogDistance")),
@@ -186,14 +188,20 @@ def main() -> None:
                         "enable_point_light": bool(tt.get("enablePointLight", False)),
                     }
                 elif short == "SunLightSystemData":
+                    slm = tt.get("sunLightMultiplier", 1.0)
+                    sh_op = tt.get("shadowOpacity", 0.6)
                     sunlight_cycles[nm] = {
                         "name": nm,
                         "rot_x": _curve(tt.get("rotationX")),
                         "rot_y": _curve(tt.get("rotationY")),
+                        "sun_mult": _curve(slm) if isinstance(slm, dict) else round(float(slm), 4),
+                        "shadow_opacity": _curve(sh_op) if isinstance(sh_op, dict) else round(float(sh_op), 4),
+                        "acne_fade": bool(tt.get("isShadowsAcneFaded", False)),
+                        "fog_dist": _vec2(tt.get("fogDistance")),
                         "intensity": _curve(tt.get("sunIntensity")),
                         "states": [
                             _pptr_resolve(obj.assets_file, st)
-                            for st in (tt.get("dayTimeLightDatas") or tt.get("states") or [])
+                            for st in (tt.get("timeData") or tt.get("dayTimeLightDatas") or tt.get("states") or [])
                         ],
                     }
                 elif "dayTime" in tt and "sunColor" in tt and "skyColor" in tt:

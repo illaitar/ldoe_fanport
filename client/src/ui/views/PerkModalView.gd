@@ -535,7 +535,7 @@ func _on_card_clicked(idx: int) -> void:
 		return
 	_selected_idx = idx
 	_update_selection_visuals()
-	AudioHub.play_sfx("sounds_other_ui_click", -5.0)
+	AudioHub.play_sfx("audio_sounds_terminal_click", -5.0)
 
 
 func _on_confirm_pressed() -> void:

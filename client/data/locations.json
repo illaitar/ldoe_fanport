@@ -224,7 +224,7 @@
 		"id": "oak_woods",
 		"name": "Дубовая роща",
 		"kind": "resource",
-		"biome": "pine",
+		"biome": "oak",
 		"danger": 3,
 		"preview_sprite": "Image_Oaks_Forest",
 		"requires_watchtower": "north",
@@ -316,5 +316,26 @@
 		"zone_type": "raid",
 		"preview_sprite": "Image_MyBase",
 		"desc": "Соседняя база по наводке рейдеров. Взламывайте стены и сундуки, следя за уровнем шума — на 100 придёт Громила!"
+	},
+	"rest_stop": {
+		"id": "rest_stop",
+		"name": "Привал у дороги",
+		"kind": "rest_stop",
+		"biome": "pine",
+		"danger": 3,
+		"is_dynamic_event": true,
+		"requires_chopper": true,
+		"preview_sprite": "Image_BikerEvent",
+		"desc": "Временное событие Чоппера. Враждебные байкеры, канистры бензина, запчасти и редкое оружие."
+	},
+	"destroyed_convoy": {
+		"id": "destroyed_convoy",
+		"name": "Разбитый конвой",
+		"kind": "convoy",
+		"biome": "stone",
+		"danger": 2,
+		"is_dynamic_event": true,
+		"preview_sprite": "Image_MilitaryBase",
+		"desc": "Разгромленная военная колонна. Оружие, электроника, палец и военные припасы под охраной зомби."
 	}
 }

@@ -241,7 +241,21 @@ func consume_weapon_durability(amount: int = 1, inv: InventoryComp = null) -> bo
 	var dur := int(w.get("durability", 0))
 	if dur <= 0:
 		return false
-	dur -= amount
+	# Apply weapon modification durability_pct bonus (reduces wear probability proportionally)
+	var eff_amount := amount
+	var wid := str(w.get("item_id", ""))
+	if WorldState.weapon_mods != null and not wid.is_empty():
+		var base_def := ConfigDB.get_item(wid)
+		var base_dur := maxi(1, int(base_def.get("durability", 100)))
+		var mstats := WorldState.weapon_mods.compute_modified_stats(wid, base_def)
+		var mod_dur := maxi(base_dur, int(mstats.get("durability", base_dur)))
+		if mod_dur > base_dur:
+			var save_chance := clampf(1.0 - float(base_dur) / float(mod_dur), 0.0, 0.65)
+			if randf() < save_chance:
+				eff_amount = maxi(0, amount - 1)
+	if eff_amount <= 0:
+		return false
+	dur -= eff_amount
 	if dur <= 0:
 		equipped["weapon"] = {}
 		# Exact decompiled InventoryExtensions.TryToSwitchWeapon (RVA 0x5B5A230):

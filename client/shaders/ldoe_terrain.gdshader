@@ -92,5 +92,12 @@ void light() {
 			col_srgb = mix(col_srgb, tinted, outside * 0.62);
 		}
 		SPECULAR_LIGHT += srgb_to_linear(clamp(col_srgb, 0.0, 1.25));
+	} else {
+		float ndl = max(dot(NORMAL, LIGHT), 0.0);
+		float att = clamp(ATTENUATION, 0.0, 1.0);
+		vec3 raw_add = LIGHT_COLOR * (att * ndl * 0.22);
+		float luma = dot(raw_add, vec3(0.2126729, 0.7151522, 0.0721750));
+		vec3 sat_add = clamp(mix(vec3(luma), raw_add, 1.7), vec3(0.0), vec3(0.75));
+		SPECULAR_LIGHT += srgb_to_linear(ALBEDO) * sat_add;
 	}
 }

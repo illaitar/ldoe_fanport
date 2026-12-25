@@ -620,6 +620,9 @@ func build_raid_base_zone(parent_node: Node3D, player: PlayerController, vfx: Vf
 			cs.shape = bs
 			sb.add_child(cs)
 			holder.add_child(sb)
+			var wall_nav_id := -1
+			if nav_grid != null:
+				wall_nav_id = nav_grid.register_door_box(wpos + Vector3(0.0, 1.25, 0.0), Vector3(tile_size, 2.5, 0.24), Quaternion(Vector3.UP, deg_to_rad(ry)))
 
 			var ic := InteractableComp.new()
 			ic.interact_id = wid
@@ -637,6 +640,7 @@ func build_raid_base_zone(parent_node: Node3D, player: PlayerController, vfx: Vf
 				"holder": holder,
 				"collider": cs,
 				"interactable": ic,
+				"nav_id": wall_nav_id,
 			}
 			ic.interacted.connect(func(actor: Node3D) -> void:
 				if actor is PlayerController:
@@ -660,6 +664,10 @@ func build_raid_base_zone(parent_node: Node3D, player: PlayerController, vfx: Vf
 			var def := ConfigDB.get_item(str(it["item_id"]))
 			custom_items.append({"item_id": str(it["item_id"]), "count": int(it["count"]), "durability": int(def.get("durability", 0))})
 		lc.items = custom_items
+		var rcid := str(cs_d["id"])
+		lc.container_opened.connect(func(_cid: String, opened_items: Array) -> void:
+			on_raid_chest_opened(rcid, opened_items)
+		)
 		zone_root.add_child(lc)
 		chests.append(lc)
 
@@ -711,6 +719,10 @@ func breach_wall(wall_id: String, inv: InventoryComp, zone_ctx: Dictionary = {})
 	var ic := w.get("interactable", null) as InteractableComp
 	if is_instance_valid(ic):
 		ic.enabled = false
+	var w_nav_id := int(w.get("nav_id", -1))
+	var nav_g := ctx.get("nav_grid", null) as NavGrid
+	if nav_g != null and w_nav_id >= 0:
+		nav_g.set_door_open(w_nav_id, true)
 	walls[wall_id] = w
 	raid_walls_broken += 1
 

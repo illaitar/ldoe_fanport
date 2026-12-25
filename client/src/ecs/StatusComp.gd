@@ -25,7 +25,8 @@ func tick(delta: float, health: HealthComp, is_cold_zone: bool = false, cold_res
 	var prev_c := int(cold)
 	hunger = maxf(0.0, hunger - delta * 0.045)
 	thirst = maxf(0.0, thirst - delta * 0.075)
-	smell = minf(100.0, smell + delta * 0.012)
+	var stink_mult := WorldState.perks.get_noise_stink_multiplier() if WorldState.perks != null else 1.0
+	smell = minf(100.0, smell + delta * 0.012 * stink_mult)
 	# Continuous warmth scaling against armor cold_resist (CharacterImpactSystem RVA 0x5E59424)
 	var resist := clampf(cold_resist, 0.0, 1.0)
 	if is_cold_zone and resist < 0.85:

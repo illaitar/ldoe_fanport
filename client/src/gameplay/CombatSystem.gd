@@ -50,9 +50,16 @@ static func _deliver_weapon_hit(
 	attacker: Node3D,
 	armor_pen: float
 ) -> int:
+	var final_mod := damage_mod
+	if WorldState.current_location_id == "genesis_lab":
+		var lab_perk := str(EndgameLocationZone.state.get("lab_selected_perk", ""))
+		if lab_perk == "perk_agility":
+			final_mod *= 1.20
+		elif lab_perk == "perk_jagged_wounds" and bool(target.get_meta("is_endgame_boss", false)):
+			final_mod *= 1.35
 	if target is EnemyController:
-		return (target as EnemyController).receive_damage(weapon_base_dmg, is_crit, attacker, armor_pen, damage_mod, crit_mult if is_crit else 1.0)
-	var scaled := float(weapon_base_dmg) * damage_mod * (crit_mult if is_crit else 1.0)
+		return (target as EnemyController).receive_damage(weapon_base_dmg, is_crit, attacker, armor_pen, final_mod, crit_mult if is_crit else 1.0)
+	var scaled := float(weapon_base_dmg) * final_mod * (crit_mult if is_crit else 1.0)
 	return int(target.call("receive_damage", maxi(1, HealthComp.bankers_round(scaled)), is_crit, attacker, armor_pen))
 
 
@@ -87,6 +94,8 @@ static func resolve_player_attack(
 		var is_silenced := bool(weapon_def.get("silenced", false))
 		if is_silenced:
 			noise_r *= 0.35
+		if WorldState.perks != null:
+			noise_r *= WorldState.perks.get_noise_stink_multiplier()
 		_alert_enemies_by_noise(player, noise_r, space_state)
 		if WorldState.current_location_id == "raid_base" and WorldState.raid_sys != null:
 			WorldState.raid_sys.on_gunshot_fired(is_silenced)
@@ -180,7 +189,7 @@ static func resolve_player_attack(
 	var m_dmg_mod := dmg_mod
 	var medef_v: Variant = target.get("def") if target.get("def") is Dictionary else target.get("enemy_def")
 	if medef_v is Dictionary and bool((medef_v as Dictionary).get("has_riot_shield", false)):
-		var msh_res := PerkAndEffectSystem.compute_riot_shield_damage(weapon_base_dmg, target.global_position, enemy_fwd, player.global_position, false)
+		var msh_res := PerkAndEffectSystem.compute_riot_shield_damage(weapon_base_dmg, target.global_position, enemy_fwd, player.global_position, true)
 		if bool(msh_res.get("blocked", false)):
 			m_dmg_mod *= 0.25
 			AudioHub.play_sfx(str(msh_res.get("sfx", "sounds_police_station_shield_damage")), -4.0)

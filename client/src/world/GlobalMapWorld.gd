@@ -39,6 +39,8 @@ const CANON_LOCATIONS_POS := {
 	"sand_quarry": Vector3(8.77, 0.0, 34.03),
 	"dead_island": Vector3(-6.25, 0.0, 30.61),
 	"raid_base": Vector3(-20.42, 0.0, 5.85),
+	"rest_stop": Vector3(-14.20, 0.0, -9.60),
+	"destroyed_convoy": Vector3(-3.80, 0.0, 12.20),
 }
 
 var locations_pos: Dictionary = {} # loc_id -> Vector3
@@ -50,6 +52,8 @@ var _pin_anim: AnimationPlayer = null
 var _pin_clip: String = ""
 var _route_root: Node3D = null
 var _route_mat: StandardMaterial3D = null
+var _route_from_cached: String = ""
+var _route_to_cached: String = ""
 var _selected_loc: String = ""
 var _cam_target: Vector3 = Vector3.ZERO
 var _cam_dist: float = 24.5
@@ -105,7 +109,8 @@ func _build_map_geometry() -> void:
 				continue
 			if "mushroomsdecal" in mnm or (shn == "LDoE/TerrainDecal" and not (ms.get("texs", {}) as Dictionary).has("_MainTex")):
 				continue
-		SceneAssembler.build_render_item(ri, geo, false)
+		var cast_sh := not ("plane" in nm or "water" in nm or "road" in nm or "dirt" in nm or "decal" in nm or "ground" in nm)
+		SceneAssembler.build_render_item(ri, geo, cast_sh)
 
 	_route_root = Node3D.new()
 	_route_root.name = "RouteTrail"
@@ -144,7 +149,12 @@ func _build_camera_and_lighting() -> void:
 	sun.rotation_degrees = Vector3(-45.0, -60.0, 0.0)
 	sun.light_color = Color(1.0, 0.97, 0.86)
 	sun.light_energy = 0.65
-	sun.shadow_enabled = false
+	sun.shadow_enabled = true
+	sun.shadow_opacity = 0.45
+	sun.shadow_bias = 0.04
+	sun.shadow_normal_bias = 0.08
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sun.directional_shadow_max_distance = 110.0
 	add_child(sun)
 
 	var we := WorldEnvironment.new()
@@ -231,6 +241,10 @@ func set_route_preview(from_loc: String, to_loc: String) -> void:
 	_selected_loc = to_loc
 	if _route_root == null:
 		return
+	if from_loc == _route_from_cached and to_loc == _route_to_cached and _route_root.visible == (not to_loc.is_empty() and from_loc != to_loc):
+		return
+	_route_from_cached = from_loc
+	_route_to_cached = to_loc
 	for ch in _route_root.get_children():
 		ch.queue_free()
 	if from_loc == to_loc or to_loc.is_empty():

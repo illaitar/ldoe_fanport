@@ -98,26 +98,41 @@ static func assemble_scene(scene_id: String, root_node: Node3D, show_rooms_revea
 		cs.transform = Transform3D(Basis(q), Vector3(float(pa[0]), float(pa[1]), float(pa[2])))
 		col_body.add_child(cs)
 
-	# Lights (real extracted Unity point lights)
+	# Lights (real extracted Unity point & spot lights)
 	var lights_root := Node3D.new()
 	lights_root.name = "SceneLights"
 	root_node.add_child(lights_root)
 	var light_budget := 0
 	for l_v in (spec.get("lights", []) as Array):
-		if not (l_v is Dictionary) or light_budget >= 32:
+		if not (l_v is Dictionary) or light_budget >= 96:
 			continue
 		var ld := l_v as Dictionary
 		var lt := int(ld.get("type", 2))
+		var pa: Array = ld.get("pos", [0.0, 2.5, 0.0]) as Array
+		var ca: Array = ld.get("color", [1.0, 0.95, 0.85]) as Array
 		if lt == 2: # PointLight
 			var pl := OmniLight3D.new()
-			var pa: Array = ld.get("pos", [0, 2.5, 0])
-			var ca: Array = ld.get("color", [1, 0.95, 0.85])
 			pl.position = Vector3(float(pa[0]), float(pa[1]), float(pa[2]))
 			pl.light_color = Color(float(ca[0]), float(ca[1]), float(ca[2]))
 			pl.light_energy = clampf(float(ld.get("energy", 1.0)) * 0.85, 0.3, 2.4)
 			pl.omni_range = clampf(float(ld.get("range", 8.0)), 4.0, 14.0)
 			pl.shadow_enabled = false
 			lights_root.add_child(pl)
+			light_budget += 1
+		elif lt == 0: # SpotLight
+			var sl := SpotLight3D.new()
+			sl.position = Vector3(float(pa[0]), float(pa[1]), float(pa[2]))
+			if ld.has("quat"):
+				var qa: Array = ld.get("quat", [0.0, 0.0, 0.0, 1.0]) as Array
+				sl.quaternion = Quaternion(float(qa[0]), float(qa[1]), float(qa[2]), float(qa[3])).normalized()
+			else:
+				sl.rotation_degrees = Vector3(-90.0, 0.0, 0.0)
+			sl.light_color = Color(float(ca[0]), float(ca[1]), float(ca[2]))
+			sl.light_energy = clampf(float(ld.get("energy", 1.0)) * 0.85, 0.3, 2.4)
+			sl.spot_range = clampf(float(ld.get("range", 10.0)), 4.0, 18.0)
+			sl.spot_angle = clampf(float(ld.get("spot_angle", 50.0)) * 0.5, 14.0, 72.0)
+			sl.shadow_enabled = false
+			lights_root.add_child(sl)
 			light_budget += 1
 
 	return {

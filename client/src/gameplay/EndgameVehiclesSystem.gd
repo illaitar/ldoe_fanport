@@ -269,65 +269,94 @@ const NEW_RECIPES_SNIPPET := [
 	{
 		"id": "dog_enclosure",
 		"name": "Вольер для собак",
-		"result": "dog_enclosure",
-		"result_count": 1,
+		"description": "Постройка на базе для выращивания щенков и разведения собак.",
+		"output_item_id": "dog_enclosure",
+		"output_count": 1,
+		"category": "base",
 		"required_level": 10,
 		"bp_cost": 1,
-		"ingredients": {"pine_plank": 15, "iron_bar": 10, "rope": 10, "nails": 10},
+		"ingredients": [
+			{"item_id": "pine_plank", "count": 15},
+			{"item_id": "iron_bar", "count": 10},
+			{"item_id": "rope", "count": 10},
+			{"item_id": "nails", "count": 10},
+		],
 	},
 	{
 		"id": "dog_treat",
 		"name": "Лакомство для собак",
-		"result": "dog_treat",
-		"result_count": 2,
+		"description": "Восстанавливает выносливость компаньону «Верный друг».",
+		"output_item_id": "dog_treat",
+		"output_count": 2,
 		"required_level": 12,
 		"bp_cost": 1,
-		"ingredients": {"raw_meat": 2, "corn": 1},
+		"ingredients": [
+			{"item_id": "raw_meat", "count": 2},
+			{"item_id": "corn", "count": 1},
+		],
 	},
 	{
 		"id": "ash_plank",
 		"name": "Ясеневая доска",
-		"result": "ash_plank",
-		"result_count": 1,
+		"description": "Обработанная доска ясеня для топовых укреплений.",
+		"output_item_id": "ash_plank",
+		"output_count": 1,
 		"required_level": 24,
 		"bp_cost": 1,
-		"ingredients": {"ash_log": 2},
+		"ingredients": [
+			{"item_id": "ash_log", "count": 2},
+		],
 	},
 	{
 		"id": "peat_briquette",
 		"name": "Топливный брикет",
-		"result": "peat_briquette",
-		"result_count": 2,
+		"description": "Спрессованный торф для плавильни.",
+		"output_item_id": "peat_briquette",
+		"output_count": 2,
 		"required_level": 22,
 		"bp_cost": 1,
-		"ingredients": {"peat": 3},
+		"ingredients": [
+			{"item_id": "peat", "count": 3},
+		],
 	},
 	{
 		"id": "glass",
 		"name": "Стекло",
-		"result": "glass",
-		"result_count": 2,
+		"description": "Закалённое стекло из кварца и песка.",
+		"output_item_id": "glass",
+		"output_count": 2,
 		"required_level": 20,
 		"bp_cost": 1,
-		"ingredients": {"sand": 3, "quartz": 2},
+		"ingredients": [
+			{"item_id": "sand", "count": 3},
+			{"item_id": "quartz", "count": 2},
+		],
 	},
 	{
 		"id": "fiberglass",
 		"name": "Стекловолокно",
-		"result": "fiberglass",
-		"result_count": 1,
+		"description": "Композитный материал для катера и лаборатории.",
+		"output_item_id": "fiberglass",
+		"output_count": 1,
 		"required_level": 24,
 		"bp_cost": 2,
-		"ingredients": {"glass": 2, "rubber_parts": 1},
+		"ingredients": [
+			{"item_id": "glass", "count": 2},
+			{"item_id": "rubber_parts", "count": 1},
+		],
 	},
 	{
 		"id": "titanium_bar",
 		"name": "Титановый слиток",
-		"result": "titanium_bar",
-		"result_count": 1,
+		"description": "Сверхпрочный титановый сплав высшего тира.",
+		"output_item_id": "titanium_bar",
+		"output_count": 1,
 		"required_level": 28,
 		"bp_cost": 2,
-		"ingredients": {"titanium_ore": 4, "peat_briquette": 2},
+		"ingredients": [
+			{"item_id": "titanium_ore", "count": 4},
+			{"item_id": "peat_briquette", "count": 2},
+		],
 	},
 ]
 
@@ -540,10 +569,13 @@ func _check_completion(vehicle_id: String) -> bool:
 		atv_built = true
 		atv_fuel = maxf(atv_fuel, 60.0)
 		AudioHub.play_sfx("sounds_atv_engine_start", -2.0)
+		WorldState.notify_progression_event("assemble_vehicle", "atv", 1)
 	else:
 		boat_built = true
 		boat_fuel = maxf(boat_fuel, 60.0)
+		EndgameLocationZone.state["motorboat_built"] = true
 		AudioHub.play_sfx("audio_sounds_port_boat", -2.0)
+		WorldState.notify_progression_event("assemble_vehicle", "motorboat", 1)
 	var unlocks: Array = VEHICLE_UNLOCKS.get(vehicle_id, []) as Array
 	vehicle_completed.emit(vehicle_id, unlocks)
 	return true
@@ -1133,6 +1165,7 @@ static func _roll_endgame_chest_loot(loc_id: String, rng: RandomNumberGenerator)
 class EndgameHarvestNode extends StaticBody3D:
 	var resource_kind: String = "peat"
 	var required_tool: String = ""
+	var required_tool_tier: int = 1
 	var yield_item: String = "peat"
 	var yield_per_hit: int = 1
 	var hits_left: int = 3
@@ -1161,6 +1194,7 @@ class EndgameHarvestNode extends StaticBody3D:
 				empty_mesh = "Swamp_Tree_Stump_Dark_01"
 				mat_name = "Swamp_Tree_Weak_Infected"
 				required_tool = "hatchet"
+				required_tool_tier = 2
 				yield_item = "ash_log"
 				yield_per_hit = 1
 				hits_left = 4
@@ -1193,6 +1227,7 @@ class EndgameHarvestNode extends StaticBody3D:
 				empty_mesh = "Resource_Quartz_Split"
 				mat_name = "Quartz_Resource"
 				required_tool = "pickaxe"
+				required_tool_tier = 2
 				yield_item = "quartz"
 				yield_per_hit = 1
 				hits_left = 3
@@ -1214,6 +1249,7 @@ class EndgameHarvestNode extends StaticBody3D:
 				empty_mesh = "titanium_ore_small_cut"
 				mat_name = "Titanium_Lode_Item"
 				required_tool = "pickaxe"
+				required_tool_tier = 2
 				yield_item = "titanium_ore"
 				yield_per_hit = 1
 				hits_left = 4
@@ -1283,12 +1319,18 @@ class EndgameHarvestNode extends StaticBody3D:
 			EventBus.toast_requested.emit("Инвентарь полон!")
 			return false
 		if not required_tool.is_empty():
-			if not player.equipment.consume_tool_durability(required_tool, player.inventory, 1):
-				var label := "топор" if required_tool == "hatchet" else "кирка"
+			if not player.equipment.consume_tool_durability(required_tool, player.inventory, 1, required_tool_tier):
+				var label := ("железный топор" if required_tool_tier >= 2 else "топор") if required_tool == "hatchet" else ("железная кирка" if required_tool_tier >= 2 else "кирка")
 				EventBus.toast_requested.emit("Нужен %s!" % label)
 				return false
 		hits_left -= 1
-		var added := player.inventory.add_item(yield_item, yield_per_hit)
+		var qty := yield_per_hit
+		if WorldState.perks != null:
+			if resource_kind == "ash_tree" and randf() < WorldState.perks.get_wood_bonus_chance():
+				qty += 1
+			elif resource_kind in ["quartz", "titanium"] and randf() < WorldState.perks.get_ore_bonus_chance():
+				qty += 1
+		var added := player.inventory.add_item(yield_item, qty)
 		if added > 0:
 			var def := ConfigDB.get_item(yield_item)
 			EventBus.floating_delta_requested.emit("+%d %s" % [added, str(def.get("name", yield_item))], false)

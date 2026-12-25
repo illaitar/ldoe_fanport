@@ -4,7 +4,8 @@ extends StaticBody3D
 
 var resource_kind: String = "tree"  # tree, oak, rock, iron, copper, berry, fiber, wood, stone, mushroom
 var prefab_id: String = "pine_tree"
-var required_tool: String = ""      # "", "hatchet", "pickaxe", "iron_hatchet", "iron_pickaxe"
+var required_tool: String = ""      # "", "hatchet", "pickaxe"
+var required_tool_tier: int = 1     # 1=Stone/Iron, 2=Iron only (oak, maple, copper)
 var yield_item: String = "wood_log"
 var yield_per_hit: int = 1
 var hits_left: int = 3
@@ -44,15 +45,15 @@ func setup(kind: String, vfx: VfxPool, prefab_override: String = "") -> void:
 	prefab_id = prefab_override if not prefab_override.is_empty() else default_prefab_for_kind(kind)
 	match kind:
 		"tree":
-			required_tool = "hatchet"; yield_item = "wood_log"; hits_left = 3; yield_per_hit = 1; swing_time = 0.85; disp = "Сосна"
+			required_tool = "hatchet"; required_tool_tier = 1; yield_item = "wood_log"; hits_left = 3; yield_per_hit = 1; swing_time = 0.85; disp = "Сосна"
 		"oak", "maple":
-			required_tool = "hatchet"; yield_item = "oak_log"; hits_left = 4; yield_per_hit = 1; swing_time = 0.95; disp = "Дуб"
+			required_tool = "hatchet"; required_tool_tier = 2; yield_item = "oak_log"; hits_left = 4; yield_per_hit = 1; swing_time = 0.95; disp = "Дуб"
 		"rock":
-			required_tool = "pickaxe"; yield_item = "stone"; hits_left = 3; yield_per_hit = 1; swing_time = 0.9; disp = "Известняк"
+			required_tool = "pickaxe"; required_tool_tier = 1; yield_item = "stone"; hits_left = 3; yield_per_hit = 1; swing_time = 0.9; disp = "Известняк"
 		"iron":
-			required_tool = "pickaxe"; yield_item = "iron_ore"; hits_left = 3; yield_per_hit = 1; swing_time = 0.95; disp = "Железная руда"
+			required_tool = "pickaxe"; required_tool_tier = 1; yield_item = "iron_ore"; hits_left = 3; yield_per_hit = 1; swing_time = 0.95; disp = "Железная руда"
 		"copper":
-			required_tool = "pickaxe"; yield_item = "copper_ore"; hits_left = 4; yield_per_hit = 1; swing_time = 1.0; disp = "Медная руда"
+			required_tool = "pickaxe"; required_tool_tier = 2; yield_item = "copper_ore"; hits_left = 4; yield_per_hit = 1; swing_time = 1.0; disp = "Медная руда"
 		"berry":
 			required_tool = ""; yield_item = "berries"; hits_left = 1; yield_per_hit = 3; swing_time = 0.75; disp = "Куст ягод"
 		"fiber":
@@ -143,12 +144,18 @@ func apply_hit(player: PlayerController) -> bool:
 		EventBus.toast_requested.emit("Инвентарь полон!")
 		return false
 	if not required_tool.is_empty():
-		if not player.equipment.consume_tool_durability(required_tool, player.inventory, 1):
-			var label := "топор" if required_tool == "hatchet" else "кирка"
+		if not player.equipment.consume_tool_durability(required_tool, player.inventory, 1, required_tool_tier):
+			var label := ("железный топор" if required_tool_tier >= 2 else "топор") if required_tool == "hatchet" else ("железная кирка" if required_tool_tier >= 2 else "кирка")
 			EventBus.toast_requested.emit("Нужен %s!" % label)
 			return false
 	hits_left -= 1
-	var added := player.inventory.add_item(yield_item, yield_per_hit)
+	var drop_qty := yield_per_hit
+	if WorldState.perks != null:
+		if resource_kind in ["tree", "oak", "maple"] and randf() < WorldState.perks.get_wood_bonus_chance():
+			drop_qty += 1
+		elif resource_kind in ["rock", "iron", "copper"] and randf() < WorldState.perks.get_ore_bonus_chance():
+			drop_qty += 1
+	var added := player.inventory.add_item(yield_item, drop_qty)
 	if added > 0:
 		var def := ConfigDB.get_item(yield_item)
 		EventBus.floating_delta_requested.emit("+%d %s" % [added, str(def.get("name", yield_item))], false)

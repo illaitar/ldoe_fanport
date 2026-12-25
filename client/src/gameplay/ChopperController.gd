@@ -720,9 +720,10 @@ func _physics_process(delta: float) -> void:
 
 	# Fuel consumption proportional to distance driven
 	if has_fuel:
-		var fuel_used := dist_moved * FUEL_PER_METER
+		var fuel_mult := WorldState.perks.get_fuel_cost_multiplier() if WorldState.perks != null else 1.0
+		var fuel_used := dist_moved * FUEL_PER_METER * fuel_mult
 		if absf(input_torque) > INPUT_DEADZONE:
-			fuel_used += FUEL_IDLE_PER_SEC * delta
+			fuel_used += FUEL_IDLE_PER_SEC * delta * fuel_mult
 		if fuel_used > 0.0:
 			WorldState.chopper_fuel = maxf(0.0, WorldState.chopper_fuel - fuel_used)
 			if WorldState.chopper_fuel <= 0.0 and not _stalled_notified:

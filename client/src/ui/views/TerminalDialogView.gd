@@ -234,7 +234,7 @@ func _on_key_press(ch: String) -> void:
 			_entered = _entered.substr(0, _entered.length() - 1)
 	elif ch != "*" and _entered.length() < 8:
 		_entered += ch
-	AudioHub.play_sfx("sounds_button_click", -8.0)
+	AudioHub.play_sfx("audio_sounds_terminal_click", -8.0)
 	_blink_t = 0.0
 	_refresh_input()
 

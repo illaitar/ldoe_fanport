@@ -503,6 +503,10 @@ func _tick_attack(delta: float, to_p: Vector3, dist: float) -> void:
 		rotation.y = lerp_angle(rotation.y, atan2(to_p.x, to_p.z), minf(1.0, 14.0 * delta))
 	if _attack_cd > 0.0:
 		return
+	var wlos := CombatSystem.has_line_of_sight(get_world_3d().direct_space_state, global_position, player_ref.global_position)
+	if not bool(wlos["clear"]):
+		_set_state(AiState.CHASE)
+		return
 	_attack_cd = float(def.get("attack_cd", 1.0))
 	var sfx := str(def.get("attack_sfx", ""))
 	if not sfx.is_empty():

@@ -50,6 +50,7 @@ var _cast_target: Node3D = null
 var _cast_was_sneaking: bool = false
 var _burst_shots: int = 0
 var _burst_reset_t: float = 0.0
+var _last_bonus_max_hp: int = 0
 var _combo_idx: int = 0
 var _footstep_timer: float = 0.0
 var _active_harvest: Node3D = null
@@ -60,6 +61,8 @@ var _search_duration: float = 1.0
 var _cur_anim: String = ""
 var _auto_path: PackedVector3Array = PackedVector3Array()
 var _auto_repath_t: float = 0.0
+var _audio_listener: AudioListener3D = null
+var _torch_light: OmniLight3D = null
 
 
 func _ready() -> void:
@@ -101,6 +104,22 @@ func _ready() -> void:
 		add_child(rroot)
 		anim_player = rig["anim_player"] as AnimationPlayer
 		hand_mount = rig["hand_mount"] as Node3D
+
+	_audio_listener = AudioListener3D.new()
+	_audio_listener.name = "PlayerAudioListener"
+	_audio_listener.position = Vector3(0.0, 1.4, 0.0)
+	add_child(_audio_listener)
+	_audio_listener.make_current()
+
+	_torch_light = OmniLight3D.new()
+	_torch_light.name = "PlayerTorchLight"
+	_torch_light.position = Vector3(0.0, 2.2, 0.0)
+	_torch_light.light_color = Color(1.0, 0.90, 0.74)
+	_torch_light.light_energy = 1.15
+	_torch_light.omni_range = 10.5
+	_torch_light.shadow_enabled = false
+	_torch_light.visible = false
+	add_child(_torch_light)
 
 	# Soft grounded contact shadow disc (anchors survivor feet on bunker grates & lab floors where sun shadows are off!)
 	var bsh := MeshInstance3D.new()
@@ -157,13 +176,24 @@ func _physics_process(delta: float) -> void:
 		return
 	if WorldState.perks != null:
 		WorldState.perks.tick(delta, health)
-		var want_max_hp := 100 + WorldState.perks.get_bonus_max_hp()
-		if health.max_hp != want_max_hp:
-			var diff_hp := want_max_hp - health.max_hp
+		var bonus_hp := WorldState.perks.get_bonus_max_hp()
+		var base_max_hp := 100 + bonus_hp
+		var want_max_hp := mini(base_max_hp, health.max_hp_cap) if health.max_hp_cap > 0 else base_max_hp
+		if bonus_hp > _last_bonus_max_hp:
+			var gained := bonus_hp - _last_bonus_max_hp
+			_last_bonus_max_hp = bonus_hp
 			health.max_hp = want_max_hp
-			if diff_hp > 0:
-				health.hp = mini(health.max_hp, health.hp + diff_hp)
-	var is_cold_zone := (WorldState.current_location_id == "bunker_alfa" and WorldState.bunker_floor == 4 and not WorldState.bunker_warm_gen_fixed and BunkerZone.is_pos_in_frost_room(global_position))
+			health.hp = mini(health.max_hp, health.hp + gained)
+			health.hp_changed.emit(health.hp, health.max_hp)
+		else:
+			_last_bonus_max_hp = bonus_hp
+			if health.max_hp != want_max_hp:
+				health.max_hp = want_max_hp
+				if health.hp > health.max_hp:
+					health.hp = health.max_hp
+				health.hp_changed.emit(health.hp, health.max_hp)
+	var cur_loc_biome := str(ConfigDB.get_location(WorldState.current_location_id).get("biome", ""))
+	var is_cold_zone := (cur_loc_biome == "winter") or (WorldState.current_location_id == "bunker_alfa" and WorldState.bunker_floor == 4 and not WorldState.bunker_warm_gen_fixed and BunkerZone.is_pos_in_frost_room(global_position))
 	var needs_running := (WorldState.current_location_id != "global_map")
 	var cold_res := equipment.get_cold_resist() + (1.0 - WorldState.perks.get_cold_rate_multiplier() if WorldState.perks != null else 0.0)
 	status.tick(delta, health, is_cold_zone, clampf(cold_res, 0.0, 0.95), needs_running)
@@ -290,18 +320,42 @@ func _move_with_input(stick: Vector2, delta: float) -> void:
 	_footstep_timer -= delta
 	if _footstep_timer <= 0.0:
 		_footstep_timer = 0.52 if is_sneaking else (0.31 if is_running_gait else 0.44)
-		var underground := (WorldState.current_location_id == "bunker_alfa" and WorldState.bunker_floor >= 1)
+		var loc_id := WorldState.current_location_id
+		var is_concrete := (
+			(loc_id == "bunker_alfa" and WorldState.bunker_floor >= 1)
+			or (loc_id == "bunker_bravo" and WorldState.bunker_floor >= 1)
+			or loc_id in ["genesis_lab", "sewers", "police_station", "gas_station", "motel", "port", "factory"]
+		)
+		var on_wood_floor := false
+		if loc_id == "home_base":
+			var gx := int(floor(global_position.x / 2.0))
+			var gz := int(floor(global_position.z / 2.0))
+			var tk := "%d,%d" % [gx, gz]
+			if WorldState.home_tiles.has(tk):
+				var td := WorldState.home_tiles[tk] as Dictionary
+				if int(td.get("floor", 0)) > 0:
+					on_wood_floor = true
 		var step_sfx := ""
-		if underground:
-			var r_i := 1 + (randi() % 4)
-			step_sfx = ("sounds_character_concrete_invisible_footsteps%d" % (1 + (randi() % 2))) if is_sneaking else ("sounds_character_concrete_footsteps%d" % r_i)
+		if is_concrete:
+			step_sfx = ("sounds_character_concrete_invisible_footsteps%d" % (1 + (randi() % 2))) if is_sneaking else ("sounds_character_concrete_footsteps%d" % (1 + (randi() % 4)))
+		elif on_wood_floor:
+			step_sfx = "sounds_character_footsteps_wood%d" % (1 + (randi() % 3))
+		elif is_sneaking:
+			step_sfx = "audio_sounds_character_footsteps_stealth_bush%d" % (1 + (randi() % 4))
 		else:
-			step_sfx = "audio_sounds_character_footsteps_stealth_bush4" if is_sneaking else ("sounds_character_footsteps5" if is_running_gait else "sounds_character_footsteps_wood1")
+			step_sfx = "sounds_character_footsteps%d" % (2 + (randi() % 4))
 		AudioHub.play_sfx(step_sfx, -12.0 if is_sneaking else -9.5, randf_range(0.92, 1.08))
+
+
+func set_torch_enabled(enabled: bool) -> void:
+	if _torch_light != null:
+		_torch_light.visible = enabled
 
 
 func perform_attack() -> void:
 	if state == State.DEAD or _attack_cd > 0.0 or _cast_active:
+		return
+	if WorldState.perks != null and WorldState.perks.is_stunned():
 		return
 	var db_c := DragBoxCarrier.get_or_attach(self)
 	if db_c != null and not db_c.can_attack():
@@ -424,6 +478,11 @@ func set_sneaking(v: bool) -> void:
 
 
 func set_auto_mode(v: bool) -> void:
+	if v:
+		var db_chk := get_node_or_null("DragBoxCarrier") as DragBoxCarrier
+		if db_chk != null and db_chk.is_carrying():
+			EventBus.toast_requested.emit("Нельзя включить авто-режим с тяжёлым грузом!")
+			return
 	if is_auto_mode == v:
 		return
 	is_auto_mode = v
@@ -435,7 +494,8 @@ func _can_harvest_node(node: Node) -> bool:
 	if not is_instance_valid(node) or bool(node.get("depleted")):
 		return false
 	var req_tool := str(node.get("required_tool")) if node.get("required_tool") != null else ""
-	if not req_tool.is_empty() and not _has_tool_available(req_tool):
+	var req_tier := int(node.get("required_tool_tier")) if node.get("required_tool_tier") != null else 1
+	if not req_tool.is_empty() and not _has_tool_available(req_tool, req_tier):
 		return false
 	var yitem := str(node.get("yield_item")) if node.get("yield_item") != null else ""
 	if not yitem.is_empty() and inventory != null and not inventory.can_add_item(yitem, 1):
@@ -453,9 +513,10 @@ func start_harvest(node: Node3D) -> void:
 			set_auto_mode(false)
 		return
 	var req_tool := str(node.get("required_tool"))
+	var req_tier := int(node.get("required_tool_tier")) if node.get("required_tool_tier") != null else 1
 	if not req_tool.is_empty():
-		if not equipment.has_tool(req_tool, inventory):
-			var label := "топор" if req_tool == "hatchet" else "кирка"
+		if not equipment.has_tool(req_tool, inventory, req_tier):
+			var label := ("железный топор" if req_tier >= 2 else "топор") if req_tool == "hatchet" else ("железная кирка" if req_tier >= 2 else "кирка")
 			EventBus.toast_requested.emit("Нужен %s!" % label)
 			return
 		# Temporarily show tool in hand visual WITHOUT unequipping active weapon (GatheringLocationAction RVA 0x455ACAC)!
@@ -535,11 +596,13 @@ func _cancel_timed_actions() -> void:
 		state = State.IDLE
 
 
-func _has_tool_available(tool_kind: String) -> bool:
-	return equipment.has_tool(tool_kind, inventory)
+func _has_tool_available(tool_kind: String, min_tier: int = 1) -> bool:
+	return equipment.has_tool(tool_kind, inventory, min_tier)
 
 
 func use_quick_slot(slot_name: String) -> void:
+	if WorldState.perks != null and WorldState.perks.is_stunned():
+		return
 	if slot_name == "quick_2" and not WorldState.extra_pocket_unlocked:
 		EventBus.toast_requested.emit("Дополнительный карман заблокирован!")
 		return
@@ -608,29 +671,145 @@ func _throw_grenade(def: Dictionary, slot_name: String, slot_data: Dictionary) -
 		d.y = 0.0
 		if d.length_squared() > 0.01:
 			rotation.y = atan2(d.x, d.z)
-	if vfx_pool != null:
-		vfx_pool.spawn_aoe_ring(impact, rad, 0.55, Color(1.0, 0.45, 0.12, 0.65))
-		vfx_pool.spawn_debris(impact, Color(0.85, 0.45, 0.18))
-	AudioHub.play_sfx("sounds_weapons_shotgun", 1.0, 0.65)
-	var hits := 0
-	var space := get_world_3d().direct_space_state
-	for n in get_tree().get_nodes_in_group("enemies"):
-		if n is Node3D and n.has_method("is_alive_enemy") and bool(n.call("is_alive_enemy")):
-			var en := n as Node3D
-			var dist := Vector2(en.global_position.x - impact.x, en.global_position.z - impact.z).length()
-			if dist <= rad:
-				var los := CombatSystem.has_line_of_sight(space, impact, en.global_position)
-				if bool(los["clear"]) and en.has_method("receive_damage"):
-					var dealt: int = en.call("receive_damage", dmg, true, self)
-					EventBus.damage_dealt.emit(en, dealt, true, en.global_position)
-					hits += 1
 	var rem := int(slot_data["count"]) - 1
 	if rem <= 0:
 		equipment.set_slot(slot_name, {})
 	else:
 		slot_data["count"] = rem
 		equipment.set_slot(slot_name, slot_data)
-	EventBus.toast_requested.emit("Граната! Задето врагов: %d" % hits)
+	var fuse_sec := 0.75
+	if vfx_pool != null:
+		vfx_pool.spawn_aoe_ring(impact, rad, fuse_sec, Color(1.0, 0.35, 0.10, 0.55))
+	EventBus.toast_requested.emit("Граната брошена!")
+	var tw := create_tween()
+	tw.tween_interval(fuse_sec)
+	tw.tween_callback(func() -> void:
+		if not is_inside_tree():
+			return
+		if vfx_pool != null:
+			vfx_pool.spawn_explosion(impact, rad)
+		AudioHub.play_3d("sounds_other_barrel_explosion", impact, 1.0)
+		var hits := 0
+		var space := get_world_3d().direct_space_state
+		for n in get_tree().get_nodes_in_group("enemies"):
+			if n is Node3D and n.has_method("is_alive_enemy") and bool(n.call("is_alive_enemy")):
+				var en := n as Node3D
+				var dist := Vector2(en.global_position.x - impact.x, en.global_position.z - impact.z).length()
+				if dist <= rad:
+					var los := CombatSystem.has_line_of_sight(space, impact, en.global_position)
+					if bool(los["clear"]) and en.has_method("receive_damage"):
+						var dealt: int = en.call("receive_damage", dmg, true, self)
+						EventBus.damage_dealt.emit(en, dealt, true, en.global_position)
+						hits += 1
+		var self_d := Vector2(global_position.x - impact.x, global_position.z - impact.z).length()
+		if self_d <= rad * 0.75 and state != State.DEAD:
+			var slos := CombatSystem.has_line_of_sight(space, impact, global_position)
+			if bool(slos["clear"]):
+				receive_enemy_hit(maxi(25, int(float(dmg) * 0.35)), false, self)
+		EventBus.toast_requested.emit("Взрыв гранаты! Задето врагов: %d" % hits)
+	)
+
+
+func trigger_weapon_active_skill() -> bool:
+	if state == State.DEAD or WorldState.weapon_mods == null:
+		return false
+	if WorldState.perks != null and WorldState.perks.is_stunned():
+		return false
+	var wdef := equipment.get_weapon_def()
+	var wid := str(wdef.get("id", ""))
+	if wid.is_empty():
+		return false
+	var res := WorldState.weapon_mods.trigger_active_skill(wid, wdef)
+	if not bool(res.get("ok", false)):
+		var rsn := str(res.get("reason", ""))
+		if not rsn.is_empty():
+			EventBus.toast_requested.emit(rsn)
+		return false
+	var skill_id := str(res.get("skill_id", ""))
+	var base_dmg := int(wdef.get("damage", 20))
+	var skill_dmg := maxi(1, int(res.get("damage", base_dmg)))
+	var wrange := float(wdef.get("range", 8.0))
+	var target := current_enemy_target if is_instance_valid(current_enemy_target) else _find_best_enemy(wrange + 1.5, true)
+	var space := get_world_3d().direct_space_state
+	var fwd := Vector3(sin(rotation.y), 0.0, cos(rotation.y))
+	if is_instance_valid(target):
+		var to_t := target.global_position - global_position
+		to_t.y = 0.0
+		if to_t.length_squared() > 0.01:
+			fwd = to_t.normalized()
+			rotation.y = atan2(fwd.x, fwd.z)
+	var muzzle := muzzle_marker.global_position if is_instance_valid(muzzle_marker) else (global_position + Vector3(0.0, 1.25, 0.0))
+	match skill_id:
+		"grenade_launcher":
+			var impact := target.global_position if is_instance_valid(target) else (global_position + fwd * minf(wrange, 7.5))
+			var rad := maxf(3.0, float(res.get("aoe_radius", 3.5)))
+			var gl_dmg := maxi(80, skill_dmg)
+			if vfx_pool != null:
+				vfx_pool.spawn_explosion(impact, rad)
+			AudioHub.play_3d("sounds_other_barrel_explosion", impact, 0.5)
+			for n in get_tree().get_nodes_in_group("enemies"):
+				if n is Node3D and n.has_method("is_alive_enemy") and bool(n.call("is_alive_enemy")):
+					var en := n as Node3D
+					if Vector2(en.global_position.x - impact.x, en.global_position.z - impact.z).length() <= rad:
+						if bool(CombatSystem.has_line_of_sight(space, impact, en.global_position)["clear"]) and en.has_method("receive_damage"):
+							var dealt: int = en.call("receive_damage", gl_dmg, true, self, 0.2)
+							EventBus.damage_dealt.emit(en, dealt, true, en.global_position)
+		"spread_shot":
+			var hits := 0
+			var hit_pts: Array[Vector3] = []
+			AudioHub.play_sfx("sounds_weapons_shotgun", 0.5, 0.92)
+			for n in get_tree().get_nodes_in_group("enemies"):
+				if hits >= 6:
+					break
+				if n is Node3D and n.has_method("is_alive_enemy") and bool(n.call("is_alive_enemy")):
+					var en := n as Node3D
+					if CombatSystem.is_in_cone_deg(global_position, fwd, en.global_position, wrange + 1.0, 28.0):
+						if bool(CombatSystem.has_line_of_sight(space, global_position, en.global_position)["clear"]) and en.has_method("receive_damage"):
+							var dealt: int = en.call("receive_damage", skill_dmg, true, self, 0.15)
+							EventBus.damage_dealt.emit(en, dealt, true, en.global_position)
+							hit_pts.append(en.global_position + Vector3(0.0, 1.0, 0.0))
+							hits += 1
+			if vfx_pool != null:
+				vfx_pool.spawn_shotgun_blast(muzzle, fwd, wrange + 1.0, hit_pts)
+		"leg_shot":
+			if is_instance_valid(target) and target.has_method("receive_damage"):
+				var dealt: int = target.call("receive_damage", skill_dmg, true, self, 0.15)
+				EventBus.damage_dealt.emit(target, dealt, true, target.global_position)
+				if vfx_pool != null:
+					vfx_pool.spawn_gunshot(muzzle, target.global_position + Vector3(0.0, 0.7, 0.0), true)
+				if target is EnemyController:
+					var ec := target as EnemyController
+					ec.def = ec.def.duplicate(true)
+					ec.def["move_speed"] = maxf(0.8, float(ec.def.get("move_speed", 2.5)) * 0.55)
+			AudioHub.play_sfx("sounds_weapons_glock", 0.0, 0.88)
+		"heavy_burst":
+			if is_instance_valid(target) and target.has_method("receive_damage"):
+				var dealt: int = target.call("receive_damage", maxi(skill_dmg, int(float(base_dmg) * 2.2)), true, self, 0.25)
+				EventBus.damage_dealt.emit(target, dealt, true, target.global_position)
+				if vfx_pool != null:
+					vfx_pool.spawn_gunshot(muzzle, target.global_position + Vector3(0.0, 1.0, 0.0), true)
+			AudioHub.play_sfx("sounds_weapons_m16", 0.0, 1.05)
+		"gut_hook":
+			if is_instance_valid(target) and target.has_method("receive_damage"):
+				var dealt: int = target.call("receive_damage", skill_dmg, true, self, 0.20)
+				EventBus.damage_dealt.emit(target, dealt, true, target.global_position)
+				var bleed_tw := create_tween()
+				for _bi in range(3):
+					bleed_tw.tween_interval(1.0)
+					bleed_tw.tween_callback(func() -> void:
+						if is_instance_valid(target) and target.has_method("is_alive_enemy") and bool(target.call("is_alive_enemy")):
+							var bd: int = target.call("receive_damage", 12, false, self, 1.0)
+							EventBus.damage_dealt.emit(target, bd, false, target.global_position)
+					)
+			AudioHub.play_sfx("sounds_hit_01", 0.0, 0.85)
+		"piercing_blow":
+			if is_instance_valid(target) and target.has_method("receive_damage"):
+				var dealt: int = target.call("receive_damage", skill_dmg, true, self, 1.0)
+				EventBus.damage_dealt.emit(target, dealt, true, target.global_position)
+			AudioHub.play_sfx("sounds_hit_01", 0.0, 1.15)
+	equipment.consume_weapon_durability(2, inventory)
+	EventBus.floating_delta_requested.emit(str(res.get("name", skill_id)).to_upper(), false)
+	return true
 
 
 func _on_action_triggered(action_name: String) -> void:
@@ -653,7 +832,15 @@ func _on_action_triggered(action_name: String) -> void:
 				use_quick_slot("quick_2")
 		"active_skill":
 			if WorldState.perks != null:
-				WorldState.perks.trigger_active_skill(health)
+				var sk_res := WorldState.perks.trigger_active_skill(health)
+				if bool(sk_res.get("ok", false)) and str(sk_res.get("skill_id", "")) == "roll":
+					var dash_dist := float(sk_res.get("dash_distance", 3.2))
+					var dash_dir := Vector3(sin(rotation.y), 0.0, cos(rotation.y)).normalized()
+					move_and_collide(dash_dir * dash_dist)
+					global_position.y = 0.0
+					EventBus.floating_delta_requested.emit("ПЕРЕКАТ!", false)
+		"weapon_skill":
+			trigger_weapon_active_skill()
 		"drop_cargo":
 			var db_d := DragBoxCarrier.get_or_attach(self)
 			if db_d != null and db_d.is_carrying():
@@ -715,6 +902,12 @@ func _find_best_enemy(max_dist: float, require_los: bool = false) -> Node3D:
 
 
 func _tick_auto_mode(delta: float) -> void:
+	if WorldState.perks != null and WorldState.perks.is_stunned():
+		return
+	var db_chk := get_node_or_null("DragBoxCarrier") as DragBoxCarrier
+	if db_chk != null and db_chk.is_carrying():
+		set_auto_mode(false)
+		return
 	# If actively harvesting or searching, let the timed action finish cleanly
 	if state == State.HARVEST:
 		_tick_harvest(delta)
@@ -723,7 +916,7 @@ func _tick_auto_mode(delta: float) -> void:
 		_tick_search(delta)
 		return
 
-	var en := _find_best_enemy(14.0)
+	var en := _find_best_enemy(14.0, true)
 	var target_node: Node3D = en
 	var want_attack := true
 	var skipped_inv_full := false
@@ -739,7 +932,8 @@ func _tick_auto_mode(delta: float) -> void:
 				if parent_res == null or bool(parent_res.get("depleted")):
 					continue
 				var req_tool := str(parent_res.get("required_tool")) if parent_res.get("required_tool") != null else ""
-				if not _has_tool_available(req_tool):
+				var req_tier := int(parent_res.get("required_tool_tier")) if parent_res.get("required_tool_tier") != null else 1
+				if not _has_tool_available(req_tool, req_tier):
 					continue
 				var yitem := str(parent_res.get("yield_item")) if parent_res.get("yield_item") != null else ""
 				if not yitem.is_empty() and inventory != null and not inventory.can_add_item(yitem, 1):
@@ -797,7 +991,12 @@ func _tick_auto_mode(delta: float) -> void:
 		dir = dir.normalized()
 		state = State.MOVE
 		is_running_gait = true
-		velocity = dir * (RUN_SPEED + equipment.get_move_speed_bonus())
+		var auto_spd := RUN_SPEED + equipment.get_move_speed_bonus()
+		if status != null and status.is_freezing:
+			auto_spd *= 0.65
+		if WorldState.perks != null:
+			auto_spd *= WorldState.perks.get_move_speed_multiplier()
+		velocity = dir * auto_spd
 		move_and_slide()
 		global_position.y = 0.0
 		rotation.y = lerp_angle(rotation.y, atan2(dir.x, dir.z), minf(1.0, ROT_SPEED * delta))

@@ -869,7 +869,7 @@ func place_furniture(kind: String, gx: int, gz: int, rot_step: int = 0, home_til
 
 	furniture[fid] = entry
 	_spawn_furniture_node(fid)
-	AudioHub.play_sfx("sounds_builder_landing", -2.0)
+	AudioHub.play_sfx("audio_sounds_builder_landing", -2.0)
 	furniture_changed.emit()
 	return fid
 
@@ -889,7 +889,7 @@ func move_furniture(fid: String, new_gx: int, new_gz: int, new_rot: int = -1, ho
 		entry["rot_step"] = posmod(new_rot, 4)
 	furniture[fid] = entry
 	_update_node_transform(fid)
-	AudioHub.play_sfx("sounds_builder_landing", -3.0)
+	AudioHub.play_sfx("audio_sounds_builder_landing", -3.0)
 	furniture_changed.emit()
 	return true
 
@@ -1066,7 +1066,7 @@ func upgrade_chest(fid: String, inv: InventoryComp) -> bool:
 	furniture[fid] = entry
 	_despawn_furniture_node(fid)
 	_spawn_furniture_node(fid)
-	AudioHub.play_sfx("sounds_builder_landing", -1.5)
+	AudioHub.play_sfx("audio_sounds_builder_landing", -1.5)
 	EventBus.toast_requested.emit("Хранилище улучшено до «%s» (%d ячеек)!" % [get_furniture_display_name(str(entry["kind"])), int(entry["capacity"])])
 	furniture_changed.emit()
 	return true
@@ -1320,6 +1320,7 @@ func recycler_tick(fid: String, delta: float, rng_override: RandomNumberGenerato
 	entry["recycler"] = rs
 	furniture[fid] = entry
 	if completed > 0:
+		WorldState.notify_progression_event("recycle_item", iid, completed)
 		furniture_changed.emit()
 	return completed
 

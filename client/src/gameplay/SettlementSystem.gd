@@ -365,7 +365,7 @@ func upgrade_building(bid: String, inv: InventoryComp) -> bool:
 	buildings[bid] = new_lv
 	if bid == "headquarters" and new_lv > vehicle_grade:
 		vehicle_grade = new_lv
-	AudioHub.play_sfx("sounds_builder_landing", -2.0)
+	AudioHub.play_sfx("audio_sounds_builder_landing", -2.0)
 	EventBus.toast_requested.emit("Поселение: «%s» улучшено до Ур.%d!" % [str((BUILDINGS[bid] as Dictionary)["name"]), new_lv])
 	building_upgraded.emit(bid, new_lv)
 	state_changed.emit()

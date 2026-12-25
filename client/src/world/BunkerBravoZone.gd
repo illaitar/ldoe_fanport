@@ -15,9 +15,9 @@ signal boss_phase_changed(boss_id: String, phase_name: String, hp: int, max_hp: 
 const FLOOR_SCENES := {
 	0: "bravo_surface",
 	1: "bravo_lobby",
-	2: "bravo_floor4", # APK Bunker_Bravo_Level_2 carries "FLOOR 02" signage
-	3: "bravo_floor3", # APK Bunker_Bravo_Level_1 carries "FLOOR 03" signage
-	4: "bravo_floor2", # APK Bunker_Bravo_Level_0 carries "FLOOR 04" signage
+	2: "bravo_floor4", # APK Bunker_Bravo_Level_2 carries "FLOOR 02" wall stencil
+	3: "bravo_floor3", # APK Bunker_Bravo_Level_1 carries "FLOOR 03" wall stencil
+	4: "bravo_floor2", # APK Bunker_Bravo_Level_0 carries "FLOOR 04" wall stencil
 }
 
 const FLOOR_TITLES := {
@@ -602,6 +602,7 @@ var active_hazards: Array[Dictionary] = []
 var _player: PlayerController = null
 var _vfx: VfxPool = null
 var _spec: Dictionary = {}
+var _persist_enabled: bool = true
 var _door_groups: Dictionary = {}
 var _exiting_to_map: bool = false
 var _rad_emit_accum: float = 0.0
@@ -610,8 +611,12 @@ var _last_rad_rate: float = 0.0
 
 
 func _ready() -> void:
-	# Run after PlayerController._physics_process so radiation Max-HP cap stays authoritative
 	process_physics_priority = 50
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(_player) and _player.health != null:
+		_player.health.max_hp_cap = -1
 
 
 class BravoBossController extends EnemyController:
@@ -1022,6 +1027,8 @@ static func reset_bravo_state() -> void:
 	antirad_buff_timer = 0.0
 	antirad_buff_resist = 0.0
 	floor_elapsed_sec = 0.0
+	if WorldState != null:
+		WorldState.clear_zone_persistence("bunker_bravo")
 
 
 static func is_terminal_repaired(buff_id: String) -> bool:
@@ -1174,8 +1181,8 @@ func build_floor(p_floor: int, player: PlayerController, vfx: VfxPool, p_nav: Na
 	var sp_a: Array = _spec.get("spawn", [0.0, 0.0, 0.0]) as Array
 	spawn_pos = Vector3(float(sp_a[0]), 0.0, float(sp_a[2])) if sp_a.size() >= 3 else Vector3.ZERO
 	if floor_idx == 2 and str(_spec.get("scene_id", "")) == "bravo_floor4":
-		# Center survivor squarely on the wide-open Floor 02 lobby floor tiles clear of corner wall & shelf!
 		spawn_pos = Vector3(-15.5, 0.0, -14.0)
+	_persist_enabled = spec_override.is_empty()
 
 	_setup_doors(assembled.get("doors", []) as Array)
 	_setup_elevators()
@@ -1456,6 +1463,10 @@ func _setup_elevators() -> void:
 		ic.add_to_group("interactables")
 		add_child(ic)
 		ic.interacted.connect(func(_actor: Node3D) -> void:
+			if floor_idx == 0 and not bravo_generator_installed:
+				AudioHub.play_sfx("sounds_other_open_bunker_alpha_stuck", -3.0)
+				EventBus.toast_requested.emit("Сначала установите Электрогенератор на терминале «Браво»!")
+				return
 			AudioHub.play_sfx("sounds_bunker_bravo_elevator", -2.0)
 			if floor_idx == 0:
 				request_floor_change.emit(1)
@@ -1487,10 +1498,38 @@ func _setup_terminals() -> void:
 		add_child(ic)
 		ic.interacted.connect(func(actor: Node3D) -> void:
 			if kind == "generator":
+				if bravo_generator_installed:
+					EventBus.toast_requested.emit("Генератор «Браво» уже запущен — лифт активен.")
+					return
+				var consumed := false
+				if actor is PlayerController:
+					var pc := actor as PlayerController
+					var db := pc.get_node_or_null("DragBoxCarrier") as DragBoxCarrier
+					if db != null and db.get_carried_cargo() == "generator":
+						db.consume_carried_cargo()
+						consumed = true
+					elif pc.inventory.count_item("generator") > 0:
+						pc.inventory.remove_item("generator", 1)
+						consumed = true
+				if not consumed:
+					AudioHub.play_sfx("sounds_other_open_bunker_alpha_stuck", -3.0)
+					EventBus.toast_requested.emit("Нужен Электрогенератор (в руках или в инвентаре) для запуска Бункера «Браво»!")
+					return
 				bravo_generator_installed = true
 				AudioHub.play_sfx("sounds_bravo_generator", -2.0)
 				EventBus.toast_requested.emit("Генератор «Браво» запущен! Доступ к лифту открыт.")
 			elif kind == "access_card":
+				if not bravo_generator_installed and actor is PlayerController:
+					var pc2 := actor as PlayerController
+					if pc2.inventory.count_item("bunker_bravo_card") > 0:
+						pc2.inventory.remove_item("bunker_bravo_card", 1)
+						bravo_generator_installed = true
+						AudioHub.play_sfx("sounds_bravo_tumbler_switch", -3.0)
+						EventBus.toast_requested.emit("Карта доступа «Браво» принята! Лифт разблокирован.")
+						return
+					AudioHub.play_sfx("sounds_other_open_bunker_alpha_stuck", -3.0)
+					EventBus.toast_requested.emit("Требуется карта доступа «Браво» или запущенный генератор.")
+					return
 				AudioHub.play_sfx("sounds_bravo_tumbler_switch", -3.0)
 				EventBus.toast_requested.emit("Терминал «Браво» активен! Спускайтесь на лифте в лобби.")
 			elif kind == "bravo_buff" and not buff_id.is_empty():
@@ -1575,8 +1614,10 @@ func _setup_chests() -> void:
 			str(cd.get("name", "Сейф «Браво»")),
 			str(cd.get("prefab", "crate")),
 			tbl,
-			floor_idx,
-			1.0
+			floor_idx if _persist_enabled else -1,
+			1.0,
+			0.9,
+			"bunker_bravo" if _persist_enabled else ""
 		)
 		lc.position = cpos
 		add_child(lc)
@@ -1602,10 +1643,14 @@ func _setup_enemies() -> void:
 			continue
 		if not ConfigDB.enemies.has(etype):
 			etype = "toxic_abomination" if is_patrol else "fast_biter"
+		var euid := "bravo_f%d_e%d" % [floor_idx, ei]
+		if _persist_enabled and WorldState.is_zone_enemy_killed("bunker_bravo", floor_idx, euid):
+			continue
 		var pa: Array = ed.get("pos", [0.0, 0.0, 0.0]) as Array
 		var epos := Vector3(float(pa[0]), 0.0, float(pa[2]))
 		var en := EnemyController.new()
-		en.setup(etype, "bravo_f%d_e%d" % [floor_idx, ei], floor_idx, _player, nav_grid, _vfx, false)
+		en.persist_zone = "bunker_bravo" if _persist_enabled else ""
+		en.setup(etype, euid, floor_idx if _persist_enabled else -1, _player, nav_grid, _vfx, false)
 		en.position = epos
 		en.rotation_degrees.y = float(ed.get("yaw", 0.0))
 		add_child(en)
@@ -1621,7 +1666,8 @@ func _setup_boss() -> void:
 	var bs: Dictionary = _spec.get("boss_spawn", {}) as Dictionary
 	if bs.is_empty():
 		return
-	var btype := str(bs.get("type", ""))
+	var floor_boss_map := {2: "liquidator", 3: "dr_dread", 4: "cocoon"}
+	var btype := str(floor_boss_map.get(floor_idx, str(bs.get("type", ""))))
 	if btype.is_empty():
 		return
 	var pa: Array = bs.get("pos", [0.0, 0.0, 0.0]) as Array
@@ -1733,6 +1779,7 @@ func _apply_radiation_hp_cap() -> void:
 	# Exact RadiationDamageReward::OnAward (RVA 0x470917C):
 	# reduce effective Max HP and StraightHit(HitSource.Radiation) if current HP exceeds new cap.
 	var changed := (_player.health.max_hp != eff_max)
+	_player.health.max_hp_cap = eff_max if radiation_level > 0.01 else -1
 	_player.health.max_hp = eff_max
 	if _player.health.hp > eff_max:
 		_player.health.hp = eff_max
@@ -1747,6 +1794,7 @@ func _restore_base_max_hp_if_clear() -> void:
 		return
 	var base_max := get_player_base_max_hp()
 	var eff_max := compute_effective_max_hp(base_max, radiation_level)
+	_player.health.max_hp_cap = eff_max if radiation_level > 0.01 else -1
 	if _player.health.max_hp != eff_max:
 		_player.health.max_hp = eff_max
 		_player.health.hp_changed.emit(_player.health.hp, _player.health.max_hp)

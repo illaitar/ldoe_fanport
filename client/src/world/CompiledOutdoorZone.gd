@@ -377,13 +377,17 @@ func _setup_chests() -> void:
 		var cpos := Vector3(float(pa[0]), 0.0, float(pa[2]))
 		var tbl := _resolve_loot_table(str(cd.get("loot_table", "yellow_crate")), str(cd.get("fallback_loot_table", "yellow_crate")))
 		var lc := LootContainer.new()
+		var cid := str(cd.get("id", "chest"))
+		var persist_fl := 0 if WorldState.ZONE_CYCLE_SEC.has(location_id) else -1
 		lc.setup(
-			str(cd.get("id", "chest")),
+			cid,
 			str(cd.get("name", "Ящик")),
 			str(cd.get("prefab", "crate")),
 			tbl,
-			-1,
-			1.05
+			persist_fl,
+			1.05,
+			0.9,
+			location_id if persist_fl >= 0 else ""
 		)
 		lc.position = cpos
 		add_child(lc)
@@ -391,15 +395,20 @@ func _setup_chests() -> void:
 
 func _setup_enemies() -> void:
 	var spawns: Array = _spec.get("enemy_spawns", []) as Array
+	var persist_fl := 0 if WorldState.ZONE_CYCLE_SEC.has(location_id) else -1
 	for ei in range(spawns.size()):
 		if not (spawns[ei] is Dictionary):
 			continue
 		var ed := spawns[ei] as Dictionary
+		var euid := "%s_z_%d" % [location_id, ei]
+		if persist_fl >= 0 and WorldState.is_zone_enemy_killed(location_id, persist_fl, euid):
+			continue
 		var pa: Array = ed.get("pos", [0.0, 0.0, 0.0]) as Array
 		var epos := Vector3(float(pa[0]), 0.0, float(pa[2]))
 		var etype := _resolve_enemy_type(str(ed.get("type", "roaming_zombie")), str(ed.get("fallback", "roaming_zombie")))
 		var en := EnemyController.new()
-		en.setup(etype, "%s_z_%d" % [location_id, ei], -1, _player, nav_grid, _vfx, false)
+		en.persist_zone = location_id if persist_fl >= 0 else ""
+		en.setup(etype, euid, persist_fl, _player, nav_grid, _vfx, false)
 		en.position = epos
 		en.rotation_degrees.y = float(ed.get("yaw", 0.0))
 		add_child(en)
@@ -505,6 +514,7 @@ func _physics_process(_delta: float) -> void:
 			if is_instance_valid(_player):
 				_player.inventory.add_item(reward_id, 1)
 				WorldState.add_xp(80 + _arena_wave * 20)
+			WorldState.notify_progression_event("arena_wave", "police_station", 1)
 			AudioHub.play_sfx("sounds_character_level_up", -3.0)
 			EventBus.toast_requested.emit("Волна %d Арены ПУ пройдена! Награда: %s" % [_arena_wave, str(ConfigDB.get_item(reward_id).get("name", reward_id))])
 

@@ -88,8 +88,6 @@ func _reveal_room(rd: Dictionary) -> void:
 
 
 func is_point_revealed(wp: Vector3, player_pos: Vector3) -> bool:
-	if Vector2(wp.x - player_pos.x, wp.z - player_pos.z).length() <= 6.0:
-		return true
 	var p2 := Vector2(wp.x, wp.z)
 	var matched_any := false
 	for rname in _rooms.keys():
@@ -101,4 +99,6 @@ func is_point_revealed(wp: Vector3, player_pos: Vector3) -> bool:
 			matched_any = true
 			if bool(rd["revealed"]):
 				return true
-	return not matched_any
+	if matched_any:
+		return false
+	return Vector2(wp.x - player_pos.x, wp.z - player_pos.z).length() <= 6.0 or true

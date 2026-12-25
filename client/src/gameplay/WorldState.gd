@@ -10,7 +10,17 @@ const GLOBAL_WALK_SPEED: float = 1.55
 const GLOBAL_RUN_SPEED: float = 11.5
 const GLOBAL_RIDE_SPEED: float = 22.0
 const GLOBAL_SEC_PER_ENERGY: float = 0.85
-const PERSISTENT_CORPSE_LOCATIONS := ["home_base", "bunker_alfa", "bunker_bravo", "port", "genesis_lab", "watchtower_north", "watchtower_east", "motel", "police_station", "gas_station", "floppy_forest", "farm"]
+const PERSISTENT_CORPSE_LOCATIONS := ["home_base", "bunker_alfa", "bunker_bravo", "port", "sewers", "genesis_lab", "watchtower_north", "watchtower_east", "motel", "police_station", "gas_station", "floppy_forest", "farm"]
+const ZONE_CYCLE_SEC := {
+	"motel": 36 * 3600,
+	"farm": 48 * 3600,
+	"police_station": 72 * 3600,
+	"gas_station": 48 * 3600,
+	"bunker_bravo": 48 * 3600,
+	"port": 48 * 3600,
+	"sewers": 48 * 3600,
+	"genesis_lab": 48 * 3600,
+}
 const CHOPPER_REQUIRED_PARTS := {"chopper_wheel": 2, "chopper_fork": 1, "chopper_gastank": 1, "engine_parts": 10}
 
 var player_name: String = "Выживший"
@@ -62,6 +72,11 @@ var bunker_warm_gen_fixed: bool = false
 var bunker_gas_valve_closed: bool = false
 var horde_next_unix: int = 0
 var last_workbench_unix: int = 0
+var home_pickup_loot: Array[Dictionary] = []
+var home_pickup_initialized: bool = false
+var zone_reset_unix: Dictionary = {}             # loc_id -> int unix
+var zone_container_states: Dictionary = {}       # "loc:floor:cid" -> Array[Dictionary]
+var zone_killed_ids: Dictionary = {}             # "loc:floor:uid" -> true
 
 # Home Base state
 var home_intro_shown: bool = false
@@ -131,9 +146,16 @@ func activate_bunker_hard_mode() -> void:
 
 
 func trigger_horde_attack() -> int:
-	# Exact HordeDestroyLogic.HordeDestroyBase (RVA 0x5dbee40):
-	# Sweeps 1 random edge of Home Base; Lv.1-2 wood walls break, Lv.3 Stone & Lv.4 Steel block the Horde!
+	# Sweeps 1 random edge of Home Base; Spike Traps absorb power first, Lv.1-2 wood walls break, Lv.3+ hold!
 	var power := 6
+	if not home_furniture_data.is_empty():
+		var tmp_fs := BaseFurnitureSystem.new()
+		tmp_fs.from_save_dict(home_furniture_data)
+		var trap_res := tmp_fs.apply_horde_damage_to_traps(power)
+		var absorbed := int(trap_res.get("horde_power_absorbed", 0))
+		if absorbed > 0:
+			power = maxi(0, power - absorbed)
+			home_furniture_data = tmp_fs.to_save_dict()
 	var broken := 0
 	var edge_keys := ["wall_s", "wall_n", "wall_e", "wall_w"]
 	var pick_edge: String = edge_keys[randi() % edge_keys.size()]
@@ -211,7 +233,7 @@ func add_chopper_part(item_id: String, inv: InventoryComp) -> bool:
 		return false
 	inv.remove_item(item_id, 1)
 	chopper_parts[item_id] = cur + 1
-	AudioHub.play_sfx("sounds_builder_landing", -3.0)
+	AudioHub.play_sfx("audio_sounds_builder_landing", -3.0)
 	var all_done := true
 	for k in CHOPPER_REQUIRED_PARTS.keys():
 		if int(chopper_parts.get(k, 0)) < int(CHOPPER_REQUIRED_PARTS[k]):
@@ -220,6 +242,7 @@ func add_chopper_part(item_id: String, inv: InventoryComp) -> bool:
 	if all_done:
 		chopper_built = true
 		chopper_fuel = maxf(chopper_fuel, 60.0)
+		notify_progression_event("assemble_vehicle", "chopper", 1)
 		AudioHub.play_sfx("sounds_chopper_start_engine", -2.0)
 		EventBus.toast_requested.emit("Чоппер собран! На глобальной карте открыта кнопка «Ехать»!")
 	else:
@@ -237,7 +260,8 @@ func refuel_chopper(inv: InventoryComp) -> bool:
 		return false
 	inv.remove_item("gasoline", 1)
 	chopper_fuel = minf(MAX_CHOPPER_FUEL, chopper_fuel + 25.0)
-	AudioHub.play_sfx("sounds_character_drink", -4.0)
+	notify_progression_event("refuel_vehicle", "chopper", 1)
+	AudioHub.play_sfx("sounds_interface_fuel", -3.0)
 	EventBus.toast_requested.emit("Чоппер заправлен (+25 топлива: %d/%d)" % [int(chopper_fuel), int(MAX_CHOPPER_FUEL)])
 	EventBus.world_state_changed.emit()
 	return true
@@ -262,6 +286,8 @@ func record_player_death(loc_id: String, floor_idx: int, death_pos: Vector3, inv
 
 	last_death_loc_name = str(ConfigDB.get_location(loc_id).get("name", loc_id))
 	var persistent := loc_id in PERSISTENT_CORPSE_LOCATIONS
+	if loc_id == "sewers" and bool(EndgameLocationZone.state.get("sewer_upper_risk_active", false)):
+		persistent = false
 	last_death_had_corpse = persistent and not dropped.is_empty()
 	if persistent and not dropped.is_empty():
 		var key := "%s:%d" % [loc_id, floor_idx]
@@ -315,6 +341,25 @@ func _process(delta: float) -> void:
 			if str(ck).begins_with("bunker_alfa:"):
 				player_corpses.erase(ck)
 		EventBus.toast_requested.emit("Цикл Бункера «Альфа» истёк! Введите новый код дня.")
+	# Check persistent zone 36h/48h/72h cycle expirations
+	for zloc in ZONE_CYCLE_SEC.keys():
+		var zloc_s := str(zloc)
+		var zexp := int(zone_reset_unix.get(zloc_s, 0))
+		if zexp > 0 and now_u >= zexp:
+			clear_zone_persistence(zloc_s)
+			if zloc_s == "bunker_bravo":
+				BunkerBravoZone.radiation_level = 0.0
+			for ck2 in player_corpses.keys().duplicate():
+				if str(ck2).begins_with(zloc_s + ":"):
+					player_corpses.erase(ck2)
+	# Check Revenge Raid expiration
+	if raid_sys != null and raid_sys.revenge_raid_active and raid_sys.revenge_end_unix > 0 and now_u >= raid_sys.revenge_end_unix:
+		var rev := raid_sys.simulate_revenge_raid_on_home(home_tiles)
+		var b_walls := int(rev.get("broken_walls", 0))
+		if b_walls > 0:
+			EventBus.toast_requested.emit("Рейдеры отомстили за скупую долю! Разрушено стен базы: %d." % b_walls)
+		else:
+			EventBus.toast_requested.emit("Рейдеры напали на базу, но ваши стены выдержали!")
 	# Check 24h Zombie Horde arrival
 	if horde_next_unix > 0 and now_u >= horde_next_unix:
 		var brk := trigger_horde_attack()
@@ -459,6 +504,60 @@ func is_enemy_killed(floor_idx: int, enemy_uid: String) -> bool:
 	return bunker_killed_ids.has("%d:%s" % [floor_idx, enemy_uid])
 
 
+func ensure_zone_cycle(loc_id: String) -> void:
+	if not ZONE_CYCLE_SEC.has(loc_id):
+		return
+	var now_u := int(Time.get_unix_time_from_system())
+	var cur_exp := int(zone_reset_unix.get(loc_id, 0))
+	if cur_exp <= 0 or now_u >= cur_exp:
+		if cur_exp > 0 and now_u >= cur_exp:
+			clear_zone_persistence(loc_id)
+		zone_reset_unix[loc_id] = now_u + int(ZONE_CYCLE_SEC[loc_id])
+
+
+func get_zone_reset_remaining_str(loc_id: String) -> String:
+	var exp_u := int(zone_reset_unix.get(loc_id, 0))
+	if exp_u <= 0:
+		return ""
+	var rem := maxi(0, exp_u - int(Time.get_unix_time_from_system()))
+	var h := rem / 3600
+	var m := (rem % 3600) / 60
+	return "%02d:%02d" % [h, m]
+
+
+func has_zone_container_state(loc_id: String, floor_idx: int, cid: String) -> bool:
+	return zone_container_states.has("%s:%d:%s" % [loc_id, floor_idx, cid])
+
+
+func get_zone_container_state(loc_id: String, floor_idx: int, cid: String) -> Array:
+	return zone_container_states.get("%s:%d:%s" % [loc_id, floor_idx, cid], []) as Array
+
+
+func set_zone_container_state(loc_id: String, floor_idx: int, cid: String, items: Array) -> void:
+	ensure_zone_cycle(loc_id)
+	zone_container_states["%s:%d:%s" % [loc_id, floor_idx, cid]] = items.duplicate(true)
+
+
+func mark_zone_enemy_killed(loc_id: String, floor_idx: int, enemy_uid: String) -> void:
+	ensure_zone_cycle(loc_id)
+	zone_killed_ids["%s:%d:%s" % [loc_id, floor_idx, enemy_uid]] = true
+
+
+func is_zone_enemy_killed(loc_id: String, floor_idx: int, enemy_uid: String) -> bool:
+	return zone_killed_ids.has("%s:%d:%s" % [loc_id, floor_idx, enemy_uid])
+
+
+func clear_zone_persistence(loc_id: String) -> void:
+	zone_reset_unix.erase(loc_id)
+	var pfx := loc_id + ":"
+	for k in zone_container_states.keys().duplicate():
+		if str(k).begins_with(pfx):
+			zone_container_states.erase(k)
+	for k in zone_killed_ids.keys().duplicate():
+		if str(k).begins_with(pfx):
+			zone_killed_ids.erase(k)
+
+
 func reset_bunker_cycle(hard_mode: bool = false) -> void:
 	bunker_hard_mode = hard_mode
 	bunker_opened_doors.clear()
@@ -508,6 +607,7 @@ func start_travel(to_loc: String, run_mode: bool, dist_units: float, ride_mode: 
 			travel_mode = "ride"
 			EventBus.toast_requested.emit("Топлива хватило на %d%% пути — остаток пешком!" % int(ride_frac * 100.0))
 		AudioHub.play_sfx("sounds_chopper_start_engine", -3.0)
+		notify_progression_event("travel_ride", to_loc, 1)
 	elif run_mode:
 		var energy_cost := int(st["energy_cost"])
 		if int(energy) < energy_cost:
@@ -567,6 +667,7 @@ func create_authentic_starter_inventory(inv: InventoryComp, equip: EquipmentComp
 	player_level = 1
 	player_xp = 0
 	blueprint_points = 3
+	extra_pocket_unlocked = false
 	energy = float(MAX_ENERGY)
 	coins = 25
 	chopper_built = false
@@ -579,6 +680,11 @@ func create_authentic_starter_inventory(inv: InventoryComp, equip: EquipmentComp
 	home_house_zombie_killed = false
 	home_tiles.clear()
 	home_furniture_data.clear()
+	home_pickup_loot.clear()
+	home_pickup_initialized = false
+	zone_reset_unix.clear()
+	zone_container_states.clear()
+	zone_killed_ids.clear()
 	for sk in EquipmentComp.SLOTS:
 		equip.set_slot(sk, {})
 	inv.deserialize([])
@@ -678,6 +784,17 @@ func serialize() -> Dictionary:
 		"home_tiles": home_tiles,
 		"home_workbenches": home_workbenches,
 		"home_chests": home_chests,
+		"home_pickup_loot": home_pickup_loot,
+		"home_pickup_initialized": home_pickup_initialized,
+		"zone_reset_unix": zone_reset_unix,
+		"zone_container_states": zone_container_states,
+		"zone_killed_ids": zone_killed_ids,
+		"travel_active": travel_active,
+		"travel_from": travel_from,
+		"travel_to": travel_to,
+		"travel_mode": travel_mode,
+		"travel_remaining": travel_remaining,
+		"travel_total": travel_total,
 		"sound_enabled": sound_enabled,
 		"music_enabled": music_enabled,
 		"mobile_hud_enabled": mobile_hud_enabled,
@@ -767,16 +884,47 @@ func deserialize(d: Dictionary) -> void:
 	horde_next_unix = int(d.get("horde_next_unix", int(Time.get_unix_time_from_system()) + HORDE_CYCLE_SEC))
 	last_workbench_unix = int(d.get("last_workbench_unix", int(Time.get_unix_time_from_system())))
 	bunker_code = compute_daily_bunker_code()
-	# Offline wall-clock workbench catch-up (Workbench<T> RVA 0x80FCAA8)!
-	var offline_dt := clampf(float(int(Time.get_unix_time_from_system()) - last_workbench_unix), 0.0, 86400.0)
-	if offline_dt > 1.0:
-		_tick_workbenches(offline_dt)
 	home_intro_shown = bool(d.get("home_intro_shown", false))
 	home_starter_zombie_killed = bool(d.get("home_starter_zombie_killed", false))
 	home_house_zombie_killed = bool(d.get("home_house_zombie_killed", false))
 	home_tiles = (d.get("home_tiles", {}) as Dictionary).duplicate(true)
 	home_workbenches = (d.get("home_workbenches", {}) as Dictionary).duplicate(true)
 	home_chests = (d.get("home_chests", {}) as Dictionary).duplicate(true)
+	home_pickup_loot.clear()
+	home_pickup_initialized = bool(d.get("home_pickup_initialized", false))
+	var hp_in: Variant = d.get("home_pickup_loot", null)
+	if hp_in is Array:
+		for it_v in (hp_in as Array):
+			if it_v is Dictionary:
+				home_pickup_loot.append((it_v as Dictionary).duplicate(true))
+	elif bunker_container_states.has("99:home_pickup_truck"):
+		# Migrate legacy Home Base pickup truck storage out of Bunker Alfa container state
+		home_pickup_initialized = true
+		for it_v in (bunker_container_states["99:home_pickup_truck"] as Array):
+			if it_v is Dictionary:
+				home_pickup_loot.append((it_v as Dictionary).duplicate(true))
+		bunker_container_states.erase("99:home_pickup_truck")
+	zone_reset_unix = (d.get("zone_reset_unix", {}) as Dictionary).duplicate(true)
+	zone_container_states = (d.get("zone_container_states", {}) as Dictionary).duplicate(true)
+	zone_killed_ids = (d.get("zone_killed_ids", {}) as Dictionary).duplicate(true)
+	travel_active = bool(d.get("travel_active", false))
+	travel_from = str(d.get("travel_from", last_playable_location_id))
+	travel_to = str(d.get("travel_to", last_playable_location_id))
+	travel_mode = str(d.get("travel_mode", "walk"))
+	travel_total = maxf(0.0, float(d.get("travel_total", 0.0)))
+	travel_remaining = maxf(0.0, float(d.get("travel_remaining", 0.0)))
+	# Offline wall-clock catch-up for workbenches, energy regen, and active travel (after dicts load)
+	var offline_dt := clampf(float(int(Time.get_unix_time_from_system()) - last_workbench_unix), 0.0, 86400.0)
+	if offline_dt > 1.0:
+		_tick_workbenches(offline_dt)
+		if energy < float(MAX_ENERGY):
+			energy = minf(float(MAX_ENERGY), energy + offline_dt / ENERGY_REGEN_SEC)
+		if travel_active:
+			travel_remaining = maxf(0.0, travel_remaining - offline_dt)
+			if travel_remaining <= 0.0:
+				travel_active = false
+				arrived_by_chopper = (travel_mode == "ride")
+				last_playable_location_id = travel_to
 	sound_enabled = bool(d.get("sound_enabled", true))
 	music_enabled = bool(d.get("music_enabled", true))
 	mobile_hud_enabled = bool(d.get("mobile_hud_enabled", true))

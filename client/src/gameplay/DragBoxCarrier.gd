@@ -216,7 +216,7 @@ func pickup_cargo(cargo_id: String, world_node: Node3D = null) -> bool:
 	_last_player_pos = _player.global_position
 	_has_last_pos = true
 
-	AudioHub.play_sfx("sounds_builder_landing", -3.0)
+	AudioHub.play_sfx("audio_sounds_builder_landing", -3.0)
 	var label := get_cargo_display_name(cargo_id)
 	EventBus.toast_requested.emit("Вы несёте: %s" % label)
 	cargo_changed.emit(carried_cargo_id)
@@ -281,6 +281,19 @@ func unload_from_chopper(chopper: Node3D) -> bool:
 		return false
 	cargo_unloaded_from_chopper.emit(cid, chopper)
 	return true
+
+
+func get_carried_cargo() -> String:
+	return carried_cargo_id
+
+
+func consume_carried_cargo() -> String:
+	var old_id := carried_cargo_id
+	if old_id.is_empty():
+		return ""
+	_release_carried_state()
+	cargo_changed.emit("")
+	return old_id
 
 
 func _release_carried_state() -> void:

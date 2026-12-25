@@ -56,11 +56,53 @@ func stamp_box(pos: Vector3, size: Vector3, quat: Quaternion, blocked: bool) -> 
 	_rasterize_box(box, _static_solid, 1 if blocked else 0, 0.22 if blocked else 0.12)
 
 
-func find_path(from_w: Vector3, to_w: Vector3) -> PackedVector3Array:
+func register_door_box(pos: Vector3, size: Vector3, quat: Quaternion) -> int:
+	if width <= 0 or height <= 0:
+		return -1
+	var box := {
+		"pos": [pos.x, pos.y, pos.z],
+		"size": [size.x, size.y, size.z],
+		"quat": [quat.x, quat.y, quat.z, quat.w],
+	}
+	var cells := PackedInt32Array()
+	_collect_box_cells(box, cells, 0.22)
+	var idx := _door_cells.size()
+	_door_cells.append(cells)
+	_door_open.append(0)
+	return idx
+
+
+func find_path(from_w: Vector3, to_w: Vector3, max_expansions: int = 8000) -> PackedVector3Array:
 	var out := PackedVector3Array()
-	var res := find_next_waypoint(from_w, to_w, 8000)
-	if bool(res.get("reachable", false)):
-		out.append(res["pos"] as Vector3)
+	if width <= 0 or height <= 0:
+		out.append(to_w)
+		return out
+	var res := _run_astar(from_w, to_w, max_expansions)
+	if not bool(res.get("reachable", false)):
+		return out
+	var chain: Array = res.get("chain", []) as Array
+	if chain.is_empty():
+		out.append(to_w)
+		return out
+	# Reconstruct full A* path from start -> goal with collinear thinning
+	var raw_pts: Array[Vector3] = []
+	for i in range(chain.size() - 1, -1, -1):
+		var ci := int(chain[i])
+		raw_pts.append(cell_to_world(Vector2i(ci % width, ci / width)))
+	var prev_dir := Vector2.ZERO
+	for i in range(raw_pts.size()):
+		if i == 0 or i == raw_pts.size() - 1:
+			out.append(raw_pts[i])
+			if i == 0 and raw_pts.size() > 1:
+				prev_dir = Vector2(raw_pts[1].x - raw_pts[0].x, raw_pts[1].z - raw_pts[0].z).normalized()
+			continue
+		var nxt := raw_pts[i + 1]
+		var cur := raw_pts[i]
+		var d := Vector2(nxt.x - cur.x, nxt.z - cur.z).normalized()
+		if d.dot(prev_dir) < 0.995:
+			out.append(cur)
+			prev_dir = d
+	if out.is_empty() or out[out.size() - 1].distance_squared_to(to_w) > 0.04:
 		out.append(to_w)
 	return out
 
@@ -98,12 +140,23 @@ func cell_to_world(c: Vector2i) -> Vector3:
 
 
 func find_next_waypoint(from_w: Vector3, to_w: Vector3, max_expansions: int = 1200) -> Dictionary:
-	if width <= 0 or height <= 0:
+	var res := _run_astar(from_w, to_w, max_expansions)
+	if not bool(res.get("reachable", false)):
+		return {"reachable": false, "pos": to_w}
+	var chain: Array = res.get("chain", []) as Array
+	if chain.is_empty():
 		return {"reachable": true, "pos": to_w}
+	var pick_idx := int(chain[maxi(0, chain.size() - 2)])
+	return {"reachable": true, "pos": cell_to_world(Vector2i(pick_idx % width, pick_idx / width))}
+
+
+func _run_astar(from_w: Vector3, to_w: Vector3, max_expansions: int = 1200) -> Dictionary:
+	if width <= 0 or height <= 0:
+		return {"reachable": true, "chain": []}
 	var start := world_to_cell(from_w)
 	var goal := world_to_cell(to_w)
 	if start == goal:
-		return {"reachable": true, "pos": to_w}
+		return {"reachable": true, "chain": []}
 
 	var total := width * height
 	var closed_mask := _build_active_mask()
@@ -201,18 +254,14 @@ func find_next_waypoint(from_w: Vector3, to_w: Vector3, max_expansions: int = 12
 						break
 
 	if not found:
-		return {"reachable": false, "pos": to_w}
+		return {"reachable": false, "chain": []}
 
-	# Reconstruct path and pick 2nd cell ahead (smooth steering)
 	var chain: Array[int] = []
 	var walk := g_idx
 	while walk != -1 and walk != s_idx:
 		chain.append(walk)
 		walk = came_from[walk]
-	if chain.is_empty():
-		return {"reachable": true, "pos": to_w}
-	var pick_idx := chain[maxi(0, chain.size() - 2)]
-	return {"reachable": true, "pos": cell_to_world(Vector2i(pick_idx % width, pick_idx / width))}
+	return {"reachable": true, "chain": chain}
 
 
 func _build_active_mask() -> PackedByteArray:
@@ -236,6 +285,10 @@ func _collect_box_cells(box: Dictionary, out_cells: PackedInt32Array, pad: float
 	var sa: Array = box.get("size", [1, 1, 1])
 	var qa: Array = box.get("quat", [0, 0, 0, 1])
 	var center := Vector3(float(pa[0]), float(pa[1]), float(pa[2]))
+	var hy := float(sa[1]) * 0.5
+	# Ignore ceiling/overhead colliders (>2.2m bottom) and deep sub-floor colliders (<-0.25m top)
+	if center.y - hy > 2.2 or center.y + hy < -0.25:
+		return
 	var hx := float(sa[0]) * 0.5 + pad
 	var hz := float(sa[2]) * 0.5 + pad
 	var inv_b := Basis(Quaternion(float(qa[0]), float(qa[1]), float(qa[2]), float(qa[3]))).inverse()

@@ -54,13 +54,15 @@ def main() -> None:
     if not args.verify_only:
         if args.full_rebuild:
             for core_script in [
-                "compile_textures.py",
-                "compile_meshes.py",
-                "compile_materials.py",
-                "compile_ui.py",
-                "compile_audio.py",
+                "compile_all.py",
                 "compile_scenes.py",
-                "compile_anims.py",
+                "compile_extra_scenes.py",
+                "merge_extra_scenes.py",
+                "compile_bravo_scenes.py",
+                "compile_endgame_scenes.py",
+                "compile_rigs.py",
+                "compile_so.py",
+                "compile_ui.py",
             ]:
                 if (TOOLS / core_script).exists():
                     _run(core_script)

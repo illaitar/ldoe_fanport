@@ -109,9 +109,14 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 	# 5. Authentic SW Corner Old Pickup Truck (Pickup_Car.prefab — exact APK Obstacle + ResourceChecker clearance!)
 	var truck_pos := Vector3(-1.5, 0.0, 11.5)
 	var truck := LootContainer.new()
-	truck.setup("home_pickup_truck", AssetRegistry.tr_i2("lootbox_old_pickup", "Старый пикап"), "old_pickup_car", "pine_crate", 99, 0.45)
-	if not WorldState.bunker_container_states.has("99:home_pickup_truck"):
-		# Exact 1-to-1 APK Old Pickup Truck starter loot (verified in 13_apk_loot_open.png): Baseball Bat + 3 Bandages
+	truck.setup("home_pickup_truck", AssetRegistry.tr_i2("lootbox_old_pickup", "Старый пикап"), "old_pickup_car", "pine_crate", -1, 0.45)
+	truck.custom_save_cb = func(new_items: Array[Dictionary]) -> void:
+		WorldState.home_pickup_initialized = true
+		WorldState.home_pickup_loot = new_items.duplicate(true)
+	if WorldState.home_pickup_initialized:
+		truck.searched = true
+		truck.items = WorldState.home_pickup_loot.duplicate(true)
+	else:
 		var starter_loot: Array[Dictionary] = [
 			{"item_id": "baseball_bat", "count": 1, "durability": 60},
 			{"item_id": "bandage", "count": 3, "durability": 0},
@@ -187,7 +192,7 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 	_spawn_harvestable("wood", Vector3(-2.6, 0.0, 2.6), 0.7, vfx)
 	_spawn_harvestable("wood", Vector3(-1.2, 0.0, 1.8), 2.1, vfx)
 	_spawn_harvestable("stone", Vector3(2.4, 0.0, 2.2), 1.3, vfx)
-	_spawn_harvestable("fiber", Vector3(-1.0, 0.0, -0.8), 0.2, vfx)
+	_spawn_harvestable("fiber", Vector3(-6.2, 0.0, 2.2), 0.2, vfx)
 
 	# 9. Outer perimeter harvestables strictly placed by APK LocationSpacePartition (zero overlaps, zero floating!)
 	var rng := RandomNumberGenerator.new()

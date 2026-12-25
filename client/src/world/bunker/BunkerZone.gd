@@ -293,7 +293,7 @@ func _build_underground(player: PlayerController, vfx: VfxPool) -> Vector3:
 				pc.inventory.add_item("empty_bottle", 1)
 				if pc.status != null:
 					pc.status.wash_clean()
-			AudioHub.play_sfx("sounds_other_water", -4.0)
+			AudioHub.play_sfx("audio_sounds_port_water_pump", -4.0)
 			EventBus.toast_requested.emit("Вы приняли душ (-1 вода, +1 пустая бутылка). Запах смыт!")
 		)
 
@@ -591,7 +591,7 @@ func _process(delta: float) -> void:
 				traps.sync_fog_visibility(fog, _player.global_position)
 
 
-static func _make_wasteland_ground(size_m: float) -> MeshInstance3D:
+static func _make_wasteland_ground(size_m: float, biome: String = "pine") -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	mi.name = "WastelandGround"
 	var pm := PlaneMesh.new()
@@ -599,17 +599,30 @@ static func _make_wasteland_ground(size_m: float) -> MeshInstance3D:
 	pm.subdivide_width = 16
 	pm.subdivide_depth = 16
 	mi.mesh = pm
-	# Exact 1-to-1 LDoE/Terrain shader with authentic APK Terrain_Slope ASTC textures + green exit border!
+	# Exact 1-to-1 LDoE/Terrain shader with authentic APK ASTC textures + green exit border!
 	var sm := ShaderMaterial.new()
 	sm.shader = load("res://shaders/ldoe_terrain.gdshader") as Shader
-	var l0 := AssetRegistry.get_texture("rocks0")
-	if l0 == null: l0 = AssetRegistry.get_texture("Wasteland_rocks5")
-	var l1 := AssetRegistry.get_texture("mud4")
-	if l1 == null: l1 = AssetRegistry.get_texture("mud2")
-	var l2 := AssetRegistry.get_texture("grass0")
-	if l2 == null: l2 = AssetRegistry.get_texture("grass1")
-	var lm := AssetRegistry.get_texture("Wasteland_noise2")
-	if lm == null: lm = AssetRegistry.get_texture("noise1")
+	var l0: Texture2D = null
+	var l1: Texture2D = null
+	var l2: Texture2D = null
+	var lm: Texture2D = null
+	if biome == "winter":
+		l0 = AssetRegistry.get_texture("rocks0")
+		l1 = AssetRegistry.get_texture("snow4")
+		if l1 == null: l1 = AssetRegistry.get_texture("Snow")
+		l2 = AssetRegistry.get_texture("Snow")
+		if l2 == null: l2 = l1
+		lm = AssetRegistry.get_texture("Noise_Snow")
+		if lm == null: lm = AssetRegistry.get_texture("Wasteland_noise2")
+	else:
+		l0 = AssetRegistry.get_texture("rocks0")
+		if l0 == null: l0 = AssetRegistry.get_texture("Wasteland_rocks5")
+		l1 = AssetRegistry.get_texture("mud4")
+		if l1 == null: l1 = AssetRegistry.get_texture("mud2")
+		l2 = AssetRegistry.get_texture("grass0")
+		if l2 == null: l2 = AssetRegistry.get_texture("grass1")
+		lm = AssetRegistry.get_texture("Wasteland_noise2")
+		if lm == null: lm = AssetRegistry.get_texture("noise1")
 	if l0 != null: sm.set_shader_parameter("layer0_tex", l0)
 	if l1 != null: sm.set_shader_parameter("layer1_tex", l1)
 	if l2 != null: sm.set_shader_parameter("layer2_tex", l2)

@@ -26,8 +26,9 @@ from typing import Any
 
 warnings.filterwarnings("ignore")
 
-APK_DEFAULT = Path("/Users/nik/Downloads/last-day-on-earth-survival-1.55.2-mod-menu-5play.apk")
-OUT_DEFAULT = Path("/Users/nik/Desktop/AI-Projects/ldoe/packs")
+_REPO_APK = Path(__file__).resolve().parents[2] / "last-day-on-earth-survival-1.55.2-mod-menu-5play.apk"
+APK_DEFAULT = _REPO_APK if _REPO_APK.exists() else Path("/Users/nik/Downloads/last-day-on-earth-survival-1.55.2-mod-menu-5play.apk")
+OUT_DEFAULT = Path(__file__).resolve().parents[2] / "packs"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lpk
@@ -87,7 +88,20 @@ def _wav_to_ogg(wav_bytes: bytes) -> bytes | None:
     return None
 
 
-def _process_bundle(entry_name: str, skip_audio: bool = False) -> dict[str, Any]:
+def _extract_material_keywords(d: Any) -> list[str]:
+    raw_vkw = getattr(d, "m_ValidKeywords", None)
+    raw_skw = getattr(d, "m_ShaderKeywords", None)
+    kws: list[str] = []
+    if isinstance(raw_vkw, (list, tuple)):
+        kws.extend(str(k) for k in raw_vkw if k)
+    if isinstance(raw_skw, str):
+        kws.extend(k for k in raw_skw.split() if k)
+    elif isinstance(raw_skw, (list, tuple)):
+        kws.extend(str(k) for k in raw_skw if k)
+    return list(dict.fromkeys(kws))
+
+
+def _process_bundle(entry_name: str, skip_audio: bool = False, materials_only: bool = False) -> dict[str, Any]:
     import UnityPy
 
     assert _WORKER_ZF is not None
@@ -129,6 +143,9 @@ def _process_bundle(entry_name: str, skip_audio: bool = False) -> dict[str, Any]
         t = obj.type.name
         sfn = obj.assets_file.name
         canon = f"{sfn}:{obj.path_id}"
+
+        if materials_only and t != "Material":
+            continue
 
         if t == "RectTransform":
             has_rt = True
@@ -212,7 +229,7 @@ def _process_bundle(entry_name: str, skip_audio: bool = False) -> dict[str, Any]
                     "name": d.m_Name or "",
                     "shader": _pptr_resolve(obj.assets_file, getattr(d, "m_Shader", None)),
                     "rq": int(getattr(d, "m_CustomRenderQueue", -1)),
-                    "kw": list(getattr(d, "m_ShaderKeywords", []) or []),
+                    "kw": _extract_material_keywords(d),
                     "texs": tex_map,
                     "colors": cols,
                     "floats": floats,
@@ -393,6 +410,63 @@ def compile_apk(apk_path: Path, out_dir: Path, workers: int = 8, limit: int = 0,
     print(f"  TOTAL       : raw={raw_mb:.1f} MB -> packs={total_mb:.1f} MB | passthrough_tex={index['tex_stats']} | errors={index['errors']}")
 
 
+def compile_materials_only(apk_path: Path, out_dir: Path, workers: int = 8, limit: int = 0) -> None:
+    from collections import Counter
+
+    t0 = time.time()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(apk_path, "r") as z:
+        bundle_entries = sorted(n for n in z.namelist() if n.startswith("assets/aa/Android/") and n.endswith(".bundle"))
+    if limit > 0:
+        bundle_entries = bundle_entries[:limit]
+    total = len(bundle_entries)
+    print(f"[MAT-ONLY] Repacking materials with Unity 6 m_ValidKeywords across {total} bundles ({workers} workers)...")
+
+    tmp_mat = out_dir / "materials.ldoepak.new"
+    w_mat = lpk.LpkWriter(tmp_mat, zstd_level=5)
+    mat_by_name: dict[str, str] = {}
+    kw_hist: Counter[str] = Counter()
+    mats_with_kw = 0
+    errors = 0
+    done = 0
+    batch_size = 128
+
+    with concurrent.futures.ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(str(apk_path),)) as pool:
+        for start in range(0, total, batch_size):
+            batch = bundle_entries[start : start + batch_size]
+            futs = [pool.submit(_process_bundle, e, True, True) for e in batch]
+            for fut in concurrent.futures.as_completed(futs):
+                r = fut.result()
+                done += 1
+                errors += r["errors"]
+                for canon, nm, blob in r["materials"]:
+                    w_mat.add(canon, blob, lpk.KIND_MATERIAL, compress=True, dedup=True)
+                    if nm and nm not in mat_by_name:
+                        mat_by_name[nm] = canon
+                    md = json.loads(blob)
+                    kws = md.get("kw") or []
+                    if kws:
+                        mats_with_kw += 1
+                        for k in kws:
+                            kw_hist[k] += 1
+            if done % 1024 == 0 or done == total:
+                print(f"  [{done:4d}/{total}] {time.time() - t0:5.1f}s | mats={len(w_mat._entries)} with_kw={mats_with_kw}", flush=True)
+
+    st = w_mat.close()
+    lpk.verify_lpk(tmp_mat)
+    tmp_mat.replace(out_dir / "materials.ldoepak")
+
+    idx_path = out_dir / "index.json"
+    if idx_path.exists():
+        idx = json.loads(idx_path.read_text(encoding="utf-8"))
+        idx["mat_by_name"] = mat_by_name
+        idx.setdefault("stats", {})["materials"] = st
+        idx_path.write_text(json.dumps(idx, separators=(",", ":")), encoding="utf-8")
+
+    print(f"[MAT-ONLY DONE in {time.time() - t0:.1f}s] entries={st['entries']} unique={st['unique_blobs']} with_kw={mats_with_kw} errors={errors} size={st['pack_bytes']/1e6:.2f} MB")
+    print("  Top 40 keywords:", kw_hist.most_common(40))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--apk", type=Path, default=APK_DEFAULT)
@@ -400,8 +474,12 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 4))
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--skip-audio", action="store_true")
+    ap.add_argument("--materials-only", action="store_true")
     args = ap.parse_args()
-    compile_apk(args.apk, args.out, workers=args.workers, limit=args.limit, skip_audio=args.skip_audio)
+    if args.materials_only:
+        compile_materials_only(args.apk, args.out, workers=args.workers, limit=args.limit)
+    else:
+        compile_apk(args.apk, args.out, workers=args.workers, limit=args.limit, skip_audio=args.skip_audio)
 
 
 if __name__ == "__main__":

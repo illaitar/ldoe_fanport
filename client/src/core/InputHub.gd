@@ -99,6 +99,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			emit_action("drop_cargo")
 		KEY_V:
 			emit_action("active_skill")
+		KEY_X:
+			emit_action("weapon_skill")
 		KEY_P:
 			emit_action("toggle_perks")
 		KEY_J:

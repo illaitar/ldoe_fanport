@@ -33,7 +33,12 @@ func build(loc_id: String, player: PlayerController, vfx: VfxPool, p_nav: NavGri
 	name = "Zone_" + loc_id
 	nav_grid.setup(Vector2(-28.0, -28.0), Vector2(28.0, 28.0), 0.5)
 
-	add_child(BunkerZone._make_wasteland_ground(60.0))
+	var loc_def := ConfigDB.get_location(loc_id)
+	var danger := int(loc_def.get("danger", 1))
+	var biome := str(loc_def.get("biome", "pine"))
+	var kind := str(loc_def.get("kind", "resource"))
+
+	add_child(BunkerZone._make_wasteland_ground(60.0, biome))
 
 	if loc_id in ["swamp_marsh", "swamp_mire", "ash_grove", "sand_quarry", "dead_island"]:
 		var biome_key := "swamp_marsh" if loc_id == "swamp_mire" else loc_id
@@ -41,25 +46,25 @@ func build(loc_id: String, player: PlayerController, vfx: VfxPool, p_nav: NavGri
 		spawn_pos = bres.get("spawn_pos", Vector3(0.0, 0.0, 17.5)) as Vector3
 		return spawn_pos
 
-	var loc_def := ConfigDB.get_location(loc_id)
-	var danger := int(loc_def.get("danger", 1))
-	var biome := str(loc_def.get("biome", "pine"))
-	var kind := str(loc_def.get("kind", "resource"))
-
 	var rng := RandomNumberGenerator.new()
-	rng.seed = loc_id.hash() + 1337
+	rng.seed = int(Time.get_ticks_usec()) ^ loc_id.hash()
 
-	# Grass tufts for rich outdoor detail
-	for _g in range(48):
-		var tuft := RigBuilder.build_prefab("grass_tuft", false)
-		tuft.position = Vector3(rng.randf_range(-21.0, 21.0), 0.0, rng.randf_range(-21.0, 21.0))
-		tuft.rotation.y = rng.randf() * TAU
-		add_child(tuft)
+	# Grass tufts for rich outdoor detail (skip lush green grass on snowy winter maps)
+	if biome != "winter":
+		for _g in range(48):
+			var tuft := RigBuilder.build_prefab("grass_tuft", false)
+			tuft.position = Vector3(rng.randf_range(-21.0, 21.0), 0.0, rng.randf_range(-21.0, 21.0))
+			tuft.rotation.y = rng.randf() * TAU
+			add_child(tuft)
 
 	if kind == "trader":
 		_build_trader(rng)
 	elif kind == "event":
 		_build_airdrop(rng, player, vfx)
+	elif kind == "rest_stop":
+		_build_rest_stop(rng, player, vfx)
+	elif kind == "convoy":
+		_build_destroyed_convoy(rng, player, vfx)
 	elif kind == "motel":
 		_build_motel(rng, player, vfx)
 	elif kind == "gas_station":
@@ -126,7 +131,12 @@ func _build_resource_biome(biome: String, danger: int, rng: RandomNumberGenerato
 	# Place resources with exact Unity prefab_meta collider footprints & LocationGrounding!
 	ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, tree_kind, tree_cnt, rng, vfx, 0, tree_variants, 1.0)
 	ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, "rock", rock_cnt, rng, vfx, 0, [], 0.8)
-	ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, "iron", iron_cnt, rng, vfx, 0, [], 0.8)
+	if biome == "winter":
+		var copper_cnt := clampi(int(kz_counts.get("copper", 5 + danger)), 4, 10)
+		ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, "copper", copper_cnt, rng, vfx, 0, [], 0.9)
+		ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, "iron", maxi(2, iron_cnt / 2), rng, vfx, 0, [], 0.8)
+	else:
+		ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, "iron", iron_cnt, rng, vfx, 0, [], 0.8)
 	ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, "berry", berry_cnt, rng, vfx, 0, [], 0.6)
 	ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, "mushroom", mush_cnt, rng, vfx, 0, [], 0.6)
 	ProceduralLocationGenerator.spawn_resource_batch(self, partition, nav_grid, "fiber", fiber_cnt, rng, vfx, 0, [], 0.5)
@@ -176,7 +186,9 @@ func _build_resource_biome(biome: String, danger: int, rng: RandomNumberGenerato
 
 	# Authentic Wildlife (Deer stealth ambush, Wolf/Rabid Wolf aggro, Fox) using real APK animal meshes!
 	var wildlife_list: Array[String] = ["deer", "deer", "wolf" if danger < 2 else "rabid_wolf"]
-	if biome == "pine":
+	if biome == "pine" or biome == "winter":
+		wildlife_list.append("fox")
+	if biome == "winter":
 		wildlife_list.append("fox")
 	for wi in range(wildlife_list.size()):
 		var slot := ProceduralLocationGenerator.place_in_partition(partition, Vector2(1.4, 1.4), rng)
@@ -207,6 +219,48 @@ func _build_airdrop(rng: RandomNumberGenerator, player: PlayerController, vfx: V
 		if hn.position.length() < 6.0:
 			hn.position.x += 9.0
 		add_child(hn)
+
+
+func _build_rest_stop(rng: RandomNumberGenerator, player: PlayerController, vfx: VfxPool) -> void:
+	spawn_pos = Vector3(0.0, 0.0, 14.0)
+	for ci in range(3):
+		var ang := float(ci) * (TAU / 3.0) + 0.4
+		var pos := Vector3(cos(ang) * 3.8, 0.0, sin(ang) * 3.8)
+		var lc := LootContainer.new()
+		lc.setup("rest_stop_crate_%d" % ci, "Багаж байкера", "crate", "red_crate" if ci == 0 else "gas_station_chest", -1, 1.1)
+		lc.position = pos
+		lc.rotation.y = rng.randf() * TAU
+		add_child(lc)
+	for bi in range(3):
+		var bot := AiSurvivorController.new()
+		bot.position = Vector3(-4.5 + float(bi) * 4.5, 0.0, -3.5 + rng.randf_range(-1.5, 1.5))
+		add_child(bot)
+		bot.setup(3, "rest_stop_biker_%d" % bi, player, nav_grid, vfx)
+	for zi in range(4):
+		var en := EnemyController.new()
+		en.setup("fast_biter" if zi < 3 else "toxic_abomination", "rest_stop_z_%d" % zi, -1, player, nav_grid, vfx, false)
+		en.position = Vector3(rng.randf_range(-10.0, 10.0), 0.0, rng.randf_range(-10.0, 4.0))
+		add_child(en)
+
+
+func _build_destroyed_convoy(rng: RandomNumberGenerator, player: PlayerController, vfx: VfxPool) -> void:
+	spawn_pos = Vector3(0.0, 0.0, 15.0)
+	var car := RigBuilder.build_prefab("old_pickup_car", true)
+	car.position = Vector3(-2.5, 0.0, -1.5)
+	car.rotation_degrees.y = 28.0
+	add_child(car)
+	for ci in range(3):
+		var lc := LootContainer.new()
+		lc.setup("convoy_crate_%d" % ci, "Военный ящик конвоя", "crate", "airdrop_crate" if ci == 0 else "yellow_crate", -1, 1.15)
+		lc.position = Vector3(-3.0 + float(ci) * 3.2, 0.0, 2.2 - float(ci) * 1.4)
+		lc.rotation.y = rng.randf() * TAU
+		add_child(lc)
+	for zi in range(6):
+		var etype := "fast_biter" if zi < 3 else ("toxic_spitter" if zi < 5 else "floater_bloater")
+		var en := EnemyController.new()
+		en.setup(etype, "convoy_z_%d" % zi, -1, player, nav_grid, vfx, false)
+		en.position = Vector3(rng.randf_range(-9.0, 9.0), 0.0, rng.randf_range(-8.0, 6.0))
+		add_child(en)
 
 
 func _build_trader(rng: RandomNumberGenerator) -> void:
