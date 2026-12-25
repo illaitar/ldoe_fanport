@@ -1,0 +1,185 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/unity_ui_porter/runtime/UnityCanvas.gd" id="1_etgmu"]
+[ext_resource type="Script" path="res://addons/unity_ui_porter/runtime/UnityImage.gd" id="2_ggebt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j7a4n"]
+
+[node name="CraftFilterButton" type="Control" unique_id=675054547]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_etgmu")
+ui_key = "08f9787c09a26a1e6a1d9e36bd669e1f/CraftFilterButton"
+ui_scale = 0.6666666666666666
+state_groups_data = [{
+"elements": [{
+"kind": "StateImage",
+"state": 0.0,
+"states": [{
+"color": [0.1412, 0.1608, 0.1608, 0.6],
+"enable": true,
+"sprite": "CAB-17407b5612cd7c201884b4c81a8e2b44:-6152774924193580386"
+}, {
+"color": [0.0941, 0.4784, 0.4275, 1.0],
+"enable": true,
+"sprite": "CAB-17407b5612cd7c201884b4c81a8e2b44:-6152774924193580386"
+}],
+"target": "CraftFilterButton/Background"
+}, {
+"kind": "StateGraphicColor",
+"state": 0.0,
+"states": [{
+"color": [0.9608, 0.9529, 0.9216, 0.4],
+"name": "Inactive"
+}, {
+"color": [0.9608, 0.9529, 0.9216, 1.0],
+"name": "Active"
+}],
+"target": "CraftFilterButton/FilterIcon"
+}],
+"name": "CraftFilterButton",
+"path": "CraftFilterButton",
+"state": 0.0
+}]
+bindings_data = {
+"RecipeCategoryButtonContainer": {
+"fields": {
+"_button": {
+"t": "node",
+"v": "CraftFilterButton"
+},
+"_enabledStateGroup": {
+"t": "node",
+"v": "CraftFilterButton"
+},
+"_iconImage": {
+"t": "node",
+"v": "CraftFilterButton/FilterIcon"
+}
+},
+"node": "CraftFilterButton",
+"script": "RecipeCategoryButtonContainer"
+},
+"RecipeCategoryButtonController": {
+"fields": {
+"_container": {
+"t": "node",
+"v": "CraftFilterButton"
+}
+},
+"node": "CraftFilterButton",
+"script": "RecipeCategoryButtonController"
+}
+}
+metadata/unity_path = "CraftFilterButton"
+metadata/unity_name = "CraftFilterButton"
+metadata/unity_scripts = ["StateGroup", "RecipeCategoryButtonContainer", "RecipeCategoryButtonController"]
+
+[node name="_ImgVisual" type="Control" parent="." unique_id=1494539378]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_ggebt")
+sprite_key = "CAB-17407b5612cd7c201884b4c81a8e2b44:-6152774924193580386"
+tint_color = Color(0.1451, 0.1647, 0.1608, 0)
+ui_scale = 0.6666666666666666
+fill_method = 4
+
+[node name="@ColorRect@5004" type="ColorRect" parent="_ImgVisual" unique_id=1391173045]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.1451, 0.1647, 0.1608, 0)
+
+[node name="@ColorRect@5003" type="ColorRect" parent="_ImgVisual" unique_id=755837966]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.1451, 0.1647, 0.1608, 0)
+
+[node name="_BtnOverlay" type="Button" parent="." unique_id=1686839016]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_j7a4n")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_j7a4n")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_j7a4n")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_j7a4n")
+flat = true
+
+[node name="Background" type="Control" parent="." unique_id=865744508]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_ggebt")
+sprite_key = "CAB-17407b5612cd7c201884b4c81a8e2b44:-6152774924193580386"
+tint_color = Color(0.1412, 0.1608, 0.1608, 0.6)
+ui_scale = 0.6666666666666666
+fill_method = 4
+metadata/unity_path = "CraftFilterButton/Background"
+metadata/unity_name = "Background"
+metadata/unity_scripts = ["StateImage"]
+metadata/unity_scaled_sd = Vector2(0, 0)
+
+[node name="@ColorRect@5006" type="ColorRect" parent="Background" unique_id=225943767]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.1412, 0.1608, 0.1608, 0.6)
+
+[node name="@ColorRect@5005" type="ColorRect" parent="Background" unique_id=1909124297]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.1412, 0.1608, 0.1608, 0.6)
+
+[node name="FilterIcon" type="Control" parent="." unique_id=1726496996]
+anchors_preset = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.666666
+offset_top = -19.0
+offset_right = 18.666666
+offset_bottom = 19.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.65, 0.65)
+pivot_offset = Vector2(18.666666, 19)
+mouse_filter = 2
+script = ExtResource("2_ggebt")
+sprite_key = "CAB-6143a6a6672ea0004a0c40f1172ffd3c:8800526261210831009"
+tint_color = Color(0.9608, 0.9529, 0.9216, 0.4)
+ui_scale = 0.6666666666666666
+preserve_aspect = true
+fill_method = 4
+metadata/unity_path = "CraftFilterButton/FilterIcon"
+metadata/unity_name = "FilterIcon"
+metadata/unity_scripts = ["StateGraphicColor"]
+metadata/unity_scaled_sd = Vector2(37.333332, 38)
+
+[node name="@ColorRect@5008" type="ColorRect" parent="FilterIcon" unique_id=625027052]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.9608, 0.9529, 0.9216, 0.4)
+
+[node name="@ColorRect@5007" type="ColorRect" parent="FilterIcon" unique_id=242750394]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.9608, 0.9529, 0.9216, 0.4)

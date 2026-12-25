@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lpk
 from monoscript_index import load_monoscript_index, resolve_apk_path
 from unity_ui import extract_ui_trees_from_env
+from compile_uxml import extract_all_uxml
 
 _ZF: zipfile.ZipFile | None = None
 _MS_INDEX: dict[str, Any] = {}
@@ -115,6 +116,64 @@ def _rebase_state_groups(parent_tree: dict[str, Any], prefix: str, sub: dict[str
         sub["state_groups"] = kept
 
 
+def _rebase_path(path: str, prefix: str, sub_name: str) -> str:
+    p_slash = prefix + "/"
+    if path == prefix:
+        return sub_name
+    if path.startswith(p_slash):
+        return sub_name + "/" + path[len(p_slash):]
+    return ""
+
+
+def _rebase_bindings(parent_tree: dict[str, Any], prefix: str, sub: dict[str, Any]) -> None:
+    binds = parent_tree.get("bindings")
+    if not isinstance(binds, dict):
+        return
+    sub_name = sub.get("name", "")
+    kept: dict[str, Any] = {}
+    for bk, bv in binds.items():
+        new_node = _rebase_path(str(bv.get("node", "")), prefix, sub_name)
+        if not new_node:
+            continue
+        new_fields: dict[str, Any] = {}
+        for fk, fv in (bv.get("fields", {}) or {}).items():
+            ft = fv.get("t", "")
+            if ft == "node":
+                rp = _rebase_path(str(fv.get("v", "")), prefix, sub_name)
+                if rp:
+                    new_fields[fk] = {"t": "node", "v": rp}
+            elif ft == "node_list":
+                rps = [rp for p in (fv.get("v") or []) if (rp := _rebase_path(str(p), prefix, sub_name))]
+                if rps:
+                    new_fields[fk] = {"t": "node_list", "v": rps}
+            else:
+                new_fields[fk] = fv
+        if new_fields:
+            nk = bk if "#" not in bk else f"{new_node}#{bv.get('script', '')}"
+            kept[nk] = {"script": bv.get("script", ""), "node": new_node, "fields": new_fields}
+    if kept:
+        sub["bindings"] = kept
+
+
+def _rebase_widget_refs(node: dict[str, Any], prefix: str, sub_name: str) -> None:
+    for comp_k, ref_keys in [
+        ("scroll_rect", ("viewport", "content", "h_bar", "v_bar")),
+        ("slider", ("fill_rect", "handle_rect")),
+        ("toggle", ("graphic",)),
+    ]:
+        comp = node.get(comp_k)
+        if isinstance(comp, dict):
+            for rk in ref_keys:
+                if rk in comp:
+                    rp = _rebase_path(str(comp[rk]), prefix, sub_name)
+                    if rp:
+                        comp[rk] = rp
+                    else:
+                        del comp[rk]
+    for ch in node.get("children", []) or []:
+        _rebase_widget_refs(ch, prefix, sub_name)
+
+
 def _init_w(apk: str) -> None:
     global _ZF, _MS_INDEX
     import warnings as _w
@@ -186,10 +245,13 @@ def _scan(entry: str) -> tuple[list[tuple[str, str, bytes]], list[tuple[str, str
                             best_sub = sub
                             best_parent = tree
                 if best_sub is not None and best_parent is not None:
-                    sub_copy = dict(best_sub)
+                    sub_copy = json.loads(json.dumps(best_sub))
                     if "canvas_scaler" not in sub_copy and "canvas_scaler" in best_parent:
                         sub_copy["canvas_scaler"] = best_parent["canvas_scaler"]
-                    _rebase_state_groups(best_parent, "/".join(path_parts), sub_copy)
+                    prefix_s = "/".join(path_parts)
+                    _rebase_state_groups(best_parent, prefix_s, sub_copy)
+                    _rebase_bindings(best_parent, prefix_s, sub_copy)
+                    _rebase_widget_refs(sub_copy, prefix_s, sub_copy.get("name", ""))
                     uis.append((alias_key, alias_key, json.dumps(sub_copy, separators=(",", ":")).encode("utf-8")))
 
     return uis, fonts, metrics
@@ -225,12 +287,22 @@ def main() -> None:
                     if nm and nm not in font_by_name:
                         font_by_name[nm] = "font/" + canon
 
+    # Append all Unity 6 UI Toolkit (.uxml + .uss) screens under `uxml/<Name>`
+    bc_path = ROOT / "decompile" / "bundle_containers.json"
+    uxml_cnt = 0
+    if bc_path.exists():
+        for uk, nm, blob in extract_all_uxml(apk_path, bc_path):
+            w_ui.add(uk, blob, lpk.KIND_UI_JSON, compress=True, dedup=True)
+            ui_by_name.setdefault(nm, []).append(uk)
+            ui_by_name.setdefault(uk, []).append(uk)
+            uxml_cnt += 1
+
     st = w_ui.close()
     index["ui_by_name"] = ui_by_name
     index["font_by_name"] = font_by_name
     index["stats"]["ui"] = st
     idx_path.write_text(json.dumps(index, separators=(",", ":")), encoding="utf-8")
-    print(f"[UI v2 DONE] {st['entries']} entries ({st['pack_bytes']/1e6:.2f} MB) in {time.time() - t0:.1f}s")
+    print(f"[UI v3 DONE] {st['entries']} entries ({st['pack_bytes']/1e6:.2f} MB, uxml={uxml_cnt}) in {time.time() - t0:.1f}s")
     print(f"  Metrics: {json.dumps(totals)}")
     print(f"  Scene aliases ({len(aliases_written)}): {sorted(aliases_written)}")
 

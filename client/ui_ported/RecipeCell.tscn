@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/unity_ui_porter/runtime/UnityCanvas.gd" id="1_w1s2d"]
+[ext_resource type="Script" path="res://addons/unity_ui_porter/runtime/UnityImage.gd" id="2_y2mvq"]
+
+[node name="RecipeCell" type="Control" unique_id=16337075]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_w1s2d")
+ui_key = "53d5d2d96d6f69518942d4aef9af23f0/RecipeCell"
+ui_scale = 0.6666666666666666
+bindings_data = {
+"SyncBenchRecipeCellView": {
+"fields": {
+"_icon": {
+"t": "node",
+"v": "RecipeCell/Icon"
+},
+"_lock": {
+"t": "node",
+"v": "RecipeCell/Locked"
+},
+"_rectTransform": {
+"t": "node",
+"v": "RecipeCell/Icon"
+}
+},
+"node": "RecipeCell",
+"script": "SyncBenchRecipeCellView"
+}
+}
+metadata/unity_path = "RecipeCell"
+metadata/unity_name = "RecipeCell"
+metadata/unity_scripts = ["SyncBenchRecipeCellView"]
+
+[node name="_ImgVisual" type="Control" parent="." unique_id=492157674]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("2_y2mvq")
+sprite_key = "CAB-17407b5612cd7c201884b4c81a8e2b44:-6152774924193580386"
+tint_color = Color(0, 0, 0, 0.3137)
+ui_scale = 0.6666666666666666
+fill_method = 4
+
+[node name="@ColorRect@4998" type="ColorRect" parent="_ImgVisual" unique_id=768062068]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.3137)
+
+[node name="@ColorRect@4997" type="ColorRect" parent="_ImgVisual" unique_id=479634751]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.3137)
+
+[node name="Icon" type="Control" parent="." unique_id=1616773762]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.6666667
+offset_top = 2.6666667
+offset_right = -2.6666667
+offset_bottom = -2.6666667
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_y2mvq")
+sprite_key = "CAB-6143a6a6672ea0004a0c40f1172ffd3c:-5871880294704885447"
+tint_color = Color(0.9961, 1, 1, 1)
+ui_scale = 0.6666666666666666
+preserve_aspect = true
+fill_method = 4
+metadata/unity_path = "RecipeCell/Icon"
+metadata/unity_name = "Icon"
+metadata/unity_scaled_sd = Vector2(0, 0)
+
+[node name="@ColorRect@5000" type="ColorRect" parent="Icon" unique_id=1257863568]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.9961, 1, 1, 1)
+
+[node name="@ColorRect@4999" type="ColorRect" parent="Icon" unique_id=1064972794]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.9961, 1, 1, 1)
+
+[node name="Locked" type="Control" parent="." unique_id=589237909]
+visible = false
+anchors_preset = 0
+offset_left = 2.6666667
+offset_top = 2.6666667
+offset_right = 10.666667
+offset_bottom = 12.0
+mouse_filter = 2
+script = ExtResource("2_y2mvq")
+sprite_key = "CAB-6143a6a6672ea0004a0c40f1172ffd3c:1188693167419580558"
+tint_color = Color(1, 1, 1, 0.3137)
+ui_scale = 0.6666666666666666
+fill_method = 4
+metadata/unity_path = "RecipeCell/Locked"
+metadata/unity_name = "Locked"
+metadata/unity_scaled_sd = Vector2(8, 9.333333)
+
+[node name="@ColorRect@5002" type="ColorRect" parent="Locked" unique_id=118181386]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.3137)
+
+[node name="@ColorRect@5001" type="ColorRect" parent="Locked" unique_id=613676976]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.3137)

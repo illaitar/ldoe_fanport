@@ -323,6 +323,17 @@ func get_ui_tree(key_or_root_name: String) -> Dictionary:
 	return v as Dictionary if v is Dictionary else {}
 
 
+func list_ui_keys() -> PackedStringArray:
+	var out := PackedStringArray()
+	if _p_ui == null:
+		return out
+	for k in _p_ui.keys():
+		if not k.begins_with("font/"):
+			out.append(k)
+	out.sort()
+	return out
+
+
 func get_font(key_or_name: String) -> FontFile:
 	var key := key_or_name
 	if not _p_ui.has_key(key):
