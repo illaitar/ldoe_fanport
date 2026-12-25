@@ -610,7 +610,7 @@ func _rebuild_recipe_grid() -> void:
 		if _cat_filter == "ready":
 			if not can and not CraftingSystem.can_unlock(r):
 				continue
-		elif not _matches_filter(out_id, def):
+		elif not _matches_filter(out_id, def, r):
 			continue
 
 		if first_visible.is_empty():
@@ -948,17 +948,26 @@ func _on_craft_pressed() -> void:
 	_refresh_selected()
 
 
-func _matches_filter(out_id: String, def: Dictionary) -> bool:
+func _matches_filter(out_id: String, def: Dictionary, rec: Dictionary = {}) -> bool:
 	if _cat_filter == "all":
 		return true
 	var cat := str(def.get("category", def.get("type", "")))
+	var acats: Array = rec.get("apk_categories", []) as Array
 	match _cat_filter:
 		"tool":
-			return out_id in ["hatchet", "pickaxe", "iron_hatchet", "iron_pickaxe", "bandage", "medkit", "basic_backpack", "military_backpack", "tactical_backpack", "torch"] or cat == "consumable"
+			if "tools" in acats:
+				return true
+			return out_id in ["hatchet", "pickaxe", "iron_hatchet", "iron_pickaxe", "bandage", "medkit", "basic_backpack", "military_backpack", "tactical_backpack", "torch"] or cat in ["consumable", "tool"]
 		"weapon":
+			if "weapons" in acats:
+				return true
 			return cat == "weapon" or float(def.get("damage", 0)) > 0
 		"armor":
-			return cat == "armor" or float(def.get("armor", 0)) > 0
+			if "armor" in acats:
+				return true
+			return cat in ["armor", "backpack"] or float(def.get("armor", 0)) > 0
 		"base":
+			if "workbenches" in acats or "buildings" in acats or "special" in acats:
+				return true
 			return cat in ["furniture", "workbench", "resource"]
 	return true

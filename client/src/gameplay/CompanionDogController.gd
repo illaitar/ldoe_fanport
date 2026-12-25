@@ -88,7 +88,7 @@ func setup(
 	vfx_pool = p_vfx
 
 	name = "CompanionDog_" + dog_id
-	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	collision_layer = 0
 	collision_mask = 1 | 2
 

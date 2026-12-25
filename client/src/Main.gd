@@ -243,7 +243,10 @@ func _on_modal_requested(kind: String, payload: Dictionary) -> void:
 		"lift":
 			lift_view.open_for_floor(int(payload.get("from_floor", WorldState.bunker_floor)))
 		"keypad":
-			term_view.open_keypad()
+			if WorldState.bunker_unlocked:
+				EventBus.toast_requested.emit("Лифт Бункера «Альфа» уже поднят (%s)." % WorldState.get_bunker_reset_remaining_str())
+			else:
+				term_view.open_keypad()
 		"hardmode":
 			term_view.open_hardmode()
 		"specialist":
@@ -512,6 +515,7 @@ func _load_or_init_save() -> void:
 func save_game() -> void:
 	if zone_mgr == null or zone_mgr.player == null:
 		return
+	var t0 := Time.get_ticks_usec()
 	SaveStore.save_state({
 		"world": WorldState.serialize(),
 		"inventory": zone_mgr.player.inventory.serialize(),
@@ -519,6 +523,8 @@ func save_game() -> void:
 		"status": zone_mgr.player.status.serialize(),
 		"hp": zone_mgr.player.health.hp,
 	})
+	if DebugProfiler != null:
+		DebugProfiler.log_event("save_io", {"ms": snappedf(float(Time.get_ticks_usec() - t0) * 0.001, 0.05)})
 
 
 func _unhandled_input(event: InputEvent) -> void:

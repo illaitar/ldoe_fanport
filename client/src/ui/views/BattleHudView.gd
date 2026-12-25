@@ -9,6 +9,7 @@ var apk_ui: UnityUiBuilder.BuiltUi = null
 var _joy_base: Control = null
 var _joy_knob: Control = null
 var _joy_knob_home: Vector2 = Vector2.ZERO
+var _hud_slow_accum: float = 0.0
 var _joy_active: bool = false
 var _joy_center: Vector2 = Vector2.ZERO
 var _joy_radius: float = 54.0
@@ -1202,10 +1203,15 @@ func _process(delta: float) -> void:
 				_weapon_skill_btn.modulate = Color(0.6, 0.6, 0.6, 0.85) if wcd > 0.1 else Color.WHITE
 		elif _enemy_bar_obj != null and _enemy_bar_obj.visible:
 			_enemy_bar_obj.visible = false
-	_refresh_debuff_icons()
+	_hud_slow_accum += delta
+	if _hud_slow_accum >= 0.10:
+		_hud_slow_accum = 0.0
+		_refresh_debuff_icons()
+		_refresh_quest_tracker()
 	if _minimap_view != null and player != null and visible:
-		_minimap_view.update_radar(player)
-	_refresh_quest_tracker()
+		if DebugProfiler != null: DebugProfiler.begin_scope("minimap")
+		_minimap_view.update_radar(player, delta)
+		if DebugProfiler != null: DebugProfiler.end_scope("minimap")
 
 
 func _input(event: InputEvent) -> void:
@@ -1250,8 +1256,9 @@ func _reset_joystick() -> void:
 
 class ApkMinimapView extends Control:
 	## Authentic 1-to-1 LDoE Minimap using real APK Minimap_Atlas (512x512 RGBA8) & exact Mesh_Minimap_* UV rects!
+	## Underground Bunker/Lab/Sewer blueprint is pre-baked ONCE per NavGrid into a crisp ImageTexture (1 draw call, zero cell-parity jitter!).
 	const RADAR_RADIUS_M: float = 16.5
-	const EXIT_BORDER_M: float = 24.2
+	const EXIT_BORDER_M: float = 24.8
 
 	var _atlas_tex: Texture2D = null
 	var _uvs: Dictionary = {}
@@ -1263,6 +1270,11 @@ class ApkMinimapView extends Control:
 	var _bike_wb_pos: Vector3 = Vector3.ZERO
 	var _decor_positions: Array[Vector3] = []
 	var _nav_grid: NavGrid = null
+	var _ug_tex: ImageTexture = null
+	var _ug_baked_key: String = ""
+	var _ug_grid_origin: Vector2 = Vector2.ZERO
+	var _ug_grid_world_size: Vector2 = Vector2.ZERO
+	var _scan_accum: float = 1.0
 	var current_loc_id: String = "home_base"
 	var current_floor: int = 0
 	var show_exit_border: bool = true
@@ -1279,12 +1291,62 @@ class ApkMinimapView extends Control:
 					var a := arr as Array
 					_uvs[str(k)] = Rect2(float(a[0]), float(a[1]), float(a[2]), float(a[3]))
 
-	func update_radar(p: PlayerController) -> void:
+	func _ensure_underground_blueprint() -> void:
+		if show_exit_border or _nav_grid == null or _nav_grid.width <= 0 or _nav_grid.height <= 0:
+			return
+		var bkey := "%s:%d:%d:%dx%d:%.1f:%.1f" % [current_loc_id, current_floor, _nav_grid.get_instance_id(), _nav_grid.width, _nav_grid.height, _nav_grid.min_x, _nav_grid.min_z]
+		if bkey == _ug_baked_key and _ug_tex != null:
+			return
+		_ug_baked_key = bkey
+		var w := _nav_grid.width
+		var h := _nav_grid.height
+		var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+		img.fill(Color(0.0, 0.0, 0.0, 0.0))
+		var floor_col := Color(0.24, 0.32, 0.33, 0.80)
+		var wall_col := Color(0.84, 0.92, 0.90, 0.96)
+		var wall_cnt := 0
+		var use_static := (_nav_grid._static_solid.size() == w * h)
+		for cz in range(h):
+			var row_off := cz * w
+			for cx in range(w):
+				var blocked := (_nav_grid._static_solid[row_off + cx] != 0) if use_static else _nav_grid.is_blocked_cell(cx, cz)
+				if not blocked:
+					img.set_pixel(cx, cz, floor_col)
+				else:
+					var near_open := (
+						(cx + 1 < w and (not (_nav_grid._static_solid[row_off + cx + 1] != 0) if use_static else not _nav_grid.is_blocked_cell(cx + 1, cz)))
+						or (cx > 0 and (not (_nav_grid._static_solid[row_off + cx - 1] != 0) if use_static else not _nav_grid.is_blocked_cell(cx - 1, cz)))
+						or (cz + 1 < h and (not (_nav_grid._static_solid[row_off + w + cx] != 0) if use_static else not _nav_grid.is_blocked_cell(cx, cz + 1)))
+						or (cz > 0 and (not (_nav_grid._static_solid[row_off - w + cx] != 0) if use_static else not _nav_grid.is_blocked_cell(cx, cz - 1)))
+					)
+					if near_open:
+						var blk_nbrs := 0
+						if cx + 1 < w and ((_nav_grid._static_solid[row_off + cx + 1] != 0) if use_static else _nav_grid.is_blocked_cell(cx + 1, cz)): blk_nbrs += 1
+						if cx > 0 and ((_nav_grid._static_solid[row_off + cx - 1] != 0) if use_static else _nav_grid.is_blocked_cell(cx - 1, cz)): blk_nbrs += 1
+						if cz + 1 < h and ((_nav_grid._static_solid[row_off + w + cx] != 0) if use_static else _nav_grid.is_blocked_cell(cx, cz + 1)): blk_nbrs += 1
+						if cz > 0 and ((_nav_grid._static_solid[row_off - w + cx] != 0) if use_static else _nav_grid.is_blocked_cell(cx, cz - 1)): blk_nbrs += 1
+						if blk_nbrs >= 1:
+							wall_cnt += 1
+							img.set_pixel(cx, cz, wall_col)
+						else:
+							img.set_pixel(cx, cz, floor_col)
+		last_underground_wall_count = wall_cnt
+		_ug_tex = ImageTexture.create_from_image(img)
+		_ug_grid_origin = Vector2(_nav_grid.min_x, _nav_grid.min_z)
+		_ug_grid_world_size = Vector2(float(w) * NavGrid.CELL_SIZE, float(h) * NavGrid.CELL_SIZE)
+
+	func update_radar(p: PlayerController, delta: float = 0.1) -> void:
 		_ensure_atlas()
-		_player_pos = p.global_position
+		_player_pos = p.get_global_transform_interpolated().origin if p.is_inside_tree() else p.global_position
 		_player_yaw = p.rotation.y
 		_cam_yaw = p.camera_yaw_deg
 		_nav_grid = p.nav_grid
+		_ensure_underground_blueprint()
+		_scan_accum += delta
+		if _scan_accum < 0.085 and not _icons.is_empty():
+			queue_redraw()
+			return
+		_scan_accum = 0.0
 		_icons.clear()
 		_has_bike_wb = false
 		_decor_positions.clear()
@@ -1396,45 +1458,14 @@ class ApkMinimapView extends Control:
 		var disc_col := Color(0.27, 0.29, 0.24, 0.72) if show_exit_border else Color(0.08, 0.10, 0.11, 0.84)
 		draw_rect(Rect2(Vector2.ZERO, size), disc_col, true)
 
-		# 1b. Underground Bunker / Lab / Sewer real floor & wall blueprint rendered from NavGrid!
-		last_underground_wall_count = 0
+		# 1b. Underground Bunker / Lab / Sewer real floor & wall blueprint (pre-baked ImageTexture: 1 draw call, zero jitter!)
 		if not show_exit_border and _nav_grid != null:
-			var step_cells := 2 # 1.0m sampling grid
-			var cell_m := NavGrid.CELL_SIZE * float(step_cells)
-			var tile_px_u := cell_m * scale_px
-			var p_cell := _nav_grid.world_to_cell(_player_pos)
-			var half_span := int(ceil(RADAR_RADIUS_M / cell_m)) + 1
-			var floor_col := Color(0.22, 0.29, 0.30, 0.62)
-			var wall_col := Color(0.64, 0.74, 0.73, 0.90)
-			for oz in range(-half_span, half_span + 1):
-				var cz := p_cell.y + oz * step_cells
-				if cz < 0 or cz >= _nav_grid.height:
-					continue
-				for ox in range(-half_span, half_span + 1):
-					var cx := p_cell.x + ox * step_cells
-					if cx < 0 or cx >= _nav_grid.width:
-						continue
-					var wp := _nav_grid.cell_to_world(Vector2i(cx, cz))
-					var mm := _world_to_mm(wp, ctr, scale_px, cos_y, sin_y)
-					if (mm - ctr).length() > rad + tile_px_u:
-						continue
-					var blk := _nav_grid.is_blocked_cell(cx, cz)
-					if not blk:
-						draw_set_transform(mm, yaw_r, Vector2.ONE)
-						draw_rect(Rect2(-tile_px_u * 0.5, -tile_px_u * 0.5, tile_px_u + 0.8, tile_px_u + 0.8), Color(0.24, 0.32, 0.33, 0.74), true)
-					else:
-						# Draw crisp high-contrast bunker walls bordering walkable interior space
-						var near_open := (
-							not _nav_grid.is_blocked_cell(cx + step_cells, cz)
-							or not _nav_grid.is_blocked_cell(cx - step_cells, cz)
-							or not _nav_grid.is_blocked_cell(cx, cz + step_cells)
-							or not _nav_grid.is_blocked_cell(cx, cz - step_cells)
-						)
-						if near_open:
-							last_underground_wall_count += 1
-							draw_set_transform(mm, yaw_r, Vector2.ONE)
-							draw_rect(Rect2(-tile_px_u * 0.5, -tile_px_u * 0.5, tile_px_u + 1.2, tile_px_u + 1.2), Color(0.84, 0.92, 0.90, 0.94), true)
-			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			_ensure_underground_blueprint()
+			if _ug_tex != null:
+				var orig_mm := _world_to_mm(Vector3(_ug_grid_origin.x, 0.0, _ug_grid_origin.y), ctr, scale_px, cos_y, sin_y)
+				draw_set_transform(orig_mm, yaw_r, Vector2.ONE)
+				draw_texture_rect(_ug_tex, Rect2(Vector2.ZERO, _ug_grid_world_size * scale_px), false)
+				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 		# 2. Crisp smooth outdoor green exit border (4 rotated half-planes, clipped cleanly by circular mask!)
 		if show_exit_border:

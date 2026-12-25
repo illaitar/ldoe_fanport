@@ -555,6 +555,8 @@ static func _decode_lan1(blob: PackedByteArray, bones: Array, looping: bool) -> 
 			var r_tid := anim.add_track(Animation.TYPE_ROTATION_3D)
 			anim.track_set_path(r_tid, tpath)
 			anim.track_set_interpolation_type(r_tid, Animation.INTERPOLATION_LINEAR)
+			var prev_q := Quaternion.IDENTITY
+			var has_prev := false
 			for f in range(n_frames):
 				var q := Quaternion(
 					blob.decode_float(pos),
@@ -562,6 +564,10 @@ static func _decode_lan1(blob: PackedByteArray, bones: Array, looping: bool) -> 
 					blob.decode_float(pos + 8),
 					blob.decode_float(pos + 12)
 				).normalized()
+				if has_prev and prev_q.dot(q) < 0.0:
+					q = -q
+				prev_q = q
+				has_prev = true
 				anim.rotation_track_insert_key(r_tid, times[f], q)
 				pos += 16
 		if (flg & 2) != 0:

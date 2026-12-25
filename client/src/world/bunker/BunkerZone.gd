@@ -18,7 +18,7 @@ const FLOOR_SCENES := {
 	4: "bunker_level2",
 }
 
-const EXIT_BORDER_M: float = 24.2
+const EXIT_BORDER_M: float = 24.8
 
 # Exact APK Bunker_Decor_Frost_Trap freezing room volumes on Floor 4 (bunker_level2)
 const FLOOR4_FROST_ROOMS := [
@@ -205,20 +205,46 @@ func _build_surface(player: PlayerController, vfx: VfxPool, from_underground: bo
 	locker.position = Vector3(6.8, 0.0, -14.2)
 	add_child(locker)
 
-	# Dead soldier holding daily radio code note right outside Bunker Alfa checkpoint gates!
-	var corpse_rig := RigBuilder.build_rig("roaming_zombie", false, false)
+	# Dead military soldier holding daily radio code note right outside Bunker Alfa checkpoint gates (static frozen death pose!)
+	var corpse_rig := RigBuilder.build_rig("survivor", true, false, false)
 	if not corpse_rig.is_empty():
 		var cr := corpse_rig["root"] as Node3D
-		cr.position = Vector3(-3.8, 0.14, -15.6)
-		cr.rotation_degrees = Vector3(90.0, 42.0, 0.0)
+		RigBuilder.apply_survivor_outfit(corpse_rig["parts"] as Dictionary, {
+			"head": {"item_id": "army_cap"},
+			"torso": {"item_id": "tactical_body"},
+			"legs": {"item_id": "tactical_legs"},
+			"feet": {"item_id": "tactical_boots"},
+			"backpack": {"item_id": "military_backpack"},
+		})
+		cr.position = Vector3(-5.2, 0.08, -13.4)
+		cr.rotation_degrees = Vector3(0.0, 42.0, 0.0)
+		var cap: AnimationPlayer = corpse_rig.get("anim_player", null) as AnimationPlayer
+		var freeze_corpse := func() -> void:
+			if not is_instance_valid(cap):
+				return
+			if cap.has_animation("death"):
+				var danim := cap.get_animation("death")
+				cap.play("death")
+				if danim != null:
+					cap.seek(maxf(0.0, danim.length - 0.02), true)
+					cap.advance(0.0)
+				cap.speed_scale = 0.0
+				cap.pause()
+			else:
+				cap.stop(true)
+			cap.set_process(false)
+			cap.set_physics_process(false)
+		cr.ready.connect(freeze_corpse, CONNECT_ONE_SHOT)
 		add_child(cr)
+		if cr.is_inside_tree():
+			freeze_corpse.call()
 	var soldier_ic := InteractableComp.new()
 	soldier_ic.interact_id = "dead_soldier_code"
 	soldier_ic.interact_kind = "corpse"
 	soldier_ic.display_name = "Погибший солдат (код дня)"
 	soldier_ic.radius = 2.4
 	soldier_ic.ring_radius = 0.85
-	soldier_ic.position = Vector3(-3.8, 0.0, -15.6)
+	soldier_ic.position = Vector3(-5.2, 0.0, -13.6)
 	soldier_ic.add_to_group("interactables")
 	add_child(soldier_ic)
 	soldier_ic.interacted.connect(func(_actor: Node3D) -> void:

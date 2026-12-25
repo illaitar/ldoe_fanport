@@ -33,7 +33,9 @@ func _ready() -> void:
 		var p3 := AudioStreamPlayer3D.new()
 		p3.name = "Sfx3D_%d" % i
 		p3.bus = BUS_SFX
-		p3.max_distance = 28.0
+		p3.unit_size = 12.0
+		p3.max_db = 3.0
+		p3.max_distance = 32.0
 		p3.attenuation_model = AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE
 		add_child(p3)
 		_sfx3d_pool.append(p3)

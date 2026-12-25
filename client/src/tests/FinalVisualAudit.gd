@@ -123,14 +123,24 @@ func _run() -> void:
 		p.anim_player.play("idle")
 		p.anim_player.advance(0.1)
 
-	# 3. 1-to-1 APK ConversionPanel (Campfire / Smeltery with fuel + material cells!)
+	# 3. 1-to-1 APK ConversionPanel (Campfire with fuel + Woodworking Bench without fuel + RecipesDialog!)
 	WorldState.home_workbenches["campfire"] = {
-		"in_id": "raw_meat", "out_id": "steak", "out_per": 1, "dur": 4.5, "progress": 2.2,
+		"in_id": "raw_meat", "in_per": 1, "out_id": "steak", "out_per": 1, "dur": 4.5, "progress": 2.2,
 		"queued": 4, "ready": 2, "needs_fuel": true, "fuel_sec": 15.0,
 		"fuel_stack_id": "wood_log", "fuel_stack_count": 3, "fuel_unit_sec": 20.0,
 	}
 	main.util_views.open_workbench("campfire", p.inventory)
 	await _snap("03_workbench_conversion_1to1.png")
+	main.util_views.close_utility()
+
+	WorldState.home_workbenches["wood_workbench"] = {
+		"in_id": "wood_log", "in_per": 1, "out_id": "pine_plank", "out_per": 1, "dur": 4.0, "progress": 2.1,
+		"queued": 12, "ready": 4, "needs_fuel": false,
+	}
+	main.util_views.open_workbench("wood_workbench", p.inventory)
+	await _snap("03b_woodworking_bench_1to1.png")
+	main.util_views._toggle_conv_recipes_modal(true)
+	await _snap("03c_woodworking_recipes_1to1.png")
 	main.util_views.close_utility()
 
 	# 4. 1-to-1 APK RadioDialog
@@ -166,6 +176,15 @@ func _run() -> void:
 	main.craft_view.set_craft_count_for_test(2)
 	await _snap("07_craft_tabs_fixed.png")
 	main.craft_view.close_dialog()
+
+	# 7b. Rebuilt 1-to-1 APK NewTrophyRoadDialog (Horizontal 9-chapter Survivor's Path + 4-chapter Settlement tabs!)
+	if WorldState.survivors_path != null:
+		WorldState.survivors_path.on_event("harvest", "wood_log", 10)
+	main.prog_views.open_survivors_path(WorldState.survivors_path, p.inventory)
+	await _snap("15_survivors_path_1to1.png")
+	main.prog_views.select_trophy_road_section("settlement")
+	await _snap("15b_survivors_path_settlement.png")
+	main.prog_views.close_all()
 
 	# 8. Bunker Alfa Floor 3 Gas Valve (murky translucent BunkerWater + standing survivor cleanly on catwalk!)
 	zm.load_location("bunker_alfa", 3)
@@ -211,7 +230,7 @@ func _run() -> void:
 	EventBus.search_progress_changed.emit(false, 0.0, Vector3.ZERO)
 
 	# 9b. Bunker Alfa Floor 2 Trap Corridor: uniform 3D APK Spikes + visible HUD + Underground Minimap walls!
-	p.global_position = Vector3(-0.20, 0.0, 19.65)
+	p.global_position = Vector3(-0.20, 0.0, 17.55)
 	p.rotation_degrees.y = 0.0
 	if zm.current_bunker != null and zm.current_bunker.fog != null:
 		zm.current_bunker.fog.reveal_all()
@@ -281,6 +300,18 @@ func _run() -> void:
 	await _snap("09e_bunker_hardmode_terminal.png")
 	main.term_view.close_dialog()
 
+	# 9g. Bunker Alfa Surface KPP: Dead Military Soldier Corpse (static frozen death pose, military gear) + raised elevator
+	zm.load_location("bunker_alfa", 0)
+	for _i in range(6):
+		await get_tree().physics_frame
+	p.set_sneaking(false)
+	p.global_position = Vector3(-2.6, 0.0, -12.6)
+	p.rotation_degrees.y = -115.0
+	p.play_scripted_anim("rifle_idle")
+	zm.iso_cam.snap_to_target()
+	await get_tree().physics_frame
+	await _snap("09g_bunker_surface_soldier.png")
+
 	# 10. Pine Grove: Mushrooms + Shotgun 5-pellet cone blast aligned with barrel + Gradient_TwoWays amber toast!
 	zm.load_location("pine_grove", 0)
 	for _i in range(6):
@@ -299,6 +330,7 @@ func _run() -> void:
 		await get_tree().process_frame
 	var shot_fwd: Vector3 = p.global_transform.basis.z.normalized()
 	var muz: Vector3 = p.global_position + shot_fwd * 0.72 + Vector3(0.0, 1.32, 0.0)
+	zm.vfx_pool.spawn_blood(p.global_position + shot_fwd * 2.3)
 	zm.vfx_pool.spawn_shotgun_blast(muz, shot_fwd, 5.5)
 	await get_tree().process_frame
 	var img_shot := get_viewport().get_texture().get_image()

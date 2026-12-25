@@ -193,6 +193,26 @@ func _build_from_apk() -> void:
 	if bot_p != null:
 		bot_p.anchor_left = 0.5; bot_p.anchor_right = 0.5
 		bot_p.offset_left = -394.0; bot_p.offset_right = 370.0
+		var prof_btn := Button.new()
+		prof_btn.name = "ProfilerToggleBtn"
+		prof_btn.text = "ПРОФАЙЛЕР (F3)"
+		prof_btn.anchor_left = 1.0; prof_btn.anchor_right = 1.0
+		prof_btn.anchor_top = 0.0; prof_btn.anchor_bottom = 0.0
+		prof_btn.offset_left = -172.0; prof_btn.offset_right = -14.0
+		prof_btn.offset_top = 14.0; prof_btn.offset_bottom = 52.0
+		prof_btn.focus_mode = Control.FOCUS_NONE
+		prof_btn.add_theme_font_size_override("font_size", 13)
+		prof_btn.add_theme_color_override("font_color", Color(0.84, 0.98, 0.94))
+		prof_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.08, 0.24, 0.24, 0.94), Color(0.24, 0.78, 0.74, 0.88), 1, 3))
+		prof_btn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(Color(0.12, 0.34, 0.34, 0.98), Color(0.36, 0.92, 0.88, 0.96), 1, 3))
+		if UiSpriteHelper.font_bold() != null:
+			prof_btn.add_theme_font_override("font", UiSpriteHelper.font_bold())
+		prof_btn.pressed.connect(func() -> void:
+			if DebugProfiler != null:
+				DebugProfiler.toggle_overlay()
+				EventBus.toast_requested.emit("Профайлер: %s (логи: debug_logs/)" % ("ВКЛ" if DebugProfiler.overlay_visible else "ВЫКЛ"))
+		)
+		bot_p.add_child(prof_btn)
 
 	var msp := _built.find_first("MainSettingsPanel")
 	if msp != null:

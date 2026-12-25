@@ -9,8 +9,8 @@ uniform vec4 rim_color : source_color = vec4(0.32, 0.90, 0.88, 0.78);
 
 void fragment() {
 	float scene_depth = texture(depth_tex, SCREEN_UV).r;
-	// Godot 4.3+ Reverse-Z: closer fragments have LARGER z; occluded fragments have FRAGCOORD.z < scene_depth.
-	if (FRAGCOORD.z >= scene_depth - 0.00035) {
+	// Godot 4.3+ Reverse-Z: require real wall/tree occlusion (> ~1.1m closer), NEVER self-occluding swinging limbs/backpack!
+	if (FRAGCOORD.z >= scene_depth - 0.0024) {
 		discard;
 	}
 	float ndv = clamp(abs(dot(normalize(NORMAL), normalize(VIEW))), 0.0, 1.0);

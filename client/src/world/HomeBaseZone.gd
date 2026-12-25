@@ -21,7 +21,7 @@ signal request_atv()
 signal request_boat()
 signal request_raiders()
 
-const EXIT_BORDER_M: float = 24.2
+const EXIT_BORDER_M: float = 24.8
 
 var build_sys: BaseBuildSystem = null
 var furniture_sys: BaseFurnitureSystem = null
@@ -42,6 +42,8 @@ func build(player: PlayerController, vfx: VfxPool, p_nav: NavGrid) -> Vector3:
 	nav_grid.setup(Vector2(-30.0, -30.0), Vector2(30.0, 30.0), 0.5)
 
 	add_child(BunkerZone._make_wasteland_ground(64.0))
+	RenderingServer.global_shader_parameter_set("ldoe_border_offset", Vector2(EXIT_BORDER_M, EXIT_BORDER_M))
+	RenderingServer.global_shader_parameter_set("ldoe_chunk_size", 3.8)
 
 	# Real APK Quadtree Space Partition over playable yard [-22..+22]m
 	space_partition = LocationSpacePartition.new()

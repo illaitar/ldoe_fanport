@@ -38,7 +38,7 @@ static func _tex_and_st(texs: Dictionary, prop_name: String) -> Dictionary:
 	var entry: Dictionary = texs.get(prop_name, {}) as Dictionary
 	if entry.is_empty():
 		return {"tex": null, "v_flip": true, "st": Vector4(1.0, 1.0, 0.0, 0.0)}
-	var rec := AssetRegistry.get_texture_record(str(entry.get("tex", "")))
+	var rec := AssetRegistry.get_texture_record(str(entry.get("tex", "")), true)
 	var sc: Array = entry.get("scale", [1.0, 1.0]) as Array
 	var of: Array = entry.get("offset", [0.0, 0.0]) as Array
 	return {
@@ -415,7 +415,7 @@ static func build_from_spec(spec: Dictionary) -> Material:
 static func make_character_material(tex_key: String, tint: Color = Color.WHITE, uv_scale: Vector2 = Vector2.ONE, uv_offset: Vector2 = Vector2.ZERO, ui_mode: bool = false) -> ShaderMaterial:
 	var sm := ShaderMaterial.new()
 	sm.shader = _sh("ldoe_character_ui" if ui_mode else "ldoe_character")
-	var rec := AssetRegistry.get_texture_record(tex_key)
+	var rec := AssetRegistry.get_texture_record(tex_key, not ui_mode)
 	if not rec.is_empty():
 		sm.set_shader_parameter("main_tex", rec["tex"])
 		sm.set_shader_parameter("flip_v", 0.0 if bool(rec.get("v_flip", true)) else 1.0)
@@ -428,12 +428,12 @@ static func make_character_material(tex_key: String, tint: Color = Color.WHITE, 
 static func make_prop_material(tex_key: String, alpha_key: String = "", tint: Color = Color.WHITE, is_foliage: bool = false) -> ShaderMaterial:
 	var sm := ShaderMaterial.new()
 	sm.shader = _sh("ldoe_foliage" if is_foliage else "ldoe_vertexlit")
-	var rec := AssetRegistry.get_texture_record(tex_key)
+	var rec := AssetRegistry.get_texture_record(tex_key, true)
 	if not rec.is_empty():
 		sm.set_shader_parameter("main_tex", rec["tex"])
 		sm.set_shader_parameter("flip_v", 0.0 if bool(rec.get("v_flip", true)) else 1.0)
 	if not alpha_key.is_empty():
-		var arec := AssetRegistry.get_texture_record(alpha_key)
+		var arec := AssetRegistry.get_texture_record(alpha_key, true)
 		if not arec.is_empty():
 			sm.set_shader_parameter("alpha_r_tex", arec["tex"])
 			sm.set_shader_parameter("has_alpha_r", true)

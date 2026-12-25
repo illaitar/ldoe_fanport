@@ -7,7 +7,7 @@ signal request_trader_dialog()
 signal request_police_terminal()
 signal request_chopper()
 
-const EXIT_BORDER_M: float = 24.2
+const EXIT_BORDER_M: float = 24.8
 
 var location_id: String = "pine_grove"
 var nav_grid: NavGrid = null

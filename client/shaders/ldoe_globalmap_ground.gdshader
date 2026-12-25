@@ -6,11 +6,11 @@ global uniform vec3 ldoe_sun_dir;
 global uniform vec3 ldoe_sun_color;
 global uniform vec3 ldoe_fog_color;
 
-uniform sampler2D main_tex : filter_linear_mipmap, repeat_enable;
-uniform sampler2D tex2 : filter_linear_mipmap, repeat_enable;
-uniform sampler2D tex3 : filter_linear_mipmap, repeat_enable;
-uniform sampler2D tex4 : filter_linear_mipmap, repeat_enable;
-uniform sampler2D mask_tex : filter_linear_mipmap, repeat_enable;
+uniform sampler2D main_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex2 : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex3 : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex4 : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D mask_tex : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec4 main_st = vec4(0.15, 0.2, 0.0, 0.0);
 uniform vec4 tex2_st = vec4(0.04, 0.04, -0.66, 0.0);
 uniform vec4 tex3_st = vec4(0.3, 0.3, 0.36, 0.0);

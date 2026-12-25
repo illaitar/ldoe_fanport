@@ -5,9 +5,11 @@ extends Node3D
 
 var _muzzle_mat: ShaderMaterial = null
 var _smoke_shader: Shader = null
+var _blood_decal_shader: Shader = null
 var _telegraph_shader: Shader = null
 var _smoke_tex: Texture2D = null
 var _smoke_alpha_tex: Texture2D = null
+var _blood_textures: Array[Texture2D] = []
 var _tracer_mat: StandardMaterial3D = null
 var _blood_mat: StandardMaterial3D = null
 var _debris_mat: StandardMaterial3D = null
@@ -29,7 +31,13 @@ func clear_all() -> void:
 
 func _init_materials() -> void:
 	_smoke_shader = load("res://shaders/ldoe_vfx_particle.gdshader") as Shader
+	_blood_decal_shader = load("res://shaders/ldoe_blood_decal.gdshader") as Shader
 	_telegraph_shader = load("res://shaders/ldoe_telegraph.gdshader") as Shader
+	_blood_textures.clear()
+	for bk in ["BloodTexture_1", "BloodTexture_2", "BloodTexture_3", "BloodTexture_4"]:
+		var bt := AssetRegistry.get_texture(bk)
+		if bt != null:
+			_blood_textures.append(bt)
 
 	# Warm fiery orange-gold muzzle flash (clean radial burst, zero green texture artifact!)
 	_muzzle_mat = ShaderMaterial.new()
@@ -218,39 +226,44 @@ func spawn_shotgun_blast(muzzle_pos: Vector3, dir: Vector3, range_m: float, hit_
 
 
 func spawn_blood(pos: Vector3) -> void:
-	# Textured/billboarded crimson mist puffs + ground splatter decal (zero solid red balls!)
+	# Crimson spray mist puffs + authentic APK BloodTexture_1..4 ground splatter decal (zero dark squares!)
 	for i in range(4):
 		var m := MeshInstance3D.new()
 		var qm := QuadMesh.new()
-		var sz := randf_range(0.16, 0.28)
+		var sz := randf_range(0.15, 0.26)
 		qm.size = Vector2(sz, sz)
 		m.mesh = qm
-		var bmat := _make_smoke_material(Color(0.62, 0.05, 0.04, 0.82))
+		var bmat := ShaderMaterial.new()
+		bmat.shader = _smoke_shader
+		bmat.set_shader_parameter("procedural_puff", true)
+		bmat.set_shader_parameter("tint_color", Color(0.68, 0.04, 0.04, 0.86))
+		bmat.set_shader_parameter("fade", 1.0)
 		m.material_override = bmat
-		m.position = pos + Vector3(randf_range(-0.18, 0.18), randf_range(0.45, 1.05), randf_range(-0.18, 0.18))
+		m.position = pos + Vector3(randf_range(-0.16, 0.16), randf_range(0.55, 1.05), randf_range(-0.16, 0.16))
 		add_child(m)
 		_active.append({
-			"node": m, "mat": bmat, "t": 0.0, "dur": 0.28 + float(i) * 0.04, "kind": "smoke",
-			"vel": Vector3(randf_range(-1.6, 1.6), randf_range(0.4, 1.2), randf_range(-1.6, 1.6)),
+			"node": m, "mat": bmat, "t": 0.0, "dur": 0.26 + float(i) * 0.04, "kind": "smoke",
+			"vel": Vector3(randf_range(-1.5, 1.5), randf_range(0.45, 1.15), randf_range(-1.5, 1.5)),
 		})
 	var puddle := MeshInstance3D.new()
 	var pq := QuadMesh.new()
-	var psz := randf_range(0.42, 0.72)
+	var psz := randf_range(0.55, 0.88)
 	pq.size = Vector2(psz, psz)
 	puddle.mesh = pq
 	puddle.rotation_degrees = Vector3(-90.0, randf_range(0.0, 360.0), 0.0)
-	puddle.position = Vector3(pos.x + randf_range(-0.18, 0.18), 0.035, pos.z + randf_range(-0.18, 0.18))
-	var pmat := StandardMaterial3D.new()
-	pmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	pmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	pmat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
-	pmat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	pmat.albedo_color = Color(0.42, 0.04, 0.04, 0.58)
-	if _smoke_alpha_tex != null:
-		pmat.albedo_texture = _smoke_alpha_tex
+	puddle.position = Vector3(pos.x + randf_range(-0.18, 0.18), 0.032, pos.z + randf_range(-0.18, 0.18))
+	var pmat := ShaderMaterial.new()
+	pmat.shader = _blood_decal_shader
+	if not _blood_textures.is_empty():
+		pmat.set_shader_parameter("blood_tex", _blood_textures[randi() % _blood_textures.size()])
+		pmat.set_shader_parameter("has_tex", true)
+	else:
+		pmat.set_shader_parameter("has_tex", false)
+	pmat.set_shader_parameter("tint_color", Color(0.32, 0.022, 0.022, 0.78))
+	pmat.set_shader_parameter("fade", 1.0)
 	puddle.material_override = pmat
 	add_child(puddle)
-	_active.append({"node": puddle, "std_mat": pmat, "t": 0.0, "dur": 4.5, "kind": "decal"})
+	_active.append({"node": puddle, "mat": pmat, "t": 0.0, "dur": 4.5, "kind": "decal"})
 
 
 func spawn_explosion(pos: Vector3, radius: float = 3.0) -> void:
@@ -417,9 +430,14 @@ func _process(delta: float) -> void:
 			if tmat is ShaderMaterial:
 				(tmat as ShaderMaterial).set_shader_parameter("fill_frac", clampf(frac, 0.0, 1.0))
 		elif kind == "decal":
-			var dmat: Variant = e.get("std_mat", null)
-			if dmat is StandardMaterial3D:
-				var c := (dmat as StandardMaterial3D).albedo_color
-				c.a = 0.58 * clampf(1.0 - maxf(0.0, (frac - 0.65) / 0.35), 0.0, 1.0)
-				(dmat as StandardMaterial3D).albedo_color = c
+			var fade_v := clampf(1.0 - maxf(0.0, (frac - 0.65) / 0.35), 0.0, 1.0)
+			var sh_mat: Variant = e.get("mat", null)
+			if sh_mat is ShaderMaterial:
+				(sh_mat as ShaderMaterial).set_shader_parameter("fade", fade_v)
+			else:
+				var dmat: Variant = e.get("std_mat", null)
+				if dmat is StandardMaterial3D:
+					var c := (dmat as StandardMaterial3D).albedo_color
+					c.a = 0.58 * fade_v
+					(dmat as StandardMaterial3D).albedo_color = c
 		i -= 1

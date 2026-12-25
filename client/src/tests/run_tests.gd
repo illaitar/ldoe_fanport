@@ -405,22 +405,28 @@ func _run_all() -> void:
 	await get_tree().physics_frame
 	_check(zm.active_zone != null, "Pine Grove loaded cleanly")
 
-	# End-to-end Green-Border Auto-Exit checks across ALL 3 outdoor zone classes!
-	zm.player.global_position = Vector3(24.6, 0.0, 0.0)
+	# End-to-end Green-Border Auto-Exit checks across ALL 3 outdoor zone classes (must stay in zone at 24.2m, exit cleanly at 25.0m)!
+	zm.player.global_position = Vector3(24.2, 0.0, 0.0)
+	await get_tree().physics_frame
+	_check(WorldState.current_location_id == "pine_grove", "Green-border walk-in strip at 24.2m does NOT prematurely exit ResourceZone")
+	zm.player.global_position = Vector3(25.0, 0.0, 0.0)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	_check(WorldState.current_location_id == "global_map" and WorldState.last_playable_location_id == "pine_grove", "Green-border exit from ResourceZone auto-loads Global Map")
 
 	zm.load_location("home_base", 0)
 	await get_tree().physics_frame
-	zm.player.global_position = Vector3(0.0, 0.0, -24.6)
+	zm.player.global_position = Vector3(0.0, 0.0, -24.2)
+	await get_tree().physics_frame
+	_check(WorldState.current_location_id == "home_base", "Green-border walk-in strip at -24.2m does NOT prematurely exit HomeBaseZone")
+	zm.player.global_position = Vector3(0.0, 0.0, -25.0)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	_check(WorldState.current_location_id == "global_map" and WorldState.last_playable_location_id == "home_base", "Green-border exit from HomeBaseZone auto-loads Global Map")
 
 	zm.load_location("bunker_alfa", 0)
 	await get_tree().physics_frame
-	zm.player.global_position = Vector3(-24.6, 0.0, 0.0)
+	zm.player.global_position = Vector3(-25.0, 0.0, 0.0)
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	_check(WorldState.current_location_id == "global_map" and WorldState.last_playable_location_id == "bunker_alfa", "Green-border exit from Bunker Floor 0 auto-loads Global Map")

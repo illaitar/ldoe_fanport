@@ -42,6 +42,13 @@ func _load_core_tables() -> void:
 							if not rd.has("id"):
 								rd["id"] = str(rk)
 							recipes.append(rd)
+				recipes.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+					var oa := int(a.get("order_id", 5000))
+					var ob := int(b.get("order_id", 5000))
+					if oa != ob:
+						return oa < ob
+					return str(a.get("id", "")) < str(b.get("id", ""))
+				)
 			"enemies":
 				if parsed is Dictionary:
 					enemies = parsed as Dictionary

@@ -9,7 +9,7 @@ global uniform vec3 ldoe_ambient_sky;
 global uniform vec3 ldoe_ambient_equator;
 global uniform vec3 ldoe_ambient_ground;
 
-uniform sampler2D main_tex : filter_linear_mipmap, repeat_enable;
+uniform sampler2D main_tex : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec4 tint_color = vec4(1.0, 1.0, 1.0, 1.0);
 uniform vec2 uv_scale = vec2(1.0, 1.0);
 uniform vec2 uv_offset = vec2(0.0, 0.0);

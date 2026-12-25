@@ -186,7 +186,7 @@ func setup(
 	add_child(health)
 	health.died.connect(_on_died)
 
-	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	collision_layer = 8
 	collision_mask = 1 | 2
 

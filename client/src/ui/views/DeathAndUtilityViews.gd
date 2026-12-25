@@ -23,12 +23,15 @@ const COLLECTION_PREFAB: String = "32264a37d45d25d4ff35a1a6a5d81297/CollectionPa
 const REPUTATION_PANEL_PREFAB: String = "b6c8b93373f31ae3132c4a23470ebed6/GeneralInventoryRightPanelReputation"
 
 const BENCH_CATALOG := {
-	"campfire":       {"title": "КОСТЁР",           "needs_fuel": true,  "recipes": [{"in_id": "raw_meat", "in_cnt": 1, "out_id": "steak", "out_cnt": 1, "dur": 4.5}, {"in_id": "carrot", "in_cnt": 2, "out_id": "carrot_stew", "out_cnt": 1, "dur": 5.0}, {"in_id": "wood_log", "in_cnt": 2, "out_id": "charcoal", "out_cnt": 2, "dur": 6.0}]},
-	"wood_workbench": {"title": "СТОЛЯРНЫЙ СТАНОК", "needs_fuel": false, "recipes": [{"in_id": "wood_log", "in_cnt": 1, "out_id": "pine_plank", "out_cnt": 1, "dur": 4.0}, {"in_id": "oak_log", "in_cnt": 2, "out_id": "oak_plank", "out_cnt": 1, "dur": 6.0}, {"in_id": "ash_log", "in_cnt": 2, "out_id": "ash_plank", "out_cnt": 1, "dur": 7.0}]},
-	"smeltery":       {"title": "ПЛАВИЛЬНЯ",        "needs_fuel": true,  "recipes": [{"in_id": "iron_ore", "in_cnt": 2, "out_id": "iron_bar", "out_cnt": 1, "dur": 6.0}, {"in_id": "scrap_metal", "in_cnt": 3, "out_id": "iron_bar", "out_cnt": 1, "dur": 5.0}, {"in_id": "copper_ore", "in_cnt": 2, "out_id": "copper_bar", "out_cnt": 1, "dur": 7.0}, {"in_id": "iron_bar", "in_cnt": 2, "out_id": "iron_plate", "out_cnt": 1, "dur": 6.0}, {"in_id": "iron_bar", "in_cnt": 3, "out_id": "steel_bar", "out_cnt": 1, "dur": 8.0}]},
-	"sewing_table":   {"title": "ШВЕЙНЫЙ СТОЛ",     "needs_fuel": false, "recipes": [{"in_id": "plant_fiber", "in_cnt": 2, "out_id": "cloth", "out_cnt": 1, "dur": 4.0}, {"in_id": "raw_hide", "in_cnt": 2, "out_id": "leather", "out_cnt": 1, "dur": 5.0}]},
-	"rain_catcher":   {"title": "ВОДОСБОРНИК",      "needs_fuel": false, "recipes": [{"in_id": "empty_bottle", "in_cnt": 1, "out_id": "water_bottle", "out_cnt": 1, "dur": 5.0}]},
-	"garden_bed":     {"title": "ГРЯДКА",           "needs_fuel": false, "recipes": [{"in_id": "carrot_seed", "in_cnt": 1, "out_id": "carrot", "out_cnt": 2, "dur": 6.0}]},
+	"campfire":       {"title": "КОСТЁР",              "needs_fuel": true,  "recipes": [{"in_id": "raw_meat", "in_cnt": 1, "out_id": "steak", "out_cnt": 1, "dur": 4.5}, {"in_id": "carrot", "in_cnt": 2, "out_id": "carrot_stew", "out_cnt": 1, "dur": 5.0}, {"in_id": "wood_log", "in_cnt": 2, "out_id": "charcoal", "out_cnt": 2, "dur": 6.0}]},
+	"wood_workbench": {"title": "СТОЛЯРНЫЙ СТАНОК",    "needs_fuel": false, "recipes": [{"in_id": "wood_log", "in_cnt": 1, "out_id": "pine_plank", "out_cnt": 1, "dur": 4.0}, {"in_id": "oak_log", "in_cnt": 2, "out_id": "oak_plank", "out_cnt": 1, "dur": 6.0}, {"in_id": "ash_log", "in_cnt": 2, "out_id": "ash_plank", "out_cnt": 1, "dur": 7.0}]},
+	"smeltery":       {"title": "ПЛАВИЛЬНЯ",           "needs_fuel": true,  "recipes": [{"in_id": "iron_ore", "in_cnt": 2, "out_id": "iron_bar", "out_cnt": 1, "dur": 6.0}, {"in_id": "scrap_metal", "in_cnt": 3, "out_id": "iron_bar", "out_cnt": 1, "dur": 5.0}, {"in_id": "copper_ore", "in_cnt": 2, "out_id": "copper_bar", "out_cnt": 1, "dur": 7.0}, {"in_id": "iron_bar", "in_cnt": 2, "out_id": "iron_plate", "out_cnt": 1, "dur": 6.0}, {"in_id": "iron_bar", "in_cnt": 3, "out_id": "steel_bar", "out_cnt": 1, "dur": 8.0}]},
+	"sewing_table":   {"title": "ШВЕЙНЫЙ СТОЛ",        "needs_fuel": false, "recipes": [{"in_id": "plant_fiber", "in_cnt": 2, "out_id": "cloth", "out_cnt": 1, "dur": 4.0}, {"in_id": "cloth", "in_cnt": 2, "out_id": "thick_cloth", "out_cnt": 1, "dur": 5.0}, {"in_id": "raw_hide", "in_cnt": 2, "out_id": "leather", "out_cnt": 1, "dur": 5.0}]},
+	"stone_cutter":   {"title": "КАМНЕРЕЗНЫЙ СТАНОК",  "needs_fuel": false, "recipes": [{"in_id": "stone", "in_cnt": 2, "out_id": "stone_block", "out_cnt": 1, "dur": 4.0}]},
+	"tanning_rack":   {"title": "ДУБИЛЬНЯ",            "needs_fuel": false, "recipes": [{"in_id": "raw_hide", "in_cnt": 1, "out_id": "leather", "out_cnt": 1, "dur": 5.0}]},
+	"meat_dryer":     {"title": "СУШИЛКА ДЛЯ МЯСА",    "needs_fuel": false, "recipes": [{"in_id": "raw_meat", "in_cnt": 1, "out_id": "jerky", "out_cnt": 1, "dur": 5.0}]},
+	"rain_catcher":   {"title": "ВОДОСБОРНИК",         "needs_fuel": false, "recipes": [{"in_id": "empty_bottle", "in_cnt": 1, "out_id": "water_bottle", "out_cnt": 1, "dur": 5.0}]},
+	"garden_bed":     {"title": "ГРЯДКА",              "needs_fuel": false, "recipes": [{"in_id": "carrot_seed", "in_cnt": 1, "out_id": "carrot", "out_cnt": 2, "dur": 6.0}]},
 }
 
 const FUEL_OPTIONS := [
@@ -58,21 +61,43 @@ var _death_built: UnityUiBuilder.BuiltUi = null
 var _death_info_lbl: Label = null
 var _death_time_lbl: Label = null
 
-# Real APK ConversionPanel Split-Screen Workbench Dialog
+# Real APK ConversionPanel Split-Screen Workbench Dialog (1-to-1 with ConversionPanel + RecipesDialog!)
 var _conv_root: Control = null
+var _conv_pockets_grid: GridContainer = null
+var _conv_pack_grid: GridContainer = null
 var _conv_inv_grid: GridContainer = null
+var _conv_sel_inv_idx: int = -1
+var _conv_btn_load: Button = null
+var _conv_btn_split: Button = null
+var _conv_btn_del: Button = null
 var _conv_built: UnityUiBuilder.BuiltUi = null
 var _conv_title_lbl: Label = null
+var _conv_raw_box: VBoxContainer = null
 var _conv_mat_cell: Control = null
+var _conv_mat_icon: TextureRect = null
+var _conv_mat_cnt: Label = null
 var _conv_fuel_cell: Control = null
+var _conv_fuel_icon: TextureRect = null
+var _conv_fuel_cnt: Label = null
+var _conv_fuel_bar_fill: ColorRect = null
+var _conv_fuel_flame: TextureRect = null
+var _conv_arrow_tr: TextureRect = null
 var _conv_res_cell: Control = null
+var _conv_res_icon: TextureRect = null
+var _conv_res_ghost: TextureRect = null
+var _conv_res_cnt: Label = null
 var _conv_prog_bar: Control = null
-var _conv_prog_fill: Control = null
+var _conv_prog_fill: ColorRect = null
 var _conv_prog_lbl: Label = null
-var _conv_skip_btn: BaseButton = null
+var _conv_skip_btn: Button = null
 var _conv_skip_lbl: Label = null
-var _conv_recipes_popup: Control = null
+var _conv_recipes_arrow: TextureRect = null
+var _conv_recipes_modal: Control = null
 var _conv_recipes_box: VBoxContainer = null
+var _conv_recipes_tip: Label = null
+var _conv_recipes_apply_btn: Button = null
+var _conv_recipes_sel_idx: int = 0
+var _conv_recipes_popup: Control = null
 
 # Real APK TransportPanel / CollectionPanel Split-Screen Chopper Dialog
 var _chop_root: Control = null
@@ -254,7 +279,8 @@ func show_death() -> void:
 
 
 # ==============================================================================
-# 1-TO-1 REAL APK ConversionPanel (Workbenches: Campfire, Smeltery, Sawmill, Sewing, Rain, Garden)
+# 1-TO-1 REAL APK ConversionPanel + ConversionRecipesDialog (Sawmill, Campfire, Smeltery, Sewing, etc.)
+# Layout mirrors APK ConversionPanel (af86d024115d0ab624eaee85c052ccae) & 13_apk_loot_open.png split inventory.
 # ==============================================================================
 func _build_apk_conversion_dialog() -> void:
 	_conv_root = Control.new()
@@ -264,190 +290,621 @@ func _build_apk_conversion_dialog() -> void:
 	add_child(_conv_root)
 	_conv_root.add_child(LootDialogView.make_ldoe_dialog_backdrop())
 
-	_conv_inv_grid = _add_left_inventory_panel(_conv_root)
+	# 1. LEFT SIDE: Exact APK Split Inventory (Pockets 2x5 + Backpack 3x5 + bottom Use/Load/Split/Sort/Delete strip)
+	var left_col := VBoxContainer.new()
+	left_col.name = "LeftInventoryPanel"
+	left_col.anchor_left = 0.042; left_col.anchor_right = 0.042
+	left_col.offset_left = 0.0; left_col.offset_right = 392.0
+	left_col.anchor_top = 0.045; left_col.anchor_bottom = 0.945
+	left_col.add_theme_constant_override("separation", 10)
+	_conv_root.add_child(left_col)
 
-	var right_host := Control.new()
-	right_host.anchor_left = 0.475; right_host.anchor_right = 0.915
-	right_host.anchor_top = 0.02; right_host.anchor_bottom = 0.98
-	_conv_root.add_child(right_host)
+	var lhdr := HBoxContainer.new()
+	lhdr.add_theme_constant_override("separation", 10)
+	left_col.add_child(lhdr)
+	var lic := TextureRect.new()
+	lic.custom_minimum_size = Vector2(30, 30)
+	lic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	UiSpriteHelper.apply_sprite(lic, "Icon_inventory")
+	lhdr.add_child(lic)
+	var llbl := Label.new()
+	llbl.text = AssetRegistry.tr_i2("ui_inventory_inventory_title", "Инвентарь").to_upper()
+	llbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	llbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	llbl.add_theme_font_size_override("font_size", 24)
+	llbl.add_theme_color_override("font_color", Color(0.95, 0.96, 0.94))
+	if UiSpriteHelper.font_regular() != null:
+		llbl.add_theme_font_override("font", UiSpriteHelper.font_regular())
+	lhdr.add_child(llbl)
 
-	_conv_built = UnityUiBuilder.build_from_pack(
-		CONVERSION_PREFAB,
-		Vector2(1280.0, 720.0),
-		UiSpriteHelper.font_regular(),
-		true,
-		UnityUiBuilder.LDOE_REF_RES
+	# Pockets section (2x5) with vertical label like 13_apk_loot_open.png
+	var pk_row := HBoxContainer.new()
+	pk_row.add_theme_constant_override("separation", 6)
+	left_col.add_child(pk_row)
+	pk_row.add_child(_make_vertical_tag(AssetRegistry.tr_i2("ui_inventory_pockets", "КАРМАНЫ").to_upper(), 144.0))
+	_conv_pockets_grid = GridContainer.new()
+	_conv_pockets_grid.columns = 5
+	_conv_pockets_grid.add_theme_constant_override("h_separation", 6)
+	_conv_pockets_grid.add_theme_constant_override("v_separation", 6)
+	pk_row.add_child(_conv_pockets_grid)
+	_conv_inv_grid = _conv_pockets_grid
+
+	var div_line := ColorRect.new()
+	div_line.custom_minimum_size = Vector2(0.0, 2.0)
+	div_line.color = Color(0.68, 0.72, 0.68, 0.22)
+	left_col.add_child(div_line)
+
+	# Backpack section (3x5) with vertical label
+	var bp_row := HBoxContainer.new()
+	bp_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	bp_row.add_theme_constant_override("separation", 6)
+	left_col.add_child(bp_row)
+	bp_row.add_child(_make_vertical_tag(AssetRegistry.tr_i2("ui_inventory_backpack", "РЮКЗАК").to_upper(), 218.0))
+	var bp_scroll := ScrollContainer.new()
+	bp_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bp_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	bp_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	bp_row.add_child(bp_scroll)
+	_conv_pack_grid = GridContainer.new()
+	_conv_pack_grid.columns = 5
+	_conv_pack_grid.add_theme_constant_override("h_separation", 6)
+	_conv_pack_grid.add_theme_constant_override("v_separation", 6)
+	bp_scroll.add_child(_conv_pack_grid)
+
+	# Bottom Inventory Action Bar matching 13_apk_loot_open.png (В СТАНОК | РАЗДЕЛИТЬ | СОРТИРОВАТЬ | УДАЛИТЬ)
+	var inv_bar := HBoxContainer.new()
+	inv_bar.custom_minimum_size = Vector2(0.0, 44.0)
+	inv_bar.add_theme_constant_override("separation", 8)
+	left_col.add_child(inv_bar)
+	_conv_btn_load = _make_conv_bar_btn("В СТАНОК", 122.0, true, _on_conv_load_selected)
+	inv_bar.add_child(_conv_btn_load)
+	_conv_btn_split = _make_conv_bar_btn(AssetRegistry.tr_i2("ui_inventory_split", "РАЗДЕЛИТЬ").to_upper(), 116.0, false, _on_conv_split_selected)
+	inv_bar.add_child(_conv_btn_split)
+	var btn_sort := _make_conv_bar_btn("СОРТ.", 76.0, false, func() -> void:
+		if _active_inv != null:
+			_active_inv.sort_items()
+			_conv_sel_inv_idx = -1
+			_rebuild_workbench_ui()
 	)
-	if _conv_built != null and _conv_built.root != null:
-		right_host.add_child(_conv_built.root)
-		for hide_nm in ["UpgradeButton", "GradeUpButton", "Panel_Large", "LockedPanel", "AdsButton", "LabelNotify", "MaterialCell (1)", "Level"]:
-			var hn := _conv_built.find_first(hide_nm)
-			if hn != null:
-				hn.visible = false
-		var psmall := _conv_built.find_first("Panel_Small")
-		if psmall != null:
-			psmall.visible = true
-		var tp_conv := _conv_built.find_first("TitlePanel")
-		if tp_conv != null:
-			var tic_c := tp_conv.get_node_or_null("Icon") as Control
-			if tic_c != null:
-				tic_c.offset_left += 16.0; tic_c.offset_right += 16.0
-		var hdr_n := _conv_built.find_first("Header")
-		if hdr_n != null:
-			hdr_n.offset_left += 16.0
-			hdr_n.offset_top -= 4.0
-			hdr_n.offset_bottom -= 4.0
-			var back_n := UnityUiBuilder.find_node(hdr_n, "Back")
-			if back_n != null:
-				back_n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-				back_n.custom_minimum_size = Vector2(448.0, 38.0)
-			_conv_title_lbl = UnityUiBuilder.find_label(hdr_n)
-			if _conv_title_lbl != null:
-				_conv_title_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-				_conv_title_lbl.offset_left = 12.0
-				_conv_title_lbl.offset_right = -12.0
-				_conv_title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-				_conv_title_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-				_conv_title_lbl.add_theme_font_size_override("font_size", 22)
-		var rec_p := _conv_built.find_first("RecipesPanel")
-		if rec_p != null:
-			rec_p.offset_left += 4.0
-			rec_p.offset_right = rec_p.offset_left + 260.0
-			rec_p.offset_top += 4.0
-			rec_p.offset_bottom += 4.0
-			var rec_h := maxf(54.0, rec_p.offset_bottom - rec_p.offset_top)
-			var rimg := rec_p.get_node_or_null("Image") as Control
-			if rimg != null:
-				rimg.anchor_left = 0.0; rimg.anchor_right = 0.0
-				rimg.anchor_top = 0.5; rimg.anchor_bottom = 0.5
-				rimg.offset_left = 16.0; rimg.offset_right = 48.0
-				rimg.offset_top = -16.0; rimg.offset_bottom = 16.0
-			var rlbl := rec_p.get_node_or_null("Text") as Label
-			if rlbl == null:
-				rlbl = UnityUiBuilder.find_label(rec_p)
-			if rlbl != null:
-				rlbl.text = AssetRegistry.tr_i2("ui_conversion_recipes", "Рецепты")
-				rlbl.self_modulate = Color.WHITE
-				rlbl.modulate = Color.WHITE
-				rlbl.anchor_left = 0.0; rlbl.anchor_right = 1.0
-				rlbl.anchor_top = 0.0; rlbl.anchor_bottom = 1.0
-				rlbl.offset_left = 58.0; rlbl.offset_right = -(rec_h + 6.0)
-				rlbl.offset_top = 0.0; rlbl.offset_bottom = 0.0
-				rlbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-				rlbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-				rlbl.add_theme_color_override("font_color", Color(1.0, 0.94, 0.68))
-				if UiSpriteHelper.font_bold() != null:
-					rlbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
-			var rbtn_ctrl := rec_p.get_node_or_null("RecipesButton") as Control
-			if rbtn_ctrl != null:
-				rbtn_ctrl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-				var bg_arr := UnityUiBuilder.find_node(rbtn_ctrl, "BgArrow")
-				if bg_arr != null:
-					bg_arr.anchor_left = 1.0; bg_arr.anchor_right = 1.0
-					bg_arr.anchor_top = 0.0; bg_arr.anchor_bottom = 1.0
-					bg_arr.offset_left = -rec_h; bg_arr.offset_right = 0.0
-					bg_arr.offset_top = 0.0; bg_arr.offset_bottom = 0.0
-				var arr_ic := UnityUiBuilder.find_node(rec_p, "ArrowIcon")
-				if arr_ic != null:
-					var arr_tex: Texture2D = (arr_ic as TextureRect).texture if (arr_ic is TextureRect) else null
-					arr_ic.visible = false
-					if bg_arr != null and arr_tex != null:
-						var c_arr := TextureRect.new()
-						c_arr.name = "_CenteredArrow"
-						c_arr.texture = arr_tex
-						c_arr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-						c_arr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-						c_arr.self_modulate = Color(0.96, 0.78, 0.18, 1.0)
-						c_arr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-						c_arr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-						c_arr.offset_left = 16.0; c_arr.offset_right = -16.0
-						c_arr.offset_top = 16.0; c_arr.offset_bottom = -16.0
-						bg_arr.add_child(c_arr)
-			var rbtn := UnityUiBuilder.get_button(rec_p)
-			if rbtn != null:
-				rbtn.pressed.connect(func() -> void:
-					if _conv_recipes_popup != null:
-						_conv_recipes_popup.visible = not _conv_recipes_popup.visible
-				)
-			var rbtn2 := UnityUiBuilder.get_button(_conv_built.find_first("RecipesButton"))
-			if rbtn2 != null:
-				rbtn2.pressed.connect(func() -> void:
-					if _conv_recipes_popup != null:
-						_conv_recipes_popup.visible = not _conv_recipes_popup.visible
-				)
+	inv_bar.add_child(btn_sort)
+	_conv_btn_del = _make_conv_bar_btn("✕", 48.0, false, _on_conv_delete_selected)
+	inv_bar.add_child(_conv_btn_del)
 
-		if psmall != null:
-			var arr_n := UnityUiBuilder.find_node(psmall, "Arrow")
-			if arr_n != null:
-				arr_n.self_modulate = Color(0.62, 0.72, 0.70, 0.95)
-			_conv_mat_cell = UnityUiBuilder.find_node(psmall, "MaterialCell")
-			_conv_fuel_cell = UnityUiBuilder.find_node(psmall, "FuelCell")
-			if _conv_fuel_cell != null:
-				var burn_lvl := UnityUiBuilder.find_node(_conv_fuel_cell, "BurningLevel")
-				if burn_lvl != null:
-					burn_lvl.visible = false
-			_conv_res_cell = UnityUiBuilder.find_node(psmall, "ResultCell")
-			_conv_prog_bar = UnityUiBuilder.find_node(psmall, "ProgressBar")
-			if _conv_prog_bar != null:
-				_conv_prog_bar.visible = true
-				_conv_prog_fill = UnityUiBuilder.find_node(_conv_prog_bar, "ProgressLevel")
-				_conv_prog_lbl = UnityUiBuilder.find_label(_conv_prog_bar)
+	# 2. RIGHT SIDE: Exact 1-to-1 APK ConversionPanel (TitlePanel + RecipesPanel + ProcessPanel + ButtonsPanel)
+	var right_col := VBoxContainer.new()
+	right_col.name = "ConversionPanel"
+	right_col.anchor_left = 0.492; right_col.anchor_right = 0.905
+	right_col.anchor_top = 0.045; right_col.anchor_bottom = 0.945
+	right_col.add_theme_constant_override("separation", 12)
+	_conv_root.add_child(right_col)
 
-			# Add crisp visible rectangular slot frames + native drag-and-drop overlays onto APK MaterialCell, FuelCell, ResultCell!
-			if _conv_mat_cell != null:
-				_add_slot_border_frame(_conv_mat_cell, 4)
-				var mdrop := ApkCellDropOverlay.new()
-				mdrop.setup("input", self, func() -> void: _quick_load_bench_input())
-				_conv_mat_cell.add_child(mdrop)
-			if _conv_fuel_cell != null:
-				_add_slot_border_frame(_conv_fuel_cell, 4, false)
-				var fcnt := UnityUiBuilder.find_node(_conv_fuel_cell, "Count") as Label
-				if fcnt != null:
-					fcnt.offset_right -= 6.0; fcnt.offset_bottom -= 4.0
-				var fdrop := ApkCellDropOverlay.new()
-				fdrop.setup("fuel", self, func() -> void: _quick_load_bench_fuel())
-				_conv_fuel_cell.add_child(fdrop)
-			if _conv_res_cell != null:
-				_add_slot_border_frame(_conv_res_cell, 4)
-				var rclick := Button.new()
-				rclick.flat = true
-				rclick.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-				rclick.pressed.connect(_collect_bench_output)
-				_conv_res_cell.add_child(rclick)
+	# 2a. TitlePanel (Icon_Use + teal Back bar matching APK ConversionPanel/TitlePanel)
+	var thdr := HBoxContainer.new()
+	thdr.custom_minimum_size = Vector2(0.0, 44.0)
+	thdr.add_theme_constant_override("separation", 10)
+	right_col.add_child(thdr)
+	var tic := TextureRect.new()
+	tic.custom_minimum_size = Vector2(36, 36)
+	tic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	tic.modulate = Color(1.0, 1.0, 1.0, 0.85)
+	UiSpriteHelper.apply_sprite(tic, "Icon_Use")
+	thdr.add_child(tic)
+	var tbg := PanelContainer.new()
+	tbg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tbg.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.106, 0.46, 0.45, 0.86), Color(0.24, 0.72, 0.70, 0.78), 1, 0))
+	thdr.add_child(tbg)
+	var tmg := MarginContainer.new()
+	tmg.add_theme_constant_override("margin_left", 14); tmg.add_theme_constant_override("margin_right", 14)
+	tmg.add_theme_constant_override("margin_top", 4); tmg.add_theme_constant_override("margin_bottom", 4)
+	tbg.add_child(tmg)
+	_conv_title_lbl = Label.new()
+	_conv_title_lbl.text = "СТОЛЯРНЫЙ СТАНОК"
+	_conv_title_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_conv_title_lbl.add_theme_font_size_override("font_size", 22)
+	_conv_title_lbl.add_theme_color_override("font_color", Color(0.96, 0.97, 0.95))
+	if UiSpriteHelper.font_bold() != null:
+		_conv_title_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	tmg.add_child(_conv_title_lbl)
 
-		var skip_ctrl := _conv_built.find_first("SkipButton")
-		if skip_ctrl != null:
-			skip_ctrl.anchor_left = 0.5; skip_ctrl.anchor_right = 0.5
-			skip_ctrl.offset_left = -126.0; skip_ctrl.offset_right = 126.0
-			var pr := UnityUiBuilder.find_node(skip_ctrl, "Price")
-			if pr != null:
-				pr.visible = false
-			_conv_skip_lbl = UnityUiBuilder.find_node(skip_ctrl, "Text") as Label
-			if _conv_skip_lbl != null:
-				_conv_skip_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-				_conv_skip_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-				_conv_skip_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-				_conv_skip_lbl.add_theme_color_override("font_color", Color.WHITE)
-			_conv_skip_btn = UnityUiBuilder.get_button(skip_ctrl)
-			if _conv_skip_btn != null:
-				_conv_skip_btn.pressed.connect(_on_conv_action_btn)
+	# 2b. RecipesPanel (exact APK yellow Icon_Recipes + "Рецепты" + right dark BgArrow with yellow ArrowUp)
+	var rec_btn := Button.new()
+	rec_btn.name = "RecipesPanel"
+	rec_btn.custom_minimum_size = Vector2(0.0, 56.0)
+	rec_btn.focus_mode = Control.FOCUS_NONE
+	rec_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.16, 0.19, 0.18, 0.94), Color(0.34, 0.39, 0.36, 0.85), 1, 2))
+	rec_btn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(Color(0.20, 0.24, 0.23, 0.98), Color(0.96, 0.80, 0.16, 0.88), 1, 2))
+	rec_btn.pressed.connect(func() -> void: _toggle_conv_recipes_modal(true))
+	right_col.add_child(rec_btn)
+	var rhb := HBoxContainer.new()
+	rhb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	rhb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rhb.add_theme_constant_override("separation", 0)
+	rec_btn.add_child(rhb)
+	var rpad := MarginContainer.new()
+	rpad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rpad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rpad.add_theme_constant_override("margin_left", 16); rpad.add_theme_constant_override("margin_right", 12)
+	rhb.add_child(rpad)
+	var rinner := HBoxContainer.new()
+	rinner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rinner.add_theme_constant_override("separation", 12)
+	rpad.add_child(rinner)
+	var ric := TextureRect.new()
+	ric.custom_minimum_size = Vector2(28, 28)
+	ric.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ric.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ric.modulate = Color(1.0, 0.804, 0.106, 1.0)
+	UiSpriteHelper.apply_sprite(ric, "Icon_Recipes")
+	rinner.add_child(ric)
+	var rlbl := Label.new()
+	rlbl.text = AssetRegistry.tr_i2("ui_conversion_recipes", "Рецепты")
+	rlbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rlbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	rlbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rlbl.add_theme_font_size_override("font_size", 19)
+	rlbl.add_theme_color_override("font_color", Color(0.96, 0.93, 0.78))
+	if UiSpriteHelper.font_bold() != null:
+		rlbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	rinner.add_child(rlbl)
+	var r_arr_box := PanelContainer.new()
+	r_arr_box.custom_minimum_size = Vector2(56.0, 56.0)
+	r_arr_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r_arr_box.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.11, 0.13, 0.13, 0.96), Color(0.28, 0.32, 0.30, 0.70), 1, 0))
+	rhb.add_child(r_arr_box)
+	_conv_recipes_arrow = TextureRect.new()
+	_conv_recipes_arrow.custom_minimum_size = Vector2(20, 20)
+	_conv_recipes_arrow.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_conv_recipes_arrow.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_conv_recipes_arrow.flip_v = true
+	_conv_recipes_arrow.modulate = Color(1.0, 0.804, 0.106, 1.0)
+	_conv_recipes_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiSpriteHelper.apply_sprite(_conv_recipes_arrow, "ArrowUp")
+	r_arr_box.add_child(_conv_recipes_arrow)
 
-		# Compact recipes dropdown inside APK ConversionPanel when clicking "Рецепты"
-		_conv_recipes_popup = PanelContainer.new()
-		_conv_recipes_popup.anchor_left = 0.04; _conv_recipes_popup.anchor_right = 0.96
-		_conv_recipes_popup.anchor_top = 0.17; _conv_recipes_popup.anchor_bottom = 0.84
-		_conv_recipes_popup.visible = false
-		_conv_recipes_popup.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.11, 0.14, 0.13, 0.97), Color(0.28, 0.72, 0.68, 0.92), 2, 4))
-		right_host.add_child(_conv_recipes_popup)
-		var rsc := ScrollContainer.new()
-		rsc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		_conv_recipes_popup.add_child(rsc)
-		_conv_recipes_box = VBoxContainer.new()
-		_conv_recipes_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_conv_recipes_box.add_theme_constant_override("separation", 8)
-		rsc.add_child(_conv_recipes_box)
+	# 2c. ProcessPanel (exact APK CellFrame dark card: RawPanel -> Arrow -> ResultCell + ResultInfo/ProgressBar)
+	var proc_panel := PanelContainer.new()
+	proc_panel.name = "ProcessPanel"
+	proc_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	proc_panel.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.135, 0.160, 0.155, 0.92), Color(0.30, 0.36, 0.34, 0.84), 1, 2))
+	right_col.add_child(proc_panel)
 
+	var proc_center := CenterContainer.new()
+	proc_center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	proc_panel.add_child(proc_center)
+
+	var proc_hb := HBoxContainer.new()
+	proc_hb.alignment = BoxContainer.ALIGNMENT_CENTER
+	proc_hb.add_theme_constant_override("separation", 34)
+	proc_center.add_child(proc_hb)
+
+	# RawPanel (VBoxContainer centered vertically so non-fuel wood_workbench centers MaterialCell cleanly!)
+	_conv_raw_box = VBoxContainer.new()
+	_conv_raw_box.name = "RawPanel"
+	_conv_raw_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	_conv_raw_box.add_theme_constant_override("separation", 18)
+	proc_hb.add_child(_conv_raw_box)
+
+	# MaterialCell (136x136 CellFrameDark, drag-drop target + click to withdraw/load!)
+	_conv_mat_cell = _make_conv_slot_box(Vector2(136, 136), false)
+	_conv_mat_cell.name = "MaterialCell"
+	_conv_raw_box.add_child(_conv_mat_cell)
+	_conv_mat_icon = _conv_mat_cell.get_node("Icon") as TextureRect
+	_conv_mat_cnt = _conv_mat_cell.get_node("Count") as Label
+	var mdrop := ApkCellDropOverlay.new()
+	mdrop.setup("input", self, _on_conv_mat_cell_clicked)
+	_conv_mat_cell.add_child(mdrop)
+
+	# FuelCell (136x136, hidden on wood_workbench / sewing_table / rain_catcher / garden_bed!)
+	_conv_fuel_cell = _make_conv_slot_box(Vector2(136, 136), true)
+	_conv_fuel_cell.name = "FuelCell"
+	_conv_raw_box.add_child(_conv_fuel_cell)
+	_conv_fuel_icon = _conv_fuel_cell.get_node("Icon") as TextureRect
+	_conv_fuel_cnt = _conv_fuel_cell.get_node("Count") as Label
+	_conv_fuel_flame = _conv_fuel_cell.get_node("Flame") as TextureRect
+	_conv_fuel_bar_fill = _conv_fuel_cell.get_node("BurnTrack/BurnFill") as ColorRect
+	var fdrop := ApkCellDropOverlay.new()
+	fdrop.setup("fuel", self, _on_conv_fuel_cell_clicked)
+	_conv_fuel_cell.add_child(fdrop)
+
+	# Arrow (PointerStore flipped horizontally so it points RIGHT -> from MaterialCell to ResultCell!)
+	_conv_arrow_tr = TextureRect.new()
+	_conv_arrow_tr.name = "Arrow"
+	_conv_arrow_tr.custom_minimum_size = Vector2(26, 48)
+	_conv_arrow_tr.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_conv_arrow_tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_conv_arrow_tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_conv_arrow_tr.flip_h = true
+	_conv_arrow_tr.modulate = Color(0.45, 0.54, 0.52, 0.90)
+	_conv_arrow_tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UiSpriteHelper.apply_sprite(_conv_arrow_tr, "PointerStore")
+	proc_hb.add_child(_conv_arrow_tr)
+
+	# Result Slot (identical 136x136 size, vertically aligned 1:1 with MaterialCell & Arrow; ProgressBar hangs cleanly below!)
+	var res_anchor := Control.new()
+	res_anchor.custom_minimum_size = Vector2(136.0, 136.0)
+	res_anchor.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	proc_hb.add_child(res_anchor)
+
+	_conv_res_cell = _make_conv_slot_box(Vector2(136, 136), false)
+	_conv_res_cell.name = "ResultCell"
+	_conv_res_cell.position = Vector2.ZERO
+	_conv_res_cell.size = Vector2(136.0, 136.0)
+	res_anchor.add_child(_conv_res_cell)
+	_conv_res_ghost = TextureRect.new()
+	_conv_res_ghost.name = "GhostPreview"
+	_conv_res_ghost.anchor_left = 0.0; _conv_res_ghost.anchor_right = 1.0
+	_conv_res_ghost.anchor_top = 0.0; _conv_res_ghost.anchor_bottom = 1.0
+	_conv_res_ghost.offset_left = 18.0; _conv_res_ghost.offset_right = -18.0
+	_conv_res_ghost.offset_top = 18.0; _conv_res_ghost.offset_bottom = -18.0
+	_conv_res_ghost.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_conv_res_ghost.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_conv_res_ghost.modulate = Color(1.0, 1.0, 1.0, 0.42)
+	_conv_res_ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_conv_res_ghost.visible = false
+	_conv_res_cell.add_child(_conv_res_ghost)
+	_conv_res_icon = _conv_res_cell.get_node("Icon") as TextureRect
+	_conv_res_cnt = _conv_res_cell.get_node("Count") as Label
+	var rclick := Button.new()
+	rclick.flat = true
+	rclick.focus_mode = Control.FOCUS_NONE
+	rclick.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	rclick.pressed.connect(_collect_bench_output)
+	_conv_res_cell.add_child(rclick)
+
+	# ProgressBar + Time Label anchored cleanly below ResultCell (zero vertical shift of ResultCell!)
+	var pwrap := VBoxContainer.new()
+	pwrap.position = Vector2(0.0, 146.0)
+	pwrap.size = Vector2(136.0, 36.0)
+	pwrap.add_theme_constant_override("separation", 4)
+	res_anchor.add_child(pwrap)
+	_conv_prog_bar = Panel.new()
+	_conv_prog_bar.custom_minimum_size = Vector2(136.0, 10.0)
+	_conv_prog_bar.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.08, 0.10, 0.10, 0.95), Color(0.24, 0.30, 0.29, 0.85), 1, 2))
+	pwrap.add_child(_conv_prog_bar)
+	_conv_prog_fill = ColorRect.new()
+	_conv_prog_fill.anchor_left = 0.0; _conv_prog_fill.anchor_right = 0.0
+	_conv_prog_fill.anchor_top = 0.0; _conv_prog_fill.anchor_bottom = 1.0
+	_conv_prog_fill.offset_left = 1.0; _conv_prog_fill.offset_top = 1.0; _conv_prog_fill.offset_bottom = -1.0
+	_conv_prog_fill.color = Color(0.14, 0.85, 0.80, 1.0)
+	_conv_prog_bar.add_child(_conv_prog_fill)
+	_conv_prog_lbl = Label.new()
+	_conv_prog_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_conv_prog_lbl.add_theme_font_size_override("font_size", 14)
+	_conv_prog_lbl.add_theme_color_override("font_color", Color(0.86, 0.90, 0.88))
+	if UiSpriteHelper.font_bold() != null:
+		_conv_prog_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	pwrap.add_child(_conv_prog_lbl)
+
+	# 2d. ButtonsPanel (Centered APK SkipButton / Collect button directly under ProcessPanel)
+	var bcenter := CenterContainer.new()
+	bcenter.custom_minimum_size = Vector2(0.0, 56.0)
+	right_col.add_child(bcenter)
+	_conv_skip_btn = Button.new()
+	_conv_skip_btn.name = "SkipButton"
+	_conv_skip_btn.custom_minimum_size = Vector2(264.0, 54.0)
+	_conv_skip_btn.focus_mode = Control.FOCUS_NONE
+	_conv_skip_btn.pressed.connect(_on_conv_action_btn)
+	bcenter.add_child(_conv_skip_btn)
+	_conv_skip_lbl = Label.new()
+	_conv_skip_lbl.text = "УСКОРИТЬ"
+	_conv_skip_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_conv_skip_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_conv_skip_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_conv_skip_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_conv_skip_lbl.add_theme_font_size_override("font_size", 18)
+	_conv_skip_lbl.add_theme_color_override("font_color", Color.WHITE)
+	if UiSpriteHelper.font_bold() != null:
+		_conv_skip_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	_conv_skip_btn.add_child(_conv_skip_lbl)
+
+	# 3. Vertical Close Strip matching all APK split-screen dialogs
 	_conv_root.add_child(LootDialogView.make_close_strip(close_utility))
+
+	# 4. REAL APK ConversionRecipesDialog Modal (3d34193ff01a88f164032ceb3e2ebe2c/RecipesDialog + RecipeItem!)
+	_build_conv_recipes_modal()
+
+
+func _build_conv_recipes_modal() -> void:
+	_conv_recipes_modal = Control.new()
+	_conv_recipes_modal.name = "ConversionRecipesDialog"
+	_conv_recipes_modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_conv_recipes_modal.visible = false
+	_conv_root.add_child(_conv_recipes_modal)
+	_conv_recipes_popup = _conv_recipes_modal
+
+	var dim := ColorRect.new()
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.color = Color(0.04, 0.05, 0.05, 0.78)
+	dim.mouse_filter = Control.MOUSE_FILTER_STOP
+	_conv_recipes_modal.add_child(dim)
+
+	var win := PanelContainer.new()
+	win.anchor_left = 0.5; win.anchor_right = 0.5
+	win.anchor_top = 0.5; win.anchor_bottom = 0.5
+	win.offset_left = -380.0; win.offset_right = 380.0
+	win.offset_top = -255.0; win.offset_bottom = 255.0
+	win.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.15, 0.17, 0.16, 0.98), Color(0.32, 0.42, 0.40, 0.95), 2, 3))
+	_conv_recipes_modal.add_child(win)
+
+	var mg := MarginContainer.new()
+	mg.add_theme_constant_override("margin_left", 22); mg.add_theme_constant_override("margin_right", 22)
+	mg.add_theme_constant_override("margin_top", 18); mg.add_theme_constant_override("margin_bottom", 18)
+	win.add_child(mg)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 14)
+	mg.add_child(vb)
+
+	# Modal Header ("ВСЕ РЕЦЕПТЫ" + × close button)
+	var hrow := HBoxContainer.new()
+	hrow.add_theme_constant_override("separation", 10)
+	vb.add_child(hrow)
+	var hic := TextureRect.new()
+	hic.custom_minimum_size = Vector2(28, 28)
+	hic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hic.modulate = Color(1.0, 0.804, 0.106, 1.0)
+	UiSpriteHelper.apply_sprite(hic, "Icon_Recipes")
+	hrow.add_child(hic)
+	var hlbl := Label.new()
+	hlbl.text = AssetRegistry.tr_i2("ui_conversion_all_recipes", "Все рецепты").to_upper()
+	hlbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hlbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	hlbl.add_theme_font_size_override("font_size", 22)
+	hlbl.add_theme_color_override("font_color", Color(0.95, 0.96, 0.94))
+	if UiSpriteHelper.font_bold() != null:
+		hlbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	hrow.add_child(hlbl)
+	var xbtn := Button.new()
+	xbtn.text = "✕"
+	xbtn.custom_minimum_size = Vector2(40, 40)
+	xbtn.focus_mode = Control.FOCUS_NONE
+	xbtn.add_theme_font_size_override("font_size", 20)
+	xbtn.add_theme_color_override("font_color", Color(0.88, 0.90, 0.88))
+	xbtn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.20, 0.23, 0.22, 0.90), Color(0.40, 0.44, 0.42, 0.80), 1, 3))
+	xbtn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(Color(0.32, 0.22, 0.22, 0.95), Color(0.90, 0.40, 0.40, 0.90), 1, 3))
+	xbtn.pressed.connect(func() -> void: _toggle_conv_recipes_modal(false))
+	hrow.add_child(xbtn)
+
+	var rsc := ScrollContainer.new()
+	rsc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	rsc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	vb.add_child(rsc)
+	_conv_recipes_box = VBoxContainer.new()
+	_conv_recipes_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_conv_recipes_box.add_theme_constant_override("separation", 8)
+	rsc.add_child(_conv_recipes_box)
+
+	# BottomGroup (gold RecipesTips on left + cyan ChooseRecipeButton on right)
+	var btm := HBoxContainer.new()
+	btm.custom_minimum_size = Vector2(0.0, 52.0)
+	btm.add_theme_constant_override("separation", 14)
+	vb.add_child(btm)
+	_conv_recipes_tip = Label.new()
+	_conv_recipes_tip.text = "Выберите рецепт или перетащите сырьё из инвентаря"
+	_conv_recipes_tip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_conv_recipes_tip.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_conv_recipes_tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_conv_recipes_tip.add_theme_font_size_override("font_size", 14)
+	_conv_recipes_tip.add_theme_color_override("font_color", Color(1.0, 0.776, 0.161))
+	btm.add_child(_conv_recipes_tip)
+
+	_conv_recipes_apply_btn = Button.new()
+	_conv_recipes_apply_btn.text = "ВЫБРАТЬ РЕЦЕПТ"
+	_conv_recipes_apply_btn.custom_minimum_size = Vector2(238.0, 50.0)
+	_conv_recipes_apply_btn.focus_mode = Control.FOCUS_NONE
+	_conv_recipes_apply_btn.add_theme_font_size_override("font_size", 16)
+	_conv_recipes_apply_btn.add_theme_color_override("font_color", Color.WHITE)
+	_conv_recipes_apply_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.08, 0.44, 0.43, 0.96), Color(0.20, 0.90, 0.85, 0.96), 2, 3))
+	_conv_recipes_apply_btn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(Color(0.11, 0.54, 0.52, 1.0), Color(0.32, 0.98, 0.94, 1.0), 2, 3))
+	_conv_recipes_apply_btn.add_theme_stylebox_override("disabled", UiSpriteHelper.make_panel_style(Color(0.18, 0.20, 0.20, 0.82), Color(0.34, 0.38, 0.36, 0.55), 1, 3))
+	if UiSpriteHelper.font_bold() != null:
+		_conv_recipes_apply_btn.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	_conv_recipes_apply_btn.pressed.connect(_on_conv_apply_selected_recipe)
+	btm.add_child(_conv_recipes_apply_btn)
+
+
+func _make_vertical_tag(txt: String, h: float) -> Control:
+	var holder := Control.new()
+	holder.custom_minimum_size = Vector2(20.0, h)
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var lbl := Label.new()
+	lbl.text = txt
+	lbl.rotation_degrees = -90.0
+	lbl.position = Vector2(0.0, h - 8.0)
+	lbl.size = Vector2(h - 12.0, 20.0)
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl.add_theme_font_size_override("font_size", 12)
+	lbl.add_theme_color_override("font_color", Color(0.84, 0.87, 0.83, 0.86))
+	if UiSpriteHelper.font_regular() != null:
+		lbl.add_theme_font_override("font", UiSpriteHelper.font_regular())
+	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(lbl)
+	return holder
+
+
+func _make_conv_bar_btn(txt: String, w: float, accent: bool, cb: Callable) -> Button:
+	var b := Button.new()
+	b.text = txt
+	b.custom_minimum_size = Vector2(w, 42.0)
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_size_override("font_size", 13)
+	b.add_theme_color_override("font_color", Color(0.95, 0.97, 0.95))
+	b.add_theme_color_override("font_disabled_color", Color(0.72, 0.76, 0.74, 0.82))
+	var bg := Color(0.09, 0.42, 0.40, 0.94) if accent else Color(0.18, 0.21, 0.20, 0.92)
+	var bd := Color(0.24, 0.86, 0.82, 0.92) if accent else Color(0.36, 0.40, 0.38, 0.82)
+	b.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(bg, bd, 2 if accent else 1, 2))
+	b.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(bg.lightened(0.10), bd.lightened(0.10), 2 if accent else 1, 2))
+	b.add_theme_stylebox_override("disabled", UiSpriteHelper.make_panel_style(Color(0.14, 0.16, 0.16, 0.70), Color(0.28, 0.31, 0.30, 0.50), 1, 2))
+	if UiSpriteHelper.font_bold() != null:
+		b.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	b.pressed.connect(cb)
+	return b
+
+
+func _make_conv_slot_box(sz: Vector2, is_fuel: bool) -> Panel:
+	var p := Panel.new()
+	p.custom_minimum_size = sz
+	p.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.095, 0.118, 0.114, 0.95), Color(0.34, 0.42, 0.40, 0.90), 2, 4))
+	if is_fuel:
+		var fl := TextureRect.new()
+		fl.name = "Flame"
+		fl.anchor_left = 0.24; fl.anchor_right = 0.76
+		fl.anchor_top = 0.20; fl.anchor_bottom = 0.72
+		fl.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		fl.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		fl.modulate = Color(0.95, 0.56, 0.16, 0.40)
+		fl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		UiSpriteHelper.apply_sprite(fl, "Icon_Fuel")
+		p.add_child(fl)
+		var bt := ColorRect.new()
+		bt.name = "BurnTrack"
+		bt.anchor_left = 0.07; bt.anchor_right = 0.93
+		bt.anchor_top = 0.91; bt.anchor_bottom = 0.96
+		bt.color = Color(0.06, 0.07, 0.07, 0.92)
+		bt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		p.add_child(bt)
+		var bf := ColorRect.new()
+		bf.name = "BurnFill"
+		bf.anchor_left = 0.0; bf.anchor_right = 0.0
+		bf.anchor_top = 0.0; bf.anchor_bottom = 1.0
+		bf.color = Color(0.96, 0.54, 0.14, 0.95)
+		bf.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bt.add_child(bf)
+	var ic := TextureRect.new()
+	ic.name = "Icon"
+	ic.anchor_left = 0.0; ic.anchor_right = 1.0
+	ic.anchor_top = 0.0; ic.anchor_bottom = 1.0
+	ic.offset_left = 14.0; ic.offset_right = -14.0
+	ic.offset_top = 10.0; ic.offset_bottom = -28.0 if is_fuel else -18.0
+	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ic.visible = false
+	p.add_child(ic)
+	var cnt := Label.new()
+	cnt.name = "Count"
+	cnt.anchor_left = 0.0; cnt.anchor_right = 1.0
+	cnt.anchor_top = 1.0; cnt.anchor_bottom = 1.0
+	cnt.offset_left = 6.0; cnt.offset_right = -8.0
+	cnt.offset_top = -36.0 if is_fuel else -28.0
+	cnt.offset_bottom = -14.0 if is_fuel else -4.0
+	cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	cnt.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	cnt.add_theme_font_size_override("font_size", 16)
+	cnt.add_theme_color_override("font_color", Color.WHITE)
+	cnt.add_theme_color_override("font_outline_color", Color.BLACK)
+	cnt.add_theme_constant_override("outline_size", 3)
+	cnt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if UiSpriteHelper.font_bold() != null:
+		cnt.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	p.add_child(cnt)
+	return p
+
+
+func _toggle_conv_recipes_modal(open_flag: bool) -> void:
+	if _conv_recipes_modal == null:
+		return
+	_conv_recipes_modal.visible = open_flag
+	if _conv_recipes_arrow != null:
+		_conv_recipes_arrow.flip_v = not open_flag
+	if open_flag:
+		_refresh_conv_recipes_modal()
+
+
+func _on_conv_mat_cell_clicked() -> void:
+	if _active_bench.is_empty() or _active_inv == null:
+		return
+	var wb: Dictionary = (WorldState.home_workbenches.get(_active_bench, {}) as Dictionary).duplicate(true)
+	var q_cnt := int(wb.get("queued", 0))
+	var in_id := str(wb.get("in_id", ""))
+	if q_cnt > 0 and not in_id.is_empty():
+		var in_per := maxi(1, int(wb.get("in_per", 1)))
+		var ret_n := q_cnt * in_per
+		var added := _active_inv.add_item(in_id, ret_n)
+		if added > 0:
+			var ret_batches := int(added / in_per)
+			wb["queued"] = maxi(0, q_cnt - maxi(1, ret_batches))
+			if int(wb["queued"]) <= 0:
+				wb["progress"] = 0.0
+			WorldState.home_workbenches[_active_bench] = wb
+			AudioHub.play_sfx("sounds_loot_stone_wood_open", -4.0)
+			EventBus.toast_requested.emit("Возвращено в инвентарь: %d × %s" % [added, str(ConfigDB.get_item(in_id).get("name", in_id))])
+			_rebuild_workbench_ui()
+		else:
+			EventBus.toast_requested.emit("Инвентарь полон!")
+	else:
+		_quick_load_bench_input()
+
+
+func _on_conv_fuel_cell_clicked() -> void:
+	if _active_bench.is_empty() or _active_inv == null:
+		return
+	var wb: Dictionary = (WorldState.home_workbenches.get(_active_bench, {}) as Dictionary).duplicate(true)
+	var f_stack := int(wb.get("fuel_stack_count", 0))
+	var f_id := str(wb.get("fuel_stack_id", "wood_log"))
+	if f_stack > 0 and not f_id.is_empty():
+		var added := _active_inv.add_item(f_id, f_stack)
+		if added > 0:
+			wb["fuel_stack_count"] = maxi(0, f_stack - added)
+			WorldState.home_workbenches[_active_bench] = wb
+			AudioHub.play_sfx("sounds_loot_stone_wood_open", -4.0)
+			_rebuild_workbench_ui()
+		else:
+			EventBus.toast_requested.emit("Инвентарь полон!")
+	else:
+		_quick_load_bench_fuel()
+
+
+func _on_conv_load_selected() -> void:
+	if _active_inv == null or _conv_sel_inv_idx < 0:
+		_quick_load_bench_input()
+		return
+	on_bench_item_clicked_auto(_conv_sel_inv_idx)
+
+
+func _on_conv_split_selected() -> void:
+	if _active_inv == null or _conv_sel_inv_idx < 0:
+		return
+	if _active_inv.split_stack(_conv_sel_inv_idx) >= 0:
+		_rebuild_workbench_ui()
+
+
+func _on_conv_delete_selected() -> void:
+	if _active_inv == null or _conv_sel_inv_idx < 0:
+		return
+	_active_inv.clear_slot(_conv_sel_inv_idx)
+	_conv_sel_inv_idx = -1
+	_rebuild_workbench_ui()
+
+
+func on_bench_slot_clicked(inv_idx: int, is_double: bool) -> void:
+	if _active_inv == null:
+		return
+	if is_double:
+		on_bench_item_clicked_auto(inv_idx)
+		return
+	_conv_sel_inv_idx = -1 if (_conv_sel_inv_idx == inv_idx) else inv_idx
+	_rebuild_workbench_ui()
+
+
+func on_bench_item_clicked_auto(inv_idx: int) -> void:
+	if _active_inv == null or _active_bench.is_empty():
+		return
+	var slot := _active_inv.get_slot(inv_idx)
+	if InventoryComp.is_slot_empty(slot):
+		return
+	var iid := str(slot["item_id"])
+	var cfg: Dictionary = BENCH_CATALOG.get(_active_bench, BENCH_CATALOG["wood_workbench"])
+	for r_v in (cfg["recipes"] as Array):
+		if str((r_v as Dictionary)["in_id"]) == iid:
+			on_bench_item_dropped(inv_idx, "input")
+			return
+	if bool(cfg.get("needs_fuel", false)):
+		for fo_v in FUEL_OPTIONS:
+			if str((fo_v as Dictionary)["id"]) == iid:
+				on_bench_item_dropped(inv_idx, "fuel")
+				return
+	EventBus.toast_requested.emit("Этот предмет не подходит для «%s»!" % str(cfg["title"]))
 
 
 func _set_apk_cell_visual(cell: Control, item_id: String, count_txt: String, show_burn: bool = false) -> void:
@@ -462,7 +919,6 @@ func _set_apk_cell_visual(cell: Control, item_id: String, count_txt: String, sho
 		raw_ic = UnityUiBuilder.find_node(cell, "ItemIcon")
 	var ic: TextureRect = raw_ic as TextureRect
 	if ic == null and raw_ic != null:
-		# NinePatchRect placeholder (e.g. TransportPanel InventoryCell/ItemIcon t=1) -> overlay TextureRect
 		raw_ic.visible = false
 		ic = cell.get_node_or_null("_ItemIconTR") as TextureRect
 		if ic == null:
@@ -2141,18 +2597,58 @@ func open_workbench(bench_kind: String, inv: InventoryComp) -> void:
 	close_utility()
 	_active_bench = bench_kind
 	_active_inv = inv
-	if _conv_recipes_popup != null:
-		_conv_recipes_popup.visible = false
+	_conv_sel_inv_idx = -1
+	_conv_recipes_sel_idx = 0
+	if _conv_recipes_modal != null:
+		_conv_recipes_modal.visible = false
+	if _conv_recipes_arrow != null:
+		_conv_recipes_arrow.flip_v = true
 	_rebuild_workbench_ui()
 	if _conv_root != null:
 		_conv_root.visible = true
 	InputHub.set_gameplay_blocked(true)
 
 
+func _populate_conv_split_inventory() -> void:
+	if _active_inv == null or _conv_pockets_grid == null or _conv_pack_grid == null:
+		return
+	for ch in _conv_pockets_grid.get_children():
+		ch.queue_free()
+	for ch in _conv_pack_grid.get_children():
+		ch.queue_free()
+	var cap := _active_inv.get_capacity()
+	for i in range(10):
+		if i < cap:
+			var cell := BenchDragSlotControl.new()
+			cell.setup(i, _active_inv.get_slot(i), self, i == _conv_sel_inv_idx, true)
+			_conv_pockets_grid.add_child(cell)
+		else:
+			var locked := UiSpriteHelper.make_item_slot_visual({}, Vector2(68, 68), false)
+			locked.modulate = Color(0.55, 0.58, 0.54, 0.42)
+			_conv_pockets_grid.add_child(locked)
+	var pack_slots := maxi(15, cap - 10)
+	for j in range(pack_slots):
+		var idx := 10 + j
+		if idx < cap:
+			var cell2 := BenchDragSlotControl.new()
+			cell2.setup(idx, _active_inv.get_slot(idx), self, idx == _conv_sel_inv_idx, true)
+			_conv_pack_grid.add_child(cell2)
+		else:
+			var locked2 := UiSpriteHelper.make_item_slot_visual({}, Vector2(68, 68), false)
+			locked2.modulate = Color(0.55, 0.58, 0.54, 0.36)
+			_conv_pack_grid.add_child(locked2)
+	var has_sel := _conv_sel_inv_idx >= 0 and _conv_sel_inv_idx < cap and not InventoryComp.is_slot_empty(_active_inv.get_slot(_conv_sel_inv_idx))
+	if _conv_btn_split != null:
+		var can_sp := has_sel and int(_active_inv.get_slot(_conv_sel_inv_idx).get("count", 1)) > 1
+		_conv_btn_split.disabled = not can_sp
+	if _conv_btn_del != null:
+		_conv_btn_del.disabled = not has_sel
+
+
 func _rebuild_workbench_ui() -> void:
 	if _active_bench.is_empty() or _active_inv == null:
 		return
-	_populate_inv_grid(_conv_inv_grid, _active_inv)
+	_populate_conv_split_inventory()
 	var cfg: Dictionary = BENCH_CATALOG.get(_active_bench, BENCH_CATALOG["wood_workbench"])
 	var needs_fuel := bool(cfg.get("needs_fuel", false))
 	if _conv_title_lbl != null:
@@ -2163,69 +2659,235 @@ func _rebuild_workbench_ui() -> void:
 	var fuel_sec := float(wb.get("fuel_sec", 0.0))
 	var out_id := str(wb.get("out_id", ""))
 	var in_id := str(wb.get("in_id", ""))
+	var in_per := maxi(1, int(wb.get("in_per", 1)))
 	if in_id.is_empty() and q_cnt > 0:
 		for r_v in (cfg["recipes"] as Array):
 			if str((r_v as Dictionary)["out_id"]) == out_id:
 				in_id = str((r_v as Dictionary)["in_id"])
+				in_per = maxi(1, int((r_v as Dictionary).get("in_cnt", 1)))
 				break
-	_set_apk_cell_visual(_conv_mat_cell, in_id if q_cnt > 0 else "", str(q_cnt) if q_cnt > 0 else "")
+
+	# MaterialCell visual
+	if _conv_mat_icon != null and _conv_mat_cnt != null:
+		if q_cnt > 0 and not in_id.is_empty():
+			UiSpriteHelper.apply_item_icon(_conv_mat_icon, in_id)
+			_conv_mat_icon.visible = true
+			_conv_mat_cnt.text = str(q_cnt * in_per)
+			_conv_mat_cnt.visible = true
+		else:
+			_conv_mat_icon.visible = false
+			_conv_mat_cnt.visible = false
+
+	# FuelCell visual (strictly hidden for wood_workbench / sewing_table / rain_catcher / garden_bed!)
+	var has_fuel_now := true
 	if _conv_fuel_cell != null:
 		_conv_fuel_cell.visible = needs_fuel
 		if needs_fuel:
 			var f_stack := int(wb.get("fuel_stack_count", 0))
 			var f_id := str(wb.get("fuel_stack_id", "wood_log"))
-			var f_unit := float(wb.get("fuel_unit_sec", 20.0))
+			var f_unit := maxf(1.0, float(wb.get("fuel_unit_sec", 20.0)))
 			var total_fuel_s := fuel_sec + float(f_stack) * f_unit
-			var lbl_f := ("%d • %d с" % [f_stack, int(total_fuel_s)]) if f_stack > 0 else (("%d с" % int(fuel_sec)) if fuel_sec > 0.0 else "")
-			_set_apk_cell_visual(_conv_fuel_cell, f_id if total_fuel_s > 0.0 else "", lbl_f, total_fuel_s > 0.0 and q_cnt > 0)
-	_set_apk_cell_visual(_conv_res_cell, out_id if r_cnt > 0 else "", str(r_cnt) if r_cnt > 0 else "")
-	if _conv_skip_lbl != null:
-		if r_cnt > 0:
-			_conv_skip_lbl.text = "ЗАБРАТЬ (%d)" % r_cnt
-		elif q_cnt > 0:
-			_conv_skip_lbl.text = "УСКОРИТЬ"
-		else:
-			_conv_skip_lbl.text = "ЗАГРУЗИТЬ"
+			has_fuel_now = (total_fuel_s > 0.0)
+			if _conv_fuel_icon != null and _conv_fuel_cnt != null:
+				if f_stack > 0:
+					UiSpriteHelper.apply_item_icon(_conv_fuel_icon, f_id)
+					_conv_fuel_icon.visible = true
+					_conv_fuel_cnt.text = "%d • %d с" % [f_stack, int(total_fuel_s)]
+					_conv_fuel_cnt.visible = true
+				elif fuel_sec > 0.0:
+					UiSpriteHelper.apply_item_icon(_conv_fuel_icon, f_id)
+					_conv_fuel_icon.visible = true
+					_conv_fuel_cnt.text = "%d с" % int(fuel_sec)
+					_conv_fuel_cnt.visible = true
+				else:
+					_conv_fuel_icon.visible = false
+					_conv_fuel_cnt.visible = false
+			if _conv_fuel_flame != null:
+				_conv_fuel_flame.visible = not has_fuel_now
+				_conv_fuel_flame.modulate = Color(0.95, 0.56, 0.16, 0.42)
+			if _conv_fuel_bar_fill != null:
+				_conv_fuel_bar_fill.anchor_right = clampf(fuel_sec / f_unit, 0.0, 1.0) if fuel_sec > 0.0 else 0.0
 
-	# Populate Recipes popup list
-	if _conv_recipes_box != null:
-		for ch in _conv_recipes_box.get_children():
-			ch.queue_free()
-		for r_v in (cfg["recipes"] as Array):
-			var r := r_v as Dictionary
-			var r_in := str(r["in_id"])
-			var r_in_c := int(r["in_cnt"])
-			var r_out := str(r["out_id"])
-			var r_out_c := int(r["out_cnt"])
-			var dur := float(r["dur"])
-			var have := _active_inv.count_item(r_in)
-			var card := _make_recipe_card(
-				r_in, r_in_c, r_out, r_out_c,
-				"%s → %s" % [str(ConfigDB.get_item(r_in).get("name", r_in)), str(ConfigDB.get_item(r_out).get("name", r_out))],
-				"Время: %.0f с  |  Есть: %d / %d" % [dur, have, r_in_c],
-				"В РАБОТУ",
-				have >= r_in_c,
-				func() -> void:
-					if _active_inv.count_item(r_in) < r_in_c:
-						return
-					_active_inv.remove_item(r_in, r_in_c)
-					var cur: Dictionary = (WorldState.home_workbenches.get(_active_bench, {}) as Dictionary).duplicate(true)
-					cur["in_id"] = r_in
-					cur["out_id"] = r_out
-					cur["out_per"] = r_out_c
-					cur["dur"] = dur
-					cur["needs_fuel"] = needs_fuel
-					if needs_fuel and float(cur.get("fuel_sec", 0.0)) <= 0.0 and _active_inv.count_item("wood_log") > 0:
-						_active_inv.remove_item("wood_log", 1)
-						cur["fuel_sec"] = 20.0
-					cur["queued"] = int(cur.get("queued", 0)) + 1
-					WorldState.home_workbenches[_active_bench] = cur
-					if _conv_recipes_popup != null:
-						_conv_recipes_popup.visible = false
-					_rebuild_workbench_ui()
-			)
-			_conv_recipes_box.add_child(card)
+	# ResultCell + Ghost Preview while actively crafting (1-to-1 with APK ResultInfo/Icon!)
+	if _conv_res_icon != null and _conv_res_cnt != null:
+		if r_cnt > 0 and not out_id.is_empty():
+			UiSpriteHelper.apply_item_icon(_conv_res_icon, out_id)
+			_conv_res_icon.visible = true
+			_conv_res_cnt.text = str(r_cnt)
+			_conv_res_cnt.visible = true
+			if _conv_res_ghost != null:
+				_conv_res_ghost.visible = false
+		elif q_cnt > 0 and not out_id.is_empty():
+			_conv_res_icon.visible = false
+			_conv_res_cnt.visible = false
+			if _conv_res_ghost != null:
+				UiSpriteHelper.apply_item_icon(_conv_res_ghost, out_id)
+				_conv_res_ghost.visible = true
+		else:
+			_conv_res_icon.visible = false
+			_conv_res_cnt.visible = false
+			if _conv_res_ghost != null:
+				_conv_res_ghost.visible = false
+
+	# Center Arrow glow while active
+	var is_running := (q_cnt > 0 and (not needs_fuel or has_fuel_now) and r_cnt < 20)
+	if _conv_arrow_tr != null:
+		_conv_arrow_tr.modulate = Color(0.18, 0.88, 0.82, 1.0) if is_running else Color(0.45, 0.52, 0.50, 0.82)
+
+	# Centered Bottom Skip/Collect Button (matches ConversionBehaviourBase.IsSkipButtonInteractable!)
+	if _conv_skip_btn != null and _conv_skip_lbl != null:
+		if r_cnt > 0 and not is_running:
+			_conv_skip_btn.disabled = false
+			_conv_skip_lbl.text = "ЗАБРАТЬ (%d)" % r_cnt
+			_conv_skip_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.08, 0.46, 0.44, 0.96), Color(0.22, 0.92, 0.86, 0.98), 2, 3))
+			_conv_skip_btn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(Color(0.12, 0.56, 0.54, 1.0), Color(0.36, 1.0, 0.94, 1.0), 2, 3))
+			_conv_skip_lbl.add_theme_color_override("font_color", Color.WHITE)
+		elif is_running:
+			_conv_skip_btn.disabled = false
+			_conv_skip_lbl.text = AssetRegistry.tr_i2("ui_conversion_skip", "Ускорить").to_upper()
+			_conv_skip_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.08, 0.44, 0.43, 0.96), Color(0.20, 0.90, 0.85, 0.96), 2, 3))
+			_conv_skip_btn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(Color(0.12, 0.54, 0.52, 1.0), Color(0.32, 0.98, 0.92, 1.0), 2, 3))
+			_conv_skip_lbl.add_theme_color_override("font_color", Color.WHITE)
+		else:
+			_conv_skip_btn.disabled = true
+			_conv_skip_lbl.text = AssetRegistry.tr_i2("ui_conversion_skip", "Ускорить").to_upper()
+			_conv_skip_btn.add_theme_stylebox_override("disabled", UiSpriteHelper.make_panel_style(Color(0.16, 0.19, 0.18, 0.78), Color(0.30, 0.34, 0.33, 0.55), 1, 3))
+			_conv_skip_lbl.add_theme_color_override("font_color", Color(0.56, 0.60, 0.58, 0.75))
+
+	if _conv_recipes_modal != null and _conv_recipes_modal.visible:
+		_refresh_conv_recipes_modal()
 	_update_conv_progress()
+
+
+func _refresh_conv_recipes_modal() -> void:
+	if _conv_recipes_box == null or _active_bench.is_empty() or _active_inv == null:
+		return
+	for ch in _conv_recipes_box.get_children():
+		ch.queue_free()
+	var cfg: Dictionary = BENCH_CATALOG.get(_active_bench, BENCH_CATALOG["wood_workbench"])
+	var recs: Array = cfg.get("recipes", []) as Array
+	if recs.is_empty():
+		return
+	_conv_recipes_sel_idx = clampi(_conv_recipes_sel_idx, 0, recs.size() - 1)
+	for ri in range(recs.size()):
+		var r := recs[ri] as Dictionary
+		var r_in := str(r["in_id"])
+		var r_in_c := int(r["in_cnt"])
+		var r_out := str(r["out_id"])
+		var r_out_c := int(r["out_cnt"])
+		var dur := float(r["dur"])
+		var have := _active_inv.count_item(r_in)
+		var can_make := have >= r_in_c
+		var is_sel := (ri == _conv_recipes_sel_idx)
+
+		# Exact APK RecipeItem row: [Input Slot (have/need)] -> ArrowThin -> [Output Slot] + Name + Duration
+		var row_btn := Button.new()
+		row_btn.custom_minimum_size = Vector2(0.0, 78.0)
+		row_btn.focus_mode = Control.FOCUS_NONE
+		var rbg := Color(0.11, 0.28, 0.27, 0.96) if is_sel else Color(0.12, 0.15, 0.14, 0.90)
+		var rbd := Color(0.22, 0.90, 0.85, 0.98) if is_sel else (Color(0.32, 0.44, 0.40, 0.80) if can_make else Color(0.26, 0.28, 0.28, 0.60))
+		row_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(rbg, rbd, 2 if is_sel else 1, 3))
+		row_btn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(rbg.lightened(0.08), rbd.lightened(0.10), 2 if is_sel else 1, 3))
+		var pick_idx := ri
+		row_btn.pressed.connect(func() -> void:
+			_conv_recipes_sel_idx = pick_idx
+			_refresh_conv_recipes_modal()
+		)
+		_conv_recipes_box.add_child(row_btn)
+
+		var mg := MarginContainer.new()
+		mg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		mg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		mg.add_theme_constant_override("margin_left", 14); mg.add_theme_constant_override("margin_right", 16)
+		mg.add_theme_constant_override("margin_top", 8); mg.add_theme_constant_override("margin_bottom", 8)
+		row_btn.add_child(mg)
+
+		var hb := HBoxContainer.new()
+		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hb.add_theme_constant_override("separation", 14)
+		mg.add_child(hb)
+
+		var in_slot := UiSpriteHelper.make_item_slot_visual({"item_id": r_in, "count": r_in_c, "durability": 0}, Vector2(60, 60), false, "", false)
+		in_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hb.add_child(in_slot)
+
+		var arr := TextureRect.new()
+		arr.custom_minimum_size = Vector2(30, 16)
+		arr.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		arr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		arr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		arr.modulate = Color(0.26, 0.90, 0.84) if can_make else Color(0.55, 0.60, 0.58)
+		arr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if not UiSpriteHelper.apply_sprite(arr, "ArrowThin"):
+			UiSpriteHelper.apply_sprite(arr, "PointerStore")
+		hb.add_child(arr)
+
+		var out_slot := UiSpriteHelper.make_item_slot_visual({"item_id": r_out, "count": r_out_c, "durability": 0}, Vector2(60, 60), false, "", false)
+		out_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		hb.add_child(out_slot)
+
+		var mid := VBoxContainer.new()
+		mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		mid.alignment = BoxContainer.ALIGNMENT_CENTER
+		mid.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		mid.add_theme_constant_override("separation", 3)
+		hb.add_child(mid)
+		var tl := Label.new()
+		tl.text = "%s → %s" % [str(ConfigDB.get_item(r_in).get("name", r_in)), str(ConfigDB.get_item(r_out).get("name", r_out))]
+		tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tl.add_theme_font_size_override("font_size", 16)
+		tl.add_theme_color_override("font_color", Color.WHITE if can_make else Color(0.68, 0.72, 0.70))
+		if UiSpriteHelper.font_bold() != null:
+			tl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+		mid.add_child(tl)
+		var sl := Label.new()
+		sl.text = "В инвентаре: %d / %d" % [have, r_in_c]
+		sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sl.add_theme_font_size_override("font_size", 13)
+		sl.add_theme_color_override("font_color", Color(0.36, 0.88, 0.46) if can_make else Color(0.95, 0.44, 0.38))
+		mid.add_child(sl)
+
+		var t_lbl := Label.new()
+		t_lbl.text = "%.0f с" % dur
+		t_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		t_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		t_lbl.add_theme_font_size_override("font_size", 15)
+		t_lbl.add_theme_color_override("font_color", Color(0.84, 0.88, 0.86))
+		if UiSpriteHelper.font_bold() != null:
+			t_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+		hb.add_child(t_lbl)
+
+	# Update BottomGroup Tip & ChooseRecipeButton
+	var sel_r := recs[_conv_recipes_sel_idx] as Dictionary
+	var sel_in := str(sel_r["in_id"])
+	var sel_in_c := int(sel_r["in_cnt"])
+	var sel_have := _active_inv.count_item(sel_in)
+	var sel_batches := mini(20, int(sel_have / maxi(1, sel_in_c)))
+	if _conv_recipes_apply_btn != null:
+		_conv_recipes_apply_btn.disabled = (sel_batches <= 0)
+	if _conv_recipes_tip != null:
+		if sel_batches > 0:
+			_conv_recipes_tip.text = "Будет загружено: %d × %s" % [sel_batches * sel_in_c, str(ConfigDB.get_item(sel_in).get("name", sel_in))]
+			_conv_recipes_tip.add_theme_color_override("font_color", Color(0.38, 0.92, 0.72))
+		else:
+			_conv_recipes_tip.text = "Недостаточно сырья (%s: %d / %d)" % [str(ConfigDB.get_item(sel_in).get("name", sel_in)), sel_have, sel_in_c]
+			_conv_recipes_tip.add_theme_color_override("font_color", Color(1.0, 0.776, 0.161))
+
+
+func _on_conv_apply_selected_recipe() -> void:
+	if _active_bench.is_empty() or _active_inv == null:
+		return
+	var cfg: Dictionary = BENCH_CATALOG.get(_active_bench, BENCH_CATALOG["wood_workbench"])
+	var recs: Array = cfg.get("recipes", []) as Array
+	if _conv_recipes_sel_idx < 0 or _conv_recipes_sel_idx >= recs.size():
+		return
+	var r := recs[_conv_recipes_sel_idx] as Dictionary
+	var r_in := str(r["in_id"])
+	for idx in range(_active_inv.get_capacity()):
+		if str(_active_inv.get_slot(idx).get("item_id", "")) == r_in:
+			on_bench_item_dropped(idx, "input")
+			_toggle_conv_recipes_modal(false)
+			return
 
 
 func _update_conv_progress() -> void:
@@ -2236,20 +2898,33 @@ func _update_conv_progress() -> void:
 	var r_cnt := int(wb.get("ready", 0))
 	var nf := bool(wb.get("needs_fuel", false))
 	var fsec := float(wb.get("fuel_sec", 0.0))
-	if q_cnt > 0 and nf and fsec <= 0.0:
+	var fstack := int(wb.get("fuel_stack_count", 0))
+	if q_cnt > 0 and nf and fsec <= 0.0 and fstack <= 0:
+		_conv_prog_bar.visible = true
 		if _conv_prog_fill != null: _conv_prog_fill.anchor_right = 0.0
-		if _conv_prog_lbl != null: _conv_prog_lbl.text = "Нет топлива!"
-	elif q_cnt > 0:
+		if _conv_prog_lbl != null:
+			_conv_prog_lbl.text = "Нет топлива!"
+			_conv_prog_lbl.add_theme_color_override("font_color", Color(0.98, 0.62, 0.24))
+			_conv_prog_lbl.visible = true
+	elif q_cnt > 0 and r_cnt < 20:
+		_conv_prog_bar.visible = true
 		var dur := maxf(1.0, float(wb.get("dur", 6.0)))
 		var prog := clampf(float(wb.get("progress", 0.0)), 0.0, dur)
 		if _conv_prog_fill != null: _conv_prog_fill.anchor_right = clampf(prog / dur, 0.0, 1.0)
-		if _conv_prog_lbl != null: _conv_prog_lbl.text = "%.0f с" % maxf(0.0, dur - prog)
+		if _conv_prog_lbl != null:
+			_conv_prog_lbl.text = "%.0f с" % maxf(0.0, dur - prog)
+			_conv_prog_lbl.add_theme_color_override("font_color", Color(0.86, 0.92, 0.90))
+			_conv_prog_lbl.visible = true
 	elif r_cnt > 0:
-		if _conv_prog_fill != null: _conv_prog_fill.anchor_right = 1.0
-		if _conv_prog_lbl != null: _conv_prog_lbl.text = "Готово: %d" % r_cnt
+		_conv_prog_bar.visible = false
+		if _conv_prog_lbl != null:
+			_conv_prog_lbl.text = "Готово: %d" % r_cnt
+			_conv_prog_lbl.add_theme_color_override("font_color", Color(0.36, 0.92, 0.68))
+			_conv_prog_lbl.visible = true
 	else:
-		if _conv_prog_fill != null: _conv_prog_fill.anchor_right = 0.0
-		if _conv_prog_lbl != null: _conv_prog_lbl.text = "Пусто"
+		_conv_prog_bar.visible = false
+		if _conv_prog_lbl != null:
+			_conv_prog_lbl.visible = false
 
 
 func _process(_delta: float) -> void:
@@ -2409,13 +3084,21 @@ func on_bench_item_dropped(inv_idx: int, target_kind: String) -> void:
 			var fo := fo_v as Dictionary
 			if str(fo["id"]) == iid:
 				var cnt := int(slot.get("count", 1))
-				var use_n := mini(cnt, 5)
-				_active_inv.remove_item(iid, use_n)
 				var cur_wb: Dictionary = (WorldState.home_workbenches.get(_active_bench, {}) as Dictionary).duplicate(true)
+				var existing_fc := int(cur_wb.get("fuel_stack_count", 0))
+				var existing_fid := str(cur_wb.get("fuel_stack_id", ""))
+				if existing_fc > 0 and not existing_fid.is_empty() and existing_fid != iid:
+					_active_inv.add_item(existing_fid, existing_fc)
+					existing_fc = 0
+				var use_n := mini(cnt, maxi(0, 20 - existing_fc))
+				if use_n <= 0:
+					EventBus.toast_requested.emit("Слот топлива заполнен (20/20)!")
+					return
+				_active_inv.remove_item(iid, use_n)
 				cur_wb["needs_fuel"] = true
 				cur_wb["fuel_stack_id"] = iid
 				cur_wb["fuel_unit_sec"] = float(fo["sec"])
-				cur_wb["fuel_stack_count"] = int(cur_wb.get("fuel_stack_count", 0)) + use_n
+				cur_wb["fuel_stack_count"] = existing_fc + use_n
 				WorldState.home_workbenches[_active_bench] = cur_wb
 				AudioHub.play_sfx("audio_sounds_loot_wood", -4.0)
 				EventBus.toast_requested.emit("Загружено топливо: %d × %s" % [use_n, str(ConfigDB.get_item(iid).get("name", iid))])
@@ -2423,28 +3106,39 @@ func on_bench_item_dropped(inv_idx: int, target_kind: String) -> void:
 				return
 		EventBus.toast_requested.emit("Этот предмет нельзя использовать как топливо!")
 		return
-	# target_kind == "input": match recipe by dragged item_id and queue as many batches as available (up to 5)!
+	# target_kind == "input": match recipe by item_id and load up to full stack (20 items), preserving existing safely!
 	for r_v in (cfg["recipes"] as Array):
 		var r := r_v as Dictionary
 		if str(r["in_id"]) == iid:
-			var in_cnt := int(r["in_cnt"])
+			var in_cnt := maxi(1, int(r["in_cnt"]))
 			var have := _active_inv.count_item(iid)
 			if have < in_cnt:
 				EventBus.toast_requested.emit("Нужно минимум %d × %s!" % [in_cnt, str(ConfigDB.get_item(iid).get("name", iid))])
 				return
-			var batches := mini(5, int(have / in_cnt))
-			_active_inv.remove_item(iid, batches * in_cnt)
 			var cur: Dictionary = (WorldState.home_workbenches.get(_active_bench, {}) as Dictionary).duplicate(true)
+			var old_q := int(cur.get("queued", 0))
+			var old_in := str(cur.get("in_id", ""))
+			var old_in_per := maxi(1, int(cur.get("in_per", 1)))
+			if old_q > 0 and not old_in.is_empty() and old_in != iid:
+				_active_inv.add_item(old_in, old_q * old_in_per)
+				old_q = 0
+				cur["progress"] = 0.0
+			var max_batches := maxi(1, int(20 / in_cnt))
+			var free_batches := maxi(0, max_batches - old_q)
+			var batches := mini(free_batches, int(have / in_cnt))
+			if batches <= 0:
+				EventBus.toast_requested.emit("Слот сырья заполнен!")
+				return
+			_active_inv.remove_item(iid, batches * in_cnt)
 			cur["in_id"] = iid
+			cur["in_per"] = in_cnt
 			cur["out_id"] = str(r["out_id"])
 			cur["out_per"] = int(r["out_cnt"])
 			cur["dur"] = float(r["dur"])
 			cur["needs_fuel"] = needs_fuel
-			if needs_fuel and float(cur.get("fuel_sec", 0.0)) <= 0.0 and _active_inv.count_item("wood_log") > 0:
-				_active_inv.remove_item("wood_log", 1)
-				cur["fuel_sec"] = 20.0
-			cur["queued"] = int(cur.get("queued", 0)) + batches
+			cur["queued"] = old_q + batches
 			WorldState.home_workbenches[_active_bench] = cur
+			AudioHub.play_sfx("audio_sounds_loot_wood", -4.0)
 			EventBus.toast_requested.emit("Загружено в станок: %d × %s" % [batches * in_cnt, str(ConfigDB.get_item(iid).get("name", iid))])
 			_rebuild_workbench_ui()
 			return
@@ -2549,14 +3243,26 @@ class BenchDragSlotControl extends Control:
 	var _idx: int = -1
 	var _data: Dictionary = {}
 	var _owner_v: DeathAndUtilityViews = null
+	var _enable_click: bool = false
 
-	func setup(idx: int, data: Dictionary, owner_v: DeathAndUtilityViews) -> void:
-		_idx = idx; _data = data; _owner_v = owner_v
+	func setup(idx: int, data: Dictionary, owner_v: DeathAndUtilityViews, selected: bool = false, enable_click: bool = false) -> void:
+		_idx = idx; _data = data; _owner_v = owner_v; _enable_click = enable_click
 		mouse_filter = Control.MOUSE_FILTER_STOP
 		custom_minimum_size = Vector2(68, 68)
-		var vis := UiSpriteHelper.make_item_slot_visual(data, Vector2(68, 68), false)
+		var vis := UiSpriteHelper.make_item_slot_visual(data, Vector2(68, 68), selected)
 		vis.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(vis)
+
+	func _gui_input(event: InputEvent) -> void:
+		if not _enable_click or _owner_v == null or InventoryComp.is_slot_empty(_data):
+			return
+		if event is InputEventMouseButton:
+			var mb := event as InputEventMouseButton
+			if mb.pressed and mb.button_index == MOUSE_BUTTON_RIGHT:
+				_owner_v.on_bench_item_clicked_auto(_idx)
+				accept_event()
+			elif mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+				_owner_v.on_bench_slot_clicked(_idx, mb.double_click)
 
 	func _get_drag_data(_at_pos: Vector2) -> Variant:
 		if InventoryComp.is_slot_empty(_data):
@@ -2574,7 +3280,7 @@ class BenchDragSlotControl extends Control:
 		if src_idx >= 0 and src_idx != _idx and _owner_v != null and _owner_v._active_inv != null:
 			_owner_v._active_inv.move_or_merge(src_idx, _idx)
 			if _owner_v._conv_root != null and _owner_v._conv_root.visible:
-				_owner_v._populate_inv_grid(_owner_v._conv_inv_grid, _owner_v._active_inv)
+				_owner_v._rebuild_workbench_ui()
 			elif _owner_v._chop_root != null and _owner_v._chop_root.visible:
 				_owner_v._populate_inv_grid(_owner_v._chop_inv_grid, _owner_v._active_inv)
 			elif _owner_v._trader_root != null and _owner_v._trader_root.visible:

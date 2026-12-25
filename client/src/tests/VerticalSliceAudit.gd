@@ -100,7 +100,7 @@ func _run() -> void:
 		_check(not starter_z.is_alive_enemy() and WorldState.home_starter_zombie_killed, "Starter zombie defeated and persisted as killed")
 
 	# 3. Walk across green border -> 3D Global Map (verify X-Ray is OFF on map pin!) -> travel to Pine Grove
-	p.global_position = Vector3(0.0, 0.0, 24.6)
+	p.global_position = Vector3(0.0, 0.0, 25.0)
 	for _i in range(4):
 		await get_tree().physics_frame
 	_check(WorldState.current_location_id == "global_map", "Green-border exit from Home Base opens 3D Global Map")

@@ -53,6 +53,9 @@ var _aggroed: bool = false
 var _hard_mode: bool = false
 var _boss_hit_counter: int = 0
 var _boss_feeds_used: int = 0
+var _sfx_groan_cd: float = 2.5
+var _sfx_hurt_cd: float = 0.0
+static var _last_global_groan_ms: int = 0
 var _boss_feed_accum: float = 0.0
 var _exploder_detonating: bool = false
 var _exploder_timer: float = 0.0
@@ -79,7 +82,7 @@ func setup(p_enemy_id: String, p_uid: String, p_floor: int, p_player: PlayerCont
 	add_child(health)
 	health.died.connect(_on_died)
 
-	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	collision_layer = 8      # Layer 4 = Enemy
 	collision_mask = 1 | 2   # World + Closed Doors (passes cleanly through open doorways!)
 
@@ -173,11 +176,18 @@ func receive_damage(
 ) -> int:
 	if not is_alive_enemy():
 		return 0
+	var was_aggroed := _aggroed
 	_aggroed = true
 	var armor := get_effective_armor()
 	var dealt := health.apply_damage(raw_dmg, armor, is_crit, attacker, false, armor_pen, damage_modifier, crit_multiplier, false)
 	if ai_state == AiState.IDLE:
 		ai_state = AiState.CHASE
+	if not bool(def.get("is_turret", false)):
+		if not was_aggroed and health.is_alive():
+			_play_zombie_sfx("aggro")
+		elif health.is_alive() and _sfx_hurt_cd <= 0.0:
+			_sfx_hurt_cd = 0.32
+			_play_zombie_sfx("hurt")
 	return dealt
 
 
@@ -246,12 +256,28 @@ static func check_charge_circles_intersection(
 func _physics_process(delta: float) -> void:
 	if ai_state == AiState.DEAD or not is_instance_valid(player_ref) or player_ref.state == PlayerController.State.DEAD:
 		return
+	DebugProfiler.begin_scope("enemies_phys")
+	_tick_ai(delta)
+	DebugProfiler.end_scope("enemies_phys")
+
+
+func _tick_ai(delta: float) -> void:
 	_attack_cd = maxf(0.0, _attack_cd - delta)
 	_special_cd = maxf(0.0, _special_cd - delta)
+	_sfx_hurt_cd = maxf(0.0, _sfx_hurt_cd - delta)
+	_sfx_groan_cd -= delta
 
 	var to_p := player_ref.global_position - global_position
 	to_p.y = 0.0
 	var dist := to_p.length()
+
+	if _sfx_groan_cd <= 0.0 and not bool(def.get("is_turret", false)):
+		_sfx_groan_cd = randf_range(3.2, 7.0)
+		if dist <= 13.5:
+			var now_ms := Time.get_ticks_msec()
+			if now_ms - _last_global_groan_ms >= 650:
+				_last_global_groan_ms = now_ms
+				_play_zombie_sfx("groan")
 
 	if bool(def.get("exploder", false)) and _hard_mode and not _exploder_detonating and not _exploder_triggered and health.hp <= 50:
 		_exploder_detonating = true
@@ -294,6 +320,7 @@ func _physics_process(delta: float) -> void:
 		if bool(los["clear"]):
 			_aggroed = true
 			ai_state = AiState.CHASE
+			_play_zombie_sfx("aggro")
 
 	# Blind One authentic LDOE 70% / 40% HP corpse-feeding triggers (walks to arena corpse, interruptible via AlarmBox!)
 	if enemy_id == "blind_one" and ai_state in [AiState.CHASE, AiState.ATTACK]:
@@ -448,6 +475,7 @@ func _tick_chase(delta: float, to_p: Vector3, dist: float) -> void:
 				ai_state = AiState.ATTACK
 				_state_timer = maxf(_attack_windup_t + 0.15, minf(0.65, _attack_cd * 0.65))
 				_play_anim("attack", true)
+				_play_zombie_sfx("attack")
 			elif anim_player != null and not anim_player.is_playing():
 				_play_anim("idle")
 			return
@@ -529,7 +557,7 @@ func _finish_special() -> void:
 		ai_state = AiState.JUMP
 		return
 	if bool(def.get("ranged_spit", false)) or enemy_id in ["toxic_spitter", "toxic_spewer", "ravager"]:
-		AudioHub.play_sfx("sounds_bravo_zombie_pod_boss_spit", -3.0)
+		AudioHub.play_3d("sounds_zombie_toxic_throw", global_position, 0.5)
 		var max_r := float(def.get("spit_range", 7.5))
 		var in_cone := CombatSystem.is_in_cone_deg(global_position, _special_dir, player_ref.global_position, max_r, 28.0)
 		if in_cone:
@@ -729,7 +757,7 @@ func _on_died(_killer: Node) -> void:
 	if bool(def.get("is_turret", false)):
 		AudioHub.play_sfx("sounds_other_bunker_turret_death", -2.0)
 	else:
-		AudioHub.play_sfx("sounds_zombie_death", -4.0, randf_range(0.9, 1.1))
+		_play_zombie_sfx("death")
 		# Seat corpse cleanly ON TOP of floor planks (y=0.16) or ground (y=0.0) so torso/head never sink into floor texture!
 		var surf_y := _get_surface_y(global_position)
 		var corpse_lift := 0.05 if enemy_id in ["floater_bloater", "toxic_abomination"] else 0.10
@@ -826,6 +854,63 @@ func _build_bunker_or_default_loot() -> Array[Dictionary]:
 				out.append({"item_id": "coupon_green", "count": 1, "durability": 0})
 		return out
 	return ConfigDB.roll_loot(str(def.get("loot_table", "zombie_common")))
+
+
+func _play_zombie_sfx(event_kind: String) -> void:
+	var clip := ""
+	var vol := -1.5
+	var is_heavy := enemy_id in [
+		"frenzied_giant", "savage_giant", "floater_bloater", "toxic_abomination",
+		"frozen_bloater", "ravager", "liquidator", "dread", "cocoon",
+		"riot_zombie", "bunker_exploder",
+	]
+	match event_kind:
+		"aggro":
+			vol = 0.0
+			if enemy_id == "blind_one":
+				clip = "sounds_zombie_blind_tank_aggression" if randf() < 0.5 else "sounds_zombie_blind_tank_aggression2"
+			elif enemy_id == "bunker_parasite":
+				clip = "sounds_zombie_parasite_aggression%d" % (1 + (randi() % 5))
+			elif is_heavy:
+				var h_agg := ["sounds_zombie_tank_aggression", "sounds_zombie_tank_aggression2", "sounds_zombie_tank_aggression3", "sounds_zombie_tank_aggression4"]
+				clip = h_agg[randi() % h_agg.size()]
+			else:
+				var n_agg := ["sounds_zombie_aggression", "sounds_zombie_aggression2", "sounds_zombie_aggression3", "sounds_zombie_aggression4", "sounds_zombie_aggression5"]
+				clip = n_agg[randi() % n_agg.size()]
+		"groan":
+			vol = -4.0
+			if enemy_id == "blind_one":
+				clip = "sounds_zombie_blind_tank_aggression2"
+			elif enemy_id == "bunker_parasite":
+				clip = "sounds_zombie_parasite_aggression%d" % (1 + (randi() % 5))
+			elif is_heavy:
+				var h_g := ["sounds_zombie_tank_aggression", "sounds_zombie_tank_aggression2", "sounds_zombie_tank_aggression3", "sounds_zombie_tank_aggression4"]
+				clip = h_g[randi() % h_g.size()]
+			else:
+				var n_g := ["sounds_zombie_aggression", "sounds_zombie_aggression2", "sounds_zombie_aggression3", "sounds_zombie_aggression4", "sounds_zombie_aggression5"]
+				clip = n_g[randi() % n_g.size()]
+		"attack":
+			vol = 0.0
+			if enemy_id == "riot_zombie":
+				clip = "sounds_police_shielded_zombie_bash"
+			elif enemy_id == "blind_one":
+				clip = "sounds_zombie_tank_kick"
+			elif enemy_id == "bunker_parasite":
+				clip = "sounds_zombie_parasite_claw" if randf() < 0.5 else "sounds_zombie_parasite_claw2"
+			elif enemy_id in ["floater_bloater", "toxic_abomination", "frozen_bloater", "bunker_exploder"]:
+				clip = "sounds_zombie_fat_attack"
+			elif is_heavy:
+				clip = "sounds_zombie_tank_attack"
+			else:
+				clip = "sounds_zombie_attack"
+		"hurt":
+			vol = -2.0
+			clip = "sounds_zombie_tank_damage" if (is_heavy or enemy_id == "blind_one") else "sounds_zombie_damage"
+		"death":
+			vol = 0.0
+			clip = "sounds_zombie_tank_death" if (is_heavy or enemy_id == "blind_one") else "sounds_zombie_death"
+	if not clip.is_empty():
+		AudioHub.play_3d(clip, global_position, vol, 0.08)
 
 
 func get_loot_items() -> Array[Dictionary]:

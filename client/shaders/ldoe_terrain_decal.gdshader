@@ -11,9 +11,9 @@ global uniform vec3 ldoe_ambient_ground;
 global uniform vec3 ldoe_fog_color;
 global uniform float ldoe_fog_power;
 
-uniform sampler2D main_tex : filter_linear_mipmap, repeat_enable;
-uniform sampler2D mask_tex : filter_linear_mipmap, repeat_enable;
-uniform sampler2D tex2 : filter_linear_mipmap, repeat_enable;
+uniform sampler2D main_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D mask_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D tex2 : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool has_mask = false;
 uniform bool has_tex2 = false;
 uniform vec4 main_st = vec4(1.0, 1.0, 0.0, 0.0);

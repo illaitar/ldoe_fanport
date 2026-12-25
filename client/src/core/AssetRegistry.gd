@@ -95,12 +95,18 @@ func resolve_tex_key(key_or_name: String) -> String:
 	return ""
 
 
-func get_texture_record(key_or_name: String) -> Dictionary:
+func get_texture_record(key_or_name: String, want_mipmaps: bool = false) -> Dictionary:
 	var canon := resolve_tex_key(key_or_name)
 	if canon.is_empty():
 		return {}
-	if _tex_cache.has(canon):
-		return _tex_cache[canon] as Dictionary
+	var cache_key := (canon + "|mip") if want_mipmaps else canon
+	if _tex_cache.has(cache_key):
+		return _tex_cache[cache_key] as Dictionary
+	if want_mipmaps and _tex_cache.has(canon):
+		var existing := _tex_cache[canon] as Dictionary
+		if int(existing.get("mips", 1)) > 1:
+			_tex_cache[cache_key] = existing
+			return existing
 	var raw := _p_tex.read_bytes(canon)
 	if raw.size() < 16:
 		return {}
@@ -125,6 +131,12 @@ func get_texture_record(key_or_name: String) -> Dictionary:
 	var img := Image.create_from_data(w, h, mips > 1, g_fmt as Image.Format, payload)
 	if img == null or img.is_empty():
 		return {}
+	if want_mipmaps and mips <= 1 and w >= 64 and h >= 64:
+		if img.is_compressed():
+			img.decompress()
+		if not img.is_compressed():
+			img.generate_mipmaps()
+			mips = img.get_mipmap_count()
 	var tex := ImageTexture.create_from_image(img)
 	var rec := {
 		"tex": tex,
@@ -134,7 +146,9 @@ func get_texture_record(key_or_name: String) -> Dictionary:
 		"fmt": g_fmt,
 		"mips": mips,
 	}
-	_tex_cache[canon] = rec
+	_tex_cache[cache_key] = rec
+	if not want_mipmaps or mips > 1:
+		_tex_cache[canon] = rec
 	return rec
 
 

@@ -209,7 +209,7 @@ var _ik_mod: _HandlebarIKModifier = null
 
 func _ready() -> void:
 	name = "Chopper"
-	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	collision_layer = 16
 	collision_mask = 1 | 2
 	add_to_group("vehicles")

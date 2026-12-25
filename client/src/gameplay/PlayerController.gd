@@ -61,13 +61,14 @@ var _search_duration: float = 1.0
 var _cur_anim: String = ""
 var _auto_path: PackedVector3Array = PackedVector3Array()
 var _auto_repath_t: float = 0.0
+var _sensor_accum: float = 0.05
 var _audio_listener: AudioListener3D = null
 var _torch_light: OmniLight3D = null
 
 
 func _ready() -> void:
 	name = "Player"
-	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	collision_layer = 4   # Layer 3 = Player
 	collision_mask = 1 | 2 # Collide with World + Closed Doors
 
@@ -174,6 +175,7 @@ func _on_equipment_changed() -> void:
 func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
 		return
+	DebugProfiler.begin_scope("player_phys")
 	if WorldState.perks != null:
 		WorldState.perks.tick(delta, health)
 		var bonus_hp := WorldState.perks.get_bonus_max_hp()
@@ -235,8 +237,12 @@ func _physics_process(delta: float) -> void:
 		if InputHub.is_attack_held() and _attack_cd <= 0.0 and not _cast_active:
 			perform_attack()
 
-	_scan_sensors()
+	_sensor_accum += delta
+	if _sensor_accum >= 0.05:
+		_sensor_accum = 0.0
+		_scan_sensors()
 	_update_animation()
+	DebugProfiler.end_scope("player_phys")
 
 
 func _is_movement_locked_by_attack() -> bool:

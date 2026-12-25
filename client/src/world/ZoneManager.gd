@@ -62,9 +62,12 @@ func _setup_lighting() -> void:
 	_sun = DirectionalLight3D.new()
 	_sun.name = "MainSun"
 	_sun.shadow_enabled = true
-	_sun.shadow_bias = 0.018
-	_sun.shadow_normal_bias = 0.045
+	_sun.shadow_bias = 0.055
+	_sun.shadow_normal_bias = 1.25
+	_sun.shadow_blur = 1.4
 	_sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	_sun.directional_shadow_blend_splits = true
+	_sun.directional_shadow_pancake_size = 24.0
 	_sun.directional_shadow_max_distance = 55.0
 	add_child(_sun)
 
@@ -80,6 +83,7 @@ func _setup_lighting() -> void:
 
 
 func load_location(loc_id: String, sub_floor: int = 0) -> void:
+	var t_load0 := Time.get_ticks_usec()
 	var prev_loc := WorldState.current_location_id
 	var prev_floor := WorldState.bunker_floor
 	var from_bunker_floor := prev_floor if (loc_id == "bunker_alfa" and prev_loc == "bunker_alfa" and prev_floor != sub_floor) else -1
@@ -225,9 +229,13 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 	player.camera_yaw_deg = yaw
 	player.global_position = Vector3(spawn.x, 0.0, spawn.z)
 	player.velocity = Vector3.ZERO
+	if player.is_inside_tree():
+		player.reset_physics_interpolation()
 	iso_cam.snap_to_target()
 	if loc_id == "bunker_alfa" and current_bunker != null and from_bunker_floor >= 0:
 		current_bunker.play_arrival_sequence(player, from_bunker_floor)
+	if DebugProfiler != null:
+		DebugProfiler.log_event("zone_load", {"loc": loc_id, "floor": sub_floor, "ms": snappedf(float(Time.get_ticks_usec() - t_load0) * 0.001, 0.1)})
 
 	# Spawn live 3D True Friend Companion Dog on all expedition/combat zones when equipped!
 	if loc_id != "home_base" and WorldState.dog_kennel != null and WorldState.dog_kennel.has_equipped_true_friend() and is_instance_valid(active_zone):
@@ -295,8 +303,8 @@ func _apply_zone_atmosphere(is_underground: bool, loc_id: String = "") -> void:
 		RenderingServer.global_shader_parameter_set("ldoe_fog_color", Vector3(0.574, 0.412, 0.169))
 		RenderingServer.global_shader_parameter_set("ldoe_fog_power", 0.0)
 		RenderingServer.global_shader_parameter_set("ldoe_border_color", Color(0.082, 0.463, 0.133, 1.0))
-		RenderingServer.global_shader_parameter_set("ldoe_border_offset", Vector2(24.0, 24.0))
-		RenderingServer.global_shader_parameter_set("ldoe_chunk_size", 3.5)
+		RenderingServer.global_shader_parameter_set("ldoe_border_offset", Vector2(24.8, 24.8))
+		RenderingServer.global_shader_parameter_set("ldoe_chunk_size", 3.8)
 
 
 func _apply_zone_audio(loc_id: String, sub_floor: int, is_underground: bool) -> void:
@@ -346,7 +354,7 @@ func _on_chopper_mounted_changed(is_mounted: bool, _rider: PlayerController) -> 
 
 func _physics_process(_delta: float) -> void:
 	if WorldState.current_location_id == "raid_base" and not _raid_exiting and is_instance_valid(player) and player.state != PlayerController.State.DEAD:
-		if absf(player.global_position.x) >= 24.0 or absf(player.global_position.z) >= 24.0:
+		if absf(player.global_position.x) >= 24.8 or absf(player.global_position.z) >= 24.8:
 			_raid_exiting = true
 			if WorldState.raid_sys != null:
 				WorldState.raid_sys.finish_raid()

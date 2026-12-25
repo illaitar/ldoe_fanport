@@ -12,10 +12,10 @@ global uniform vec4 ldoe_border_color;
 global uniform vec2 ldoe_border_offset;
 global uniform float ldoe_chunk_size;
 
-uniform sampler2D layer0_tex : filter_linear_mipmap, repeat_enable;
-uniform sampler2D layer1_tex : filter_linear_mipmap, repeat_enable;
-uniform sampler2D layer2_tex : filter_linear_mipmap, repeat_enable;
-uniform sampler2D layer_mix_tex : filter_linear_mipmap, repeat_enable;
+uniform sampler2D layer0_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D layer1_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D layer2_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D layer_mix_tex : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform vec4 layer0_st = vec4(0.3, 0.3, 0.0, 0.0);
 uniform vec4 layer1_st = vec4(0.4, 0.4, 0.0, 0.0);
 uniform vec4 layer2_st = vec4(0.3, 0.3, 0.0, 0.0);
@@ -84,12 +84,17 @@ void light() {
 		vec3 lit_srgb = v_sun_lit * sh + ldoe_ambient_sky;
 		vec3 col_srgb = ALBEDO * lit_srgb;
 		if (enable_border) {
-			// Exact LDoE crisp emerald map-exit border strip (tight edge ribbon, never washing out snow!)
-			vec2 inner = ldoe_border_offset - vec2(ldoe_chunk_size * 0.55);
+			// Exact LDoE emerald map-exit border strip: crisp inner line + 3.8m walk-in zone (softer on bright snow!)
+			vec2 inner = ldoe_border_offset - vec2(ldoe_chunk_size);
 			float d_out = max(abs(v_wpos.x) - inner.x, abs(v_wpos.z) - inner.y);
-			float outside = smoothstep(0.0, 0.95, d_out);
-			vec3 tinted = col_srgb * vec3(0.66, 0.86, 0.56) + ldoe_border_color.rgb * 0.20;
-			col_srgb = mix(col_srgb, tinted, outside * 0.34);
+			float outside = smoothstep(0.0, 0.75, d_out);
+			float edge_line = smoothstep(-0.18, 0.06, d_out) * (1.0 - smoothstep(0.18, 0.52, d_out));
+			float luma = dot(ALBEDO, vec3(0.299, 0.587, 0.114));
+			float snow_damp = smoothstep(0.58, 0.85, luma);
+			float tint_strength = mix(0.46, 0.24, snow_damp);
+			vec3 tinted = col_srgb * vec3(0.52, 0.84, 0.44) + ldoe_border_color.rgb * mix(0.32, 0.16, snow_damp);
+			col_srgb = mix(col_srgb, tinted, outside * tint_strength);
+			col_srgb += vec3(0.12, 0.34, 0.14) * edge_line * mix(0.65, 0.30, snow_damp);
 		}
 		SPECULAR_LIGHT += srgb_to_linear(clamp(col_srgb, 0.0, 1.25));
 	} else {

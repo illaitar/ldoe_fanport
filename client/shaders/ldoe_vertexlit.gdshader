@@ -11,9 +11,9 @@ global uniform vec3 ldoe_ambient_ground;
 global uniform vec3 ldoe_fog_color;
 global uniform float ldoe_fog_power;
 
-uniform sampler2D main_tex : filter_linear_mipmap, repeat_enable;
-uniform sampler2D alpha_r_tex : filter_linear_mipmap, repeat_enable;
-uniform sampler2D emit_tex : filter_linear_mipmap, repeat_enable;
+uniform sampler2D main_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D alpha_r_tex : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D emit_tex : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool has_alpha_r = false;
 uniform bool has_emit_tex = false;
 uniform bool alpha_cutout = false;

@@ -17,6 +17,7 @@ var _anim_t: float = 0.0
 var _riding: bool = false
 var _in_cabin: bool = false
 var _elev_interact: InteractableComp = null
+var _term_interact: InteractableComp = null
 
 var _cargo_door: MeshInstance3D = null
 var _cargo_door_closed_y: float = 0.0
@@ -73,9 +74,16 @@ func setup_surface(spec: Dictionary) -> void:
 	term_ic.radius = 2.6
 	term_ic.ring_radius = 0.85
 	term_ic.position = Vector3(-4.62, 0.0, 3.32)
+	term_ic.enabled = not WorldState.bunker_unlocked
 	term_ic.add_to_group("interactables")
 	add_child(term_ic)
-	term_ic.interacted.connect(func(_actor: Node3D) -> void: keypad_requested.emit())
+	_term_interact = term_ic
+	term_ic.interacted.connect(func(_actor: Node3D) -> void:
+		if WorldState.bunker_unlocked or _anim_playing:
+			EventBus.toast_requested.emit("Лифт Бункера «Альфа» уже поднят (%s)." % WorldState.get_bunker_reset_remaining_str())
+			return
+		keypad_requested.emit()
+	)
 
 	_elev_interact = InteractableComp.new()
 	_elev_interact.interact_id = "bunker_surface_elevator"
@@ -115,10 +123,13 @@ func play_surface_arrival_doors(player: Node3D = null) -> void:
 		InputHub.set_gameplay_blocked(true)
 		player.global_position = Vector3(cabin_p.x, -1.65, cabin_p.z)
 		player.rotation.y = 0.0
+		if player.is_inside_tree():
+			player.reset_physics_interpolation()
 		_set_player_anim(player, "idle")
 	_elev_root.position.y = base_y - 1.65
 	AudioHub.play_sfx("sounds_other_open_bunker_alpha", -5.0)
 	var tw := create_tween()
+	tw.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tw.tween_property(_elev_root, "position:y", base_y, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	if is_instance_valid(player):
 		tw.parallel().tween_property(player, "global_position:y", 0.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -134,6 +145,10 @@ func play_surface_arrival_doors(player: Node3D = null) -> void:
 
 
 func play_surface_open_animation() -> void:
+	if WorldState.bunker_unlocked or _anim_playing:
+		return
+	if _term_interact != null:
+		_term_interact.enabled = false
 	if _elev_anim.is_empty():
 		WorldState.bunker_unlocked = true
 		if _elev_interact != null:
@@ -159,6 +174,7 @@ func enter_cargo_elevator_for_panel(player: Node3D, on_ready: Callable) -> void:
 	if _active_tween != null and _active_tween.is_valid():
 		_active_tween.kill()
 	var tw := create_tween()
+	tw.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_active_tween = tw
 
 	var out_yaw := atan2(_cargo_out_dir.x, _cargo_out_dir.z)
@@ -200,6 +216,7 @@ func exit_cargo_elevator_cancel(player: Node3D) -> void:
 	if _active_tween != null and _active_tween.is_valid():
 		_active_tween.kill()
 	var tw := create_tween()
+	tw.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_active_tween = tw
 	var out_yaw := atan2(_cargo_out_dir.x, _cargo_out_dir.z)
 	if is_instance_valid(player):
@@ -236,6 +253,8 @@ func play_underground_arrival(player: Node3D, from_floor: int) -> void:
 	InputHub.set_gameplay_blocked(true)
 	player.global_position = cabin_p
 	player.rotation.y = out_yaw
+	if player.is_inside_tree():
+		player.reset_physics_interpolation()
 	_set_player_anim(player, "idle")
 	if not use_entrance and is_instance_valid(_cargo_door):
 		_cargo_door.visible = true
@@ -246,6 +265,7 @@ func play_underground_arrival(player: Node3D, from_floor: int) -> void:
 	if _active_tween != null and _active_tween.is_valid():
 		_active_tween.kill()
 	var tw := create_tween()
+	tw.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_active_tween = tw
 	tw.tween_interval(0.12)
 	if not use_entrance and is_instance_valid(_cargo_door):
@@ -284,6 +304,7 @@ func play_elevator_ride(player: Node3D, going_down: bool, on_complete: Callable,
 		_active_tween.kill()
 	var cam := get_viewport().get_camera_3d()
 	var tw := create_tween()
+	tw.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_active_tween = tw
 
 	if floor_idx == 0 and _elev_root != null:
