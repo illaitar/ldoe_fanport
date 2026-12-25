@@ -161,8 +161,9 @@ func _run() -> void:
 		await _snap("06_recycler_1to1.png")
 		main.base_views.close_all()
 
-	# 7. CraftDialogNew with fixed bottom tabs (centered 20x20 icons, zero overlap!)
+	# 7. Rebuilt 1-to-1 APK CraftDialogNew (7-col RecipeCell grid, CraftFilterButton icons, ParametersPanel stats, interactive SliderCount!)
 	main.craft_view.open_for(p)
+	main.craft_view.set_craft_count_for_test(2)
 	await _snap("07_craft_tabs_fixed.png")
 	main.craft_view.close_dialog()
 
@@ -185,6 +186,9 @@ func _run() -> void:
 
 	# 9. Bunker Alfa Floor 2: restored containers + 31m camera + 1-to-1 white world-space Search Progress Bar!
 	zm.load_location("bunker_alfa", 2)
+	if zm.current_bunker != null and zm.current_bunker.elevators != null:
+		zm.current_bunker.elevators.cancel_active_sequence()
+	InputHub.set_gameplay_blocked(false)
 	for _i in range(6):
 		await get_tree().physics_frame
 	var chest_cnt := 0
@@ -205,6 +209,77 @@ func _run() -> void:
 	EventBus.search_progress_changed.emit(true, 0.62, p.global_position)
 	await _snap("09_bunker_f2_search_bar.png")
 	EventBus.search_progress_changed.emit(false, 0.0, Vector3.ZERO)
+
+	# 9b. Bunker Alfa Floor 2 Trap Corridor: uniform 3D APK Spikes + visible HUD + Underground Minimap walls!
+	p.global_position = Vector3(-0.20, 0.0, 19.65)
+	p.rotation_degrees.y = 0.0
+	if zm.current_bunker != null and zm.current_bunker.fog != null:
+		zm.current_bunker.fog.reveal_all()
+		if zm.current_bunker.traps != null:
+			zm.current_bunker.traps.sync_fog_visibility(zm.current_bunker.fog, p.global_position)
+	zm.iso_cam.snap_to_target()
+	await get_tree().physics_frame
+	await _snap("09b_bunker_f2_spikes.png")
+
+	# 9c. LootDialogView with Full Inventory in-dialog alert strip + slot counters (zero overlap!)
+	var demo_chest := LootContainer.new()
+	demo_chest.capacity = 25
+	demo_chest.items = [
+		{"item_id": "ak47", "count": 1, "durability": 100},
+		{"item_id": "medkit", "count": 4},
+		{"item_id": "iron_bar", "count": 12},
+		{"item_id": "coupon_red", "count": 3},
+	]
+	zm.active_zone.add_child(demo_chest)
+	var saved_slots: Array[Dictionary] = []
+	for si in range(p.inventory.get_capacity()):
+		saved_slots.append(p.inventory.get_slot(si).duplicate(true))
+		if InventoryComp.is_slot_empty(p.inventory.get_slot(si)):
+			p.inventory.set_slot(si, {"item_id": "stone", "count": 20})
+	main.loot_view.open_for(p, demo_chest, "Армейский ящик")
+	main.loot_view._take_from_loot(0)
+	await _snap("09c_loot_full_inventory.png")
+	main.loot_view.close_dialog()
+	for si2 in range(saved_slots.size()):
+		p.inventory.set_slot(si2, saved_slots[si2])
+	demo_chest.queue_free()
+
+	# 9d. Bunker Alfa Floor 2 Cargo Elevator OPEN + survivor inside cabin + 1-to-1 APK UI_LiftPanel radial wheel!
+	if zm.current_bunker != null and zm.current_bunker.elevators != null:
+		var be := zm.current_bunker.elevators
+		WorldState.bunker_unlocked = true
+		WorldState.bunker_reset_unix = int(Time.get_unix_time_from_system()) + 47 * 3600
+		# Clear lobby/f2 nearby zombie aggro for clean elevator showcase
+		for en_n in get_tree().get_nodes_in_group("enemies"):
+			if en_n is EnemyController and (en_n as EnemyController).global_position.distance_to(be.get_cargo_hall_pos()) < 8.0:
+				(en_n as Node).queue_free()
+		be.set_cargo_door_open_immediate(false)
+		p.global_position = be.get_cargo_hall_pos()
+		p.rotation_degrees.y = 0.0
+		p.play_scripted_anim("idle")
+		zm.iso_cam.snap_to_target()
+		await get_tree().physics_frame
+		await _snap("09f_bunker_f2_elevator_closed.png")
+
+		be.set_cargo_door_open_immediate(true)
+		p.global_position = be.get_cargo_cabin_pos()
+		p.rotation_degrees.y = 180.0
+		p.play_scripted_anim("idle")
+		zm.iso_cam.snap_to_target()
+		main.lift_view.open_for_floor(2)
+		for _lf in range(12):
+			await get_tree().process_frame
+		await _snap("09d_bunker_lift_radial.png")
+		main.lift_view.close_dialog()
+
+	# 9e. Bunker Alfa Lobby Hard Mode Security Protocol Terminal (official Russian APK text!)
+	zm.load_location("bunker_alfa", 1)
+	for _i in range(6):
+		await get_tree().physics_frame
+	WorldState.bunker_hard_mode = false
+	main.term_view.open_hardmode()
+	await _snap("09e_bunker_hardmode_terminal.png")
+	main.term_view.close_dialog()
 
 	# 10. Pine Grove: Mushrooms + Shotgun 5-pellet cone blast aligned with barrel + Gradient_TwoWays amber toast!
 	zm.load_location("pine_grove", 0)
@@ -231,6 +306,20 @@ func _run() -> void:
 		img_shot.save_png(_out_abs.path_join("10_pine_mushrooms_shotgun.png"))
 		print("SAVED 10_pine_mushrooms_shotgun.png")
 
+	# 10b. Standing upright Deer in Pine Grove (clear prior toasts & shotgun VFX, framed cleanly beside survivor!)
+	main._clear_toasts()
+	zm.vfx_pool.clear_all()
+	var deer_demo := WildlifeController.new()
+	zm.active_zone.add_child(deer_demo)
+	deer_demo.setup("deer", "audit_upright_deer", p, zm.nav_grid, zm.vfx_pool, -1)
+	deer_demo.global_position = p.global_position + Vector3(-2.4, 0.0, 1.4)
+	deer_demo.rotation_degrees.y = 45.0
+	p.rotation_degrees.y = -60.0
+	for _i in range(6):
+		await get_tree().physics_frame
+	zm.iso_cam.snap_to_target()
+	await _snap("10b_pine_deer_upright.png")
+
 	# 11. Wave-2/3/4 Bunker Bravo Floor 2 (APK 3D scene + Unity 6 Emission + CBRN Armor + Tactical Backpack!)
 	zm.load_location("bunker_bravo", 2)
 	p.equipment.set_slot("head", {"item_id": "cbrn_helmet", "count": 1, "durability": 100})
@@ -239,6 +328,8 @@ func _run() -> void:
 	p.equipment.set_slot("feet", {"item_id": "cbrn_boots", "count": 1, "durability": 100})
 	p.equipment.set_slot("backpack", {"item_id": "tactical_backpack", "count": 1, "durability": 100})
 	p._on_equipment_changed()
+	p.global_position = Vector3(-16.2, 0.0, -15.4)
+	p.rotation_degrees.y = -35.0
 	for _i in range(6):
 		await get_tree().physics_frame
 	zm.iso_cam.snap_to_target()
@@ -246,18 +337,33 @@ func _run() -> void:
 
 	# 11b. Wave-4 Winter Fur Armor + Riot Zombie with Shield + Cone Telegraph on Winter Pine Forest!
 	zm.load_location("winter_pine_forest", 0)
+	for en_w in get_tree().get_nodes_in_group("enemies"):
+		if en_w is Node:
+			(en_w as Node).queue_free()
+	p.health.reset(100)
 	p.equipment.set_slot("head", {"item_id": "winter_hat", "count": 1, "durability": 100})
 	p.equipment.set_slot("torso", {"item_id": "winter_jacket", "count": 1, "durability": 100})
 	p.equipment.set_slot("legs", {"item_id": "winter_pants", "count": 1, "durability": 100})
 	p.equipment.set_slot("feet", {"item_id": "winter_boots", "count": 1, "durability": 100})
 	p.equipment.set_slot("backpack", {"item_id": "military_backpack", "count": 1, "durability": 100})
 	p._on_equipment_changed()
+	p.global_position = Vector3(2.0, 0.0, 2.0)
+	p.play_scripted_anim("rifle_idle")
+	var riot_pos := p.global_position + Vector3(2.8, 0.0, -2.0)
+	for ch_w in zm.active_zone.get_children():
+		if ch_w is Node3D and ch_w != p and (ch_w is HarvestableNode or "Tree" in ch_w.name or "Rock" in ch_w.name or "Pine" in ch_w.name):
+			var wp3 := (ch_w as Node3D).global_position
+			if wp3.distance_to(p.global_position) < 5.0 or wp3.distance_to(riot_pos) < 4.0:
+				ch_w.queue_free()
 	var riot_demo := EnemyController.new()
 	zm.active_zone.add_child(riot_demo)
 	riot_demo.setup("riot_zombie", "demo_riot", -1, p, zm.nav_grid, zm.vfx_pool, false)
-	riot_demo.global_position = p.global_position + Vector3(2.6, 0.0, -2.0)
-	riot_demo.rotation_degrees.y = -40.0
+	riot_demo.set_physics_process(false)
+	riot_demo.global_position = riot_pos
+	riot_demo.rotation_degrees.y = -48.0
 	p.rotation_degrees.y = 128.0
+	p.current_enemy_target = riot_demo
+	EventBus.attack_target_changed.emit(riot_demo)
 	zm.vfx_pool.spawn_cone_telegraph(riot_demo.global_position, (p.global_position - riot_demo.global_position).normalized(), 4.5, 24.0, 2.0, Color(0.92, 0.16, 0.12, 0.88))
 	for _i in range(6):
 		await get_tree().physics_frame
@@ -266,6 +372,8 @@ func _run() -> void:
 
 	# 12. Wave-2 Genesis Lab (515 APK meshes!) + Global Map 1-to-1
 	zm.load_location("genesis_lab", 0)
+	p.global_position = Vector3(3.2, 0.0, -14.2)
+	p.rotation_degrees.y = -25.0
 	for _i in range(6):
 		await get_tree().physics_frame
 	zm.iso_cam.snap_to_target()

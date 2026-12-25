@@ -131,15 +131,17 @@ func unlock_bunker_cycle() -> void:
 
 
 func activate_bunker_hard_mode() -> void:
-	# Exact HardModeTerminalDialog: resets Floors 2-4 into Hard Mode while PRESERVING remaining 48h timer!
+	if bunker_hard_mode:
+		return
 	bunker_hard_mode = true
-	bunker_opened_doors.clear()
-	bunker_killed_ids.clear()
 	bunker_warm_gen_fixed = false
 	bunker_gas_valve_closed = false
-	for k in bunker_container_states.keys().duplicate():
-		if not str(k).begins_with("0:") and not str(k).begins_with("1:"):
-			bunker_container_states.erase(k)
+	for d in [bunker_opened_doors, bunker_killed_ids, bunker_container_states]:
+		var dict := d as Dictionary
+		for k in dict.keys().duplicate():
+			var ks := str(k)
+			if not ks.begins_with("0:") and not ks.begins_with("1:"):
+				dict.erase(k)
 	if bunker_reset_unix <= 0:
 		bunker_reset_unix = int(Time.get_unix_time_from_system()) + BUNKER_CYCLE_SEC
 	EventBus.bunker_state_changed.emit()

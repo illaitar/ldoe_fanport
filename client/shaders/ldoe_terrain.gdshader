@@ -84,12 +84,12 @@ void light() {
 		vec3 lit_srgb = v_sun_lit * sh + ldoe_ambient_sky;
 		vec3 col_srgb = ALBEDO * lit_srgb;
 		if (enable_border) {
-			// Exact LDoE soft translucent emerald map-exit border (smooth inner edge gradient!)
-			vec2 inner = ldoe_border_offset - vec2(ldoe_chunk_size);
+			// Exact LDoE crisp emerald map-exit border strip (tight edge ribbon, never washing out snow!)
+			vec2 inner = ldoe_border_offset - vec2(ldoe_chunk_size * 0.55);
 			float d_out = max(abs(v_wpos.x) - inner.x, abs(v_wpos.z) - inner.y);
-			float outside = smoothstep(0.0, 1.35, d_out);
-			vec3 tinted = col_srgb * vec3(0.62, 0.96, 0.48) + ldoe_border_color.rgb * 0.42;
-			col_srgb = mix(col_srgb, tinted, outside * 0.62);
+			float outside = smoothstep(0.0, 0.95, d_out);
+			vec3 tinted = col_srgb * vec3(0.66, 0.86, 0.56) + ldoe_border_color.rgb * 0.20;
+			col_srgb = mix(col_srgb, tinted, outside * 0.34);
 		}
 		SPECULAR_LIGHT += srgb_to_linear(clamp(col_srgb, 0.0, 1.25));
 	} else {

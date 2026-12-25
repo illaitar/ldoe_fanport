@@ -98,6 +98,8 @@ func _make_font_label(txt: String, sz: int, col: Color, bold: bool = false) -> L
 	l.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.75))
 	l.add_theme_constant_override("shadow_offset_x", 1)
 	l.add_theme_constant_override("shadow_offset_y", 1)
+	l.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.74))
+	l.add_theme_constant_override("outline_size", 2)
 	var fnt: Font = UiSpriteHelper.font_bold() if bold else UiSpriteHelper.font_regular()
 	if fnt != null:
 		l.add_theme_font_override("font", fnt)
@@ -143,7 +145,7 @@ func _make_round_hud_button(btn_name: String, diam: float, bg_col: Color, ring_s
 	root.size = Vector2(diam, diam)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	var bg := _make_sprite_rect("Button_Round", bg_col, false)
+	var bg := _make_sprite_rect("Button_Round", Color(bg_col.r, bg_col.g, bg_col.b, maxf(bg_col.a, 0.48)), false)
 	bg.name = "BG"
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.offset_left = 4.0; bg.offset_top = 4.0; bg.offset_right = -4.0; bg.offset_bottom = -4.0
@@ -222,8 +224,16 @@ func _build_top_left_health() -> void:
 	badge_host.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	host.add_child(badge_host)
 
+	var badge_bg := Panel.new()
+	badge_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	badge_bg.offset_left = -2.0; badge_bg.offset_top = -2.0; badge_bg.offset_right = 2.0; badge_bg.offset_bottom = 2.0
+	badge_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	badge_bg.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.06, 0.08, 0.08, 0.56), Color(1.0, 1.0, 1.0, 0.22), 1, 24))
+	badge_host.add_child(badge_bg)
+
 	var badge_ic := _make_sprite_rect("Icon_BattlePass_1", Color(0.95, 0.98, 0.94, 0.95), true)
 	badge_ic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	badge_ic.offset_left = 3.0; badge_ic.offset_top = 3.0; badge_ic.offset_right = -3.0; badge_ic.offset_bottom = -3.0
 	badge_host.add_child(badge_ic)
 	_rank_lbl = null
 	_attach_click(badge_host, func() -> void: InputHub.emit_action("toggle_quests"))
@@ -238,7 +248,7 @@ func _build_top_left_health() -> void:
 	var hp_pill := ColorRect.new()
 	hp_pill.position = Vector2(236.0, 3.0)
 	hp_pill.size = Vector2(46.0, 21.0)
-	hp_pill.color = Color(0.27, 0.68, 0.25, 0.44)
+	hp_pill.color = Color(0.16, 0.50, 0.17, 0.86)
 	hp_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	host.add_child(hp_pill)
 
@@ -296,8 +306,8 @@ func _build_quest_tracker() -> void:
 	gtex.fill_from = Vector2(0.0, 0.5)
 	gtex.fill_to = Vector2(1.0, 0.5)
 	var g := Gradient.new()
-	g.offsets = PackedFloat32Array([0.0, 0.62, 1.0])
-	g.colors = PackedColorArray([Color(0.07, 0.09, 0.08, 0.56), Color(0.07, 0.09, 0.08, 0.36), Color(0.07, 0.09, 0.08, 0.0)])
+	g.offsets = PackedFloat32Array([0.0, 0.82, 1.0])
+	g.colors = PackedColorArray([Color(0.06, 0.08, 0.08, 0.64), Color(0.06, 0.08, 0.08, 0.48), Color(0.06, 0.08, 0.08, 0.0)])
 	gtex.gradient = g
 	var grad := TextureRect.new()
 	grad.texture = gtex
@@ -357,21 +367,28 @@ func _build_enemy_health_bar() -> void:
 	_enemy_bar_obj.name = "EnemyHealthPanel"
 	_enemy_bar_obj.anchor_left = 0.5; _enemy_bar_obj.anchor_right = 0.5
 	_enemy_bar_obj.anchor_top = 0.0; _enemy_bar_obj.anchor_bottom = 0.0
-	_enemy_bar_obj.offset_left = -132.0; _enemy_bar_obj.offset_right = 132.0
-	_enemy_bar_obj.offset_top = 16.0; _enemy_bar_obj.offset_bottom = 54.0
+	_enemy_bar_obj.offset_left = -138.0; _enemy_bar_obj.offset_right = 138.0
+	_enemy_bar_obj.offset_top = 14.0; _enemy_bar_obj.offset_bottom = 54.0
 	_enemy_bar_obj.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_enemy_bar_obj.visible = false
 	add_child(_enemy_bar_obj)
 
+	var ebg := Panel.new()
+	ebg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ebg.offset_left = -8.0; ebg.offset_right = 8.0; ebg.offset_top = -3.0; ebg.offset_bottom = 2.0
+	ebg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ebg.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.06, 0.08, 0.08, 0.62), Color(0.84, 0.30, 0.22, 0.38), 1, 5))
+	_enemy_bar_obj.add_child(ebg)
+
 	_enemy_name = _make_font_label("Бродячий зомби", 15, Color(0.96, 0.96, 0.94), false)
-	_enemy_name.position = Vector2(0.0, 0.0)
-	_enemy_name.size = Vector2(204.0, 22.0)
+	_enemy_name.position = Vector2(4.0, 1.0)
+	_enemy_name.size = Vector2(216.0, 22.0)
 	_enemy_bar_obj.add_child(_enemy_name)
 
 	var epill := ColorRect.new()
-	epill.position = Vector2(218.0, 1.0)
+	epill.position = Vector2(226.0, 2.0)
 	epill.size = Vector2(46.0, 20.0)
-	epill.color = Color(0.72, 0.24, 0.18, 0.45)
+	epill.color = Color(0.72, 0.22, 0.16, 0.86)
 	epill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_enemy_bar_obj.add_child(epill)
 
@@ -480,7 +497,7 @@ void fragment() {
 	_inbox_btn.add_child(inbox_ic)
 	_attach_click(_inbox_btn, func() -> void: InputHub.emit_action("toggle_quests"))
 
-	# Settings Gear icon to top-right of minimap (crisp white gear, matching 05_home_base.png)
+	# Settings Gear icon to top-right of minimap (crisp dark circle backing so clearly visible on snow!)
 	var set_btn := Control.new()
 	set_btn.name = "ButtonSettings"
 	set_btn.anchor_left = 1.0; set_btn.anchor_right = 1.0
@@ -488,8 +505,15 @@ void fragment() {
 	set_btn.offset_left = -46.0; set_btn.offset_right = -12.0
 	set_btn.offset_top = 16.0; set_btn.offset_bottom = 50.0
 	add_child(set_btn)
-	var set_ic := _make_sprite_rect("Icon_settings", Color(1.0, 1.0, 1.0, 0.90), true)
+	var set_bg := Panel.new()
+	set_bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	set_bg.offset_left = -3.0; set_bg.offset_top = -3.0; set_bg.offset_right = 3.0; set_bg.offset_bottom = 3.0
+	set_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_bg.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.08, 0.10, 0.09, 0.50), Color(1.0, 1.0, 1.0, 0.24), 1, 20))
+	set_btn.add_child(set_bg)
+	var set_ic := _make_sprite_rect("Icon_settings", Color(1.0, 1.0, 1.0, 0.92), true)
 	set_ic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	set_ic.offset_left = 3.0; set_ic.offset_top = 3.0; set_ic.offset_right = -3.0; set_ic.offset_bottom = -3.0
 	set_btn.add_child(set_ic)
 	_attach_click(set_btn, func() -> void: InputHub.emit_action("toggle_settings"))
 
@@ -521,7 +545,14 @@ func _build_bottom_left_controls() -> void:
 	_joy_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_joy_base)
 
-	var jbg := _make_sprite_rect("Joystick_Background", Color(1.0, 1.0, 1.0, 0.78), true)
+	var jscrim := Panel.new()
+	jscrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	jscrim.offset_left = 4.0; jscrim.offset_top = 4.0; jscrim.offset_right = -4.0; jscrim.offset_bottom = -4.0
+	jscrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	jscrim.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.06, 0.09, 0.09, 0.46), Color(1.0, 1.0, 1.0, 0.26), 1, 68))
+	_joy_base.add_child(jscrim)
+
+	var jbg := _make_sprite_rect("Joystick_Background", Color(1.0, 1.0, 1.0, 0.86), true)
 	jbg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_joy_base.add_child(jbg)
 
@@ -554,7 +585,7 @@ func _build_bottom_left_controls() -> void:
 	auto_host.offset_top = -114.0; auto_host.offset_bottom = -40.0
 	add_child(auto_host)
 
-	var abg := _make_sprite_rect("Button_Round", Color(0.16, 0.18, 0.17, 0.34), false)
+	var abg := _make_sprite_rect("Button_Round", Color(0.10, 0.13, 0.13, 0.56), false)
 	abg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	abg.offset_left = 3.0; abg.offset_top = 3.0; abg.offset_right = -3.0; abg.offset_bottom = -3.0
 	auto_host.add_child(abg)
@@ -818,11 +849,16 @@ func _build_bottom_right_controls() -> void:
 func _add_sec_icon_btn(parent: Control, bname: String, sp_name: String, cb: Callable) -> void:
 	var c := Control.new()
 	c.name = bname
-	c.custom_minimum_size = Vector2(36.0, 36.0)
+	c.custom_minimum_size = Vector2(40.0, 40.0)
 	parent.add_child(c)
-	var ic := _make_sprite_rect(sp_name, Color(1.0, 1.0, 1.0, 0.80), true)
+	var sbg := Panel.new()
+	sbg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sbg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sbg.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.07, 0.09, 0.09, 0.48), Color(1.0, 1.0, 1.0, 0.22), 1, 20))
+	c.add_child(sbg)
+	var ic := _make_sprite_rect(sp_name, Color(1.0, 1.0, 1.0, 0.90), true)
 	ic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	ic.offset_left = 2.0; ic.offset_top = 2.0; ic.offset_right = -2.0; ic.offset_bottom = -2.0
+	ic.offset_left = 6.0; ic.offset_top = 6.0; ic.offset_right = -6.0; ic.offset_bottom = -6.0
 	c.add_child(ic)
 	_attach_click(c, cb)
 
@@ -899,7 +935,7 @@ func _connect_events() -> void:
 		if _use_glow != null:
 			_use_glow.self_modulate = Color(0.18, 0.92, 0.84, 0.96) if has_t else Color(1.0, 1.0, 1.0, 0.36)
 		if _use_bg != null:
-			_use_bg.self_modulate = Color(0.14, 0.22, 0.21, 0.56) if has_t else Color(0.16, 0.18, 0.17, 0.28)
+			_use_bg.self_modulate = Color(0.14, 0.22, 0.21, 0.62) if has_t else Color(0.10, 0.13, 0.13, 0.48)
 		if _use_btn != null:
 			var uic := _use_btn.get_node_or_null("Icon") as TextureRect
 			if uic != null:
@@ -1226,9 +1262,11 @@ class ApkMinimapView extends Control:
 	var _has_bike_wb: bool = false
 	var _bike_wb_pos: Vector3 = Vector3.ZERO
 	var _decor_positions: Array[Vector3] = []
+	var _nav_grid: NavGrid = null
 	var current_loc_id: String = "home_base"
 	var current_floor: int = 0
 	var show_exit_border: bool = true
+	var last_underground_wall_count: int = 0
 
 	func _ensure_atlas() -> void:
 		if _atlas_tex == null:
@@ -1246,6 +1284,7 @@ class ApkMinimapView extends Control:
 		_player_pos = p.global_position
 		_player_yaw = p.rotation.y
 		_cam_yaw = p.camera_yaw_deg
+		_nav_grid = p.nav_grid
 		_icons.clear()
 		_has_bike_wb = false
 		_decor_positions.clear()
@@ -1312,6 +1351,8 @@ class ApkMinimapView extends Control:
 				_icons.append({"pos": pos, "key": "builder_workbench", "sz": Vector2(18.0, 18.0), "prio": 3})
 			elif ic.interact_kind == "terminal":
 				_icons.append({"pos": pos, "key": "bunker_terminal", "sz": Vector2(18.0, 18.0), "prio": 3})
+			elif ic.interact_kind == "door" and not show_exit_border:
+				_icons.append({"pos": pos, "key": "bunker_door", "sz": Vector2(14.0, 14.0), "prio": 3})
 			elif ic.interact_kind == "elevator":
 				_icons.append({"pos": pos, "key": "vault_elevator", "sz": Vector2(18.0, 18.0), "prio": 4})
 
@@ -1351,8 +1392,49 @@ class ApkMinimapView extends Control:
 		var cos_y := cos(yaw_r)
 		var sin_y := sin(yaw_r)
 
-		# 1. Translucent olive-grey radar disc background (matching minimap_05_home_base.png)
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.27, 0.29, 0.24, 0.72), true)
+		# 1. Translucent olive-grey (outdoor) or dark bunker slate (underground) radar disc background
+		var disc_col := Color(0.27, 0.29, 0.24, 0.72) if show_exit_border else Color(0.08, 0.10, 0.11, 0.84)
+		draw_rect(Rect2(Vector2.ZERO, size), disc_col, true)
+
+		# 1b. Underground Bunker / Lab / Sewer real floor & wall blueprint rendered from NavGrid!
+		last_underground_wall_count = 0
+		if not show_exit_border and _nav_grid != null:
+			var step_cells := 2 # 1.0m sampling grid
+			var cell_m := NavGrid.CELL_SIZE * float(step_cells)
+			var tile_px_u := cell_m * scale_px
+			var p_cell := _nav_grid.world_to_cell(_player_pos)
+			var half_span := int(ceil(RADAR_RADIUS_M / cell_m)) + 1
+			var floor_col := Color(0.22, 0.29, 0.30, 0.62)
+			var wall_col := Color(0.64, 0.74, 0.73, 0.90)
+			for oz in range(-half_span, half_span + 1):
+				var cz := p_cell.y + oz * step_cells
+				if cz < 0 or cz >= _nav_grid.height:
+					continue
+				for ox in range(-half_span, half_span + 1):
+					var cx := p_cell.x + ox * step_cells
+					if cx < 0 or cx >= _nav_grid.width:
+						continue
+					var wp := _nav_grid.cell_to_world(Vector2i(cx, cz))
+					var mm := _world_to_mm(wp, ctr, scale_px, cos_y, sin_y)
+					if (mm - ctr).length() > rad + tile_px_u:
+						continue
+					var blk := _nav_grid.is_blocked_cell(cx, cz)
+					if not blk:
+						draw_set_transform(mm, yaw_r, Vector2.ONE)
+						draw_rect(Rect2(-tile_px_u * 0.5, -tile_px_u * 0.5, tile_px_u + 0.8, tile_px_u + 0.8), Color(0.24, 0.32, 0.33, 0.74), true)
+					else:
+						# Draw crisp high-contrast bunker walls bordering walkable interior space
+						var near_open := (
+							not _nav_grid.is_blocked_cell(cx + step_cells, cz)
+							or not _nav_grid.is_blocked_cell(cx - step_cells, cz)
+							or not _nav_grid.is_blocked_cell(cx, cz + step_cells)
+							or not _nav_grid.is_blocked_cell(cx, cz - step_cells)
+						)
+						if near_open:
+							last_underground_wall_count += 1
+							draw_set_transform(mm, yaw_r, Vector2.ONE)
+							draw_rect(Rect2(-tile_px_u * 0.5, -tile_px_u * 0.5, tile_px_u + 1.2, tile_px_u + 1.2), Color(0.84, 0.92, 0.90, 0.94), true)
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 		# 2. Crisp smooth outdoor green exit border (4 rotated half-planes, clipped cleanly by circular mask!)
 		if show_exit_border:

@@ -415,7 +415,7 @@ def _compile_underground_bunker(zf: zipfile.ZipFile, scene_id: str, bundle_name:
                 })
                 return
 
-        if elev_e is not None and low in ("door", "door_left", "door_right"):
+        if elev_e is not None and (low in ("door", "door_left", "door_right") or "mesh_door" in low):
             rr = get_render_ref(go_pid)
             if rr:
                 elev_e["door"] = {"mesh": rr[0], "mats": rr[1], "pos": pos, "quat": quat, "scale": sc}

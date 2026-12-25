@@ -300,7 +300,7 @@ func _run_all() -> void:
 	# Dodgeable Toxic Spitter directional cone & Blind One no-sneak-crit + feeding interrupt
 	var bo_ctrl := EnemyController.new()
 	bo_ctrl.setup("blind_one", "test_bo", 3, zm.player, zm.nav_grid, zm.vfx_pool, true)
-	_check(bo_ctrl.health.max_hp == 1500 and not bo_ctrl.is_unaware(), "Blind One Hard Mode max_hp == 1500 and immune to sneak ambush")
+	_check(bo_ctrl.health.max_hp == 1000 and is_equal_approx(bo_ctrl.get_effective_armor(), 300.0) and not bo_ctrl.is_unaware(), "Blind One Hard Mode exact Kefir max_hp == 1000, armor == 300 and immune to sneak ambush")
 	bo_ctrl.ai_state = EnemyController.AiState.FEEDING
 	_check(bo_ctrl.interrupt_boss_feeding() and bo_ctrl.ai_state == EnemyController.AiState.STUNNED, "Blind One feeding interrupted cleanly by alarm -> STUNNED")
 	bo_ctrl.queue_free()
@@ -659,6 +659,173 @@ func _run_all() -> void:
 	zm.vfx_pool.spawn_line_telegraph(Vector3.ZERO, Vector3.FORWARD, 9.0, 1.8, 0.2)
 	zm.vfx_pool.spawn_explosion(Vector3.ZERO, 2.5)
 	_check(zm.vfx_pool._active.size() >= 3, "Wave 4: VfxPool spawns cone telegraph, line telegraph & explosion VFX")
+
+	# 8. Polish Iteration 5 Regression Suite (3D Bunker Spikes, In-Container Alerts, 1-to-1 Craft UI, Upright Deer Rig, Underground Minimap)
+	# 8a. Bunker Alfa Floor 2 mounts real 3D APK spike/thorn trap prefabs (zero flat CylinderMesh discs)
+	zm.load_location("bunker_alfa", 2)
+	await get_tree().physics_frame
+	var btraps := zm.current_bunker.traps if zm.current_bunker != null else null
+	var f2_trap_cnt := btraps.get_trap_count() if btraps != null else 0
+	var has_3d_spikes := false
+	var has_flat_cyl := false
+	if btraps != null:
+		for tinfo in btraps.get_traps_info():
+			var trap_vis := tinfo.get("visual", null) as Node3D
+			if trap_vis == null:
+				continue
+			for ch in trap_vis.get_children():
+				if ch.name.begins_with("Spikes_") or ch.name == "InfectedThorn":
+					has_3d_spikes = true
+				if ch is MeshInstance3D and (ch as MeshInstance3D).mesh is CylinderMesh:
+					has_flat_cyl = true
+	_check(f2_trap_cnt >= 6 and has_3d_spikes and not has_flat_cyl, "Iter 5: Bunker Alfa F2 spawns %d real 3D APK spike/thorn traps (3d=%s, flat_cyl=%s)" % [f2_trap_cnt, str(has_3d_spikes), str(has_flat_cyl)])
+
+	# 8b. LootDialogView enforces container capacity & displays dedicated in-dialog full alerts
+	var loot_dlg := LootDialogView.new()
+	add_child(loot_dlg)
+	var test_chest := LootContainer.new()
+	test_chest.capacity = 5
+	test_chest.items = [{"item_id": "wood_log", "count": 5}, {"item_id": "stone", "count": 5}, {"item_id": "iron_ore", "count": 5}, {"item_id": "cloth", "count": 5}, {"item_id": "rope", "count": 5}]
+	add_child(test_chest)
+	var inv_cap_t := zm.player.inventory.get_capacity()
+	for ii in range(inv_cap_t):
+		zm.player.inventory.set_slot(ii, {"item_id": "hatchet", "count": 1, "durability": 100})
+	loot_dlg.open_for(zm.player, test_chest, "Тестовый ящик")
+	loot_dlg._take_from_loot(0)
+	var full_inv_notice := loot_dlg.last_notice_text
+	loot_dlg._deposit_from_inv(0)
+	var full_box_notice := loot_dlg.last_notice_text
+	_check(not full_inv_notice.is_empty() and "инвентарь" in full_inv_notice.to_lower() and not full_box_notice.is_empty() and "переполнен" in full_box_notice.to_lower() and test_chest.get_loot_items().size() == 5, "Iter 5: LootDialogView enforces capacity & shows contextual in-dialog alerts ('%s' / '%s')" % [full_inv_notice, full_box_notice])
+	loot_dlg.close_dialog()
+	loot_dlg.queue_free()
+	test_chest.queue_free()
+
+	# 8c. CraftDialogView populates native ParametersPanel stats & interactive SliderCount
+	var craft_dlg := CraftDialogView.new()
+	add_child(craft_dlg)
+	WorldState.player_level = 18
+	WorldState.blueprint_points = 5
+	zm.player.inventory.set_capacity(15)
+	zm.player.inventory.set_slot(0, {"item_id": "wood_log", "count": 20})
+	zm.player.inventory.set_slot(1, {"item_id": "stone", "count": 20})
+	craft_dlg.open_for(zm.player)
+	craft_dlg.set_craft_count_for_test(3)
+	var craft_stats_ok := craft_dlg.get_stat_count() >= 2 and craft_dlg._count_slider != null and craft_dlg._craft_count == 3 and craft_dlg._filter_bar != null and craft_dlg._filter_bar.get_child_count() >= 5
+	_check(craft_stats_ok, "Iter 5: CraftDialogView populates ParametersPanel (%d stats), interactive SliderCount & FilterPanel" % craft_dlg.get_stat_count())
+	craft_dlg.close_dialog()
+	craft_dlg.queue_free()
+
+	# 8d. rig/deer preserves CG ancestor bone & upright Pelvis rest pose matching idle clip
+	var deer_spec := AssetRegistry.get_rig_spec("deer")
+	var deer_bones: Array = deer_spec.get("bones", []) as Array
+	var deer_cg_ok := false
+	var deer_pelvis_ok := false
+	for b_v in deer_bones:
+		var bd := b_v as Dictionary
+		if str(bd.get("name", "")) == "CG":
+			var pa: Array = bd.get("pos", [0, 0, 0]) as Array
+			var qa: Array = bd.get("quat", [0, 0, 0, 1]) as Array
+			deer_cg_ok = float(pa[1]) > 0.85 and float(qa[0]) < -0.45 and float(qa[3]) > 0.45
+		elif str(bd.get("name", "")) == "Pelvis":
+			var qa2: Array = bd.get("quat", [0, 0, 0, 1]) as Array
+			deer_pelvis_ok = float(qa2[0]) < -0.45 and float(qa2[1]) < -0.45 and float(qa2[2]) < -0.45 and float(qa2[3]) > 0.45
+	_check(deer_cg_ok and deer_pelvis_ok, "Iter 5: rig/deer preserves upright CG ancestor & Pelvis quaternion matching idle/walk clips")
+
+	# 8e. Underground ApkMinimapView renders bunker walls from NavGrid
+	var hud_test := BattleHudView.new()
+	add_child(hud_test)
+	hud_test.bind_player(zm.player)
+	hud_test._minimap_view.show_exit_border = false
+	hud_test._minimap_view.current_loc_id = "bunker_alfa"
+	hud_test._minimap_view.current_floor = 2
+	hud_test._minimap_view.update_radar(zm.player)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var mm_walls := hud_test._minimap_view.last_underground_wall_count
+	_check(mm_walls > 0, "Iter 5: Underground ApkMinimapView renders live bunker walls from NavGrid (walls=%d)" % mm_walls)
+	hud_test.queue_free()
+
+	# 9. Bunker Alfa 1-to-1 Overhaul Suite (Kefir Spawns, Hard Mode Rules, Radial UI_LiftPanel & Animated Cargo Door)
+	var sp_f1 := BunkerZone.get_kefir_floor_spawns(1, false)
+	var sp_f2_n := BunkerZone.get_kefir_floor_spawns(2, false)
+	var sp_f2_h := BunkerZone.get_kefir_floor_spawns(2, true)
+	var sp_f3_n := BunkerZone.get_kefir_floor_spawns(3, false)
+	var sp_f3_h := BunkerZone.get_kefir_floor_spawns(3, true)
+	var sp_f4_h := BunkerZone.get_kefir_floor_spawns(4, true)
+	var f2_expl := 0
+	for sd_v in sp_f2_h:
+		if str(sd_v.get("type", "")) == "bunker_exploder":
+			f2_expl += 1
+	var f3_blind := 0
+	var f3_expl := 0
+	for sd_v in sp_f3_h:
+		var st := str(sd_v.get("type", ""))
+		if st == "blind_one":
+			f3_blind += 1
+		elif st == "bunker_exploder":
+			f3_expl += 1
+	var f4_frozen := 0
+	var f4_hturret := 0
+	for sd_v in sp_f4_h:
+		var st := str(sd_v.get("type", ""))
+		if st in ["numb_zombie", "frozen_bloater"]:
+			f4_frozen += 1
+		elif st == "bunker_heavy_turret":
+			f4_hturret += 1
+	_check(
+		sp_f1.size() == 6 and sp_f2_n.size() == 47 and f2_expl == 3 and sp_f3_n.size() == 57 and sp_f3_h.size() == 58 and f3_blind == 1 and f3_expl == 12 and sp_f4_h.size() == 39 and f4_frozen == 11 and f4_hturret == 3,
+		"Bunker Alfa: Kefir spawns F1=%d F2=%d(expl=%d) F3=%d/%d(blind=%d,expl=%d) F4=%d(frozen=%d,htur=%d)" % [sp_f1.size(), sp_f2_n.size(), f2_expl, sp_f3_n.size(), sp_f3_h.size(), f3_blind, f3_expl, sp_f4_h.size(), f4_frozen, f4_hturret]
+	)
+
+	var fg_hm := EnemyController.new()
+	fg_hm.setup("frenzied_giant", "test_fg_hm", 2, zm.player, zm.nav_grid, zm.vfx_pool, true)
+	add_child(fg_hm)
+	var fg_hp_ok := fg_hm.health.max_hp == 500 and is_equal_approx(fg_hm.get_effective_armor(), 10.0)
+	var spd_hi := fg_hm.get_effective_move_speed()
+	fg_hm.health.hp = 220
+	var spd_mid := fg_hm.get_effective_move_speed()
+	fg_hm.health.hp = 100
+	var spd_low := fg_hm.get_effective_move_speed()
+	fg_hm.queue_free()
+	var fb_hm := EnemyController.new()
+	fb_hm.setup("fast_biter", "test_fb_hm", 2, zm.player, zm.nav_grid, zm.vfx_pool, true)
+	add_child(fb_hm)
+	var fb_ok := fb_hm.health.max_hp == 80 and is_equal_approx(fb_hm.get_effective_armor(), 15.0)
+	fb_hm.queue_free()
+	var ab_hm := EnemyController.new()
+	ab_hm.setup("bunker_exploder", "test_ex_hm", 2, zm.player, zm.nav_grid, zm.vfx_pool, true)
+	add_child(ab_hm)
+	var ab_ok := ab_hm.health.max_hp == 300 and is_equal_approx(ab_hm.get_effective_armor(), 20.0)
+	ab_hm.queue_free()
+	_check(fg_hp_ok and fb_ok and ab_ok and spd_mid > spd_hi and spd_low > spd_mid and spd_low >= 4.0, "Bunker Alfa: Hard Mode exact Kefir armor (10/15/20), base HP & Frenzied Giant ramp (%.2f->%.2f->%.2f)" % [spd_hi, spd_mid, spd_low])
+
+	WorldState.bunker_hard_mode = false
+	WorldState.bunker_opened_doors = {"1:dg_lobby": true, "2:dg_0": true, "3:dg_1": true}
+	WorldState.bunker_killed_ids = {"1:f1_nm_z0": true, "2:f2_nm_z0": true}
+	WorldState.bunker_reset_unix = int(Time.get_unix_time_from_system()) + 12345
+	var prev_reset := WorldState.bunker_reset_unix
+	WorldState.activate_bunker_hard_mode()
+	var hm_reset_ok := WorldState.bunker_hard_mode and WorldState.bunker_opened_doors.has("1:dg_lobby") and not WorldState.bunker_opened_doors.has("2:dg_0") and WorldState.bunker_killed_ids.has("1:f1_nm_z0") and not WorldState.bunker_killed_ids.has("2:f2_nm_z0") and WorldState.bunker_reset_unix == prev_reset
+	WorldState.bunker_hard_mode = false
+	_check(hm_reset_ok, "Bunker Alfa: Hard Mode resets Floors 2-4 while preserving Lobby state & 48h timer")
+
+	var lift_test := LiftDialogView.new()
+	add_child(lift_test)
+	lift_test.open_for_floor(3)
+	var lift_ui_ok := lift_test.get_slot_count() == 6 and is_equal_approx(lift_test.get_current_slot_angle(), -15.0)
+	lift_test.close_dialog()
+	lift_test.queue_free()
+	zm.load_location("bunker_alfa", 2)
+	await get_tree().physics_frame
+	var elev_ok := false
+	if zm.current_bunker != null and zm.current_bunker.elevators != null:
+		var be := zm.current_bunker.elevators
+		var has_door := be.get_node_or_null("CargoElevatorDoor") is MeshInstance3D
+		be.set_cargo_door_open_immediate(true)
+		var open_ok := be.is_cargo_door_open()
+		be.set_cargo_door_open_immediate(false)
+		elev_ok = has_door and open_ok and not be.is_cargo_door_open()
+	_check(lift_ui_ok and elev_ok, "Bunker Alfa: Radial UI_LiftPanel (6 slots, -75..+75 deg) & animated APK CargoElevatorDoor verified")
 
 	zm.queue_free()
 	print("=== RESULT: %d PASSED, %d FAILED ===" % [_passed, _failed])

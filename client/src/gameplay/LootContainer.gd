@@ -10,6 +10,7 @@ var loot_table: String = "pine_crate"
 var search_time: float = 1.15
 var searched: bool = false
 var required_burglar_level: int = 0
+var capacity: int = 25
 var items: Array[Dictionary] = []
 var persist_floor: int = -1
 var persist_zone: String = ""
@@ -121,6 +122,10 @@ func setup_player_corpse(loc_id: String, p_floor: int, corpse_items: Array) -> v
 		if actor is PlayerController:
 			(actor as PlayerController).start_search(self, 0.35)
 	)
+
+
+func get_capacity() -> int:
+	return maxi(5, capacity)
 
 
 func get_loot_items() -> Array[Dictionary]:

@@ -349,20 +349,19 @@ def _build_rig(
             if max_err > 0.01:
                 jset = set(joint_indices)
                 jworld = {bi: np.linalg.inv(ibms[ji]) for ji, bi in enumerate(joint_indices)}
-                for bi, b in enumerate(bones_out):
-                    if bi not in jset:
-                        b["pos"] = [0.0, 0.0, 0.0]
-                        b["quat"] = [0.0, 0.0, 0.0, 1.0]
-                        b["scale"] = [1.0, 1.0, 1.0]
+                # Preserve non-joint ancestor transforms (e.g. Deer/Wolf/Fox CG bone) so Generic
+                # clips authored in Unity parent space keep their exact coordinate frame.
+                def resolved_world(bi: int) -> np.ndarray:
+                    if bi < 0:
+                        return np.eye(4, dtype=np.float64)
+                    if bi in jworld:
+                        return jworld[bi]
+                    b = bones_out[bi]
+                    return resolved_world(b["parent"]) @ _trs_to_mat4(b["pos"], b["quat"], b["scale"])
+
                 for bi in joint_indices:
                     p = bones_out[bi]["parent"]
-                    p_joint = None
-                    while p >= 0:
-                        if p in jset:
-                            p_joint = p
-                            break
-                        p = bones_out[p]["parent"]
-                    lm = jworld[bi] if p_joint is None else (np.linalg.inv(jworld[p_joint]) @ jworld[bi])
+                    lm = np.linalg.inv(resolved_world(p)) @ jworld[bi]
                     t, q, s = _mat4_to_trs(lm)
                     bones_out[bi]["pos"] = t
                     bones_out[bi]["quat"] = q
@@ -623,20 +622,19 @@ def _build_prefab_rig(
             if max_err > 0.01:
                 jset = set(joint_indices)
                 jworld = {bi: np.linalg.inv(ibms[ji]) for ji, bi in enumerate(joint_indices)}
-                for bi, b in enumerate(bones_out):
-                    if bi not in jset:
-                        b["pos"] = [0.0, 0.0, 0.0]
-                        b["quat"] = [0.0, 0.0, 0.0, 1.0]
-                        b["scale"] = [1.0, 1.0, 1.0]
+                # Preserve non-joint ancestor transforms (e.g. Deer/Wolf/Fox CG bone) so Generic
+                # clips authored in Unity parent space keep their exact coordinate frame.
+                def resolved_world(bi: int) -> np.ndarray:
+                    if bi < 0:
+                        return np.eye(4, dtype=np.float64)
+                    if bi in jworld:
+                        return jworld[bi]
+                    b = bones_out[bi]
+                    return resolved_world(b["parent"]) @ _trs_to_mat4(b["pos"], b["quat"], b["scale"])
+
                 for bi in joint_indices:
                     p = bones_out[bi]["parent"]
-                    p_joint = None
-                    while p >= 0:
-                        if p in jset:
-                            p_joint = p
-                            break
-                        p = bones_out[p]["parent"]
-                    lm = jworld[bi] if p_joint is None else (np.linalg.inv(jworld[p_joint]) @ jworld[bi])
+                    lm = np.linalg.inv(resolved_world(p)) @ jworld[bi]
                     t, q, s = _mat4_to_trs(lm)
                     bones_out[bi]["pos"] = t
                     bones_out[bi]["quat"] = q

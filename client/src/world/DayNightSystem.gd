@@ -121,8 +121,8 @@ func apply_fixed_preset(fixed_name: String) -> bool:
 	var sun_int := clampf(float(f.get("sun_intensity", 0.45)), 0.25, 1.35)
 	var sun_rot := Vector3(-absf(float(rot_a[0])), float(rot_a[1]), float(rot_a[2]))
 	var shadow_rot := sun_rot
-	if shadow_rot.x < -62.0:
-		shadow_rot = Vector3(-52.0, 128.0, 0.0)
+	if shadow_rot.x < -72.0:
+		shadow_rot = Vector3(-48.0, 62.0, 0.0)
 	var sun_basis := Basis.from_euler(Vector3(deg_to_rad(shadow_rot.x), deg_to_rad(shadow_rot.y), deg_to_rad(shadow_rot.z)))
 	var sun_dir := sun_basis.z.normalized()
 	if sun_dir.y < 0.15:
@@ -133,20 +133,20 @@ func apply_fixed_preset(fixed_name: String) -> bool:
 		_sun.light_color = Color(float(sc_a[0]), float(sc_a[1]), float(sc_a[2]))
 		_sun.light_energy = 1.0
 		_sun.shadow_enabled = true
-		_sun.shadow_opacity = clampf(float(f.get("shadow_strength", 0.65)), 0.55, 0.78)
+		_sun.shadow_opacity = clampf(float(f.get("shadow_strength", 0.72)) + 0.24, 0.78, 0.88)
 	if is_instance_valid(_world_env) and _world_env.environment != null:
 		var env := _world_env.environment
 		env.background_color = Color(minf(0.05, maxf(0.02, float(bg_a[0]))), minf(0.06, maxf(0.02, float(bg_a[1]))), minf(0.07, maxf(0.03, float(bg_a[2]))))
-		env.ambient_light_color = Color(minf(0.24, float(sky_a[0])), minf(0.26, float(sky_a[1])), minf(0.28, float(sky_a[2])))
+		env.ambient_light_color = Color(minf(0.20, float(sky_a[0])), minf(0.22, float(sky_a[1])), minf(0.24, float(sky_a[2])))
 		env.ambient_light_energy = 1.0
 
-	var ug_mult := clampf(sun_int * 0.44, 0.34, 0.48)
+	var ug_mult := clampf(sun_int * 0.56 + 0.38, 0.58, 0.78)
 	RenderingServer.global_shader_parameter_set("ldoe_sun_dir", sun_dir)
-	RenderingServer.global_shader_parameter_set("ldoe_sun_color", Vector3(float(sc_a[0]), float(sc_a[1]), float(sc_a[2])))
+	RenderingServer.global_shader_parameter_set("ldoe_sun_color", Vector3(maxf(0.68, float(sc_a[0])), maxf(0.68, float(sc_a[1])), maxf(0.72, float(sc_a[2]))))
 	RenderingServer.global_shader_parameter_set("ldoe_sun_mult", ug_mult)
-	RenderingServer.global_shader_parameter_set("ldoe_ambient_sky", Vector3(clampf(float(sky_a[0]) * 0.72, 0.18, 0.28), clampf(float(sky_a[1]) * 0.72, 0.19, 0.30), clampf(float(sky_a[2]) * 0.72, 0.21, 0.32)))
+	RenderingServer.global_shader_parameter_set("ldoe_ambient_sky", Vector3(clampf(float(sky_a[0]) * 0.44, 0.11, 0.16), clampf(float(sky_a[1]) * 0.44, 0.12, 0.17), clampf(float(sky_a[2]) * 0.44, 0.13, 0.19)))
 	RenderingServer.global_shader_parameter_set("ldoe_ambient_equator", Vector3(float(eq_a[0]) * 0.82, float(eq_a[1]) * 0.82, float(eq_a[2]) * 0.82))
-	RenderingServer.global_shader_parameter_set("ldoe_ambient_ground", Vector3(float(gnd_a[0]) * 0.78, float(gnd_a[1]) * 0.78, float(gnd_a[2]) * 0.78))
+	RenderingServer.global_shader_parameter_set("ldoe_ambient_ground", Vector3(float(gnd_a[0]) * 0.76, float(gnd_a[1]) * 0.76, float(gnd_a[2]) * 0.76))
 	RenderingServer.global_shader_parameter_set("ldoe_fog_color", Vector3(float(fog_a[0]), float(fog_a[1]), float(fog_a[2])))
 	RenderingServer.global_shader_parameter_set("ldoe_fog_power", 0.0)
 	return true

@@ -347,9 +347,10 @@ func _move_with_input(stick: Vector2, delta: float) -> void:
 		AudioHub.play_sfx(step_sfx, -12.0 if is_sneaking else -9.5, randf_range(0.92, 1.08))
 
 
-func set_torch_enabled(enabled: bool) -> void:
+func set_torch_enabled(enabled: bool, underground_subtle: bool = false) -> void:
 	if _torch_light != null:
 		_torch_light.visible = enabled
+		_torch_light.light_energy = 0.28 if underground_subtle else 1.15
 
 
 func perform_attack() -> void:
@@ -1000,6 +1001,22 @@ func _tick_auto_mode(delta: float) -> void:
 		move_and_slide()
 		global_position.y = 0.0
 		rotation.y = lerp_angle(rotation.y, atan2(dir.x, dir.z), minf(1.0, ROT_SPEED * delta))
+
+
+func play_scripted_anim(anim_name: String) -> void:
+	if anim_player == null:
+		return
+	var target := anim_name
+	if not anim_player.has_animation(target):
+		if target == "walk" and anim_player.has_animation("run"):
+			target = "run"
+		elif anim_player.has_animation("idle"):
+			target = "idle"
+		else:
+			return
+	_cur_anim = target
+	anim_player.speed_scale = 1.0
+	anim_player.play(target, 0.10)
 
 
 func receive_enemy_hit(raw_dmg: int, ignore_armor: bool = false, attacker: Node = null) -> int:

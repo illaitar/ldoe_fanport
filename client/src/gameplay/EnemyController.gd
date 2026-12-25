@@ -54,6 +54,9 @@ var _hard_mode: bool = false
 var _boss_hit_counter: int = 0
 var _boss_feeds_used: int = 0
 var _boss_feed_accum: float = 0.0
+var _exploder_detonating: bool = false
+var _exploder_timer: float = 0.0
+var _exploder_triggered: bool = false
 
 
 func setup(p_enemy_id: String, p_uid: String, p_floor: int, p_player: PlayerController, p_nav: NavGrid, p_vfx: VfxPool, hard_mode: bool = false) -> void:
@@ -69,10 +72,9 @@ func setup(p_enemy_id: String, p_uid: String, p_floor: int, p_player: PlayerCont
 		def = {"name": "Зомби", "hp": 40, "damage": 6, "speed": 2.4, "aggro_range": 8.0, "attack_range": 1.45, "attack_speed": 1.0, "xp": 20, "rig": "roaming_zombie", "loot_table": "zombie_common"}
 	display_name = str(def.get("name", enemy_id))
 
-	var hp_mult := 1.50 if hard_mode else 1.0
 	var base_hp := float(def.get("max_hp", def.get("hp", 40)))
 	health = HealthComp.new()
-	health.max_hp = int(round(base_hp * hp_mult))
+	health.max_hp = int(round(base_hp))
 	health.hp = health.max_hp
 	add_child(health)
 	health.died.connect(_on_died)
@@ -97,12 +99,26 @@ func setup(p_enemy_id: String, p_uid: String, p_floor: int, p_player: PlayerCont
 	else:
 		rig = RigBuilder.build_rig(str(def.get("rig", "roaming_zombie")), true)
 		if not rig.is_empty():
-			add_child(rig["root"] as Node3D)
+			var rroot := rig["root"] as Node3D
+			add_child(rroot)
 			anim_player = rig["anim_player"] as AnimationPlayer
+			var sm := float(def.get("scale_mult", 1.0))
 			if enemy_id == "frenzied_giant":
-				(rig["root"] as Node3D).scale = Vector3(1.24, 1.24, 1.24)
+				sm = 1.24
 			elif enemy_id == "blind_one":
-				(rig["root"] as Node3D).scale = Vector3(1.18, 1.18, 1.18)
+				sm = 1.18
+			if absf(sm - 1.0) > 0.01:
+				rroot.scale = Vector3(sm, sm, sm)
+			var tex_ov := str(def.get("tex_override", ""))
+			if not tex_ov.is_empty():
+				var ov_mat := MaterialFactory.make_character_material(tex_ov, Color.WHITE)
+				var parts_d: Dictionary = rig.get("parts", {}) as Dictionary
+				for pk in parts_d.keys():
+					if parts_d[pk] is MeshInstance3D:
+						var pmi := parts_d[pk] as MeshInstance3D
+						if pmi.mesh != null:
+							for si in range(pmi.mesh.get_surface_count()):
+								pmi.set_surface_override_material(si, ov_mat)
 
 	add_to_group("enemies")
 
@@ -133,6 +149,20 @@ func interrupt_boss_feeding() -> bool:
 	return false
 
 
+func get_effective_armor() -> float:
+	var armor := float(def.get("armor", 0.0))
+	if enemy_id == "blind_one":
+		return 0.0 if ai_state == AiState.STUNNED else 300.0
+	if _hard_mode and floor_idx >= 2 and floor_idx <= 4:
+		if enemy_id in ["floater_bloater", "toxic_abomination", "bunker_exploder", "frozen_bloater"]:
+			return maxf(armor, 20.0)
+		elif enemy_id == "frenzied_giant":
+			return maxf(armor, 10.0)
+		elif not bool(def.get("is_turret", false)) and enemy_id != "bunker_parasite":
+			return maxf(armor, 15.0)
+	return armor
+
+
 func receive_damage(
 	raw_dmg: int,
 	is_crit: bool,
@@ -144,11 +174,7 @@ func receive_damage(
 	if not is_alive_enemy():
 		return 0
 	_aggroed = true
-	var armor := float(def.get("armor", 0.0))
-	if enemy_id == "blind_one":
-		armor = 0.0 if ai_state == AiState.STUNNED else 95.0
-	elif _hard_mode:
-		armor = maxf(armor, 16.0)
+	var armor := get_effective_armor()
 	var dealt := health.apply_damage(raw_dmg, armor, is_crit, attacker, false, armor_pen, damage_modifier, crit_multiplier, false)
 	if ai_state == AiState.IDLE:
 		ai_state = AiState.CHASE
@@ -227,14 +253,26 @@ func _physics_process(delta: float) -> void:
 	to_p.y = 0.0
 	var dist := to_p.length()
 
-	if bool(get_meta("explosive_death", false)) and is_instance_valid(player_ref):
+	if bool(def.get("exploder", false)) and _hard_mode and not _exploder_detonating and not _exploder_triggered and health.hp <= 50:
+		_exploder_detonating = true
+		_exploder_timer = 1.8
+		velocity = Vector3.ZERO
+		ai_state = AiState.WINDUP
+		_state_timer = 1.85
 		if vfx_pool != null:
-			vfx_pool.spawn_aoe_ring(global_position, 2.8, 0.45, Color(0.95, 0.35, 0.12, 0.55))
-		var dd := Vector2(player_ref.global_position.x - global_position.x, player_ref.global_position.z - global_position.z).length()
-		if dd <= 2.8:
-			var blos := CombatSystem.has_line_of_sight(get_world_3d().direct_space_state, global_position, player_ref.global_position)
-			if bool(blos["clear"]):
-				player_ref.receive_enemy_hit(45, false, self)
+			vfx_pool.spawn_aoe_ring(global_position, 3.6, 1.8, Color(0.96, 0.16, 0.10, 0.62))
+		AudioHub.play_sfx("sounds_zombie_blind_tank_aggression", -4.0)
+		EventBus.toast_requested.emit("Взрывник детонирует! Добейте или отойдите!")
+		return
+	if _exploder_detonating:
+		velocity = Vector3.ZERO
+		_exploder_timer -= delta
+		_play_anim("idle")
+		if _exploder_timer <= 0.0:
+			_exploder_detonating = false
+			_exploder_triggered = true
+			_detonate_exploder()
+		return
 	if bool(def.get("is_turret", false)):
 		_tick_turret(delta, to_p, dist)
 		return
@@ -320,7 +358,13 @@ func _physics_process(delta: float) -> void:
 					if is_instance_valid(player_ref) and dist <= atk_r2:
 						var hit_los := CombatSystem.has_line_of_sight(get_world_3d().direct_space_state, global_position, player_ref.global_position)
 						if bool(hit_los["clear"]):
-							player_ref.receive_enemy_hit(int(def.get("damage", 6)), false, self)
+							var hit_dmg := float(def.get("damage", 6))
+							if bool(def.get("enrage_frozen", false)):
+								if health.hp < 80:
+									hit_dmg *= 1.40
+								elif health.hp < 150:
+									hit_dmg *= 1.20
+							player_ref.receive_enemy_hit(int(round(hit_dmg)), false, self)
 							if enemy_id == "blind_one":
 								_boss_hit_counter += 1
 			if _state_timer <= 0.0:
@@ -393,6 +437,11 @@ func _tick_chase(delta: float, to_p: Vector3, dist: float) -> void:
 			if _attack_cd <= 0.0:
 				var cd_val := float(def.get("attack_cooldown", 0.0))
 				_attack_cd = cd_val if cd_val > 0.05 else (1.0 / maxf(0.4, float(def.get("attack_speed", 1.0))))
+				if bool(def.get("enrage_frozen", false)):
+					if health.hp < 80:
+						_attack_cd *= 0.68
+					elif health.hp < 150:
+						_attack_cd *= 0.82
 				var def_wind := 0.58 if enemy_id in ["frenzied_giant", "savage_giant", "ravager", "blind_one"] else (0.44 if float(def.get("attack_speed", 1.0)) < 1.0 else 0.30)
 				_attack_windup_t = clampf(float(def.get("attack_damage_time", def_wind)), 0.16, 0.72)
 				_attack_hit_pending = true
@@ -419,11 +468,7 @@ func _tick_chase(delta: float, to_p: Vector3, dist: float) -> void:
 	dir.y = 0.0
 	if dir.length_squared() > 0.002:
 		dir = dir.normalized()
-		var base_spd := float(def.get("move_speed", def.get("speed", 2.5)))
-		var spd := base_spd * (1.15 if _hard_mode else 1.0)
-		# Authentic Hard Mode Frenzied Giant low-HP sprint ramp (<35% HP -> sprints!)
-		if _hard_mode and enemy_id == "frenzied_giant" and float(health.hp) <= float(health.max_hp) * 0.35:
-			spd = maxf(spd * 1.85, 3.85)
+		var spd := get_effective_move_speed()
 		velocity = dir * spd
 		move_and_slide()
 		global_position.y = _get_surface_y(global_position)
@@ -431,6 +476,41 @@ func _tick_chase(delta: float, to_p: Vector3, dist: float) -> void:
 		_play_anim("run" if spd >= 3.2 else "walk")
 	else:
 		_play_anim("idle")
+
+
+func get_effective_move_speed() -> float:
+	var base_spd := float(def.get("move_speed", def.get("speed", 2.5)))
+	if _hard_mode and enemy_id == "frenzied_giant":
+		if health != null and health.hp < 150:
+			return 4.35
+		elif health != null and health.hp < 300:
+			return 2.65
+		return base_spd
+	return base_spd
+
+
+func _detonate_exploder() -> void:
+	AudioHub.play_3d("sounds_other_barrel_explosion", global_position, 0.8)
+	if vfx_pool != null:
+		vfx_pool.spawn_explosion(global_position, 3.6)
+	if is_instance_valid(player_ref):
+		var dd := Vector2(player_ref.global_position.x - global_position.x, player_ref.global_position.z - global_position.z).length()
+		if dd <= 3.6:
+			var blos := CombatSystem.has_line_of_sight(get_world_3d().direct_space_state, global_position, player_ref.global_position)
+			if bool(blos["clear"]):
+				player_ref.receive_enemy_hit(120, false, self)
+	var parent_n := get_parent()
+	if parent_n != null:
+		var offsets: Array[Vector3] = [Vector3(0.85, 0.0, 0.25), Vector3(-0.80, 0.0, 0.35), Vector3(0.0, 0.0, -0.85)]
+		for pi in range(offsets.size()):
+			var par := EnemyController.new()
+			par.setup("bunker_parasite", "%s_par_%d" % [enemy_uid, pi], floor_idx, player_ref, nav_grid, vfx_pool, _hard_mode)
+			par.position = position + offsets[pi]
+			par._aggroed = true
+			par.ai_state = AiState.CHASE
+			parent_n.add_child(par)
+	if health != null and health.is_alive():
+		health.apply_damage(9999, 0.0, false, self, true)
 
 
 func _finish_special() -> void:
@@ -661,17 +741,7 @@ func _on_died(_killer: Node) -> void:
 			var tw := create_tween()
 			tw.tween_property(self, "rotation_degrees:x", -84.0, 0.35)
 
-	# Direct corpse looting (NO fake chests!) + authentic Hard Mode specialist drops
-	_corpse_loot = ConfigDB.roll_loot(str(def.get("loot_table", "zombie_common")))
-	if _hard_mode and floor_idx >= 2 and floor_idx <= 4:
-		if enemy_id == "blind_one":
-			_corpse_loot.append({"item_id": "coupon_red", "count": 10, "durability": 0})
-			_corpse_loot.append({"item_id": "bunker_notebook", "count": 3, "durability": 0})
-			_corpse_loot.append({"item_id": "floppy_disk", "count": 1, "durability": 0})
-		elif randf() < 0.75:
-			var roll := randf()
-			var drop_id := "bunker_chevron" if roll < 0.45 else ("dog_tag" if roll < 0.80 else "bunker_notebook")
-			_corpse_loot.append({"item_id": drop_id, "count": 1, "durability": 0})
+	_corpse_loot = _build_bunker_or_default_loot()
 	if not _corpse_loot.is_empty():
 		_corpse_interact = InteractableComp.new()
 		_corpse_interact.interact_id = "corpse_" + enemy_uid
@@ -686,6 +756,76 @@ func _on_died(_killer: Node) -> void:
 			if actor is PlayerController:
 				(actor as PlayerController).start_search(self, 0.45)
 		)
+
+
+func _build_bunker_or_default_loot() -> Array[Dictionary]:
+	if WorldState.current_location_id == "bunker_alfa" and floor_idx >= 1 and floor_idx <= 4 and not bool(def.get("is_turret", false)):
+		var out: Array[Dictionary] = []
+		if _hard_mode and floor_idx >= 2:
+			if enemy_id == "blind_one":
+				out.append({"item_id": "coupon_red", "count": 10, "durability": 0})
+				out.append({"item_id": "dog_tag", "count": 3, "durability": 0})
+				out.append({"item_id": "bunker_chevron", "count": 3, "durability": 0})
+				out.append({"item_id": "bunker_notebook", "count": 3, "durability": 0})
+				out.append({"item_id": "floppy_disk", "count": 1, "durability": 0})
+				return out
+			if enemy_id == "bunker_parasite":
+				return out
+			var r := randf()
+			if enemy_id == "frenzied_giant":
+				if r < 0.30:
+					out.append({"item_id": "dog_tag", "count": 1, "durability": 0})
+				elif r < 0.65:
+					out.append({"item_id": "bunker_chevron", "count": 1, "durability": 0})
+				elif r < 0.90:
+					out.append({"item_id": "bunker_notebook", "count": 1, "durability": 0})
+				if randf() < 0.15:
+					out.append({"item_id": "coupon_red", "count": 1, "durability": 0})
+			elif enemy_id in ["floater_bloater", "toxic_abomination", "bunker_exploder", "frozen_bloater"]:
+				if r < 0.50:
+					out.append({"item_id": "dog_tag", "count": 1, "durability": 0})
+				elif r < 0.60:
+					out.append({"item_id": "bunker_chevron", "count": 1, "durability": 0})
+				elif r < 0.65:
+					out.append({"item_id": "bunker_notebook", "count": 1, "durability": 0})
+				if randf() < 0.02:
+					out.append({"item_id": "coupon_red", "count": 1, "durability": 0})
+			else:
+				if r < 0.50:
+					out.append({"item_id": "dog_tag", "count": 1, "durability": 0})
+				elif r < 0.55:
+					out.append({"item_id": "bunker_chevron", "count": 1, "durability": 0})
+				elif r < 0.60 and enemy_id in ["toxic_spitter", "numb_zombie"]:
+					out.append({"item_id": "bunker_notebook", "count": 1, "durability": 0})
+			return out
+		# Normal mode exact Kefir Bunker Alfa coupon drop weights
+		var rn := randf()
+		if enemy_id == "frenzied_giant":
+			if rn < 0.55:
+				out.append({"item_id": "coupon_red", "count": 1, "durability": 0})
+			elif rn < 0.90:
+				out.append({"item_id": "coupon_yellow", "count": 1, "durability": 0})
+		elif enemy_id in ["toxic_abomination", "frozen_bloater"]:
+			if rn < 0.22:
+				out.append({"item_id": "coupon_red", "count": 1, "durability": 0})
+			elif rn < 0.62:
+				out.append({"item_id": "coupon_yellow", "count": 1, "durability": 0})
+			elif rn < 0.82:
+				out.append({"item_id": "coupon_green", "count": 1, "durability": 0})
+		elif enemy_id in ["floater_bloater", "toxic_spitter", "numb_zombie"]:
+			if rn < 0.04:
+				out.append({"item_id": "coupon_red", "count": 1, "durability": 0})
+			elif rn < 0.20:
+				out.append({"item_id": "coupon_yellow", "count": 1, "durability": 0})
+			elif rn < 0.68:
+				out.append({"item_id": "coupon_green", "count": 1, "durability": 0})
+		else:
+			if rn < 0.02:
+				out.append({"item_id": "coupon_yellow", "count": 1, "durability": 0})
+			elif rn < 0.25:
+				out.append({"item_id": "coupon_green", "count": 1, "durability": 0})
+		return out
+	return ConfigDB.roll_loot(str(def.get("loot_table", "zombie_common")))
 
 
 func get_loot_items() -> Array[Dictionary]:

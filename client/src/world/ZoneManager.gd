@@ -82,7 +82,7 @@ func _setup_lighting() -> void:
 func load_location(loc_id: String, sub_floor: int = 0) -> void:
 	var prev_loc := WorldState.current_location_id
 	var prev_floor := WorldState.bunker_floor
-	var from_underground := (loc_id == "bunker_alfa" and sub_floor == 0 and prev_loc == "bunker_alfa" and prev_floor >= 1)
+	var from_bunker_floor := prev_floor if (loc_id == "bunker_alfa" and prev_loc == "bunker_alfa" and prev_floor != sub_floor) else -1
 	_clear_active()
 	if iso_cam != null:
 		iso_cam.clear_cinematic_focus()
@@ -126,7 +126,7 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 	if loc_id == "bunker_alfa":
 		current_bunker = BunkerZone.new()
 		add_child(current_bunker)
-		spawn = current_bunker.build_floor(sub_floor, player, vfx_pool, nav_grid, from_underground)
+		spawn = current_bunker.build_floor(sub_floor, player, vfx_pool, nav_grid, from_bunker_floor)
 		active_zone = current_bunker
 		current_bunker.request_floor_change.connect(func(tf: int) -> void: load_location("bunker_alfa", tf))
 		current_bunker.request_open_lift.connect(func(ff: int) -> void: modal_requested.emit("lift", {"from_floor": ff}))
@@ -219,13 +219,15 @@ func load_location(loc_id: String, sub_floor: int = 0) -> void:
 			var cycle_nm := "Winter" if "winter" in loc_id else ("Swamp" if ("swamp" in loc_id or "ash" in loc_id) else ("Autumn" if "oak" in loc_id else "Common"))
 			day_night.set_cycle_preset(cycle_nm)
 	if is_instance_valid(player):
-		player.set_torch_enabled(is_underground or (day_night != null and day_night.is_night()))
+		player.set_torch_enabled(is_underground or (day_night != null and day_night.is_night()), is_underground)
 	var yaw := 135.0 if is_underground else (225.0 if ((loc_id == "bunker_alfa" or loc_id == "bunker_bravo") and sub_floor == 0) else 45.0)
 	iso_cam.set_camera_params(IsoCamera.DEFAULT_FOV, IsoCamera.DEFAULT_PITCH_DEG, yaw, IsoCamera.DEFAULT_DISTANCE)
 	player.camera_yaw_deg = yaw
 	player.global_position = Vector3(spawn.x, 0.0, spawn.z)
 	player.velocity = Vector3.ZERO
 	iso_cam.snap_to_target()
+	if loc_id == "bunker_alfa" and current_bunker != null and from_bunker_floor >= 0:
+		current_bunker.play_arrival_sequence(player, from_bunker_floor)
 
 	# Spawn live 3D True Friend Companion Dog on all expedition/combat zones when equipped!
 	if loc_id != "home_base" and WorldState.dog_kennel != null and WorldState.dog_kennel.has_equipped_true_friend() and is_instance_valid(active_zone):

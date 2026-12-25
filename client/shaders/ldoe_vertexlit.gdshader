@@ -30,6 +30,7 @@ uniform float emit_value = 0.0;
 
 varying vec3 v_sun_lit;
 varying vec3 v_world_normal;
+varying float v_world_y;
 varying float v_fog_f;
 varying vec2 v_tuv;
 varying vec2 v_emit_uv;
@@ -44,6 +45,7 @@ void vertex() {
 	vec3 wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vec3 wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	v_world_normal = wn;
+	v_world_y = wp.y;
 
 	// Trilight hemisphere + sun contribution (matching LDoEBuffer)
 	float ndl = max(dot(wn, normalize(ldoe_sun_dir)), 0.0);
@@ -96,10 +98,14 @@ void light() {
 		float wn_ndl = clamp(dot(normalize(v_world_normal), normalize(ldoe_sun_dir)), 0.0, 1.0);
 		float acne_t = min(wn_ndl * 5.0, 1.0);
 		float acne_fade = acne_t * acne_t * (3.0 - 2.0 * acne_t);
-		float sh = mix(0.28, 1.0, ATTENUATION * acne_fade + (1.0 - acne_fade) * 0.35);
+		float sh = mix(0.20, 1.0, ATTENUATION * acne_fade + (1.0 - acne_fade) * 0.35);
 		vec3 lit_srgb = v_sun_lit * sh + ldoe_ambient_sky;
 		vec3 em_mask = has_emit_tex ? texture(emit_tex, v_emit_uv).rgb : vec3(1.0);
 		vec3 col_srgb = ALBEDO * lit_srgb + em_mask * emission_color * emit_value;
+		// Darken subterranean cutaway rock cap quads at wall top height (y=2.46m in Bunker Bravo / Genesis Lab)
+		if (ldoe_ambient_sky.r < 0.19 && ldoe_fog_power < 0.01 && v_world_y > 2.40 && v_world_normal.y > 0.92) {
+			col_srgb *= 0.16;
+		}
 		col_srgb = mix(ldoe_fog_color, col_srgb, v_fog_f);
 		SPECULAR_LIGHT += srgb_to_linear(clamp(col_srgb, 0.0, 1.5));
 	} else {

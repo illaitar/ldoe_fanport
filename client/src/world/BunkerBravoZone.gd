@@ -1446,7 +1446,7 @@ func _setup_elevators() -> void:
 		var tp: Array = el.get("target_pos", el.get("pos", [0.0, 0.0, 0.0])) as Array
 		var pos := Vector3(float(tp[0]), 0.0, float(tp[2]))
 		if floor_idx == 2 and str(_spec.get("scene_id", "")) == "bravo_floor4":
-			pos = spawn_pos
+			pos = Vector3(-18.8, 0.0, -12.0)
 
 		var ic := InteractableComp.new()
 		ic.interact_id = "bravo_elev_%d_%s" % [floor_idx, kind]

@@ -35,7 +35,12 @@ static var _part_mat_cache: Dictionary = {}  # key -> Material
 
 
 static func build_rig(rig_id: String, cast_shadows: bool = true, ui_mode: bool = false, enable_xray: bool = true) -> Dictionary:
-	var spec := AssetRegistry.get_rig_spec(rig_id)
+	# Riot Zombie's Zombie_Cut mesh bakes a flat horizontal shield; build base body from identical police_zombie mesh + attach single RiotShield3D!
+	var spec_rig_id := "police_zombie" if rig_id == "riot_zombie" else rig_id
+	var spec := AssetRegistry.get_rig_spec(spec_rig_id)
+	if spec.is_empty() and spec_rig_id != rig_id:
+		spec = AssetRegistry.get_rig_spec(rig_id)
+		spec_rig_id = rig_id
 	if spec.is_empty():
 		return {}
 
@@ -100,7 +105,8 @@ static func build_rig(rig_id: String, cast_shadows: bool = true, ui_mode: bool =
 		if not mat_key.is_empty():
 			mat = MaterialFactory.get_material(mat_key)
 		if mat == null:
-			mat = _get_part_material(str(pt.get("tex_key", "")), pt.get("tint", null), rig_id, pname, ui_mode, enable_xray)
+			var pt_tint: Variant = [1.24, 1.28, 1.34, 1.0] if rig_id == "riot_zombie" else pt.get("tint", null)
+			mat = _get_part_material(str(pt.get("tex_key", "")), pt_tint, rig_id, pname, ui_mode, enable_xray)
 		if mat != null:
 			for s_i in range(mesh.get_surface_count()):
 				mi.set_surface_override_material(s_i, mat)
@@ -168,40 +174,43 @@ static func build_rig(rig_id: String, cast_shadows: bool = true, ui_mode: bool =
 		if part_nodes.has("BackpackMilitary"):
 			part_nodes["Backpack3D"] = part_nodes["BackpackMilitary"]
 
-	# Riot Zombie authentic hand-held police riot shield (shield_2: 0.50m x 0.87m centered!) on left forearm
-	if rig_id == "riot_zombie":
-		var sh_bone := "L_arm_2_jnt" if skel.find_bone("L_arm_2_jnt") >= 0 else ("L_arm_3_jnt" if skel.find_bone("L_arm_3_jnt") >= 0 else "")
-		if not sh_bone.is_empty():
-			var sh_mesh := AssetRegistry.get_mesh("shield_2")
-			if sh_mesh == null:
-				sh_mesh = AssetRegistry.get_mesh("Shield")
-			if sh_mesh != null:
-				var sba := BoneAttachment3D.new()
-				sba.name = "ShieldAttach"
-				sba.bone_name = sh_bone
-				skel.add_child(sba)
-				var smi := MeshInstance3D.new()
-				smi.name = "RiotShield3D"
-				smi.mesh = sh_mesh
-				smi.position = Vector3(0.08, 0.05, 0.08)
-				smi.rotation_degrees = Vector3(0.0, 90.0, 0.0)
-				smi.scale = Vector3(1.15, 1.15, 1.15)
-				smi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if cast_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-				var smat := MaterialFactory.get_material("Shield_Diffuse_Item")
-				if smat == null:
-					smat = MaterialFactory.make_prop_material("Shield_Diffuse", "", Color.WHITE, false)
-				if smat != null:
-					for si in range(sh_mesh.get_surface_count()):
-						smi.set_surface_override_material(si, smat)
-				sba.add_child(smi)
-				part_nodes["RiotShield3D"] = smi
+	# Riot Zombie authentic hand-held vertical police riot shield (shield_2: 0.50m x 0.87m, convex POLICE front faces -Z)
+	# Mounted via M_spine_3_jnt rest_inv so it stays 100% upright vertical in front of the outstretched left arm!
+	if rig_id == "riot_zombie" and skel.find_bone("M_spine_3_jnt") >= 0:
+		var sh_mesh := AssetRegistry.get_mesh("shield_2")
+		if sh_mesh == null:
+			sh_mesh = AssetRegistry.get_mesh("Shield")
+		if sh_mesh != null:
+			var r_spine_idx := skel.find_bone("M_spine_3_jnt")
+			var r_spine_inv := skel.get_bone_global_rest(r_spine_idx).affine_inverse()
+			var sba := BoneAttachment3D.new()
+			sba.name = "ShieldAttach"
+			sba.bone_name = "M_spine_3_jnt"
+			skel.add_child(sba)
+			var smi := MeshInstance3D.new()
+			smi.name = "RiotShield3D"
+			smi.mesh = sh_mesh
+			var upright_front := Transform3D(
+				Basis.from_euler(Vector3(deg_to_rad(-10.0), 0.0, 0.0)).scaled(Vector3(1.10, 1.10, 1.10)),
+				Vector3(0.18, 0.96, 0.20)
+			)
+			smi.transform = r_spine_inv * upright_front
+			smi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED if cast_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			var smat := MaterialFactory.make_prop_material("Shield_Diffuse", "", Color(1.38, 1.42, 1.48), false)
+			if smat == null:
+				smat = MaterialFactory.get_material("Shield_Diffuse_Item")
+			if smat != null:
+				for si in range(sh_mesh.get_surface_count()):
+					smi.set_surface_override_material(si, smat)
+			sba.add_child(smi)
+			part_nodes["RiotShield3D"] = smi
 
 	# 120Hz smooth AnimationPlayer (PROCESS_IDLE prevents 60Hz stepped animation jitter!)
 	var anim_player := AnimationPlayer.new()
 	anim_player.name = "AnimPlayer"
 	anim_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
 	root.add_child(anim_player)
-	var lib := _get_or_decode_library(rig_id, spec)
+	var lib := _get_or_decode_library(spec_rig_id, spec)
 	anim_player.add_animation_library("", lib)
 	if anim_player.has_animation("idle"):
 		anim_player.play("idle")

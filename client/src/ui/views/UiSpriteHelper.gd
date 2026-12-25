@@ -38,6 +38,38 @@ static func apply_sprite(tr: TextureRect, sprite_name: String) -> bool:
 	return false
 
 
+static func make_nine_patch(sprite_name: String, tint: Color = Color.WHITE) -> Control:
+	var sd := AssetRegistry.get_sprite(sprite_name)
+	if not sd.is_empty():
+		var atlas := sd["atlas"] as Texture2D
+		var mat := sd.get("material", null) as Material
+		var border: Vector4 = sd.get("border", Vector4.ZERO) as Vector4
+		if bool(sd.get("has_border", false)) and (border.x > 0.0 or border.y > 0.0 or border.z > 0.0 or border.w > 0.0):
+			var np := NinePatchRect.new()
+			np.texture = atlas
+			np.patch_margin_left = int(round(border.x))
+			np.patch_margin_bottom = int(round(border.y))
+			np.patch_margin_right = int(round(border.z))
+			np.patch_margin_top = int(round(border.w))
+			np.self_modulate = tint
+			if mat != null:
+				np.material = mat
+			np.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			return np
+		var tr := TextureRect.new()
+		tr.texture = atlas
+		tr.material = mat
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_SCALE
+		tr.self_modulate = tint
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		return tr
+	var cr := ColorRect.new()
+	cr.color = Color(0.18, 0.22, 0.21, 0.85) * tint
+	cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return cr
+
+
 static func apply_item_icon(tr: TextureRect, item_id: String) -> bool:
 	if item_id.is_empty():
 		tr.texture = null

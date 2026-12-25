@@ -408,7 +408,7 @@ static func build_from_spec(spec: Dictionary) -> Material:
 			if has_et and (ec_vec.x + ec_vec.y + ec_vec.z) <= 0.02:
 				ec_vec = Vector3(1.0, 1.0, 1.0)
 			sm.set_shader_parameter("emission_color", ec_vec)
-			sm.set_shader_parameter("emit_value", clampf(em_val, 0.0, 1.35))
+			sm.set_shader_parameter("emit_value", clampf(em_val, 0.0, 0.48 if use_uv2 else 0.95))
 	return sm
 
 

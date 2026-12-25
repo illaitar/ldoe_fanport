@@ -48,21 +48,35 @@ func open_keypad() -> void:
 	InputHub.set_gameplay_blocked(true)
 
 
+var _hm_activating: bool = false
+var _hm_progress_bar: Control = null
+var _hm_progress_level: Control = null
+var _hm_status_panel: Control = null
+var _hm_status_lbl: Label = null
+var _hm_confirm_btn: Button = null
+var _hm_header_lbl: Label = null
+var _hm_desc_lbl: Label = null
+
+
 func open_hardmode() -> void:
 	visible = true
+	_hm_activating = false
 	if _apk_root != null:
 		_apk_root.visible = false
 	if _hardmode_root != null:
 		_hardmode_root.visible = true
-		var cbtn := _find_node(_hardmode_root, "ButtonConfirm")
-		var sp := _find_node(_hardmode_root, "StatusPanel")
-		if cbtn != null:
-			cbtn.visible = not WorldState.bunker_hard_mode
-		if sp != null:
-			sp.visible = WorldState.bunker_hard_mode
-			var sl := _find_label(sp)
-			if sl != null:
-				sl.text = "ПРОТОКОЛ БЕЗОПАСНОСТИ АКТИВЕН"
+		if _hm_header_lbl != null:
+			_hm_header_lbl.text = AssetRegistry.tr_i2("ui_hard_mode_dialog_caption", "Внимание!").to_upper()
+		if _hm_desc_lbl != null:
+			_hm_desc_lbl.text = AssetRegistry.tr_i2("ui_hard_mode_dialog_description", "Активация протокола защиты приведёт к мобилизации дополнительного персонала бункера.\n\nЭто действие уже невозможно будет отменить.")
+		if _hm_progress_bar != null:
+			_hm_progress_bar.visible = false
+		if _hm_confirm_btn != null:
+			_hm_confirm_btn.visible = not WorldState.bunker_hard_mode
+		if _hm_status_panel != null:
+			_hm_status_panel.visible = WorldState.bunker_hard_mode
+			if _hm_status_lbl != null:
+				_hm_status_lbl.text = AssetRegistry.tr_i2("ui_hard_mode_dialog_activate_label", "Протокол активирован").to_upper()
 	InputHub.set_gameplay_blocked(true)
 
 
@@ -199,29 +213,166 @@ func _build_keypad() -> void:
 
 
 func _build_hardmode() -> void:
-	_hardmode_root = UnityUiBuilder.build_prefab(HARDMODE_PREFAB)
-	if _hardmode_root == null:
-		return
-	UnityUiBuilder.activate_dialog(_hardmode_root)
+	_hardmode_root = Control.new()
+	_hardmode_root.name = "HardModeTerminalRoot"
+	_hardmode_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_hardmode_root.visible = false
 	add_child(_hardmode_root)
-	var cb := UnityUiBuilder.get_button(_find_node(_hardmode_root, "ButtonClose"))
-	if cb != null:
-		cb.pressed.connect(close_dialog)
-	var eb := _find_node(_hardmode_root, "ButtonExit")
-	if eb != null:
-		eb.visible = false
-	var act_ctrl := _find_node(_hardmode_root, "ButtonConfirm")
-	if act_ctrl != null:
-		act_ctrl.visible = true
-		var act := UnityUiBuilder.get_button(act_ctrl)
-		if act != null:
-			act.pressed.connect(func() -> void:
-				WorldState.activate_bunker_hard_mode()
-				EventBus.toast_requested.emit("Протокол безопасности активирован! Арена Слепого открыта на 3-м этаже.")
-				close_dialog()
-				hardmode_activated.emit()
-			)
+
+	_hardmode_root.add_child(LootDialogView.make_ldoe_dialog_backdrop())
+
+	var card := PanelContainer.new()
+	card.name = "SecurityProtocolCard"
+	card.anchor_left = 0.464; card.anchor_right = 0.464
+	card.anchor_top = 0.50; card.anchor_bottom = 0.50
+	card.offset_left = -335.0; card.offset_right = 335.0
+	card.offset_top = -205.0; card.offset_bottom = 205.0
+	card.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.08, 0.10, 0.10, 0.96), Color(0.74, 0.22, 0.18, 0.88), 2, 6))
+	_hardmode_root.add_child(card)
+
+	var margin := MarginContainer.new()
+	margin.add_theme_constant_override("margin_left", 36)
+	margin.add_theme_constant_override("margin_right", 36)
+	margin.add_theme_constant_override("margin_top", 28)
+	margin.add_theme_constant_override("margin_bottom", 28)
+	card.add_child(margin)
+
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 18)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	margin.add_child(v)
+
+	var hdr_bar := PanelContainer.new()
+	hdr_bar.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.32, 0.08, 0.07, 0.88), Color(0.92, 0.28, 0.22, 0.90), 1, 4))
+	v.add_child(hdr_bar)
+	var hpad := MarginContainer.new()
+	hpad.add_theme_constant_override("margin_left", 16); hpad.add_theme_constant_override("margin_right", 16)
+	hpad.add_theme_constant_override("margin_top", 10); hpad.add_theme_constant_override("margin_bottom", 10)
+	hdr_bar.add_child(hpad)
+	var hrow := HBoxContainer.new()
+	hrow.alignment = BoxContainer.ALIGNMENT_CENTER
+	hrow.add_theme_constant_override("separation", 12)
+	hpad.add_child(hrow)
+	var warn_ic := TextureRect.new()
+	warn_ic.custom_minimum_size = Vector2(28, 28)
+	warn_ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if not UiSpriteHelper.apply_sprite(warn_ic, "Icon_Attention"):
+		UiSpriteHelper.apply_sprite(warn_ic, "Icon_Alarm")
+	warn_ic.modulate = Color(1.0, 0.42, 0.34)
+	hrow.add_child(warn_ic)
+	_hm_header_lbl = Label.new()
+	_hm_header_lbl.text = "ВНИМАНИЕ!"
+	_hm_header_lbl.add_theme_font_size_override("font_size", 26)
+	_hm_header_lbl.add_theme_color_override("font_color", Color(1.0, 0.88, 0.84))
+	if UiSpriteHelper.font_bold() != null:
+		_hm_header_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	hrow.add_child(_hm_header_lbl)
+
+	var sub_lbl := Label.new()
+	sub_lbl.text = "ПРОТОКОЛ БЕЗОПАСНОСТИ БУНКЕРА «АЛЬФА»"
+	sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub_lbl.add_theme_font_size_override("font_size", 13)
+	sub_lbl.add_theme_color_override("font_color", Color(0.86, 0.56, 0.48))
+	if UiSpriteHelper.font_bold() != null:
+		sub_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	v.add_child(sub_lbl)
+
+	_hm_desc_lbl = Label.new()
+	_hm_desc_lbl.text = AssetRegistry.tr_i2("ui_hard_mode_dialog_description", "Активация протокола защиты приведёт к мобилизации дополнительного персонала бункера.\n\nЭто действие уже невозможно будет отменить.")
+	_hm_desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hm_desc_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hm_desc_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_hm_desc_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hm_desc_lbl.add_theme_font_size_override("font_size", 18)
+	_hm_desc_lbl.add_theme_color_override("font_color", Color(0.90, 0.92, 0.90))
+	if UiSpriteHelper.font_regular() != null:
+		_hm_desc_lbl.add_theme_font_override("font", UiSpriteHelper.font_regular())
+	v.add_child(_hm_desc_lbl)
+
+	_hm_progress_bar = Panel.new()
+	_hm_progress_bar.name = "ProgressBar"
+	_hm_progress_bar.custom_minimum_size = Vector2(0.0, 26.0)
+	_hm_progress_bar.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.06, 0.07, 0.08, 0.95), Color(0.75, 0.24, 0.20, 0.85), 2, 4))
+	_hm_progress_bar.visible = false
+	v.add_child(_hm_progress_bar)
+	_hm_progress_level = ColorRect.new()
+	_hm_progress_level.name = "Level"
+	_hm_progress_level.color = Color(0.92, 0.22, 0.16, 0.95)
+	_hm_progress_level.anchor_left = 0.0; _hm_progress_level.anchor_right = 0.0
+	_hm_progress_level.anchor_top = 0.0; _hm_progress_level.anchor_bottom = 1.0
+	_hm_progress_level.offset_left = 3.0; _hm_progress_level.offset_right = -3.0
+	_hm_progress_level.offset_top = 3.0; _hm_progress_level.offset_bottom = -3.0
+	_hm_progress_bar.add_child(_hm_progress_level)
+
+	_hm_confirm_btn = Button.new()
+	_hm_confirm_btn.name = "ButtonConfirm"
+	_hm_confirm_btn.text = AssetRegistry.tr_i2("ui_hard_mode_dialog_activate_button", "Запуск").to_upper()
+	_hm_confirm_btn.custom_minimum_size = Vector2(360.0, 56.0)
+	_hm_confirm_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_hm_confirm_btn.focus_mode = Control.FOCUS_NONE
+	_hm_confirm_btn.add_theme_font_size_override("font_size", 22)
+	_hm_confirm_btn.add_theme_color_override("font_color", Color(1.0, 0.97, 0.95))
+	_hm_confirm_btn.add_theme_stylebox_override("normal", UiSpriteHelper.make_panel_style(Color(0.78, 0.17, 0.14, 0.96), Color(1.0, 0.42, 0.34, 0.95), 2, 5))
+	_hm_confirm_btn.add_theme_stylebox_override("hover", UiSpriteHelper.make_panel_style(Color(0.90, 0.22, 0.18, 0.98), Color(1.0, 0.56, 0.46, 1.0), 2, 5))
+	_hm_confirm_btn.add_theme_stylebox_override("pressed", UiSpriteHelper.make_panel_style(Color(0.62, 0.12, 0.10, 0.98), Color(0.95, 0.34, 0.28, 0.95), 2, 5))
+	if UiSpriteHelper.font_bold() != null:
+		_hm_confirm_btn.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	_hm_confirm_btn.pressed.connect(_start_hardmode_activation)
+	v.add_child(_hm_confirm_btn)
+
+	_hm_status_panel = PanelContainer.new()
+	_hm_status_panel.name = "StatusPanel"
+	_hm_status_panel.custom_minimum_size = Vector2(380.0, 48.0)
+	_hm_status_panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_hm_status_panel.add_theme_stylebox_override("panel", UiSpriteHelper.make_panel_style(Color(0.36, 0.08, 0.07, 0.92), Color(0.96, 0.32, 0.24, 0.95), 2, 4))
+	_hm_status_panel.visible = false
+	v.add_child(_hm_status_panel)
+	_hm_status_lbl = Label.new()
+	_hm_status_lbl.text = AssetRegistry.tr_i2("ui_hard_mode_dialog_activate_label", "Протокол активирован").to_upper()
+	_hm_status_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hm_status_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_hm_status_lbl.add_theme_font_size_override("font_size", 18)
+	_hm_status_lbl.add_theme_color_override("font_color", Color(1.0, 0.88, 0.84))
+	if UiSpriteHelper.font_bold() != null:
+		_hm_status_lbl.add_theme_font_override("font", UiSpriteHelper.font_bold())
+	_hm_status_panel.add_child(_hm_status_lbl)
+
+	_hardmode_root.add_child(LootDialogView.make_close_strip(close_dialog))
+
+
+func _start_hardmode_activation() -> void:
+	if _hm_activating or WorldState.bunker_hard_mode:
+		return
+	_hm_activating = true
+	AudioHub.play_sfx("audio_sounds_terminal_click", -5.0)
+	if _hm_confirm_btn != null:
+		_hm_confirm_btn.visible = false
+	if _hm_progress_bar != null:
+		_hm_progress_bar.visible = true
+	if _hm_progress_level != null:
+		_hm_progress_level.anchor_right = 0.0
+		var tw := create_tween()
+		tw.tween_property(_hm_progress_level, "anchor_right", 1.0, 0.95).set_trans(Tween.TRANS_SINE)
+		tw.tween_callback(_finish_hardmode_activation)
+	else:
+		_finish_hardmode_activation()
+
+
+func _finish_hardmode_activation() -> void:
+	_hm_activating = false
+	WorldState.activate_bunker_hard_mode()
+	AudioHub.play_sfx("sounds_bunker_hard_mode_alarm", -2.0)
+	if _hm_progress_bar != null:
+		_hm_progress_bar.visible = false
+	if _hm_status_panel != null:
+		_hm_status_panel.visible = true
+		if _hm_status_lbl != null:
+			_hm_status_lbl.text = AssetRegistry.tr_i2("ui_hard_mode_dialog_activate_label", "Протокол активирован").to_upper()
+	EventBus.toast_requested.emit("Протокол безопасности активирован! Этажи 2–4 сброшены в сложный режим.")
+	hardmode_activated.emit()
+	var tw := create_tween()
+	tw.tween_interval(0.55)
+	tw.tween_callback(close_dialog)
 
 
 func _on_key_press(ch: String) -> void:

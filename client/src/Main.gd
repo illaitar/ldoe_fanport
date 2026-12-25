@@ -110,7 +110,7 @@ func _ready() -> void:
 	_toast_box = VBoxContainer.new()
 	_toast_box.name = "GlobalToastStack"
 	_toast_box.anchor_left = 0.5; _toast_box.anchor_right = 0.5
-	_toast_box.offset_left = -305; _toast_box.offset_right = 305
+	_toast_box.offset_left = -370; _toast_box.offset_right = 370
 	_toast_box.offset_top = 88; _toast_box.offset_bottom = 220
 	_toast_box.add_theme_constant_override("separation", 4)
 	_toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -183,6 +183,10 @@ func _connect_signals() -> void:
 		else:
 			util_views.flash_loading("ПЕРЕХОД НА ЭТАЖ %d..." % tf)
 			zone_mgr.load_location("bunker_alfa", tf)
+	)
+	lift_view.cancelled.connect(func() -> void:
+		if zone_mgr.current_bunker != null and zone_mgr.current_bunker.elevators != null:
+			zone_mgr.current_bunker.elevators.exit_cargo_elevator_cancel(zone_mgr.player)
 	)
 	term_view.code_accepted.connect(func() -> void:
 		if zone_mgr.current_bunker != null and zone_mgr.current_bunker.elevators != null:
@@ -313,7 +317,7 @@ func _on_eventbus_modal(mname: String) -> void:
 			zone_mgr.current_bunker.elevators.play_elevator_ride(zone_mgr.player, false, func() -> void:
 				util_views.flash_loading("ПОДЪЁМ НА ПОВЕРХНОСТЬ...")
 				zone_mgr.load_location("bunker_alfa", 0)
-			)
+			, true)
 		else:
 			util_views.flash_loading("ПОДЪЁМ НА ПОВЕРХНОСТЬ...")
 			zone_mgr.load_location("bunker_alfa", 0)

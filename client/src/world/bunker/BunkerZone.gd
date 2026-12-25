@@ -106,7 +106,32 @@ var _last_fog_pos: Vector3 = Vector3(1e9, 0.0, 1e9)
 var _exiting_to_map: bool = false
 
 
-func build_floor(p_floor: int, player: PlayerController, vfx: VfxPool, p_nav: NavGrid, from_underground: bool = false) -> Vector3:
+static var _kefir_spawns_cache: Dictionary = {}
+
+
+static func get_kefir_floor_spawns(p_floor: int, hard_mode: bool) -> Array[Dictionary]:
+	if _kefir_spawns_cache.is_empty():
+		var f := FileAccess.open("res://data/bunker_alfa_spawns.json", FileAccess.READ)
+		if f != null:
+			var parsed: Variant = JSON.parse_string(f.get_as_text())
+			if parsed is Dictionary:
+				_kefir_spawns_cache = parsed as Dictionary
+	var raw_list: Array = _kefir_spawns_cache.get(str(p_floor), []) as Array
+	var out: Array[Dictionary] = []
+	for item_v in raw_list:
+		if not (item_v is Dictionary):
+			continue
+		var sd := item_v as Dictionary
+		var mode := str(sd.get("mode", "both"))
+		if mode == "hard" and not hard_mode:
+			continue
+		if mode == "normal" and hard_mode:
+			continue
+		out.append(sd)
+	return out
+
+
+func build_floor(p_floor: int, player: PlayerController, vfx: VfxPool, p_nav: NavGrid, from_floor: int = -1) -> Vector3:
 	floor_idx = clampi(p_floor, 0, 4)
 	_player = player
 	_exiting_to_map = false
@@ -114,8 +139,17 @@ func build_floor(p_floor: int, player: PlayerController, vfx: VfxPool, p_nav: Na
 	name = "BunkerFloor_%d" % floor_idx
 
 	if floor_idx == 0:
-		return _build_surface(player, vfx, from_underground)
-	return _build_underground(player, vfx)
+		return _build_surface(player, vfx, from_floor >= 1)
+	return _build_underground(player, vfx, from_floor)
+
+
+func play_arrival_sequence(player: PlayerController, from_floor: int) -> void:
+	if elevators == null or not is_instance_valid(player) or from_floor < 0 or from_floor == floor_idx:
+		return
+	if floor_idx == 0 and from_floor >= 1:
+		elevators.play_surface_arrival_doors(player)
+	elif floor_idx >= 1:
+		elevators.play_underground_arrival(player, from_floor)
 
 
 func _build_surface(player: PlayerController, vfx: VfxPool, from_underground: bool = false) -> Vector3:
@@ -207,17 +241,14 @@ func _build_surface(player: PlayerController, vfx: VfxPool, from_underground: bo
 		en.position = z_spots[zi]
 		add_child(en)
 
-	# Coming UP from Lobby spawns right outside the Surface Elevator inside the bunker hall;
-	# arriving from Global Map spawns outside the KPP entrance gates (z=-14.0)!
 	if from_underground and elevators != null:
 		spawn_pos = elevators.get_surface_exit_spawn()
-		elevators.play_surface_arrival_doors()
 	else:
 		spawn_pos = Vector3(0.0, 0.0, -14.0)
 	return spawn_pos
 
 
-func _build_underground(player: PlayerController, vfx: VfxPool) -> Vector3:
+func _build_underground(player: PlayerController, vfx: VfxPool, from_floor: int = -1) -> Vector3:
 	var sid := str(FLOOR_SCENES[floor_idx])
 	var assembled := SceneAssembler.assemble_scene(sid, self, false)
 	var spec: Dictionary = assembled.get("spec", {}) as Dictionary
@@ -249,8 +280,12 @@ func _build_underground(player: PlayerController, vfx: VfxPool) -> Vector3:
 
 	elevators = BunkerElevators.new()
 	add_child(elevators)
-	spawn_pos = elevators.setup_underground(floor_idx, spec)
-	elevators.lift_requested.connect(func(f: int) -> void: request_open_lift.emit(f))
+	spawn_pos = elevators.setup_underground(floor_idx, spec, from_floor)
+	elevators.lift_requested.connect(func(f: int) -> void:
+		elevators.enter_cargo_elevator_for_panel(_player, func() -> void:
+			request_open_lift.emit(f)
+		)
+	)
 	if floor_idx == 1:
 		fog.reveal_all()
 	else:
@@ -444,11 +479,12 @@ func _build_underground(player: PlayerController, vfx: VfxPool) -> Vector3:
 			)
 
 	_spawn_bunker_chests(spec)
-	if floor_idx >= 2:
+	if floor_idx >= 1:
 		_spawn_bunker_enemies(spec, player, vfx)
-		for n in get_tree().get_nodes_in_group("enemies"):
-			if n is EnemyController:
-				(n as EnemyController).visible = fog.is_point_revealed((n as EnemyController).position, spawn_pos)
+		if floor_idx >= 2:
+			for n in get_tree().get_nodes_in_group("enemies"):
+				if n is EnemyController:
+					(n as EnemyController).visible = fog.is_point_revealed((n as EnemyController).position, spawn_pos)
 	return spawn_pos
 
 
@@ -513,7 +549,28 @@ func _spawn_bunker_chests(spec: Dictionary) -> void:
 		idx += 1
 
 
-func _spawn_bunker_enemies(spec: Dictionary, player: PlayerController, vfx: VfxPool) -> void:
+func _spawn_bunker_enemies(_spec: Dictionary, player: PlayerController, vfx: VfxPool) -> void:
+	var hm := WorldState.bunker_hard_mode and floor_idx >= 2
+	var kefir_spawns := get_kefir_floor_spawns(floor_idx, hm)
+	if not kefir_spawns.is_empty():
+		for ti in range(kefir_spawns.size()):
+			var sd := kefir_spawns[ti]
+			var uid := "f%d_%s_z%d" % [floor_idx, "hm" if hm else "nm", ti]
+			if WorldState.is_enemy_killed(floor_idx, uid):
+				continue
+			var pa: Array = sd.get("pos", [0.0, 0.0, 0.0]) as Array
+			var raw_pos := Vector3(float(pa[0]), 0.0, float(pa[2]))
+			if floor_idx == 1 and raw_pos.distance_to(spawn_pos) < 3.0:
+				continue
+			var pos := _snap_to_open_cell(raw_pos)
+			var etype := str(sd.get("type", "fast_biter"))
+			var en := EnemyController.new()
+			en.setup(etype, uid, floor_idx, player, nav_grid, vfx, hm)
+			en.position = pos
+			if sd.has("yaw"):
+				en.rotation_degrees.y = float(sd["yaw"])
+			add_child(en)
+		return
 	var spawns: Array = CANON_BUNKER_SPAWNS.get(floor_idx, []) as Array
 	for ti in range(spawns.size()):
 		var sd := spawns[ti] as Dictionary
@@ -525,27 +582,11 @@ func _spawn_bunker_enemies(spec: Dictionary, player: PlayerController, vfx: VfxP
 		var pos := _snap_to_open_cell(sd["pos"] as Vector3)
 		var etype := str(sd["type"])
 		var en := EnemyController.new()
-		en.setup(etype, uid, floor_idx, player, nav_grid, vfx, WorldState.bunker_hard_mode)
+		en.setup(etype, uid, floor_idx, player, nav_grid, vfx, hm)
 		en.position = pos
 		if sd.has("yaw"):
 			en.rotation_degrees.y = float(sd["yaw"])
 		add_child(en)
-	# Also include any scene-baked triggers if present in future packs
-	var triggers: Array = spec.get("zombie_triggers", []) as Array
-	var pool: Array[String] = ["fast_biter", "toxic_spitter", "floater_bloater", "toxic_abomination", "frenzied_giant"]
-	for ti2 in range(triggers.size()):
-		var td := triggers[ti2] as Dictionary
-		var pa: Array = td.get("pos", [0, 0, 0])
-		var pos2 := Vector3(float(pa[0]), 0.0, float(pa[2]))
-		if pos2.distance_to(spawn_pos) < 5.0:
-			continue
-		var uid2 := "f%d_tz%d" % [floor_idx, ti2]
-		if WorldState.is_enemy_killed(floor_idx, uid2):
-			continue
-		var en2 := EnemyController.new()
-		en2.setup(pool[ti2 % pool.size()], uid2, floor_idx, player, nav_grid, vfx, WorldState.bunker_hard_mode)
-		en2.position = pos2
-		add_child(en2)
 
 
 func _physics_process(_delta: float) -> void:

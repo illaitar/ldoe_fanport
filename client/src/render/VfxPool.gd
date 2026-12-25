@@ -193,24 +193,24 @@ func spawn_shotgun_blast(muzzle_pos: Vector3, dir: Vector3, range_m: float, hit_
 			"start": start_p, "end": end_p,
 		})
 
-	# Heavier billowing white-grey powder smoke
-	for si in range(4):
+	# Crisp compact shotgun powder smoke wisps (zero giant blurry cotton blob)
+	for si in range(3):
 		var sm := MeshInstance3D.new()
 		var sq := QuadMesh.new()
-		var base_sz := 0.52 + float(si) * 0.16
+		var base_sz := 0.22 + float(si) * 0.09
 		sq.size = Vector2(base_sz, base_sz)
 		sm.mesh = sq
 		var smat := ShaderMaterial.new()
 		smat.shader = _smoke_shader
 		smat.set_shader_parameter("procedural_puff", true)
-		smat.set_shader_parameter("tint_color", Color(0.92, 0.90, 0.86, 0.72))
+		smat.set_shader_parameter("tint_color", Color(0.84, 0.82, 0.78, 0.44))
 		smat.set_shader_parameter("fade", 1.0)
 		sm.material_override = smat
-		sm.position = muzzle_pos + fwd * (0.28 + float(si) * 0.22) + Vector3(0.0, 0.05 * float(si), 0.0)
+		sm.position = muzzle_pos + fwd * (0.20 + float(si) * 0.16) + Vector3(0.0, 0.04 * float(si), 0.0)
 		add_child(sm)
 		_active.append({
-			"node": sm, "mat": smat, "t": 0.0, "dur": 0.52 + float(si) * 0.12, "kind": "smoke",
-			"vel": Vector3(randf_range(-0.4, 0.4), 0.72 + float(si) * 0.2, randf_range(-0.4, 0.4)) + fwd * (0.9 - float(si) * 0.2),
+			"node": sm, "mat": smat, "t": 0.0, "dur": 0.34 + float(si) * 0.08, "kind": "smoke",
+			"vel": Vector3(randf_range(-0.3, 0.3), 0.55 + float(si) * 0.16, randf_range(-0.3, 0.3)) + fwd * (0.75 - float(si) * 0.18),
 		})
 
 	for hp in hit_positions:
