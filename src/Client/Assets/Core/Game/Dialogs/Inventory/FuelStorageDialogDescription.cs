@@ -29,7 +29,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             FuelStorageInventoryId = descrNode.GetString("fuel_storage_inventory", string.Empty);
             FuelStackTag = descrNode.GetString("fuel_stack_tag", string.Empty);
             InventoryFullNotificationMessage = descrNode.GetString("inventory_full_notification_message", string.Empty);
-            FuelBehaviors = descrNode.GetNode("fuel_behaviors").DetachRawNode();
+            FuelBehaviors = RawNodeDetacher.DetachRawNode(descrNode.GetNode("fuel_behaviors"));
             Transports = CreateDescriptions<FuelStorageTransportDescription>(descrNode.GetNode("transports"));
         }
     }

@@ -6,6 +6,7 @@ using Assets.Core.Game.Battle.Gui.InventoryUI;
 using Assets.Core.Game.Dialogs.Inventory.EventNpcQuest.Descriptions;
 using Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers;
 using Assets.Core.Models.DomainSpecificLanguage.Requirement;
+using Extensions;
 using I2.Loc;
 using UnityEngine;
 

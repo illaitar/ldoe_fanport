@@ -6,6 +6,7 @@ using Assets.Core.Game.Dialogs.Inventory.Containers;
 using Assets.Core.Models.Builder.Workbench;
 using Assets.Core.Models.Builder.Workbench.View;
 using Assets.Core.Models.InventoryModels.InventoryStack.View;
+using Extensions;
 using I2.Loc;
 using Utils;
 

@@ -67,13 +67,13 @@ namespace Assets.Core.Game.Dialogs.Inventory.EventReputation
             SceneController.SetEnableFog(false);
             _buttonsHandler = new InventoryButtonsHandler(Manager, SceneController, InventoryUiController);
             string descriptionId = GetParam<string>("description_id");
-            IDictionary<string, object> descrNode = DialogDescription.ParamsNode.GetNode("description").GetNode(descriptionId);
+            IDictionary<string, object> descrNode = DialogDescription.Params.GetNode("description").GetNode(descriptionId);
             _viewDescription = new EventReputationDialogViewDescription(descrNode);
             IExperienceResource experience = Manager.Player.Resources.Get<IExperienceResource>(_viewDescription.ResourceId);
             _container.AnimatedExperienceBar.Init(experience, _viewDescription.LevelsDescription, _viewDescription.DefaultLevelDescription);
             _exchangeController = new EventReputationExchangeController(Manager, InventoryUiController, _viewDescription, _container.EventReputationExchangeContainer);
             _exchangeController.Activate();
-            Manager.Player.EventCalendarModel.TryGetModel(_viewDescription.CalendarModelId, out _model);
+            Manager.Player.EventCalendar.TryGetModel(_viewDescription.CalendarModelId, out _model);
             Manager.AnalyticsManager.CustomTrack(true, true, _viewDescription.AnalyticsCategory, "window_open", DialogId);
             UpdateMessage();
             Attach();

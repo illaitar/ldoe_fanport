@@ -52,7 +52,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             _container = InventoryUiController.Container.Get<FeedContainer>("feed");
             _regularFoodFontTimeColor = _container.LastFoodTimerTitleLabel.color;
             _foodExpiredFontTimeColor = _container.OutOfFoodFontColor;
-            List<string> priceStackIds = DialogDescription.ParamsNode.GetStringList("price_stack_ids");
+            List<string> priceStackIds = DialogDescription.Params.GetStringList("price_stack_ids");
             for (int i = 0; i < _container.PriceIcons.Count; i++)
             {
                 _container.PriceIcons[i].sprite = Manager.LoadManager.GetSprite(Manager.References.InventoryStackViews[priceStackIds[i]].Sprite);
@@ -67,8 +67,8 @@ namespace Assets.Core.Game.Dialogs.Inventory
             _buttonsHandler = new InventoryButtonsHandler(Manager, SceneController, InventoryUiController);
             _container.StackDropController.Init(Manager, InventoryUiController, priceStackIds);
             _container.StackDropController.OnDropStack += OnDropStack;
-            _container.TitleLabel.text = LocalizationManager.GetTermTranslation(DialogDescription.Caption);
-            _container.TitleIcon.sprite = Manager.LoadManager.GetSprite(DialogDescription.Icon);
+            _container.TitleLabel.text = LocalizationManager.GetTermTranslation(DialogDescription.Name);
+            _container.TitleIcon.sprite = Manager.LoadManager.GetSprite(DialogDescription.Sprite);
             _container.TitleIcon.SetNativeSize();
             _lastFoodResource = Player.Resources[GetDialogParam<string>("last_food_resource")];
             _lastSpecialFoodResource = Player.Resources[GetDialogParam<string>("last_special_food_resource")];

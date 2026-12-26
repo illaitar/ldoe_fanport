@@ -46,7 +46,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.EventReputation
             _viewDescription = viewDescription;
             _container = container;
             _globalTimer = _manager.EntityContext.GlobalTimersModelView.GlobalTimers[_viewDescription.GlobalTimerId];
-            _lastLocationResetTsResourceId = _manager.LocationsManager.Current.LocationModel.Resources.Get<IResource>(_viewDescription.LastLocationResetTsResourceId);
+            _lastLocationResetTsResourceId = _manager.LocationsManager.Current.Resources.Get<IResource>(_viewDescription.LastLocationResetTsResourceId);
         }
 
         // PORTED_RVA: 0x50d6eac
@@ -118,14 +118,14 @@ namespace Assets.Core.Game.Dialogs.Inventory.EventReputation
             _firstRowStacks = new List<StackForExchange>(_viewDescription.FirstRowStacks.Count);
             foreach (StackForExchangeDescription description in _viewDescription.FirstRowStacks)
             {
-                _firstRowStacks.Add(new StackForExchange(_manager.LocationsManager.Current.LocationModel.Resources, description));
+                _firstRowStacks.Add(new StackForExchange(_manager.LocationsManager.Current.Resources, description));
             }
             if (_viewDescription.SecondRowStacks != null)
             {
                 _secondRowStacks = new List<StackForExchange>(_viewDescription.SecondRowStacks.Count);
                 foreach (StackForExchangeDescription description in _viewDescription.SecondRowStacks)
                 {
-                    _secondRowStacks.Add(new StackForExchange(_manager.LocationsManager.Current.LocationModel.Resources, description));
+                    _secondRowStacks.Add(new StackForExchange(_manager.LocationsManager.Current.Resources, description));
                 }
             }
         }
@@ -209,7 +209,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.EventReputation
             {
                 CancellationToken cancellationToken = _container.destroyCancellationToken;
                 WarningWithCheckboxDialog dialog = _manager.ModelView.DialogsModel.OverlayDialogs.Get<WarningWithCheckboxDialog>("event_reputation_autofill_notify");
-                await AsyncExtensions.WaitForConditionAsync(() => !dialog.IsShow && !dialog.IsShowComplete);
+                await AsyncExtensions.WaitForConditionAsync(() => !dialog.IsShow && !dialog.IsAnimate);
                 if (cancellationToken.IsCancellationRequested)
                 {
                     return;

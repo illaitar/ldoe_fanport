@@ -156,7 +156,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.EventNpcReputation
                     break;
                 }
             }
-            LimitedResource limit = _manager.LocationsManager.Current.LocationModel.Resources.Get<LimitedResource>(limitId);
+            LimitedResource limit = _manager.LocationsManager.Current.Resources.Get<LimitedResource>(limitId);
             double currentLimit = limit.GetAmount();
             int available = (int)(limit.Maximum - currentLimit);
             if (available < 1)

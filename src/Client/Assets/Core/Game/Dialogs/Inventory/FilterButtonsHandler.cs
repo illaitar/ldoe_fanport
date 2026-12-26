@@ -174,7 +174,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         private int GetMaxAmount(IInventoryCell cell, InventoryCellController cellController)
         {
             IInventory inventory = cellController.Inventories.InventoryParts[cell.InventoryIndex];
-            if (!_manager.References.InventoriesView.TryGetValue(inventory.Description.Id, out InventoryView inventoryView))
+            if (!_manager.References.InventoryViews.TryGetValue(inventory.Description.Id, out InventoryView inventoryView))
             {
                 return 0;
             }

@@ -38,7 +38,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.GasStation
             InventoryUiController.Show();
             InventoryUiController.Container.InventoryUiGo.SetActive(true);
             InventoryUiController.Container.BackpackSlotsController.Container.Root.SetActive(true);
-            DialogsController.MainSceneController.SetEnableFog(false);
+            DialogsController.SceneController.SetEnableFog(false);
 
             _container.PointsPanelGo.SetActive(true);
             _container.BunkerRewardsPanelGo.SetActive(true);
@@ -52,7 +52,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.GasStation
             _container.LevelAmountLabel.enabled = false;
             _container.StackDropController.Locked = false;
 
-            _buttonsHandler = new InventoryButtonsHandler(Manager, DialogsController.MainSceneController, InventoryUiController);
+            _buttonsHandler = new InventoryButtonsHandler(Manager, DialogsController.SceneController, InventoryUiController);
             string contentViewId = GetParam<string>("content_view");
             ContentView contentView = Manager.References.ContentViews[contentViewId];
             _description = new MechanicBoxDescription(Manager, string.Empty, contentView.ParamsNode);
@@ -104,7 +104,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.GasStation
             InventoryUiController.Hide();
             InventoryUiController.Container.InventoryUiGo.SetActive(false);
             InventoryUiController.Container.BackpackSlotsController.Container.Root.SetActive(false);
-            DialogsController.MainSceneController.SetEnableFog(true);
+            DialogsController.SceneController.SetEnableFog(true);
             InnerDispose();
             InventoryUiController.HideTooltip();
             InventoryUiController.Container.InventoryUiGo.SetActive(false);
@@ -149,10 +149,10 @@ namespace Assets.Core.Game.Dialogs.Inventory.GasStation
             {
                 _container.ProgressBar.AddOnFinish(_ =>
                 {
-                    if (Manager.DialogController.CurrentUiController is BattleController battleController)
+                    if (Manager.GameSceneManager.CurrentScene.SceneController is BattleController battleController)
                     {
                         string label = _description.FinishProgressBarLabel.GetLabel(Manager.Player, Manager.EntityContext.Arguments);
-                        _hudsManager.ShowHud(label, HpHudType.Quest, _container.HudPosition, InventoryCanvas, battleController.UiController.UiCamera, HpHudSettings.StandardSettings, _description.FinishProgressBarImage, true);
+                        _hudsManager.ShowHud(label, HpHudType.Quest, _container.HudPosition, InventoryCanvas, battleController.UiController.MainCamera, HpHudSettings.StandardSettings, _description.FinishProgressBarImage, true);
                     }
 
                     RecursiveProgressAnimation(progress - 1f, false);
@@ -215,7 +215,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.GasStation
         // PORTED_RVA: 0x50cfee0
         protected override void OnNativeReturn()
         {
-            base.OnNativeReturn();
+            CloseDialog();
         }
 
         // PORTED_RVA: 0x50cfee8

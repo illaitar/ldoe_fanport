@@ -55,7 +55,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.Exchange
             UpdateView(true);
             UpdateLevel();
             Attach();
-            InitedController = true;
+            CallInited();
         }
 
         // PORTED_RVA: 0x50d23b0
@@ -198,7 +198,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.Exchange
             Detach();
             Bar.Stop();
             Count.Stop();
-            InitedController = false;
+            CallDisposed();
         }
 
         // PORTED_RVA: 0x50d2cb4

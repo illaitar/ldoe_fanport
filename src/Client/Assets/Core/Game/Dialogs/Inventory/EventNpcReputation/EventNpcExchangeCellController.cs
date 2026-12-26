@@ -31,7 +31,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.EventNpcReputation
             }
             _manager = manager;
             _viewDescription = cellViewDescription;
-            _resource = _manager.LocationsManager.Current.LocationModel.Resources.Get<LimitedResource>(_viewDescription.LimitId);
+            _resource = _manager.LocationsManager.Current.Resources.Get<LimitedResource>(_viewDescription.LimitId);
             _requirement = _manager.References.Requirements[_viewDescription.AvailabilityRequirementId].Requirement;
             _buyPriceAction = string.IsNullOrEmpty(_viewDescription.BuyPriceActionId)
                 ? null
@@ -92,8 +92,8 @@ namespace Assets.Core.Game.Dialogs.Inventory.EventNpcReputation
         // PORTED_RVA: 0x50db0e8
         public void OnPointerClick(PointerEventData eventData)
         {
-            IArguments args = new Arguments();
-            args.AddEntity("location", GameManager.Instance.LocationsManager.Current.LocationModel);
+            Arguments args = new Arguments();
+            args.AddEntity("location", GameManager.Instance.LocationsManager.Current);
             if (!_viewDescription.IsBuyable || !_requirement.Check(_manager.Player, args))
             {
                 return;
@@ -103,7 +103,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.EventNpcReputation
                 return;
             }
             ConfirmDonateDialog dialog = _manager.ModelView.DialogsModel.OverlayDialogs.Get<ConfirmDonateDialog>("confirm_donate");
-            IArguments priceArgs = new Arguments();
+            Arguments priceArgs = new Arguments();
             priceArgs.AddEntity("player", _manager.Player);
             double amount = _buyPriceAction.SyncPrice.GetAmount(_manager.Player, priceArgs);
             dialog.SetText(_viewDescription.ConfirmPaymentDialogContentViewId, amount.ToString());

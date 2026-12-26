@@ -39,9 +39,9 @@ namespace Assets.Core.Game.Dialogs.Inventory.GasStation
             InventoryUiController.Show();
             InventoryUiController.Container.InventoryUiGo.SetActive(true);
             InventoryUiController.Container.BackpackSlotsController.Container.Root.SetActive(true);
-            DialogsController.MainSceneController.SetEnableFog(false);
+            DialogsController.SceneController.SetEnableFog(false);
             InventoryUiController.Container.CloseButton.onClick.AddListener(CloseDialog);
-            _buttonsHandler = new InventoryButtonsHandler(Manager, DialogsController.MainSceneController, InventoryUiController);
+            _buttonsHandler = new InventoryButtonsHandler(Manager, DialogsController.SceneController, InventoryUiController);
 
             string contentViewId = GetParam<string>("content_view");
             ContentView contentView = Manager.References.ContentViews[contentViewId];
@@ -82,7 +82,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.GasStation
             InventoryUiController.Hide();
             InventoryUiController.Container.InventoryUiGo.SetActive(false);
             InventoryUiController.Container.BackpackSlotsController.Container.Root.SetActive(false);
-            DialogsController.MainSceneController.SetEnableFog(true);
+            DialogsController.SceneController.SetEnableFog(true);
             InnerDispose();
             InventoryUiController.HideTooltip();
             InventoryUiController.Container.InventoryUiGo.SetActive(false);
@@ -117,7 +117,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.GasStation
                 return;
             }
 
-            _action.Run(Player);
+            _action.Make(Player);
             UpdateView();
             if (_oneRewardViewDescription.DirectToInbox)
             {
@@ -149,7 +149,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.GasStation
         // PORTED_RVA: 0x50d16c0
         protected override void OnNativeReturn()
         {
-            base.OnNativeReturn();
+            CloseDialog();
         }
 
         // PORTED_RVA: 0x50d16c8

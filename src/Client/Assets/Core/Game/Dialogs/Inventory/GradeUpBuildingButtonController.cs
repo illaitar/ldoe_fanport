@@ -48,7 +48,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             }
 
             _gradeUpButton.Button.onClick.AddListener(OnChestGradeUpClick);
-            _builderModel.BuilderEventsDispatcher.OnBuildingUpgraded += OnBuildingUpgraded;
+            _builderModel.BuilderEventsDispatcher.BuildingUpgraded += OnBuildingUpgraded;
         }
 
         // PORTED_RVA: 0x5044fc0
@@ -74,7 +74,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         // PORTED_RVA: 0x5044e38
         private bool GetCanPaint()
         {
-            if (!_manager.References.StructureViews[_furniture.Description.Id].CanPaint)
+            if (!_manager.References.FurnitureViews[_furniture.Description.Id].CanPaint)
             {
                 return false;
             }
@@ -85,7 +85,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         // PORTED_RVA: 0x5045194
         private static bool CheckIsHome(Player player)
         {
-            return player.Movement.IsHomeLocation || player.Movement.GlobalMapLocationDescription.Id == "NewBase";
+            return player.GlobalMapMovement.IsHomeLocation || player.GlobalMapMovement.GlobalMapLocationDescription.Id == "NewBase";
         }
 
         // PORTED_RVA: 0x50451b4
@@ -110,7 +110,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             }
 
             _gradeUpButton.Button.onClick.RemoveListener(OnChestGradeUpClick);
-            _builderModel.BuilderEventsDispatcher.OnBuildingUpgraded -= OnBuildingUpgraded;
+            _builderModel.BuilderEventsDispatcher.BuildingUpgraded -= OnBuildingUpgraded;
         }
     }
 }

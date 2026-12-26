@@ -25,7 +25,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             _resource = fuelStorageResource;
             _description = description;
             _container = container;
-            _model = _manager.Player.LocationObjects.Get<TransportModel>(_description.Id);
+            _model = _manager.Player.Transport.Get<TransportModel>(_description.Id);
         }
 
         // PORTED_RVA: 0x50441e0
@@ -106,7 +106,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             _manager.SoundManager.PlaySound("sounds_interface_fuel");
             double fillAmount = Math.Min(_resource.GetAmount(), _model.Fuel.Maximum - _model.Fuel.GetAmount());
             _model.Fuel.AddAmount(fillAmount);
-            _resource.RemoveAmount(fillAmount);
+            _resource.AddAmount(-fillAmount);
         }
 
         // PORTED_RVA: 0x50444f8

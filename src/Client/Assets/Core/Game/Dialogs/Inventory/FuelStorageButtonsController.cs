@@ -68,7 +68,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             _fuelResource.AmountChanged += OnFuelResourceChanged;
             if (_builderModel != null)
             {
-                _builderModel.BuilderEventsDispatcher.OnBuildingUpgraded += OnBuildingUpgraded;
+                _builderModel.BuilderEventsDispatcher.BuildingUpgraded += OnBuildingUpgraded;
             }
         }
 
@@ -268,7 +268,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             _fuelResource.AmountChanged -= OnFuelResourceChanged;
             if (_builderModel != null)
             {
-                _builderModel.BuilderEventsDispatcher.OnBuildingUpgraded -= OnBuildingUpgraded;
+                _builderModel.BuilderEventsDispatcher.BuildingUpgraded -= OnBuildingUpgraded;
             }
         }
 

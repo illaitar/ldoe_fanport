@@ -44,7 +44,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             FuelStorageDialogDescription description = new FuelStorageDialogDescription(DialogId, contentView.ParamsNode);
             IBuilding building = GetParam<IBuilding>("building");
             ResourceBuildingDescription buildingDescr = (ResourceBuildingDescription)building.Description;
-            StructureView structureView = Manager.References.StructureViews[buildingDescr.Id];
+            StructureView structureView = Manager.References.FurnitureViews[buildingDescr.Id];
             LimitedResource fuelResource = Manager.Player.Resources.Get<LimitedResource>(buildingDescr.ResourceId);
             Arguments fuelBehaviourArguments = new Arguments();
             fuelBehaviourArguments.AddString("storage_resource_id", fuelResource.Id);
@@ -61,7 +61,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         // PORTED_RVA: 0x5043804
         private void BuildAndInitStorageController(FuelStorageDialogDescription description, LimitedResource fuelResource, IArguments fuelBehaviourArguments)
         {
-            _storageController = new FuelStorageController(Manager, _inventoryUiController, DialogsController.MainSceneController, description, _container, fuelResource, fuelBehaviourArguments);
+            _storageController = new FuelStorageController(Manager, _inventoryUiController, DialogsController.SceneController, description, _container, fuelResource, fuelBehaviourArguments);
             _storageController.Activate();
         }
 
@@ -150,13 +150,13 @@ namespace Assets.Core.Game.Dialogs.Inventory
         // PORTED_RVA: 0x5044118
         protected override void OnNativeReturn()
         {
-            base.OnNativeReturn();
+            CloseDialog();
         }
 
         // PORTED_RVA: 0x5044120
         protected override void OnDispose()
         {
-            if (IsShowed)
+            if (IsShow)
             {
                 InnerDispose();
             }
