@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.PurchasingIosFirebase/bin/Release/netstandard2.1/Kefir.Unity.PurchasingIosFirebase.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.PurchasingIosFirebase/bin/Release/netstandard2.1/Kefir.Unity.PurchasingIosFirebase.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.PurchasingIosFirebase/bin/Release/netstandard2.1/Kefir.Unity.PurchasingIosFirebase.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.PurchasingIosFirebase/obj/Release/netstandard2.1/Kefir.Unity.PurchasingIosFirebase.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.PurchasingIosFirebase/obj/Release/netstandard2.1/Kefir.Unity.PurchasingIosFirebase.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.PurchasingIosFirebase/obj/Release/netstandard2.1/Kefir.Unity.PurchasingIosFirebase.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.PurchasingIosFirebase/obj/Release/netstandard2.1/Kefir.Unity.PurchasingIosFirebase.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.PurchasingIosFirebase/obj/Release/netstandard2.1/Kefir.Unity.PurchasingIosFirebase.pdb

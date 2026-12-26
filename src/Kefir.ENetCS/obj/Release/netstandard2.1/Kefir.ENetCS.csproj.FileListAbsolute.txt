@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.ENetCS/bin/Release/netstandard2.1/Kefir.ENetCS.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.ENetCS/bin/Release/netstandard2.1/Kefir.ENetCS.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.ENetCS/bin/Release/netstandard2.1/Kefir.ENetCS.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.ENetCS/obj/Release/netstandard2.1/Kefir.ENetCS.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.ENetCS/obj/Release/netstandard2.1/Kefir.ENetCS.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.ENetCS/obj/Release/netstandard2.1/Kefir.ENetCS.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.ENetCS/obj/Release/netstandard2.1/Kefir.ENetCS.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.ENetCS/obj/Release/netstandard2.1/Kefir.ENetCS.pdb

@@ -1,0 +1,10 @@
+// PORTED_CLASS: I2.Loc.TranslationFlag
+
+namespace I2.Loc
+{
+    public enum TranslationFlag : byte
+    {
+        Normal = 1,
+        AutoTranslated = 2,
+    }
+}

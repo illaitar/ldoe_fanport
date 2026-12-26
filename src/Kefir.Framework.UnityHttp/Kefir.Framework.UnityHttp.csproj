@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Framework.UnityHttp</AssemblyName>
+    <RootNamespace>Kefir.Framework.UnityHttp</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Kefir.Framework.Async"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Async.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Core"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Http"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Http.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule"><HintPath>$(UnityManagedDir)/UnityEngine.UnityWebRequestModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(UnityManagedDir)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

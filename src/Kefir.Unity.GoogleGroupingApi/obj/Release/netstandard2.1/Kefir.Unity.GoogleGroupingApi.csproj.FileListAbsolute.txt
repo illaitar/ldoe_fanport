@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.GoogleGroupingApi/bin/Release/netstandard2.1/Kefir.Unity.GoogleGroupingApi.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.GoogleGroupingApi/bin/Release/netstandard2.1/Kefir.Unity.GoogleGroupingApi.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.GoogleGroupingApi/bin/Release/netstandard2.1/Kefir.Unity.GoogleGroupingApi.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.GoogleGroupingApi/obj/Release/netstandard2.1/Kefir.Unity.GoogleGroupingApi.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.GoogleGroupingApi/obj/Release/netstandard2.1/Kefir.Unity.GoogleGroupingApi.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.GoogleGroupingApi/obj/Release/netstandard2.1/Kefir.Unity.GoogleGroupingApi.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.GoogleGroupingApi/obj/Release/netstandard2.1/Kefir.Unity.GoogleGroupingApi.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.GoogleGroupingApi/obj/Release/netstandard2.1/Kefir.Unity.GoogleGroupingApi.pdb

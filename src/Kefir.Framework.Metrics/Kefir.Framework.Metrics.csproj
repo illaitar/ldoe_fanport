@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Framework.Metrics</AssemblyName>
+    <RootNamespace>Kefir.Framework.Metrics</RootNamespace>
+  </PropertyGroup></Project>

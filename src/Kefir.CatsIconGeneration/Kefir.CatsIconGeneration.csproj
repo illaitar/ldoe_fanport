@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.CatsIconGeneration</AssemblyName>
+    <RootNamespace>Kefir.CatsIconGeneration</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Client"><HintPath>$(UnityPluginsDir)/Client.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.DynamicIcons"><HintPath>$(UnityPluginsDir)/Kefir.DynamicIcons.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(UnityManagedDir)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(UnityManagedDir)/UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

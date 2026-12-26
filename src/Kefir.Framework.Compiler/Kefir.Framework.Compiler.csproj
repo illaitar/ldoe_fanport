@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Framework.Compiler</AssemblyName>
+    <RootNamespace>Kefir.Framework.Compiler</RootNamespace>
+  </PropertyGroup></Project>

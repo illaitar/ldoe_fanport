@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/DisableSRPDebugWindow/bin/Release/netstandard2.1/DisableSRPDebugWindow.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/DisableSRPDebugWindow/bin/Release/netstandard2.1/DisableSRPDebugWindow.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/DisableSRPDebugWindow/bin/Release/netstandard2.1/DisableSRPDebugWindow.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/DisableSRPDebugWindow/obj/Release/netstandard2.1/DisableSRPDebugWindow.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/DisableSRPDebugWindow/obj/Release/netstandard2.1/DisableSRPDebugWindow.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/DisableSRPDebugWindow/obj/Release/netstandard2.1/DisableSRPDebugWindow.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/DisableSRPDebugWindow/obj/Release/netstandard2.1/DisableSRPDebugWindow.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/DisableSRPDebugWindow/obj/Release/netstandard2.1/DisableSRPDebugWindow.pdb

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Ldoe.TcpClient</AssemblyName>
+    <RootNamespace>Kefir.Ldoe.TcpClient</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Kefir.Framework.Legacy.Udp"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Udp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="websocket-sharp"><HintPath>$(UnityPluginsDir)/websocket-sharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Core"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Core.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

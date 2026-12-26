@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Cheats/bin/Release/netstandard2.1/Kefir.Cheats.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Cheats/bin/Release/netstandard2.1/Kefir.Cheats.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Cheats/bin/Release/netstandard2.1/Kefir.Cheats.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Cheats/obj/Release/netstandard2.1/Kefir.Cheats.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Cheats/obj/Release/netstandard2.1/Kefir.Cheats.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Cheats/obj/Release/netstandard2.1/Kefir.Cheats.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Cheats/obj/Release/netstandard2.1/Kefir.Cheats.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Cheats/obj/Release/netstandard2.1/Kefir.Cheats.pdb

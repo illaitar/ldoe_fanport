@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Framework.Http</AssemblyName>
+    <RootNamespace>Kefir.Framework.Http</RootNamespace>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <UnityMonoDir>/Users/nik/Applications/Unity/Hub/Editor/6000.3.29f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos</UnityMonoDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="mscorlib"><HintPath>$(UnityMonoDir)/mscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System"><HintPath>$(UnityMonoDir)/System.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Core"><HintPath>$(UnityMonoDir)/System.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Net.Http"><HintPath>$(UnityMonoDir)/System.Net.Http.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="netstandard"><HintPath>$(UnityMonoDir)/Facades/netstandard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Async"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Async.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Core"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Text.Json"><HintPath>$(UnityPluginsDir)/System.Text.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Text.Encodings.Web"><HintPath>$(UnityPluginsDir)/System.Text.Encodings.Web.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>/Users/nik/Desktop/AI-Projects/ldoe/unity_client/Library/PackageCache/com.unity.nuget.newtonsoft-json@4dfd81071c64/Runtime/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Compiler"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Compiler.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

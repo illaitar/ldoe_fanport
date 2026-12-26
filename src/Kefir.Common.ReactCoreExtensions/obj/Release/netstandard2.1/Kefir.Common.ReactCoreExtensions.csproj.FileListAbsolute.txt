@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Common.ReactCoreExtensions/obj/Release/netstandard2.1/Kefir.Common.ReactCoreExtensions.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Common.ReactCoreExtensions/obj/Release/netstandard2.1/Kefir.Common.ReactCoreExtensions.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Common.ReactCoreExtensions/obj/Release/netstandard2.1/Kefir.Common.ReactCoreExtensions.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Common.ReactCoreExtensions/bin/Release/netstandard2.1/Kefir.Common.ReactCoreExtensions.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Common.ReactCoreExtensions/bin/Release/netstandard2.1/Kefir.Common.ReactCoreExtensions.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Common.ReactCoreExtensions/bin/Release/netstandard2.1/Kefir.Common.ReactCoreExtensions.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Common.ReactCoreExtensions/obj/Release/netstandard2.1/Kefir.Common.ReactCoreExtensions.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Common.ReactCoreExtensions/obj/Release/netstandard2.1/Kefir.Common.ReactCoreExtensions.pdb

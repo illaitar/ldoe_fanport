@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.CatsIconGeneration/bin/Release/netstandard2.1/Kefir.CatsIconGeneration.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.CatsIconGeneration/bin/Release/netstandard2.1/Kefir.CatsIconGeneration.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.CatsIconGeneration/bin/Release/netstandard2.1/Kefir.CatsIconGeneration.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.CatsIconGeneration/obj/Release/netstandard2.1/Kefir.CatsIconGeneration.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.CatsIconGeneration/obj/Release/netstandard2.1/Kefir.CatsIconGeneration.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.CatsIconGeneration/obj/Release/netstandard2.1/Kefir.CatsIconGeneration.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.CatsIconGeneration/obj/Release/netstandard2.1/Kefir.CatsIconGeneration.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.CatsIconGeneration/obj/Release/netstandard2.1/Kefir.CatsIconGeneration.pdb

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Framework.Legacy.MessagePack</AssemblyName>
+    <RootNamespace>Kefir.Framework.Legacy.MessagePack</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Kefir.Framework.Legacy.Core"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Core.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

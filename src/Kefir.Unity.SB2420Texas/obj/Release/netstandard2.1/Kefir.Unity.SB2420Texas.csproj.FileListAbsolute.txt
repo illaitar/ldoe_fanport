@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.SB2420Texas/bin/Release/netstandard2.1/Kefir.Unity.SB2420Texas.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.SB2420Texas/bin/Release/netstandard2.1/Kefir.Unity.SB2420Texas.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.SB2420Texas/bin/Release/netstandard2.1/Kefir.Unity.SB2420Texas.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.SB2420Texas/obj/Release/netstandard2.1/Kefir.Unity.SB2420Texas.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.SB2420Texas/obj/Release/netstandard2.1/Kefir.Unity.SB2420Texas.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.SB2420Texas/obj/Release/netstandard2.1/Kefir.Unity.SB2420Texas.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.SB2420Texas/obj/Release/netstandard2.1/Kefir.Unity.SB2420Texas.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.SB2420Texas/obj/Release/netstandard2.1/Kefir.Unity.SB2420Texas.pdb

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Unity.PurchasingIosFirebase</AssemblyName>
+    <RootNamespace>Kefir.Unity.PurchasingIosFirebase</RootNamespace>
+  </PropertyGroup></Project>

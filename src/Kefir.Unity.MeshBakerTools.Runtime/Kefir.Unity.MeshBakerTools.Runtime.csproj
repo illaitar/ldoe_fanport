@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Unity.MeshBakerTools.Runtime</AssemblyName>
+    <RootNamespace>Kefir.Unity.MeshBakerTools.Runtime</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(UnityManagedDir)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Unity.AtlasPacker.Runtime"><HintPath>$(UnityPluginsDir)/Kefir.Unity.AtlasPacker.Runtime.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

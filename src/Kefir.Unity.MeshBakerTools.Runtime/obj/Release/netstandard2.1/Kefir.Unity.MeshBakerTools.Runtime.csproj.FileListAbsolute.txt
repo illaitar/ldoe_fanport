@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.MeshBakerTools.Runtime/obj/Release/netstandard2.1/Kefir.Unity.MeshBakerTools.Runtime.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.MeshBakerTools.Runtime/obj/Release/netstandard2.1/Kefir.Unity.MeshBakerTools.Runtime.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.MeshBakerTools.Runtime/obj/Release/netstandard2.1/Kefir.Unity.MeshBakerTools.Runtime.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.MeshBakerTools.Runtime/bin/Release/netstandard2.1/Kefir.Unity.MeshBakerTools.Runtime.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.MeshBakerTools.Runtime/bin/Release/netstandard2.1/Kefir.Unity.MeshBakerTools.Runtime.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.MeshBakerTools.Runtime/bin/Release/netstandard2.1/Kefir.Unity.MeshBakerTools.Runtime.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.MeshBakerTools.Runtime/obj/Release/netstandard2.1/Kefir.Unity.MeshBakerTools.Runtime.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.MeshBakerTools.Runtime/obj/Release/netstandard2.1/Kefir.Unity.MeshBakerTools.Runtime.pdb

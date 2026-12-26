@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Http/bin/Release/netstandard2.1/Kefir.Framework.Http.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Http/bin/Release/netstandard2.1/Kefir.Framework.Http.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Http/bin/Release/netstandard2.1/Kefir.Framework.Http.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Http/obj/Release/netstandard2.1/Kefir.Framework.Http.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Http/obj/Release/netstandard2.1/Kefir.Framework.Http.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Http/obj/Release/netstandard2.1/Kefir.Framework.Http.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Http/obj/Release/netstandard2.1/Kefir.Framework.Http.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Http/obj/Release/netstandard2.1/Kefir.Framework.Http.pdb

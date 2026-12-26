@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Ldoe.Common.AuthContract</AssemblyName>
+    <RootNamespace>Kefir.Ldoe.Common.AuthContract</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Kefir.Framework.Compiler"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Compiler.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

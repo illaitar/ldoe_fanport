@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.UIToolkitQuery/bin/Release/netstandard2.1/Kefir.Unity.UIToolkitQuery.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.UIToolkitQuery/bin/Release/netstandard2.1/Kefir.Unity.UIToolkitQuery.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.UIToolkitQuery/bin/Release/netstandard2.1/Kefir.Unity.UIToolkitQuery.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.UIToolkitQuery/obj/Release/netstandard2.1/Kefir.Unity.UIToolkitQuery.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.UIToolkitQuery/obj/Release/netstandard2.1/Kefir.Unity.UIToolkitQuery.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.UIToolkitQuery/obj/Release/netstandard2.1/Kefir.Unity.UIToolkitQuery.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.UIToolkitQuery/obj/Release/netstandard2.1/Kefir.Unity.UIToolkitQuery.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.UIToolkitQuery/obj/Release/netstandard2.1/Kefir.Unity.UIToolkitQuery.pdb

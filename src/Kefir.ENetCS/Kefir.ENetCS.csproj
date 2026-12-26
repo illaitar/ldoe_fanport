@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.ENetCS</AssemblyName>
+    <RootNamespace>Kefir.ENetCS</RootNamespace>
+  </PropertyGroup></Project>

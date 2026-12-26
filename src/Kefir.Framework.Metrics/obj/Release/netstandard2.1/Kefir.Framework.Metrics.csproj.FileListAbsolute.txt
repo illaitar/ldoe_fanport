@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Metrics/bin/Release/netstandard2.1/Kefir.Framework.Metrics.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Metrics/bin/Release/netstandard2.1/Kefir.Framework.Metrics.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Metrics/bin/Release/netstandard2.1/Kefir.Framework.Metrics.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Metrics/obj/Release/netstandard2.1/Kefir.Framework.Metrics.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Metrics/obj/Release/netstandard2.1/Kefir.Framework.Metrics.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Metrics/obj/Release/netstandard2.1/Kefir.Framework.Metrics.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Metrics/obj/Release/netstandard2.1/Kefir.Framework.Metrics.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Metrics/obj/Release/netstandard2.1/Kefir.Framework.Metrics.pdb

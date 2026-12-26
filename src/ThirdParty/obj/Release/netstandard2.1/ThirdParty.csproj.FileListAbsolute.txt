@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/ThirdParty/bin/Release/netstandard2.1/ThirdParty.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/ThirdParty/bin/Release/netstandard2.1/ThirdParty.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/ThirdParty/bin/Release/netstandard2.1/ThirdParty.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/ThirdParty/obj/Release/netstandard2.1/ThirdParty.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/ThirdParty/obj/Release/netstandard2.1/ThirdParty.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/ThirdParty/obj/Release/netstandard2.1/ThirdParty.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/ThirdParty/obj/Release/netstandard2.1/ThirdParty.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/ThirdParty/obj/Release/netstandard2.1/ThirdParty.pdb

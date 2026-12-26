@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Blackboard.Serialization/obj/Release/netstandard2.1/Kefir.Blackboard.Serialization.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Blackboard.Serialization/obj/Release/netstandard2.1/Kefir.Blackboard.Serialization.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Blackboard.Serialization/obj/Release/netstandard2.1/Kefir.Blackboard.Serialization.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Blackboard.Serialization/bin/Release/netstandard2.1/Kefir.Blackboard.Serialization.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Blackboard.Serialization/bin/Release/netstandard2.1/Kefir.Blackboard.Serialization.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Blackboard.Serialization/bin/Release/netstandard2.1/Kefir.Blackboard.Serialization.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Blackboard.Serialization/obj/Release/netstandard2.1/Kefir.Blackboard.Serialization.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Blackboard.Serialization/obj/Release/netstandard2.1/Kefir.Blackboard.Serialization.pdb

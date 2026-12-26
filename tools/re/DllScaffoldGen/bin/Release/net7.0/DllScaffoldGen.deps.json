@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v7.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v7.0": {
+      "DllScaffoldGen/1.0.0": {
+        "dependencies": {
+          "Mono.Cecil": "0.11.5.0"
+        },
+        "runtime": {
+          "DllScaffoldGen.dll": {}
+        }
+      },
+      "Mono.Cecil/0.11.5.0": {
+        "runtime": {
+          "Mono.Cecil.dll": {
+            "assemblyVersion": "0.11.5.0",
+            "fileVersion": "0.11.5.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "DllScaffoldGen/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Mono.Cecil/0.11.5.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

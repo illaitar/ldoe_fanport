@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Generates (if missing) a clean netstandard2.1 .csproj in src/<Asm>/ referencing exact
+Unity 6 managed modules, UPM ScriptAssemblies, and Assets/Plugins dependencies from
+decompile/re_index/dll_dep_graph.json, runs `dotnet build -c Release`, installs
+<Asm>.dll (+ .pdb) into unity_client/Assets/Plugins/ preserving the original .meta GUID,
+and verifies 100% type/field ABI parity against superseded/original_dummy_dlls/<Asm>.dll.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC_DIR = ROOT / "src"
+PLUGINS_DIR = ROOT / "unity_client/Assets/Plugins"
+SCRIPT_ASM_DIR = ROOT / "unity_client/Library/ScriptAssemblies"
+PACKAGE_CACHE_DIR = ROOT / "unity_client/Library/PackageCache"
+UNITY_MANAGED_DIR = Path("/Users/nik/Applications/Unity/Hub/Editor/6000.3.29f1/Unity.app/Contents/Resources/Scripting/Managed/UnityEngine")
+DEP_GRAPH_PATH = ROOT / "decompile/re_index/dll_dep_graph.json"
+
+SKIP_REFS = {
+    "mscorlib",
+    "netstandard",
+    "System",
+    "System.Core",
+    "System.Xml",
+    "System.Xml.Linq",
+    "System.Numerics",
+    "System.Runtime.Serialization",
+    "System.Data",
+    "System.Drawing",
+    "System.IO.Compression",
+    "System.Net.Http",
+}
+
+
+def resolve_ref_path(ref_name: str) -> str | None:
+    if ref_name in SKIP_REFS:
+        return None
+    if (UNITY_MANAGED_DIR / f"{ref_name}.dll").exists():
+        return f"$(UnityManagedDir)/{ref_name}.dll"
+    if (SCRIPT_ASM_DIR / f"{ref_name}.dll").exists():
+        return f"$(UnityScriptAsmDir)/{ref_name}.dll"
+    if (PLUGINS_DIR / f"{ref_name}.dll").exists():
+        return f"$(UnityPluginsDir)/{ref_name}.dll"
+    if PACKAGE_CACHE_DIR.exists():
+        for p in PACKAGE_CACHE_DIR.rglob(f"{ref_name}.dll"):
+            return str(p)
+    return None
+
+
+def ensure_csproj(asm_name: str, extra_refs: list[str], force: bool = False) -> Path:
+    asm_dir = SRC_DIR / asm_name
+    asm_dir.mkdir(parents=True, exist_ok=True)
+    csproj = asm_dir / f"{asm_name}.csproj"
+    if csproj.exists() and not force:
+        return csproj
+
+    dep_graph = json.loads(DEP_GRAPH_PATH.read_text())
+    raw_refs = list(dep_graph["all_refs"].get(asm_name, []))
+    for r in extra_refs:
+        if r not in raw_refs:
+            raw_refs.append(r)
+
+    ref_lines = []
+    seen = set()
+    for r in raw_refs:
+        if r == asm_name or r in seen:
+            continue
+        hp = resolve_ref_path(r)
+        if hp:
+            seen.add(r)
+            ref_lines.append(f'    <Reference Include="{r}"><HintPath>{hp}</HintPath><Private>false</Private></Reference>')
+
+    refs_xml = ""
+    if ref_lines:
+        refs_xml = "\n  <ItemGroup>\n" + "\n".join(ref_lines) + "\n  </ItemGroup>\n"
+
+    content = f"""<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>{asm_name}</AssemblyName>
+    <RootNamespace>{asm_name}</RootNamespace>
+  </PropertyGroup>{refs_xml}</Project>
+"""
+    csproj.write_text(content)
+    return csproj
+
+
+def build_and_install(asm_name: str, extra_refs: list[str], regen: bool, skip_abi: bool) -> bool:
+    csproj = ensure_csproj(asm_name, extra_refs, force=regen)
+    print(f"=== Building {asm_name} ===")
+    res = subprocess.run(
+        ["dotnet", "build", str(csproj), "-c", "Release", "--nologo", "-v", "minimal"],
+        cwd=str(ROOT),
+    )
+    if res.returncode != 0:
+        print(f"[BUILD FAILED] {asm_name}")
+        return False
+
+    out_dir = SRC_DIR / asm_name / "bin/Release/netstandard2.1"
+    built_dll = out_dir / f"{asm_name}.dll"
+    built_pdb = out_dir / f"{asm_name}.pdb"
+    if not built_dll.exists():
+        print(f"[ERROR] Missing output DLL: {built_dll}")
+        return False
+
+    shutil.copy2(built_dll, PLUGINS_DIR / f"{asm_name}.dll")
+    if built_pdb.exists():
+        shutil.copy2(built_pdb, PLUGINS_DIR / f"{asm_name}.pdb")
+
+    if not skip_abi:
+        abi = subprocess.run(
+            [sys.executable, str(ROOT / "tools/re/verify_dll_abi.py"), "-v", asm_name],
+            cwd=str(ROOT),
+        )
+        if abi.returncode != 0:
+            print(f"[ABI FAILED] {asm_name} — check missing types above!")
+            return False
+    return True
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("assemblies", nargs="+")
+    ap.add_argument("--extra-ref", action="append", default=[])
+    ap.add_argument("--regen-csproj", action="store_true")
+    ap.add_argument("--skip-abi", action="store_true")
+    args = ap.parse_args()
+
+    ok = True
+    for asm in args.assemblies:
+        if not build_and_install(asm, args.extra_ref, args.regen_csproj, args.skip_abi):
+            ok = False
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

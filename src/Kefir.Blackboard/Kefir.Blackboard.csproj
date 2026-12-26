@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Blackboard</AssemblyName>
+    <RootNamespace>Kefir.Blackboard</RootNamespace>
+  </PropertyGroup></Project>

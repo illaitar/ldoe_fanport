@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Common.ReactCore</AssemblyName>
+    <RootNamespace>Kefir.Common.ReactCore</RootNamespace>
+  </PropertyGroup></Project>

@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.UnityHttp/bin/Release/netstandard2.1/Kefir.Framework.UnityHttp.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.UnityHttp/bin/Release/netstandard2.1/Kefir.Framework.UnityHttp.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.UnityHttp/bin/Release/netstandard2.1/Kefir.Framework.UnityHttp.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.UnityHttp/obj/Release/netstandard2.1/Kefir.Framework.UnityHttp.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.UnityHttp/obj/Release/netstandard2.1/Kefir.Framework.UnityHttp.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.UnityHttp/obj/Release/netstandard2.1/Kefir.Framework.UnityHttp.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.UnityHttp/obj/Release/netstandard2.1/Kefir.Framework.UnityHttp.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.UnityHttp/obj/Release/netstandard2.1/Kefir.Framework.UnityHttp.pdb

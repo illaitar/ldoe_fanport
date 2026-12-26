@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/OSA.Utilities/bin/Release/netstandard2.1/OSA.Utilities.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/OSA.Utilities/bin/Release/netstandard2.1/OSA.Utilities.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/OSA.Utilities/bin/Release/netstandard2.1/OSA.Utilities.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/OSA.Utilities/obj/Release/netstandard2.1/OSA.Utilities.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/OSA.Utilities/obj/Release/netstandard2.1/OSA.Utilities.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/OSA.Utilities/obj/Release/netstandard2.1/OSA.Utilities.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/OSA.Utilities/obj/Release/netstandard2.1/OSA.Utilities.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/OSA.Utilities/obj/Release/netstandard2.1/OSA.Utilities.pdb

@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/LocationGenerator/bin/Release/netstandard2.1/LocationGenerator.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/LocationGenerator/bin/Release/netstandard2.1/LocationGenerator.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/LocationGenerator/bin/Release/netstandard2.1/LocationGenerator.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/LocationGenerator/obj/Release/netstandard2.1/LocationGenerator.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/LocationGenerator/obj/Release/netstandard2.1/LocationGenerator.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/LocationGenerator/obj/Release/netstandard2.1/LocationGenerator.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/LocationGenerator/obj/Release/netstandard2.1/LocationGenerator.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/LocationGenerator/obj/Release/netstandard2.1/LocationGenerator.pdb

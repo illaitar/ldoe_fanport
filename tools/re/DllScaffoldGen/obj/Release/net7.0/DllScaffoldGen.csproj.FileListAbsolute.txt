@@ -1,0 +1,17 @@
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/bin/Release/net7.0/DllScaffoldGen
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/bin/Release/net7.0/DllScaffoldGen.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/bin/Release/net7.0/DllScaffoldGen.runtimeconfig.json
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/bin/Release/net7.0/DllScaffoldGen.dll
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/bin/Release/net7.0/DllScaffoldGen.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/bin/Release/net7.0/Mono.Cecil.dll
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/obj/Release/net7.0/DllScaffoldGen.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/obj/Release/net7.0/DllScaffoldGen.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/obj/Release/net7.0/DllScaffoldGen.AssemblyInfoInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/obj/Release/net7.0/DllScaffoldGen.AssemblyInfo.cs
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/obj/Release/net7.0/DllScaffoldGen.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/obj/Release/net7.0/DllScaffoldGen.csproj.CopyComplete
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/obj/Release/net7.0/DllScaffoldGen.dll
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/obj/Release/net7.0/refint/DllScaffoldGen.dll
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/obj/Release/net7.0/DllScaffoldGen.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/obj/Release/net7.0/DllScaffoldGen.genruntimeconfig.cache
+/Users/nik/Desktop/AI-Projects/ldoe/tools/re/DllScaffoldGen/obj/Release/net7.0/ref/DllScaffoldGen.dll

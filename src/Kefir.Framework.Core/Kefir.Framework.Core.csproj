@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Framework.Core</AssemblyName>
+    <RootNamespace>Kefir.Framework.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Kefir.Framework.Async"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Async.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

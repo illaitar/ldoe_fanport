@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/JsonTools/bin/Release/netstandard2.1/JsonTools.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/JsonTools/bin/Release/netstandard2.1/JsonTools.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/JsonTools/bin/Release/netstandard2.1/JsonTools.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/JsonTools/obj/Release/netstandard2.1/JsonTools.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/JsonTools/obj/Release/netstandard2.1/JsonTools.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/JsonTools/obj/Release/netstandard2.1/JsonTools.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/JsonTools/obj/Release/netstandard2.1/JsonTools.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/JsonTools/obj/Release/netstandard2.1/JsonTools.pdb

@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/L2/bin/Release/netstandard2.1/L2.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/L2/bin/Release/netstandard2.1/L2.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/L2/bin/Release/netstandard2.1/L2.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/L2/obj/Release/netstandard2.1/L2.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/L2/obj/Release/netstandard2.1/L2.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/L2/obj/Release/netstandard2.1/L2.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/L2/obj/Release/netstandard2.1/L2.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/L2/obj/Release/netstandard2.1/L2.pdb

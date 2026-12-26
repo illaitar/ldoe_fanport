@@ -1,0 +1,24 @@
+{
+  "runtimeTarget": {
+    "name": ".NETStandard,Version=v2.1/",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETStandard,Version=v2.1": {},
+    ".NETStandard,Version=v2.1/": {
+      "Kefir.Framework.Legacy.Udp/1.0.0": {
+        "runtime": {
+          "Kefir.Framework.Legacy.Udp.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Kefir.Framework.Legacy.Udp/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

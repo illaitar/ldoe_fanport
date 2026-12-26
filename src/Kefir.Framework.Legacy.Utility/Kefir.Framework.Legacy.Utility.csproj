@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Framework.Legacy.Utility</AssemblyName>
+    <RootNamespace>Kefir.Framework.Legacy.Utility</RootNamespace>
+  </PropertyGroup></Project>

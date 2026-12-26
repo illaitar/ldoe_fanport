@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.AuthContract/bin/Release/netstandard2.1/Kefir.Ldoe.Common.AuthContract.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.AuthContract/bin/Release/netstandard2.1/Kefir.Ldoe.Common.AuthContract.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.AuthContract/bin/Release/netstandard2.1/Kefir.Ldoe.Common.AuthContract.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.AuthContract/obj/Release/netstandard2.1/Kefir.Ldoe.Common.AuthContract.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.AuthContract/obj/Release/netstandard2.1/Kefir.Ldoe.Common.AuthContract.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.AuthContract/obj/Release/netstandard2.1/Kefir.Ldoe.Common.AuthContract.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.AuthContract/obj/Release/netstandard2.1/Kefir.Ldoe.Common.AuthContract.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.AuthContract/obj/Release/netstandard2.1/Kefir.Ldoe.Common.AuthContract.pdb

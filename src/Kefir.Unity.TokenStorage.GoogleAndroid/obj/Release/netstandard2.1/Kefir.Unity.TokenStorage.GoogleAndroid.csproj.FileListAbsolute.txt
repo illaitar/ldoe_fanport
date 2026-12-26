@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.GoogleAndroid/bin/Release/netstandard2.1/Kefir.Unity.TokenStorage.GoogleAndroid.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.GoogleAndroid/bin/Release/netstandard2.1/Kefir.Unity.TokenStorage.GoogleAndroid.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.GoogleAndroid/bin/Release/netstandard2.1/Kefir.Unity.TokenStorage.GoogleAndroid.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.GoogleAndroid/obj/Release/netstandard2.1/Kefir.Unity.TokenStorage.GoogleAndroid.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.GoogleAndroid/obj/Release/netstandard2.1/Kefir.Unity.TokenStorage.GoogleAndroid.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.GoogleAndroid/obj/Release/netstandard2.1/Kefir.Unity.TokenStorage.GoogleAndroid.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.GoogleAndroid/obj/Release/netstandard2.1/Kefir.Unity.TokenStorage.GoogleAndroid.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.GoogleAndroid/obj/Release/netstandard2.1/Kefir.Unity.TokenStorage.GoogleAndroid.pdb

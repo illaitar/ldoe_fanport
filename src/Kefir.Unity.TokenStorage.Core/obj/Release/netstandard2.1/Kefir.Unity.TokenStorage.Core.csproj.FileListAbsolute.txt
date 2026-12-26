@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.Core/bin/Release/netstandard2.1/Kefir.Unity.TokenStorage.Core.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.Core/bin/Release/netstandard2.1/Kefir.Unity.TokenStorage.Core.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.Core/bin/Release/netstandard2.1/Kefir.Unity.TokenStorage.Core.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.Core/obj/Release/netstandard2.1/Kefir.Unity.TokenStorage.Core.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.Core/obj/Release/netstandard2.1/Kefir.Unity.TokenStorage.Core.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.Core/obj/Release/netstandard2.1/Kefir.Unity.TokenStorage.Core.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.Core/obj/Release/netstandard2.1/Kefir.Unity.TokenStorage.Core.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Unity.TokenStorage.Core/obj/Release/netstandard2.1/Kefir.Unity.TokenStorage.Core.pdb

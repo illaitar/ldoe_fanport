@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/MarkupAttributes.Runtime/bin/Release/netstandard2.1/MarkupAttributes.Runtime.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/MarkupAttributes.Runtime/bin/Release/netstandard2.1/MarkupAttributes.Runtime.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/MarkupAttributes.Runtime/bin/Release/netstandard2.1/MarkupAttributes.Runtime.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/MarkupAttributes.Runtime/obj/Release/netstandard2.1/MarkupAttributes.Runtime.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/MarkupAttributes.Runtime/obj/Release/netstandard2.1/MarkupAttributes.Runtime.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/MarkupAttributes.Runtime/obj/Release/netstandard2.1/MarkupAttributes.Runtime.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/MarkupAttributes.Runtime/obj/Release/netstandard2.1/MarkupAttributes.Runtime.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/MarkupAttributes.Runtime/obj/Release/netstandard2.1/MarkupAttributes.Runtime.pdb

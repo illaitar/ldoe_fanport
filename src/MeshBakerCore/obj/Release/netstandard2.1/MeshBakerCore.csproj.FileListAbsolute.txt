@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/MeshBakerCore/obj/Release/netstandard2.1/MeshBakerCore.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/MeshBakerCore/obj/Release/netstandard2.1/MeshBakerCore.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/MeshBakerCore/obj/Release/netstandard2.1/MeshBakerCore.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/MeshBakerCore/bin/Release/netstandard2.1/MeshBakerCore.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/MeshBakerCore/bin/Release/netstandard2.1/MeshBakerCore.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/MeshBakerCore/bin/Release/netstandard2.1/MeshBakerCore.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/MeshBakerCore/obj/Release/netstandard2.1/MeshBakerCore.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/MeshBakerCore/obj/Release/netstandard2.1/MeshBakerCore.pdb

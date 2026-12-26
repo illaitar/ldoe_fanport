@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Pixelate/bin/Release/netstandard2.1/Pixelate.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Pixelate/bin/Release/netstandard2.1/Pixelate.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Pixelate/bin/Release/netstandard2.1/Pixelate.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Pixelate/obj/Release/netstandard2.1/Pixelate.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Pixelate/obj/Release/netstandard2.1/Pixelate.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Pixelate/obj/Release/netstandard2.1/Pixelate.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Pixelate/obj/Release/netstandard2.1/Pixelate.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Pixelate/obj/Release/netstandard2.1/Pixelate.pdb

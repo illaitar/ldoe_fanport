@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Unity.TokenStorage.Core</AssemblyName>
+    <RootNamespace>Kefir.Unity.TokenStorage.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Kefir.Framework.Async"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Async.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Core"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Core.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.TcpClient/bin/Release/netstandard2.1/Kefir.Ldoe.TcpClient.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.TcpClient/bin/Release/netstandard2.1/Kefir.Ldoe.TcpClient.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.TcpClient/bin/Release/netstandard2.1/Kefir.Ldoe.TcpClient.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.TcpClient/obj/Release/netstandard2.1/Kefir.Ldoe.TcpClient.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.TcpClient/obj/Release/netstandard2.1/Kefir.Ldoe.TcpClient.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.TcpClient/obj/Release/netstandard2.1/Kefir.Ldoe.TcpClient.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.TcpClient/obj/Release/netstandard2.1/Kefir.Ldoe.TcpClient.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.TcpClient/obj/Release/netstandard2.1/Kefir.Ldoe.TcpClient.pdb

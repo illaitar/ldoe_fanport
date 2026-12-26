@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>JsonTools</AssemblyName>
+    <RootNamespace>JsonTools</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json"><HintPath>/Users/nik/Desktop/AI-Projects/ldoe/unity_client/Library/PackageCache/com.unity.nuget.newtonsoft-json@4dfd81071c64/Runtime/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ThirdParty"><HintPath>$(UnityPluginsDir)/ThirdParty.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Extensions"><HintPath>$(UnityPluginsDir)/Extensions.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

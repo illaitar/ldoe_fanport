@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Framework.Legacy.Utility.Config</AssemblyName>
+    <RootNamespace>Kefir.Framework.Legacy.Utility.Config</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Kefir.Framework.Legacy.Core"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Utility"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Utility.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

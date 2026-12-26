@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Legacy.Utility/bin/Release/netstandard2.1/Kefir.Framework.Legacy.Utility.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Legacy.Utility/bin/Release/netstandard2.1/Kefir.Framework.Legacy.Utility.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Legacy.Utility/bin/Release/netstandard2.1/Kefir.Framework.Legacy.Utility.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Legacy.Utility/obj/Release/netstandard2.1/Kefir.Framework.Legacy.Utility.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Legacy.Utility/obj/Release/netstandard2.1/Kefir.Framework.Legacy.Utility.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Legacy.Utility/obj/Release/netstandard2.1/Kefir.Framework.Legacy.Utility.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Legacy.Utility/obj/Release/netstandard2.1/Kefir.Framework.Legacy.Utility.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Framework.Legacy.Utility/obj/Release/netstandard2.1/Kefir.Framework.Legacy.Utility.pdb

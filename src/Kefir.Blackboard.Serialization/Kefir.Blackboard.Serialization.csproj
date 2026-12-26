@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Blackboard.Serialization</AssemblyName>
+    <RootNamespace>Kefir.Blackboard.Serialization</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Kefir.Blackboard"><HintPath>$(UnityPluginsDir)/Kefir.Blackboard.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>MarkupAttributes.Runtime</AssemblyName>
+    <RootNamespace>MarkupAttributes.Runtime</RootNamespace>
+  </PropertyGroup></Project>
