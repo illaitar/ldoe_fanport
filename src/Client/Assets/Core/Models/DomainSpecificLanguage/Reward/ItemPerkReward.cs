@@ -108,9 +108,9 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
                 }
                 if (current is CompositeRewardResult compositeResult)
                 {
-                    for (int i = compositeResult.Results.Count - 1; i >= 0; i--)
+                    for (int i = compositeResult.RewardResults.Count - 1; i >= 0; i--)
                     {
-                        stack.Push(compositeResult.Results[i]);
+                        stack.Push(compositeResult.RewardResults[i]);
                     }
                 }
             }

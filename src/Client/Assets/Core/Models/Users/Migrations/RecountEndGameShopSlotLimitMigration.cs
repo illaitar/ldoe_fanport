@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using Assets.Core.Extensions;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {
@@ -63,7 +64,7 @@ namespace Assets.Core.Models.Users.Migrations
             var itemsNode = GetHomeFurnitureItemsNode(node);
             foreach (var itemPair in itemsNode)
             {
-                var itemNode = itemsNode.GetNode(itemPair);
+                var itemNode = itemsNode.GetNode(itemPair.Key);
                 if (itemNode.GetString("description_id", "") == _furnitureId)
                 {
                     count++;
@@ -84,7 +85,7 @@ namespace Assets.Core.Models.Users.Migrations
             var furnitureItems = GetHomeFurnitureItemsNode(node);
             foreach (var itemPair in furnitureItems)
             {
-                var itemNode = furnitureItems.GetNode(itemPair);
+                var itemNode = furnitureItems.GetNode(itemPair.Key);
                 var buildingNode = itemNode.GetOrCreateNode("building");
                 var invNode = buildingNode.GetOrCreateNode("inventories");
                 count += CountStackInInventories(invNode);
@@ -110,12 +111,12 @@ namespace Assets.Core.Models.Users.Migrations
             int count = 0;
             foreach (var invPair in inventoriesNode)
             {
-                var invEntry = inventoriesNode.GetNode(invPair);
+                var invEntry = inventoriesNode.GetNode(invPair.Key);
                 var inventoryNode = invEntry.GetOrCreateNode("inventory");
                 var cellsNode = inventoryNode.GetOrCreateNode("cells");
                 foreach (var cellPair in cellsNode)
                 {
-                    var cellNode = cellsNode.GetNode(cellPair);
+                    var cellNode = cellsNode.GetNode(cellPair.Key);
                     if (cellNode.GetString("stack_id", "") == _keymatStackId)
                     {
                         var stackNode = cellNode.GetOrCreateNode("stack");

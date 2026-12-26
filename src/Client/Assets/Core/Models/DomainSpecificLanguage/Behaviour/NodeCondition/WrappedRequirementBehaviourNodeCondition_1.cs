@@ -16,7 +16,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
             _arguments.AddEntity("player", player);
             _arguments.AddEntity("location", location);
             _arguments.AddEntity("character", behaviourOwner);
-            bool result = Description.Requirement.Check(GetEntity(player, location, behaviourOwner), _arguments);
+            bool result = _description.Requirement.Check(GetEntity(player, location, behaviourOwner), _arguments);
             _arguments.Clear();
             return result;
         }

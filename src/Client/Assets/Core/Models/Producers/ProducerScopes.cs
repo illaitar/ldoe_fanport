@@ -71,7 +71,7 @@ namespace Assets.Core.Models.Producers
                 case ProducerScopeKind.Location:
                     scope = ForLocation(location);
                     return scope != null;
-                case ProducerScopeKind.Player:
+                case ProducerScopeKind.Global:
                     scope = Root;
                     return true;
                 default:

@@ -6,6 +6,7 @@ using Assets.Core.UI.Common.RenderTextures;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
+using Extensions;
 
 namespace Assets.Core.UI.Common.RawImageModel
 {

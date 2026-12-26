@@ -313,7 +313,7 @@ namespace Assets.Core.Models.Location
                     continue;
                 }
                 incompatibleScenarios.Add(rule.IncompatibleScenarioIds);
-                foreach (string id in rule.Scenario.ScenarioIds)
+                foreach (string id in rule.Scenario.ScenarioIds())
                 {
                     if (!incompatibleScenarios.Contains(id) && yieldedScenarios.Add(id))
                     {
@@ -322,7 +322,7 @@ namespace Assets.Core.Models.Location
                 }
                 if (rule.ChildScenarios.Count > 0)
                 {
-                    foreach (string id in rule.ChildScenarios.SelectMany(childScenario => childScenario.ScenarioIds))
+                    foreach (string id in rule.ChildScenarios.SelectMany(childScenario => childScenario.ScenarioIds()))
                     {
                         if (yieldedScenarios.Add(id))
                         {

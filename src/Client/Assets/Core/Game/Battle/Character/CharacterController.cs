@@ -257,9 +257,9 @@ namespace Assets.Core.Game.Battle.Character
             CharacterContainer.EnemyMarckController.Init(_battleController.BattleContext, this);
 
             UseTargetChecker = new TargetCheckerController<IUseTargetController>(_manager, _battleController.UseTargetController, Model, CharacterContainer.UseMarckController);
-            UseTargetChecker.ChangeTarget += OnUseTargetChange;
+            UseTargetChecker.OnVisionChange += OnUseTargetChange;
             EnemyTargetChecker = new TargetCheckerController<IEnemyTargetController>(_manager, _battleController.EnemyTargetController, Model, CharacterContainer.EnemyMarckController);
-            EnemyTargetChecker.ChangeTarget += OnEnemyTargetChange;
+            EnemyTargetChecker.OnVisionChange += OnEnemyTargetChange;
 
             if (CharacterContainer.DoorTriggerController != null)
             {
@@ -369,7 +369,7 @@ namespace Assets.Core.Game.Battle.Character
             {
                 if (extensionDesc.Check(_battleController.BattleContext, Model))
                 {
-                    ICharacterExtension extension = FactoryManager.Instance.Build<ICharacterExtension>(extensionDesc.Type, _manager, _battleController, this, extensionDesc);
+                    ICharacterExtension extension = FactoryManager.Factory.Build<ICharacterExtension>(extensionDesc.Type, _manager, _battleController, this, extensionDesc);
                     extension.Activate();
                     _extensionControllers.Add(extension);
                 }
@@ -383,10 +383,10 @@ namespace Assets.Core.Game.Battle.Character
                 SfxInstanceController breathSfx = CharacterContainer.BreathSfx;
                 if (breathSfx != null)
                 {
-                    breathSfx.Deactivate(0f);
+                    breathSfx.Stop(0f);
                     if (_battleController.LocationController.ViewDescription.Breath)
                     {
-                        breathSfx.Activate(false);
+                        breathSfx.Play(null);
                     }
                 }
             }
@@ -694,7 +694,7 @@ namespace Assets.Core.Game.Battle.Character
             }
 
             DelayLocationActionDescription actionDesc = References.Instance.LocationActions.Get<DelayLocationActionDescription>("delay_dragbox_drop");
-            ILocationAction action = FactoryManager.Instance.Build<ILocationAction>(actionDesc.Type, actionDesc, _battleController.BattleContext, Model, null);
+            ILocationAction action = FactoryManager.Factory.Build<ILocationAction>(actionDesc.Type, actionDesc, _battleController.BattleContext, Model, null);
             _manager.LocationsManager.Current.Actions.AddAction(action);
             CharacterContainer.AnimatorController.DropTheBox(0);
             Vector3 forward = CharacterContainer.Transfrom.rotation * Vector3.forward * 0.74f;
@@ -756,12 +756,12 @@ namespace Assets.Core.Game.Battle.Character
             {
                 foreach (SfxInstanceController fxPlace in CharacterContainer.FxPlaces)
                 {
-                    fxPlace.Deactivate(0f);
+                    fxPlace.Stop(0f);
                 }
             }
             else
             {
-                CharacterContainer.FxPlaces[fx].Activate(false);
+                CharacterContainer.FxPlaces[fx].Play(null);
             }
 
             if (!string.IsNullOrEmpty(sound))
@@ -794,7 +794,7 @@ namespace Assets.Core.Game.Battle.Character
         // PORTED_RVA: 0x4baac98
         private void OnTalk(string phrase, NotifyHudType hudType, float duration, bool doTranslateTerm)
         {
-            _battleController.BattleUiController.Speech(CachedTransform, hudType, NotifyHudPriority.Medium, phrase, duration, 2f, doTranslateTerm);
+            _battleController.BattleUiController.Speech(CachedTransform, hudType, NotifyHudPriority.Normal, phrase, duration, 2f, doTranslateTerm);
         }
 
         // PORTED_RVA: 0x4baad0c
@@ -831,7 +831,7 @@ namespace Assets.Core.Game.Battle.Character
             {
                 CharacterStateChangeLocationActionDescription disableDesc =
                     (CharacterStateChangeLocationActionDescription)_manager.References.LocationActions["disable_actions"];
-                ILocationAction disableAction = FactoryManager.Instance.Build<ILocationAction>(disableDesc.Type, disableDesc, _battleController.BattleContext, Model, null);
+                ILocationAction disableAction = FactoryManager.Factory.Build<ILocationAction>(disableDesc.Type, disableDesc, _battleController.BattleContext, Model, null);
                 _battleController.Location.Actions.AddAction(disableAction);
             }
         }
@@ -940,7 +940,7 @@ namespace Assets.Core.Game.Battle.Character
         // PORTED_RVA: 0x4bab7fc
         private void OnChangePosition(Vector3 oldPosition, Vector3 newPosition, bool sync, bool strictConfirm)
         {
-            _battleController.Location.HysteresisZoneLocationObject.Process(newPosition, oldPosition, _battleController.BattleContext, Model);
+            _battleController.Location.HysteresisZoneLocationObject.Process(_battleController.BattleContext, Model, newPosition, oldPosition);
             if (_paintObject != null)
             {
                 _paintObject.UpdatePaintTexture();
@@ -1486,7 +1486,7 @@ namespace Assets.Core.Game.Battle.Character
             }
 
             await CharacterContainer.AnimatorController.SetWeaponAsync(weaponView.PoolId, this, Model.WeaponStack, false, weaponView.CountRefill, urgentWeaponSet, _cancellationToken);
-            if (_cancellationToken.IsCanceled)
+            if (_cancellationToken.IsCancelled)
             {
                 return;
             }
@@ -1516,7 +1516,7 @@ namespace Assets.Core.Game.Battle.Character
             {
                 List<KeyValuePair<WeaponGenerationView, bool>> views = new List<KeyValuePair<WeaponGenerationView, bool>>
                 {
-                    new KeyValuePair<WeaponGenerationView, bool>(CharacterContainer.AnimatorController.WeaponContainer.GenerationView, true)
+                    new KeyValuePair<WeaponGenerationView, bool>(CharacterContainer.AnimatorController.WeaponContainer.WeaponGenerationView, true)
                 };
                 WeaponGenerationData data = new WeaponGenerationData(Model, weaponStack, string.Empty);
                 return _battleController.WeaponGenerationController.GenerateWeaponAsync(views, data, true);
@@ -1656,7 +1656,7 @@ namespace Assets.Core.Game.Battle.Character
             IActionDescription action = value ? _stealthOnAction : _stealthOffAction;
             if (action.Check(Model, null))
             {
-                action.Execute(Model, null);
+                action.Make(Model, null);
             }
         }
 
@@ -1860,8 +1860,8 @@ namespace Assets.Core.Game.Battle.Character
             ModelView.Dispose();
             DetachBounds();
 
-            UseTargetChecker.ChangeTarget -= OnUseTargetChange;
-            EnemyTargetChecker.ChangeTarget -= OnEnemyTargetChange;
+            UseTargetChecker.OnVisionChange -= OnUseTargetChange;
+            EnemyTargetChecker.OnVisionChange -= OnEnemyTargetChange;
             SetUseTarget(null);
             SetEnemyTarget(null);
 
@@ -1940,7 +1940,7 @@ namespace Assets.Core.Game.Battle.Character
                 SfxInstanceController breathSfx = CharacterContainer.BreathSfx;
                 if (breathSfx != null)
                 {
-                    breathSfx.Deactivate(0f);
+                    breathSfx.Stop(0f);
                 }
             }
 

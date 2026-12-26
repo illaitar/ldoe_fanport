@@ -34,7 +34,7 @@ namespace Assets.Core.Models.Characters.Skins.CustomSkinControllers
         {
             IDictionary<string, object> customSettings = Skin.ViewDescription.CustomSettings;
             string prefabName = customSettings.GetString("prefab", string.Empty);
-            BundleLoader loader = _manager.LoadManager.GetLoader(Assets.Core.Manager.LoaderType.Other);
+            BundleLoader loader = _manager.LoadManager.GetLoader(global::Assets.Core.Manager.LoaderType.Other);
             GameObject prefab = loader.Get<GameObject>(prefabName);
             Vector3 positionOffset = customSettings.GetVector3("position_offset");
             Vector3 rotationOffset = customSettings.GetVector3("rotation_offset");
@@ -47,7 +47,7 @@ namespace Assets.Core.Models.Characters.Skins.CustomSkinControllers
             AddCatBehaviour(avatarId);
             UpdateByNode(_catBehaviour.CurrentNode);
 
-            BundleLoader dissolverLoader = _manager.LoadManager.GetLoader(Assets.Core.Manager.LoaderType.Other);
+            BundleLoader dissolverLoader = _manager.LoadManager.GetLoader(global::Assets.Core.Manager.LoaderType.Other);
             CommonRateSystem<IUpdated> commonRateSystem = _manager.Engine.GetSystem<CommonRateSystem<IUpdated>>("common_rate_system");
             _meshDissolver = new Dissolver(dissolverLoader, commonRateSystem);
             _meshDissolver.Activate();
@@ -62,7 +62,7 @@ namespace Assets.Core.Models.Characters.Skins.CustomSkinControllers
             AvatarDescription avatarDescription = _manager.References.Avatars[avatarId];
             _catCharacter = new CharacterModel("cat_backpack", avatarDescription, _manager.EntityContext, EmptyRaw.Default);
             _battleController.BattleContexts[_catCharacter] = _battleController.BattleContext;
-            _catBehaviour = (StateMachineBehaviour)((ExternalBehaviour)_catCharacter.Behaviour).Behaviour;
+            _catBehaviour = (global::Assets.Core.Models.DomainSpecificLanguage.Behaviour.StateMachineBehaviour)((ExternalBehaviour)_catCharacter.Behaviour).Behaviour;
             _catBehaviour.Init(_catCharacter);
             _catBehaviour.Reset();
             _battleController.AiSystem.Add(_catCharacter);

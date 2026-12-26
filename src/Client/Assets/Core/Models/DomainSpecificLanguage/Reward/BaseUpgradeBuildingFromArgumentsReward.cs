@@ -63,10 +63,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         protected void LogAndSendError(string message)
         {
             FirstCustomException exception = new FirstCustomException(LogPrefix, message, new StackTrace().ToString());
-            if (CrashlyticsManager.Enabled)
-            {
-                CrashlyticsManager.LogException(exception);
-            }
+            CrashlyticsManager.LogException(exception);
         }
 
         protected abstract IAwaiter<IRewardResult> InnerAwardAsync(IEntity entity, IArguments arguments = null);

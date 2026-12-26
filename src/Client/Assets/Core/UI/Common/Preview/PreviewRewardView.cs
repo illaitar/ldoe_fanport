@@ -6,6 +6,7 @@ using Assets.Core.UI.Common.RawImageModel;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Extensions;
 
 namespace Assets.Core.UI.Common.Preview
 {

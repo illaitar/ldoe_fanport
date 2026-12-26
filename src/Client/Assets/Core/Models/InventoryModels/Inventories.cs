@@ -414,7 +414,7 @@ namespace Assets.Core.Models.InventoryModels
         // PORTED_RVA: 0x5d58ce0
         public int GetStackMaxAmountInCell(IInventoryStack stack)
         {
-            return GetStackMaxAmountInCell(stack.Id, stack.GetMaxAmount());
+            return GetStackMaxAmountInCell(stack.Id, stack.DefaultMaxAmount());
         }
 
         // PORTED_RVA: 0x5d58da0

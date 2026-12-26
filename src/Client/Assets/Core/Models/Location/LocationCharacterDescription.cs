@@ -70,7 +70,7 @@ namespace Assets.Core.Models.Location
             character.SetTriggerAssociations(Triggers);
             foreach (BlackboardInjectionEntry injection in _blackboardInjections)
             {
-                injection.ApplyTo(character);
+                injection.ApplyTo(character, (global::Kefir.Blackboard.Blackboard)null);
             }
             foreach (string party in Parties)
             {

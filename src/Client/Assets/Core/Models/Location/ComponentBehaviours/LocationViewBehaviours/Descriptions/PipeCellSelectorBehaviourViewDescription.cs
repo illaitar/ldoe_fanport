@@ -9,6 +9,7 @@ using Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours.Con
 using Assets.Core.Models.Users;
 using Extensions;
 using UnityEngine;
+using Assets.Core.Manager;
 
 namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours.Descriptions
 {
@@ -53,7 +54,7 @@ namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours
         // PORTED_RVA: 0x5d21090
         public PipeSelectorContainer CreateSelectorContainer(BattleController battleController)
         {
-            PipeSelectorContainer prefab = battleController.Manager.LoadManager.GetLoader(LoaderType.Location)
+            PipeSelectorContainer prefab = battleController.Manager.LoadManager.GetLoader(LoaderType.Builder)
                 .Get<GameObject>(_selectorPrefabContainerPath)
                 .GetComponent<PipeSelectorContainer>();
             return Object.Instantiate(prefab, battleController.BuilderController.CachedTransform, false);
@@ -64,12 +65,12 @@ namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours
         {
             if (selectorViewComponent.Enable)
             {
-                Vector3 cellPosition = LBViewHelper.GetCellPosition(builderController.Location.Description, selectorViewComponent.CellIndex);
-                selectorContainer.CornersAnimator.Show(cellPosition, pipesView.GetPipeType(selectorViewComponent.CellIndex), pipesView.SupplyId);
+                Vector3 cellPosition = LBViewHelper.GetCellPosition(builderController.LocationModel.Description, selectorViewComponent.CellIndex);
+                selectorContainer.CornersAnimatorComponent.Show(cellPosition, pipesView.GetPipeType(selectorViewComponent.CellIndex), pipesView.SupplyId);
             }
             else
             {
-                selectorContainer.CornersAnimator.Hide();
+                selectorContainer.CornersAnimatorComponent.Hide();
             }
         }
 

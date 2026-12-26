@@ -43,7 +43,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LyingObjects.Components
         {
             if (_hpHudController != null)
             {
-                _hpHudController.UpdateHp(newValue, _healthComponent.MaxValue);
+                _hpHudController.UpdateHp(newValue, _healthComponent.Amount);
             }
 
             if (newValue <= 0 && _stateResource.GetValue() == ComponentDescription.ActiveState)
@@ -57,7 +57,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LyingObjects.Components
         {
             if (newValue == ComponentDescription.ActiveState)
             {
-                _healthComponent.SetAmount(_context.LocationModel, _locationObject, _healthComponent.MaxValue);
+                _healthComponent.SetAmount(_context.LocationModel, _locationObject, _healthComponent.Amount);
             }
 
             UpdateHpHud(newValue);
@@ -80,7 +80,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LyingObjects.Components
             RestoreRepairState();
             if (!string.IsNullOrEmpty(ComponentDescription.InterruptEventId))
             {
-                _context.ModelView.GameEvents.TriggerEvent(ComponentDescription.InterruptEventId);
+                _context.ManagerModelView.GameEventsManager.TriggerEvent(ComponentDescription.InterruptEventId);
             }
 
             StopProducer();
@@ -163,12 +163,12 @@ namespace Assets.Core.Game.Battle.Location.Generation.LyingObjects.Components
 
             if (_hpHudController == null)
             {
-                _hpHudController = _context.ModelView.CacheManager.Take<MainUiHudLocationObjectController>(GameCache.CacheType.Object, _healthComponent.HpBarPrefabPoolId);
-                _hpHudController.Init(_context.ModelView.ViewContext, _locationObjectContainer.GetTransform(), _healthComponent.HpBarOffset, _healthResource.GetValue(), _healthComponent.MaxValue);
+                _hpHudController = _context.ManagerModelView.CacheManager.Take<MainUiHudLocationObjectController>(Manager.CacheType.Object, _healthComponent.HpBarPrefabPoolId);
+                _hpHudController.Init(_context.ManagerModelView.ViewContext, _locationObjectContainer.GetTransform(), _healthComponent.HpBarOffset, _healthResource.GetValue(), _healthComponent.Amount);
             }
             else
             {
-                _hpHudController.UpdateHp(_healthResource.GetValue(), _healthComponent.MaxValue);
+                _hpHudController.UpdateHp(_healthResource.GetValue(), _healthComponent.Amount);
             }
         }
 

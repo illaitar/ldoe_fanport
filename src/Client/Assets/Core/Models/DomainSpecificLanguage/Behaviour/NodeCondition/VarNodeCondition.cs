@@ -9,7 +9,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
         // PORTED_RVA: 0x46cbac4
         public override bool Check(Player player, LocationModel location, CharacterModel behaviourOwner)
         {
-            return behaviourOwner.GetVar(Description.Key) >= Description.Value;
+            return behaviourOwner.GetVar(_description.Key) >= _description.Value;
         }
 
         // PORTED_RVA: 0x46cbb40

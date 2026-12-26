@@ -171,7 +171,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LyingObjects.LyingObjectCo
         private IEnumerator SuperGameDelay()
         {
             yield return new WaitForSeconds(1.2f);
-            SlotMachineStates.StopAnimations();
+            SlotMachineStates.Reset();
             SuperGameStart?.Invoke();
         }
 

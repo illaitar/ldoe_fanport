@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using Assets.Core.Extensions;
 using Assets.Core.Models.Users.Migrations.MigrationReferences;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {

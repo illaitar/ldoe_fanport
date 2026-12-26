@@ -4,6 +4,7 @@
 using System.Collections.Generic;
 using Assets.Core.Extensions;
 using Assets.Core.Models.Users.Migrations.MigrationsRequirements;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {
@@ -25,7 +26,7 @@ namespace Assets.Core.Models.Users.Migrations
         // PORTED_RVA: 0x602b6f0
         public override void Migrate(IDictionary<string, object> node)
         {
-            if (_requirement.IsMeet(Context, node))
+            if (_requirement.Check(Context, node))
             {
                 _migration.Migrate(node);
             }

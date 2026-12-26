@@ -107,7 +107,7 @@ namespace Assets.Core.Models.Builder.Workbench
         {
             for (int i = 0; i < _price.Count; i++)
             {
-                if (!inventory.Contains(_price[i]))
+                if (!inventory.Contains(_price[i].Item1))
                 {
                     return false;
                 }
@@ -141,7 +141,7 @@ namespace Assets.Core.Models.Builder.Workbench
             References references,
             WorkbenchRecipeRewardStackContext rewardStackContext)
         {
-            InventoryStackDescription descr = References.Instance.StackDescriptions[rewardStackContext.StackId];
+            InventoryStackDescription descr = References.Instance.InventoryStacks[rewardStackContext.StackId];
             IInventoryStack stack = FactoryManager.Factory.Build<IInventoryStack>(
                 descr.Type,
                 new object[]
@@ -183,7 +183,7 @@ namespace Assets.Core.Models.Builder.Workbench
                 int amount = price.Item2.GetValue();
                 if (workbench.InputInventories.RemoveStackAmount(price.Item1, amount))
                 {
-                    InventoryStackDescription descr = player.Context.References.StackDescriptions[price.Item1];
+                    InventoryStackDescription descr = player.Context.References.InventoryStacks[price.Item1];
                     if (descr.Tags.Contains("transport_fuel"))
                     {
                         player.Context.AnalyticsManager.SendGasolineUseOnFurniture(workbench.Id, amount);

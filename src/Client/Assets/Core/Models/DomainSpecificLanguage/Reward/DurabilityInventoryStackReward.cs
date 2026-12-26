@@ -54,7 +54,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
             {
                 stack.ChangeDurability((int)_durability.Generate(entity, arguments) - stack.Durability);
             }
-            stack.SetViewId(ViewId);
+            stack.SetAdditionalData(AdditionalData);
             return stack;
         }
 

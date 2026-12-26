@@ -43,7 +43,7 @@ namespace Assets.Core.Game.Battle
             _battleContext = _battleController.BattleContext;
             _transportControllers = transportControllers;
             _playerTransports = new List<TransportModel>(2);
-            _locationTransportModels = _battleController.Location.TransportModels;
+            _locationTransportModels = _battleController.Location.LocationTransports;
             _args = new Arguments();
             _args.AddEntity("player", _manager.Player);
             _args.Set<IEntity>("location", _locationController.LocationModel);
@@ -164,7 +164,7 @@ namespace Assets.Core.Game.Battle
                 Quaternion.Euler(rotation),
                 _battleController.LocationController.LocationContainer.LocationTransform);
             StaticTransportContainer container = instance.GetComponent<StaticTransportContainer>();
-            GeneralTransportController controller = FactoryManager.Instance.Build<GeneralTransportController>(
+            GeneralTransportController controller = FactoryManager.Factory.Build<GeneralTransportController>(
                 transport.TransportType,
                 new object[] { container });
             controller.Init(_battleController, container, transport, true);
@@ -236,7 +236,7 @@ namespace Assets.Core.Game.Battle
                 rotation,
                 _locationController.LocationContainer.LocationTransform);
             StaticTransportContainer container = instance.GetComponent<StaticTransportContainer>();
-            GeneralTransportController newController = FactoryManager.Instance.Build<GeneralTransportController>(model.TransportType);
+            GeneralTransportController newController = FactoryManager.Factory.Build<GeneralTransportController>(model.TransportType);
             newController.Init(_battleController, container, model, true);
             _transportControllers.Add(model, newController);
         }

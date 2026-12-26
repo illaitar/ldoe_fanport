@@ -22,7 +22,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
             {
                 foreach (IInventoryCell cell in inventory.Cells)
                 {
-                    if (!cell.IsEmpty() && cell.Stack.Id == Description.Tool)
+                    if (!cell.IsEmpty() && cell.Stack.Id == _description.Tool)
                     {
                         return true;
                     }

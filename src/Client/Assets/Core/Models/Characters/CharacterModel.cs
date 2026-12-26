@@ -177,16 +177,16 @@ namespace Assets.Core.Models.Characters
         public bool InitedPosition { get; private set; }
 
         // PORTED_RVA: 0x5e3a8a4
-        public override Vector3 Position => _position.Get();
+        public override Vector3 Position => _position.Value;
 
         // PORTED_RVA: 0x5e3a8c0
-        public Vector3 Rotation => _rotation.Get();
+        public Vector3 Rotation => _rotation.Value;
 
         // PORTED_RVA: 0x5e3a8dc
         // PORTED_RVA: 0x5e3a954
         public Vector3? SpawnPosition
         {
-            get => _spawnPosition != null ? _spawnPosition.Get() : (Vector3?)null;
+            get => _spawnPosition != null ? _spawnPosition.Value : (Vector3?)null;
             set
             {
                 if (_spawnPosition == null)
@@ -233,7 +233,7 @@ namespace Assets.Core.Models.Characters
         public ActualProperty<bool> IsAiDriven { get; }
 
         // PORTED_RVA: 0x5e3ad30
-        public Bounds Bounds => _boundsProperty.Get();
+        public Bounds Bounds => _boundsProperty.Value;
 
         // PORTED_RVA: 0x5e3ad74
         public bool IsLastHitCritical => _lastHitInfo.AdditionalInfo.Item3;
@@ -290,7 +290,7 @@ namespace Assets.Core.Models.Characters
         // PORTED_RVA: 0x5e3af64
         public bool IsWeaponActivated => _weaponCell.IsEmpty() || _isWeaponActivated;
 
-        public RotationClamp RotationClamp { get; private set; } = new RotationClamp(Vector3.zero, 0f, 0f, 0f);
+        public RotationClamp RotationClamp { get; private set; } = RotationClamp.CreateEmpty();
         public HashSet<string> Parties { get; }
         public AvatarDescription AvatarDescription { get; }
 
@@ -606,7 +606,7 @@ namespace Assets.Core.Models.Characters
                 return;
             }
 
-            foreach (Assets.Core.Models.Resources.DynamicResource.DynamicResource dynamicStat in Stats.Values.OfType<Assets.Core.Models.Resources.DynamicResource.DynamicResource>())
+            foreach (global::Assets.Core.Models.Resources.DynamicResource.DynamicResource dynamicStat in Stats.Values.OfType<global::Assets.Core.Models.Resources.DynamicResource.DynamicResource>())
             {
                 dynamicStat.RestoreModifiers();
             }
@@ -617,7 +617,7 @@ namespace Assets.Core.Models.Characters
         // PORTED_RVA: 0x5e40c1c
         public override void SetUId(string uid)
         {
-            UId = CharacterId + uid;
+            base.SetUId(CharacterId + uid);
         }
 
         // PORTED_RVA: 0x5e40c84
@@ -635,13 +635,13 @@ namespace Assets.Core.Models.Characters
         // PORTED_RVA: 0x5e40c88
         public void SetSpeedProperty(Vector3 speedVector)
         {
-            _speedProperty.Set(speedVector);
+            _speedProperty.Value = speedVector;
         }
 
         // PORTED_RVA: 0x5e40ca4
         public void SetBounds(Bounds bounds)
         {
-            _boundsProperty.Set(bounds);
+            _boundsProperty.Value = bounds;
         }
 
         // PORTED_RVA: 0x5e40ce8
@@ -733,7 +733,7 @@ namespace Assets.Core.Models.Characters
             }
 
             IInventoryStack stack = DragBox.InventoryParts[0].Cells[0].Stack;
-            new ConsumeInventoryItemBehaviour(EmptyRaw.Default).Action(0, location, this, DragBox, Context.References, stack);
+            new ConsumeInventoryItemBehaviour(EmptyRaw.Default).Use(player, location, this, DragBox, Context.References, stack);
             location.DragBoxDrop(stack, position, rotation);
         }
 
@@ -879,14 +879,14 @@ namespace Assets.Core.Models.Characters
             {
                 if (_weaponCell.Stack is IDurabilityInventoryStack durabilityStack)
                 {
-                    if (durabilityStack.Durability > 0 || !durabilityStack.DurabilityStackDescription.DeleteIfEmpty)
+                    if (durabilityStack.Durability > 0 || !durabilityStack.DurabilityStackDescription.Brokeable)
                     {
                         weaponId = durabilityStack.Id;
                     }
                 }
                 else
                 {
-                    IInventoryStackDescription description = _weaponCell.Stack.GetDescription();
+                    InventoryStackDescription description = _weaponCell.Stack.GetDescription();
                     AnalyticsManager.TrackClientError("error_id_19_reason_stack_" + description.Id, string.Empty);
                 }
             }
@@ -931,12 +931,12 @@ namespace Assets.Core.Models.Characters
 
             string inventoryId = AvatarDescription.InventoryId;
             InventoryDescription inventoryDescr = Context.References.Inventories[inventoryId];
-            Inventory inventory = new Inventory(this, inventoryId, inventoryDescr, Inventories.Owned, EmptyRaw.Default);
+            Inventory inventory = new Inventory(this, inventoryId, 0, inventoryDescr, Inventories.Owned, EmptyRaw.Default);
             Inventories.AddInventory(inventory);
 
             string equipId = AvatarDescription.EquipId;
             InventoryDescription equipDescr = Context.References.Inventories[equipId];
-            Inventory equip = new Inventory(this, equipId, equipDescr, Equip.Owned, EmptyRaw.Default);
+            Inventory equip = new Inventory(this, equipId, 0, equipDescr, Equip.Owned, EmptyRaw.Default);
             Equip.AddInventory(equip);
 
             UpdateTaggedEquip();
@@ -984,7 +984,7 @@ namespace Assets.Core.Models.Characters
 
             string dragBoxId = avatarDescription.DragBoxId;
             InventoryDescription dragBoxDescr = Context.References.Inventories[dragBoxId];
-            Inventory dragBox = new Inventory(this, dragBoxId, dragBoxDescr, DragBox.Owned, EmptyRaw.Default);
+            Inventory dragBox = new Inventory(this, dragBoxId, 0, dragBoxDescr, DragBox.Owned, EmptyRaw.Default);
             DragBox.AddInventory(dragBox);
         }
 
@@ -1116,8 +1116,8 @@ namespace Assets.Core.Models.Characters
         {
             foreach (AvatarInventoryItemDescription itemData in initData)
             {
-                string stackId = itemData.StackId;
-                int count = UnityEngine.Random.Range(itemData.MinCount, itemData.MaxCount + 1);
+                string stackId = itemData.ItemId;
+                int count = UnityEngine.Random.Range(itemData.MinAmount, itemData.MaxAmount + 1);
                 InventoryStackDescription stackDescription = Context.References.InventoryStacks[stackId];
                 IInventoryStack stack = FactoryManager.Factory.Build<IInventoryStack>(stackDescription.Type, stackId, stackDescription, EmptyRaw.Default);
                 if (stack is IDurabilityInventoryStack durabilityStack)
@@ -1170,35 +1170,35 @@ namespace Assets.Core.Models.Characters
         // PORTED_RVA: 0x5e44038
         private void SetPosition(Vector3 position, bool sendEvent, bool strictConfirm, bool adjustYPosition, bool lightweightPhysics)
         {
-            Vector3 oldPosition = _position.Get();
-            _position.Set(position);
+            Vector3 oldPosition = _position.Value;
+            _position.Value = position;
             if (sendEvent)
             {
                 OnChangeUpdatePosition?.Invoke(oldPosition, position, true, strictConfirm, adjustYPosition, lightweightPhysics);
             }
 
-            OnChangePosition?.Invoke(oldPosition, _position.Get(), sendEvent, strictConfirm);
+            OnChangePosition?.Invoke(oldPosition, _position.Value, sendEvent, strictConfirm);
         }
 
         // PORTED_RVA: 0x5e44234
         public void SetCustomPosition(Vector3 position)
         {
-            _position.Set(position);
+            _position.Value = position;
         }
 
         // PORTED_RVA: 0x5e44250
         public void SetDeathPosition(Vector3 position)
         {
-            Vector3 oldPosition = _position.Get();
-            _position.Set(position);
-            OnChangePosition?.Invoke(oldPosition, _position.Get(), false, false);
+            Vector3 oldPosition = _position.Value;
+            _position.Value = position;
+            OnChangePosition?.Invoke(oldPosition, _position.Value, false, false);
         }
 
         // PORTED_RVA: 0x5e44178
         public void SetRotation(Vector3 rotation, bool sendEvent = true)
         {
             Vector3 clampedRotation = RotationClamp.Clamp(rotation);
-            _rotation.Set(clampedRotation);
+            _rotation.Value = clampedRotation;
             if (sendEvent)
             {
                 OnChangeRotation?.Invoke(clampedRotation);
@@ -1209,13 +1209,13 @@ namespace Assets.Core.Models.Characters
         public void SetRotationClamp(RotationClamp clamp)
         {
             RotationClamp = clamp;
-            SetRotation(_rotation.Get(), true);
+            SetRotation(_rotation.Value, true);
         }
 
         // PORTED_RVA: 0x5e44400
         public void ClearRotationClamp()
         {
-            RotationClamp = new RotationClamp(Vector3.zero, 0f, 0f, 0f);
+            RotationClamp = RotationClamp.CreateEmpty();
         }
 
         // PORTED_RVA: 0x5e4446c
@@ -1233,7 +1233,7 @@ namespace Assets.Core.Models.Characters
         // PORTED_RVA: 0x5e44480
         private Vector3 UpdateSpeedProperty()
         {
-            return Quaternion.Euler(_rotation.Get()) * Vector3.forward * CurrentSpeed;
+            return Quaternion.Euler(_rotation.Value) * Vector3.forward * CurrentSpeed;
         }
 
         // PORTED_RVA: 0x5e4456c
@@ -1521,7 +1521,7 @@ namespace Assets.Core.Models.Characters
                 CheckAndMakeDrop(arguments);
             }
 
-            Context.GameEventsManager.TriggerEvent(new EntityKilledEventData(AvatarDescription.Id));
+            Context.ModelView.GameEventsManager.TriggerEvent(new EntityKilledEventData(AvatarDescription.Id));
             Context.Player.PlayerBattleModel.CharacterDeath(this, _deathReason, Position);
             Died?.Invoke(this);
         }
@@ -1554,7 +1554,7 @@ namespace Assets.Core.Models.Characters
             string deadInventoryId = GetDeadInventory(itemsCount);
             InventoryDescription inventoryDescription = Context.References.Inventories[deadInventoryId];
             bool owned = GameManager.Instance.Player == player;
-            Inventory deadInventory = new Inventory(this, deadInventoryId, inventoryDescription, owned, EmptyRaw.Default);
+            Inventory deadInventory = new Inventory(this, deadInventoryId, 0, inventoryDescription, owned, EmptyRaw.Default);
 
             IEnumerable<IInventoryStack> inventoryLoot = GetLootFromInventories(fromInventories, new HashSet<string>());
             IEnumerable<IInventoryStack> equipLoot = GetLootFromInventories(fromEquipInventories, AvatarDescription.DisableDropEquip);
@@ -1696,7 +1696,7 @@ namespace Assets.Core.Models.Characters
         // PORTED_RVA: 0x5e40050
         public float GetMaximumMoveBlend()
         {
-            return _maximumMoveBlendCalculator.Get();
+            return _maximumMoveBlendCalculator.GetMaximumMoveBlend();
         }
 
         // PORTED_RVA: 0x5e472f8
@@ -1753,10 +1753,10 @@ namespace Assets.Core.Models.Characters
 
             bool isPlayerCharacter = UId == Context.Player.Character.UId;
             int absDiff = Math.Abs(diffAmount);
-            foreach (IDurabilityInventoryStack armorStack in Equip.GetStacksByTag<IDurabilityInventoryStack>("armor", false))
+            foreach (IDurabilityInventoryStack armorStack in Equip.GetStacksByTag<IDurabilityInventoryStack>("armor"))
             {
                 armorStack.ChangeDurability(diffAmount);
-                if (armorStack.Durability == 0 && armorStack.DurabilityStackDescription.DeleteIfEmpty)
+                if (armorStack.Durability == 0 && armorStack.DurabilityStackDescription.Brokeable)
                 {
                     Equip.RemoveStack(armorStack);
                 }
@@ -1773,7 +1773,7 @@ namespace Assets.Core.Models.Characters
         {
             if (Transport != null)
             {
-                return Transport.GetPointToFollow(ownerPosition);
+                return Transport.GetClosestPointToFollow(ownerPosition);
             }
 
             return Position;

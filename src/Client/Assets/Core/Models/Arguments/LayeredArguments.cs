@@ -102,7 +102,7 @@ namespace Assets.Core.Models.Arguments
         {
             if (_local.ContainsKey(key))
             {
-                IList<float> list = _local.GetFloatList(key);
+                List<float> list = _local.GetFloatList(key);
                 return list.Count > 0 ? list.GetVector3() : defaultValue;
             }
             return _parent != null ? _parent.GetVector3(key, defaultValue) : defaultValue;

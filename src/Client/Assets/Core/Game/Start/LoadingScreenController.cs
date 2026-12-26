@@ -108,7 +108,7 @@ namespace Assets.Core.Game.Start
         // PORTED_RVA: 0x4810834
         protected virtual void OnHidden()
         {
-            Manager.LoadingScreensManager.OnHideLocationScreen();
+            Manager.UnloadSplashScreen();
         }
 
         // PORTED_RVA: 0x4810924

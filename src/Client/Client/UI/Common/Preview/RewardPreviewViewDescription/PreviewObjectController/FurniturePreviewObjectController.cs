@@ -9,6 +9,7 @@ using Assets.Core.Game.Battle.Builder;
 using Assets.Core.Manager;
 using Assets.Core.Models.InventoryModels.InventoryStack.View;
 using UnityEngine;
+using Extensions;
 
 namespace Client.UI.Common.Preview.RewardPreviewViewDescription.PreviewObjectController
 {

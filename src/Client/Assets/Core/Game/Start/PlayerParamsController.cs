@@ -29,13 +29,13 @@ namespace Assets.Core.Game.Start
         public void Init(Player player, Framework.Legacy.Ecs.Resource.IResource snergyResource)
         {
             LimitedResource health = player.Resources.Get<LimitedResource>("health");
-            double healthAmount = health.Amount <= 0.0 ? health.Maximum : health.Amount;
+            double healthAmount = health.GetAmount() <= 0.0 ? health.Maximum : health.GetAmount();
             ConsumableResource hunger = player.Resources.Get<ConsumableResource>("hunger");
-            int hungerValue = (int)(hunger.Maximum - hunger.Amount);
+            int hungerValue = (int)(hunger.Maximum - hunger.GetAmount());
             string hungerText = hungerValue.ToString();
             Color hungerColor = (float)hungerValue / hunger.Maximum <= 0.2f ? BadColor : GoodColor;
             ConsumableResource thirst = player.Resources.Get<ConsumableResource>("thirst");
-            int thirstValue = (int)(thirst.Maximum - thirst.Amount);
+            int thirstValue = (int)(thirst.Maximum - thirst.GetAmount());
             string thirstText = thirstValue.ToString();
             Color thirstColor = (float)thirstValue / thirst.Maximum <= 0.2f ? BadColor : GoodColor;
             Color healthColor = healthAmount / health.Maximum <= 0.2 ? BadColor : GoodColor;

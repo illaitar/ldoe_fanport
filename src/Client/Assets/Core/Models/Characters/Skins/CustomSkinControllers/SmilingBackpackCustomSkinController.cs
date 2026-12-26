@@ -52,7 +52,7 @@ namespace Assets.Core.Models.Characters.Skins.CustomSkinControllers
             AvatarDescription avatarDescription = _manager.References.Avatars[avatarId];
             _backpackCharacter = new CharacterModel("smiling_backpack", avatarDescription, _manager.EntityContext, EmptyRaw.Default);
             _battleController.BattleContexts[_backpackCharacter] = _battleController.BattleContext;
-            _aiBehaviour = (StateMachineBehaviour)((ExternalBehaviour)_backpackCharacter.Behaviour).Behaviour;
+            _aiBehaviour = (global::Assets.Core.Models.DomainSpecificLanguage.Behaviour.StateMachineBehaviour)((ExternalBehaviour)_backpackCharacter.Behaviour).Behaviour;
             _aiBehaviour.Init(_backpackCharacter);
             _aiBehaviour.Reset();
             _battleController.AiSystem.Add(_backpackCharacter);

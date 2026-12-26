@@ -39,7 +39,7 @@ namespace Assets.Core.Models.Builder.Workbench.ServerAdapter
             _startProcess = awaiter;
             _stopProcess = awaiter;
             awaiter.Complete(new ValueTuple<IEither<IValue, IValue>, bool>(
-                ValueExtensions.Consts.EmptyRight, false));
+                global::Models.Extensions.ValueExtensions.Consts.EmptyRight, false));
         }
 
         // PORTED_RVA: 0x5ea9c88
@@ -58,16 +58,16 @@ namespace Assets.Core.Models.Builder.Workbench.ServerAdapter
             IServerWorkbenchCommandContext buildContext)
         {
             await WaitForCompletion();
-            if (context.SyncModels.UserEntities.UserEntity.PrimitiveWorkbenchCollection
-                .TryGetPrimitiveWorkbench(buildContext.WorkbenchGuid, out IPrimitiveWorkbench serverWorkbench)
-                && serverWorkbench.IsStarted)
+            (bool hasWorkbench, IPrimitiveWorkbench serverWorkbench) = context.SyncModels.UserEntities.UserEntity.PrimitiveWorkbenchCollection
+                .GetPrimitiveWorkbench(buildContext.WorkbenchGuid);
+            if (hasWorkbench && serverWorkbench.IsStarted)
             {
                 _stopProcess = Repeat(() => InnerStop(context, buildContext), RepeatTimes, StartRequestTimeGap);
                 return await _stopProcess;
             }
 
             return new ValueTuple<IEither<IValue, IValue>, bool>(
-                ValueExtensions.Consts.EmptyRight, false);
+                global::Models.Extensions.ValueExtensions.Consts.EmptyRight, false);
         }
 
         // PORTED_RVA: 0x5ea9e88
@@ -97,7 +97,7 @@ namespace Assets.Core.Models.Builder.Workbench.ServerAdapter
             await Task.Yield();
             HybridActionContext actionContext = new HybridActionContext(
                 ServerHybridActionsIds.StartWorkbench,
-                EmptyRaw.Default,
+                global::Extensions.EmptyRaw.Default,
                 args,
                 string.Empty,
                 string.Empty);
@@ -124,7 +124,7 @@ namespace Assets.Core.Models.Builder.Workbench.ServerAdapter
             };
             HybridActionContext actionContext = new HybridActionContext(
                 ServerHybridActionsIds.SkipAdsWorkbench,
-                EmptyRaw.Default,
+                global::Extensions.EmptyRaw.Default,
                 args,
                 string.Empty,
                 string.Empty);
@@ -145,7 +145,7 @@ namespace Assets.Core.Models.Builder.Workbench.ServerAdapter
             await Task.Yield();
             HybridActionContext actionContext = new HybridActionContext(
                 ServerHybridActionsIds.StopWorkbench,
-                EmptyRaw.Default,
+                global::Extensions.EmptyRaw.Default,
                 args,
                 string.Empty,
                 string.Empty);
@@ -175,7 +175,7 @@ namespace Assets.Core.Models.Builder.Workbench.ServerAdapter
             await Task.Yield();
             HybridActionContext actionContext = new HybridActionContext(
                 ServerHybridActionsIds.WorkbenchMoveProgress,
-                EmptyRaw.Default,
+                global::Extensions.EmptyRaw.Default,
                 args,
                 string.Empty,
                 string.Empty);
@@ -222,8 +222,9 @@ namespace Assets.Core.Models.Builder.Workbench.ServerAdapter
         {
             EntityContext context = clientWorkbench.Context;
             var userEntity = context.SyncModels.UserEntities.UserEntity;
-            if (!userEntity.PrimitiveWorkbenchCollection.TryGetPrimitiveWorkbench(
-                clientWorkbench.WorkbenchGuid, out IPrimitiveWorkbench serverWorkbench))
+            (bool hasWorkbench, IPrimitiveWorkbench serverWorkbench) = userEntity.PrimitiveWorkbenchCollection.GetPrimitiveWorkbench(
+                clientWorkbench.WorkbenchGuid);
+            if (!hasWorkbench)
             {
                 await clientWorkbench.StopWork(false);
                 clientWorkbench.SynchronizeWorkingState(false);
@@ -266,8 +267,9 @@ namespace Assets.Core.Models.Builder.Workbench.ServerAdapter
                 return false;
             }
 
-            if (!userEntity.PrimitiveWorkbenchCollection.TryGetPrimitiveWorkbench(
-                buildContext.WorkbenchGuid, out IPrimitiveWorkbench serverWorkbench))
+            (bool hasWorkbench, IPrimitiveWorkbench serverWorkbench) = userEntity.PrimitiveWorkbenchCollection.GetPrimitiveWorkbench(
+                buildContext.WorkbenchGuid);
+            if (!hasWorkbench)
             {
                 return false;
             }
@@ -283,7 +285,7 @@ namespace Assets.Core.Models.Builder.Workbench.ServerAdapter
                 return false;
             }
 
-            return recipe.RecipePrice.Check(new Models.Rewards.EntityContext(userEntity));
+            return recipe.RecipePrice.Check(new global::Models.Rewards.EntityContext(userEntity));
         }
 
         // PORTED_RVA: 0x684cc3c

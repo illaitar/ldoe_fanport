@@ -215,7 +215,7 @@ namespace Assets.Core.Models.GlobalMapMovementModel
         {
             get
             {
-                double minSpeed = _globalMapDescription.MinSpeed.Get(_player);
+                double minSpeed = _globalMapDescription.MinSpeed.Generate(_player);
                 double currentSpeed = _road.Count < 1 ? minSpeed : _road[_currentWayIndex].Speed;
                 return currentSpeed - minSpeed > 0.001;
             }
@@ -235,7 +235,7 @@ namespace Assets.Core.Models.GlobalMapMovementModel
                 {
                     return false;
                 }
-                return transport.FuelCached > 0.0 && transport.Fuel.Amount > 0.0;
+                return transport.FuelCached > 0.0 && transport.Fuel.GetAmount() > 0.0;
             }
         }
 
@@ -245,9 +245,9 @@ namespace Assets.Core.Models.GlobalMapMovementModel
             get
             {
                 double waitTime = CalcWaitTime(_globalMapDescription.MaxSpeed, _distance);
-                double secondsPerEnergy = _globalMapDescription.SecondsPerEnergy.Get(_player);
+                double secondsPerEnergy = _globalMapDescription.SecondsPerEnergy.Generate(_player);
                 int price = (int)Math.Ceiling(waitTime / secondsPerEnergy);
-                return Math.Min(price, _energyResource.Description.Maximum);
+                return (int)Math.Min(price, _energyResource.Description.Maximum);
             }
         }
 
@@ -495,16 +495,16 @@ namespace Assets.Core.Models.GlobalMapMovementModel
             {
                 return 0;
             }
-            double secondsPerEnergy = _globalMapDescription.SecondsPerEnergy.Get(_player);
+            double secondsPerEnergy = _globalMapDescription.SecondsPerEnergy.Generate(_player);
             int price = (int)Math.Ceiling(Mathf.Ceil(distance / maxSpeed) / secondsPerEnergy);
-            return Math.Min(price, _energyResource.Description.Maximum);
+            return (int)Math.Min(price, _energyResource.Description.Maximum);
         }
 
         // PORTED_RVA: 0x5dcc02c
         public int GetFuelPrice(TransportModel transport)
         {
             int price = GetFuelPriceByDistance(transport, _distance);
-            return Math.Min(price, (int)transport.Fuel.Amount);
+            return Math.Min(price, (int)transport.Fuel.GetAmount());
         }
 
         // PORTED_RVA: 0x5dcc1c8
@@ -517,7 +517,7 @@ namespace Assets.Core.Models.GlobalMapMovementModel
         // PORTED_RVA: 0x5dcc090
         private int GetFuelPriceByDistance(TransportModel transport, float distance)
         {
-            double secondsPerFuel = transport.TransportDescription.SecondsPerFuel.Get(_player);
+            double secondsPerFuel = transport.TransportDescription.SecondsPerFuel.Generate(_player);
             float rideSpeed = transport.TransportDescription.RideSpeed;
             return (int)Math.Ceiling(distance / rideSpeed / secondsPerFuel);
         }
@@ -549,7 +549,7 @@ namespace Assets.Core.Models.GlobalMapMovementModel
             }
 
             float distance = GetStartDistance(locationDescription);
-            double fuelAmount = transport.Fuel.Amount;
+            double fuelAmount = transport.Fuel.GetAmount();
             int fuelPrice = GetFuelPriceByDistance(transport, distance);
             bool enoughFuel = fuelPrice <= fuelAmount;
             if (!enoughFuel && !locationDescription.WalkRequirement.Check(_player))
@@ -570,7 +570,7 @@ namespace Assets.Core.Models.GlobalMapMovementModel
             bool TryGetEventModel(out IGlobalMapEvent result)
             {
                 result = null;
-                GlobalMapLocationViewDescription locView = References.Instance.GlobalMaps[_player.GlobalMapMovement.GlobalMapDescription.Id].Locations[locationDescription.Id];
+                GlobalMapLocationViewDescription locView = References.Instance.GlobalMapsView[_player.GlobalMapMovement.GlobalMapDescription.Id].Locations[locationDescription.Id];
                 string eventId = locView.Event;
                 if (!string.IsNullOrEmpty(eventId))
                 {
@@ -585,9 +585,9 @@ namespace Assets.Core.Models.GlobalMapMovementModel
                 double totalSeconds;
                 if (!enoughFuel)
                 {
-                    double secondsPerFuel = transport.TransportDescription.SecondsPerFuel.Get(_player);
+                    double secondsPerFuel = transport.TransportDescription.SecondsPerFuel.Generate(_player);
                     float rideSpeed = transport.TransportDescription.RideSpeed;
-                    double minSpeed = _globalMapDescription.MinSpeed.Get(_player);
+                    double minSpeed = _globalMapDescription.MinSpeed.Generate(_player);
                     double fuelSeconds = fuelAmount * secondsPerFuel;
                     totalSeconds = fuelSeconds + Math.Ceiling((distance - (float)(fuelSeconds * rideSpeed)) / minSpeed);
                 }
@@ -634,7 +634,7 @@ namespace Assets.Core.Models.GlobalMapMovementModel
             _isFirstLocationEnter = true;
             _wasEntered = false;
             _road.Clear();
-            double minSpeed = _globalMapDescription.MinSpeed.Get(_player);
+            double minSpeed = _globalMapDescription.MinSpeed.Generate(_player);
             _road.Add(new RoadPart(_distance, (float)minSpeed, false, _startTs));
             SignA = UnityEngine.Random.Range(0, 100) < 51 ? 1f : -1f;
             SignB = UnityEngine.Random.Range(0, 100) < 51 ? 1f : -1f;
@@ -718,10 +718,10 @@ namespace Assets.Core.Models.GlobalMapMovementModel
             _startTs = _player.TimeNow;
             _road.Clear();
             _currentWayIndex = 0;
-            double secondsPerFuel = transport.TransportDescription.SecondsPerFuel.Get(_player);
+            double secondsPerFuel = transport.TransportDescription.SecondsPerFuel.Generate(_player);
             float rideSpeed = transport.TransportDescription.RideSpeed;
             double neededFuel = _distance / rideSpeed / secondsPerFuel;
-            double currentFuel = transport.Fuel.Amount;
+            double currentFuel = transport.Fuel.GetAmount();
             int fuelPrice = (int)Math.Ceiling(neededFuel);
             double fuelUsedSeconds;
             if (fuelPrice <= currentFuel)
@@ -747,12 +747,12 @@ namespace Assets.Core.Models.GlobalMapMovementModel
                 float rideDistance = (float)(fuelUsedSeconds * _globalMapDescription.MaxSpeed);
                 RoadPart ridePart = new RoadPart(rideDistance, rideSpeed, true, _startTs);
                 _road.Add(ridePart);
-                double minSpeed = _globalMapDescription.MinSpeed.Get(_player);
+                double minSpeed = _globalMapDescription.MinSpeed.Generate(_player);
                 _road.Add(new RoadPart(_distance - rideDistance, (float)minSpeed, false, ridePart.TsEnd));
                 transport.Fuel.SetAmount(0.0);
                 ClearCurrentTransport();
             }
-            transport.SetDirt((float)(fuelUsedSeconds * transport.TransportDescription.DefaultDirtPerSecond * 12.0 + transport.CachedDirt));
+            transport.SetDirt((float)(fuelUsedSeconds * transport.TransportDescription.DefaultDirtPerSecond * 12.0 + transport.GetDirt()));
             CallChangeSpeed();
         }
 

@@ -1,6 +1,6 @@
 // PORTED_CLASS: Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition.LocationObjectTargetInWeaponRangeBehaviourNodeCondition
 using Assets.Core.Models.Characters;
-using Assets.Core.Models.DomainSpecificLanguage.Amount;
+using Assets.Core.Models.WeaponStatAmount;
 using Assets.Core.Models.Users.LocationObject;
 using Assets.Core.Models.Property;
 using Assets.Core.Models.Users;
@@ -64,7 +64,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
         }
 
         // PORTED_RVA: 0x46c3dc4
-        private static float GetWeaponRange(CharacterModel behaviourOwner, IAmount weaponRangeAmount)
+        private static float GetWeaponRange(CharacterModel behaviourOwner, IWeaponStatAmount weaponRangeAmount)
         {
             return weaponRangeAmount.Generate(behaviourOwner.Context.Player, behaviourOwner.Weapon, behaviourOwner.WeaponStack);
         }

@@ -25,7 +25,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
             PlayerStorageModel model = entity.Get<PlayerStorageModels>("player_storages").GetModel(_storage);
             if (model != null)
             {
-                model.Storage.Clear();
+                model.PropertiesNode.Clear();
             }
             return new EmptyRewardResult(Type);
         }

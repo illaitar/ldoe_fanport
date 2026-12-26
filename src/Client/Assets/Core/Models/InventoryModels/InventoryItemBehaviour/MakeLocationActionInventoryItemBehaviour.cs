@@ -39,7 +39,7 @@ namespace Assets.Core.Models.InventoryModels.InventoryItemBehaviour
         public override void Use(Player player, LocationModel location, CharacterModel character, IInventories inventories, References references, IInventoryStack stack)
         {
             BattleContext context = new BattleContext(player, null, location, references, player.Context.AnalyticsManager, player.TsNow, player.Context.ModelView, null, null, null);
-            ILocationAction action = FactoryManager.Instance.Build<ILocationAction>(_action.Type, _action, context, character, null);
+            ILocationAction action = FactoryManager.Factory.Build<ILocationAction>(_action.Type, _action, context, character, null);
             location.Actions.AddAction(action);
         }
     }

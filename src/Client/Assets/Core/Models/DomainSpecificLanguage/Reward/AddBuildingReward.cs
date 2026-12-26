@@ -58,7 +58,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
             IEither<IValue, IFurnitureBuilding> result = await location.BuilderModel.BuildFurniture(entity.Context.Player, location, positionX, positionY, rotationIndex, description, true);
             if (result.IsRight)
             {
-                await _buildingReward.AwardAsync(result.Right, arguments);
+                await _buildingReward.AwardAsync(result.AsRight, arguments);
             }
             return EmptyRewardResult.Instance;
         }

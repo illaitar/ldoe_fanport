@@ -26,7 +26,7 @@ namespace Assets.Core.Extensions
         }
 
         // PORTED_RVA: 0x5b5cf68
-        public static global::System.Collections.Generic.List<global::UnityEngine.InputSystem.InputBinding> FindCompositeParts(global::UnityEngine.InputSystem.Utilities.ReadOnlyArray<global::UnityEngine.InputSystem.InputBinding> actionBindings, int indexOfComposite)
+        public static global::System.Collections.Generic.List<global::UnityEngine.InputSystem.InputBinding> FindCompositeParts(this global::UnityEngine.InputSystem.Utilities.ReadOnlyArray<global::UnityEngine.InputSystem.InputBinding> actionBindings, int indexOfComposite)
         {
             global::System.Collections.Generic.List<global::UnityEngine.InputSystem.InputBinding> result = new global::System.Collections.Generic.List<global::UnityEngine.InputSystem.InputBinding>();
             for (int i = indexOfComposite + 1; i < actionBindings.Count; i++)
@@ -42,7 +42,7 @@ namespace Assets.Core.Extensions
         }
 
         // PORTED_RVA: 0x5b5d138
-        public static int FindCompositePartsCount(global::UnityEngine.InputSystem.Utilities.ReadOnlyArray<global::UnityEngine.InputSystem.InputBinding> actionBindings, int indexOfComposite)
+        public static int FindCompositePartsCount(this global::UnityEngine.InputSystem.Utilities.ReadOnlyArray<global::UnityEngine.InputSystem.InputBinding> actionBindings, int indexOfComposite)
         {
             int count = 0;
             for (int i = indexOfComposite + 1; i < actionBindings.Count; i++)

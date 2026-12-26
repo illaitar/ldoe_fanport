@@ -140,7 +140,7 @@ namespace Assets.Core.Models.Arguments
         // PORTED_RVA: 0x5f43f78
         public override Vector3 GetVector3(string key, Vector3 defaultValue = default)
         {
-            IList<float> list = _args.GetFloatList(key);
+            List<float> list = _args.GetFloatList(key);
             if (list.Count > 0)
             {
                 return list.GetVector3();

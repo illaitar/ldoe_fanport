@@ -22,7 +22,7 @@ namespace Assets.Core.Models.InventoryModels.InventoryStack.Behaviours
         {
             _period = descrNode.GetDouble("period", 0.0);
             IDictionary<string, object> rewardNode = descrNode.TryGetNode("reward");
-            _reward = FactoryManager.Instance.Build<IReward>(rewardNode.GetString("type", ""), rewardNode);
+            _reward = FactoryManager.Factory.Build<IReward>(rewardNode.GetString("type", ""), rewardNode);
             _tsResourceId = descrNode.GetString("ts_resource_id", "");
         }
 

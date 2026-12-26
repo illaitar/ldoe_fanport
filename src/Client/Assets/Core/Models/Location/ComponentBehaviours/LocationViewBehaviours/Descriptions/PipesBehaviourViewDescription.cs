@@ -8,6 +8,7 @@ using Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours.Con
 using Assets.Core.Models.Users;
 using Extensions;
 using UnityEngine;
+using Assets.Core.Manager;
 
 namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours.Descriptions
 {
@@ -44,7 +45,7 @@ namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours
         // PORTED_RVA: 0x5d21f00
         public SupplyMainContainer CreatePipesContainer(BattleController battleController, LocationDescription locationDescription, FoundationGridHelper helper, PipesLocationViewComponent component)
         {
-            SupplyMainContainer prefab = battleController.Manager.LoadManager.GetLoader(LoaderType.Location)
+            SupplyMainContainer prefab = battleController.Manager.LoadManager.GetLoader(LoaderType.Builder)
                 .Get<GameObject>(_pipesContainerAssetPath)
                 .GetComponent<SupplyMainContainer>();
             SupplyMainContainer instance = Object.Instantiate(prefab, battleController.BuilderController.transform, false);

@@ -220,7 +220,7 @@ namespace Assets.Core.Models.Location
                 CustomTime = FactoryManager.Factory.Build<IAmount>(descrNode.GetValue<object>("custom_time", -1));
             }
             ShowBubble = descrNode.GetBool("show_bubble", false);
-            GroundType = descrNode.GetEnum<LocationGroundType>("ground_type", LocationGroundType.None).AssertIsTrue("Unknown ground_type in location view '{0}'", id);
+            GroundType = descrNode.GetEnum<LocationGroundType>("ground_type", LocationGroundType.Plane).AssertIsTrue("Unknown ground_type in location view '{0}'", id);
             Verticality = descrNode.GetEnum<VerticalityType>("verticality", VerticalityType.Flat).AssertIsTrue("Unknown verticality in location view '{0}'", id);
             FloorGap = descrNode.GetFloat("floor_gap", 1f);
             DisableXrayCamera = descrNode.GetBool("disable_xray_camera", false);

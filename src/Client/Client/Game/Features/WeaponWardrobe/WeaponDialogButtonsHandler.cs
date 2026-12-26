@@ -347,11 +347,11 @@ namespace Client.Game.Features.WeaponWardrobe
         // PORTED_RVA: 0x4fee7dc
         private void InitAdditionalButtons(global::Assets.Core.Manager.GameManager manager)
         {
-            _putAllButton.Init(manager);
+            _putAllButton.Init(manager, null);
             _putAllButton.SetOnClick(TryPutAllItemsFromPlayerToWorkbench);
-            _takeAllButton.Init(manager);
+            _takeAllButton.Init(manager, null);
             _takeAllButton.SetOnClick(TryGetAllItemsFromCurrentTab);
-            _mergeButton.Init(manager);
+            _mergeButton.Init(manager, null);
             _mergeButton.SetOnClick(Sort);
         }
 

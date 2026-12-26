@@ -81,7 +81,7 @@ namespace Assets.Core.Game.GlobalMap
         // PORTED_RVA: 0x4838818
         private void UpdateHordNotify()
         {
-            _locationContainer.SetTimer(_hordeEndDestroyTs.Amount);
+            _locationContainer.SetTimer(_hordeEndDestroyTs.GetAmount());
         }
 
         // PORTED_RVA: 0x48388d8

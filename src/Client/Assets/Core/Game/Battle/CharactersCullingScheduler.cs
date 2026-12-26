@@ -171,12 +171,12 @@ namespace Assets.Core.Game.Battle
         // PORTED_RVA: 0x4a32048
         private Mode GetCharacterDepthModeByFilters(CharacterModel character)
         {
-            Mode mode = _description.DepthMode;
-            foreach (CharactersCullingDescription.Filter filter in _description.Filters)
+            Mode mode = (Mode)_description.DepthMode;
+            foreach (CharactersCullingFilterDescription filter in _description.Filters)
             {
                 if (character.AvatarDescription.Tags.Overlaps(filter.AvatarTags) || filter.AvatarIds.Contains(character.AvatarDescription.Id))
                 {
-                    return filter.OverridenDepthMode;
+                    return (Mode)filter.OverridenDepthMode;
                 }
             }
 

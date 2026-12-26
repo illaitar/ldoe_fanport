@@ -34,8 +34,8 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
             foreach (IInventoryStack stack in stacks)
             {
                 addAmount += stack.GetAmount();
-                (bool added, int _) = inventories.Add(stack);
-                if (!added)
+                InventoriesAddInfo addInfo = inventories.Add(stack);
+                if (!addInfo.Result)
                 {
                     restAmount += stack.GetAmount();
                 }

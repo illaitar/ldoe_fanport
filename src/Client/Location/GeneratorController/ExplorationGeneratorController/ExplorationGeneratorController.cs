@@ -107,7 +107,7 @@ namespace Location.GeneratorController.ExplorationGeneratorController
             sbyte[] noise = ConvertTextureNoise(_noiseTexture, locationSize.x, locationSize.y);
             _heightMap = Generator.ApplyRadiantNoise(_heightMap, noise, locationSize.x, locationSize.y, _noisePower);
 
-            Generator.PrepareHeightMap(walkableGrid, locationSize.x, locationSize.y, Generator.locationGeneratorData.lowDecorMargin);
+            Generator.PrepareHeightMap(walkableGrid, locationSize.x, locationSize.y, Generator.data.lowDecorMargin);
             Generator.DilateEdges(walkableGrid, locationSize.x, locationSize.y);
             walkableGrid.Dispose();
 
@@ -314,7 +314,7 @@ namespace Location.GeneratorController.ExplorationGeneratorController
             bumperRoot.Clear();
             foreach (KeyValuePair<RoadType, List<BoundaryCurve>> kvp in _bumperCurves)
             {
-                BumperData bumperData = kvp.Key == RoadType.Asphalt ? _mainBumperData : _minorBumperData;
+                BumperData bumperData = kvp.Key == RoadType.MainRoad ? _mainBumperData : _minorBumperData;
                 AdjacentCurveSpawner.InstantiateBumpers(kvp.Value, bumperRoot, bumperData);
                 GeneratorColliderSystem.CreateBoundaryColliders(kvp.Value, bumperColliderRoot, 0.5f, 5f, 0.7f, 3f, 6f);
             }
@@ -379,9 +379,9 @@ namespace Location.GeneratorController.ExplorationGeneratorController
 
                 Transform parent = settings.RoadType switch
                 {
-                    RoadType.Path => _pathRoadsRoot,
-                    RoadType.Ground => _groundRoadsRoot,
-                    RoadType.Asphalt => _asphaltRoadsRoot,
+                    RoadType.PathRoad => _pathRoadsRoot,
+                    RoadType.MinorRoad => _groundRoadsRoot,
+                    RoadType.MainRoad => _asphaltRoadsRoot,
                     _ => _roadsRoot
                 };
                 roadGo.transform.parent = parent;
@@ -423,8 +423,8 @@ namespace Location.GeneratorController.ExplorationGeneratorController
         // PORTED_RVA: 0x55a46fc
         private void GenerateBoundaryCurves(RoadType roadType, float offset, Curve curve)
         {
-            BumperData bumperData = roadType == RoadType.Asphalt ? _mainBumperData : _minorBumperData;
-            _bumperCurves[roadType].AddRange(_splineBoundarySystem.GenerateBoundaries(curve.Points, _bumperZones[roadType], bumperData.CenterRoadOffset + offset));
+            BumperData bumperData = roadType == RoadType.MainRoad ? _mainBumperData : _minorBumperData;
+            _bumperCurves[roadType].AddRange(_splineBoundarySystem.GenerateBoundaries(curve.Points, bumperData.CenterRoadOffset + offset, _bumperZones[roadType]));
         }
 
         // PORTED_RVA: 0x55a4a24

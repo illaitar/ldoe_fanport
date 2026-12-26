@@ -113,7 +113,7 @@ namespace Assets.Core.Models.Builder.Workbench
         {
             foreach (ValueTuple<string, IntPrivate> price in _price)
             {
-                if (refs.StackDescriptions[price.Item1] is WeaponInventoryStackDescription)
+                if (refs.InventoryStacks[price.Item1] is WeaponInventoryStackDescription)
                 {
                     return price.Item1;
                 }
@@ -138,7 +138,7 @@ namespace Assets.Core.Models.Builder.Workbench
             References references,
             WorkbenchRecipeRewardStackContext rewardStackContext)
         {
-            InventoryStackDescription descr = references.StackDescriptions[rewardStackContext.StackId];
+            InventoryStackDescription descr = references.InventoryStacks[rewardStackContext.StackId];
             IInventoryStack stack = FactoryManager.Factory.Build<IInventoryStack>(
                 descr.Type,
                 new object[]
@@ -167,7 +167,7 @@ namespace Assets.Core.Models.Builder.Workbench
         // PORTED_RVA: 0x5ea60e0
         private IEnumerable<KeyValuePair<string, WeaponSlot>> GetSlots(References references)
         {
-            InventoryStackDescription descr = references.StackDescriptions[_rewardStack.Item1];
+            InventoryStackDescription descr = references.InventoryStacks[_rewardStack.Item1];
             IInventoryStack stack = FactoryManager.Factory.Build<IInventoryStack>(
                 descr.Type,
                 new object[]

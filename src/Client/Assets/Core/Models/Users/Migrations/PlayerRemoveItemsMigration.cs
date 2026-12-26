@@ -3,6 +3,7 @@
 
 using System.Collections.Generic;
 using Assets.Core.Extensions;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {
@@ -24,7 +25,7 @@ namespace Assets.Core.Models.Users.Migrations
             var playerInventoriesNode = playerNode.GetOrCreateNode("player_inventories");
             foreach (var entry in playerInventoriesNode)
             {
-                ClearInventories(playerInventoriesNode.GetNode(entry));
+                ClearInventories(playerInventoriesNode.GetNode(entry.Key));
             }
 
             MigrateTradersInventories(playerNode);
@@ -79,11 +80,11 @@ namespace Assets.Core.Models.Users.Migrations
         {
             foreach (var inventoryPair in inventories)
             {
-                var inventoryNode = inventories.GetNode(inventoryPair);
+                var inventoryNode = inventories.GetNode(inventoryPair.Key);
                 var cellsNode = inventoryNode.GetNode("inventory").GetNode("cells");
                 foreach (var cellPair in cellsNode)
                 {
-                    var cellNode = cellsNode.GetNode(cellPair);
+                    var cellNode = cellsNode.GetNode(cellPair.Key);
                     var stackId = cellNode.GetString("stack_id", "");
                     if (!string.IsNullOrEmpty(stackId) && _items.Contains(stackId))
                     {

@@ -27,9 +27,9 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         protected override IRewardResult OnAward(IEntity entity, IArguments arguments = null)
         {
             PlayerStorageModel model = entity.Get<PlayerStorageModels>("player_storages").GetModel("market_dialog");
-            if (model.Storage.ContainsKey(_market))
+            if (model.PropertiesNode.ContainsKey(_market))
             {
-                IDictionary<string, object> marketNode = model.Storage.GetNode(_market);
+                IDictionary<string, object> marketNode = model.PropertiesNode.GetNode(_market);
                 marketNode.Remove(_poolsParameter);
                 if (_removeUniqueItems)
                 {

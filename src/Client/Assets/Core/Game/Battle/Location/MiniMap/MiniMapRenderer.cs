@@ -54,7 +54,7 @@ namespace Assets.Core.Game.Battle.Location.MiniMap
                 CreateExitZone(innerX, innerX + 100f, innerZ, innerZ + 100f);
             }
             AttachManagerModelView();
-            InitedController = true;
+            CallInited();
         }
 
         // PORTED_RVA: 0x4ac7e44
@@ -233,7 +233,7 @@ namespace Assets.Core.Game.Battle.Location.MiniMap
                 Camera.enabled = false;
                 Camera.targetTexture = null;
                 Object.Destroy(_renderTexture);
-                InitedController = false;
+                CallDisposed();
             }
         }
 

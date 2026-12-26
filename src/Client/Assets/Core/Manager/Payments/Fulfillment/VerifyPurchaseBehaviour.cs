@@ -262,7 +262,7 @@ namespace Assets.Core.Manager.Payments.Fulfillment
             if (purchasedProduct is OPSPurchasedProduct opsPurchasedProduct)
             {
                 _context.Log("ConfirmPurchase isOpsOrder true, productId: " + purchasedProduct.ProductId + ", orderId: " + purchasedProduct.OrderId + ", shopAction: " + shopActionId);
-                _context.KefirOps.ConsumeOrder(opsPurchasedProduct.OrderId, null);
+                _context.KefirOps.ConsumeOrder(opsPurchasedProduct.OrderId);
                 purchasedProduct.Consume();
                 SendOpsAnalytics(opsPurchasedProduct, shopActionId);
             }

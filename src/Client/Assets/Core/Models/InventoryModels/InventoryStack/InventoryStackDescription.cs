@@ -50,12 +50,12 @@ namespace Assets.Core.Models.InventoryModels.InventoryStack
         {
             Useable = descrNode.GetBool("useable", false);
             IDictionary<string, object> useBehaviourNode = descrNode.TryGetNode("use_behaviour");
-            UseBehaviour = FactoryManager.Instance.Build<IInventoryItemBehaviour>(useBehaviourNode.GetString("type", "null"), useBehaviourNode);
+            UseBehaviour = FactoryManager.Factory.Build<IInventoryItemBehaviour>(useBehaviourNode.GetString("type", "null"), useBehaviourNode);
             Tags = descrNode.GetHashSetString("tags");
             SortingOrder = descrNode.GetInt("sorting_order", 0);
             IDictionary<string, object> costNode = descrNode.TryGetNode("cost");
             string costType = costNode.GetString("type", "");
-            Cost = FactoryManager.Instance.Build<IInventoryStackCost>(costType, costType, costNode);
+            Cost = FactoryManager.Factory.Build<IInventoryStackCost>(costType, costType, costNode);
             ContentCategoryTag = descrNode.GetString("content_category_tag", "");
             ThrowData = descrNode.ContainsKey("throw_data") ? new ThrowDataDescription(descrNode.GetNode("throw_data")) : null;
             IDictionary<string, object> netToCatchNode = descrNode.TryGetNode("net_to_catch");

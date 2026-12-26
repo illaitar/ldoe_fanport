@@ -38,7 +38,7 @@ namespace Assets.Core.Models.InventoryModels.InventoryStack
         // PORTED_RVA: 0x5d7d9d4
         protected override IInventoryStack CreateStack(IDictionary<string, object> rawData)
         {
-            ImprovableFurnitureInventoryStack stack = (ImprovableFurnitureInventoryStack)FactoryManager.Instance.Build<IInventoryStack>(Type, Description.Id, Description, rawData);
+            ImprovableFurnitureInventoryStack stack = (ImprovableFurnitureInventoryStack)FactoryManager.Factory.Build<IInventoryStack>(Type, Description.Id, Description, rawData);
             stack._level.SetValue(_level.GetValue());
             return stack;
         }

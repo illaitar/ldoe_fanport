@@ -34,7 +34,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
         [Conditional("UNITY_EDITOR")]
         private void DrawDebug(Vector3 sourcePosition, Vector3 direction)
         {
-            Debug.DrawRay(sourcePosition + Vector3.up * 0.6f, direction);
+            global::UnityEngine.Debug.DrawRay(sourcePosition + Vector3.up * 0.6f, direction);
         }
 
         // PORTED_RVA: 0x46bf814

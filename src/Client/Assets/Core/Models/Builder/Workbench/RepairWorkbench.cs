@@ -425,7 +425,7 @@ namespace Assets.Core.Models.Builder.Workbench
             IInventoryStack rewardStack = _rewardCell.Stack;
             string rewardId = rewardStack != null ? rewardStack.Id : null;
             Context.AnalyticsManager.CustomTrack(
-                1,
+                true,
                 true,
                 "workbench_repair",
                 "start",
@@ -441,11 +441,11 @@ namespace Assets.Core.Models.Builder.Workbench
             writer.WriteDictionaryStart();
             SerializeWorkbench(writer);
             writer.NextValue();
-            writer.Write("repair_end_ts", _repairData.RepairEndTs);
+            writer.WriteKeyValue("repair_end_ts", _repairData.RepairEndTs);
             writer.NextValue();
-            writer.Write("repairing_time", _repairData.RepairingTime);
+            writer.WriteKeyValue("repairing_time", _repairData.RepairingTime);
             writer.NextValue();
-            writer.Write("repaired_item_is_taken", _repairedItemIsTaken);
+            writer.WriteKeyValue("repaired_item_is_taken", _repairedItemIsTaken);
             writer.WriteDictionaryEnd();
         }
     }

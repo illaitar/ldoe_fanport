@@ -9,6 +9,7 @@ using Assets.Core.Models.InventoryModels.InventoryStack.View;
 using Client.Models.References;
 using Client.UI.Common.Preview.RewardPreviewViewDescription.PreviewObjectController;
 using UnityEngine;
+using Extensions;
 
 namespace Client.UI.Common.Preview.RewardPreviewViewDescription
 {

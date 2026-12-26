@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using Assets.Core.Extensions;
 using Assets.Core.Models.Builder.Building;
 using Assets.Core.Models.Description;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {
@@ -79,11 +80,11 @@ namespace Assets.Core.Models.Users.Migrations
         {
             foreach (var inventoryPair in inventories)
             {
-                var inventoryEntry = inventories.GetNode(inventoryPair);
+                var inventoryEntry = inventories.GetNode(inventoryPair.Key);
                 var cellsNode = inventoryEntry.GetNode("inventory").GetNode("cells");
                 foreach (var cellPair in cellsNode)
                 {
-                    var cellNode = cellsNode.GetNode(cellPair);
+                    var cellNode = cellsNode.GetNode(cellPair.Key);
                     var stackId = cellNode.GetString("stack_id", "");
                     if (!string.IsNullOrEmpty(stackId) && _items.Contains(stackId))
                     {

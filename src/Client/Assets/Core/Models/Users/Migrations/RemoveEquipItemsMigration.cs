@@ -3,6 +3,7 @@
 
 using System.Collections.Generic;
 using Assets.Core.Extensions;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {
@@ -32,11 +33,11 @@ namespace Assets.Core.Models.Users.Migrations
             var stashNode = playerNode.GetOrCreateNode("stash");
             foreach (var stashPair in stashNode)
             {
-                var stashEntry = stashNode.GetNode(stashPair);
+                var stashEntry = stashNode.GetNode(stashPair.Key);
                 var itemsNode = stashEntry.GetOrCreateNode("items");
                 foreach (var itemPair in itemsNode)
                 {
-                    var itemNode = itemsNode.GetNode(itemPair).GetOrCreateNode("item");
+                    var itemNode = itemsNode.GetNode(itemPair.Key).GetOrCreateNode("item");
                     MigrateStashedEquipment(itemNode);
                 }
             }
@@ -66,7 +67,7 @@ namespace Assets.Core.Models.Users.Migrations
 
             foreach (var cellPair in cellsNode)
             {
-                var cellNode = cellsNode.GetNode(cellPair);
+                var cellNode = cellsNode.GetNode(cellPair.Key);
                 var stackId = cellNode.GetString("stack_id", "");
                 foreach (var item in _items)
                 {

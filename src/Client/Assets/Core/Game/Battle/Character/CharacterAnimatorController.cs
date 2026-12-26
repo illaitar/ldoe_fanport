@@ -649,7 +649,7 @@ namespace Assets.Core.Game.Battle.Character
                     _weaponController = await _manager.CacheManager.TakeAsync<EquipmentController>(CacheType.Object, key);
                 }
 
-                if (cancellationToken != null && cancellationToken.IsCanceled)
+                if (cancellationToken != null && cancellationToken.IsCancelled)
                 {
                     return Unit.unit;
                 }

@@ -62,7 +62,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
             IDictionary<string, object> rewardNode = descrNode.TryGetNode("reward");
             Reward = FactoryManager.Factory.Build<IReward>(rewardNode.GetString("type", string.Empty), rewardNode);
             LocationObjectId = descrNode.GetString("location_object_id", string.Empty);
-            List<object> blackboard = descrNode.GetObjectList("blackboard");
+            IList<object> blackboard = descrNode.GetObjectList("blackboard");
             foreach (object entry in blackboard)
             {
                 if (entry is IDictionary<string, object> dict)

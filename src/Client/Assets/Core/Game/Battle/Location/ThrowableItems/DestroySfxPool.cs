@@ -58,7 +58,7 @@ namespace Assets.Core.Game.Battle.Location.ThrowableItems
                     global::Assets.Core.Any.SfxController sfx = queue.Dequeue();
                     if (sfx != null)
                     {
-                        global::Assets.Core.Game.Battle.Location.GeneratorController.GeneratorController.SafeDestroy(sfx.GameObject);
+                        global::Location.GeneratorController.GeneratorController.SafeDestroy(sfx.GameObject);
                     }
                 }
             }

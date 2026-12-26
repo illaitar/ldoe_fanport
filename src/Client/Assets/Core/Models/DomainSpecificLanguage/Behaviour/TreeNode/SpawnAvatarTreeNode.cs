@@ -13,7 +13,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.TreeNode
         {
             for (int i = 0; i < _description.Amount; i++)
             {
-                Assets.Core.Models.Characters.Characters characters = location.Get<Assets.Core.Models.Characters.Characters>("characters");
+                global::Assets.Core.Models.Characters.Characters characters = location.Get<global::Assets.Core.Models.Characters.Characters>("characters");
                 Vector3 position = _description.Point.Generate(player, location, behaviourOwner);
                 CharacterModel spawned = characters.AddAvatar(_description.Avatar, position, location, player, _description.Rotation, string.Empty);
 

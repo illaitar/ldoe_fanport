@@ -1,4 +1,5 @@
 using System;
+using Assets.Core.Extensions;
 using Extensions;
 using UnityEngine.InputSystem;
 
@@ -33,7 +34,7 @@ namespace Core.Game.Input
                 if (action.bindings[i].isComposite)
                 {
                     int compositePartsCount = action.bindings.FindCompositePartsCount(i);
-                    for (int j = i + 1; j < j + compositePartsCount; j++)
+                    for (int j = i + 1; j < i + 1 + compositePartsCount; j++)
                     {
                         InputBinding binding = action.bindings[j];
                         if (binding.name == nameOfCompositePart && binding.UsedWithDevice(ActiveDevice))

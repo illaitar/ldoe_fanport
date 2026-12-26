@@ -48,7 +48,7 @@ namespace Assets.Core.Game.GlobalMap
         // PORTED_RVA: 0x482d1a4
         private void TryToAddAction(string actionId)
         {
-            if (_globalMap.Description.GlobalMapActions.Actions.TryGetValue(actionId, out IGlobalMapActionDescription value) && value.Check(_manager.Player))
+            if (_globalMap.Description.GlobalMapActions.Actions.TryGetValue(actionId, out IGlobalMapActionDescription value) && value.Check(_manager.Player, null))
             {
                 IGlobalMapAction globalMapAction = FactoryManager.Factory.Build<IGlobalMapAction>(value.ActionType, new object[] { _manager, value });
                 _actions.Add(globalMapAction);

@@ -369,7 +369,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
             GameObject prefab = _equipLoader.Get<GameObject>(view.PrefabBundle);
             GameObject go = Object.Instantiate(prefab, LocationContainer.LocationTransform);
             DragBoxController controller = go.GetComponent<DragBoxController>();
-            controller.Init(Manager, BattleController, dragBoxObjectModel, null, isCreated);
+            controller.Init(Manager, BattleController, dragBoxObjectModel, false, isCreated);
             dragBoxObjectModel.RecalculateDurability();
             controller.SetPosition(dragBoxObjectModel.Position, Quaternion.Euler(dragBoxObjectModel.Rotation), Vector3.one);
             ObjectsCollection.LocationDragBoxes.Add(dragBoxObjectModel, controller);
@@ -528,7 +528,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
                 return;
             }
 
-            Manager.LoadManager.GetLoader(LoaderType.Other).GetLoadedOrGet<CoverageSystem>(ViewDescription.SnowConfigAddressable).Apply();
+            Manager.LoadManager.GetLoader(LoaderType.Other).GetLoadedOrGet<global::Assets.Core.Game.Battle.Location.CoverageSystem.CoverageSystem>(ViewDescription.SnowConfigAddressable).Apply();
         }
 
         // PORTED_RVA: 0x4b23a80
@@ -547,9 +547,9 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
         public void FlexGrass(global::UnityEngine.Rect flexZone, bool flex, float heightModifier = 0.15f)
         {
             LocationControllerChunk chunk = GetChunk(flexZone.center);
-            if (chunk != null && chunk.Terrain != null)
+            if (chunk != null && chunk.ChunkTerrain != null)
             {
-                chunk.Terrain.FlexGrass(flexZone, flex, heightModifier);
+                chunk.ChunkTerrain.FlexGrass(flexZone, flex, heightModifier);
             }
         }
 
@@ -563,7 +563,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
 
             foreach (LocationControllerChunk chunk in Chunks)
             {
-                chunk.Terrain?.EnableGrass(state);
+                chunk.ChunkTerrain?.EnableGrass(state);
             }
         }
 

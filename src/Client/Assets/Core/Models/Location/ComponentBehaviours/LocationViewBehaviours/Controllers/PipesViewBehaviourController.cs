@@ -27,7 +27,7 @@ namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours
             _battleController = BehaviourContext.BattleController;
             _locationDescription = _battleController.Location != null
                 ? _battleController.Location.Description
-                : _battleController.Manager.Descriptions.Locations[_battleController.LocationModelView.Id];
+                : _battleController.Manager.References.Locations[_battleController.LocationModelView.ViewDescription.Id];
             _helper = new FoundationGridHelper(_locationDescription);
             _pipesViewComponent = BehaviourDescription.GetPipesLocationComponentView(_battleController.LocationModelView);
             _pipesContainer = BehaviourDescription.CreatePipesContainer(_battleController, _locationDescription, _helper, _pipesViewComponent);

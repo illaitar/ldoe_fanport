@@ -7,6 +7,7 @@ using Assets.Core.Manager;
 using Assets.Core.Models.Sync;
 using Models.Model.InventoryItem;
 using UnityEngine;
+using Extensions;
 
 namespace Client.UI.Common.Rewards.CoopRewards
 {

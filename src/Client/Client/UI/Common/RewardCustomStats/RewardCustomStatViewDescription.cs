@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Assets.Core.Extensions;
 using Assets.Core.Models.Description;
 using Assets.Core.Models.DomainSpecificLanguage.Amount;
+using Extensions;
 
 namespace Client.UI.Common.RewardCustomStats
 {

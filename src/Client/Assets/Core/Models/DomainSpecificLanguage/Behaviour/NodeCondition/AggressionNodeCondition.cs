@@ -9,7 +9,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
         // PORTED_RVA: 0x46b841c
         public override bool Check(Player player, LocationModel location, CharacterModel behaviourOwner)
         {
-            return Description.Amount <= behaviourOwner.AggressionLevel;
+            return _description.Amount <= behaviourOwner.AggressionLevel;
         }
 
         // PORTED_RVA: 0x46b8448

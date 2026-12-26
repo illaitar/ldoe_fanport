@@ -4,6 +4,7 @@ using Assets.Core.UI.Common;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Extensions;
 
 namespace Client.UI.Common.RewardCustomStats
 {

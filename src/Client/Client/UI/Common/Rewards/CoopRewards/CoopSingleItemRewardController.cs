@@ -5,6 +5,7 @@ using Assets.Core.Extensions;
 using Assets.Core.Game.Shop.RewardInfo;
 using Assets.Core.Manager;
 using UnityEngine;
+using Extensions;
 
 namespace Client.UI.Common.Rewards.CoopRewards
 {

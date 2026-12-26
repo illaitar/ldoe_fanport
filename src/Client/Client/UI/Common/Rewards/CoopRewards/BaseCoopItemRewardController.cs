@@ -7,6 +7,7 @@ using Assets.Core.Game.Shop.RewardInfo;
 using Assets.Core.Manager;
 using Assets.Core.Manager.ModelViews;
 using UnityEngine.EventSystems;
+using Extensions;
 
 namespace Client.UI.Common.Rewards.CoopRewards
 {

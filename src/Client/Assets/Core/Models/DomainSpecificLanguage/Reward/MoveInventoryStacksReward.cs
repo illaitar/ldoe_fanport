@@ -63,7 +63,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         private IInventories GetInventories(IEntity entity, string inventoryName, bool isPlayerInventory)
         {
             return isPlayerInventory
-                ? entity.Get<PlayerInventoriesModel>("player_inventories")[inventoryName]
+                ? entity.Get<PlayerInventoriesModel>("player_inventories").Get(inventoryName)
                 : entity.Get<CharacterModel>("character").Get<IInventories>(inventoryName);
         }
 

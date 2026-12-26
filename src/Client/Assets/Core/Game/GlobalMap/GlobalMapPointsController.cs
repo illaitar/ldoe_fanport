@@ -132,7 +132,7 @@ namespace Assets.Core.Game.GlobalMap
             IEither<Unit, string> eventOptional = mapLocationViewDescription.Event.AsOptional();
             if (eventOptional.IsRight)
             {
-                IGlobalMapEvent globalMapEvent = _globalMapMovement.Events[eventOptional.Right];
+                IGlobalMapEvent globalMapEvent = _globalMapMovement.Events[eventOptional.AsRight];
                 if (globalMapEvent.MapLocation == mapLocationDescription && globalMapEvent.IsVisible)
                 {
                     SpawnEvent(mapLocationDescription);

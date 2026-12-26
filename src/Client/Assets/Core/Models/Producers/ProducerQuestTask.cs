@@ -295,8 +295,8 @@ namespace Assets.Core.Models.Producers
             _attached = true;
             if (_continueRequirement != null)
             {
-                IRequirement req = Description<IDictionary<string, object>>.BuildTypedDescription<IRequirement>(_continueRequirement);
-                _continueObserver = FactoryManager.Main.Build<IRequirementObserver>(req.Type, new object[] { _entityContext.Player, req });
+                IRequirement req = global::Assets.Core.Models.Description.Description.BuildTypedDescription<IRequirement>(_continueRequirement);
+                _continueObserver = FactoryManager.Factory.Build<IRequirementObserver>(req.Type, new object[] { _entityContext.Player, req });
                 _continueObserver.Attach();
                 _continueObserver.Changed += OnContinueChanged;
             }

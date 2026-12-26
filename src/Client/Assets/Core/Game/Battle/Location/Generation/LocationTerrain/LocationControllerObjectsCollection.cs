@@ -26,7 +26,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
         public readonly global::System.Collections.Generic.Dictionary<global::Assets.Core.Models.ResourceObjects.ResourceObjectModel, global::Assets.Core.Game.Battle.Location.Generation.LocationResourceController> LocationResources = new Dictionary<ResourceObjectModel, LocationResourceController>();
         public readonly global::System.Collections.Generic.Dictionary<global::Assets.Core.Models.Transport.TransportModel, global::Assets.Core.Game.Battle.Transport.GeneralTransportController> LocationTransports = new Dictionary<TransportModel, GeneralTransportController>();
         public readonly global::System.Collections.Generic.Dictionary<global::Assets.Core.Models.LocationCampfires.LocationCampfire, global::Assets.Core.Game.Battle.Location.Campfires.CampfireController> LocationCampfires = new Dictionary<LocationCampfire, CampfireController>();
-        public readonly global::System.Collections.Generic.Dictionary<global::Assets.Core.Models.Users.LocationObject.ILocationObject, global::Assets.Core.Game.Battle.Location.Triggers.LocationTriggerController> LocationTriggers = new Dictionary<ILocationObject, LocationTriggerController>();
+        public readonly global::System.Collections.Generic.Dictionary<global::Assets.Core.Models.Users.LocationObject.ILocationObject, global::Assets.Core.Game.Battle.Location.Triggers.LocationTriggerController> LocationTriggers = new Dictionary<ILocationObject, global::Assets.Core.Game.Battle.Location.Triggers.LocationTriggerController>();
         private readonly global::System.Collections.Generic.Dictionary<global::Assets.Core.Models.Users.LocationObject.LocationObjectModel, global::System.Collections.Generic.KeyValuePair<global::UnityEngine.GameObject, global::Assets.Core.Models.Users.LocationObject.ILocationObjectController>> _lyingLocationObjects = new Dictionary<LocationObjectModel, KeyValuePair<GameObject, ILocationObjectController>>();
         private readonly global::ReflectionController _reflectionController;
 
@@ -147,7 +147,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
             }
             LocationCampfires.Clear();
 
-            foreach (KeyValuePair<ILocationObject, LocationTriggerController> pair in LocationTriggers)
+            foreach (KeyValuePair<ILocationObject, global::Assets.Core.Game.Battle.Location.Triggers.LocationTriggerController> pair in LocationTriggers)
             {
                 pair.Value.Dispose();
             }

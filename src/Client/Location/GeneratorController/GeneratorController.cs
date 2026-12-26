@@ -542,7 +542,7 @@ namespace Location.GeneratorController
             for (int i = 0; i < placements.Count; i++)
             {
                 PointOfInterestPlacement placement = placements[i];
-                if (_parameters.PoiDescriptions.TryGetValue(placement.PoiId, out MajorMinorPointOfInterestDescription poi)
+                if (_parameters.PoiDescriptions.TryGetValue(placement.Id, out MajorMinorPointOfInterestDescription poi)
                     && poi.ExcludePlacementByBoundingCircle)
                 {
                     Vector3 offset = Quaternion.Euler(0f, placement.Rotation, 0f) * poi.BoundingCircle.Origin;

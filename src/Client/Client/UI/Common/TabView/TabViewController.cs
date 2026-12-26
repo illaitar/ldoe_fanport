@@ -26,7 +26,7 @@ namespace Client.UI.Common.TabView
         protected override void OnActivate()
         {
             _tabView.SetActive(true);
-            _tabView.SetImage(_model.GetIcon(_manager));
+            _tabView.SetImage(_model.GetSprite(_manager));
             _isActive = _model.IsActive(_manager.Player);
             _tabView.SetBlocked(!_isActive);
             SetCompleted();
@@ -53,7 +53,7 @@ namespace Client.UI.Common.TabView
             _manager.ModelView.TooltipModelView.HideTooltip();
             if (!_isActive)
             {
-                ShowInactiveTooltip(_model.GetInactiveTooltipContent(_manager.Player));
+                ShowInactiveTooltip(_model.GetInactiveTooltipContent(_manager.Player).Item2);
                 return;
             }
             if (_selection.Item != _model.Id)
@@ -69,7 +69,7 @@ namespace Client.UI.Common.TabView
                 return;
             }
             _manager.ModelView.TooltipModelView.ShowTabTooltip(tooltipContentLabel, _tabView.GetScreenPosition(), _model.TooltipConfig);
-            _manager.ModelView.TooltipModelView.HideDelayedTooltip(_notificationShowDelay);
+            _manager.ModelView.TooltipModelView.CloseAfter(_notificationShowDelay);
         }
 
         private void OnItemSelected(Selection<string> selection, string oldItem, string newItem)
@@ -95,7 +95,7 @@ namespace Client.UI.Common.TabView
         {
             if (_isActive)
             {
-                _tabView.DrawNotification(_model.HasNew(), _model.GetNotificationsCount(), false);
+                _tabView.DrawNotification(_model.IsNew(), _model.GetNotificationsCount(), false);
             }
         }
 

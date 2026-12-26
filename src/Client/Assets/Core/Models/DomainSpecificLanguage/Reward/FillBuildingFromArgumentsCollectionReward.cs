@@ -56,10 +56,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         private void LogAndSendError(string message)
         {
             FirstCustomException exception = new FirstCustomException("[FillBuildingFromArgumentsCollectionReward]", message, new StackTrace().ToString());
-            if (CrashlyticsManager.Enabled)
-            {
-                CrashlyticsManager.LogException(exception);
-            }
+            CrashlyticsManager.LogException(exception);
         }
 
         // PORTED_RVA: 0x46eebd4

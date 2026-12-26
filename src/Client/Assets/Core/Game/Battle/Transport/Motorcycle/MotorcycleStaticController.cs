@@ -51,7 +51,7 @@ namespace Assets.Core.Game.Battle.Transport.Motorcycle
             }
 
             global::Assets.Core.Models.DragBoxObjects.Views.DragBoxObjectView view = _manager.References.DragBoxObjectViews[stack.Id];
-            DragBoxController = _manager.ObjectsCacheManager.Take<global::Assets.Core.Game.Battle.Equipment.DragBoxEquipmentController>(true, view.PoolId);
+            DragBoxController = _manager.CacheManager.Take<global::Assets.Core.Game.Battle.Equipment.DragBoxEquipmentController>(global::Assets.Core.Manager.CacheType.Object, view.PoolId);
             DragBoxController.Init(_manager, view);
             DragBoxController.CachedTransform.SetParent(StaticMotorcycleContainer.BoxSlot.Container.DragBoxTransform, false);
         }

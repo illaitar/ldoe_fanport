@@ -9,8 +9,8 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
         // PORTED_RVA: 0x46cbbec
         public override bool Check(Player player, LocationModel location, CharacterModel behaviourOwner)
         {
-            double varValue = behaviourOwner.GetVar(Description.Key);
-            double period = Description.Period.Generate(behaviourOwner);
+            double varValue = behaviourOwner.GetVar(_description.Key);
+            double period = _description.Period.Generate(behaviourOwner);
             return player.TimeNow < varValue + period;
         }
 

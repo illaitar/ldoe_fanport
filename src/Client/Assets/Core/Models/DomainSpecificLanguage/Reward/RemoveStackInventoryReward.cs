@@ -29,7 +29,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         {
             IInventories inventories = GetInventories(entity);
             int amount = (int)_amount.Generate(entity, arguments);
-            inventories.RemoveStack(_stackId, amount);
+            inventories.RemoveStackAmount(_stackId, amount);
             return new EmptyRewardResult(Type);
         }
 

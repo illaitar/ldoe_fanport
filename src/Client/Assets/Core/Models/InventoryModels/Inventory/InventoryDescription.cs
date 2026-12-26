@@ -33,7 +33,7 @@ namespace Assets.Core.Models.InventoryModels.Inventory
 
         public ValueTuple<bool, int> GetOverrideMaxAmountByStack(IInventoryStack stack)
         {
-            return GetOverrideMaxAmountByStack(stack.Id, stack.GetMaxAmount());
+            return GetOverrideMaxAmountByStack(stack.Id, stack.DefaultMaxAmount());
         }
 
         public ValueTuple<bool, int> GetOverrideMaxAmountByStack(string stackId, int stackMaxAmount)

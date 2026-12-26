@@ -27,7 +27,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
             if (entity.Context.Location != null)
             {
                 List<CollectionFurnitureBuilding> buildings = entity.Context.Location.BuilderModel.Furnitures
-                    .GetBuildings(_buildingId)
+                    .GetById(_buildingId)
                     .Select(building => (CollectionFurnitureBuilding)building)
                     .ToList();
                 foreach (CollectionFurnitureBuilding building in buildings)

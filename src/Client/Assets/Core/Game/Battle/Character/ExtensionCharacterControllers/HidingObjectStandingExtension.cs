@@ -2,6 +2,7 @@
 #pragma warning disable 0067, 0108, 0114, 0169, 0414, 0649, 0809, 1591
 
 using System.Collections.Generic;
+using Assets.Core.Any.Addressable;
 using Assets.Core.Ecs.System;
 using Assets.Core.Game.Battle.Character.Dissolvers;
 using Assets.Core.Manager;
@@ -252,7 +253,7 @@ namespace Assets.Core.Game.Battle.Character.ExtensionCharacterControllers
                 {
                     _currentBushSound.Stop(_bushSoundFadingTime);
                 }
-                _currentBushSound = _manager.SoundManager.PlaySound(_bushRunSound, _controller.CharacterContainer.Transfrom, true, 0f, SoundPriority.Normal);
+                _currentBushSound = _manager.SoundManager.PlaySound(_bushRunSound, _controller.CharacterContainer.Transfrom, true, 0f, SoundPriority.Unimportant);
                 return;
             }
             if (_currentBushSoundState == BushSoundState.Walk)
@@ -264,7 +265,7 @@ namespace Assets.Core.Game.Battle.Character.ExtensionCharacterControllers
             {
                 _currentBushSound.Stop(_bushSoundFadingTime);
             }
-            _currentBushSound = _manager.SoundManager.PlaySound(_bushWalkingSound, _controller.CharacterContainer.Transfrom, true, 0f, SoundPriority.Normal);
+            _currentBushSound = _manager.SoundManager.PlaySound(_bushWalkingSound, _controller.CharacterContainer.Transfrom, true, 0f, SoundPriority.Unimportant);
         }
 
         // PORTED_RVA: 0x4bd3d18

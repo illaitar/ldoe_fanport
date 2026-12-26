@@ -113,9 +113,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
             Transport = new LocationControllerGeneratorTransport(locationController);
             ObjectSlots = new LocationControllerGeneratorObjectSlots(locationController);
             Resources = new LocationControllerGeneratorResources(locationController, ObjectSlots);
-            LocationControllerGeneratorTriggerViewObjects triggerViewObjects = new LocationControllerGeneratorTriggerViewObjects();
-            triggerViewObjects.Generate(locationController);
-            TriggerViewObjects = triggerViewObjects;
+            TriggerViewObjects = new LocationControllerGeneratorTriggerViewObjects(locationController);
             CreateExitCollider();
 
             List<GroundDisplacementObjectDescription> GetDisplaceObjects()

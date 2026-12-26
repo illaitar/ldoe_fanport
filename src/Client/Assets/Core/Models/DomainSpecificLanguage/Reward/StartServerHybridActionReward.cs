@@ -139,7 +139,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
             int index = 0;
             foreach (KeyValuePair<string, object> pair in node)
             {
-                result[index] = new KeyValuePair<string, IAmount>(pair.Key, Assets.Core.Factory.FactoryManager.Factory.Build<IAmount>(pair.Value));
+                result[index] = new KeyValuePair<string, IAmount>(pair.Key, global::Assets.Core.Factory.FactoryManager.Factory.Build<IAmount>(pair.Value));
                 index++;
             }
 

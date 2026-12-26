@@ -60,7 +60,7 @@ namespace Assets.Core.Game.Battle.Transport.Motorcycle.Dynamic
             global::UnityEngine.Vector3 position = _transportContainer.Transform.position;
             bounds.center = new global::UnityEngine.Vector3(position.x, 0f, position.z);
             _model.SetBounds(bounds);
-            _battleController.BattleContext.LocationModel.HysteresisZone.ProcessTransport(_battleController.BattleContext, _model, bounds, _oldPosition);
+            _battleController.BattleContext.LocationModel.HysteresisZoneLocationObject.ProcessTransport(_battleController.BattleContext, _model, bounds, _oldPosition);
             _oldPosition = position;
         }
 
@@ -90,13 +90,10 @@ namespace Assets.Core.Game.Battle.Transport.Motorcycle.Dynamic
         {
             _model.OnPositionReset -= OnPositionReset;
             _model.DynamicParameters.OnParametersChanged -= OnDynamicParametersChanged;
+            DetachPhysicsControllers(_transportContainer.PhysicalCollisionControllers);
             foreach (global::Assets.Core.Game.Battle.Location.PhysicalCollisionController physicalCollisionController in _transportContainer.PhysicalCollisionControllers)
             {
                 physicalCollisionController.Dispose();
-                physicalCollisionController.OnPreEnter -= OnPreEnter;
-                physicalCollisionController.OnPreExit -= OnPreExit;
-                physicalCollisionController.OnEnter -= OnEnter;
-                physicalCollisionController.OnExit -= OnExit;
             }
         }
 

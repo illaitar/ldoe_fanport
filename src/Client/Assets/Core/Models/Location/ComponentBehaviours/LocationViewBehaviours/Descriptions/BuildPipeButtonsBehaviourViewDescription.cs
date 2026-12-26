@@ -1,6 +1,7 @@
 // PORTED_CLASS: Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours.Descriptions.BuildPipeButtonsBehaviourViewDescription
 using System.Collections.Generic;
 using Assets.Core.Any.Addressable;
+using Assets.Core.Extensions;
 using Assets.Core.Game.Battle;
 using Assets.Core.Game.Battle.Builder;
 using Assets.Core.Models.Location.ComponentBehaviours.LocationComponentsView.Models;
@@ -9,6 +10,7 @@ using Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours.Con
 using Assets.Core.Models.Users;
 using Extensions;
 using UnityEngine;
+using Assets.Core.Manager;
 
 namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours.Descriptions
 {
@@ -78,14 +80,14 @@ namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours
         // PORTED_RVA: 0x5d1f5e0
         public BuildPipeButtonsContainer CreateButtonsContainer(BattleController battle)
         {
-            BuildPipeButtonsContainer prefab = battle.Manager.LoadManager.GetLoader(LoaderType.Location)
+            BuildPipeButtonsContainer prefab = battle.Manager.LoadManager.GetLoader(LoaderType.Builder)
                 .Get<GameObject>(_buildPipeButtonsContainer)
                 .GetComponent<BuildPipeButtonsContainer>();
-            BuildPipeButtonsContainer instance = Object.Instantiate(prefab, battle.BattleUiController.Container.Ui.transform, false);
+            BuildPipeButtonsContainer instance = Object.Instantiate(prefab, battle.BattleUiController.Container.MainCanvas.transform, false);
             instance.RectTransform.SetPivotAndAnchors(Vector2.one * 0.5f);
             instance.RectTransform.anchoredPosition = _anchorPosition;
             instance.RectTransform.SetSiblingIndex(1);
-            instance.FollowPoint.Init(battle.BattleUiController.MainCanvas, battle.BattleUiController.Container.Camera);
+            instance.FollowPoint.Init(battle.BattleUiController.MainCanvas, battle.BattleUiController.Container.MainCamera);
             instance.Tooltip.Init();
             return instance;
         }
@@ -172,7 +174,7 @@ namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours
                 }
                 else if (!selectedCell.IsDraft)
                 {
-                    Vector3 cellPosition = LBViewHelper.GetCellPosition(builderController.Location.Description, selectedCell.SelectedCell);
+                    Vector3 cellPosition = LBViewHelper.GetCellPosition(builderController.LocationModel.Description, selectedCell.SelectedCell);
                     builderController.SetFollowPosition(cellPosition);
                     buttonsContainer.FollowPoint.Follow(cellPosition);
                     return;

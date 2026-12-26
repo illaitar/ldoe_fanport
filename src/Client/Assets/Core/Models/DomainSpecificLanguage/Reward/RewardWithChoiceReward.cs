@@ -29,15 +29,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         // PORTED_RVA: 0x471a420
         protected override IRewardResult OnAward(IEntity entity, IArguments arguments = null)
         {
-            RewardsWithChoiceModel model = entity.Context.Player.RewardsWithChoice;
-            if (!model.TryPrepareClaim(this, arguments, out RewardWithChoiceOptionDescription option, out IRewardResult errorResult))
-            {
-                return errorResult;
-            }
-
-            IRewardResult result = option.Reward.Award(entity, arguments);
-            model.CompleteClaim(Uid, result);
-            return result;
+            return entity.Context.Player.RewardsWithChoice.Claim(this, entity, arguments);
         }
 
         // PORTED_RVA: 0x471a4f8
@@ -58,7 +50,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         public bool TryGetSelectedReward(IPlayer player, out IReward reward)
         {
             reward = null;
-            if (player.RewardsWithChoice.GetOrCreateRewardState(this, out RewardWithChoiceState state)
+            if (player.RewardsWithChoice.GetOrCreateRewardState(this, out RewardWithChoiceStateData state)
                 && !string.IsNullOrEmpty(state.SelectedOptionId)
                 && TryGetTemplate(player.References, out RewardWithChoiceTemplateDescription template)
                 && template.Version == state.Version

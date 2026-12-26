@@ -20,7 +20,7 @@ namespace Assets.Core.Models.InventoryModels.InventoryStack.Behaviours
         public ExpiringInventoryStackBehaviour(string id, IDictionary<string, object> descrNode)
             : base(id, descrNode)
         {
-            ExpiringTs = FactoryManager.Instance.Build<IAmount>(descrNode.GetValue<object>("expiring_ts"));
+            ExpiringTs = FactoryManager.Factory.Build<IAmount>(descrNode.GetValue<object>("expiring_ts"));
             _tsResourceId = descrNode.GetString("ts_resource_id", "");
         }
 

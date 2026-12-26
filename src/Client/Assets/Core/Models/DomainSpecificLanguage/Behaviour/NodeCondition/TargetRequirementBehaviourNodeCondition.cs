@@ -24,7 +24,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
             {
                 return false;
             }
-            return Description.Requirement.Check(target, _arguments);
+            return _description.Requirement.Check(target, _arguments);
         }
 
         // PORTED_RVA: 0x46ca840

@@ -3,6 +3,7 @@ using Assets.Core.Extensions;
 using Assets.Core.UI.Common;
 using UnityEngine;
 using UnityEngine.UI;
+using Extensions;
 
 namespace Client.UI.Common
 {

@@ -56,7 +56,7 @@ namespace Assets.Core.Models.Users.Migrations
                 return;
             }
 
-            IList<object> prices = traderNode.GetList("recipe_prices");
+            IList<object> prices = traderNode.GetArray("recipe_prices");
             for (int i = 0; i < prices.Count; i++)
             {
                 IList<object> oldPrice = (IList<object>)prices[i];
@@ -69,7 +69,7 @@ namespace Assets.Core.Models.Users.Migrations
                 };
             }
 
-            IList<object> oldReward = traderNode.GetList("recipe_reward");
+            IList<object> oldReward = traderNode.GetArray("recipe_reward");
             traderNode["recipe_reward"] = new Dictionary<string, object>
             {
                 { "type", "durability" },

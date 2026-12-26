@@ -7,6 +7,7 @@ using Assets.Core.Extensions;
 using Assets.Core.Models.Description;
 using Assets.Core.Models.InventoryModels.Inventory;
 using Assets.Core.Models.TsNow;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {
@@ -42,7 +43,7 @@ namespace Assets.Core.Models.Users.Migrations
             var savedCells = new List<IDictionary<string, object>>();
             foreach (var cellPair in secondCellsNode)
             {
-                var cellNode = secondCellsNode.GetNode(cellPair);
+                var cellNode = secondCellsNode.GetNode(cellPair.Key);
                 var stackId = cellNode.GetString("stack_id", "");
                 if (!string.IsNullOrEmpty(stackId))
                 {

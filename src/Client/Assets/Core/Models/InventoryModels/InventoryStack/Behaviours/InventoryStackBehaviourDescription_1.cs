@@ -28,9 +28,9 @@ namespace Assets.Core.Models.InventoryModels.InventoryStack.Behaviours
         {
             Resources = CreateTypedDescriptions<IResourceDescription>(descrNode.TryGetNode("resources"));
             IDictionary<string, object> startRewardNode = descrNode.TryGetNode("start_reward");
-            _startReward = FactoryManager.Instance.Build<IReward>(startRewardNode.GetString("type", ""), startRewardNode);
+            _startReward = FactoryManager.Factory.Build<IReward>(startRewardNode.GetString("type", ""), startRewardNode);
             IDictionary<string, object> stopRewardNode = descrNode.TryGetNode("stop_reward");
-            _stopReward = FactoryManager.Instance.Build<IReward>(stopRewardNode.GetString("type", ""), stopRewardNode);
+            _stopReward = FactoryManager.Factory.Build<IReward>(stopRewardNode.GetString("type", ""), stopRewardNode);
         }
 
         protected abstract void OnInit(IEntity entity, IInventoryStack stack);

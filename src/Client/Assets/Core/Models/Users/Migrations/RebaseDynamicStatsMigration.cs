@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using Assets.Core.Extensions;
 using Assets.Core.Models.Equip;
 using Assets.Core.Models.Items;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {
@@ -30,12 +31,12 @@ namespace Assets.Core.Models.Users.Migrations
             var locationsNode = node.TryGetNode("locations");
             foreach (var locationPair in locationsNode)
             {
-                var locationNode = locationsNode.GetNode(locationPair);
+                var locationNode = locationsNode.GetNode(locationPair.Key);
                 var charactersNode = locationNode.TryGetNode("characters");
                 var itemsNode = charactersNode.TryGetNode("items");
                 foreach (var itemPair in itemsNode)
                 {
-                    var itemEntryNode = itemsNode.GetNode(itemPair);
+                    var itemEntryNode = itemsNode.GetNode(itemPair.Key);
                     var characterNode = itemEntryNode.TryGetNode("item");
                     SubtractEquipContribution(characterNode);
                 }
@@ -104,7 +105,7 @@ namespace Assets.Core.Models.Users.Migrations
             double total = 0.0;
             foreach (var cellPair in cellsNode)
             {
-                var cellNode = cellsNode.GetNode(cellPair);
+                var cellNode = cellsNode.GetNode(cellPair.Key);
                 var stackId = cellNode.GetString("stack_id", "");
                 if (string.IsNullOrEmpty(stackId))
                 {

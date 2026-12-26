@@ -15,7 +15,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour
         // PORTED_RVA: 0x467a720
         public override void Update(double dt, Player player, LocationModel location, CharacterModel character)
         {
-            Target = player.Character;
+            _target = player.Character;
         }
     }
 }

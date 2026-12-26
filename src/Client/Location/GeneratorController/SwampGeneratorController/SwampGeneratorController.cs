@@ -217,20 +217,20 @@ namespace Location.GeneratorController.SwampGeneratorController
             {
                 foreach (PointOfInterestPlacement placement in _poiPlacements)
                 {
-                    if (!assetPack.HasDynamicPoiEntry(placement.PoiId))
+                    if (!assetPack.HasDynamicPoiEntry(placement.Id))
                     {
                         continue;
                     }
 
-                    Texture2D poiTexture = assetPack.GetPoiDataTexture(placement.PoiId);
+                    Texture2D poiTexture = assetPack.GetPoiDataTexture(placement.Id);
                     if (poiTexture == null)
                     {
                         continue;
                     }
 
-                    MajorMinorPointOfInterestDescription poi = _parameters.PoiDescriptions[placement.PoiId];
+                    MajorMinorPointOfInterestDescription poi = _parameters.PoiDescriptions[placement.Id];
                     Vector2 anchor = PoiTextureAnchor.Resolve(placement.Position, placement.Rotation, poi.BoundingCircle.Origin);
-                    patches.Add(new PoiTerrainCompositor.Patch(placement.PoiId, poiTexture, anchor, placement.Rotation));
+                    patches.Add(new PoiTerrainCompositor.Patch(placement.Id, poiTexture, anchor, placement.Rotation));
                 }
 
                 if (patches.Count > 0)
@@ -281,13 +281,13 @@ namespace Location.GeneratorController.SwampGeneratorController
             {
                 foreach (PointOfInterestPlacement placement in _poiPlacements)
                 {
-                    MajorMinorPointOfInterestDescription poi = _parameters.PoiDescriptions[placement.PoiId];
+                    MajorMinorPointOfInterestDescription poi = _parameters.PoiDescriptions[placement.Id];
                     if (poi.HeightZones.Count == 0)
                     {
                         continue;
                     }
 
-                    if (!assetPack.HasDynamicPoiEntry(placement.PoiId))
+                    if (!assetPack.HasDynamicPoiEntry(placement.Id))
                     {
                         placedZones.Add(CreatePlacedPoiHeightZones(poi, placement));
                     }
@@ -310,7 +310,7 @@ namespace Location.GeneratorController.SwampGeneratorController
                         bakedTextures.Add(bakedTexture);
 
                         Vector2 anchor = PoiTextureAnchor.Resolve(placement.Position, placement.Rotation, poi.BoundingCircle.Origin);
-                        patches.Add(new PoiTerrainCompositor.Patch(placement.PoiId, bakedTexture, anchor, placement.Rotation));
+                        patches.Add(new PoiTerrainCompositor.Patch(placement.Id, bakedTexture, anchor, placement.Rotation));
                     }
                 }
 
@@ -612,9 +612,9 @@ namespace Location.GeneratorController.SwampGeneratorController
 
                 Transform parent = settings.RoadType switch
                 {
-                    RoadType.Path => _pathRoadsRoot,
-                    RoadType.Ground => _groundRoadsRoot,
-                    RoadType.Asphalt => _asphaltRoadsRoot,
+                    RoadType.PathRoad => _pathRoadsRoot,
+                    RoadType.MinorRoad => _groundRoadsRoot,
+                    RoadType.MainRoad => _asphaltRoadsRoot,
                     _ => _roadsRoot
                 };
                 roadGo.transform.parent = parent;
@@ -672,8 +672,8 @@ namespace Location.GeneratorController.SwampGeneratorController
         // PORTED_RVA: 0x5596efc
         private void GenerateBoundaryCurves(RoadType roadType, float offset, Curve curve)
         {
-            BumperData bumperData = roadType == RoadType.Asphalt ? _mainBumperData : _minorBumperData;
-            _bumperCurves[roadType].AddRange(_splineBoundarySystem.GenerateBoundaries(curve.Points, _bumperZones[roadType], bumperData.CenterRoadOffset + offset));
+            BumperData bumperData = roadType == RoadType.MainRoad ? _mainBumperData : _minorBumperData;
+            _bumperCurves[roadType].AddRange(_splineBoundarySystem.GenerateBoundaries(curve.Points, bumperData.CenterRoadOffset + offset, _bumperZones[roadType]));
         }
 
         // PORTED_RVA: 0x559737c
@@ -682,7 +682,7 @@ namespace Location.GeneratorController.SwampGeneratorController
             bumperRoot.Clear();
             foreach (KeyValuePair<RoadType, List<BoundaryCurve>> kvp in _bumperCurves)
             {
-                BumperData bumperData = kvp.Key == RoadType.Asphalt ? _mainBumperData : _minorBumperData;
+                BumperData bumperData = kvp.Key == RoadType.MainRoad ? _mainBumperData : _minorBumperData;
                 AdjacentCurveSpawner.InstantiateBumpers(kvp.Value, bumperRoot, bumperData);
             }
         }

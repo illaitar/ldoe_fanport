@@ -9,7 +9,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
         // PORTED_RVA: 0x46cb7a0
         public override bool Check(Player player, LocationModel location, CharacterModel behaviourOwner)
         {
-            return location.CheckTrigger(behaviourOwner.GetTrigger(Description.Trigger));
+            return location.CheckTrigger(behaviourOwner.GetTrigger(_description.Trigger));
         }
 
         // PORTED_RVA: 0x46cb7e0

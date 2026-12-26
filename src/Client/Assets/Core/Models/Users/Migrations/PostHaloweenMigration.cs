@@ -3,6 +3,7 @@
 
 using System.Collections.Generic;
 using Assets.Core.Extensions;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {
@@ -33,7 +34,7 @@ namespace Assets.Core.Models.Users.Migrations
 
             foreach (var itemPair in itemsNode)
             {
-                var itemNode = itemsNode.GetNode(itemPair);
+                var itemNode = itemsNode.GetNode(itemPair.Key);
                 var descriptionId = itemNode.GetString("description_id", "");
                 if (descriptionId == "halloween_chest" || descriptionId == "fake_chest")
                 {

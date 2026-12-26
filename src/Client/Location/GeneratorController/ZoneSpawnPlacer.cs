@@ -107,7 +107,7 @@ namespace Location.GeneratorController
                 remainingByType[typeIndex]--;
                 occupiedTypeCells.Add(PackTypeCell(cellX, cellZ, typeIndex));
                 Generator.ZoneSpawnData spawnData = spawnDataList[typeIndex];
-                resultPoints.Add(new SpawnDataPoint(zone.ZoneType, spawnData.Name, spawnData.Behaviour, accepted.Position));
+                resultPoints.Add(new SpawnDataPoint(accepted.Position, zone.ZoneType, spawnData.name, spawnData.behaviour));
             }
             CollectionPool<HashSet<long>, long>.Release(occupiedTypeCells);
             CollectionPool<List<AcceptedSpawnPoint>, AcceptedSpawnPoint>.Release(acceptedPoints);

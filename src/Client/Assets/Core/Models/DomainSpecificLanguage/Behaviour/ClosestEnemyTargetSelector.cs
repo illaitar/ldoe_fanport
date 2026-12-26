@@ -43,7 +43,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour
                 }
             }
 
-            Target = closest;
+            _target = closest;
         }
     }
 }

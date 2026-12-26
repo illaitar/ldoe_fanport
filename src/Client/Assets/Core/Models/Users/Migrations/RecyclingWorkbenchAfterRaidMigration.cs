@@ -4,6 +4,7 @@
 using System.Collections.Generic;
 using Assets.Core.Extensions;
 using Assets.Core.Models.InventoryModels.InventoryCell;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {
@@ -26,7 +27,7 @@ namespace Assets.Core.Models.Users.Migrations
             var locationsNode = node.GetOrCreateNode("locations");
             foreach (var locationPair in locationsNode)
             {
-                var locationNode = locationsNode.GetNode(locationPair);
+                var locationNode = locationsNode.GetNode(locationPair.Key);
                 var furnituresItems = locationNode
                     .GetOrCreateNode("builder")
                     .GetOrCreateNode("furnitures")
@@ -34,7 +35,7 @@ namespace Assets.Core.Models.Users.Migrations
 
                 foreach (var furniturePair in furnituresItems)
                 {
-                    var furnitureNode = furnituresItems.GetNode(furniturePair);
+                    var furnitureNode = furnituresItems.GetNode(furniturePair.Key);
                     if (furnitureNode.GetString("description_id", "") == "workbench_recycling")
                     {
                         var cellsNode = furnitureNode
@@ -47,7 +48,7 @@ namespace Assets.Core.Models.Users.Migrations
 
                         foreach (var cellPair in cellsNode)
                         {
-                            var cellNode = cellsNode.GetNode(cellPair);
+                            var cellNode = cellsNode.GetNode(cellPair.Key);
                             var stackId = cellNode.GetString("stack_id", "");
                             if (!Context.References.InventoryStacks.TryGetValue(stackId, out var stackDescription)
                                 || !stackDescription.Tags.Contains(_cellDescription.Tag))

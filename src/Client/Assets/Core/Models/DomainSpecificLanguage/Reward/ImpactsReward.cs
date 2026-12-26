@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Assets.Core.Models.Arguments;
 using Assets.Core.Models.CharacterImpacts;
 using Assets.Core.Models.Characters;
+using Assets.Core.Models.Description;
 using Assets.Core.Models.DomainSpecificLanguage.Reward.RewardResult;
 using Assets.Core.Models.Entity;
 using Extensions;

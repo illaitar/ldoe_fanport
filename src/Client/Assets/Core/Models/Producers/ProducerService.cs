@@ -68,7 +68,7 @@ namespace Assets.Core.Models.Producers
             {
                 _gameReadyEventSent = true;
                 _resumedPlayerProducers = Manager.ResumeSavedProducers(Scopes.Root);
-                Dispatch(IndependentEventCatalog.GameReady, _game.LocationsManager.CurrentLocation);
+                Dispatch(IndependentEventCatalog.GameReady, _game.LocationsManager.Current);
             }
 
             Manager.AutostartProducers(Scopes.Root, _resumedPlayerProducers);

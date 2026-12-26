@@ -71,7 +71,7 @@ namespace Assets.Core.Models.Characters.Skins.Descriptions.View
             NameTerm = descrNode.GetString("name_term", string.Empty);
             DescriptionTerm = descrNode.GetString("description_term", string.Empty);
             CustomSkinController = descrNode.GetString("custom_skin_controller", string.Empty);
-            CustomSettings = descrNode.TryGetNode("custom_settings").DetachRawNode();
+            CustomSettings = global::Extensions.RawNodeDetacher.DetachRawNode(descrNode.TryGetNode("custom_settings"));
             AutoNotification = descrNode.GetBool("auto_notification", true);
             Family = descrNode.GetStringList("family");
             IsMainInFamily = descrNode.GetBool("is_main_in_family", true);

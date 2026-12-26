@@ -10,14 +10,14 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
         public string ComponentId { get; }
 
         // PORTED_RVA: 0x46c4124
-        public sbyte ComponentValue { get; }
+        public int ComponentValue { get; }
 
         // PORTED_RVA: 0x46c412c
         public LocationObjectTargetSbyteComponentEqualBehaviourNodeConditionDescription(string id, IDictionary<string, object> descrNode)
             : base(id, descrNode)
         {
             ComponentId = descrNode.GetString("component_id", string.Empty);
-            ComponentValue = descrNode.GetSbyte("component_value", 0);
+            ComponentValue = descrNode.GetInt("component_value", 0);
         }
     }
 }

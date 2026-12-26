@@ -142,7 +142,7 @@ namespace Assets.Core.Game.Battle.Location.ThrowableItems
         private global::System.Collections.IEnumerator DestructProjectileDelay(global::Assets.Core.Manager.ObjectsCacheManager objectsCacheManager)
         {
             yield return new global::UnityEngine.WaitForSeconds(_container.DestructProjectileDelayTimer);
-            global::Extensions.CanvasExtension.SetSafeActive(gameObject, true);
+            global::Extensions.StringExtensionCanvasExtension.SetSafeActive(gameObject, true);
             SetCollidersEnabled(true);
             Dispose();
             objectsCacheManager.Release(this);

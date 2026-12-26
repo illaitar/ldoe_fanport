@@ -65,7 +65,7 @@ namespace Assets.Core.Game.Start
             string category;
             if (!_isSync)
             {
-                var energyResource = Manager.SyncGameManager.UserModels.UserModel.Resources["energy"];
+                var energyResource = Manager.SyncGameManager.Models.UserModel.Resources["energy"];
                 Container.PlayerParams.Init(Manager.Player, energyResource);
                 category = _isLocation ? DrawSingleLocation() : DrawGlobalMap(GlobalMapCategory);
             }

@@ -7,6 +7,7 @@ using Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours.Con
 using Assets.Core.Models.Users;
 using Extensions;
 using UnityEngine;
+using Assets.Core.Manager;
 
 namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours.Descriptions
 {
@@ -45,7 +46,7 @@ namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours
         // PORTED_RVA: 0x5d2333c
         public SettlersManagementContainer CreateSettlersViewContainer(BattleController battleController)
         {
-            SettlersManagementContainer prefab = battleController.Manager.LoadManager.GetLoader(LoaderType.Location)
+            SettlersManagementContainer prefab = battleController.Manager.LoadManager.GetLoader(LoaderType.Builder)
                 .Get<SettlersManagementContainer>(_settlersManagementPrefabPath);
             SettlersManagementContainer instance = Object.Instantiate(prefab, battleController.BattleUiController.Container.transform, false);
             instance.Transform.anchoredPosition = _anchorPosition;
@@ -55,8 +56,8 @@ namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours
         // PORTED_RVA: 0x5d2344c
         public void UpdateViews(SettlersLocationViewComponent settlersViewComponent, SettlersManagementContainer viewContainer)
         {
-            viewContainer.DrawIncoming(settlersViewComponent.IncomingSettlers);
-            viewContainer.DrawBusy(settlersViewComponent.BusySettlers);
+            viewContainer.DrawIncoming(settlersViewComponent.Incoming);
+            viewContainer.DrawBusy(settlersViewComponent.Busy);
         }
     }
 }

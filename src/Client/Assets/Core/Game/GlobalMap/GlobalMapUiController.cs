@@ -61,7 +61,7 @@ namespace Assets.Core.Game.GlobalMap
             _manager = manager;
             _manager.ModelView.CameraModelView.GlobalMapUiCamera = Container.MainCanvas.worldCamera;
             RegisterCanvasScalers(_manager);
-            _manager.ModelView.DialogsModel.OverlayDialogs = Container.OverlayDialogsController;
+            _manager.ModelView.DialogsModel.SetOverlayDialogs(Container.OverlayDialogsController);
             Container.OverlayDialogsController.Init(_manager, mapController);
             Container.NotificationController.Init(_manager);
             Container.MainUiController = Container.MainUiControllerSelector.Select<GlobalMainUiController>(_manager.EntityContext);
@@ -157,7 +157,7 @@ namespace Assets.Core.Game.GlobalMap
             Container.SpeedUpButtonController.Dispose();
             _manager.ModelView.DialogsModel.ClearOverlayDialogs();
             Container.OverlayDialogsController.Dispose();
-            _manager.ModelView.DialogsModel.OverlayDialogs = null;
+            _manager.ModelView.DialogsModel.SetOverlayDialogs(null);
             Container.ConnectionController.Dispose();
             _tooltipManager.Dispose();
             Container.TooltipViewContainer.Dispose();

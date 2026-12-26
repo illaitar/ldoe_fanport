@@ -184,7 +184,7 @@ namespace Assets.Core.Models.InventoryModels.InventoryStack
         // PORTED_RVA: 0x6df3e58
         protected virtual IInventoryStack CreateStack(IDictionary<string, object> rawData)
         {
-            return FactoryManager.Instance.Build<IInventoryStack>(Description.Type, Description.Id, Description, rawData);
+            return FactoryManager.Factory.Build<IInventoryStack>(Description.Type, Description.Id, Description, rawData);
         }
 
         protected abstract IDictionary<string, object> GetCloneRawNode();

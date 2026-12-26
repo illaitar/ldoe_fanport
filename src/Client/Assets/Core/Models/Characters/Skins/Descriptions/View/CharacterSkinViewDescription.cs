@@ -22,7 +22,7 @@ namespace Assets.Core.Models.Characters.Skins.Descriptions.View
             : base(id, descrNode)
         {
             _bodyPart = descrNode.GetInt("body_part", 0);
-            _meshModifications = descrNode.TryGetNode("mesh_modifications").DetachRawNode();
+            _meshModifications = global::Extensions.RawNodeDetacher.DetachRawNode(descrNode.TryGetNode("mesh_modifications"));
         }
 
         // PORTED_RVA: 0x5e54e58

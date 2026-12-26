@@ -91,7 +91,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
             }
             if (!_actionViews.TryGetValue(action, out ILocationActionView view))
             {
-                AnalyticsManager.TrackClientError("LocationControllerActions::OnRemoveAction::" + action.Type + "::" + _locationController.LocationModel.Id);
+                AnalyticsManager.TrackClientError("LocationControllerActions::OnRemoveAction::" + action.Type + "::" + _locationController.LocationModel.Id, string.Empty);
                 return;
             }
             view.Dispose();

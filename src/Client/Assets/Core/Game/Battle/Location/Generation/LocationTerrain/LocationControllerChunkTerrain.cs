@@ -153,14 +153,14 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
             {
                 Vector3 worldPos = chunkTransform.position + vertices[i];
                 Vector3 noise = LocationControllerGeneratorNoise.GetRiggedBillowValue(
+                    noiseData.NoiseRgbIntensity,
                     worldPos,
                     noiseData.NoiseShiftA,
                     noiseData.NoiseScaleA,
                     noiseData.NoiseShiftB,
                     noiseData.NoiseScaleB,
                     noiseData.NoiseShiftC,
-                    noiseData.NoiseScaleC,
-                    noiseData.NoiseRgbIntensity);
+                    noiseData.NoiseScaleC);
 
                 byte r = (byte)(Mathf.Clamp01(noise.x * (1f - noise.y)) * 255f);
                 byte g = (byte)(Mathf.Clamp01(noise.y) * 255f);
@@ -178,14 +178,14 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
             {
                 Vector3 worldPos = chunkTransform.position + vertices[i];
                 Vector3 noise = LocationControllerGeneratorNoise.GetRiggedBillowValue(
+                    noiseData.NoiseRgbIntensity,
                     worldPos,
                     noiseData.NoiseShiftA,
                     noiseData.NoiseScaleA,
                     noiseData.NoiseShiftB,
                     noiseData.NoiseScaleB,
                     noiseData.NoiseShiftC,
-                    noiseData.NoiseScaleC,
-                    noiseData.NoiseRgbIntensity);
+                    noiseData.NoiseScaleC);
 
                 float t = Mathf.Clamp01(noise.x * (1f - noise.y) * 2f - 0.75f);
                 vertices[i].y = Mathf.Lerp(0f, 0.5f, t);

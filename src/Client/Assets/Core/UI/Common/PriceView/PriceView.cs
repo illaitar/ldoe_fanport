@@ -3,6 +3,7 @@ using I2.Loc;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Extensions;
 
 namespace Assets.Core.UI.Common.PriceView
 {

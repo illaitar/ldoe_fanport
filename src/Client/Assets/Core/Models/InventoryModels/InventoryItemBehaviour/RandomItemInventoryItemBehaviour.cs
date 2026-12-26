@@ -40,8 +40,8 @@ namespace Assets.Core.Models.InventoryModels.InventoryItemBehaviour
             }
             IInventories characterInventories = character.Inventories;
             InventoryStackDescription stackDescr = player.References.InventoryStacks[itemDescr.Item];
-            IInventoryStack newStack = FactoryManager.Instance.Build<IInventoryStack>(stackDescr.Type, itemDescr.Item, stackDescr, itemDescr.Data);
-            if (!inventories.Add(newStack).Added && characterInventories != inventories)
+            IInventoryStack newStack = FactoryManager.Factory.Build<IInventoryStack>(stackDescr.Type, itemDescr.Item, stackDescr, itemDescr.Data);
+            if (!inventories.Add(newStack).Result && characterInventories != inventories)
             {
                 characterInventories.Add(newStack);
             }

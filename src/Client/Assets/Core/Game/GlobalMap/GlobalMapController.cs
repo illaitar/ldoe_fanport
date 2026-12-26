@@ -218,7 +218,7 @@ namespace Assets.Core.Game.GlobalMap
             GameSceneAdditionalModel sceneModel = (GameSceneAdditionalModel)_manager.GameSceneManager.CurrentScene;
             yield return DialogsController.Init(_manager, this, sceneModel.AdditiveView.PreloadDialogsId).WaitByRoutine();
             _manager.ModelView.DialogsModel.SetDialogs(DialogsController);
-            if (Assets.Core.Any.Platform.CurrentLdoePlatform == LdoePlatform.Pc)
+            if (global::Assets.Core.Any.Platform.CurrentLdoePlatform == LdoePlatform.Pc)
             {
                 DialogsController.AddExternalDialogs(new List<DialogController>
                 {
@@ -227,7 +227,7 @@ namespace Assets.Core.Game.GlobalMap
             }
             yield return DialogsController.Warmup().WaitByRoutine();
             _player.RegularReward();
-            _description.InitReward.Give(_player);
+            _description.InitReward.Award(_player);
             _playerModelView.EnteredLocation += OnEnterLocation;
             _globalMapMovemenet.MoveStarted += OnMoveStarted;
             Vector3 cameraPos = GlobalMapUiController.Container.CameraSystemTransform.position;
@@ -271,7 +271,7 @@ namespace Assets.Core.Game.GlobalMap
                 string defaultTab = _player.BoolFlags["sync_has_visited"].IsActive ? "private" : "clan";
                 _sideContainerController = new SideChatContainerController(_manager, GlobalMapUiController.Container.SideChatView, _manager.ViewDescriptions.ChatColorsViewDescription, defaultTab, null);
                 _sideContainerController.Closed += OnSideContainerClosed;
-                _notificationsController = new SideNotificationsController(_manager, _manager.Player.SideNotifications, _manager.Player.Settings.NotificationsSettings, GlobalMapUiController.Container.NotificationView, "notify_in_single", _manager.SoundManager, _manager.ViewDescriptions.NotificationSettings, Assets.Core.Models.Sync.Notifications.Space.Single);
+                _notificationsController = new SideNotificationsController(_manager, _manager.Player.SideNotifications, _manager.Player.Settings.NotificationsSettings, GlobalMapUiController.Container.NotificationView, "notify_in_single", _manager.SoundManager, _manager.ViewDescriptions.NotificationSettings, global::Assets.Core.Models.Sync.Notifications.Space.Single);
                 _notificationsController.Activate();
                 _globalMapDragDisableController = new GlobalMapDragDisableController(GlobalMapUiController.Container.NotificationView, GlobalMapUiController.Container.MapCameraDrag);
                 _globalMapDragDisableController.Activate();

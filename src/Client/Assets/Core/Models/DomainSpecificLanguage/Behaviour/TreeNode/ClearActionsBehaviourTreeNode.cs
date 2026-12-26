@@ -18,7 +18,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.TreeNode
         public override EBehaviourTreeNodeResult Run(Player player, LocationModel location, CharacterModel behaviourOwner, BattleContext context)
         {
             CharacterStateChangeLocationActionDescription descr = (CharacterStateChangeLocationActionDescription)player.References.LocationActions["cancel_character_action"];
-            CharacterStateActivateLocationAction action = new CharacterStateActivateLocationAction(descr, context, behaviourOwner);
+            CharacterStateActivateLocationAction action = new CharacterStateActivateLocationAction(descr, context, behaviourOwner, null);
             location.Actions.AddAction(action);
             return EBehaviourTreeNodeResult.SUCCESS;
         }

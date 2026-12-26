@@ -3,6 +3,7 @@ using Assets.Core.Extensions;
 using Assets.Core.Manager;
 using Assets.Core.Models.InventoryModels.InventoryStack.View;
 using Common.ReactCore;
+using Extensions;
 using UnityEngine;
 
 namespace Client.UI.Common.Preview.RewardPreviewViewDescription.PreviewObjectController

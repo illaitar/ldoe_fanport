@@ -208,8 +208,8 @@ namespace Assets.Core.Models.InventoryModels.SyncSynchronization
         private (IInventoryStack, int) BuildStack(string stackId, int addAmount)
         {
             InventoryStackDescription description = _context.References.InventoryStacks[stackId];
-            IInventoryStack stack = FactoryManager.Instance.Build<IInventoryStack>(description.Type, stackId, description, EmptyRaw.Default);
-            int maxAmount = stack.GetMaxAmount();
+            IInventoryStack stack = FactoryManager.Factory.Build<IInventoryStack>(description.Type, stackId, description, EmptyRaw.Default);
+            int maxAmount = stack.DefaultMaxAmount();
             int amount = addAmount <= maxAmount ? addAmount : maxAmount;
             stack.SetAmount(amount);
             return (stack, addAmount - amount);

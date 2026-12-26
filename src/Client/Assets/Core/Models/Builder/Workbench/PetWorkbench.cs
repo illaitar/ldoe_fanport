@@ -171,8 +171,8 @@ namespace Assets.Core.Models.Builder.Workbench
         {
             _inventories.InventoryChanged += OnInventoryChanged;
             _feedInventories.InventoryChanged += OnFeedInventoryChanged;
-            Context.Player.Inventories.Get("pets_walk_around").InventoryChanged += OnPetsWalkAroundInventoryChanged;
-            Context.Player.Inventories.Get("pets_with_you").InventoryChanged += OnPetsWithYouInventoryChanged;
+            Context.Player.PlayerInventories.Get("pets_walk_around").InventoryChanged += OnPetsWalkAroundInventoryChanged;
+            Context.Player.PlayerInventories.Get("pets_with_you").InventoryChanged += OnPetsWithYouInventoryChanged;
         }
 
         // PORTED_RVA: 0x5e928a4
@@ -192,8 +192,8 @@ namespace Assets.Core.Models.Builder.Workbench
         {
             _inventories.InventoryChanged -= OnInventoryChanged;
             _feedInventories.InventoryChanged -= OnFeedInventoryChanged;
-            Context.Player.Inventories.Get("pets_walk_around").InventoryChanged -= OnPetsWalkAroundInventoryChanged;
-            Context.Player.Inventories.Get("pets_with_you").InventoryChanged -= OnPetsWithYouInventoryChanged;
+            Context.Player.PlayerInventories.Get("pets_walk_around").InventoryChanged -= OnPetsWalkAroundInventoryChanged;
+            Context.Player.PlayerInventories.Get("pets_with_you").InventoryChanged -= OnPetsWithYouInventoryChanged;
         }
 
         // PORTED_RVA: 0x5e92da4
@@ -273,7 +273,7 @@ namespace Assets.Core.Models.Builder.Workbench
                 Arguments.Arguments rewardArgs = new Arguments.Arguments();
                 rewardArgs.AddEntity("workbench", this);
                 rewardArgs.AddString("inventories", "inventories");
-                rewardArgs.AddLong("inventory_part", addInfo.AddedCellInfo.InventoryIndex);
+                rewardArgs.AddLong("inventory_part", addInfo.AddedCellInfo.PartIndex);
                 rewardArgs.AddLong("cell_index", addInfo.AddedCellInfo.CellIndex);
                 rewardArgs.AddString("color", stack.Color);
                 boxDesc.Reward.Award(player, rewardArgs);
@@ -303,7 +303,7 @@ namespace Assets.Core.Models.Builder.Workbench
             Arguments.Arguments args = new Arguments.Arguments();
             args.AddEntity("workbench", this);
             args.AddString("inventories", "inventories");
-            args.AddLong("inventory_part", addInfo.AddedCellInfo.InventoryIndex);
+            args.AddLong("inventory_part", addInfo.AddedCellInfo.PartIndex);
             args.AddLong("cell_index", addInfo.AddedCellInfo.CellIndex);
             _description.AddPetReward.Award(player, args);
             SendDogAnalytics(player.Context.AnalyticsManager, petStack, DogsAnalyticsActions.Open);
@@ -434,7 +434,7 @@ namespace Assets.Core.Models.Builder.Workbench
             Arguments.Arguments rewardArgs = new Arguments.Arguments();
             rewardArgs.AddEntity("workbench", this);
             rewardArgs.AddString("inventories", "inventories");
-            rewardArgs.AddLong("inventory_part", addInfo.AddedCellInfo.InventoryIndex);
+            rewardArgs.AddLong("inventory_part", addInfo.AddedCellInfo.PartIndex);
             rewardArgs.AddLong("cell_index", addInfo.AddedCellInfo.CellIndex);
             rewardArgs.AddString("pet1_color", pet1.Color);
             rewardArgs.AddString("pet2_color", pet2.Color);

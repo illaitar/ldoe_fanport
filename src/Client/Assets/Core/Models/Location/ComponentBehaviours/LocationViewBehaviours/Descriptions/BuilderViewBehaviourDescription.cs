@@ -27,7 +27,7 @@ namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours
         // PORTED_RVA: 0x5d1ffa8
         public void InitCategories(BattleController battleController, BuilderCategoriesLocationViewComponent viewComponent)
         {
-            var buttonEither = battleController.BattleUiController.Container.UiController.TryGetUiItem<BuilderButtonContoller>("builder_button_controller");
+            var buttonEither = battleController.BattleUiController.Container.MainUiController.TryGetUiItem<BuilderButtonContoller>("builder_button_controller");
             if (buttonEither.IsRight)
             {
                 buttonEither.AsRight.SetActive(true);

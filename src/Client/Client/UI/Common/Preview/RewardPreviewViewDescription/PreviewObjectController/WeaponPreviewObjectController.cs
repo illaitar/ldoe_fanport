@@ -37,11 +37,11 @@ namespace Client.UI.Common.Preview.RewardPreviewViewDescription.PreviewObjectCon
             _stack = stack;
             _root = root;
             InventoryStackDescription stackDescription = _manager.References.InventoryStacks[_stack];
-            _weaponStack = (WeaponInventoryStack)FactoryManager.Instance.Build<IInventoryStack>(
+            _weaponStack = (WeaponInventoryStack)FactoryManager.Factory.Build<IInventoryStack>(
                 stackDescription.Type,
                 stackDescription.Id,
                 stackDescription,
-                EmptyRaw.Instance);
+                EmptyRaw.Default);
             WeaponItemDescription weaponItem = _manager.References.Items.Get<WeaponItemDescription>(_weaponStack.Id);
             _referencesWeaponView = _manager.References.WeaponViews[weaponItem.WeaponId];
         }

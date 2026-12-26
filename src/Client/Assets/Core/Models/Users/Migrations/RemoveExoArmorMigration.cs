@@ -3,6 +3,7 @@
 
 using System.Collections.Generic;
 using Assets.Core.Extensions;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {

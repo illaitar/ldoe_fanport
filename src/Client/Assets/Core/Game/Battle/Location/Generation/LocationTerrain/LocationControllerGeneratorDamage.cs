@@ -18,7 +18,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
             foreach (KeyValuePair<CharacterModel, double> pair in charactersResult)
             {
                 LimitedResource health = pair.Key.Stats.Get<LimitedResource>("health");
-                health.SetAmount(health.Amount - pair.Value);
+                health.SetAmount(health.GetAmount() - pair.Value);
             }
         }
 
@@ -31,7 +31,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
             foreach (CharacterModel character in characters)
             {
                 LimitedResource health = character.Stats.Get<LimitedResource>("health");
-                if (Math.Abs(health.Amount - health.Maximum) > 0.001)
+                if (Math.Abs(health.GetAmount() - health.Maximum) > 0.001)
                 {
                     return;
                 }

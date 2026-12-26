@@ -57,7 +57,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
         // PORTED_RVA: 0x4b4f228
         private static void InitRandomEntranceSlots(global::Assets.Core.Game.Battle.Location.Generation.LocationTerrain.LocationController locationController)
         {
-            TransportModel transport = locationController.Manager.Player.TransportModels.GetGlobalMapTransport();
+            TransportModel transport = locationController.Manager.Player.Transport.GetGlobalMapTransport();
             float offset = transport != null ? transport.TransportDescription.ArriveDriverOffset : 0f;
             for (int i = 0; i < 4; i++)
             {

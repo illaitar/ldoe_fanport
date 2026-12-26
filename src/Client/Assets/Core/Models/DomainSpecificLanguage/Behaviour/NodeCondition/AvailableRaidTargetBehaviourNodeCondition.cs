@@ -9,7 +9,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
         // PORTED_RVA: 0x46ba3bc
         public override bool Check(Player player, LocationModel location, CharacterModel behaviourOwner)
         {
-            return location.RaidObjects[TargetType.Raid].Count > 0;
+            return location.RaidObjects[TargetType.Siege].Count > 0;
         }
 
         // PORTED_RVA: 0x46ba434

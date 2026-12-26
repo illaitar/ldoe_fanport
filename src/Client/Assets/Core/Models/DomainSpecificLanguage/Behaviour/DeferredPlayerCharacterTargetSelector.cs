@@ -19,7 +19,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour
         // PORTED_RVA: 0x4678b38
         public override void Update(double dt, Player player, LocationModel location, CharacterModel character)
         {
-            Target = null;
+            _target = null;
             if (!character.TargetPlayer)
             {
                 _timer.Update(dt);
@@ -32,7 +32,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour
                 return;
             }
 
-            Target = location.PlayerCharacter;
+            _target = player.Character;
         }
     }
 }

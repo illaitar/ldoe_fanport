@@ -540,7 +540,7 @@ namespace Assets.Core.Manager.Payments
         // PORTED_RVA: 0x57fb810
         private void Attach()
         {
-            _gameManager.ModelView.SecondsRateModelView.OnTick += OnSecondRateTick;
+            _gameManager.ModelView.SecondsRate.OnTick += OnSecondRateTick;
             AttachOauth();
         }
 
@@ -553,7 +553,7 @@ namespace Assets.Core.Manager.Payments
         // PORTED_RVA: 0x57fde04
         private void Detach()
         {
-            _gameManager.ModelView.SecondsRateModelView.OnTick -= OnSecondRateTick;
+            _gameManager.ModelView.SecondsRate.OnTick -= OnSecondRateTick;
             DetachOauth();
         }
 

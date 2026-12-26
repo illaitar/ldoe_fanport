@@ -156,15 +156,15 @@ namespace Assets.Core.Models.Builder.Workbench
             _tsNow = tsNow;
 
             bool inputOwned = description.Owned || context.Player.IsPlayerStashesLocation();
-            _inputInventories = new Inventories(inputOwned, initNode.TryGetNode("input_inventories"));
+            _inputInventories = new Inventories(this, inputOwned, initNode.TryGetNode("input_inventories"));
 
             bool outputOwned = description.Owned || context.Player.IsPlayerStashesLocation();
-            _outputInventories = new Inventories(outputOwned, initNode.TryGetNode("output_inventories"));
+            _outputInventories = new Inventories(this, outputOwned, initNode.TryGetNode("output_inventories"));
 
             _guid = guid;
             AddProperty("input_inventories", _inputInventories);
             AddProperty("inventories", _outputInventories);
-            AddProperty("position", new Vector3Property());
+            AddProperty("position", new Vector3Property(global::UnityEngine.Vector3.zero));
 
             LastUpdateTs = initNode.GetDouble("last_update");
             string recipeId = initNode.GetString("recipe", string.Empty);
@@ -246,9 +246,10 @@ namespace Assets.Core.Models.Builder.Workbench
         // PORTED_RVA: 0x81008ac
         protected void InitInventories(string inventoryId, IInventories inventories)
         {
-            InventoryDescription descr = References.Instance.Inventories[inventoryId];
+            InventoryDescription descr = global::Client.Models.References.References.Instance.Inventories[inventoryId];
             inventories.AddInventory(
                 new Inventory(
+                    this,
                     inventoryId,
                     0,
                     descr,
@@ -794,7 +795,7 @@ namespace Assets.Core.Models.Builder.Workbench
         // PORTED_RVA: 0x8102ed4
         protected int CountFree()
         {
-            IEither<Models.Unit.Unit, IInventoryStack> reward = _recipe.GetRecipeRewardStack(Context.References);
+            IEither<global::Models.Unit.Unit, IInventoryStack> reward = _recipe.GetRecipeRewardStack(Context.References);
             if (reward.IsLeft)
             {
                 return 1;
@@ -1156,13 +1157,13 @@ namespace Assets.Core.Models.Builder.Workbench
             writer.NextValue();
             writer.WriteKeyValue("output_inventories", _outputInventories);
             writer.NextValue();
-            writer.Write("last_update", LastUpdateTs);
+            writer.WriteKeyValue("last_update", LastUpdateTs);
             writer.NextValue();
-            writer.Write("progress", _progress);
+            writer.WriteKeyValue("progress", _progress);
             writer.NextValue();
             writer.WriteKeyValue("recipe", _recipe != null ? _recipe.Id : string.Empty);
             writer.NextValue();
-            writer.Write("is_working", _isWorking);
+            writer.WriteKeyValue("is_working", _isWorking);
             writer.NextValue();
             writer.WriteKeyValue("enable", _isEnabled);
         }

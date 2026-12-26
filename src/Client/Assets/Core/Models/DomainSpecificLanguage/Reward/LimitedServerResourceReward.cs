@@ -65,7 +65,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         {
             string limitType = _rewardType == "free" ? "expiring" : "static";
             IEither<IValue, IValue> fallbackError = (arguments != null && arguments.GetBool("ignore_network_errors", false))
-                ? ValueExtensions.Consts.EmptyRight
+                ? global::Models.Extensions.ValueExtensions.Consts.EmptyRight
                 : _network;
             int attemptsLeft = 5;
             bool shouldRetry;

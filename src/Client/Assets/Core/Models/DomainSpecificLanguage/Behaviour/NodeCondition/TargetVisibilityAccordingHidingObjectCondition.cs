@@ -24,18 +24,18 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
 
             if (!isStealth && !isInsideHiding)
             {
-                return Description.StandardRequirement.Check(target, _arguments);
+                return _description.StandardRequirement.Check(target, _arguments);
             }
 
             if (isStealth && !isInsideHiding)
             {
-                return Description.StealthRequirement.Check(target, _arguments);
+                return _description.StealthRequirement.Check(target, _arguments);
             }
 
             bool maskMismatch = (ownerMask & targetMask) < 1;
             if (!isStealth && !maskMismatch)
             {
-                return Description.StandardRequirement.Check(target, _arguments);
+                return _description.StandardRequirement.Check(target, _arguments);
             }
 
             if (maskMismatch || !isStealth)
@@ -43,7 +43,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
                 return false;
             }
 
-            return Description.StealthRequirement.Check(target, _arguments);
+            return _description.StealthRequirement.Check(target, _arguments);
         }
 
         // PORTED_RVA: 0x46cade4

@@ -119,7 +119,7 @@ namespace Assets.Core.Models.InventoryModels.InventoryStack.View
             if (descrNode.IsNode(_descriptionKey))
             {
                 IDictionary<string, object> descriptionNode = descrNode.GetNode(_descriptionKey);
-                DescriptionLabel = FactoryManager.Instance.Build<ILabel>(descriptionNode.GetString("type", ""), descriptionNode);
+                DescriptionLabel = FactoryManager.Factory.Build<ILabel>(descriptionNode.GetString("type", ""), descriptionNode);
                 HasDescriptionLabel = true;
             }
             else if (descrNode.IsStringList(_descriptionKey))
@@ -138,7 +138,7 @@ namespace Assets.Core.Models.InventoryModels.InventoryStack.View
             CraftCompleteSound = descrNode.GetStringList("craft_complete_sound");
             UseBehaviour = descrNode.GetString("use_behaviour", "");
             object useButtonText = descrNode.GetValue("use_behaviour_button_text", "ui_inventory_use_button");
-            UseBehaviourButtonTextLabel = FactoryManager.Instance.Build<ILabel>(useButtonText);
+            UseBehaviourButtonTextLabel = FactoryManager.Factory.Build<ILabel>(useButtonText);
             ShowUseNotify = descrNode.GetBool("show_use_notify", true);
             GenderSprite = descrNode.GetStringList("gender_sprite");
             GenderOffset = descrNode.GetVector3("gender_offset", default);

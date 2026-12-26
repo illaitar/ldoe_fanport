@@ -2,6 +2,7 @@ using Assets.Core.Any;
 using Assets.Core.Extensions;
 using Assets.Core.Manager;
 using Assets.Core.Models.QuestsNew;
+using Extensions;
 
 namespace Client.UI.Common.QuestTaskView
 {

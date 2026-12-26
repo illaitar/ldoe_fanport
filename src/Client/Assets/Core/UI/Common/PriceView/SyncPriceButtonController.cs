@@ -4,6 +4,7 @@ using Assets.Core.Extensions;
 using Assets.Core.Manager;
 using Assets.Core.Models.DomainSpecificLanguage.Price.SyncPrices;
 using UnityEngine;
+using Extensions;
 
 namespace Assets.Core.UI.Common.PriceView
 {
@@ -76,7 +77,7 @@ namespace Assets.Core.UI.Common.PriceView
             }
             _view.BuyButton.interactable = false;
             await _syncPriceAction.MakeAsync(_syncPriceAction.Id, _manager.Player);
-            if (IsActive)
+            if (_inited)
             {
                 UpdateBuyButton();
             }

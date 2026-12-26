@@ -20,13 +20,13 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         {
             _dialogId = descrNode.GetString("dialog_id", "");
             _immediateShow = descrNode.GetBool("immediate_show", false);
-            _params = descrNode.TryGetNode("params").Snapshot();
+            _params = RawNodeSnapshot.Snapshot(descrNode.TryGetNode("params"));
         }
 
         // PORTED_RVA: 0x47073b8
         protected override IRewardResult OnAward(IEntity entity, IArguments arguments = null)
         {
-            DialogParams dialogParams = new DialogParams(_dialogId, _params.BuildReadOnlyDictionary());
+            DialogParams dialogParams = new DialogParams(_dialogId, RawNodeSnapshot.BuildReadOnlyDictionary(_params));
             if (_immediateShow)
             {
                 entity.Context.ModelView.DialogsModel.ShowOverlayDialog(dialogParams);

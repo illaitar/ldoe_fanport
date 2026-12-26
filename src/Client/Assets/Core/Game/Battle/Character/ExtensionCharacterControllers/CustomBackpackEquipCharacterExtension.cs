@@ -104,7 +104,7 @@ namespace Assets.Core.Game.Battle.Character.ExtensionCharacterControllers
         // PORTED_RVA: 0x4bd0184
         private void CreateNewController(CharacterSkin newSkin)
         {
-            _currentSkinController = FactoryManager.FactoryBuilder.Build<CustomSkinController>(newSkin.ViewDescription.CustomSkinController);
+            _currentSkinController = FactoryManager.Factory.Build<CustomSkinController>(newSkin.ViewDescription.CustomSkinController);
             _currentSkinController.Init(_manager, _battleController, _controller, newSkin);
         }
 

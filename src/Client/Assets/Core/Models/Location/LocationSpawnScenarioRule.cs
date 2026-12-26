@@ -48,7 +48,7 @@ namespace Assets.Core.Models.Location
             Scenario = FactoryManager.Factory.Build<ISpawnScenariosProvider>(descrNode.GetValue<object>("id"));
             if (IsOnRequest && Scenario is SingleScenarioSpawnRule)
             {
-                foreach (string scenarioRawId in Scenario.ScenarioRawIds)
+                foreach (string scenarioRawId in Scenario.ScenarioRawIds())
                 {
                     OnRequestScenarioId = scenarioRawId;
                 }
@@ -66,7 +66,7 @@ namespace Assets.Core.Models.Location
         // PORTED_RVA: 0x5d08a60
         public IEnumerable<string> GetAllScenarioRawIds()
         {
-            return Scenario.ScenarioRawIds.Concat(ChildScenarios.SelectMany(childRule => childRule.ScenarioRawIds));
+            return Scenario.ScenarioRawIds().Concat(ChildScenarios.SelectMany(childRule => childRule.ScenarioRawIds()));
         }
     }
 }

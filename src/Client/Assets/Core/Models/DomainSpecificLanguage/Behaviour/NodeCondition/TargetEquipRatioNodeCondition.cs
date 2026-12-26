@@ -21,7 +21,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
 
             float targetValue = GetValue(target.Equip, player.References);
             float ownerValue = GetValue(behaviourOwner.Equip, player.References);
-            return (double)(ownerValue / targetValue) > Description.Value;
+            return (double)(ownerValue / targetValue) > _description.Value;
         }
 
         // PORTED_RVA: 0x46ca064

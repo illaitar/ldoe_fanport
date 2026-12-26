@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using Assets.Core.Extensions;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {
@@ -28,7 +29,7 @@ namespace Assets.Core.Models.Users.Migrations
 
             foreach (var itemPair in itemsNode)
             {
-                var itemNode = itemsNode.GetNode(itemPair);
+                var itemNode = itemsNode.GetNode(itemPair.Key);
                 if (itemNode.GetString("description_id", "") == "furniture_spikes")
                 {
                     spikeKeys.Add(itemPair.Key);

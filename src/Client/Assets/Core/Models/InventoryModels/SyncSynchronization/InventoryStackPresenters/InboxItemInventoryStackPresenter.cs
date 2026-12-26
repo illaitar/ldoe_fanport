@@ -46,7 +46,7 @@ namespace Assets.Core.Models.InventoryModels.SyncSynchronization.InventoryStackP
         {
             if (_stackDescription is LimitedInventoryStackDescription limitedDescription)
             {
-                return limitedDescription.MaxAmount;
+                return limitedDescription.MaxAmount.GetValue();
             }
             return 1;
         }

@@ -168,7 +168,7 @@ namespace Client.Models.References.ReferencesLoaders.Helpers
             if (encryptedBytes.Length > 2)
             {
                 bool isXor;
-                if (encryptedBytes[0] == (byte)(0x1f ^ XorKey) && encryptedBytes[1] == (byte)(0x8b ^ XorKey))
+                if (encryptedBytes[0] == unchecked((byte)(0x1f ^ XorKey)) && encryptedBytes[1] == unchecked((byte)(0x8b ^ XorKey)))
                 {
                     isXor = true;
                 }

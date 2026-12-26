@@ -74,7 +74,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LyingObjects.LyingObjectCo
                 }
 
                 string text = _viewDescription.SectorsViewDescriptions.ContainsKey(i)
-                    ? _viewDescription.SectorsViewDescriptions[i].SectorLabel.GetLabel(_entity, _entity.EntityContext.Arguments)
+                    ? _viewDescription.SectorsViewDescriptions[i].SectorLabel.GetLabel(_entity, _entity.Context.Arguments)
                     : string.Empty;
                 _container.RewardAmounts[i].text = text;
             }

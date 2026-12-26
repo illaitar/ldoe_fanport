@@ -7,6 +7,7 @@ using Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours.Con
 using Assets.Core.Models.Users;
 using Extensions;
 using UnityEngine;
+using Assets.Core.Manager;
 
 namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours.Descriptions
 {
@@ -52,7 +53,7 @@ namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours
         // PORTED_RVA: 0x5d216fc
         public SupplyDraftBuildingContainer CreateDraftContainer(BattleController battleController)
         {
-            SupplyDraftBuildingContainer prefab = battleController.Manager.LoadManager.GetLoader(LoaderType.Location)
+            SupplyDraftBuildingContainer prefab = battleController.Manager.LoadManager.GetLoader(LoaderType.Builder)
                 .Get<GameObject>(_pipeDraftPrefabPath)
                 .GetComponent<SupplyDraftBuildingContainer>();
             return Object.Instantiate(prefab, battleController.BuilderController.CachedTransform, false);

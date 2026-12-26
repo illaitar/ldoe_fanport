@@ -62,7 +62,7 @@ namespace Assets.Core.Models.Producers
         public ProducerQuestDescription(ProducerDescription graph)
         {
             Id = graph.Id;
-            IDictionary<string, object> quest = graph.QuestBlock ?? EmptyRaw.Dictionary;
+            IDictionary<string, object> quest = graph.QuestBlock ?? EmptyRaw.Default;
 
             string viewType = quest.GetString("view_type", string.Empty);
             ViewType = viewType == "main"

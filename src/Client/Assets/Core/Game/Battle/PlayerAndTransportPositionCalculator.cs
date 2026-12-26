@@ -277,7 +277,7 @@ namespace Assets.Core.Game.Battle
                 transport = null;
             }
 
-            args.ReturnToPool();
+            args.Release();
             return transport;
         }
 
@@ -492,7 +492,7 @@ namespace Assets.Core.Game.Battle
 
         private static bool TryGetGarage(References references, LocationModel location, string garageBuildingId, out IFurnitureBuilding building)
         {
-            bool result = UpgradeBuildingHelper.TryGetBuildingsOrNextGrade(references, location, garageBuildingId, out IEnumerable<IFurnitureBuilding> buildings);
+            bool result = UpgradeBuildingHelper.TryGetBuildingsOrNextGrade(references, location, garageBuildingId, out IList<IFurnitureBuilding> buildings);
             building = buildings?.FirstOrDefault();
             return result;
         }

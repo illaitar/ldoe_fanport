@@ -1,6 +1,7 @@
 using Assets.Core.Extensions;
 using TMPro;
 using UnityEngine;
+using Extensions;
 
 namespace Assets.Core.UI.Common.TimerView.View
 {

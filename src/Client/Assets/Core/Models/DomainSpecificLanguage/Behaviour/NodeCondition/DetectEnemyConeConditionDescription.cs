@@ -52,7 +52,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
                 return true;
             }
 
-            Vector3 forward = Quaternion.Euler(0f, owner.Rotation, 0f) * Vector3.forward;
+            Vector3 forward = Quaternion.Euler(owner.Rotation) * Vector3.forward;
             return Mathf.Abs(Vector3.Angle(forward, target.Position - owner.Position)) <= _halfAngle;
         }
     }

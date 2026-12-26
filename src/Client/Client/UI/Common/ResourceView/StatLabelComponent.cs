@@ -7,6 +7,7 @@ using Assets.Core.Manager.ModelViews;
 using Assets.Core.UI.Common.ResourceView;
 using Extensions;
 using TMPro;
+using Assets.Core.Extensions;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;

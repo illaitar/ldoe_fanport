@@ -21,7 +21,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         {
             _resourceId = descrNode.GetString("resource", "");
             _stacks = descrNode.ContainsKey("stacks") ? descrNode.GetInt("stacks", 0) : null;
-            _resourceDecreaseMethod = descrNode.GetEnum<StackingStatBehaviour.ResourceDecreaseMethod>("resource_decrease_method", StackingStatBehaviour.ResourceDecreaseMethod.Simple).Value;
+            _resourceDecreaseMethod = descrNode.GetEnum<StackingStatBehaviour.ResourceDecreaseMethod>("resource_decrease_method", StackingStatBehaviour.ResourceDecreaseMethod.Proportional).Value;
         }
 
         // PORTED_RVA: 0x471106c

@@ -80,7 +80,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LyingObjects
             _extractingDifficultyComponent = _locationObjectModel.Description.Components.Get<LocationSbyteObjectComponentDescription>(ExtractingDifficultyComponentKey);
             _startCountComponent = _locationObjectModel.Description.Components.Get<LocationIntObjectComponentDescription>(StartCountComponentKey);
             _stateResource = _extractingStateComponent.GetLocationResource(_context.LocationModel, _locationObjectModel);
-            _healthThresholdStep = _healthThresholdNotifyComponent.MaxValue;
+            _healthThresholdStep = _healthThresholdNotifyComponent.Amount;
             _analyticsLocationId = _context.LocationsManager.GetCurrentLocationId();
             _locationId = _context.LocationsManager.GetCurrentLocationId();
             _poiId = GetInterestPointId();
@@ -96,7 +96,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LyingObjects
             UpdateExtractor(_extractingStateComponent.GetAmount(_context.LocationModel, _locationObjectModel));
             _healthResource.OnChange += OnHealthResourceChanged;
             _stateResource.OnChange += OnStateResourceChanged;
-            _context.ModelView.SecondsRate.OnTick += OnSecondsRateTick;
+            _context.ManagerModelView.SecondsRate.OnTick += OnSecondsRateTick;
             _context.Player.Character.Died += OnCharacterDied;
         }
 
@@ -111,13 +111,13 @@ namespace Assets.Core.Game.Battle.Location.Generation.LyingObjects
             SendExtractorsTrack("fail_work", GetProgressPercent());
             SendFailWorkTrack();
             _extractingStateComponent.SetAmount(_context.LocationModel, _locationObjectModel, StateIdle);
-            _context.ModelView.GameEvents.TriggerEvent(InterruptProducerEventId);
+            _context.ManagerModelView.GameEventsManager.TriggerEvent(InterruptProducerEventId);
         }
 
         // PORTED_RVA: 0x4ae5230
         private void OnHealthResourceChanged(int oldValue, int newValue)
         {
-            int maxValue = _healthComponent.MaxValue;
+            int maxValue = _healthComponent.Amount;
             if (maxValue > 0)
             {
                 for (int pct = 100 - _healthThresholdStep; pct > 0; pct -= _healthThresholdStep)
@@ -167,8 +167,8 @@ namespace Assets.Core.Game.Battle.Location.Generation.LyingObjects
             }
             else if (newValue == StateWorking)
             {
-                _remainingWorkTime = _workTimeComponent.MaxValue;
-                _healthComponent.SetAmount(_context.LocationModel, _locationObjectModel, _healthComponent.MaxValue);
+                _remainingWorkTime = _workTimeComponent.Amount;
+                _healthComponent.SetAmount(_context.LocationModel, _locationObjectModel, _healthComponent.Amount);
                 _extractorContainer.UpdateDragBoxByDifficulty(_extractingDifficultyComponent.GetAmount(_context.LocationModel, _locationObjectModel));
                 SendExtractorsTrack("start_work", GetSelectedDifficulty());
             }
@@ -254,11 +254,11 @@ namespace Assets.Core.Game.Battle.Location.Generation.LyingObjects
             }
 
             _remainingWorkTime--;
-            _extractorContainer.UpdateProgressState((float)(_workTimeComponent.MaxValue - _remainingWorkTime) / _workTimeComponent.MaxValue);
+            _extractorContainer.UpdateProgressState((float)(_workTimeComponent.Amount - _remainingWorkTime) / _workTimeComponent.Amount);
             if (_remainingWorkTime <= 0)
             {
                 _extractingStateComponent.SetAmount(_context.LocationModel, _locationObjectModel, StateReward);
-                _context.ModelView.GameEvents.TriggerEvent(CompleteProducerEventId);
+                _context.ManagerModelView.GameEventsManager.TriggerEvent(CompleteProducerEventId);
             }
         }
 
@@ -268,7 +268,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LyingObjects
             base.OnDispose();
             _healthResource.OnChange -= OnHealthResourceChanged;
             _stateResource.OnChange -= OnStateResourceChanged;
-            _context.ModelView.SecondsRate.OnTick -= OnSecondsRateTick;
+            _context.ManagerModelView.SecondsRate.OnTick -= OnSecondsRateTick;
             _context.Player.Character.Died -= OnCharacterDied;
             _extractorContainer.RewardUsePoint?.Dispose();
             StopWorkSound();
@@ -319,7 +319,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LyingObjects
         // PORTED_RVA: 0x4ae4d50
         private int GetProgressPercent()
         {
-            int maxValue = _workTimeComponent.MaxValue;
+            int maxValue = _workTimeComponent.Amount;
             if (maxValue <= 0)
             {
                 return 0;

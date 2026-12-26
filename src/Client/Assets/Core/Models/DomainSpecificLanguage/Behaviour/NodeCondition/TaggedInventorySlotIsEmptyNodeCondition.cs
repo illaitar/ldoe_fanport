@@ -12,14 +12,14 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
         // PORTED_RVA: 0x46c92e0
         public override bool Check(Player player, LocationModel location, CharacterModel behaviourOwner)
         {
-            IInventories inventories = behaviourOwner.Get<IInventories>(Description.Inventories);
+            IInventories inventories = behaviourOwner.Get<IInventories>(_description.Inventories);
             foreach (IInventory inventory in inventories.InventoryParts)
             {
-                if (inventory.Description.Id == Description.Inventory)
+                if (inventory.Description.Id == _description.Inventory)
                 {
                     foreach (IInventoryCell cell in inventory.Cells)
                     {
-                        if (cell is TagInventoryCell tagCell && tagCell.Tag == Description.CellTag)
+                        if (cell is TagInventoryCell tagCell && tagCell.Tag == _description.CellTag)
                         {
                             return tagCell.IsEmpty() || tagCell.Stack.GetAmount() == 0;
                         }

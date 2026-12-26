@@ -26,6 +26,7 @@ using Assets.Core.Models.Resources;
 using Framework.Legacy.Core.Either;
 using UnityEngine;
 using UnityEngine.UI;
+using Extensions;
 
 namespace Assets.Core.Game.Battle
 {
@@ -63,7 +64,7 @@ namespace Assets.Core.Game.Battle
             _sunLightController = _battleController.SunLightController;
             _manager = manager;
 
-            _manager.ModelView.CameraModel.SetWorldCamera(Container.MainCanvas.worldCamera);
+            _manager.ModelView.CameraModelView.SetWorldCamera(Container.MainCanvas.worldCamera);
             RegisterCanvasScalers(_manager);
 
             _manager.ModelView.DialogsModel.SetOverlayDialogs(Container.OverlayDialogsController);
@@ -221,7 +222,7 @@ namespace Assets.Core.Game.Battle
 
         public void EnableUi(bool state)
         {
-            _manager.ModelView.TooltipModel.HideTooltip();
+            _manager.ModelView.TooltipModelView.HideTooltip();
             if (state && _manager.Player.Character.IsDead)
             {
                 return;
@@ -357,7 +358,7 @@ namespace Assets.Core.Game.Battle
                 _health.AmountChanged -= OnHealthChanged;
             }
 
-            _manager.ModelView.CameraModel.SetWorldCamera(null);
+            _manager.ModelView.CameraModelView.SetWorldCamera(null);
 
             _battlePassQuestMonitor?.Dispose();
             _battlePassQuestMonitor = null;
@@ -401,7 +402,7 @@ namespace Assets.Core.Game.Battle
                 Container.PcPauseMenuController.Dispose();
             }
 
-            base.Dispose();
+            CallDisposed();
         }
     }
 }

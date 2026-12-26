@@ -179,7 +179,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
             AddUiItem("transport_buttons_controller", Container.TransportControlButtonsController);
             AddUiItem("builder_button_controller", Container.BuilderButtonContoller);
             SetActiveState(true);
-            _notificationsController = new SideNotificationsController(_manager, _manager.Player.SideNotifications, _manager.Player.Settings.NotificationsSettings, Container.NotificationView, "notify_in_single", _manager.SoundManager, _manager.ViewDescriptions.NotificationSettings, Assets.Core.Models.Sync.Notifications.Space.Single);
+            _notificationsController = new SideNotificationsController(_manager, _manager.Player.SideNotifications, _manager.Player.Settings.NotificationsSettings, Container.NotificationView, "notify_in_single", _manager.SoundManager, _manager.ViewDescriptions.NotificationSettings, global::Assets.Core.Models.Sync.Notifications.Space.Single);
             _notificationsController.Activate();
             _joinPartyButtonController = new CoopJoinPartyButtonController(_manager, Container.CoopPartyJoinButtonContainer);
             _joinPartyButtonController.Activate();

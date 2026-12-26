@@ -313,7 +313,7 @@ namespace Assets.Core.Models.Producers
             }
 
             PlayerStorageModel storage = storages.GetModel(LocationScenarioRequestHelper.StorageKey);
-            List<string> locationIds = new List<string>(storage.Data.Keys);
+            List<string> locationIds = new List<string>(storage.PropertiesNode.Keys);
             for (int i = 0; i < locationIds.Count; i++)
             {
                 string locationId = locationIds[i];

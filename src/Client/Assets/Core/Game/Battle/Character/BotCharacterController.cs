@@ -3,6 +3,7 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using Assets.Core.Extensions;
 using Assets.Core.Game.Battle.Equipment;
 using Assets.Core.Models.Characters.Skins;
 using Assets.Core.Models.InventoryModels;

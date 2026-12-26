@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using Assets.Core.Extensions;
 using Assets.Core.Game.GlobalMap.Models;
 using Assets.Core.Models.TsNow;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {

@@ -127,7 +127,7 @@ namespace Assets.Core.Game.Battle
                 return (false, null);
             }
 
-            await AsyncExtensions.WaitForConditionAsync(() => _characters.ContainsKey(characterModel) || entry.Item3.IsCanceled);
+            await AsyncExtensions.WaitForConditionAsync(() => _characters.ContainsKey(characterModel) || entry.Item3.IsCancelled);
 
             if (_characters.TryGetValue(characterModel, out CharacterController spawned))
             {
@@ -251,7 +251,7 @@ namespace Assets.Core.Game.Battle
             for (int i = 0; i < characterModels.Length; i++)
             {
                 (CharacterModel model, bool savePosition, SimpleCancellationToken token) = characterModels[i];
-                if (!token.IsCanceled)
+                if (!token.IsCancelled)
                 {
                     tasks.Add(InnerCharacterSpawn(model, savePosition, token));
                 }
@@ -271,7 +271,7 @@ namespace Assets.Core.Game.Battle
         internal IAwaiter<bool> WaitForSpawnFrameAsync(SimpleCancellationToken cancellationToken)
         {
             Awaiter<bool> awaiter = new Awaiter<bool>();
-            if (_disposed || cancellationToken.IsCanceled || _manager == null || _manager.IsQuitting)
+            if (_disposed || cancellationToken.IsCancelled || _manager == null || _manager.IsQuitting)
             {
                 awaiter.Complete(false);
                 return awaiter;
@@ -302,7 +302,7 @@ namespace Assets.Core.Game.Battle
                 while (_spawnFrameQueue.Count > 0)
                 {
                     (Awaiter<bool> awaiter, SimpleCancellationToken token) = _spawnFrameQueue.Dequeue();
-                    if (_disposed || token.IsCanceled || _manager == null)
+                    if (_disposed || token.IsCancelled || _manager == null)
                     {
                         awaiter.Complete(false);
                     }
@@ -351,7 +351,7 @@ namespace Assets.Core.Game.Battle
         // PORTED_RVA: 0x4a3abe0
         private async IAwaiter<Unit> InnerCharacterSpawn(CharacterModel character, bool savePosition, SimpleCancellationToken cancellationToken)
         {
-            if (_disposed || cancellationToken.IsCanceled)
+            if (_disposed || cancellationToken.IsCancelled)
             {
                 return Unit.unit;
             }

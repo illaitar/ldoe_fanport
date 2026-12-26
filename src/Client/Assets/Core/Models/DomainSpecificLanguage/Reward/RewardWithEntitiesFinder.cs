@@ -28,7 +28,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         protected override IRewardResult OnAward(IEntity entity, IArguments arguments = null)
         {
             List<IRewardResult> results = new List<IRewardResult>();
-            IEither<IValue, IValue> success = ValueExtensions.Consts.EmptyRight;
+            IEither<IValue, IValue> success = global::Models.Extensions.ValueExtensions.Consts.EmptyRight;
             foreach (IEntity target in _entitiesFinder.GetEntities(entity, arguments))
             {
                 IRewardResult result = _reward.Award(target, arguments);

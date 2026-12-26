@@ -22,7 +22,7 @@ namespace Assets.Core.Models.InventoryModels.InventoryStack.InventoryStackWeapon
             {
                 IDictionary<string, object> reqNode = weaponNode.TryGetNode("requirement");
                 string weaponId = weaponNode.GetString("weapon", "");
-                IRequirement requirement = FactoryManager.Instance.Build<IRequirement>(reqNode.GetString("type", ""), reqNode);
+                IRequirement requirement = FactoryManager.Factory.Build<IRequirement>(reqNode.GetString("type", ""), reqNode);
                 _weapons.Add((weaponId, requirement));
             }
         }

@@ -1078,7 +1078,7 @@ namespace Assets.Core.Manager
         // PORTED_RVA: 0x5774aec
         private void EnqueueDevToDevEvent(string category, string action, string label, int value, long ts, string subLabel = "", IDictionary<string, object> additionalFields = null)
         {
-            SendDevToDevEvent(category, action, label, value, ts, subLabel, additionalFields ?? EmptyRaw.Default);
+            SendDevToDevEvent(category, action, label, value, ts, subLabel, additionalFields ?? global::Extensions.EmptyRaw.Default);
         }
 
         // PORTED_RVA: 0x5774bd0
@@ -1086,7 +1086,7 @@ namespace Assets.Core.Manager
         // PORTED_RVA: 0x578240c
         private async void SendDevToDevEvent(string category, string action, string label, int value, long ts, string subLabel = "", IDictionary<string, object> additionalFields = null)
         {
-            additionalFields ??= EmptyRaw.Default;
+            additionalFields ??= global::Extensions.EmptyRaw.Default;
             await _initAwaiter;
             string level = (_manager.Player.Resources.Get<IExperienceResource>("experience").CurrentLevelIndex + 1).ToString();
             string vipStringValue = _manager.Player.VipModel.GetVipStringValue();

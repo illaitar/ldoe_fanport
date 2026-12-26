@@ -35,7 +35,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
             _notifyAlign = descrNode.GetString("notify_align", string.Empty);
             if (descrNode.ContainsKey("notify_parameters"))
             {
-                List<object> parameters = descrNode.GetArray("notify_parameters");
+                IList<object> parameters = descrNode.GetArray("notify_parameters");
                 _notifyParameters = new List<ILabel>(parameters.Count);
                 foreach (object param in parameters)
                 {

@@ -20,7 +20,7 @@ namespace Assets.Core.Game.Battle.Transport.Motorcycle
         // PORTED_RVA: 0x4a5d57c
         protected override void FixedUpdateTransport()
         {
-            _physicsController.FixedUpdatePhysics();
+            _physicsController.UpdateController();
             _animationController.UpdateAnimations();
         }
 

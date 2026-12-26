@@ -64,7 +64,7 @@ namespace Assets.Core.Models.Builder.Workbench
         {
             _reward.Award(workbench, arguments);
             IInventoryStack rewardStack = GetRepairedRewardStack(player, arguments, currentStack);
-            workbench.InputInventories.Remove(currentStack, 1);
+            workbench.InputInventories.RemoveStack(currentStack);
             workbench.OutputInventories.Add(rewardStack);
         }
 

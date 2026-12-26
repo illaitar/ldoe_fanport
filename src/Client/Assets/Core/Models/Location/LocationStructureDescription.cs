@@ -76,7 +76,7 @@ namespace Assets.Core.Models.Location
             CeilingHeight = descrNode.GetFloat("ceiling_height", DefaultCeilingHeight);
             HeightMapWeights = descrNode.GetVector4("height_map_weights");
             LocationAssetPackAddressable = descrNode.GetString("location_asset_pack_addressable", string.Empty);
-            AssetPackScope = descrNode.GetEnum<AssetPackScope>("asset_pack_scope", AssetPackScope.Personal).Value;
+            AssetPackScope = descrNode.GetEnum<AssetPackScope>("asset_pack_scope", AssetPackScope.Everywhere).Value;
             EntitySlots = CreateDescriptionList<EntitySlotDescription>(descrNode.GetNodeList("entity_slots"));
             Roads = CreateDescriptionList<RoadDescription>(descrNode.GetNodeList("roads"));
             SimpleZones = CreateDescriptionList<SimpleZoneDescription>(descrNode.GetNodeList("simple_zones"));

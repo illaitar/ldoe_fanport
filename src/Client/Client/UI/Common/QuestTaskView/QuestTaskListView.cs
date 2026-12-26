@@ -3,6 +3,7 @@ using Assets.Core.Extensions;
 using Assets.Core.Models.QuestsNew;
 using Assets.Core.UI.Common;
 using UnityEngine;
+using Extensions;
 
 namespace Client.UI.Common.QuestTaskView
 {

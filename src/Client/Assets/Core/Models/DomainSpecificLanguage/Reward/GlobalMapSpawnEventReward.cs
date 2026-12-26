@@ -24,7 +24,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         protected override IRewardResult OnAward(IEntity entity, IArguments arguments = null)
         {
             GlobalMapMovement globalMapMovement = entity.Context.Player.GlobalMapMovement;
-            KeyValuePair<GlobalMapLocationDescription, PossibleEvent>? eventPair = globalMapMovement.TryGetEvent(_eventDescriptionId);
+            KeyValuePair<GlobalMapLocationDescription, GlobalMapMovement.PossibleEvent>? eventPair = globalMapMovement.TryGetEvent(_eventDescriptionId);
             if (eventPair.HasValue)
             {
                 globalMapMovement.SpawnEventBehaviour(eventPair.Value.Key, eventPair.Value.Value);

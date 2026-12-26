@@ -28,6 +28,8 @@ using Assets.Core.Game.GlobalMap.Models;
 using Assets.Core.Game.Scenes;
 using Assets.Core.Game.Shop;
 using Assets.Core.GameCache;
+using Assets.Core.Game.Battle.Utils;
+using Assets.Core.Models.DomainSpecificLanguage.Reward.RewardResult;
 using Assets.Core.Manager;
 using Assets.Core.Manager.Audio;
 using Assets.Core.Manager.ModelViews;
@@ -172,7 +174,7 @@ namespace Assets.Core.Game.Battle
         public PlayerAndTransportPositionCalculator PositionsCalculator { get; set; }
         public GameManager Manager => _manager;
         public CharacterModelView CharacterModelView => _locationCharactersController.Characters[Character].ModelView;
-        public BattleUiModelView BattleUiModelView => BattleContext.ModelView.BattleUiModelView;
+        public BattleUiModelView BattleUiModelView => BattleContext.ManagerModelView.BattleUiModelView;
         public RequirementClientChatController ChatController { get; private set; }
 
         protected override void OnInit(GameManager manager)
@@ -191,7 +193,7 @@ namespace Assets.Core.Game.Battle
             CreateDynamicPool();
             yield return OnInit();
 
-            while (!_initWaitingCancellationToken.IsCanceled &&
+            while (!_initWaitingCancellationToken.IsCancelled &&
                    (!_locationEventSystem.Started || LocationController.DynamicLoadingObjectsController.IsWaitingForLoad))
             {
                 yield return null;
@@ -426,7 +428,7 @@ namespace Assets.Core.Game.Battle
 
             _manager.LocationsManager.EnterLocation(Location, _globalMapLocationDescription);
             IsHome = _globalMapLocationDescription.Id == globalMapMovement.HomeLocationId;
-            BattleUiModelView.LocationSelection.Item = IsHome ? LocationState.Home : LocationState.Out;
+            BattleUiModelView.LocationSelection.Item = IsHome ? LocationState.HomeLocationState : LocationState.AnyLocationState;
 
             BattleContexts = new Dictionary<CharacterModel, BattleContext>
             {
@@ -564,7 +566,7 @@ namespace Assets.Core.Game.Battle
             {
                 if (_manager.Player.Resources.Get<IResource>("raid_pvp_resource").GetAmount() > 0.0)
                 {
-                    _manager.AnalyticsManager.SendPvpRaid(raidResult.StolenAmount);
+                    _manager.AnalyticsManager.SendPvpRaid(raidResult.OverallCost);
                 }
 
                 YouWereRaidedDialog dialog = overlayDialogs.Get<YouWereRaidedDialog>("you_were_raided");
@@ -591,7 +593,7 @@ namespace Assets.Core.Game.Battle
                 _quickRatingFinishedNotificationController.Activate();
 
                 _syncFindBattleController = new SyncFindBattleController(
-                    syncGameManager.Models.BattleModel,
+                    syncGameManager.Models.FindBattleModel,
                     syncGameManager.Senders.FindBattleSender,
                     syncGameManager.Senders.FindMetroBattleSender,
                     syncGameManager.Senders.FindApartmentBattleSender,
@@ -602,14 +604,14 @@ namespace Assets.Core.Game.Battle
                 syncGameManager.Models.ChatsModel.MarkReaded(syncGameManager.Models.ChatsModel.GetLocalChat());
                 syncGameManager.Models.ChatsModel.SetCurrentLocalChat(null);
 
-                string defaultChatTab = _manager.Player.BoolFlags["sync_has_visited"].Value ? "clan" : "private";
+                string defaultChatTab = _manager.Player.BoolFlags["sync_has_visited"].IsActive ? "clan" : "private";
                 _chatsController = new ChatsController(
                     _manager,
                     _manager.ViewDescriptions.ChatColorsViewDescription,
                     BattleUiController.Container.SideChatView,
                     BattleUiController.Container.MiniChatView,
                     defaultChatTab,
-                    false,
+                    null,
                     this);
                 ChatController = new RequirementClientChatController(_manager.EntityContext, Location, _chatsController);
                 ChatController.Activate();
@@ -914,9 +916,9 @@ namespace Assets.Core.Game.Battle
         {
             GlobalMapMovement globalMapMovement = _manager.Player.GlobalMapMovement;
             LocationModel location = _manager.LocationsManager.GetLocation(
-                globalMapMovement.CurrentGlobalMapLocation.Id,
+                globalMapMovement.GlobalMapLocationDescription.Id,
                 globalMapMovement.CurrentLevel);
-            return (location, globalMapMovement.CurrentGlobalMapLocation);
+            return (location, globalMapMovement.GlobalMapLocationDescription);
         }
 
         private void ActivateLoadResolver()
@@ -933,7 +935,7 @@ namespace Assets.Core.Game.Battle
             }
 
             ILocationActionResolver resolver = _manager.References.LocationActionResolversDescriptions[resolverId];
-            if (resolver.Check(BattleContext, _manager.Player.Character, null, EmptyReasoner.Instance))
+            if (resolver.Check(BattleContext, _manager.Player.Character, null, EmptyReasoner.Default))
             {
                 resolver.Resolve(BattleContext, _manager.Player.Character, null);
             }
@@ -955,7 +957,7 @@ namespace Assets.Core.Game.Battle
 
         private bool MakeAction(string giftHungry)
         {
-            Assets.Core.Models.Actions.IActionDescription action = _manager.References.Actions[giftHungry];
+            global::Assets.Core.Models.Actions.IActionDescription action = _manager.References.Actions[giftHungry];
             bool canMake = action.Check(_manager.Player, null);
             if (canMake)
             {
@@ -994,7 +996,7 @@ namespace Assets.Core.Game.Battle
         {
             StopAmbientSound();
             string soundName = _currentAmbientSounds[_isDay ? 0 : 1];
-            _ambientSound = _manager.SoundManager.PlaySound(soundName, true, false, AmbientSoundFadeTime);
+            _ambientSound = _manager.SoundManager.PlaySound(soundName, true, AmbientSoundFadeTime);
         }
 
         private void StopAmbientSound()
@@ -1015,8 +1017,8 @@ namespace Assets.Core.Game.Battle
             Arguments args = Arguments.GetFromPool();
             args.AddEntity("character", playerCharacter);
             args.AddEntity("location", Location);
-            playerCharacter.AvatarDescription.DieReward.Award(_manager.Player, args);
-            args.ReturnToPool();
+            playerCharacter.AvatarDescription.DeathReward.Award(_manager.Player, args);
+            args.Release();
 
             corpse.SetPosition(playerCharacter.Position, false, false, true);
             corpse.SetRotation(playerCharacter.Rotation, true);
@@ -1076,7 +1078,7 @@ namespace Assets.Core.Game.Battle
 
         public void CharacterLeaveLocation(CharacterModel character)
         {
-            Location.Characters.Remove(character);
+            Location.Characters.RemoveItem(Location.Characters.GetIndex(character));
         }
 
         private void LeaveLocation()
@@ -1117,7 +1119,7 @@ namespace Assets.Core.Game.Battle
                     _manager.LoadingScreensManager.SetLocationScreen(true);
                     GlobalMapMovement globalMapMovement = _manager.Player.GlobalMapMovement;
                     LocationModel nextLocation = _manager.LocationsManager.GetLocation(
-                        globalMapMovement.CurrentGlobalMapLocation.Id,
+                        globalMapMovement.GlobalMapLocationDescription.Id,
                         globalMapMovement.CurrentLevel);
                     LocationViewDescription nextView = _manager.References.LocationsView[nextLocation.Description.Id];
                     _manager.GameSceneManager.SwitchLevel(nextView.Scene);
@@ -1179,7 +1181,7 @@ namespace Assets.Core.Game.Battle
                 return;
             }
 
-            foreach (ILocationEvent locationEvent in _locationEventSystem.Models)
+            foreach (ILocationEvent locationEvent in _locationEventSystem.Items)
             {
                 locationEvent.Deactivate();
             }
@@ -1192,7 +1194,7 @@ namespace Assets.Core.Game.Battle
                 return;
             }
 
-            using (_aiSystem.Models.ToListFromPool(out List<CharacterModel> characters))
+            using (_aiSystem.Items.ToListFromPool(out List<CharacterModel> characters))
             {
                 foreach (CharacterModel character in characters)
                 {
@@ -1428,7 +1430,7 @@ namespace Assets.Core.Game.Battle
             if (!InitedController || !_asyncInitCompleted)
             {
                 ReleaseLocationPreloader();
-                base.Dispose();
+                CallDisposed();
                 return;
             }
 

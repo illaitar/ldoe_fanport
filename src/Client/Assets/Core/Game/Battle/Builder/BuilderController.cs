@@ -1681,7 +1681,7 @@ namespace Assets.Core.Game.Battle.Builder
                     continue;
                 }
 
-                (int, int) key = BuilderGridWall.Key(BuilderGridWall.GetRoofGridKeyByFurnitureCoords(pair.Key, BuilderGridWall));
+                (int, int) key = BuilderGrid.GetRoofGridKeyByFurnitureCoords(new BuilderCellCoords(pair.Key.Item1, pair.Key.Item2), BuilderGridWall);
                 bool active = !roofEnabled || !_roof.ContainsKey(key);
                 controller.SetVisible(active);
             }

@@ -8,6 +8,7 @@ using Assets.Core.UI.Common;
 using Client.UI.Common.QuestTaskView;
 using TMPro;
 using UnityEngine;
+using Extensions;
 
 namespace Client.UI.Common.QuestView
 {

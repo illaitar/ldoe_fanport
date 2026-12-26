@@ -38,7 +38,7 @@ namespace Assets.Core.Models.Characters.Skins
         {
             get
             {
-                if (_flag != null && !_flag.Value)
+                if (_flag != null && !_flag.IsActive)
                 {
                     return false;
                 }

@@ -14,6 +14,7 @@ using Assets.Core.Models.ElementalDamageRules;
 using Client.Models.References;
 using Client.UI.Common.Preview.RewardPreviewViewDescription.PreviewObjectController;
 using UnityEngine;
+using Extensions;
 
 namespace Client.UI.Common.Preview.RewardPreviewViewDescription
 {
@@ -34,7 +35,7 @@ namespace Client.UI.Common.Preview.RewardPreviewViewDescription
         {
             if (manager.ModelView.DialogsModel.Dialogs == null)
             {
-                return new EmptyRewardPreviewObjectController();
+                return new EmptyRewardPreviewObjectController(manager, root);
             }
             return new CharacterSkinPreviewObjectController(manager, Skin, root, itemType);
         }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Assets.Core.Game.Battle;
 using Assets.Core.Game.Battle.Builder;
 using Assets.Core.Game.Battle.Touch;
+using Assets.Core.Models.Builder.Building.Views;
 using Assets.Core.Models.Location.ComponentBehaviours.LocationComponentsView.Models;
 using Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours.Controllers;
 using Assets.Core.Models.Users;
@@ -56,7 +57,7 @@ namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours
             {
                 return;
             }
-            int cellIndex = LBViewHelper.ScreenPositionToCellIndex(gesture.Position, battleController.BuilderController, battleController.Location.Description);
+            int cellIndex = LBViewHelper.ScreenPositionToCellIndex(battleController.BuilderController, battleController.Location.Description, gesture.Position);
             if (cellIndex >= 0)
             {
                 component.SetSelected(component.SelectedCell, cellIndex);
@@ -66,7 +67,7 @@ namespace Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours
         // PORTED_RVA: 0x5d20c5c
         public void OnBuilderItemSelected(BuilderController builderController, SelectedBuilderCellLocationViewComponent selectedComponent, BuilderSelector selector)
         {
-            if (selector.Type == BuilderSelectorType.Cell && !builderController.HasDraft)
+            if (selector.Type == StructureType.None && !builderController.HasDraft)
             {
                 selectedComponent.SetEnabled(true);
             }

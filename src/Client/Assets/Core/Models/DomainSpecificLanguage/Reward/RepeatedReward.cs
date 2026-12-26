@@ -35,7 +35,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         {
             List<IRewardResult> results = new List<IRewardResult>();
             int count = (int)_amount.Generate(entity, arguments);
-            IEither<IValue, IValue> success = ValueExtensions.Consts.EmptyRight;
+            IEither<IValue, IValue> success = global::Models.Extensions.ValueExtensions.Consts.EmptyRight;
             for (int i = 0; i < count; i++)
             {
                 IRewardResult result = _reward.Award(entity, arguments);

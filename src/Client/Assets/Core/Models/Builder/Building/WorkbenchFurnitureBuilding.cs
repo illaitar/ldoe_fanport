@@ -38,7 +38,7 @@ namespace Assets.Core.Models.Builder.Building
                 return;
             }
             _unlockModel = AddProperty("unlock", new UnlockModel(Context, description.LockDescriptions, initNode.TryGetNode("unlock")));
-            _unlockModel.Changed += OnUnlockModelChanged;
+            _unlockModel.OnChanged += OnUnlockModelChanged;
         }
 
         // PORTED_RVA: 0x5ef6804
@@ -131,13 +131,13 @@ namespace Assets.Core.Models.Builder.Building
         // PORTED_RVA: 0x5ef7f08
         private void OnWorkbenchChanged(IWorkbench workbench)
         {
-            Change();
+            CallChanged();
         }
 
         // PORTED_RVA: 0x5ef7f50
         private void OnUnlockModelChanged(bool state)
         {
-            Change();
+            CallChanged();
         }
 
         // PORTED_RVA: 0x5ef7f98

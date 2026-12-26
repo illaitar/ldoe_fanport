@@ -99,7 +99,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LyingObjects
                 return;
             }
 
-            IInventories inventories = _context.Player.Inventories.Get(_processingLocationObjectDescription.OutputInventoryId);
+            IInventories inventories = _context.Player.PlayerInventories.Get(_processingLocationObjectDescription.OutputInventoryId);
             foreach (IInventoryStack stack in inventories.Stacks)
             {
                 Dictionary<string, object> fields = new Dictionary<string, object>

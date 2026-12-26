@@ -24,7 +24,7 @@ namespace Client.Models.References.ReferencesLoaders.Loaders
         // PORTED_RVA: 0x4b44a94
         public async IAwaiter<IEither<string, ValueTuple<IDictionary<string, object>, ReferencesAssetsContainer, int>>> Load()
         {
-            _loadedRepositories = ReferencesHelper.GetRepositoriesFromResponse(Resources.Load<TextAsset>("r14").bytes);
+            _loadedRepositories = ReferencesHelper.GetRepositoriesFromResponse(global::UnityEngine.Resources.Load<TextAsset>("r14").bytes);
             ReferencesAssetsContainer container = await ReferencesHelper.LoadAssetsReferencesContainer();
             return new Right<string, ValueTuple<IDictionary<string, object>, ReferencesAssetsContainer, int>>(
                 new ValueTuple<IDictionary<string, object>, ReferencesAssetsContainer, int>(_loadedRepositories, container, 0));

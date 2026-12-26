@@ -102,7 +102,7 @@ namespace Assets.Core.Models.Characters
         // PORTED_RVA: 0x5e4c464
         private float Calculate()
         {
-            double value = _maximumMoveBlendAmount.Get(_entity);
+            double value = _maximumMoveBlendAmount.Generate(_entity);
             if (_speedTrapState > 0)
             {
                 value *= _slowSpeed;

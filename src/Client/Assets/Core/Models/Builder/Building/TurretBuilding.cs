@@ -38,7 +38,7 @@ namespace Assets.Core.Models.Builder.Building
         // PORTED_RVA: 0x5ef5874
         private void OnCollectionChanged(IBuildingCollection collection)
         {
-            Change();
+            CallChanged();
         }
 
         // PORTED_RVA: 0x5ef58bc
@@ -49,15 +49,15 @@ namespace Assets.Core.Models.Builder.Building
         // PORTED_RVA: 0x5ef58c0
         public void SetAvatarIndex(string index)
         {
-            Change();
+            CallChanged();
         }
 
         // PORTED_RVA: 0x5ef5908
         public void CreateAvatar(Player player, LocationModel locationModel)
         {
-            CharacterModel character = locationModel.Characters.AddAvatar(_innerDescription.AvatarId, locationModel.GetWorldPosition(this), locationModel, player, GetRotation(), string.Empty);
+            CharacterModel character = locationModel.Characters.AddAvatar(_innerDescription.AvatarId, locationModel.GetWorldPosition(this), locationModel, player, RotationIndex, string.Empty);
             _avatarIndex = locationModel.Characters.GetIndex(character);
-            Change();
+            CallChanged();
         }
 
         // PORTED_RVA: 0x5ef5a38
@@ -77,7 +77,7 @@ namespace Assets.Core.Models.Builder.Building
         // PORTED_RVA: 0x5ef5da4
         public override bool CheckBroken(IEntity location)
         {
-            CharacterModel character = location.Get<Characters.Characters>("characters")[_avatarIndex];
+            CharacterModel character = location.Get<Characters.Characters>("characters").GetItem(_avatarIndex);
             return _brokenRequirement.Check(character, null);
         }
     }

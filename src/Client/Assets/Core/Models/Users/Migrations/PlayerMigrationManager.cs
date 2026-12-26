@@ -7,6 +7,7 @@ using Assets.Core.Factory;
 using Assets.Core.Models.TsNow;
 using Client.Models.References;
 using Models.Entities;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {

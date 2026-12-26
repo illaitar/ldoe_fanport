@@ -9,6 +9,7 @@ using Assets.Core.UI.Common.NotificationBubleView;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Extensions;
 
 namespace Client.UI.Common.TabView.View
 {

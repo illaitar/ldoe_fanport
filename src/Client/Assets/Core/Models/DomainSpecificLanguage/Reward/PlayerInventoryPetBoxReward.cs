@@ -29,7 +29,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         protected override IRewardResult OnAward(IEntity entity, IArguments arguments = null)
         {
             InventoryStackDescription description = entity.Context.References.InventoryStacks[_stack];
-            IInventoryStack stack = FactoryManager.Factory.Build<IInventoryStack>(description.Type, _stack, description, EmptyRaw.Instance);
+            IInventoryStack stack = FactoryManager.Factory.Build<IInventoryStack>(description.Type, _stack, description, EmptyRaw.Default);
             entity.Context.Player.PlayerInventories.Get(_inventory).Add(stack);
             return new EmptyRewardResult(Type);
         }

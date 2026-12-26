@@ -71,7 +71,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.Node
                 }
             }
 
-            _context.BehaviourResult = _behaviourTree.Update(player, location, behaviourOwner, context);
+            _context.BehaviourResult = _behaviourTree.Run(player, location, behaviourOwner, context);
             if (!Description.CheckBefore)
             {
                 string transition = CheckTransitions(dt, player, location, behaviourOwner);

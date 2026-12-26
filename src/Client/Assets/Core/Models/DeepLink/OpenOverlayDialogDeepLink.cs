@@ -16,7 +16,7 @@ namespace Assets.Core.Models.DeepLink
         public OpenOverlayDialogDeepLink(string id, IDictionary<string, object> descrNode) : base(id, descrNode)
         {
             _dialogId = descrNode.GetString("dialog_id", "");
-            _dialogParams = descrNode.TryGetNode("params").DetachRawNode();
+            _dialogParams = global::Extensions.RawNodeDetacher.DetachRawNode(descrNode.TryGetNode("params"));
         }
 
         // PORTED_RVA: 0x5e20e98

@@ -8,6 +8,7 @@ using Assets.Core.Models.Description;
 using Assets.Core.Models.DomainSpecificLanguage.Price;
 using Assets.Core.Models.Research;
 using Assets.Core.Models.Resources.Description;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {
@@ -22,7 +23,7 @@ namespace Assets.Core.Models.Users.Migrations
         public ResearchPointsMigration(IDictionary<string, object> node, MigrationContext context)
             : base(node, context)
         {
-            _resourceDescriptions = context.References.Resources;
+            _resourceDescriptions = context.References.ResourceDescriptions;
             _researchDescriptions = context.References.Researches;
             _version = node.GetInt("version", int.MaxValue);
             _points = node.GetIntList("research_points");

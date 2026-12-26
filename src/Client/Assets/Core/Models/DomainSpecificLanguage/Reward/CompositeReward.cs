@@ -33,7 +33,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         protected override IRewardResult OnAward(IEntity entity, IArguments arguments = null)
         {
             List<IRewardResult> results = new List<IRewardResult>();
-            IEither<IValue, IValue> success = ValueExtensions.Consts.EmptyRight;
+            IEither<IValue, IValue> success = global::Models.Extensions.ValueExtensions.Consts.EmptyRight;
             foreach (IReward reward in Rewards)
             {
                 IRewardResult result = reward.Award(entity, arguments);
@@ -54,7 +54,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         protected override async IAwaiter<IRewardResult> OnAwardAsync(IEntity entity, IArguments arguments = null)
         {
             List<IRewardResult> results = new List<IRewardResult>();
-            IEither<IValue, IValue> success = ValueExtensions.Consts.EmptyRight;
+            IEither<IValue, IValue> success = global::Models.Extensions.ValueExtensions.Consts.EmptyRight;
             foreach (IReward reward in Rewards)
             {
                 IRewardResult result = await reward.AwardAsync(entity, arguments);

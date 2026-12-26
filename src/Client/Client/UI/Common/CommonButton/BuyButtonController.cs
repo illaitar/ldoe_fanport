@@ -13,6 +13,7 @@ using Assets.Core.Models.Arguments;
 using Assets.Core.Models.DomainSpecificLanguage.Requirement;
 using Assets.Core.Models.DomainSpecificLanguage.Requirement.RequirementObserver;
 using UnityEngine;
+using Extensions;
 
 namespace Client.UI.Common.CommonButton
 {
@@ -28,17 +29,17 @@ namespace Client.UI.Common.CommonButton
 
         public void Init(GameManager manager, PaymentDescription paymentDescription, IRequirement activeRequirement = null)
         {
-            if (IsInited)
+            if (InitedController)
             {
                 return;
             }
             _manager = manager;
-            _payment = FactoryManager.Instance.Build<IPayment>(paymentDescription.Type, _manager, paymentDescription);
+            _payment = FactoryManager.Factory.Build<IPayment>(paymentDescription.Type, _manager, paymentDescription);
             _payment.Init();
             _activeRequirement = activeRequirement;
             if (_activeRequirement != null)
             {
-                _requirementObserver = FactoryManager.Instance.Build<IRequirementObserver>(_activeRequirement.Type, _manager.Player, _activeRequirement);
+                _requirementObserver = FactoryManager.Factory.Build<IRequirementObserver>(_activeRequirement.Type, _manager.Player, _activeRequirement);
             }
             UpdatePrice();
             Attach();
@@ -144,7 +145,7 @@ namespace Client.UI.Common.CommonButton
 
         public override void Dispose()
         {
-            if (IsInited)
+            if (InitedController)
             {
                 Detach();
                 CallDisposed();

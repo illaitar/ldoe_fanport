@@ -17,7 +17,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour
         {
             if (Target == null || Target.Stats["health"].GetAmount() <= 0.0)
             {
-                Target = player.Character;
+                _target = player.Character;
             }
         }
     }

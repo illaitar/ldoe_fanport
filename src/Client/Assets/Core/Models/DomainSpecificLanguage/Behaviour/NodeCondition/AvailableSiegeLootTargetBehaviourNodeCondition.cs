@@ -8,7 +8,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
         // PORTED_RVA: 0x46ba4e0
         protected override TargetType GetActionType()
         {
-            return TargetType.SiegeLoot;
+            return TargetType.SiegeLootTarget;
         }
 
         // PORTED_RVA: 0x46ba4e8

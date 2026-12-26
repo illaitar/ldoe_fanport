@@ -24,16 +24,21 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         // PORTED_RVA: 0x46e687c
         protected override IRewardResult OnAward(IEntity entity, IArguments arguments = null)
         {
-            if (arguments != null && arguments.TryGet("stack_id", out string stackId) && arguments.TryGet("target", out LocationObjectModel target))
+            if (arguments != null)
             {
-                StringPropertiesComponentDescription component = target.Description.Components.Get<StringPropertiesComponentDescription>(_componentWithPlacesId);
-                foreach (string propertyId in component.PropertiesIds)
+                (bool hasStackId, string stackId) = arguments.TryGet<string>("stack_id");
+                (bool hasTarget, LocationObjectModel target) = arguments.TryGet<LocationObjectModel>("target");
+                if (hasStackId && hasTarget)
                 {
-                    StringProperty prop = target.Get<StringProperty>(propertyId);
-                    if (string.IsNullOrEmpty(prop.Value))
+                    StringPropertiesComponentDescription component = target.Description.Components.Get<StringPropertiesComponentDescription>(_componentWithPlacesId);
+                    foreach (string propertyId in component.PropertiesIds)
                     {
-                        prop.Value = stackId;
-                        break;
+                        StringProperty prop = target.Get<StringProperty>(propertyId);
+                        if (string.IsNullOrEmpty(prop.Value))
+                        {
+                            prop.Value = stackId;
+                            break;
+                        }
                     }
                 }
             }

@@ -4,6 +4,7 @@
 using System.Collections.Generic;
 using Assets.Core.Extensions;
 using Assets.Core.Models.TsNow;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {
@@ -29,7 +30,7 @@ namespace Assets.Core.Models.Users.Migrations
 
             foreach (var itemPair in itemsNode)
             {
-                var itemNode = itemsNode.GetNode(itemPair);
+                var itemNode = itemsNode.GetNode(itemPair.Key);
                 if (itemNode.GetString("description_id", "") == "workbench_dog_enclosure")
                 {
                     var buildingNode = itemNode.GetOrCreateNode("building");
@@ -70,12 +71,12 @@ namespace Assets.Core.Models.Users.Migrations
             int total = 0;
             foreach (var inventoryPair in inventoriesNode)
             {
-                var inventoryEntry = inventoriesNode.GetNode(inventoryPair);
+                var inventoryEntry = inventoriesNode.GetNode(inventoryPair.Key);
                 var inventoryNode = inventoryEntry.GetOrCreateNode("inventory");
                 var cellsNode = inventoryNode.GetOrCreateNode("cells");
                 foreach (var cellPair in cellsNode)
                 {
-                    var cellNode = cellsNode.GetNode(cellPair);
+                    var cellNode = cellsNode.GetNode(cellPair.Key);
                     var stackId = cellNode.GetString("stack_id", "");
                     if (!string.IsNullOrEmpty(stackId))
                     {

@@ -18,7 +18,7 @@ namespace Assets.Core.Models.Users.Migrations
         public override void Migrate(IDictionary<string, object> node)
         {
             double sinceDate = Context.TsNow.Now - TransactionsHelper.MonthSeconds;
-            var serverUsed = TransactionsHelper.CollectServerUsedTransactionsSinceDate(sinceDate, Context.User.Transactions);
+            var serverUsed = TransactionsHelper.CollectServerUsedTransactionsSinceDate(Context.UserEntity.Transactions, sinceDate);
             var ordered = TransactionsHelper.GetOrderedListByTs(serverUsed, 1000);
             var aggregated = TransactionsHelper.AggregateByProductId(ordered);
             WriteIntoNode(node, aggregated);
@@ -27,7 +27,7 @@ namespace Assets.Core.Models.Users.Migrations
         // PORTED_RVA: 0x5fe5d88
         private void WriteIntoNode(IDictionary<string, object> node, Dictionary<string, List<TransactionDataRaw>> data)
         {
-            var transactions = Extensions.RawNodeExtension.GetOrCreateNode(node, "transactions");
+            var transactions = global::Extensions.RawNodeExtension.GetOrCreateNode(node, "transactions");
             foreach (var kvp in data)
             {
                 var productDict = new Dictionary<string, object>();

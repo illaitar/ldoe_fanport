@@ -216,15 +216,15 @@ namespace Assets.Core.Models.Builder.Building.Views
             {
                 if (StructureType == StructureType.WallDecor)
                 {
-                    EditType = BuildButtons.Move | BuildButtons.Delete | BuildButtons.TurnAround;
+                    EditType = BuildButtons.WallDecorEdit;
                 }
                 else if (StructureType == StructureType.Furniture)
                 {
-                    EditType = BuildButtons.Move | BuildButtons.TurnAround;
+                    EditType = BuildButtons.ItemEdit;
                 }
                 else
                 {
-                    EditType = BuildButtons.Move;
+                    EditType = BuildButtons.BuildingEdit;
                 }
             }
             else
@@ -276,18 +276,7 @@ namespace Assets.Core.Models.Builder.Building.Views
             {
                 return LocalizationManager.GetTermTranslation(_builderBlockReasonTerm, true, 0, true, false, null, null, true);
             }
-            Arguments.Arguments args = new Arguments.Arguments();
-            args.AddEntity("player", player);
-            args.AddEntity("character", player.Character);
-            IViewBlockReasonDescription best = null;
-            foreach (IViewBlockReasonDescription reason in _blockReasons)
-            {
-                if (!reason.Check(player, args) && (best == null || best.Priority < reason.Priority))
-                {
-                    best = reason;
-                }
-            }
-            return best == null ? string.Empty : best.GetReasonDescriptionLocalized(player, args);
+            return _blockReasons.GetReasonDescriptionLocalized(player);
         }
 
         // PORTED_RVA: 0x5efb07c

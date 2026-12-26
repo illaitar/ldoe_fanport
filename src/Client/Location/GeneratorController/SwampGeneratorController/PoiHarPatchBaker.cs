@@ -26,8 +26,8 @@ namespace Location.GeneratorController.SwampGeneratorController
         public static Texture2D Bake(IReadOnlyList<HeightZoneInput> zones, Vector2Int sizeChunks, int chunkSize, SwampGeneratorController generator)
         {
             Vector2Int texSize = new Vector2Int(sizeChunks.x * PoiRegion.HeightMapDivider, sizeChunks.y * PoiRegion.HeightMapDivider);
-            ZoneRasterizer harRasterizer = new ZoneRasterizer(texSize, 1, new Color32(128, 0, 0, 255));
-            ZoneRasterizer coverageRasterizer = new ZoneRasterizer(texSize, 1, new Color32(0, 0, 0, 255));
+            ZoneRasterizer harRasterizer = new ZoneRasterizer(texSize, true, new Color32(128, 0, 0, 255));
+            ZoneRasterizer coverageRasterizer = new ZoneRasterizer(texSize, true, new Color32(0, 0, 0, 255));
             using (CollectionPool<List<HeightZoneInput>, HeightZoneInput>.Get(out List<HeightZoneInput> sorted))
             using (CollectionPool<List<(Color, List<Vector3>)>, (Color, List<Vector3>)>.Get(out List<(Color, List<Vector3>)> harShapes))
             using (CollectionPool<List<(Color, List<Vector3>)>, (Color, List<Vector3>)>.Get(out List<(Color, List<Vector3>)> coverageShapes))

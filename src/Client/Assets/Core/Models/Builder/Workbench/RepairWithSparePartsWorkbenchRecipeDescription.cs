@@ -19,7 +19,7 @@ namespace Assets.Core.Models.Builder.Workbench
         public RepairWithSparePartsWorkbenchRecipeDescription(string id, IDictionary<string, object> descrNode)
             : base(id, descrNode)
         {
-            List<IDictionary<string, object>> nodeList = descrNode.GetNodeList("spare_parts");
+            IList<IDictionary<string, object>> nodeList = descrNode.GetNodeList("spare_parts");
             SpareParts = new List<ValueTuple<string, IAmount>>(nodeList.Count);
             foreach (IDictionary<string, object> node in nodeList)
             {

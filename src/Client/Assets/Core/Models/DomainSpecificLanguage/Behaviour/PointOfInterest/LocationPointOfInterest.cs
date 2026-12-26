@@ -22,7 +22,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.PointOfInterest
         // PORTED_RVA: 0x46af4a8
         protected override Vector3 OnGenerate(Player player, LocationModel location, CharacterModel owner, IArguments arguments = null)
         {
-            return location.GetPointOfInterest(_name);
+            return location.GetPointOfInterest(_name).Item2;
         }
     }
 }

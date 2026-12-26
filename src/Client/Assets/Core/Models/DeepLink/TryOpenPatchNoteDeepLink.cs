@@ -19,7 +19,7 @@ namespace Assets.Core.Models.DeepLink
         public TryOpenPatchNoteDeepLink(string id, IDictionary<string, object> descrNode) : base(id, descrNode)
         {
             _patchNoteUrl = descrNode.GetString("patch_note_url", "");
-            _dialogParams = descrNode.TryGetNode("params").DetachRawNode();
+            _dialogParams = global::Extensions.RawNodeDetacher.DetachRawNode(descrNode.TryGetNode("params"));
         }
 
         // PORTED_RVA: 0x5e21070

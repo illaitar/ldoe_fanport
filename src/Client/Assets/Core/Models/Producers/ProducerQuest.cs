@@ -202,7 +202,7 @@ namespace Assets.Core.Models.Producers
         {
             State = QuestNodeState.InProcess;
             _description.ActivateReward.Award(_entityContext.Player, _entityContext.Arguments);
-            _analyticsManager.OnQuestStart(_description.Id);
+            _analyticsManager.QuestActivated(_description.Id);
             QuestStartedEvent(_description.Id);
             MarkSave();
         }
@@ -243,7 +243,7 @@ namespace Assets.Core.Models.Producers
             _resultError = null;
             State = QuestNodeState.InProcess;
             _description.RestartReward.Award(_entityContext.Player, _entityContext.Arguments);
-            _analyticsManager.OnQuestRestart(_description.Id);
+            _analyticsManager.QuestRestarted(_description.Id);
             QuestRestartedEvent(_description.Id);
             MarkSave();
         }
@@ -268,7 +268,7 @@ namespace Assets.Core.Models.Producers
         public void Cancel()
         {
             _description.CancelReward.Award(_entityContext.Player, _entityContext.Arguments);
-            _analyticsManager.OnQuestCancel(_description.Id);
+            _analyticsManager.QuestCanceled(_description.Id);
             QuestCanceledEvent(_description.Id);
             MarkSave();
         }
@@ -308,7 +308,7 @@ namespace Assets.Core.Models.Producers
             FlowRecords.Clear();
             State = QuestNodeState.Completed;
             _description.CompleteReward.Award(_entityContext.Player, _entityContext.Arguments);
-            _analyticsManager.OnQuestFinish(_description.Id);
+            _analyticsManager.QuestCompleted(_description.Id);
             QuestFinishedEvent(_description.Id);
             MarkSave();
         }
@@ -539,7 +539,7 @@ namespace Assets.Core.Models.Producers
         // PORTED_RVA: 0x5c886ac
         private void OnTaskFinished(string taskId)
         {
-            _analyticsManager.OnQuestTaskFinish(_description.Id, taskId);
+            _analyticsManager.QuestTaskCompleted(_description.Id, taskId);
             TaskFinishedEvent(_description.Id, taskId);
         }
 

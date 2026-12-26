@@ -102,7 +102,7 @@ namespace Assets.Core.Models.Characters.Views
             Dictionary<string, string> equippedItems = Model.TaggedEquip.Keys
                 .Where(equipKey => Model.TaggedEquip[equipKey].Stack != null)
                 .ToDictionary(equipKey => equipKey, equipKey => Model.TaggedEquip[equipKey].Stack.Id);
-            _context.Manager.GameEventsManager.TriggerEvent(new EquippedSetEventData(equippedItems, Model.AvatarDescription.Id));
+            _context.ModelView.GameEventsManager.TriggerEvent(new EquippedSetEventData(equippedItems, Model.AvatarDescription.Id));
         }
 
         // PORTED_RVA: 0x5e4e724
@@ -110,7 +110,7 @@ namespace Assets.Core.Models.Characters.Views
         {
             if (Model.IsPlayerCreated)
             {
-                _context.Manager.GameEventsManager.TriggerEvent(new PlayerInventoryEventData(inventories));
+                _context.ModelView.GameEventsManager.TriggerEvent(new PlayerInventoryEventData(inventories));
             }
         }
 

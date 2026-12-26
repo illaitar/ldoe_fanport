@@ -4,11 +4,13 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using Assets.Core.Exceptions;
+using Assets.Core.Extensions;
 using Assets.Core.Factory;
 using Assets.Core.Game.Dialogs.Seasons.BattlePass;
 using Assets.Core.Game.Shop.Controllers.Abonement;
 using Assets.Core.Game.Shop.RewardInfo;
 using Assets.Core.Manager;
+using Assets.Core.Manager.ModelViews;
 using Assets.Core.Models.Arguments;
 using Assets.Core.Models.DomainSpecificLanguage.Amount;
 using Assets.Core.Models.DomainSpecificLanguage.Reward.RewardResult;
@@ -85,7 +87,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
             if (rewards.Count == 0)
             {
                 CrashlyticsManager.LogException(new FirstCustomException($"Reward box on level {currentLevelIndex} yielded 0 rewards", new StackTrace().ToString()));
-                return new EmptyRewardResult(Type, ValueExtensions.Consts.EmptyLeft);
+                return new EmptyRewardResult(Type, global::Models.Extensions.ValueExtensions.Consts.EmptyLeft);
             }
 
             List<SingleRewardInfo> rewardInfos = rewards.Select(reward => FactoryManager.Factory.Build<IRewardInfo>(reward.Type, reward).GetInfo().First()).ToList();
@@ -125,14 +127,14 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
             (bool opened, IShowDialogIntention intention) = OpenChooseOneDialog(entity, dialogParam);
             if (!opened)
             {
-                return (ValueExtensions.Consts.EmptyLeft, null);
+                return (global::Models.Extensions.ValueExtensions.Consts.EmptyLeft, null);
             }
 
             (bool accepted, BattlePassChooseOneDialogResult dialogResult) = await intention.GetResult<BattlePassChooseOneDialogResult>();
             dialogResult.Deconstruct(out int rewardIndex, out SingleRewardInfo rewardInfo, out bool userChoseRandom);
             if (!accepted)
             {
-                return (ValueExtensions.Consts.EmptyLeft, null);
+                return (global::Models.Extensions.ValueExtensions.Consts.EmptyLeft, null);
             }
 
             if ((int)rewardInfo.RewardType < 2)
@@ -144,7 +146,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
             if (!result.Success.IsLeft)
             {
                 SendClaimAnalytics(entity, analyticsCategory, chestLabel, userChoseRandom, rewardInfo, circuit);
-                BattlePassHelper.SetRewardBoxClaimed(entity.Context.Player, Rarity);
+                BattlePassHelper.PlayerStorage.SetRewardBoxClaimed(entity.Context.Player, Rarity);
             }
 
             return (result.Success, rewardInfo);
@@ -173,7 +175,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
         // PORTED_RVA: 0x471fe20
         private async IAwaiter<(IEither<IValue, IValue>, SingleRewardInfo)> AwardRandomReward((IReadOnlyList<IReward>, string) rewards, IEntity entity, IArguments args, bool isPremium, int levelIndex, string analyticsCategory, GameManager manager, Circuit circuit)
         {
-            int seed = BattlePassHelper.GetSeed(entity.Context.Player, BattlePassHelper.GetPreviousLoopingSeasonNumber(entity.Context.Player), levelIndex);
+            int seed = BattlePassHelper.LastChanceSeedHandler.GetSeed(entity.Context.Player, BattlePassHelper.GetPreviousLoopingSeasonNumber(entity.Context.Player), levelIndex);
             Random random = new Random(seed);
             IReward reward = rewards.Item1[random.Next(rewards.Item1.Count)];
             SingleRewardInfo rewardInfo = FactoryManager.Factory.Build<IRewardInfo>(reward.Type, reward).GetInfo().First();
@@ -209,7 +211,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
             }
             else
             {
-                tuple = (EmptyList<IReward>.Instance, "null");
+                tuple = (CollectionExtension.EmptyList<IReward>.Instance, "null");
             }
 
             List<IReward> filtered = tuple.rewards.Where(reward => FactoryManager.Factory.Build<IRewardInfo>(reward.Type, reward).GetInfo().Any()).ToList();

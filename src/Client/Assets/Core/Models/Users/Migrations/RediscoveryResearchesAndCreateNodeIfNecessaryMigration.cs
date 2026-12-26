@@ -3,6 +3,7 @@
 
 using System.Collections.Generic;
 using Assets.Core.Extensions;
+using Extensions;
 
 namespace Assets.Core.Models.Users.Migrations
 {
@@ -31,7 +32,7 @@ namespace Assets.Core.Models.Users.Migrations
 
             foreach (var item in _items)
             {
-                var requirementMet = item.Requirement.IsMeet(Context, node);
+                var requirementMet = item.Requirement.Check(Context, node);
                 foreach (var researchId in item.Researches)
                 {
                     discoveredStates[researchId] = requirementMet;

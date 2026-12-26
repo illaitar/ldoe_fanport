@@ -19,7 +19,7 @@ namespace Assets.Core.Models.InventoryModels.InventoryStack
         {
             Id = descrNode.GetString("id", "");
             IDictionary<string, object> reqNode = descrNode.TryGetNode("requirement");
-            Requirement = FactoryManager.Instance.Build<IRequirement>(reqNode.GetString("type", ""), reqNode);
+            Requirement = FactoryManager.Factory.Build<IRequirement>(reqNode.GetString("type", ""), reqNode);
         }
     }
 }

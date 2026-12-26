@@ -40,7 +40,7 @@ namespace Assets.Core.Game.Battle.Character.ExtensionCharacterControllers.Tutori
             : base(manager, battleController, controller, description)
         {
             _tutorialDescription = _manager.References.TutorialDescription;
-            _tutorialResource = _manager.Player.Stats[_tutorialDescription.ResourceId];
+            _tutorialResource = _manager.Player.Resources[_tutorialDescription.ResourceId];
         }
 
         // PORTED_RVA: 0x4bd8668
@@ -215,7 +215,7 @@ namespace Assets.Core.Game.Battle.Character.ExtensionCharacterControllers.Tutori
                     && target.IsInitialized
                     && _tutorialDescription.ObjectIds[_currentStep].Contains(target.LocationObject.LocationObjectId)
                     && _tutorialActive
-                    && target.CheckUse(false))
+                    && target.CheckUse())
                 {
                     _containerTransform = _markEnemyController.Container.Transform;
                     Vector3 diff = _containerTransform.position - target.Transform.position;
@@ -259,7 +259,7 @@ namespace Assets.Core.Game.Battle.Character.ExtensionCharacterControllers.Tutori
             }
 
             NotificationDescription notification = _tutorialDescription.GetDescription(controller.LocationObject.LocationObjectId);
-            _targetController.SetEnableArrow(notification.EnableArrow);
+            _targetController.SetEnableArrow(notification.Arrow);
             _targetController.SetOffset(notification.Offset);
             _targetController.SetText(_tutorialDescription.StepText[_currentStep]);
             _targetController.SetColor(notification.Color);

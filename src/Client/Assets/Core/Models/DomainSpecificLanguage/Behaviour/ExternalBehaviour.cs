@@ -20,7 +20,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour
         public ExternalBehaviour(ExternalBehaviourDescription description)
             : base(description)
         {
-            _externalBehaviour = References.Instance.Behaviours[description.BehaviourId].GetBehaviour();
+            _externalBehaviour = References.Instance.Behaviours[description.BehaviourId].Behaviour.GetBehaviour();
         }
 
         // PORTED_RVA: 0x4679b54

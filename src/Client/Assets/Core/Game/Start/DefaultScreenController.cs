@@ -44,7 +44,7 @@ namespace Assets.Core.Game.Start
         {
             if (!ResetProgressIntent.IsManualResetAvailable)
             {
-                return BaseEmptyController.Default;
+                return BaseEmptyController.Instance;
             }
 
             return new DevSaveResetGestureController(Container.VersionLabel);

@@ -38,9 +38,9 @@ namespace Client.Game.Features.WeaponWardrobe
         // PORTED_RVA: 0x511e154
         public override void Serialize(global::Assets.Core.Any.ISerializeWriter writer)
         {
-            writer.BeginObject();
+            writer.WriteDictionaryStart();
             SerializeWorkbench(writer);
-            writer.EndObject();
+            writer.WriteDictionaryEnd();
         }
     }
 }

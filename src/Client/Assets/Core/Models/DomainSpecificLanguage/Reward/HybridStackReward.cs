@@ -119,7 +119,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
                     IInventoryStack stack = stacks[i];
                     int totalAmount = stack.GetAmount();
                     var addResult = inventoriesContext.Inventories.Add(stack);
-                    int restAmount = totalAmount - addResult.addAmount;
+                    int restAmount = totalAmount - addResult.AddedCount;
                     if (restAmount == 0)
                     {
                         stacks.RemoveAt(i);

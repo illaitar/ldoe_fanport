@@ -28,7 +28,7 @@ namespace Assets.Core.Models.InventoryModels.InventoryStack.Behaviours
         {
             _isExpired = false;
             _expiringRequirement = entity.Context.References.Requirements[_requirement].Requirement;
-            _requirementObserver = FactoryManager.Instance.Build<IRequirementObserver>(_expiringRequirement.Type, entity.Context.Player, _expiringRequirement);
+            _requirementObserver = FactoryManager.Factory.Build<IRequirementObserver>(_expiringRequirement.Type, entity.Context.Player, _expiringRequirement);
             _requirementObserver.Completed += ExpireStack;
             _requirementObserver.Attach();
             if (_expiringRequirement.Check(entity.Context.Player, null))

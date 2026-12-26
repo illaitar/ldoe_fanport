@@ -125,14 +125,14 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
 
             foreach (LocationControllerChunk chunk in locationController.Chunks)
             {
-                if (!chunk.IsBorder && !locationController.Generator.ChunkZones.EmptyZonesContains(chunk.Position) && !ClearSlotsContains(locationController, chunk.Position))
+                if (!chunk.IsBorder && !locationController.Generator.Zones.EmptyZonesContains(chunk.Position) && !ClearSlotsContains(locationController, chunk.Position))
                 {
-                    if (locationController.Generator.ChunkZones.LootZonesContains(chunk.Position))
+                    if (locationController.Generator.Zones.LootZonesContains(chunk.Position))
                     {
                         AddUsableChunk(chunk);
                     }
 
-                    if (locationController.Generator.ChunkZones.DecorZonesContains(chunk.Position))
+                    if (locationController.Generator.Zones.DecorZonesContains(chunk.Position))
                     {
                         AddDecorChunk(chunk);
                     }
@@ -283,7 +283,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
                     unplacedIndex++;
                 }
 
-                CreateLootController(locationController, lootModel, prefabs, chunk.Transform);
+                CreateLootController(locationController, lootModel, prefabs, chunk.ChunkTransform);
             }
         }
 
@@ -312,7 +312,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
                     PlaceLootObject(locationController, lootModel, view, chunk, index);
                 }
 
-                CreateLootController(locationController, lootModel, view.Addressables, chunk.Transform);
+                CreateLootController(locationController, lootModel, view.Addressables, chunk.ChunkTransform);
             }
         }
 
@@ -441,7 +441,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
                     }
 
                     pos = locationController.TryPutOnTheGround(pos);
-                    GameObject go = Object.Instantiate(prefab, chunk.Transform);
+                    GameObject go = Object.Instantiate(prefab, chunk.ChunkTransform);
                     controller = go.GetComponent<DragBoxController>();
                     controller.Init(locationController.Manager, locationController.BattleController, model, true, false);
                     model.RecalculateDurability();
@@ -715,7 +715,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
         {
             BundleLoader loader = _loadManager.GetLoader(LoaderType.Other);
             GameObject prefab = loader.GetLoadedOrGet<GameObject>(place.View.Addressable);
-            GameObject go = Object.Instantiate(prefab, place.Chunk.Transform);
+            GameObject go = Object.Instantiate(prefab, place.Chunk.ChunkTransform);
             LocationDecorController controller = go.GetComponent<LocationDecorController>();
             controller.Init(locationController.Manager, locationController.BattleController, locationController.LocationModel, place.View);
             controller.SetPosition(place.Position, place.Rotation, Vector3.one);

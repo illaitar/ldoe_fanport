@@ -3,6 +3,7 @@ using Assets.Core.Game.UI.State;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Extensions;
 
 namespace Assets.Core.UI.Common.NotificationBubleView
 {

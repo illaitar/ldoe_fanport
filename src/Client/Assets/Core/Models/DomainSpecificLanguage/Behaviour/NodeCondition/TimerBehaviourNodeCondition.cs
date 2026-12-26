@@ -14,7 +14,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
         protected override void OnInit()
         {
             _elapsedTime = 0.0;
-            _targetTime = Random.Range(Description.TimeRange[0], Description.TimeRange[1]);
+            _targetTime = Random.Range(_description.TimeRange[0], _description.TimeRange[1]);
         }
 
         // PORTED_RVA: 0x46cb028

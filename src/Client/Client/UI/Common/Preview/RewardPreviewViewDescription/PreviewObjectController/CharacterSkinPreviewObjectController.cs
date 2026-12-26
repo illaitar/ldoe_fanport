@@ -6,6 +6,7 @@ using Assets.Core.Game.Battle;
 using Assets.Core.Game.Battle.Character;
 using Assets.Core.Game.Shop.Constructor;
 using Assets.Core.Game.Start.SingleSyncSwitchScreen;
+using Assets.Core.Models.Characters;
 using Assets.Core.Manager;
 using Assets.Core.Models.Characters.Skins;
 using UnityEngine;
@@ -52,7 +53,7 @@ namespace Client.UI.Common.Preview.RewardPreviewViewDescription.PreviewObjectCon
             }
             else
             {
-                _characterContainer.AnimatorController.Init(_manager.Player.Character, _characterData.Item3 != 0);
+                _characterContainer.AnimatorController.Init(_manager.Player.Character, _characterData.Item3 != 0 ? CharacterGender.Female : CharacterGender.Male);
                 _characterContainer.Animator.enabled = true;
             }
             if (_skin.ViewDescription.CustomSkinPreviewSettings.IsEmpty)

@@ -34,7 +34,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
             GlobalMapLocationViewDescription locationView = entity.Context.References.GlobalMapsView[globalMapMovement.GlobalMapDescription.Id].Locations[_locationId];
             if (!string.IsNullOrEmpty(locationView.Event))
             {
-                KeyValuePair<GlobalMapLocationDescription, PossibleEvent>? possibleEvent = globalMapMovement.TryGetEvent(locationView.Event);
+                KeyValuePair<GlobalMapLocationDescription, GlobalMapMovement.PossibleEvent>? possibleEvent = globalMapMovement.TryGetEvent(locationView.Event);
                 if (possibleEvent.HasValue)
                 {
                     globalMapMovement.SpawnEventBehaviour(possibleEvent.Value.Key, possibleEvent.Value.Value);

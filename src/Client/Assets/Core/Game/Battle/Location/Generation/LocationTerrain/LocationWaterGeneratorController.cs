@@ -66,7 +66,7 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
                 waterChunk.transform.SetParent(containerTransform);
                 waterChunk.transform.localPosition = chunk.Position;
                 float chunkScale = sizeData.ChunkScale;
-                Mesh mesh = ProceduralHelper.GeneratePlaneMesh(waterChunk, chunkScale, chunkScale, 10, 10);
+                Mesh mesh = ProceduralHelper.GeneratePlaneMesh(waterChunk, 10, 10, chunkScale, chunkScale);
                 ColorizeWaterSwamp(noiseData, mesh, chunk.Position, chunk.IsBorder);
                 _waterObjects.Add(waterChunk);
                 _waterMeshes.Add(mesh);

@@ -41,7 +41,7 @@ namespace Assets.Core.Models.Builder.Workbench
         // PORTED_RVA: 0x5ea469c
         public override double GetStopTs()
         {
-            return GetFuelTs() + LastUpdateTs + _fuelProgress;
+            return GetTsFuelTsStop();
         }
 
         // PORTED_RVA: 0x5ea46a4
@@ -50,7 +50,7 @@ namespace Assets.Core.Models.Builder.Workbench
             writer.WriteDictionaryStart();
             SerializeFuelWorkbench(writer);
             writer.NextValue();
-            writer.Write("working_time", _workingTime);
+            writer.WriteKeyValue("working_time", _workingTime);
             writer.WriteDictionaryEnd();
         }
     }

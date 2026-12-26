@@ -24,7 +24,7 @@ namespace Assets.Core.Manager.Payments
             {
                 return null;
             }
-            if (manager.References.ShopActionDescriptions.TryGetValue(productOrActionId, out Assets.Core.Models.Actions.ShopActionDescription shopAction)
+            if (manager.References.ShopActionDescriptions.TryGetValue(productOrActionId, out global::Assets.Core.Models.Actions.ShopActionDescription shopAction)
                 && shopAction.IsGooglePlayReward)
             {
                 return shopAction.Id;
