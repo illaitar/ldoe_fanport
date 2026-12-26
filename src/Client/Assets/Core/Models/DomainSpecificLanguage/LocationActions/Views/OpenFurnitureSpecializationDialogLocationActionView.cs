@@ -49,7 +49,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions.Views
                     Icon = string.Empty,
                     IconColor = Color.white
                 };
-                BattleController.Player.ShowNotificationMessage(notify, string.Empty);
+                Manager.Player.ShowNotificationMessage(notify, string.Empty);
             }
         }
 

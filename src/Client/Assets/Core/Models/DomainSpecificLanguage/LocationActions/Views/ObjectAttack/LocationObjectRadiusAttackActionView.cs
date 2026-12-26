@@ -51,20 +51,20 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions.Views.Object
             }
             else if (!string.IsNullOrEmpty(ViewDescription.Sound))
             {
-                Manager.SoundManager.PlaySound(ViewDescription.Sound, Action.Position, true);
+                Manager.SoundManager.PlaySound(ViewDescription.Sound, Action.Position, true, 0f);
             }
         }
 
         // PORTED_RVA: 0x466f598
         private void InitTelegraph()
         {
-            string locationId = BattleController.Context.LocationModel.Description.Id;
+            string locationId = BattleController.BattleContext.LocationModel.Description.Id;
             LocationViewDescription locationView = Manager.References.LocationsView[locationId];
             string customConfig = locationView.Verticality == LocationViewDescription.VerticalityType.MultiFloor
                 ? "circle_area_effect_swamp_config"
                 : null;
             _telegraph = Manager.CacheManager.Take<IAreaTelegraph>(CacheType.Object, "circle_area_field");
-            _telegraph.Init(BattleController.Context, Action.Position, Vector3.zero, Action.AttackDamageTime, Action.GetRadius(), 360f, null, customConfig);
+            _telegraph.Init(BattleController.BattleContext, Action.Position, Vector3.zero, Action.AttackDamageTime, Action.GetRadius(), 360f, null, customConfig);
         }
     }
 }

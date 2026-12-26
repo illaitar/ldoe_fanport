@@ -55,7 +55,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions.Views
                 foreach (KeyValuePair<ThrowableItem, ValueTuple<Vector3, string>> pair in Action.ThrowableItems)
                 {
                     IAreaTelegraph telegraph = Manager.CacheManager.Take<IAreaTelegraph>(CacheType.Object, ViewDescription.AreaPrefabId);
-                    telegraph.Init(BattleController.Context, pair.Value.Item1, Vector3.zero, CalcThrowFullTime(pair.Key), Action.Description.DamageRadius, 360f);
+                    telegraph.Init(BattleController.BattleContext, pair.Value.Item1, Vector3.zero, CalcThrowFullTime(pair.Key), Action.Description.Radius, 360f);
                 }
             }
 
@@ -157,7 +157,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions.Views
                 allColliders.Add(itemColliders);
                 controller.SetVelocity(velocity, true);
                 controller.PlayStartSfx();
-                LocationObjectController locationObjectController = new ComponentsObjectController(controller.Container, item, BattleController.Context);
+                LocationObjectController locationObjectController = new ComponentsObjectController(controller.Container, item, BattleController.BattleContext);
                 locationObjectController.Init();
                 _locationObjectControllers.Add(locationObjectController);
                 item.GetProperty<Vector3Property>("position").Value = startPosition;

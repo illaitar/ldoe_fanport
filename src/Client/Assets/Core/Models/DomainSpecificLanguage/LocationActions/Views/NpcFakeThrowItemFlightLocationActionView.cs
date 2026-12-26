@@ -63,7 +63,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions.Views
             float prepareThrowTime = Action.ParentDescription.PrepareThrowTime;
             float flightTime = Action.CalcFlightTime(Action.GetStartPosition(), Action.TargetPosition);
             _telegraph = Manager.CacheManager.Take<IAreaTelegraph>(CacheType.Object, _parentViewDescription.AreaPrefabId);
-            _telegraph.Init(BattleController.Context, Action.TargetPosition, Vector3.zero, prepareThrowTime + flightTime, Action.ParentDescription.DamageRadius, 360f);
+            _telegraph.Init(BattleController.BattleContext, Action.TargetPosition, Vector3.zero, prepareThrowTime + flightTime, Action.ParentDescription.Radius, 360f);
         }
 
         // PORTED_RVA: 0x4636394
@@ -82,7 +82,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions.Views
             _itemController.SetParentPositionRotation(BattleController.LocationController.CachedTransform, Action.StartPosition, CalcRotation());
             _itemController.PlayFlightEffects();
             _itemController.PlayStartSfx();
-            _locationObjectController = new ComponentsObjectController(_itemController.Container, Action.Item, BattleController.Context);
+            _locationObjectController = new ComponentsObjectController(_itemController.Container, Action.Item, BattleController.BattleContext);
             _locationObjectController.Init();
         }
 
@@ -91,7 +91,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions.Views
         {
             if (_parentViewDescription.TryGetRandomLandingSound(out string sound))
             {
-                Manager.SoundManager.PlaySound(sound, Action.TargetPosition, true);
+                Manager.SoundManager.PlaySound(sound, Action.TargetPosition, true, 0f);
             }
             _itemController.PlayDestroySfx(BattleController.LocationController.DestroySfxPool);
             _itemController.DestroyProjectileAfterDelay(Manager.CacheManager);

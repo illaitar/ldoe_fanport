@@ -98,11 +98,11 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions.Views
                 _telegraph = Manager.CacheManager.Take<IAreaTelegraph>(CacheType.Object, ViewDescription.AreaPrefabId);
                 if (Action.Description.FollowTargetPoint)
                 {
-                    _telegraph.Init(BattleController.Context, CalcThrowFullTime(), ViewDescription.Radius, 360f, Action.Description.TargetPoint, Action.CharacterModel);
+                    _telegraph.Init(BattleController.BattleContext, CalcThrowFullTime(), ViewDescription.Radius, 360f, Action.Description.TargetPoint, Action.CharacterModel);
                 }
                 else
                 {
-                    _telegraph.Init(BattleController.Context, Action.CalcTargetPoint(), Vector3.zero, CalcThrowFullTime(), ViewDescription.Radius, 360f);
+                    _telegraph.Init(BattleController.BattleContext, Action.CalcTargetPoint(), Vector3.zero, CalcThrowFullTime(), ViewDescription.Radius, 360f);
                 }
             }
         }
@@ -170,7 +170,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions.Views
                 _itemController.SetVelocity(velocity, true);
             }
             _itemController.PlayStartSfx();
-            _locationObjectController = new ComponentsObjectController(_itemController.Container, Action.Item, BattleController.Context);
+            _locationObjectController = new ComponentsObjectController(_itemController.Container, Action.Item, BattleController.BattleContext);
             _locationObjectController.Init();
             Action.Item.GetProperty<Vector3Property>("position").Value = startPosition;
         }

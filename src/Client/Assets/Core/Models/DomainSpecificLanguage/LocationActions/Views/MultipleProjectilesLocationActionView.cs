@@ -106,7 +106,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions.Views
         {
             if (!string.IsNullOrEmpty(ViewDescription.CollisionSound))
             {
-                Manager.SoundManager.PlaySound(ViewDescription.CollisionSound, projectile.Container.transform.position, true);
+                Manager.SoundManager.PlaySound(ViewDescription.CollisionSound, projectile.Container.transform.position, true, 0f);
             }
         }
 

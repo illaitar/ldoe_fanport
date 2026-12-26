@@ -21,12 +21,12 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions.Views.Object
         protected override void OnActionComplete(ILocationAction action)
         {
             int hitState = Action.HitState;
-            if (Manager.References.WeaponViews.TryGetValue(Action.Description.WeaponId, out WeaponView weaponView) && hitState < weaponView.HitSoundsCount)
+            if (Manager.References.WeaponViews.TryGetValue(Action.Description.Weapon, out WeaponView weaponView) && hitState < weaponView.HitSoundsCount)
             {
                 string sound = weaponView.GetHitSounds(null, hitState);
                 if (!string.IsNullOrEmpty(sound))
                 {
-                    Manager.SoundManager.PlaySound(sound, Action.Position, true);
+                    Manager.SoundManager.PlaySound(sound, Action.Position, true, 0f);
                 }
             }
         }
