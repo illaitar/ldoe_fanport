@@ -1,8 +1,0 @@
-/Users/nik/Desktop/AI-Projects/ldoe/src/Client/obj/Release/netstandard2.1/Client.csproj.AssemblyReference.cache
-/Users/nik/Desktop/AI-Projects/ldoe/src/Client/obj/Release/netstandard2.1/Client.GeneratedMSBuildEditorConfig.editorconfig
-/Users/nik/Desktop/AI-Projects/ldoe/src/Client/obj/Release/netstandard2.1/Client.csproj.CoreCompileInputs.cache
-/Users/nik/Desktop/AI-Projects/ldoe/src/Client/bin/Release/netstandard2.1/Client.deps.json
-/Users/nik/Desktop/AI-Projects/ldoe/src/Client/bin/Release/netstandard2.1/Client.dll
-/Users/nik/Desktop/AI-Projects/ldoe/src/Client/bin/Release/netstandard2.1/Client.pdb
-/Users/nik/Desktop/AI-Projects/ldoe/src/Client/obj/Release/netstandard2.1/Client.dll
-/Users/nik/Desktop/AI-Projects/ldoe/src/Client/obj/Release/netstandard2.1/Client.pdb
