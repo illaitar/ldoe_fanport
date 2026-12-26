@@ -1,0 +1,37 @@
+// PORTED_CLASS: Assets.Core.Helpers.SaveRootPath
+namespace Assets.Core.Helpers
+{
+    public static class SaveRootPath
+    {
+        private static string _root;
+
+        // PORTED_RVA: 0x5b507ac
+        [global::UnityEngine.RuntimeInitializeOnLoadMethod(global::UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            _root = null;
+        }
+
+        // PORTED_RVA: 0x5b50800
+        public static string Get()
+        {
+            if (_root == null)
+            {
+                _root = BuildPath();
+            }
+
+            return _root;
+        }
+
+        // PORTED_RVA: 0x5b50874
+        private static string BuildPath()
+        {
+            if (global::Assets.Core.Any.Platform.CurrentLdoePlatform == global::Assets.Core.Manager.LdoePlatform.UITest)
+            {
+                return global::System.IO.Path.Combine(global::UnityEngine.Application.persistentDataPath, "asn", global::System.Guid.NewGuid().ToString());
+            }
+
+            return global::UnityEngine.Application.persistentDataPath;
+        }
+    }
+}
