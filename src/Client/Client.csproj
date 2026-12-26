@@ -2,8 +2,22 @@
   <PropertyGroup>
     <AssemblyName>Client</AssemblyName>
     <RootNamespace>Client</RootNamespace>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <UnityMonoDir>/Users/nik/Applications/Unity/Hub/Editor/6000.3.29f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos</UnityMonoDir>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="mscorlib"><HintPath>$(UnityMonoDir)/mscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System"><HintPath>$(UnityMonoDir)/System.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Core"><HintPath>$(UnityMonoDir)/System.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Data"><HintPath>$(UnityMonoDir)/System.Data.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.IO.Compression"><HintPath>$(UnityMonoDir)/System.IO.Compression.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Net.Http"><HintPath>$(UnityMonoDir)/System.Net.Http.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Numerics"><HintPath>$(UnityMonoDir)/System.Numerics.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Runtime.Serialization"><HintPath>$(UnityMonoDir)/System.Runtime.Serialization.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Xml"><HintPath>$(UnityMonoDir)/System.Xml.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Xml.Linq"><HintPath>$(UnityMonoDir)/System.Xml.Linq.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="netstandard"><HintPath>$(UnityMonoDir)/Facades/netstandard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Text.Encodings.Web"><HintPath>$(UnityPluginsDir)/System.Text.Encodings.Web.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.CoreModule"><HintPath>$(UnityManagedDir)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.UI"><HintPath>$(UnityScriptAsmDir)/UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(UnityManagedDir)/UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
@@ -81,5 +95,70 @@
     <Reference Include="Kefir.Ldoe.TcpClient"><HintPath>$(UnityPluginsDir)/Kefir.Ldoe.TcpClient.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Kefir.Framework.UnityHttp"><HintPath>$(UnityPluginsDir)/Kefir.Framework.UnityHttp.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.GameCenterModule"><HintPath>$(UnityManagedDir)/UnityEngine.GameCenterModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Json"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Etf"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Etf.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.MessagePack"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.MessagePack.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.CatsIconGeneration"><HintPath>$(UnityPluginsDir)/Kefir.CatsIconGeneration.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.DynamicIcons"><HintPath>$(UnityPluginsDir)/Kefir.DynamicIcons.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.ENetCS"><HintPath>$(UnityPluginsDir)/Kefir.ENetCS.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Metrics"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Metrics.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Ldoe.Common.AuthContract"><HintPath>$(UnityPluginsDir)/Kefir.Ldoe.Common.AuthContract.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Unity.AtlasPacker.Runtime"><HintPath>$(UnityPluginsDir)/Kefir.Unity.AtlasPacker.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Unity.MeshBakerTools.Runtime"><HintPath>$(UnityPluginsDir)/Kefir.Unity.MeshBakerTools.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Unity.PurchasingIosFirebase"><HintPath>$(UnityPluginsDir)/Kefir.Unity.PurchasingIosFirebase.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Unity.TokenStorage.GoogleAndroid"><HintPath>$(UnityPluginsDir)/Kefir.Unity.TokenStorage.GoogleAndroid.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Unity.TokenStorage.Standalone"><HintPath>$(UnityPluginsDir)/Kefir.Unity.TokenStorage.Standalone.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="JsonTools"><HintPath>$(UnityPluginsDir)/JsonTools.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="K4os.Compression.LZ4"><HintPath>$(UnityPluginsDir)/K4os.Compression.LZ4.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="LdoeTools"><HintPath>$(UnityPluginsDir)/LdoeTools.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="MeshBakerCore"><HintPath>$(UnityPluginsDir)/MeshBakerCore.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="NativeGallery"><HintPath>$(UnityPluginsDir)/NativeGallery.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="NativeShare"><HintPath>$(UnityPluginsDir)/NativeShare.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OSA.Utilities"><HintPath>$(UnityPluginsDir)/OSA.Utilities.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Pixelate"><HintPath>$(UnityPluginsDir)/Pixelate.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SplineBoundary"><HintPath>$(UnityPluginsDir)/SplineBoundary.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SplineTools"><HintPath>$(UnityPluginsDir)/SplineTools.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="URP"><HintPath>$(UnityPluginsDir)/URP.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Utils.LdoeDevelop"><HintPath>$(UnityPluginsDir)/Utils.LdoeDevelop.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Firebase.App.Internal"><HintPath>$(UnityPluginsDir)/Firebase.App.Internal.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Firebase.Auth"><HintPath>$(UnityPluginsDir)/Firebase.Auth.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Firebase.Crashlytics"><HintPath>$(UnityPluginsDir)/Firebase.Crashlytics.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Firebase.Platform"><HintPath>$(UnityPluginsDir)/Firebase.Platform.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SA.Foundation.Network"><HintPath>$(UnityPluginsDir)/SA.Foundation.Network.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SA.iOS"><HintPath>$(UnityPluginsDir)/SA.iOS.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Notifications.Android"><HintPath>$(UnityPluginsDir)/Unity.Notifications.Android.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Purchasing.Security"><HintPath>$(UnityPluginsDir)/Unity.Purchasing.Security.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Purchasing.SecurityCore"><HintPath>$(UnityPluginsDir)/Unity.Purchasing.SecurityCore.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Purchasing.Stores"><HintPath>$(UnityPluginsDir)/Unity.Purchasing.Stores.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Purchasing.Utilities"><HintPath>$(UnityPluginsDir)/Unity.Purchasing.Utilities.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Services.Analytics"><HintPath>$(UnityPluginsDir)/Unity.Services.Analytics.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Services.Core"><HintPath>$(UnityPluginsDir)/Unity.Services.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Services.Core.Configuration"><HintPath>$(UnityPluginsDir)/Unity.Services.Core.Configuration.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Services.Core.Device"><HintPath>$(UnityPluginsDir)/Unity.Services.Core.Device.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Services.Core.Environments.Internal"><HintPath>$(UnityPluginsDir)/Unity.Services.Core.Environments.Internal.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Services.Core.Internal"><HintPath>$(UnityPluginsDir)/Unity.Services.Core.Internal.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Services.Core.Registration"><HintPath>$(UnityPluginsDir)/Unity.Services.Core.Registration.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Services.Core.Scheduler"><HintPath>$(UnityPluginsDir)/Unity.Services.Core.Scheduler.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Services.Core.Telemetry"><HintPath>$(UnityPluginsDir)/Unity.Services.Core.Telemetry.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Services.Core.Threading"><HintPath>$(UnityPluginsDir)/Unity.Services.Core.Threading.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AssetBundleModule"><HintPath>$(UnityManagedDir)/UnityEngine.AssetBundleModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ClothModule"><HintPath>$(UnityManagedDir)/UnityEngine.ClothModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.DirectorModule"><HintPath>$(UnityManagedDir)/UnityEngine.DirectorModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(UnityManagedDir)/UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputModule"><HintPath>$(UnityManagedDir)/UnityEngine.InputModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.JSONSerializeModule"><HintPath>$(UnityManagedDir)/UnityEngine.JSONSerializeModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.Physics2DModule"><HintPath>$(UnityManagedDir)/UnityEngine.Physics2DModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule"><HintPath>$(UnityManagedDir)/UnityEngine.ScreenCaptureModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.SpriteMaskModule"><HintPath>$(UnityManagedDir)/UnityEngine.SpriteMaskModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TerrainModule"><HintPath>$(UnityManagedDir)/UnityEngine.TerrainModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TerrainPhysicsModule"><HintPath>$(UnityManagedDir)/UnityEngine.TerrainPhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextCoreFontEngineModule"><HintPath>$(UnityManagedDir)/UnityEngine.TextCoreFontEngineModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TilemapModule"><HintPath>$(UnityManagedDir)/UnityEngine.TilemapModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAssetBundleModule"><HintPath>$(UnityManagedDir)/UnityEngine.UnityWebRequestAssetBundleModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAudioModule"><HintPath>$(UnityManagedDir)/UnityEngine.UnityWebRequestAudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestTextureModule"><HintPath>$(UnityManagedDir)/UnityEngine.UnityWebRequestTextureModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestWWWModule"><HintPath>$(UnityManagedDir)/UnityEngine.UnityWebRequestWWWModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.VideoModule"><HintPath>$(UnityManagedDir)/UnityEngine.VideoModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.RenderPipelines.Core.Runtime"><HintPath>$(UnityScriptAsmDir)/Unity.RenderPipelines.Core.Runtime.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>
