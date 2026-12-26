@@ -1,0 +1,8 @@
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.Models/obj/Release/netstandard2.1/Kefir.Ldoe.Common.Models.csproj.AssemblyReference.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.Models/obj/Release/netstandard2.1/Kefir.Ldoe.Common.Models.GeneratedMSBuildEditorConfig.editorconfig
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.Models/obj/Release/netstandard2.1/Kefir.Ldoe.Common.Models.csproj.CoreCompileInputs.cache
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.Models/bin/Release/netstandard2.1/Kefir.Ldoe.Common.Models.deps.json
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.Models/bin/Release/netstandard2.1/Kefir.Ldoe.Common.Models.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.Models/bin/Release/netstandard2.1/Kefir.Ldoe.Common.Models.pdb
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.Models/obj/Release/netstandard2.1/Kefir.Ldoe.Common.Models.dll
+/Users/nik/Desktop/AI-Projects/ldoe/src/Kefir.Ldoe.Common.Models/obj/Release/netstandard2.1/Kefir.Ldoe.Common.Models.pdb

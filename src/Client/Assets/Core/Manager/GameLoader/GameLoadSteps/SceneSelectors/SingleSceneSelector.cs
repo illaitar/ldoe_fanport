@@ -1,0 +1,77 @@
+namespace Assets.Core.Manager.GameLoader.GameLoadSteps.SceneSelectors
+{
+    public class SingleSceneSelector
+    {
+        private readonly global::Assets.Core.Manager.GameManager _manager;
+        private static int _countLoad;
+
+        public event global::System.Action<string> Selected;
+
+        public SingleSceneSelector(global::Assets.Core.Manager.GameManager gameManager)
+        {
+            _manager = gameManager;
+        }
+
+        public void Start()
+        {
+            if (_countLoad == 0)
+            {
+                _countLoad = 1;
+            }
+
+            string sceneName = "global_map";
+            global::Assets.Core.Models.Resources.IResource health = _manager.Player.Character.Stats["health"];
+            global::Assets.Core.Models.GlobalMapMovementModel.GlobalMapMovement globalMapMovement = _manager.Player.GlobalMapMovement;
+
+            if (health.GetAmount() <= 0.0)
+            {
+                if (globalMapMovement.InsideHomeLocation)
+                {
+                    LeaveLocation(globalMapMovement);
+                }
+
+                _manager.Player.ReviveCharacter();
+                _manager.Player.GlobalMapMovement.SetLocationToHome();
+                _manager.LocationsManager.FreeMapLocations(_manager.Player.GlobalMapMovement.LastGlobalMapLocationDescription);
+                sceneName = "battle";
+            }
+            else if (_manager.Player.TrophyRoad.GetIsStayHome(_manager.Player, _manager.EntityContext.Arguments))
+            {
+                sceneName = "battle";
+            }
+            else if (globalMapMovement.InsideHomeLocation)
+            {
+                sceneName = "battle";
+                if (!_manager.Player.FirstSession)
+                {
+                    LeaveLocation(globalMapMovement);
+                }
+            }
+            else if (globalMapMovement.IsInsideLocation)
+            {
+                LeaveLocation(globalMapMovement);
+            }
+
+            if (sceneName == "battle")
+            {
+                global::Assets.Core.Models.GlobalMapMovementModel.GlobalMapMovement currentMovement = _manager.Player.GlobalMapMovement;
+                global::Assets.Core.Models.Users.LocationModel location =
+                    _manager.LocationsManager.GetLocation(currentMovement.GlobalMapLocationDescription.Id, currentMovement.CurrentLevel);
+                sceneName = _manager.References.LocationsView[location.Description.Id].Scene;
+            }
+
+            Selected?.Invoke(sceneName);
+        }
+
+        private void LeaveLocation(global::Assets.Core.Models.GlobalMapMovementModel.GlobalMapMovement playerGlobalMapMovement)
+        {
+            _manager.LocationsManager.LeaveLocation(playerGlobalMapMovement.LastInsideLocation);
+            _manager.AnalyticsManager.ExitLocation(playerGlobalMapMovement.LastInsideLocation.LevelIds[playerGlobalMapMovement.CurrentLevel]);
+        }
+
+        private static void ResetStatics()
+        {
+            _countLoad = 0;
+        }
+    }
+}

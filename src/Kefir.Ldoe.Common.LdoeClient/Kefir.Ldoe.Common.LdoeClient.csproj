@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Ldoe.Common.LdoeClient</AssemblyName>
+    <RootNamespace>Kefir.Ldoe.Common.LdoeClient</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Kefir.Ldoe.Common.Models"><HintPath>$(UnityPluginsDir)/Kefir.Ldoe.Common.Models.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Core"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Utility"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Utility.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Udp"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Udp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Ecs"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Ecs.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Resource"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Resource.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

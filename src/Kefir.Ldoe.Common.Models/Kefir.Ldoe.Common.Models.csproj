@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Kefir.Ldoe.Common.Models</AssemblyName>
+    <RootNamespace>Kefir.Ldoe.Common.Models</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Kefir.Framework.Legacy.Ecs"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Ecs.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Core"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Utility"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Utility.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Resource"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Resource.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Json"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Etf"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Etf.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.MessagePack"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.MessagePack.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

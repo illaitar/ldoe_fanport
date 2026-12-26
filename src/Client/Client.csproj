@@ -1,0 +1,85 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Client</AssemblyName>
+    <RootNamespace>Client</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(UnityManagedDir)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(UnityScriptAsmDir)/UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(UnityManagedDir)/UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIElementsModule"><HintPath>$(UnityManagedDir)/UnityEngine.UIElementsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Core"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="L2"><HintPath>$(UnityPluginsDir)/L2.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(UnityScriptAsmDir)/Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="LocationGenerator"><HintPath>$(UnityPluginsDir)/LocationGenerator.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Ldoe.Common.Models"><HintPath>$(UnityPluginsDir)/Kefir.Ldoe.Common.Models.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.AI.Navigation"><HintPath>$(UnityScriptAsmDir)/Unity.AI.Navigation.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AIModule"><HintPath>$(UnityManagedDir)/UnityEngine.AIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Ldoe.Common.LdoeClient"><HintPath>$(UnityPluginsDir)/Kefir.Ldoe.Common.LdoeClient.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.InputSystem"><HintPath>$(UnityScriptAsmDir)/Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Blackboard"><HintPath>$(UnityPluginsDir)/Kefir.Blackboard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Blackboard.Serialization"><HintPath>$(UnityPluginsDir)/Kefir.Blackboard.Serialization.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Ecs"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Ecs.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Common.ReactCore"><HintPath>$(UnityPluginsDir)/Kefir.Common.ReactCore.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Http"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Http.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Udp"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Udp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Utility"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Utility.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Http"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Http.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Firebase.Analytics"><HintPath>$(UnityPluginsDir)/Firebase.Analytics.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="MaxSdk.Scripts"><HintPath>$(UnityPluginsDir)/MaxSdk.Scripts.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AndroidJNIModule"><HintPath>$(UnityManagedDir)/UnityEngine.AndroidJNIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Async"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Async.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Core"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Unity.TokenStorage.Core"><HintPath>$(UnityPluginsDir)/Kefir.Unity.TokenStorage.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AnimationModule"><HintPath>$(UnityManagedDir)/UnityEngine.AnimationModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Helpshift.Core"><HintPath>$(UnityPluginsDir)/Helpshift.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule"><HintPath>$(UnityManagedDir)/UnityEngine.ParticleSystemModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Google.Play.Games"><HintPath>$(UnityPluginsDir)/Google.Play.Games.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Text.Json"><HintPath>$(UnityPluginsDir)/System.Text.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(UnityManagedDir)/UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Resource"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Resource.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule"><HintPath>$(UnityManagedDir)/UnityEngine.UnityWebRequestModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Purchasing"><HintPath>$(UnityPluginsDir)/Unity.Purchasing.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="AnalyticsAndroid"><HintPath>$(UnityPluginsDir)/AnalyticsAndroid.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="AppsFlyer"><HintPath>$(UnityPluginsDir)/AppsFlyer.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Utils"><HintPath>$(UnityPluginsDir)/Utils.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AudioModule"><HintPath>$(UnityManagedDir)/UnityEngine.AudioModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir"><HintPath>$(UnityPluginsDir)/Kefir.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="websocket-sharp"><HintPath>$(UnityPluginsDir)/websocket-sharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Firebase.Messaging"><HintPath>$(UnityPluginsDir)/Firebase.Messaging.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Unity.GoogleGroupingApi"><HintPath>$(UnityPluginsDir)/Kefir.Unity.GoogleGroupingApi.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Unity.SB2420Texas"><HintPath>$(UnityPluginsDir)/Kefir.Unity.SB2420Texas.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.ResourceManager"><HintPath>$(UnityScriptAsmDir)/Unity.ResourceManager.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Extensions"><HintPath>$(UnityPluginsDir)/Extensions.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(UnityManagedDir)/UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Addressables"><HintPath>$(UnityScriptAsmDir)/Unity.Addressables.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ThirdParty"><HintPath>$(UnityPluginsDir)/ThirdParty.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(UnityManagedDir)/UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Splines"><HintPath>$(UnityScriptAsmDir)/Unity.Splines.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextCoreTextEngineModule"><HintPath>$(UnityManagedDir)/UnityEngine.TextCoreTextEngineModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Unity.UiToolkitLibrary"><HintPath>$(UnityPluginsDir)/Kefir.Unity.UiToolkitLibrary.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Common.ReactCoreExtensions"><HintPath>$(UnityPluginsDir)/Kefir.Common.ReactCoreExtensions.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UniTask"><HintPath>$(UnityPluginsDir)/UniTask.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Mathematics"><HintPath>$(UnityScriptAsmDir)/Unity.Mathematics.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.RenderPipelines.Universal.Runtime"><HintPath>$(UnityScriptAsmDir)/Unity.RenderPipelines.Universal.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SFBX.AppConsent.asmdef"><HintPath>$(UnityPluginsDir)/SFBX.AppConsent.asmdef.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Firebase.App"><HintPath>$(UnityPluginsDir)/Firebase.App.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(UnityManagedDir)/UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OSA.Core"><HintPath>$(UnityPluginsDir)/OSA.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.VehiclesModule"><HintPath>$(UnityManagedDir)/UnityEngine.VehiclesModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Collections"><HintPath>$(UnityScriptAsmDir)/Unity.Collections.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Notifications.Unified"><HintPath>$(UnityPluginsDir)/Unity.Notifications.Unified.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Cheats"><HintPath>$(UnityPluginsDir)/Kefir.Cheats.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.Burst"><HintPath>$(UnityScriptAsmDir)/Unity.Burst.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="MarkupAttributes.Runtime"><HintPath>$(UnityPluginsDir)/MarkupAttributes.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Core"><HintPath>$(UnityPluginsDir)/Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Legacy.Utility.Config"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Utility.Config.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Unity.UIToolkitQuery"><HintPath>$(UnityPluginsDir)/Kefir.Unity.UIToolkitQuery.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>/Users/nik/Desktop/AI-Projects/ldoe/unity_client/Library/PackageCache/com.unity.nuget.newtonsoft-json@4dfd81071c64/Runtime/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.Compiler"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Compiler.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SA.Foundation"><HintPath>$(UnityPluginsDir)/SA.Foundation.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Ldoe.TcpClient"><HintPath>$(UnityPluginsDir)/Kefir.Ldoe.TcpClient.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Framework.UnityHttp"><HintPath>$(UnityPluginsDir)/Kefir.Framework.UnityHttp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.GameCenterModule"><HintPath>$(UnityManagedDir)/UnityEngine.GameCenterModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
