@@ -32,7 +32,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
                 return true;
             }
 
-            return targetInventories.Add(targetCell.Stack).Success;
+            return targetInventories.Add(targetCell.Stack).Result;
         }
 
         // PORTED_RVA: 0x5028c4c
@@ -90,7 +90,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             int maxAdd = _catHouseWorkbench.GetMaxAmountToAdd(stack.Id, amount);
             IInventoryStack movedStack = stack.Clone();
             movedStack.SetAmount(maxAdd);
-            int remaining = Math.Clamp(amount - maxAdd, 0, stack.GetMaxAmount());
+            int remaining = Math.Clamp(amount - maxAdd, 0, stack.DefaultMaxAmount());
             stack.SetAmount(remaining);
             targetInventories.Add(movedStack);
             return movedStack;

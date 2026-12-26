@@ -56,7 +56,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.CircularSaw
                     continue;
                 }
 
-                _recipeInventoryCellPrefab = _manager.LoadManager.GetLoader(Any.Addressable.BundleType.Ui).Get<GameObject>("prefab_DragBoxInputInventoryCell");
+                _recipeInventoryCellPrefab = _manager.LoadManager.GetLoader(LoaderType.Other).Get<GameObject>("prefab_DragBoxInputInventoryCell");
                 GameObject instance = Object.Instantiate(_recipeInventoryCellPrefab, _container.InputInventoryCellsRoot);
                 WorkbenchInputInventoryCellController controller = new WorkbenchInputInventoryCellController(
                     _manager,

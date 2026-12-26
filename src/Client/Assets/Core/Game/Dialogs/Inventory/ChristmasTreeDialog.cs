@@ -59,7 +59,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
                 InitCell(inventoryPart, i, inventories);
             }
 
-            IDictionary<string, object> paramsNode = Manager.References.ContentViews["christmas_tree_dialog"].Params;
+            IDictionary<string, object> paramsNode = Manager.References.ContentViews["christmas_tree_dialog"].ParamsNode;
             string resourceId = paramsNode.GetString("resource_id", string.Empty);
             _ratingResource = Manager.Player.Resources[resourceId];
             string amountId = paramsNode.GetString("amount_id", string.Empty);

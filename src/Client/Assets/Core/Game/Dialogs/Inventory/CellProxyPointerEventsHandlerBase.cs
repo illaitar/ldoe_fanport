@@ -30,7 +30,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             _cellController = cellController;
             _container = container;
             _inventoryViewModel = inventoryViewModel;
-            _contentView = manager.References.ContentViews["pc_platform_inventories_view_param"].Params;
+            _contentView = manager.References.ContentViews["pc_platform_inventories_view_param"].ParamsNode;
         }
 
         public abstract void OnPointerClick(PointerEventData eventData);

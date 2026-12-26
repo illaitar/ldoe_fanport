@@ -19,7 +19,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.CatHouse
         {
             NotificationText.SetText(notificationLabel);
             NotificationGo.SetSafeActive(true);
-            NotificationAnimation.Play(false, false);
+            NotificationAnimation.Play(false, null);
             NotificationAnimation.AddOnFinish(HideOnFinish);
         }
 

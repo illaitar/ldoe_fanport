@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using Assets.Core.Extensions;
 using Assets.Core.Game.Battle.Gui.InventoryUI;
 using Assets.Core.Game.Dialogs.Inventory.Containers;
 using Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers;
@@ -69,7 +70,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.CircularSaw
             _container.Root.SetActive(true);
             _workbench = GetParam<DragBoxWorkbench>("workbench");
 
-            IWorkbenchView workbenchView = Manager.References.Workbenches[_workbench.Id];
+            IWorkbenchView workbenchView = Manager.References.WorkbenchesView[_workbench.Id];
             InventoryStackView stackView = Manager.References.InventoryStackViews[workbenchView.IconDefaultSprite];
             _container.HeaderLocalize.Term = stackView.Name;
 
@@ -91,7 +92,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.CircularSaw
                 _container.SkipButton,
                 _container.AdsButtonContainer);
 
-            _dialogViewDescription = new CircularSawDialogViewDescription(DialogDescription.CustomDescription);
+            _dialogViewDescription = new CircularSawDialogViewDescription(DialogDescription.Params);
             _dragBoxRewardViewResolver = new DragBoxRewardViewResolver(
                 Manager,
                 new DragBoxRewardViewSettings(

@@ -1,6 +1,7 @@
 // PORTED_CLASS: Assets.Core.Game.Dialogs.Inventory.ChestRecoloring.ChestColorButton
 #pragma warning disable 0067, 0108, 0114, 0169, 0414, 0649, 0809, 1591
 
+using Assets.Core.Extensions;
 using Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers;
 using Assets.Core.Models.Content;
 using Extensions;

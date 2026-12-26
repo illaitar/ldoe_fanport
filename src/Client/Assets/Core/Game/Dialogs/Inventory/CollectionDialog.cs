@@ -86,7 +86,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
                 {
                     if (communication.Description is ConsumerCommunicationBuildingDescription consumerDesc)
                     {
-                        double rawValue = consumerDesc.ConsumptionAmount.Generate(Manager.Player, Manager.EntityContext.Arguments);
+                        double rawValue = consumerDesc.ConsumeAmount.Generate(Manager.Player, Manager.EntityContext.Arguments);
                         int amount = double.IsInfinity(rawValue) ? int.MinValue : (int)rawValue;
                         string supplyId = consumerDesc.SupplyId;
                         if (supplyId == "new_base_supply_electricity")

@@ -14,7 +14,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         // PORTED_RVA: 0x5057404
         public static ICellProxyPointerEventsHandlerVariant GetPointerEventsHandler(GameManager manager, IInventoryCell inventoryCell, InventoryCellController cellController, InventoryCellContainer container, InventoryViewModel inventoryViewModel)
         {
-            if (Platform.CurrentPlatform == PlatformType.Pc)
+            if (Platform.CurrentLdoePlatform == LdoePlatform.Pc)
             {
                 return new CellProxyPointerEventsHandlerPc(manager, inventoryCell, cellController, container, inventoryViewModel);
             }

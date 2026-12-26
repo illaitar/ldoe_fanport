@@ -231,7 +231,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.CircularSaw
                 return;
             }
 
-            ILocationActionResolver resolver = _manager.References.LocationActionResolvers[_dialogViewDescription.TakeDragBoxResolverId];
+            ILocationActionResolver resolver = _manager.References.LocationActionResolversDescriptions[_dialogViewDescription.TakeDragBoxResolverId];
             if (resolver.Check(_manager.LocationsManager.Current.BattleContext, _manager.Player.Character, _furnitureStructureController, new Reasoner()))
             {
                 resolver.Resolve(_manager.LocationsManager.Current.BattleContext, _manager.Player.Character, _furnitureStructureController);

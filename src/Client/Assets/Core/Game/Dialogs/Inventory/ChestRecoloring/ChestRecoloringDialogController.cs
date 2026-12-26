@@ -37,7 +37,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.ChestRecoloring
         {
             _controller = controller;
             _colorSelection = new Selection<ChestColorButton>();
-            _chestColors = new ChestPaintViews(_manager.References.ContentViews["chest_colors"].Params);
+            _chestColors = new ChestPaintViews(_manager.References.ContentViews["chest_colors"].ParamsNode);
             _currentColor = controller.Chest.ColorId;
             _currentButton = null;
 

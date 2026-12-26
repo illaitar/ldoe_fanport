@@ -4,6 +4,7 @@
 using System;
 using Assets.Core.Extensions;
 using Assets.Core.Models.InventoryModels.InventoryStack.View;
+using Extensions;
 using Framework.Legacy.Core.Awaiter;
 using I2.Loc;
 using TMPro;

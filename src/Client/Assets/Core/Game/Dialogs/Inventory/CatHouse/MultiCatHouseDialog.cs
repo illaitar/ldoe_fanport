@@ -173,7 +173,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.CatHouse
             _catCurtainPanelController.Activate();
 
             CatsSortRuleDescription sortRule = _description.CatCurtainPanelSortRule;
-            _catCurtainPanelController.SortCatsList(sortRule.SortId, sortRule.Ascending, sortRule.SortRuleLabelTerm);
+            _catCurtainPanelController.SortCatsList(sortRule.SortId, sortRule.IsAscending, sortRule.LabelTerm);
             _catCurtainPanelController.Hide();
         }
 

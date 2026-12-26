@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Threading;
 using Assets.Core.Any;
+using Assets.Core.Extensions;
 using Assets.Core.Game.Battle;
 using Assets.Core.Game.Battle.Gui.InventoryUI;
 using Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers;
