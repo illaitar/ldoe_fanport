@@ -11,8 +11,19 @@
 .cache/
 decompile/
 packs/
+!src/**/Packs/
 superseded/
 export/
+tools/assetripper/
+tools/unity_install/
+unity_ripped*/
+unity_client/*
+!unity_client/Assets/
+unity_client/Assets/*
+!unity_client/Assets/Editor/
+!unity_client/Assets/LdoeGame/
+!unity_client/Packages/
+!unity_client/ProjectSettings/
 
 # Python compiler venv & caches
 tools/apk_compiler/.venv/
