@@ -1,0 +1,292 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Assets.Core.Any.Addressable;
+using Assets.Core.Extensions;
+using Assets.Core.Manager;
+using Framework.Legacy.Core.Awaiter;
+using Models.Extensions;
+using Models.Unit;
+using UnityEngine;
+using UnityEngine.U2D;
+
+namespace Client.UI
+{
+    public class SpriteAtlasAssetManager
+    {
+        private readonly BundleLoader _bundleLoader;
+        private readonly Dictionary<string, List<SpriteAtlas>> _loadedSpriteSheets = new Dictionary<string, List<SpriteAtlas>>();
+        private readonly Dictionary<string, Sprite> _loadedSprites = new Dictionary<string, Sprite>();
+        private readonly Dictionary<string, List<string>> _loadedSpritesKey = new Dictionary<string, List<string>>();
+        private readonly Dictionary<string, Sprite> _runtimeStandaloneSprites = new Dictionary<string, Sprite>();
+        private readonly HashSet<string> _lazyAtlasses = new HashSet<string>();
+
+        public SpriteAtlasAssetManager(BundleLoader bundleLoader)
+        {
+            _bundleLoader = bundleLoader;
+        }
+
+        private IEnumerable<string> GetLazyatlassesList()
+        {
+            yield return "Pets";
+            yield return "WeaponMods";
+        }
+
+        private IEnumerable<string> GetStartAtlassesList()
+        {
+            yield return "UI";
+            yield return "Store";
+            if (!SystemRequirementHelper.LowMemory())
+            {
+                foreach (string atlas in GetLazyatlassesList())
+                {
+                    yield return atlas;
+                }
+            }
+        }
+
+        public IAwaiter<Unit[]> LoadStartAtlasses()
+        {
+            List<IAwaiter<Unit>> list = new List<IAwaiter<Unit>>();
+            foreach (string atlas in GetStartAtlassesList())
+            {
+                list.Add(LoadAtlasSprites(atlas));
+            }
+            if (SystemRequirementHelper.LowMemory())
+            {
+                _lazyAtlasses.Clear();
+                _lazyAtlasses.AddRange(GetLazyatlassesList());
+            }
+            return list.WhenAll();
+        }
+
+        private async IAwaiter<Unit> LoadAtlasSprites(string addressableLabel, bool immediate = false)
+        {
+            IList<SpriteAtlas> atlases = immediate
+                ? _bundleLoader.GetAtlas<SpriteAtlas>(addressableLabel)
+                : await _bundleLoader.GetAtlasAsync<SpriteAtlas>(addressableLabel);
+            foreach (SpriteAtlas atlas in atlases)
+            {
+                AddAtlas(addressableLabel, atlas);
+            }
+            return Unit.unit;
+        }
+
+        private void AddAtlas(string addressableLabel, SpriteAtlas atlas)
+        {
+            if (!_loadedSpriteSheets.TryGetValue(addressableLabel, out List<SpriteAtlas> list))
+            {
+                list = new List<SpriteAtlas>();
+                _loadedSpriteSheets[addressableLabel] = list;
+            }
+            list.Add(atlas);
+
+            Sprite[] sprites = new Sprite[atlas.spriteCount];
+            atlas.GetSprites(sprites);
+            for (int i = 0; i < sprites.Length; i++)
+            {
+                Sprite sprite = sprites[i];
+                if (sprite == null)
+                {
+                    continue;
+                }
+                string name = sprite.name;
+                if (string.IsNullOrEmpty(name))
+                {
+                    continue;
+                }
+                string key = addressableLabel + "/" + name.Replace("(Clone)", "");
+                if (_loadedSprites.TryAdd(key, sprite))
+                {
+                    AddSpriteKey(addressableLabel, key);
+                }
+            }
+        }
+
+        private void AddSpriteKey(string addressableLabel, string spriteName)
+        {
+            if (!_loadedSpritesKey.TryGetValue(addressableLabel, out List<string> list))
+            {
+                list = new List<string>();
+                _loadedSpritesKey[addressableLabel] = list;
+            }
+            list.Add(spriteName);
+        }
+
+        public void UnloadSpriteSheets(string tag)
+        {
+            if (_loadedSpriteSheets.Remove(tag, out _))
+            {
+                if (_loadedSpritesKey.TryGetValue(tag, out List<string> list))
+                {
+                    foreach (string key in list)
+                    {
+                        _loadedSprites.Remove(key);
+                    }
+                    list.Clear();
+                }
+                _bundleLoader.ReleaseCollection(tag, true);
+            }
+        }
+
+        public void UnLoadBigImage(string imageId)
+        {
+            if (_loadedSprites.Remove(imageId, out _))
+            {
+                ReleaseStandaloneSprite(imageId);
+                _bundleLoader.ReleaseAsset(imageId, true);
+            }
+        }
+
+        public bool IsAtlasesLoadedByTag(string tag)
+        {
+            return _loadedSpriteSheets.ContainsKey(tag);
+        }
+
+        public Sprite GetSpriteByTag(string tag, string spriteName)
+        {
+            return _loadedSpriteSheets[tag]
+                .Select(spriteAtlas => spriteAtlas.GetSprite(spriteName))
+                .FirstOrDefault(sprite => sprite != null);
+        }
+
+        public void RegisterSprite(string spriteName, Sprite sprite)
+        {
+            _loadedSprites.Add(spriteName, sprite);
+        }
+
+        public Sprite GetSprite(string spriteName)
+        {
+            if (string.IsNullOrEmpty(spriteName))
+            {
+                return null;
+            }
+            if (_loadedSprites.TryGetValue(spriteName, out Sprite sprite) && sprite != null)
+            {
+                return sprite;
+            }
+            (bool ok, Sprite loaded) = GetSpriteFromBundleLoader(spriteName);
+            return ok ? loaded : null;
+        }
+
+        public async IAwaiter<Sprite> GetSpriteAsync(string spriteName)
+        {
+            if (string.IsNullOrEmpty(spriteName))
+            {
+                return null;
+            }
+            if (_loadedSprites.TryGetValue(spriteName, out Sprite sprite) && sprite != null)
+            {
+                return sprite;
+            }
+            if (_lazyAtlasses.Count != 0 && _lazyAtlasses.ContainsAny(spriteName.Contains, out string atlasLabel))
+            {
+                await LoadAtlasSprites(atlasLabel);
+                _lazyAtlasses.Remove(atlasLabel);
+                if (_loadedSprites.TryGetValue(spriteName, out sprite) && sprite != null)
+                {
+                    return sprite;
+                }
+            }
+            Sprite standalone = await LoadStandaloneSpriteAsync(spriteName);
+            return RegisterStandaloneSprite(spriteName, standalone);
+        }
+
+        public async Task<bool> CheckSpriteExist(string spriteName)
+        {
+            return await _bundleLoader.CheckExists(spriteName);
+        }
+
+        private (bool, Sprite) GetSpriteFromBundleLoader(string spriteName)
+        {
+            if (_lazyAtlasses.Count != 0 && _lazyAtlasses.ContainsAny(spriteName.Contains, out string atlasLabel))
+            {
+                LoadAtlasSprites(atlasLabel, true);
+                _lazyAtlasses.Remove(atlasLabel);
+                return (true, _loadedSprites[spriteName]);
+            }
+            Sprite sprite = RegisterStandaloneSprite(spriteName, LoadStandaloneSprite(spriteName));
+            if (sprite != null)
+            {
+                return (true, sprite);
+            }
+            return (false, null);
+        }
+
+        private Sprite LoadStandaloneSprite(string spriteName)
+        {
+            Texture2D texture = _bundleLoader.Get<Texture2D>(spriteName);
+            if (texture == null)
+            {
+                return null;
+            }
+            return CreateRuntimeSprite(texture);
+        }
+
+        private async IAwaiter<Sprite> LoadStandaloneSpriteAsync(string spriteName)
+        {
+            Texture2D texture = await _bundleLoader.GetAsync<Texture2D>(spriteName);
+            return texture != null ? CreateRuntimeSprite(texture) : null;
+        }
+
+        private static Sprite CreateRuntimeSprite(Texture2D texture)
+        {
+            Sprite sprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f, 0u, SpriteMeshType.Tight, Vector4.zero, false);
+            sprite.name = texture.name;
+            return sprite;
+        }
+
+        private Sprite RegisterStandaloneSprite(string spriteName, Sprite newSprite)
+        {
+            if (newSprite == null)
+            {
+                return null;
+            }
+            if (_loadedSprites.TryAdd(spriteName, newSprite))
+            {
+                _runtimeStandaloneSprites[spriteName] = newSprite;
+                return newSprite;
+            }
+            if (_loadedSprites.TryGetValue(spriteName, out Sprite existing) && existing == null)
+            {
+                _loadedSprites[spriteName] = newSprite;
+                _runtimeStandaloneSprites[spriteName] = newSprite;
+                return newSprite;
+            }
+            Object.Destroy(newSprite);
+            _bundleLoader.ReleaseAsset(spriteName);
+            return existing;
+        }
+
+        private void ReleaseStandaloneSprite(string spriteName)
+        {
+            if (_runtimeStandaloneSprites.Remove(spriteName, out Sprite sprite) && sprite != null)
+            {
+                Object.Destroy(sprite);
+            }
+        }
+
+        public void Dispose()
+        {
+            foreach (Sprite sprite in _runtimeStandaloneSprites.Values)
+            {
+                if (sprite != null)
+                {
+                    Object.Destroy(sprite);
+                }
+            }
+            foreach (string key in _runtimeStandaloneSprites.Keys)
+            {
+                _bundleLoader.ReleaseAsset(key, true);
+            }
+            foreach (string tag in _loadedSpriteSheets.Keys)
+            {
+                _bundleLoader.ReleaseCollection(tag, true);
+            }
+            _runtimeStandaloneSprites.Clear();
+            _loadedSpriteSheets.Clear();
+            _loadedSprites.Clear();
+            _loadedSpritesKey.Clear();
+        }
+    }
+}
