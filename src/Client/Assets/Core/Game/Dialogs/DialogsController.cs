@@ -120,8 +120,16 @@ namespace Assets.Core.Game.Dialogs
                 if (!either.IsLeft)
                 {
                     DialogController controller = either.AsRight;
-                    controller.Init(_gameManager, this, _gameManager.References.GetDialogDescription(dialogId));
-                    _cachedDialogs[controller.DialogId] = controller;
+                    try
+                    {
+                        controller.Init(_gameManager, this, _gameManager.References.GetDialogDescription(dialogId));
+                        _cachedDialogs[controller.DialogId] = controller;
+                    }
+                    catch (NotImplementedException ex)
+                    {
+                        // DISABLED_SCOPE: skip excluded Shop/Seasons/Sync preload dialog cleanly
+                        UnityEngine.Debug.LogWarning("[DialogsController] Skipped disabled-scope preload dialog '" + dialogId + "': " + ex.Message);
+                    }
                 }
             }
 

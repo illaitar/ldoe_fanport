@@ -265,7 +265,14 @@ namespace Assets.Core.Manager
                 : new FluentAuthAnalytics(AnalyticsManager, Context.AppClientInfo);
             AuthSessionTracker = new AuthSessionTracker(GameSessionManager, Context.AuthAnalytics);
 
-            FillAndroidBundleVersionCode();
+            if (Application.platform == RuntimePlatform.Android)
+            {
+                FillAndroidBundleVersionCode();
+            }
+            else
+            {
+                FillIosBundleVersionCode();
+            }
             DontDestroyOnLoad(gameObject);
             Instance = this;
             _inited = true;
@@ -298,58 +305,22 @@ namespace Assets.Core.Manager
             _gameLoader.AddLoadStep(new GameLoadStartAnalyticsStep(this, Context));
             _gameLoader.AddLoadStep(new LockCryptoManagerStep(this, Context));
             _gameLoader.AddLoadStep(new FreezeSingleRequests(this, Context));
-            _gameLoader.AddLoadStep(new FirebaseCheckDependenciesStep(this, Context));
             _gameLoader.AddLoadStep(new AssetsLoadStep(this, Context));
             _gameLoader.AddLoadStep(new StartInitialStep(this, Context));
-            if (Application.isEditor)
-            {
-                _gameLoader.AddLoadStep(new ExternalOfflineServerStep(this, Context));
-            }
-
             _gameLoader.AddLoadStep(new CheckInternetConnectionStep(this, Context));
             _gameLoader.AddLoadStep(new ConnectionInitializerStep(this, Context));
-            _gameLoader.AddLoadStep(new CreateNetworkStep(this, Context, NetworkContext));
-            _gameLoader.AddLoadStep(new HostConnectionStep(this, Context, NetworkContext));
             _gameLoader.AddLoadStep(new LoadReferencesStep(this, Context));
             _gameLoader.AddLoadStep(new ApplyLocalizationPatchStep(this, Context));
-            _gameLoader.AddLoadStep(new InitConnectionLostDialogStep(this, Context));
-            _gameLoader.AddLoadStep(new AuthMockAutostartStep(this, Context));
             _gameLoader.AddLoadStep(new CryptoInitializationStep(this, Context));
-            _gameLoader.AddLoadStep(new ResetProgressStep(this, Context, Context.KeyStore));
-            _gameLoader.AddLoadStep(new AuthInitializationStep(this, Context));
-            _gameLoader.AddLoadStep(new HelpshiftInitializationStep(this, Context));
             _gameLoader.AddLoadStep(new LoadPlayerStep(this, Context));
-            _gameLoader.AddLoadStep(new WaitSyncPlayerInitializationStep(this, Context));
-            _gameLoader.AddLoadStep(new InterruptOutdatedClientGameLoadStep(this, Context));
-            _gameLoader.AddLoadStep(new CheckSyncReferenceVersionStep(this, Context, ModalDialogsManager));
-            _gameLoader.AddLoadStep(new InitNotificationsStep(this, Context));
             _gameLoader.AddLoadStep(new EngineInitializationStep(this, Context));
-            _gameLoader.AddLoadStep(new KefirIdSignInRewardStep(this, Context));
-            _gameLoader.AddLoadStep(new PaymentsInitializationStep(this, Context));
-            _gameLoader.AddLoadStep(new PromoTransactionsObserverStep(this, Context));
-            _gameLoader.AddLoadStep(new SetAnalyticsUserIdStep(this, Context));
-            _gameLoader.AddLoadStep(new IDFAStep(this, Context));
-            _gameLoader.AddLoadStep(new AppsFlyerInitializationStep(this, Context));
-            _gameLoader.AddLoadStep(new SB2420TexasStep(this, Context));
-            _gameLoader.AddLoadStep(new GpgsSilentSignInStep(this, Context));
-            _gameLoader.AddLoadStep(new HuaweiSilentMigrationStep(this, Context));
-            _gameLoader.AddLoadStep(new GoogleGroupingApiStep(this, Context, false));
-            _gameLoader.AddLoadStep(new AwardCoinsInitializationStep(this, Context));
-            _gameLoader.AddLoadStep(new UseTransactionsInitializationStep(this, Context));
             _gameLoader.AddLoadStep(new SetStartTargetFrameRate(this, Context));
-            _gameLoader.AddLoadStep(new InterruptBannedGameLoadStep(this, Context, BanController));
-            _gameLoader.AddLoadStep(new PatchNoteResolveStep(this, Context));
             _gameLoader.AddLoadStep(new StartSceneInitializationStep(this, Context));
-            _gameLoader.AddLoadStep(new StartMaintenanceDetectStep(this, Context));
-            _gameLoader.AddLoadStep(new DeepLinkingInitializationStep(this, Context, AppsFlyerTrackerCallbacks));
-            _gameLoader.AddLoadStep(new SyncControllersLoadStep(this, Context));
             _gameLoader.AddLoadStep(new UnfreezeSingleRequests(this, Context));
-            _gameLoader.AddLoadStep(new InitSaveValidatorStep(this, Context));
             _gameLoader.AddLoadStep(new GameMechanicsInitializationStep(this, Context));
-            _gameLoader.AddLoadStep(new SyncSynchronizationStep(this, Context));
             _gameLoader.AddLoadStep(new UnlockCryptoManagerStep(this, Context));
-            _gameLoader.AddLoadStep(new RequestTournamentRewardsStep(this, Context));
             _gameLoader.AddLoadStep(new GameLoadEndAnalyticsStep(this, Context));
+            // DISABLED_SCOPE: skipped remote Firebase/BTL/Auth/Sync/Shop/Payments/SDK/Maintenance/Tournament load steps in offline mode
             _gameLoader.Load("start_game");
 
             yield return new WaitUntil(() => !_gameLoader.Loading);
@@ -616,11 +587,7 @@ namespace Assets.Core.Manager
 
         private void SetupLoggers()
         {
-            Debug.unityLogger.logEnabled = false;
-            foreach (LogType logType in Enum.GetValues(typeof(LogType)))
-            {
-                Application.SetStackTraceLogType(logType, StackTraceLogType.None);
-            }
+            Debug.unityLogger.logEnabled = true;
         }
 
         private void InitTestEnvironment()

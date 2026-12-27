@@ -36,32 +36,15 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                 });
             configs.Init();
 
-            _syncReferencesLoader = BuildSyncReferencesLoader(factories, _manager.RequestManager);
-            global::Framework.Legacy.Core.Either.IEither<string, global::System.ValueTuple<global::Framework.Legacy.Core.References.IReferences, int>> syncResult =
-                await _syncReferencesLoader.Load(
-                    _context.ConnectionInfo.SyncReferenceUrls,
-                    _context.ConnectionInfo.SyncReferencesChecksum,
-                    _context.ConnectionInfo.LoadReferencesTimeOut);
-
-            if (syncResult.IsLeft)
-            {
-                string message = "[" + StepId + "] Sync references loading failed: " + syncResult.AsLeft;
-                global::Assets.Core.Manager.CrashlyticsManager.LogException(
-                    new global::Assets.Core.Exceptions.FirstCustomException(message, new global::System.Diagnostics.StackTrace().ToString()));
-                _manager.ModalDialogsManager.ShowConnectionLostDialog(string.Empty);
-                return;
-            }
-
-            global::Framework.Legacy.Core.References.IReferences syncReferences = syncResult.AsRight.Item1;
+            // DISABLED_SCOPE: offline mode loads authentic SyncReferences + Single References directly from bundled StreamingAssets/refs
+            global::Framework.Legacy.Core.References.IReferences syncReferences = LoadBundledSyncReferences(factories);
             global::Framework.Legacy.Core.Either.IEither<string, global::System.ValueTuple<global::Client.Models.References.References, int>> clientResult =
-                await LoadClientReferences(syncReferences);
+                await LoadBundledClientReferences(syncReferences);
 
             if (clientResult.IsLeft)
             {
                 string error = clientResult.AsLeft;
-                string message = "[" + StepId + "] Single references loading failed: " + error;
-                global::Assets.Core.Manager.CrashlyticsManager.LogException(
-                    new global::Assets.Core.Exceptions.FirstCustomException(message, new global::System.Diagnostics.StackTrace().ToString()));
+                global::UnityEngine.Debug.LogError("[" + StepId + "] Single references loading failed: " + error);
                 _manager.ModalDialogsManager.ShowNotifyAndQuitDialogWithError(
                     global::SA_Extensions_String.GetFirst(error, 30).Replace("_", " "));
                 return;
@@ -83,6 +66,63 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                 _manager.NetworkContext,
                 _manager);
             CallCompleted();
+        }
+
+        private static global::Framework.Legacy.Core.References.IReferences LoadBundledSyncReferences(
+            global::Framework.Legacy.Core.Factories.IRegisterFactories factories)
+        {
+            string syncPath = global::System.IO.Path.Combine(
+                global::UnityEngine.Application.streamingAssetsPath,
+                "refs",
+                "f879ece59a14fb148ba68fd84ff6b6d8.bytes");
+            if (!global::System.IO.File.Exists(syncPath))
+            {
+                global::UnityEngine.Debug.LogError("[LoadReferencesStep] Missing bundled SyncReferences: " + syncPath);
+                return null;
+            }
+
+            byte[] decompressed;
+            using (global::System.IO.FileStream fs = global::System.IO.File.OpenRead(syncPath))
+            using (global::System.IO.Compression.GZipStream gz = new global::System.IO.Compression.GZipStream(fs, global::System.IO.Compression.CompressionMode.Decompress))
+            using (global::System.IO.MemoryStream ms = new global::System.IO.MemoryStream())
+            {
+                gz.CopyTo(ms);
+                decompressed = ms.ToArray();
+            }
+
+            global::Framework.Legacy.Core.Value.IValue decoded = new global::Framework.Legacy.Core.Decoder.MessagePackDecoder().Decode(decompressed);
+            return new global::Models.References.ClientGameReferences(factories, decoded["references"], "1.55.2");
+        }
+
+        private async global::Framework.Legacy.Core.Awaiter.IAwaiter<global::Framework.Legacy.Core.Either.IEither<string, global::System.ValueTuple<global::Client.Models.References.References, int>>> LoadBundledClientReferences(
+            global::Framework.Legacy.Core.References.IReferences syncReferences)
+        {
+            string refsDir = global::System.IO.Path.Combine(global::UnityEngine.Application.streamingAssetsPath, "refs");
+            string decPath = global::System.IO.Path.Combine(refsDir, "ba639bf1d655ab47edd76b26087c113e.refs.dec");
+            string idxPath = global::System.IO.Path.Combine(refsDir, "ba639bf1d655ab47edd76b26087c113e.refs.idx");
+
+            if (!global::Client.Models.References.ReferencesLoaders.Loaders.ChunkedReferencesDiskStoreLoader.TryBuildRepositoriesFromDiskStore(
+                null,
+                decPath,
+                idxPath,
+                out global::System.Collections.Generic.IDictionary<string, object> repositories,
+                out bool _,
+                out string error,
+                "bundled streaming references"))
+            {
+                return new global::Framework.Legacy.Core.Either.Left<string, global::System.ValueTuple<global::Client.Models.References.References, int>>(error ?? "disk_store_load_failed");
+            }
+
+            global::Client.Models.References.ReferencesAssetsContainer container =
+                await global::Client.Models.References.ReferencesLoaders.Loaders.ReferencesHelper.LoadAssetsReferencesContainer();
+            global::Client.Models.References.References references =
+                await global::Client.Models.References.ReferencesLoaders.Loaders.ReferencesHelper.FillReferences(
+                    new global::Client.Models.References.References(syncReferences),
+                    _context,
+                    repositories,
+                    container);
+            return new global::Framework.Legacy.Core.Either.Right<string, global::System.ValueTuple<global::Client.Models.References.References, int>>(
+                new global::System.ValueTuple<global::Client.Models.References.References, int>(references, 0));
         }
 
         private async global::Framework.Legacy.Core.Awaiter.IAwaiter<global::Framework.Legacy.Core.Either.IEither<string, global::System.ValueTuple<global::Client.Models.References.References, int>>> LoadClientReferences(

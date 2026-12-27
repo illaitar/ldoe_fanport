@@ -35,45 +35,32 @@ namespace Assets.Core.Game.GlobalMap
             {
                 Container.SettingsController.Init(_manager, null);
             }
-            Container.RfmButton.Init(_manager, null);
-            Container.SocialButtonController.Init(_manager, null);
-            Container.TournamentButtonController.Init(_manager, null);
+            // DISABLED_SCOPE: Shop, Seasons, Calendar, RFM, Subscriptions, Coop, Social, Challenges buttons hidden in offline mode
+            Container.RfmButton?.gameObject.SetSafeActive(false);
+            Container.SocialButtonController?.gameObject.SetSafeActive(false);
+            Container.TournamentButtonController?.gameObject.SetSafeActive(false);
             Container.EnergyController.Init(_manager);
             Container.FuelBarController.Init(_manager);
             Container.CurrencyController.Init(_manager, "auto_tokens", string.Empty, _manager.References.ContentViews["auto_tokens_shop_pack"].Name);
-            Container.StoreButtonController.Init(_manager, null);
-            Container.SeasonButtonController.Init(_manager, null);
-            Container.CalendarButtonController.Init(_manager, null);
-            Container.GuildButtonController.Init(_manager, null);
+            Container.StoreButtonController?.gameObject.SetSafeActive(false);
+            Container.SeasonButtonController?.gameObject.SetSafeActive(false);
+            Container.CalendarButtonController?.gameObject.SetSafeActive(false);
+            Container.GuildButtonController?.gameObject.SetSafeActive(false);
             Container.DestinationInfoController.Init(_manager, globalMapController.GlobalMapUiController.Container.MapCameraDrag);
             Container.DangerLevelButtonController.Init(_manager);
-            Container.SwitchCharacterButtonController.Init(manager, null);
-            Container.ChallengesButtonController.Init(manager);
-            Container.EventButtonController.Init(_manager, null);
-            ABTestUtility.CheckABTest(_manager, "inbox_button_ab_test", () =>
-            {
-                Container.InboxButton.gameObject.SetSafeActive(true);
-                Container.InboxButton.Init(_manager, null);
-            }, () =>
-            {
-                Container.InboxButton.gameObject.SetSafeActive(false);
-            });
-            ABTestUtility.CheckABTest(_manager, "grow_fund_button_ab_test", () =>
-            {
-                Container.GrowFundButtonController.Init(_manager, null);
-                Container.DangerLevelButtonController.transform.SetParent(Container.DungerLevelContainer, false);
-                Container.DangerLevelButtonController.transform.SetAsFirstSibling();
-            });
-            Container.TrophyRoadButton.Init(_manager, null);
-            Container.EndGameShopButton.Init(_manager, null);
+            Container.SwitchCharacterButtonController?.gameObject.SetSafeActive(false);
+            Container.ChallengesButtonController?.gameObject.SetSafeActive(false);
+            Container.EventButtonController?.gameObject.SetSafeActive(false);
+            Container.InboxButton?.gameObject.SetSafeActive(false);
+            Container.GrowFundButtonController?.gameObject.SetSafeActive(false);
+            Container.TrophyRoadButton?.Init(_manager, null);
+            Container.EndGameShopButton?.gameObject.SetSafeActive(false);
             Container.DailyLoginButton.Init(_manager, null);
             Container.BestiaryButton.Init(_manager, null);
-            Container.SubscriptionsButton.Init(_manager, null);
+            Container.SubscriptionsButton?.gameObject.SetSafeActive(false);
             Container.QuestsListViewController.Init(_manager, QuestsListContext.GlobalMap);
-            _joinPartyButtonController = new CoopJoinPartyButtonController(_manager, Container.CoopPartyJoinButtonContainer);
-            _joinPartyButtonController.Activate();
-            _calendarPriorityEventsButtonsController = new CalendarEventsButtonsController(_manager, Container.CalendarEventsContainer, string.Empty);
-            _calendarPriorityEventsButtonsController.Activate();
+            Container.CoopPartyJoinButtonContainer?.gameObject.SetSafeActive(false);
+            Container.CalendarEventsContainer?.gameObject.SetSafeActive(false);
             AttachGlobalMapTransportChanged();
             InitDividers();
         }
@@ -151,42 +138,24 @@ namespace Assets.Core.Game.GlobalMap
         // PORTED_RVA: 0x482c8bc
         public override void Dispose()
         {
-            Container.InboxButton.DetachLongLivedSubscriptions();
-            Container.TrophyRoadButton.DetachLongLivedSubscriptions();
-            Container.InboxButton.Dispose();
-            Container.TrophyRoadButton.Dispose();
+            Container.TrophyRoadButton?.DetachLongLivedSubscriptions();
+            Container.TrophyRoadButton?.Dispose();
             Container.InventoryButtonContoller.Dispose();
             Container.CraftButtonContoller.Dispose();
             if (Container.SettingsController != null)
             {
                 Container.SettingsController.Dispose();
             }
-            Container.RfmButton.Dispose();
-            Container.SocialButtonController.Dispose();
-            Container.TournamentButtonController.Dispose();
             Container.EnergyController.Dispose();
             Container.FuelBarController.Dispose();
             Container.CurrencyController.Dispose();
-            Container.StoreButtonController.Dispose();
-            Container.SeasonButtonController.Dispose();
-            Container.CalendarButtonController.Dispose();
-            Container.GuildButtonController.Dispose();
             Container.DestinationInfoController.Dispose();
             Container.DangerLevelButtonController.Dispose();
-            Container.SwitchCharacterButtonController.Dispose();
-            Container.ChallengesButtonController.Dispose();
-            Container.EventButtonController.Dispose();
-            ABTestUtility.CheckABTest(_manager, "grow_fund_button_ab_test", () =>
-            {
-                Container.GrowFundButtonController.Dispose();
-            });
-            Container.EndGameShopButton.Dispose();
             Container.DailyLoginButton.Dispose();
             Container.BestiaryButton.Dispose();
-            Container.SubscriptionsButton.Dispose();
             Container.QuestsListViewController.Dispose();
-            _joinPartyButtonController.Deactivate();
-            _calendarPriorityEventsButtonsController.Deactivate();
+            _joinPartyButtonController?.Deactivate();
+            _calendarPriorityEventsButtonsController?.Deactivate();
             DetachGlobalMapTransportChanged();
             Container.gameObject.SetSafeActive(false);
             DetachDividers();

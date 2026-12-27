@@ -28,9 +28,9 @@ namespace Assets.Core.Manager.ModelViews
             _manager = manager;
             _updateNotifyTimer = _manager.ModelView.Timers.BuildTimer(0.1f, false);
             _dialogsModel = _manager.EntityContext.ModelView.DialogsModel;
-            _syncSkinsNotifyController = new SyncSkinsNotifyController(_manager);
+            // DISABLED_SCOPE: SyncSkinsNotifyController skipped in offline mode
             _skinNotificationController = new SkinNotificationController(_manager);
-            _skinsModel = _manager.SyncGameManager.Models.UserModel.SkinsModel;
+            _skinsModel = _manager.SyncGameManager?.Models?.UserModel?.SkinsModel;
             _decorativeNotifyQueue = _manager.ModelView.DecorativeNotifyQueue;
         }
 
@@ -47,10 +47,12 @@ namespace Assets.Core.Manager.ModelViews
         protected override void OnActivate()
         {
             _skinNotificationController.Init();
-            _syncSkinsNotifyController.Init();
-            FillSkinToGroupTable(_skinsModel.GetBackpackSkinGroupModel());
-            FillSkinToGroupTable(_skinsModel.GetUnderwearSkinGroupModel());
-            FillSkinToGroupTable(_skinsModel.GetBikeSkinGroupModel());
+            if (_skinsModel != null)
+            {
+                FillSkinToGroupTable(_skinsModel.GetBackpackSkinGroupModel());
+                FillSkinToGroupTable(_skinsModel.GetUnderwearSkinGroupModel());
+                FillSkinToGroupTable(_skinsModel.GetBikeSkinGroupModel());
+            }
             Attach();
         }
 
@@ -149,7 +151,10 @@ namespace Assets.Core.Manager.ModelViews
         // PORTED_RVA: 0x584b38c
         private void Attach()
         {
-            _syncSkinsNotifyController.SkinUnlocked += OnSyncSkinOpened;
+            if (_syncSkinsNotifyController != null)
+            {
+                _syncSkinsNotifyController.SkinUnlocked += OnSyncSkinOpened;
+            }
             _skinNotificationController.OnSkinOpened += OnSingleSkinOpened;
             _skinNotificationController.OnTransportSkinOpened += OnSingleTransportSkinOpened;
         }
@@ -157,7 +162,10 @@ namespace Assets.Core.Manager.ModelViews
         // PORTED_RVA: 0x584be58
         private void Detach()
         {
-            _syncSkinsNotifyController.SkinUnlocked -= OnSyncSkinOpened;
+            if (_syncSkinsNotifyController != null)
+            {
+                _syncSkinsNotifyController.SkinUnlocked -= OnSyncSkinOpened;
+            }
             _skinNotificationController.OnSkinOpened -= OnSingleSkinOpened;
             _skinNotificationController.OnTransportSkinOpened -= OnSingleTransportSkinOpened;
         }
@@ -168,7 +176,7 @@ namespace Assets.Core.Manager.ModelViews
             Detach();
             _syncSkinsToGroup.Clear();
             _skinNotificationController.Dispose();
-            _syncSkinsNotifyController.Dispose();
+            _syncSkinsNotifyController?.Dispose();
         }
     }
 }

@@ -35,7 +35,7 @@ namespace Assets.Core.Manager.GameLoader.GameLoadSteps.SceneSelectors
                 _manager.LocationsManager.FreeMapLocations(_manager.Player.GlobalMapMovement.LastGlobalMapLocationDescription);
                 sceneName = "battle";
             }
-            else if (_manager.Player.TrophyRoad.GetIsStayHome(_manager.Player, _manager.EntityContext.Arguments))
+            else if (_manager.Player.TrophyRoad != null && _manager.Player.TrophyRoad.GetIsStayHome(_manager.Player, _manager.EntityContext.Arguments))
             {
                 sceneName = "battle";
             }

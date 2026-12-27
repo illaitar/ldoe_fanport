@@ -26,14 +26,9 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                 return;
             }
 
-            _manager.SyncGameManager.BattleSessionManager.Init();
+            // DISABLED_SCOPE: offline mode skips Sync/Crater selector and goes directly to authentic SingleSceneSelector
             _manager.SoundManager.PlayMusic("music_startup", null, true, 2f);
-
-            global::Assets.Core.Manager.GameLoader.GameLoadSteps.SceneSelectors.SyncSceneSelector syncSceneSelector =
-                new global::Assets.Core.Manager.GameLoader.GameLoadSteps.SceneSelectors.SyncSceneSelector(_manager);
-            syncSceneSelector.Selected += OnSceneSelect;
-            syncSceneSelector.Failed += OnSceneSelectFail;
-            syncSceneSelector.Start();
+            OnSceneSelectFail();
         }
 
         private void OnSceneSelect(string sceneName)

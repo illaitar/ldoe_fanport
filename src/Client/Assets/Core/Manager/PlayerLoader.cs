@@ -33,26 +33,14 @@ namespace Assets.Core.Manager
 
         public async IAwaiter<PlayerLoadResult> Load()
         {
-            SubscribeToBtl();
-            _localSaveData = _manager.CryptoManager.GetData(_manager.References);
-            IDictionary<string, object> playerNode = _localSaveData.TryGetNode("player");
-            string saveFileUid = playerNode.GetString("socket_uid", "");
-            IValue saveFileAuth = SocketAuthCodec.Decode(playerNode.GetString("socket_auth", ""));
-            IValue storageAuth = await _manager.CryptoManager.GetSocketAuth();
-            (string uid, IValue auth) = ResolveStartupAuth(saveFileUid, saveFileAuth, storageAuth, _manager.CryptoManager.LastSocketAuthStoreLabel());
-            SessionIntent intent = ResolveStartupIntent(uid, auth);
-            CrashlyticsManager.LogCustom("[loader] Startup intent=" + intent.GetType().Name + " source=" + StartupIntentSource(intent));
-            _manager.GameSessionManager.Start(new SessionIntent.Launch(intent));
-            _serverBlob = await ServerBlobDownloader.Download(_manager);
-            if (await PlaytestOldProgressReset.Offer(_manager, _serverBlob))
-            {
-                _localSaveData = _manager.CryptoManager.GetData(_manager.References);
-                _serverBlob = await ServerBlobDownloader.Download(_manager);
-            }
-
-            TrySendProgressRestoreAnalytics();
-            await AsyncExtensions.WaitForConditionAsync(() => _tsNowUpdated);
-            return LoadPlayer();
+            // DISABLED_SCOPE: offline mode loads local save directly (or creates authentic fresh save) without BTL server handshake
+            _localSaveData = _manager.CryptoManager.GetData(_manager.References) ?? CryptoManager.GetEmptySave(_manager.References);
+            _serverBlob = EmptyRaw.Default;
+            _manager.DayNightTimeManager.Init(_manager);
+            IDictionary<string, object> resolvedSave = _localSaveData;
+            _localSaveData = null;
+            await AsyncExtensions.WaitForFrames(1);
+            return Create(resolvedSave);
         }
 
         private static SessionIntent ResolveStartupIntent(string uid, IValue auth)
@@ -271,8 +259,9 @@ namespace Assets.Core.Manager
         private void ClaimIdentity(IDictionary<string, object> data)
         {
             IDictionary<string, object> playerNode = data.TryGetNode("player");
-            playerNode["socket_uid"] = _manager.GameSessionManager.UidSocket;
-            SessionIntent.LegacyPair pendingLegacyPair = _manager.GameSessionManager.PendingLegacyPair;
+            string uid = _manager.GameSessionManager?.UidSocket;
+            playerNode["socket_uid"] = string.IsNullOrEmpty(uid) ? "offline_local_player" : uid;
+            SessionIntent.LegacyPair pendingLegacyPair = _manager.GameSessionManager?.PendingLegacyPair;
             if (pendingLegacyPair != null)
             {
                 CrashlyticsManager.LogCustom("[loader] Live legacy pair written to the save: it has not been exchanged for a stored token");

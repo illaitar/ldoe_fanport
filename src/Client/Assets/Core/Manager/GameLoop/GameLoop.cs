@@ -29,10 +29,7 @@ namespace Assets.Core.Manager.GameLoop
             {
                 return;
             }
-            if (!_manager.RequestManager.NetworkStatusController.IsActiveConnection)
-            {
-                return;
-            }
+            // DISABLED_SCOPE: offline mode runs local simulation without live BTL server socket
             if (_manager.BanController.IsBanned)
             {
                 return;

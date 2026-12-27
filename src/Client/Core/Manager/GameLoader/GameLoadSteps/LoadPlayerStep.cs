@@ -16,8 +16,9 @@ namespace Core.Manager.GameLoader.GameLoadSteps
 
         protected override async void OnLoad()
         {
-            _manager.RequestManager.OnUpdateServerTs += InitServerTs;
             _playerLoader = new global::Assets.Core.Manager.PlayerLoader(_manager);
+            // DISABLED_SCOPE: offline mode initializes TsNow directly from local UTC clock
+            InitServerTs(global::System.DateTimeOffset.UtcNow.ToUnixTimeSeconds());
             global::Assets.Core.Manager.PlayerLoadResult result = await _playerLoader.Load();
             if (result == null)
             {

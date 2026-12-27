@@ -290,14 +290,7 @@ namespace Assets.Core.Game.GlobalMap
             _skinObserver.Activate();
             _recipeUnlockObserver = new RecipeUnlockObserver(_manager);
             _recipeUnlockObserver.Activate();
-            _syncQueueNotifyController = new SyncQueueNotifyController(_manager.ModalDialogsManager.SyncRecipeNotifyView, syncGameManager.NotifyLock);
-            _syncQueueNotifyController.Activate();
-            _stallSkinsNotifyController = new SyncStallSkinsNotifyController(syncGameManager.Models.UserModel.StallSkinsModel, _manager.References.SyncStallSkinsViewDescription, _syncQueueNotifyController);
-            _stallSkinsNotifyController.Activate();
-            _furnitureNotificationController = new SyncFurnitureNotificationController(syncGameManager.Models.FurnitureNotificationModel, _manager.References.SyncFurnitureViewDescriptions, _syncQueueNotifyController);
-            _furnitureNotificationController.Activate();
-            _roomSkinGroupNotifyController = new SyncRoomSkinGroupNotifyController(syncGameManager.Models.RoomSkinGroupModel, _manager.References.SyncRoomSkinGroupViewDescription, _syncQueueNotifyController);
-            _roomSkinGroupNotifyController.Activate();
+            // DISABLED_SCOPE: Sync skin/furniture/room notification controllers excluded
             _manager.SyncGameManager.MusicPreserver.Clear();
             _player.Character.ForceDisableConsumableRunning();
             _player.RfmOffer.UpdateOffers(RfmOpenType.Immediate);
@@ -364,10 +357,8 @@ namespace Assets.Core.Game.GlobalMap
         // PORTED_RVA: 0x482ea98
         private void CreateDynamicPool()
         {
+            // DISABLED_SCOPE: SyncSinglePoolInitializer excluded
             _syncPool = new SyncObjectsCacheItem(ObjectPool.CachedTransform, _manager.ViewDescriptions.PoolViewDescriptions, "GlobalMap");
-            SyncSinglePoolInitializer poolInitializer = new SyncSinglePoolInitializer(_syncPool, _manager.References.SyncSkinSchemeViewDescriptions);
-            poolInitializer.SetParent("ObjectPool");
-            poolInitializer.InitPool();
         }
 
         // PORTED_RVA: 0x482ebcc
@@ -594,10 +585,10 @@ namespace Assets.Core.Game.GlobalMap
             _recipeUnlockObserver.Deactivate();
             _syncQueueNotifyController?.Deactivate();
             _syncQueueNotifyController = null;
-            _stallSkinsNotifyController.Deactivate();
-            _furnitureNotificationController.Deactivate();
-            _roomSkinGroupNotifyController.Deactivate();
-            _syncBattleEnterController.Deactivate();
+            _stallSkinsNotifyController?.Deactivate();
+            _furnitureNotificationController?.Deactivate();
+            _roomSkinGroupNotifyController?.Deactivate();
+            _syncBattleEnterController?.Deactivate();
             CallDisposed();
         }
 

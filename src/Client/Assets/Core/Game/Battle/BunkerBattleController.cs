@@ -210,8 +210,8 @@ namespace Assets.Core.Game.Battle
         // PORTED_RVA: 0x4a0c898
         private void CreateDynamicPool()
         {
+            // DISABLED_SCOPE: SyncSinglePoolInitializer excluded
             _syncPool = new SyncObjectsCacheItem(ObjectPool.CachedTransform, _manager.ViewDescriptions.PoolViewDescriptions, _sceneName);
-            new SyncSinglePoolInitializer(_syncPool, _manager.References.SyncSkinSchemeViewDescriptions).InitPool();
         }
 
         // PORTED_RVA: 0x4a0c998

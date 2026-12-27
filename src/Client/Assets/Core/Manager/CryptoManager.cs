@@ -263,40 +263,8 @@ namespace Assets.Core.Manager
 
         private void TryToEnqueueSaveToSend(SaveJob job)
         {
-            if (!_forcedSave || _isSendingSave)
-            {
-                return;
-            }
-
+            // DISABLED_SCOPE: local disk save only in offline mode (skip remote BTL blob upload)
             _forcedSave = false;
-            if (_sendSaveIsRestricted)
-            {
-                return;
-            }
-
-            if (!string.IsNullOrEmpty(job.GetError()))
-            {
-                return;
-            }
-
-            byte[] bytes = job.GetBase64Bytes();
-            if (bytes == null)
-            {
-                return;
-            }
-
-            int length = job.GetBase64Length();
-            if (length != _lastSavedState.Length)
-            {
-                _lastSavedState = new byte[length];
-            }
-            Buffer.BlockCopy(bytes, 0, _lastSavedState, 0, length);
-
-            Dictionary<string, string> saveParam = new Dictionary<string, string>();
-            saveParam.Add("crc", Manager.RequestManager.SpecInfo.ToString());
-            saveParam.Add("uid", _oldUId);
-            _saveParam = saveParam;
-            _sendSaveCreated = Manager.Context.TsNow.Now;
         }
 
         private IEnumerator MakeLocalSave(SaveJob job, int lastChangeTs, string tempPath, string finalPath)

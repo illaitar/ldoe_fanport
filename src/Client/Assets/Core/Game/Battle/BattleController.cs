@@ -349,9 +349,8 @@ namespace Assets.Core.Game.Battle
 
         private void CreateDynamicPool()
         {
+            // DISABLED_SCOPE: SyncSinglePoolInitializer excluded
             _syncPool = new SyncObjectsCacheItem(ObjectPool.CachedTransform, _manager.ViewDescriptions.PoolViewDescriptions, _sceneName);
-            SyncSinglePoolInitializer initializer = new SyncSinglePoolInitializer(_syncPool, _manager.References.SyncSkinSchemeViewDescriptions);
-            initializer.InitPool();
         }
 
         protected virtual IEnumerator OnInit()
@@ -630,42 +629,12 @@ namespace Assets.Core.Game.Battle
             _recipeUnlockObserver = new RecipeUnlockObserver(_manager);
             _recipeUnlockObserver.Activate();
 
-            _syncQueueNotifyController = new SyncQueueNotifyController(
-                _manager.ModalDialogsManager.SyncRecipeNotifyView,
-                syncGameManager.NotifyLock);
-            _syncQueueNotifyController.Activate();
-
-            _stallSkinsNotifyController = new SyncStallSkinsNotifyController(
-                syncGameManager.Models.UserModel.StallSkinsModel,
-                _manager.References.SyncStallSkinsViewDescription,
-                _syncQueueNotifyController);
-            _stallSkinsNotifyController.Activate();
-
-            _furnitureNotificationController = new SyncFurnitureNotificationController(
-                syncGameManager.Models.FurnitureNotificationModel,
-                _manager.References.SyncFurnitureViewDescriptions,
-                _syncQueueNotifyController);
-            _furnitureNotificationController.Activate();
-
-            _roomSkinGroupNotifyController = new SyncRoomSkinGroupNotifyController(
-                syncGameManager.Models.RoomSkinGroupModel,
-                _manager.References.SyncRoomSkinGroupViewDescription,
-                _syncQueueNotifyController);
-            _roomSkinGroupNotifyController.Activate();
-
+            // DISABLED_SCOPE: Sync skin/furniture/room notification controllers, RFM, Subscriptions, Coop skipped in offline mode
             _manager.AnalyticsManager.EnterLocation(locationDescription.Id);
             _manager.SyncGameManager.MusicPreserver.Clear();
 
             _catsBattleDecorController = viewDescription.BuildCatsBattleDecorController(_manager, this);
             _catsBattleDecorController.Activate();
-
-            player.RfmOffer.UpdateOffers(RfmOpenType.Immediate);
-            if (IsHome)
-            {
-                player.SubscriptionsModel.TryToUpdateLastChance();
-            }
-
-            player.SubscriptionsModel.LastChanceUpdated += OnSubscriptionLastChanceUpdated;
 
             StartSystems(viewDescription);
             BattleTransportsController.Init(positionsData);
@@ -677,7 +646,6 @@ namespace Assets.Core.Game.Battle
             _manager.Player.RobodogModel.OnEnterLocation(Location);
             _manager.Player.Companions.Spawner.OnEnterLocation(Location);
             _manager.Player.DailyLogin.TryToAutoOpenDialog();
-            _manager.Player.СoopController.TryToUpdateInvitation();
         }
 
         private void OnSubscriptionLastChanceUpdated(List<string> lastChanceUpdatedIdList)
@@ -1495,7 +1463,10 @@ namespace Assets.Core.Game.Battle
 
         private void DisposeControllers()
         {
-            _manager.Player.SubscriptionsModel.LastChanceUpdated -= OnSubscriptionLastChanceUpdated;
+            if (_manager.Player.SubscriptionsModel != null)
+            {
+                _manager.Player.SubscriptionsModel.LastChanceUpdated -= OnSubscriptionLastChanceUpdated;
+            }
 
             _childScenes["shop"].Dispose();
             _childScenes["inventory"].Dispose();

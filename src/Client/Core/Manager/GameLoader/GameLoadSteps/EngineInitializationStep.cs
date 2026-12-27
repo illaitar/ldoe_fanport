@@ -94,13 +94,9 @@ namespace Core.Manager.GameLoader.GameLoadSteps
             _manager.AnalyticsManager.SendInitEvents();
             _manager.AnalyticsManager.OnEngineLoad();
             _manager.AnalyticsManager.SendPlayerInventory();
-            _manager.Player.RfmCheckCategory(_manager);
+            // DISABLED_SCOPE: RFM / remote ServerCommandController skipped in offline mode
             yield return WaitGC();
 
-            _manager.ServerCommandModelController.Init(
-                _manager,
-                _manager.PlayersManager.Self,
-                _manager.RequestManager.BtlConnection);
             _manager.LocalCommandModelController.Activate();
             ClearRawData();
             FreezeSaveIfConfigDataMismatch();

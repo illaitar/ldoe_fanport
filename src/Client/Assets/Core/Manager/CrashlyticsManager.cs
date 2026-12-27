@@ -56,27 +56,12 @@ namespace Assets.Core.Manager
         // PORTED_RVA: 0x578e0f4
         // PORTED_RVA: 0x5790cb0
         // PORTED_RVA: 0x579113c
-        public static async Task WarmUp()
+        public static Task WarmUp()
         {
-            if (_warmedUp)
-            {
-                return;
-            }
-
-            Task<DependencyStatus> task = FirebaseApp.CheckAndFixDependenciesAsync();
-            await task;
-            DependencyStatus status = task.Result;
-            _inited = status == DependencyStatus.Available;
-            if (status == DependencyStatus.Available)
-            {
-                _firebaseApp = FirebaseApp.DefaultInstance;
-            }
-
+            // DISABLED_SCOPE: Firebase Crashlytics native SDK skipped on standalone macOS offline build
             _warmedUp = true;
-            if (_inited)
-            {
-                Log("[system]crashlytics_warm_up");
-            }
+            _inited = false;
+            return Task.CompletedTask;
         }
 
         // PORTED_RVA: 0x578e1b8

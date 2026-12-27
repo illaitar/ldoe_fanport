@@ -62,12 +62,49 @@ namespace Client.UI
 
         private async IAwaiter<Unit> LoadAtlasSprites(string addressableLabel, bool immediate = false)
         {
-            IList<SpriteAtlas> atlases = immediate
-                ? _bundleLoader.GetAtlas<SpriteAtlas>(addressableLabel)
-                : await _bundleLoader.GetAtlasAsync<SpriteAtlas>(addressableLabel);
-            foreach (SpriteAtlas atlas in atlases)
+            IList<SpriteAtlas> atlases = null;
+            try
             {
-                AddAtlas(addressableLabel, atlas);
+                atlases = immediate
+                    ? _bundleLoader.GetAtlas<SpriteAtlas>(addressableLabel)
+                    : await _bundleLoader.GetAtlasAsync<SpriteAtlas>(addressableLabel);
+            }
+            catch (System.Exception)
+            {
+                atlases = null;
+            }
+            if (atlases != null && atlases.Count > 0)
+            {
+                foreach (SpriteAtlas atlas in atlases)
+                {
+                    AddAtlas(addressableLabel, atlas);
+                }
+                return Unit.unit;
+            }
+            try
+            {
+                IList<Sprite> directSprites = immediate
+                    ? _bundleLoader.GetAtlas<Sprite>(addressableLabel)
+                    : await _bundleLoader.GetAtlasAsync<Sprite>(addressableLabel);
+                if (directSprites != null)
+                {
+                    for (int i = 0; i < directSprites.Count; i++)
+                    {
+                        Sprite sprite = directSprites[i];
+                        if (sprite == null || string.IsNullOrEmpty(sprite.name))
+                        {
+                            continue;
+                        }
+                        string key = addressableLabel + "/" + sprite.name.Replace("(Clone)", "");
+                        if (_loadedSprites.TryAdd(key, sprite))
+                        {
+                            AddSpriteKey(addressableLabel, key);
+                        }
+                    }
+                }
+            }
+            catch (System.Exception)
+            {
             }
             return Unit.unit;
         }
@@ -145,9 +182,15 @@ namespace Client.UI
 
         public Sprite GetSpriteByTag(string tag, string spriteName)
         {
-            return _loadedSpriteSheets[tag]
-                .Select(spriteAtlas => spriteAtlas.GetSprite(spriteName))
-                .FirstOrDefault(sprite => sprite != null);
+            if (_loadedSpriteSheets.TryGetValue(tag, out List<SpriteAtlas> sheets))
+            {
+                Sprite found = sheets.Select(spriteAtlas => spriteAtlas.GetSprite(spriteName)).FirstOrDefault(sprite => sprite != null);
+                if (found != null)
+                {
+                    return found;
+                }
+            }
+            return _loadedSprites.TryGetValue(tag + "/" + spriteName, out Sprite direct) ? direct : null;
         }
 
         public void RegisterSprite(string spriteName, Sprite sprite)

@@ -101,15 +101,16 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
             Container.EnemyHealthController.Init(_manager);
             Container.ExperienceController.Init(_manager, _battleController.BattleUiController);
             Container.SettingsController?.Init(_manager, null);
-            Container.ChallengesButtonController.Init(_manager);
-            Container.SocialButtonController.Init(_manager, null);
-            Container.TournamentButtonController.Init(_manager, null);
+            // DISABLED_SCOPE: Challenges, Social, Tournament buttons hidden in offline mode
+            Container.ChallengesButtonController?.gameObject.SetSafeActive(false);
+            Container.SocialButtonController?.gameObject.SetSafeActive(false);
+            Container.TournamentButtonController?.gameObject.SetSafeActive(false);
             Container.MinimapController.Init(_manager, _battleController, _manager.Player.Character);
             Container.InventoryButtonContoller.Init(_manager, null);
             Container.CraftButtonContoller.Init(_manager, null);
-            Container.StoreButtonController.Init(_manager, null);
-            Container.SeasonButtonController.Init(_manager, null);
-            Container.CalendarButtonController.Init(_manager, null);
+            Container.StoreButtonController?.gameObject.SetSafeActive(false);
+            Container.SeasonButtonController?.gameObject.SetSafeActive(false);
+            Container.CalendarButtonController?.gameObject.SetSafeActive(false);
             Container.DurabilityController.Init(_manager, _battleController.CharacterModelView);
             Container.QuickButtonController.Init(_manager, quickVm);
             Container.SecondQuickButtonController.Init(_manager, secondQuickVm);
@@ -129,28 +130,16 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
                 Container.CompanionUseButtonController
             });
             _companionCommandFeedback.Activate();
-            Container.EventButtonController.Init(_manager, null);
-            ABTestUtility.CheckABTest(_manager, "inbox_button_ab_test", () =>
-            {
-                Container.InboxButton.gameObject.SetSafeActive(true);
-                Container.InboxButton.Init(_manager, null);
-            }, () =>
-            {
-                Container.InboxButton.gameObject.SetSafeActive(false);
-            });
-            ABTestUtility.CheckABTest(_manager, "grow_fund_button_ab_test", () =>
-            {
-                Container.GrowFundButtonController.Init(_manager, null);
-                Container.DangerLevelButtonController.transform.SetParent(Container.DungerLevelContainer, false);
-                Container.DangerLevelButtonController.transform.SetAsFirstSibling();
-            });
-            Container.TrophyRoadButton.Init(_manager, null);
-            Container.EndGameShopButton.Init(_manager, null);
+            Container.EventButtonController?.gameObject.SetSafeActive(false);
+            Container.InboxButton?.gameObject.SetSafeActive(false);
+            Container.GrowFundButtonController?.gameObject.SetSafeActive(false);
+            Container.TrophyRoadButton?.Init(_manager, null);
+            Container.EndGameShopButton?.gameObject.SetSafeActive(false);
             Container.SwitchBaseButtonController.Init(_manager, switchBaseVm);
             Container.DailyLoginButton.Init(_manager, null);
-            Container.RfmButton.Init(_manager, null);
+            Container.RfmButton?.gameObject.SetSafeActive(false);
             Container.BestiaryButton.Init(_manager, null);
-            Container.SubscriptionsButton.Init(_manager, null);
+            Container.SubscriptionsButton?.gameObject.SetSafeActive(false);
             _notificationPanelController.Activate();
             Container.DangerLevelButtonController.Init(_manager);
             Container.LevelUpButtonController.Init(_manager);
@@ -179,12 +168,9 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
             AddUiItem("transport_buttons_controller", Container.TransportControlButtonsController);
             AddUiItem("builder_button_controller", Container.BuilderButtonContoller);
             SetActiveState(true);
-            _notificationsController = new SideNotificationsController(_manager, _manager.Player.SideNotifications, _manager.Player.Settings.NotificationsSettings, Container.NotificationView, "notify_in_single", _manager.SoundManager, _manager.ViewDescriptions.NotificationSettings, global::Assets.Core.Models.Sync.Notifications.Space.Single);
-            _notificationsController.Activate();
-            _joinPartyButtonController = new CoopJoinPartyButtonController(_manager, Container.CoopPartyJoinButtonContainer);
-            _joinPartyButtonController.Activate();
-            _calendarPriorityEventsButtonsController = new CalendarEventsButtonsController(_manager, Container.CalendarEventsContainer, "");
-            _calendarPriorityEventsButtonsController.Activate();
+            // DISABLED_SCOPE: Sync SideNotifications, CoopJoinPartyButton, CalendarEventsButtons disabled in offline mode
+            Container.CoopPartyJoinButtonContainer?.gameObject.SetSafeActive(false);
+            Container.CalendarEventsContainer?.gameObject.SetSafeActive(false);
             ReviveIcon = Container.HealthController.Container.RevivalMark;
             IsInitialized = true;
             InitDividers();
@@ -445,8 +431,8 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
             _builderButtonViewModelController.Dispose();
             _switchBaseButtonViewModelController.Dispose();
             _notificationPanelController.Deactivate();
-            _joinPartyButtonController.Deactivate();
-            _calendarPriorityEventsButtonsController.Deactivate();
+            _joinPartyButtonController?.Deactivate();
+            _calendarPriorityEventsButtonsController?.Deactivate();
             Container.UseController.Dispose();
             Container.SneakController.Dispose();
             Container.AttackController.Dispose();
@@ -457,15 +443,9 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
             Container.EnemyHealthController.Dispose();
             Container.ExperienceController.Dispose();
             Container.SettingsController?.Dispose();
-            Container.ChallengesButtonController.Dispose();
-            Container.SocialButtonController.Dispose();
-            Container.TournamentButtonController.Dispose();
             Container.MinimapController.Dispose();
             Container.InventoryButtonContoller.Dispose();
             Container.CraftButtonContoller.Dispose();
-            Container.StoreButtonController.Dispose();
-            Container.SeasonButtonController.Dispose();
-            Container.CalendarButtonController.Dispose();
             Container.DurabilityController.Dispose();
             Container.QuickButtonController.Dispose();
             Container.SecondQuickButtonController.Dispose();
@@ -478,19 +458,11 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
             Container.CompanionRidingModeButtonController?.Dispose();
             Container.CompanionAbilityButtonController?.Dispose();
             Container.CompanionUseButtonController?.Dispose();
-            Container.EventButtonController.Dispose();
-            ABTestUtility.CheckABTest(_manager, "grow_fund_button_ab_test", () =>
-            {
-                Container.GrowFundButtonController.Dispose();
-            });
-            Container.EndGameShopButton.Dispose();
             Container.SwitchBaseButtonController.Dispose();
             Container.MiniMapRenderer.Dispose();
             Container.LevelUpButtonController.Dispose();
             Container.DailyLoginButton.Dispose();
             Container.BestiaryButton.Dispose();
-            Container.RfmButton.Dispose();
-            Container.SubscriptionsButton.Dispose();
             Container.RidingModeUseButtonController.Dispose();
             if (_manager.References.LocationsView[_battleController.Location.Description.Id].UseDangerLevelBar)
             {
@@ -514,10 +486,8 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
         // PORTED_RVA: 0x4ccb458
         public void DisposeLongLivedSubscriptions()
         {
-            Container.InboxButton.DetachLongLivedSubscriptions();
-            Container.TrophyRoadButton.DetachLongLivedSubscriptions();
-            Container.InboxButton.Dispose();
-            Container.TrophyRoadButton.Dispose();
+            Container.TrophyRoadButton?.DetachLongLivedSubscriptions();
+            Container.TrophyRoadButton?.Dispose();
         }
 
         // PORTED_RVA: 0x4ccb4d0

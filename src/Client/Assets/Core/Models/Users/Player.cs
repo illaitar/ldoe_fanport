@@ -572,11 +572,10 @@ namespace Assets.Core.Models.Users
             IsNHats = LdoePlayerPrefs.GetInt("chd_nb", 0) > 0 || initNode.GetBool("need_ban", false);
             ServerName = initNode.GetString("server_name", string.Empty);
             FirstSession = string.IsNullOrEmpty(ServerName);
-            EventCalendar = new EventCalendarModel(Context, initNode.TryGetNode("event_calendar"));
+            // DISABLED_SCOPE: EventCalendar and Coop excluded from offline build
             NewMercenaries = new Mercenaries(this);
             Drone = new PlayerDroneModel(this);
             BattlerModelController = new BattlerModelController(this);
-            СoopController = new CoopController(this);
             TrophyRoad = new TrophyRoadModel(Context, initNode.TryGetNode("trophy_road"));
             CompletedClanTournamentsModel = new CompletedClanTournamentsModel(this);
             FillNecessaryTempModels();
@@ -638,13 +637,9 @@ namespace Assets.Core.Models.Users
             GlobalMapMovement = AddProperty("global_map", new GlobalMapMovement(this, _initNode.TryGetNode("global_map")));
             PlayerBuilderModel = AddProperty("builder", new PlayerBuilderModel(_initNode.TryGetNode("builder")));
             PlayerTraderModels = AddProperty("traders", new PlayerTraderModels(References, this, _initNode.TryGetNode("traders")));
-            ShopInbox = AddProperty("shop_inbox", new ShopInbox(Context, _initNode.TryGetNode("shop_inbox"), References.ShopInboxItemsDescription));
-            IDictionary<string, object> shopNode = _initNode.TryGetNode("shop");
-            ShopModel = AddProperty("shop", new ShopModel(Context, shopNode));
+            // DISABLED_SCOPE: ShopInbox, ShopModel, ShopDotaGachas, ShopCumulativeBoxes excluded
             PlayerHealerModel = AddProperty("healer", new PlayerHealerModel(References.Healers["0"], RandomModels["healer_random"], _tsNow, _initNode.TryGetNode("healer")));
             PlayerInventories = AddProperty("player_inventories", new PlayerInventoriesModel(this, References, _initNode.TryGetNode("player_inventories")));
-            ShopDotaGachas = AddProperty("shop_dota_gachas", new ShopDotaGachas(References.ShopDotaGachasDescriptions, _initNode.TryGetNode("shop_dota_gachas")));
-            ShopCumulativeBoxes = AddProperty("shop_cumulative_boxes", new ShopCumulativeBoxes(References.ShopCumulativeBoxDescriptions, _initNode.TryGetNode("shop_cumulative_boxes")));
             Perks = AddProperty("perks", new global::Assets.Core.Models.PlayerPerks.PlayerPerks(this, References.PlayerPerks, _initNode.TryGetNode("perks"), RandomModels[References.PlayerPerks.PerkRandomId]));
             PerkSlots = AddProperty("perk_slots", new global::Assets.Core.Models.PlayerPerks.PlayerPerkSlots(References.PlayerPerkSlots, _initNode.TryGetNode("perk_slots"), _tsNow));
             Gifts = AddProperty("gifts", new global::Assets.Core.Models.Gifts.Gifts(_initNode.GetStringList("gifts")));
@@ -652,19 +647,13 @@ namespace Assets.Core.Models.Users
             QuestsCollection = AddProperty("quests_new", new QuestsCollection(References.QuestCatalog, _initNode.TryGetNode("quests_new"), Context));
             WeaponModPresets = AddProperty("weapon_mod_presets", new WeaponModPresetsModel(References, _initNode.TryGetNode("weapon_mod_presets")));
             PlayerBattleModel = AddProperty("player_battle_model", new PlayerBattleModel(Context));
-            SyncMailboxModel = AddProperty("sync_location_inbox", new SyncMailboxModel(Context, _initNode.TryGetNode("sync_location_inbox")));
-            SyncEventLettersModel = AddProperty("sync_inbox_event_messages", new SyncEventLettersModel(Context, _initNode.TryGetNode("sync_inbox_event_messages")));
-            BlackList = AddProperty("sync_black_list", new BlackListModel(_tagDescription, _initNode.GetStringList("sync_black_list")));
-            SyncNewContractsModel = new SyncNewContractsModel(_initNode.GetDictionaryStringLong("sync_new_contracts"));
-            BusinessMinimapIconSaveModel = AddProperty("sync_business_minimap_icon", new BusinessMinimapIconSaveModel(_initNode.GetStringList("sync_business_minimap_icon")));
-            SyncCurrencyHighlightModel = AddProperty("sync_currency_highlight", new SyncCurrencyHighlightModel(_initNode.GetInt("sync_currency_highlight", 0)));
+            // DISABLED_SCOPE: Sync mailbox/blacklist/contracts/minimap/currency/battlepass models excluded
             IsClampMigration = _initNode.GetBool("is_clamp_migration", false);
             _clampCoins = _initNode.GetLong("clamp_coins", 0L);
             ServerCommandModel = AddProperty("server_command", new ServerCommandModel(this, _initNode.TryGetNode("server_command")));
             IntDataItems = new IntDataItems(_initNode.TryGetNode("int_data_items"));
             SingleRatings = AddProperty("single_ratings", new SingleRatings("single_ratings", Context, _initNode.TryGetNode("single_ratings")));
             SingleChallenges = AddProperty("single_challenges", new SingleChallenges("single_challenges", Context, _initNode.TryGetNode("single_challenges")));
-            RewardsBattlePassModel = AddProperty("single_battle_pass_rewards", new SingleRewardsBattlePassModel(Resources, Context.SyncModels.BattlePassModel, this));
             BattlerBattlerMissionModels = AddProperty("battler_missions", new ClientBattlerMissionModels(this, Context, _initNode.TryGetNode("battler_missions")));
             Settings = AddProperty("settings", new SettingsModel(BoolFlags));
             SideNotifications = AddProperty("notifications", new SideNotificationModel(Settings.NotificationsSettings, _tsNow, Context.ViewDescriptions.NotificationSettings));
@@ -685,10 +674,7 @@ namespace Assets.Core.Models.Users
             RegionalEncountersModelProvider.Activate();
             LocationGeneratorMediator = new LocationGeneratorMediator(Context.LoadManager);
             PointOfInterestProvider = new PointOfInterestProvider(Context, LocationGeneratorMediator);
-            Rfm = AddProperty("rfm", new RfmModel(Context.References.Rfm, _initNode.TryGetNode("rfm")));
-            RfmOffer = AddProperty("rfm_offer", new RfmOfferModel(this, Context.References.RfmOffers, GlobalMapMovement, _initNode.TryGetNode("rfm_offer")));
-            SyncResourcesEventActions = new SyncResourcesEventActions(Context.References.SyncResourceEventActions, Context);
-            SyncResourcesEventActions.Activate();
+            // DISABLED_SCOPE: Rfm, RfmOffer, SyncResourcesEventActions excluded
             DogsModel = AddProperty("dogs", new DogsModel(Context, _initNode.TryGetNode("dogs")));
             RobodogModel = AddProperty("robodog", new RobodogModel(Context, _initNode.TryGetNode("robodog")));
             CatsModel = AddProperty("cats", new CatsModel(this));
@@ -733,7 +719,7 @@ namespace Assets.Core.Models.Users
                     _updateConsumableResource.Add(consumableResource);
                 }
             }
-            RewardsBattlePassModel.AddListeners();
+            RewardsBattlePassModel?.AddListeners();
             VipModel = new VIPModel(this);
             ActsAndBunkers = AddProperty("acts_and_bunkers", new ActsAndBunkersModel(Context, _initNode.TryGetNode("acts_and_bunkers")));
             DailyLogin = AddProperty("daily_login", new DailyLoginModel(Context, _initNode.TryGetNode("daily_login")));
@@ -741,21 +727,20 @@ namespace Assets.Core.Models.Users
             PlayerWorkbenches = AddProperty("player_workbenches", new PlayerWorkbenchesModel(this, References, _initNode.TryGetNode("player_workbenches")));
             PlayerShops = AddProperty("player_shops", new PlayerShops(this, References.PlayerShops, _initNode.TryGetNode("player_shops")));
             ServerResourceHistoryContainer = AddProperty("server_resource_history_container", new ServerResourceHistoryContainer(_initNode.TryGetNode("server_resource_history_container")));
-            SubscriptionsModel = AddProperty("subscriptions", new SubscriptionsModel(Context, _initNode.TryGetNode("subscriptions")));
+            // DISABLED_SCOPE: SubscriptionsModel excluded
             Effects = AddProperty("effects", new global::Assets.Core.Models.Effects.Effects(this, Context.References.Effects, _initNode.TryGetNode("effects")));
             NewPlayerBuff = AddProperty("new_player_buff", new NewPlayerBuffModel(this, References.NewPlayerBuffDescription, _initNode.TryGetNode("new_player_buff")));
             Effects.Changed += OnEffectsChanged;
             RegisterTagObserver = AddProperty("register_tag_observer", new RegisterTagRequirementObserverModel(this));
             NewMercenaries.Activate();
             Drone.Activate();
-            СoopController.Activate();
+            СoopController?.Activate();
             WorkbenchFreeSkips.Activate();
-            SubscriptionsModel.Activate();
+            SubscriptionsModel?.Activate();
             DailyLogin.Activate();
             Effects.Init();
             RegisterTagObserver.Init();
             CompletedClanTournamentsModel.Init();
-            ShopModel.Init(shopNode);
             NewPlayerBuff.Init();
             if (Platform.CurrentLdoePlatform == LdoePlatform.Pc)
             {
@@ -788,15 +773,21 @@ namespace Assets.Core.Models.Users
                 challengesSystem.Add(SingleChallenges);
                 engine.Add(challengesSystem);
             }
-            CommonRateSystem<IUpdated> calendarEventsSystem = new CommonRateSystem<IUpdated>("calendar_events", 10f);
-            calendarEventsSystem.Add(EventCalendar);
-            engine.Add(calendarEventsSystem);
+            if (EventCalendar != null)
+            {
+                CommonRateSystem<IUpdated> calendarEventsSystem = new CommonRateSystem<IUpdated>("calendar_events", 10f);
+                calendarEventsSystem.Add(EventCalendar);
+                engine.Add(calendarEventsSystem);
+            }
             CommonRateSystem<IUpdated> playerShopsSystem = new CommonRateSystem<IUpdated>("player_shops", 1f);
             playerShopsSystem.Add(PlayerShops);
             engine.Add(playerShopsSystem);
-            CommonRateSystem<IUpdated> subscriptionsSystem = new CommonRateSystem<IUpdated>("subscriptions", 1f);
-            subscriptionsSystem.Add(SubscriptionsModel);
-            engine.Add(subscriptionsSystem);
+            if (SubscriptionsModel != null)
+            {
+                CommonRateSystem<IUpdated> subscriptionsSystem = new CommonRateSystem<IUpdated>("subscriptions", 1f);
+                subscriptionsSystem.Add(SubscriptionsModel);
+                engine.Add(subscriptionsSystem);
+            }
             CommonRateSystem<IUpdated> playerMechanicsSystem = new CommonRateSystem<IUpdated>("player_mechanics", 4f);
             playerMechanicsSystem.Add(new UpdatableAction(PlayerMechanicsUpdate));
             engine.Add(playerMechanicsSystem);
@@ -838,19 +829,19 @@ namespace Assets.Core.Models.Users
             NewMercenaries.Deactivate();
             Drone.Deactivate();
             BattlerModelController.Deactivate();
-            СoopController.Deactivate();
-            TrophyRoad.Deactivate();
-            WorkbenchFreeSkips.Deactivate();
-            PlayerShops.Deactivate();
-            EventModelSystemProvider.Deactivate();
-            RegionalEncountersModelProvider.Deactivate();
-            SubscriptionsModel.Deactivate();
-            DailyLogin.Deactivate();
+            СoopController?.Deactivate();
+            TrophyRoad?.Deactivate();
+            WorkbenchFreeSkips?.Deactivate();
+            PlayerShops?.Deactivate();
+            EventModelSystemProvider?.Deactivate();
+            RegionalEncountersModelProvider?.Deactivate();
+            SubscriptionsModel?.Deactivate();
+            DailyLogin?.Deactivate();
             RewardsBattlePassModel?.RemoveListeners();
             QuestsCollection?.Dispose();
             TempModelsCollection.Dispose();
-            RfmOffer.Dispose();
-            ShopModel.Dispose();
+            RfmOffer?.Dispose();
+            ShopModel?.Dispose();
             _resourceBindingsController.Deactivate();
             RegisterTagObserver.Dispose();
             CompletedClanTournamentsModel.Dispose();
@@ -1068,8 +1059,7 @@ namespace Assets.Core.Models.Users
             writer.WriteKeyValue("builder", PlayerBuilderModel);
             writer.NextValue();
             writer.WriteKeyValue("traders", PlayerTraderModels);
-            writer.NextValue();
-            writer.WriteKeyValue("shop_inbox", ShopInbox);
+            if (ShopInbox != null) { writer.NextValue(); writer.WriteKeyValue("shop_inbox", ShopInbox); }
             writer.NextValue();
             writer.WriteKeyValue("healer", PlayerHealerModel);
             writer.NextValue();
@@ -1086,10 +1076,8 @@ namespace Assets.Core.Models.Users
             writer.WriteKeyValue("clamp_coins", _clampCoins);
             writer.NextValue();
             writer.WriteKeyValue("randoms", RandomModels);
-            writer.NextValue();
-            writer.WriteKeyValue("shop_dota_gachas", ShopDotaGachas);
-            writer.NextValue();
-            writer.WriteKeyValue("shop_cumulative_boxes", ShopCumulativeBoxes);
+            if (ShopDotaGachas != null) { writer.NextValue(); writer.WriteKeyValue("shop_dota_gachas", ShopDotaGachas); }
+            if (ShopCumulativeBoxes != null) { writer.NextValue(); writer.WriteKeyValue("shop_cumulative_boxes", ShopCumulativeBoxes); }
             writer.NextValue();
             writer.WriteKeyValue("player_inventories", PlayerInventories);
             writer.NextValue();
@@ -1108,18 +1096,12 @@ namespace Assets.Core.Models.Users
             writer.WriteKeyValue("quests_new", QuestsCollection);
             writer.NextValue();
             writer.WriteKeyValue("weapon_mod_presets", WeaponModPresets);
-            writer.NextValue();
-            writer.WriteKeyValue("sync_location_inbox", SyncMailboxModel);
-            writer.NextValue();
-            writer.WriteKeyValue("sync_inbox_event_messages", SyncEventLettersModel);
-            writer.NextValue();
-            writer.WriteKeyValue("sync_black_list", BlackList);
-            writer.NextValue();
-            writer.WriteKeyValue("sync_new_contracts", SyncNewContractsModel);
-            writer.NextValue();
-            writer.WriteKeyValue("sync_business_minimap_icon", BusinessMinimapIconSaveModel);
-            writer.NextValue();
-            writer.WriteKeyValue("sync_currency_highlight", SyncCurrencyHighlightModel);
+            if (SyncMailboxModel != null) { writer.NextValue(); writer.WriteKeyValue("sync_location_inbox", SyncMailboxModel); }
+            if (SyncEventLettersModel != null) { writer.NextValue(); writer.WriteKeyValue("sync_inbox_event_messages", SyncEventLettersModel); }
+            if (BlackList != null) { writer.NextValue(); writer.WriteKeyValue("sync_black_list", BlackList); }
+            if (SyncNewContractsModel != null) { writer.NextValue(); writer.WriteKeyValue("sync_new_contracts", SyncNewContractsModel); }
+            if (BusinessMinimapIconSaveModel != null) { writer.NextValue(); writer.WriteKeyValue("sync_business_minimap_icon", BusinessMinimapIconSaveModel); }
+            if (SyncCurrencyHighlightModel != null) { writer.NextValue(); writer.WriteKeyValue("sync_currency_highlight", SyncCurrencyHighlightModel); }
             writer.NextValue();
             writer.WriteKeyValue("server_command", ServerCommandModel);
             writer.NextValue();
@@ -1142,20 +1124,16 @@ namespace Assets.Core.Models.Users
             writer.WriteKeyValue("rewards_with_choice", RewardsWithChoice);
             writer.NextValue();
             writer.WriteKeyValue("stash", Stash);
-            writer.NextValue();
-            writer.WriteKeyValue("rfm", Rfm);
-            writer.NextValue();
-            writer.WriteKeyValue("rfm_offer", RfmOffer);
-            writer.NextValue();
-            writer.WriteKeyValue("event_calendar", EventCalendar);
+            if (Rfm != null) { writer.NextValue(); writer.WriteKeyValue("rfm", Rfm); }
+            if (RfmOffer != null) { writer.NextValue(); writer.WriteKeyValue("rfm_offer", RfmOffer); }
+            if (EventCalendar != null) { writer.NextValue(); writer.WriteKeyValue("event_calendar", EventCalendar); }
             writer.NextValue();
             writer.WriteKeyValue("acts_and_bunkers", ActsAndBunkers);
             writer.NextValue();
             writer.WriteKeyValue("battler_missions", BattlerBattlerMissionModels);
             writer.NextValue();
             writer.WriteKeyValue("daily_login", DailyLogin);
-            writer.NextValue();
-            writer.WriteKeyValue("trophy_road", TrophyRoad);
+            if (TrophyRoad != null) { writer.NextValue(); writer.WriteKeyValue("trophy_road", TrophyRoad); }
             writer.NextValue();
             writer.WriteKeyValue("workbenches_free_skips", WorkbenchFreeSkips);
             writer.NextValue();
@@ -1170,11 +1148,10 @@ namespace Assets.Core.Models.Users
             writer.WriteKeyValue("robodog", RobodogModel);
             writer.NextValue();
             writer.WriteKeyValue("companions", CompanionsModel);
-            writer.NextValue();
-            writer.WriteKeyValue("subscriptions", SubscriptionsModel);
+            if (SubscriptionsModel != null) { writer.NextValue(); writer.WriteKeyValue("subscriptions", SubscriptionsModel); }
             writer.NextValue();
             writer.WriteKeyValue("effects", Effects);
-            if (ShopModel.HasValue)
+            if (ShopModel != null && ShopModel.HasValue)
             {
                 writer.NextValue();
                 writer.WriteKeyValue("shop", ShopModel);
@@ -1260,7 +1237,7 @@ namespace Assets.Core.Models.Users
         // PORTED_RVA: 0x5fa0528
         public void RfmCheckCategory(GameManager gameManager)
         {
-            Rfm.CheckCategory(gameManager);
+            Rfm?.CheckCategory(gameManager);
         }
 
         // PORTED_RVA: 0x5fa0540

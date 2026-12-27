@@ -44,11 +44,15 @@ namespace Assets.Core.Manager
             };
             manager.Player.Context.AnalyticsManager.CustomTrack(true, true, "status_init", "cheater_check", "security", 1, "", additionalFields);
 
-            _shopInboxSyncItemsController = Manager.ShopInboxSyncItemsController;
-            _shopInboxSyncItemsController.Init(Self);
-
-            chatsModel.BlackListModel = Self.BlackList;
-            friendInvitesModel.BlackListModel = Self.BlackList;
+            // DISABLED_SCOPE: ShopInboxSyncItems & Sync BlackList skipped in offline mode
+            if (chatsModel != null && Self.BlackList != null)
+            {
+                chatsModel.BlackListModel = Self.BlackList;
+            }
+            if (friendInvitesModel != null && Self.BlackList != null)
+            {
+                friendInvitesModel.BlackListModel = Self.BlackList;
+            }
 
             _healerSpawnResource = Self.Resources["healer_spawn"];
             _healerSpawnResource.AmountChanged += OnHealerSpawnResourceChanged;

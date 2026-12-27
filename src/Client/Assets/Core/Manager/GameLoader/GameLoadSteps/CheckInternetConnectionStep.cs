@@ -12,21 +12,8 @@ namespace Assets.Core.Manager.GameLoader.GameLoadSteps
 
         protected override async void OnLoad()
         {
-            if (global::Utils.Options.IsOfflineServer || global::Utils.Options.IsExternalOfflineServer)
-            {
-                CallCompleted();
-                return;
-            }
-
-            global::System.ValueTuple<bool, string> result = await global::Assets.Core.Net.ConnectionHelper.IsInternetAvailableForLoading();
-            if (result.Item1)
-            {
-                CallCompleted();
-            }
-            else
-            {
-                _manager.ModalDialogsManager.ConnectionLostDialog.ShowConnectionLost(global::Assets.Core.Net.ConnectionStatus.NoInternetConnection);
-            }
+            // DISABLED_SCOPE: offline mode skips live internet probe
+            CallCompleted();
         }
     }
 }
