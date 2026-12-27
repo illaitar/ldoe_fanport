@@ -65,7 +65,7 @@ namespace Assets.Core.Game.Dialogs
                 _view.ChapterListSpacer,
                 ChapterOverscan,
                 1);
-            _view.StartProgress?.BringToFront();
+            _view.ChapterProgress?.BringToFront();
         }
 
         // PORTED_RVA: 0x4d9b7d4

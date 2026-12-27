@@ -14,18 +14,12 @@ namespace Assets.Core.Game.Dialogs
         // PORTED_RVA: 0x4d513a4
         public void Build(VisualTreeAsset visualTreeAsset, StyleSheet[] windowStyleSheets)
         {
-            Clear();
             VisualTreeAsset = visualTreeAsset;
-            if (visualTreeAsset != null)
-            {
-                visualTreeAsset.CloneTree(this);
-            }
-
             if (windowStyleSheets != null)
             {
                 for (int i = 0; i < windowStyleSheets.Length; i++)
                 {
-                    if (windowStyleSheets[i] != null)
+                    if (windowStyleSheets[i] != null && !styleSheets.Contains(windowStyleSheets[i]))
                     {
                         styleSheets.Add(windowStyleSheets[i]);
                     }

@@ -83,7 +83,7 @@ namespace Assets.Core.Game.Dialogs
         // PORTED_RVA: 0x4d52074
         private void BeginRebuild(float leadingInset)
         {
-            LeadingInset = Math.Max(0f, leadingInset);
+            LeadingInset = float.IsNaN(leadingInset) || float.IsInfinity(leadingInset) ? 0f : Math.Max(0f, leadingInset);
             _offsets.Clear();
             _offsets.Add(LeadingInset);
         }

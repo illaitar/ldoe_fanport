@@ -598,7 +598,73 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
         else if (_step == 9 && t - _stepTime >= 1.2f)
         {
             _step = 10;
+            _stepTime = t;
             Shot("gdiag_perks");
+            HideDialogs(gm);
+            ShowOverlay(gm, "new_trophy_road_dialog");
+        }
+        else if (_step == 10 && t - _stepTime >= 2.0f)
+        {
+            _step = 11;
+            _stepTime = t;
+            // Inspect live NewTrophyRoadDialogContainer via UIDocument root
+            var docs = UnityEngine.Object.FindObjectsByType<UnityEngine.UIElements.UIDocument>(FindObjectsSortMode.None);
+            foreach (var doc in docs)
+            {
+                if (doc == null || doc.rootVisualElement == null) continue;
+                var trType = Type.GetType("Assets.Core.Game.Dialogs.NewTrophyRoadDialogContainer, Client");
+                if (trType == null) continue;
+                foreach (var ve in UnityEngine.UIElements.UQueryExtensions.Query<UnityEngine.UIElements.VisualElement>(doc.rootVisualElement).ToList())
+                {
+                    if (trType.IsInstanceOfType(ve))
+                    {
+                        object tabs = GetMember(ve, "Tabs");
+                        object band = GetMember(ve, "ContentBand");
+                        object vp = GetMember(ve, "ContentViewport");
+                        object tabTpl = GetMember(ve, "TabTemplate");
+                        object chTpl = GetMember(ve, "ChapterTemplate");
+                        var tabsVe = tabs as UnityEngine.UIElements.VisualElement;
+                        var bandVe = band as UnityEngine.UIElements.VisualElement;
+                        var vpSv = vp as UnityEngine.UIElements.ScrollView;
+                        Debug.Log($"[GDIAG_TROPHY] found! tabTpl={(tabTpl != null)} chTpl={(chTpl != null)} tabsKids={tabsVe?.childCount} tabsLayout={tabsVe?.layout} tabsDisp={tabsVe?.resolvedStyle.display} tabsOp={tabsVe?.resolvedStyle.opacity} bandLayout={bandVe?.layout} vpLayout={vpSv?.contentViewport.layout} vpKids={vpSv?.contentContainer.childCount} selfLayout={ve.layout} sheets={ve.styleSheets.count}");
+                        if (tabsVe != null)
+                        {
+                            for (int ti = 0; ti < tabsVe.childCount; ti++)
+                            {
+                                var tk = tabsVe[ti];
+                                var lbl = UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(tk, "tab-text");
+                                Debug.Log($"[GDIAG_TROPHY_TAB] [{ti}] type={tk.GetType().Name} layout={tk.layout} world={tk.worldBound} disp={tk.resolvedStyle.display} vis={tk.resolvedStyle.visibility} op={tk.resolvedStyle.opacity} bg={tk.resolvedStyle.backgroundImage} text='{lbl?.text}' lblLayout={lbl?.layout} classes={string.Join(",", tk.GetClasses())}");
+                            }
+                        }
+                        if (vpSv != null)
+                        {
+                            for (int ci = 0; ci < vpSv.contentContainer.childCount; ci++)
+                            {
+                                var ck = vpSv.contentContainer[ci];
+                                Debug.Log($"[GDIAG_TROPHY_CH] [{ci}] type={ck.GetType().Name} name={ck.name} layout={ck.layout} world={ck.worldBound} disp={ck.resolvedStyle.display} op={ck.resolvedStyle.opacity} kids={ck.childCount}");
+                            }
+                        }
+                    }
+                }
+            }
+            Shot("gdiag_trophy_road");
+        }
+        else if (_step == 11 && t - _stepTime >= 0.4f)
+        {
+            _step = 12;
+            _stepTime = t;
+            HideDialogs(gm);
+            ShowOverlay(gm, "daily_login");
+        }
+        else if (_step == 12 && t - _stepTime >= 1.5f)
+        {
+            _step = 13;
+            _stepTime = t;
+            Shot("gdiag_daily_login");
+        }
+        else if (_step == 13 && t - _stepTime >= 0.3f)
+        {
+            _step = 14;
             Debug.Log($"[GDIAG_DONE] exceptions={_exceptions} errors={_errors}");
             Application.Quit(0);
         }

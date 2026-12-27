@@ -63,7 +63,7 @@ namespace Assets.Core.Game.Dialogs.Base
             _model.IsLoaded.Value = true;
             _controllers.Create(CreateControllers(_view));
             _controllers.Activate();
-            await _waiter.WaitForFalse(_model.IsHidden);
+            await _waiter.WaitForFalse(_model.IsShow);
             _controllers.Deactivate();
             _controllers.Clear();
         }
@@ -163,7 +163,7 @@ namespace Assets.Core.Game.Dialogs.Base
             }
 
             _closeButton = _view.Q<Button>(closeButtonName);
-            _closeButton.clicked += _model.Close;
+            _closeButton.clicked += _model.Hide;
         }
 
         // PORTED_RVA: 0x4dcbc6c
@@ -174,7 +174,7 @@ namespace Assets.Core.Game.Dialogs.Base
                 return;
             }
 
-            _closeButton.clicked -= _model.Close;
+            _closeButton.clicked -= _model.Hide;
             _closeButton = null;
         }
 

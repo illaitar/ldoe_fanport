@@ -97,7 +97,7 @@ namespace Assets.Core.Game.Dialogs
             set
             {
                 base.text = value;
-                _fontFit.Apply();
+                _fontFit?.Apply();
             }
         }
 

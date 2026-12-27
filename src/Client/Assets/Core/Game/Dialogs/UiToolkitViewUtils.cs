@@ -7,18 +7,45 @@ namespace Assets.Core.Game.Dialogs
 {
     internal static class UiToolkitViewUtils
     {
-        // PORTED_RVA: 0x68cc598
+        // PORTED_RVA: 0x4d511fc
         public static VisualElement Clone(VisualTreeAsset template, VisualElement parent)
         {
-            return Clone<VisualElement>(template, parent);
+            if (template == null || parent == null)
+            {
+                return null;
+            }
+
+            TemplateContainer container = template.Instantiate();
+            if (container.childCount == 0)
+            {
+                return null;
+            }
+
+            VisualElement child = container[0];
+            parent.Add(child);
+            return child;
         }
 
         // PORTED_RVA: 0x68cc598
         public static T Clone<T>(VisualTreeAsset template, VisualElement parent) where T : VisualElement
         {
+            if (template == null || parent == null)
+            {
+                return null;
+            }
+
             TemplateContainer container = template.Instantiate();
-            T child = container.Q<T>();
-            parent.Add(child);
+            if (container.childCount == 0)
+            {
+                return null;
+            }
+
+            T child = container[0] as T;
+            if (child != null)
+            {
+                parent.Add(child);
+            }
+
             return child;
         }
 

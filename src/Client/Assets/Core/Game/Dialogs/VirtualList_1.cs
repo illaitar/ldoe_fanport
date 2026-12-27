@@ -44,6 +44,7 @@ namespace Assets.Core.Game.Dialogs
             _leadingSpacer = leadingSpacer;
             _overscan = Math.Max(0, overscan);
             _itemsPerUpdate = Math.Max(0, itemsPerUpdate);
+            _viewport.Container.Add(_leadingSpacer);
             _viewport.Handler = this;
         }
 
@@ -58,6 +59,7 @@ namespace Assets.Core.Game.Dialogs
         {
             if (_isUpdating)
             {
+                Schedule();
                 return;
             }
 
@@ -99,16 +101,19 @@ namespace Assets.Core.Game.Dialogs
         // PORTED_RVA: 0x7f3bcf4
         public void Dispose()
         {
-            _viewport.Handler = null;
             _viewport.CancelSchedule();
+            _viewport.Handler = null;
             _isScheduled = false;
-            _releasedIndices.Clear();
-            foreach (KeyValuePair<int, TItem> pair in _live)
+            ReleaseAll();
+            _leadingSpacer.RemoveFromHierarchy();
+            if (_viewport.Axis == VirtualListAxis.Horizontal)
             {
-                _source.Release(pair.Key, pair.Value);
+                _viewport.Container.style.width = StyleKeyword.Null;
             }
-
-            _live.Clear();
+            else
+            {
+                _viewport.Container.style.height = StyleKeyword.Null;
+            }
         }
 
         // PORTED_RVA: 0x7f3c070
@@ -176,31 +181,21 @@ namespace Assets.Core.Game.Dialogs
         private void ArrangeChildren(int first, int last)
         {
             VisualElement container = _viewport.Container;
-            int childIndex = 0;
-            if (_leadingSpacer != null)
-            {
-                if (_leadingSpacer.parent != container)
-                {
-                    container.Insert(0, _leadingSpacer);
-                }
-
-                childIndex = 1;
-            }
-
+            int childIndex = container.IndexOf(_leadingSpacer) + 1;
             for (int i = first; i <= last; i++)
             {
-                if (!_live.TryGetValue(i, out TItem item) || item.Element == null)
+                if (!_live.TryGetValue(i, out TItem item))
                 {
                     continue;
                 }
 
                 VisualElement element = item.Element;
-                if (element.parent != container || container.IndexOf(element) != childIndex)
+                if (container.childCount <= childIndex || container.ElementAt(childIndex) != element)
                 {
+                    element.RemoveFromHierarchy();
                     container.Insert(childIndex, element);
                 }
 
-                SetExtent(element, _layout.GetExtent(i));
                 childIndex++;
             }
         }
