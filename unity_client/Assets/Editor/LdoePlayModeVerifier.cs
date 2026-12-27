@@ -187,6 +187,93 @@ public static class LdoePlayModeVerifier
         }
     }
 
+    private static void InspectDialogLayout(string label, object dialogObj)
+    {
+        try
+        {
+            Component comp = dialogObj as Component;
+            if (comp == null)
+            {
+                _log.AppendLine($"[UI_LAYOUT {label}] dialogObj is null");
+                return;
+            }
+            RectTransform rt = comp.GetComponent<RectTransform>();
+            Canvas parentCanvas = comp.GetComponentInParent<Canvas>();
+            Canvas rootCanvas = parentCanvas != null ? parentCanvas.rootCanvas : null;
+            UnityEngine.UI.CanvasScaler scaler = rootCanvas != null ? rootCanvas.GetComponent<UnityEngine.UI.CanvasScaler>() : null;
+            Vector3[] corners = new Vector3[4];
+            if (rt != null) rt.GetWorldCorners(corners);
+            _log.AppendLine(
+                $"[UI_LAYOUT {label}] screen={Screen.width}x{Screen.height} " +
+                $"go='{comp.gameObject.name}' parent='{comp.transform.parent?.name}' " +
+                $"rootCanvas='{rootCanvas?.name}' mode={rootCanvas?.renderMode} pixelRect={rootCanvas?.pixelRect} scaleFactor={rootCanvas?.scaleFactor:F3} " +
+                $"scalerMode={scaler?.uiScaleMode} refRes={scaler?.referenceResolution} match={scaler?.matchWidthOrHeight:F2} " +
+                $"localPos={rt?.localPosition} localScale={rt?.localScale} anchoredPos={rt?.anchoredPosition} sizeDelta={rt?.sizeDelta} rect={rt?.rect} " +
+                $"worldCorners=[BL={corners[0]}, TR={corners[2]}]");
+        }
+        catch (Exception ex)
+        {
+            _log.AppendLine($"[UI_LAYOUT {label}] error: {ex.Message}");
+        }
+    }
+
+    private static void CaptureUiCanvasPng(string fileName, Canvas targetCanvas)
+    {
+        if (targetCanvas == null)
+        {
+            _log.AppendLine($"[UI_SHOT] null canvas for {fileName}");
+            return;
+        }
+        RenderMode prevMode = targetCanvas.renderMode;
+        Camera prevCam = targetCanvas.worldCamera;
+        float prevPlane = targetCanvas.planeDistance;
+        GameObject camGo = new GameObject("_TempUiShotCam");
+        try
+        {
+            Camera cam = camGo.AddComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.08f, 0.09f, 0.1f, 1f);
+            cam.orthographic = true;
+            cam.cullingMask = 1 << targetCanvas.gameObject.layer;
+            cam.nearClipPlane = 0.1f;
+            cam.farClipPlane = 500f;
+            cam.transform.position = new Vector3(0, 0, -100);
+            int w = 1280, h = 720;
+            RenderTexture rt = new RenderTexture(w, h, 24);
+            cam.targetTexture = rt;
+            targetCanvas.renderMode = RenderMode.ScreenSpaceCamera;
+            targetCanvas.worldCamera = cam;
+            targetCanvas.planeDistance = 100f;
+            Canvas.ForceUpdateCanvases();
+            cam.Render();
+            RenderTexture prevActive = RenderTexture.active;
+            RenderTexture.active = rt;
+            Texture2D tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+            tex.Apply();
+            RenderTexture.active = prevActive;
+            cam.targetTexture = null;
+            UnityEngine.Object.DestroyImmediate(rt);
+            byte[] png = tex.EncodeToPNG();
+            UnityEngine.Object.DestroyImmediate(tex);
+            string fullPath = Path.Combine(ScreenshotDir, fileName);
+            File.WriteAllBytes(fullPath, png);
+            _log.AppendLine($"[UI_SHOT] Saved {fullPath} from canvas='{targetCanvas.name}' ({png.Length} bytes)");
+        }
+        catch (Exception ex)
+        {
+            _log.AppendLine($"[UI_SHOT] Failed {fileName}: {ex.Message}");
+        }
+        finally
+        {
+            targetCanvas.renderMode = prevMode;
+            targetCanvas.worldCamera = prevCam;
+            targetCanvas.planeDistance = prevPlane;
+            Canvas.ForceUpdateCanvases();
+            UnityEngine.Object.DestroyImmediate(camGo);
+        }
+    }
+
     private static void CaptureMain3DCameraPng(string fileName)
     {
         try
@@ -297,6 +384,12 @@ public static class LdoePlayModeVerifier
                 if (isShowing is bool b && b) return;
                 _confirmedCustomization = true;
                 object curDialog = GetMember(dialogsCtrl, "CurrentDialog");
+                InspectDialogLayout("CustomizationDialog", curDialog);
+                if (curDialog is Component cComp)
+                {
+                    Canvas cRoot = cComp.GetComponentInParent<Canvas>()?.rootCanvas;
+                    CaptureUiCanvasPng("00_customization_ui.png", cRoot);
+                }
                 MethodInfo confirmClick = curDialog?.GetType().GetMethod("OnConfirmButtonClick", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance);
                 _log.AppendLine($"[AUTO {elapsed:F1}s] Clicking Confirm on CustomizationDialog");
                 confirmClick?.Invoke(curDialog, null);
@@ -334,6 +427,13 @@ public static class LdoePlayModeVerifier
         {
             object dmv = GetMember(GetMember(gm, "ModelView"), "DialogsModel");
             _log.AppendLine($"[STAGE 3b] Inventory ('stats') check: CurrentDialogId='{GetMember(dmv, "CurrentDialogId")}'");
+            object dCtrl = GetMember(dmv, "Dialogs");
+            object curDlg = GetMember(dCtrl, "CurrentDialog");
+            InspectDialogLayout("StatsDialog", curDlg);
+            if (curDlg is Component sComp)
+            {
+                CaptureUiCanvasPng("05_stats_ui.png", sComp.GetComponentInParent<Canvas>()?.rootCanvas);
+            }
             HideAllDialogs(gm);
             _stage = 4;
             _stageTime = elapsed;
@@ -345,6 +445,13 @@ public static class LdoePlayModeVerifier
         {
             object dmv = GetMember(GetMember(gm, "ModelView"), "DialogsModel");
             _log.AppendLine($"[STAGE 4b] Craft check: CurrentDialogId='{GetMember(dmv, "CurrentDialogId")}'");
+            object dCtrl = GetMember(dmv, "Dialogs");
+            object curDlg = GetMember(dCtrl, "CurrentDialog");
+            InspectDialogLayout("CraftDialog", curDlg);
+            if (curDlg is Component crComp)
+            {
+                CaptureUiCanvasPng("06_craft_ui.png", crComp.GetComponentInParent<Canvas>()?.rootCanvas);
+            }
             HideAllDialogs(gm);
             _stage = 5;
             _stageTime = elapsed;

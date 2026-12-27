@@ -352,7 +352,9 @@ namespace Assets.Core.Game.Dialogs
                 return new Left<bool, DialogController>(false);
             }
 
-            GameObject[] instances = await UnityEngine.Object.InstantiateAsync<GameObject>(prefab, canvasToLoad.transform);
+            GameObject[] instances = await UnityEngine.Object.InstantiateAsync<GameObject>(
+                prefab,
+                new InstantiateParameters { parent = canvasToLoad.transform, worldSpace = false });
             GameObject instance = instances[0];
             instance.name = prefab.name;
             DialogController controller = instance.GetComponent<DialogController>();

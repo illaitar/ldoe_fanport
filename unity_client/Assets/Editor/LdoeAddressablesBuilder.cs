@@ -397,7 +397,12 @@ public static class LdoeAddressablesBuilder
     {
         SetupAddressables();
         BuildAddressablesContent();
+        RebuildMacOSPlayerOnly();
+    }
 
+    [MenuItem("LDOE/4. Fast Rebuild macOS Player (Reuse Built Addressables)")]
+    public static void RebuildMacOSPlayerOnly()
+    {
         PlayerSettings.productName = "Last Day on Earth";
         EditorUserBuildSettings.SetPlatformSettings("OSXUniversal", "Architecture", "ARM64");
 
