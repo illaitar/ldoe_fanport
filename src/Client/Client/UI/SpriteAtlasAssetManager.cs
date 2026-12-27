@@ -19,6 +19,7 @@ namespace Client.UI
         private readonly Dictionary<string, Sprite> _loadedSprites = new Dictionary<string, Sprite>();
         private readonly Dictionary<string, List<string>> _loadedSpritesKey = new Dictionary<string, List<string>>();
         private readonly Dictionary<string, Sprite> _runtimeStandaloneSprites = new Dictionary<string, Sprite>();
+        private readonly HashSet<string> _missingStandaloneSprites = new HashSet<string>();
         private readonly HashSet<string> _lazyAtlasses = new HashSet<string>();
 
         public SpriteAtlasAssetManager(BundleLoader bundleLoader)
@@ -35,6 +36,7 @@ namespace Client.UI
         private IEnumerable<string> GetStartAtlassesList()
         {
             yield return "UI";
+            yield return "UI_Combines";
             yield return "Store";
             if (!SystemRequirementHelper.LowMemory())
             {
@@ -117,10 +119,19 @@ namespace Client.UI
                         {
                             continue;
                         }
-                        string key = addressableLabel + "/" + sprite.name.Replace("(Clone)", "");
+                        string cleanName = sprite.name.Replace("(Clone)", "");
+                        string key = addressableLabel + "/" + cleanName;
                         if (_loadedSprites.TryAdd(key, sprite))
                         {
                             AddSpriteKey(addressableLabel, key);
+                        }
+                        if (addressableLabel == "UI_Combines")
+                        {
+                            string uiKey = "UI/" + cleanName;
+                            if (_loadedSprites.TryAdd(uiKey, sprite))
+                            {
+                                AddSpriteKey(addressableLabel, uiKey);
+                            }
                         }
                     }
                 }
@@ -280,9 +291,14 @@ namespace Client.UI
 
         private Sprite LoadStandaloneSprite(string spriteName)
         {
+            if (_missingStandaloneSprites.Contains(spriteName))
+            {
+                return null;
+            }
             Texture2D texture = _bundleLoader.Get<Texture2D>(spriteName);
             if (texture == null)
             {
+                _missingStandaloneSprites.Add(spriteName);
                 return null;
             }
             return CreateRuntimeSprite(texture);

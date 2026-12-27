@@ -752,7 +752,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             _isApplicationPaused = false;
             _isFrameModeTemporarilyReset = false;
             InventoryUiController.Container.InventoryUiGo.SetActive(false);
-            InventoryUiController.Container.EquipSlotsController.Container.Root.SetActive(false);
+            InventoryUiController.Container.BackpackSlotsController.Container.Root.SetActive(false);
             if (_statsContainer != null)
             {
                 _statsContainer.Root.SetActive(false);
@@ -782,7 +782,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             InventoryUiController.Container.VipButton?.SetActive(false);
             UpdateLevel();
             InventoryUiController.Container.InventoryUiGo.SetActive(true);
-            InventoryUiController.Container.EquipSlotsController.Container.Root.SetActive(true);
+            InventoryUiController.Container.BackpackSlotsController.Container.Root.SetActive(true);
             ResetStatLabels();
             _statsContainer.Root.SetActive(true);
 
@@ -871,7 +871,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             SetInventoryRaycastsBlocked(false);
             InventoryUiController.HideTooltip();
             InventoryUiController.Container.InventoryUiGo.SetActive(false);
-            InventoryUiController.Container.EquipSlotsController.Container.Root.SetActive(false);
+            InventoryUiController.Container.BackpackSlotsController.Container.Root.SetActive(false);
             Manager.Context.InputModel.General.Inventory.ButtonUpEventSource.Callback -= OnCancel;
             _statsContainer.Root.SetActive(false);
         }

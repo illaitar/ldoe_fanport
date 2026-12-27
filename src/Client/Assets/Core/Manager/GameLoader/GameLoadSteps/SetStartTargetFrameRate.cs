@@ -26,6 +26,10 @@ namespace Assets.Core.Manager.GameLoader.GameLoadSteps
 
             int defaultFps = global::Assets.Core.Manager.SystemRequirementHelper.GetDeviceDefaultFps(_manager.Player, _manager.References);
             int savedFps = global::Utils.LdoePlayerPrefs.GetInt("fps", defaultFps);
+            if (savedFps >= 120)
+            {
+                return 120;
+            }
             return savedFps == 60 ? 60 : 30;
         }
     }

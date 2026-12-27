@@ -70,7 +70,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions
             Character.WeaponCell.StackRemoved += WeaponCellOnStackRemoved;
             _attackSpeedState.AmountChanged += OnAttackModifierAmountChanged;
             _attackPressedState.Changed += OnPressedChanged;
-            Character.CurrentTarget.Selected += OnEnemyTargetChanged;
+            Character.EnemyTarget.Selected += OnEnemyTargetChanged;
         }
 
         // PORTED_RVA: 0x452413c
@@ -81,13 +81,13 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions
             Character.WeaponCell.StackAdded -= WeaponCellOnStackAdded;
             Character.WeaponCell.StackRemoved -= WeaponCellOnStackRemoved;
             _cancelAction.Changed -= OnCancelStateChanged;
-            Character.CurrentTarget.Selected -= OnEnemyTargetChanged;
+            Character.EnemyTarget.Selected -= OnEnemyTargetChanged;
         }
 
         // PORTED_RVA: 0x4524590
         private void OnEnemyTargetChanged(Selection<ILocationObject> self, ILocationObject olditem, ILocationObject newitem)
         {
-            Target = (CharacterModel)Character.CurrentTarget.Item;
+            Target = (CharacterModel)Character.EnemyTarget.Item;
         }
 
         // PORTED_RVA: 0x4524634

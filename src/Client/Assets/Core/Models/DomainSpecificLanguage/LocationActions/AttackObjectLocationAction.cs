@@ -97,7 +97,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions
         // PORTED_RVA: 0x451fd88
         protected override ILocationObject GetTarget()
         {
-            return _characterOwner.CurrentTarget.Item;
+            return _characterOwner.EnemyTarget.Item;
         }
     }
 }

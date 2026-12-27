@@ -26,7 +26,7 @@ namespace Assets.Core.Game.Dialogs.PlayerPerks.EffectsDialog.States
 			int i = 0;
 			foreach (KeyValuePair<string, PlayerPerkView> perk in _manager.References.PlayerPerkViews.Perks)
 			{
-				if (!activePerksSet.Contains(perk.Key) && !perk.Value.IsActive)
+				if (!activePerksSet.Contains(perk.Key) && !perk.Value.IsWeaponPerk)
 				{
 					Perks[i].Init(_manager, perk.Value);
 					_perksCount = i;

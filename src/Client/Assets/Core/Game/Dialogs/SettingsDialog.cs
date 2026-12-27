@@ -165,7 +165,7 @@ namespace Assets.Core.Game.Dialogs
                 Container.FpsToggleShowButton.AddOnTapAction(OnFpsToggleShowButtonClick);
                 Container.FpsToggle.ChangeState += OnFpsChange;
                 int targetFrameRate = Application.targetFrameRate;
-                Container.FpsToggle.Init(targetFrameRate != 60 ? 1 : 0, SceneController);
+                Container.FpsToggle.Init(targetFrameRate < 60 ? 1 : 0, SceneController);
             }
             Container.FpsButtonGo.SetActive(!devMode);
         }
@@ -270,7 +270,9 @@ namespace Assets.Core.Game.Dialogs
         // PORTED_RVA: 0x4d331d8
         private void SetTargetFrameRate(int state)
         {
-            Application.targetFrameRate = state == 0 ? (Manager.ConnectionInfo.Force30Fps ? 30 : 60) : 30;
+            int highFps = SystemRequirementHelper.GetDeviceDefaultFps(Manager.Player, Manager.References);
+            if (highFps < 60) highFps = 60;
+            Application.targetFrameRate = state == 0 ? (Manager.ConnectionInfo.Force30Fps ? 30 : highFps) : 30;
             SetChangedLabel();
         }
 
@@ -284,7 +286,9 @@ namespace Assets.Core.Game.Dialogs
             }
             else
             {
-                Application.targetFrameRate = Manager.ConnectionInfo.Force30Fps ? 30 : 60;
+                int highFps = SystemRequirementHelper.GetDeviceDefaultFps(Manager.Player, Manager.References);
+                if (highFps < 60) highFps = 60;
+                Application.targetFrameRate = Manager.ConnectionInfo.Force30Fps ? 30 : highFps;
                 LdoePlayerPrefs.SetInt("fps", Application.targetFrameRate);
                 Manager.AnalyticsManager.Set60Fps("on", SystemRequirementHelper.GetAutoQualityLevel());
             }

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Utils</AssemblyName>
+    <RootNamespace>Utils</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(UnityManagedDir)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(UnityManagedDir)/UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(UnityManagedDir)/UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(UnityManagedDir)/UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.AndroidJNIModule"><HintPath>$(UnityManagedDir)/UnityEngine.AndroidJNIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.TextMeshPro"><HintPath>$(UnityScriptAsmDir)/Unity.TextMeshPro.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir"><HintPath>$(UnityPluginsDir)/Kefir.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Kefir.Ldoe.Common.LdoeClient"><HintPath>$(UnityPluginsDir)/Kefir.Ldoe.Common.LdoeClient.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="L2"><HintPath>$(UnityPluginsDir)/L2.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Extensions"><HintPath>$(UnityPluginsDir)/Extensions.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

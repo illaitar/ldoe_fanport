@@ -88,9 +88,13 @@ namespace Assets.Core.Manager
 
         public static int GetDeviceDefaultFps(Player player, References references)
         {
-            if (Platform.CurrentLdoePlatform == LdoePlatform.Pc)
+            if (Platform.CurrentLdoePlatform == LdoePlatform.Pc
+                || Application.platform == RuntimePlatform.OSXPlayer
+                || Application.platform == RuntimePlatform.OSXEditor
+                || Application.platform == RuntimePlatform.WindowsPlayer
+                || Application.platform == RuntimePlatform.LinuxPlayer)
             {
-                return 60;
+                return 120;
             }
 
             IDictionary<string, object> paramsNode = references.ContentViews["60_fps_settings"].ParamsNode;

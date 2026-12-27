@@ -37,13 +37,14 @@ public sealed class LdoeApkGuidAliasLocator : IResourceLocator
         string[] args = Environment.GetCommandLineArgs();
         for (int i = 0; i < args.Length - 1; i++)
         {
-            if (args[i] == "-ldoe-diag-shot" || args[i] == "-ldoe-diag-e2e")
+            if (args[i] == "-ldoe-diag-shot" || args[i] == "-ldoe-diag-e2e" || args[i] == "-ldoe-diag-gameplay")
             {
                 GameObject go = new GameObject("_LdoeDiagShotRunner");
                 UnityEngine.Object.DontDestroyOnLoad(go);
                 LdoeDiagShotRunner runner = go.AddComponent<LdoeDiagShotRunner>();
                 runner.Prefix = args[i + 1];
                 runner.FullE2E = args[i] == "-ldoe-diag-e2e";
+                runner.GameplayDiag = args[i] == "-ldoe-diag-gameplay";
                 break;
             }
         }
@@ -148,6 +149,10 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
 {
     public string Prefix;
     public bool FullE2E;
+    public bool GameplayDiag;
+    private readonly List<float> _frameTimes = new List<float>(256);
+    private int _gc0Start;
+    private long _memStart;
     private int _step;
     private float _start;
     private float _stepTime;
@@ -183,12 +188,14 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
     private static object GetMember(object obj, string name)
     {
         if (obj == null) return null;
-        Type t = obj.GetType();
-        var flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
-        var p = t.GetProperty(name, flags);
-        if (p != null) return p.GetValue(obj);
-        var f = t.GetField(name, flags);
-        if (f != null) return f.GetValue(obj);
+        var flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.DeclaredOnly;
+        for (Type t = obj.GetType(); t != null; t = t.BaseType)
+        {
+            var p = t.GetProperty(name, flags);
+            if (p != null) return p.GetValue(obj);
+            var f = t.GetField(name, flags);
+            if (f != null) return f.GetValue(obj);
+        }
         return null;
     }
 
@@ -225,11 +232,17 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
     private void Update()
     {
         float t = Time.realtimeSinceStartup - _start;
-        if (!FullE2E)
+        if (!FullE2E && !GameplayDiag)
         {
             if (_step == 0 && t >= 2.5f) { _step = 1; Shot("01_loading"); }
             else if (_step == 1 && t >= 19.0f) { _step = 2; Shot("02_main"); }
             else if (_step == 2 && t >= 27.0f) { _step = 3; Shot("03_late"); }
+            return;
+        }
+
+        if (GameplayDiag)
+        {
+            RunGameplayDiag(t);
             return;
         }
 
@@ -385,6 +398,252 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
         {
             _step = 12;
             Application.Quit(0);
+        }
+    }
+
+    private void RunGameplayDiag(float t)
+    {
+        Type gmType = Type.GetType("Assets.Core.Manager.GameManager, Client");
+        object gm = gmType?.GetField("Instance", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)?.GetValue(null);
+        if (gm == null) return;
+
+        if (!_confirmedCust)
+        {
+            object mdmv = GetMember(GetMember(gm, "ModelView"), "ModalDialogModelView");
+            string mdId = GetMember(mdmv, "CurrentDialogId") as string;
+            if (mdId == "customization")
+            {
+                object dCtrl = GetMember(mdmv, "Dialogs");
+                object isShowing = GetMember(dCtrl, "IsDialogShowing");
+                if (isShowing is bool b && !b)
+                {
+                    _confirmedCust = true;
+                    object curDlg = GetMember(dCtrl, "CurrentDialog");
+                    var flags = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance;
+                    curDlg?.GetType().GetMethod("OnConfirmButtonClick", flags)?.Invoke(curDlg, null);
+                    Debug.Log("[GDIAG] Confirmed CustomizationDialog at " + t.ToString("F1") + "s");
+                }
+            }
+        }
+
+        object gsm = GetMember(gm, "GameSceneManager");
+        bool loading = gsm != null && (bool)(GetMember(gsm, "IsLoading") ?? false);
+        object curScene = GetMember(gsm, "CurrentScene");
+        string sceneId = GetMember(GetMember(curScene, "View"), "Id") as string;
+
+        if (_step == 0 && sceneId == "battle" && !loading)
+        {
+            _step = 1;
+            _stepTime = t;
+            Debug.Log($"[GDIAG] Base_01 ready at {t:F1}s | targetFPS={Application.targetFrameRate} vSync={QualitySettings.vSyncCount} qual={QualitySettings.GetQualityLevel()}({QualitySettings.names[QualitySettings.GetQualityLevel()]}) screen={Screen.width}x{Screen.height} dpi={Screen.dpi}");
+        }
+        else if (_step == 1 && t - _stepTime >= 9.5f)
+        {
+            _step = 2;
+            _stepTime = t;
+            _frameTimes.Clear();
+            _gc0Start = GC.CollectionCount(0);
+            _memStart = GC.GetTotalMemory(false);
+            foreach (Camera cam in Camera.allCameras)
+            {
+                Debug.Log($"[GDIAG_CAM_STEADY] {cam.name} enabled={cam.enabled} {cam.pixelWidth}x{cam.pixelHeight} depth={cam.depth} target={cam.targetTexture}");
+            }
+        }
+        else if (_step == 2)
+        {
+            _frameTimes.Add(Time.unscaledDeltaTime * 1000f);
+            if (t - _stepTime >= 3.0f)
+            {
+                _step = 3;
+                _stepTime = t;
+                _frameTimes.Sort();
+                float sum = 0f;
+                for (int i = 0; i < _frameTimes.Count; i++) sum += _frameTimes[i];
+                float avg = _frameTimes.Count > 0 ? sum / _frameTimes.Count : 0f;
+                float p50 = _frameTimes.Count > 0 ? _frameTimes[_frameTimes.Count / 2] : 0f;
+                float p95 = _frameTimes.Count > 0 ? _frameTimes[(int)(_frameTimes.Count * 0.95f)] : 0f;
+                float max = _frameTimes.Count > 0 ? _frameTimes[_frameTimes.Count - 1] : 0f;
+                int gc0 = GC.CollectionCount(0) - _gc0Start;
+                long memKb = (GC.GetTotalMemory(false) - _memStart) / 1024;
+                Debug.Log($"[GDIAG_PERF] frames={_frameTimes.Count} fps={(avg > 0 ? 1000f / avg : 0):F1} avg={avg:F2}ms p50={p50:F2}ms p95={p95:F2}ms max={max:F2}ms gc0={gc0} memDeltaKB={memKb} targetFPS={Application.targetFrameRate} screen={Screen.width}x{Screen.height}");
+
+                object sc = curScene.GetType().GetMethod("GetSceneController")?.Invoke(curScene, null);
+                object player = GetMember(gm, "Player");
+                object ch = GetMember(player, "Character");
+                string activeStates = DumpActiveStates(ch);
+                var prefsType = Type.GetType("Utils.LdoePlayerPrefs, Utils");
+                object savedFps = prefsType?.GetMethod("GetInt", new[] { typeof(string), typeof(int) })?.Invoke(null, new object[] { "fps", -99 });
+                Debug.Log($"[GDIAG_CHAR] activeStates=[{activeStates}] weapon={GetMember(GetMember(ch, "Weapon"), "Id")} isWeaponAct={GetMember(ch, "IsWeaponActivated")} enemyTarget={GetMember(GetMember(ch, "EnemyTarget"), "Item")} prefFps={savedFps}");
+
+                var atkCtrlType = Type.GetType("Assets.Core.Game.Battle.Gui.MainUI.Buttons.AttackController, Client");
+                var atkCtrl = UnityEngine.Object.FindFirstObjectByType(atkCtrlType);
+                if (atkCtrl != null)
+                {
+                    object enList = GetMember(atkCtrl, "EnableStatusListener");
+                    Debug.Log($"[GDIAG_ATK_EMPTY] IsEnable={GetMember(atkCtrl, "IsEnable")} enList.Enabled={GetMember(enList, "Enabled")} nextAtkBefore={GetMember(ch, "NextAttackTs")}");
+                    var flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+                    atkCtrl.GetType().GetMethod("OnPointerDown", flags)?.Invoke(atkCtrl, new object[] { null });
+                }
+            }
+        }
+        else if (_step == 3 && t - _stepTime >= 0.8f)
+        {
+            _step = 4;
+            _stepTime = t;
+            object sc = curScene.GetType().GetMethod("GetSceneController")?.Invoke(curScene, null);
+            object ch = GetMember(GetMember(gm, "Player"), "Character");
+            Debug.Log($"[GDIAG_ATK_EMPTY_AFTER] nextAtkAfter={GetMember(ch, "NextAttackTs")} activeStates=[{DumpActiveStates(ch)}]");
+            var atkCtrlType = Type.GetType("Assets.Core.Game.Battle.Gui.MainUI.Buttons.AttackController, Client");
+            var atkCtrl = UnityEngine.Object.FindFirstObjectByType(atkCtrlType);
+            var flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            atkCtrl?.GetType().GetMethod("OnPointerUp", flags)?.Invoke(atkCtrl, new object[] { null });
+
+            // Log all characters on Base_01 and pick a targetable live enemy (prefer weak_zombie_event_tutorial or any non-hidden zombie/deer)
+            object loc = GetMember(sc, "Location");
+            var chars = GetMember(loc, "Characters") as System.Collections.IEnumerable;
+            object zombie = null;
+            if (chars != null)
+            {
+                foreach (object c in chars)
+                {
+                    if (c == ch) continue;
+                    string avId = GetMember(GetMember(c, "AvatarDescription"), "Id") as string;
+                    bool isDead = (bool)(GetMember(c, "IsDead") ?? true);
+                    string st = DumpActiveStates(c);
+                    Vector3 cp = (Vector3)GetMember(c, "Position");
+                    Debug.Log($"[GDIAG_LOC_CHAR] id={avId} dead={isDead} pos={cp} hp={GetStatValue(c, "health")} states=[{st}]");
+                    if (!isDead && avId != null && avId != "dissolve_observer" && !st.Contains("hidden"))
+                    {
+                        if (zombie == null || avId.Contains("zombie"))
+                        {
+                            zombie = c;
+                        }
+                    }
+                }
+            }
+            if (zombie != null)
+            {
+                _diagZombie = zombie;
+                Vector3 zPos = (Vector3)GetMember(zombie, "Position");
+                Vector3 targetPos = zPos + new Vector3(0.75f, 0f, 0f);
+                var setPos = ch.GetType().GetMethod("SetPosition", new[] { typeof(Vector3), typeof(bool), typeof(bool), typeof(bool) });
+                setPos?.Invoke(ch, new object[] { targetPos, true, true, true });
+                object charsMap = GetMember(sc, "Characters");
+                object battleChar = charsMap?.GetType().GetProperty("Item")?.GetValue(charsMap, new object[] { ch });
+                Component comp = battleChar as Component;
+                if (comp != null)
+                {
+                    var agent = comp.GetComponent<UnityEngine.AI.NavMeshAgent>();
+                    if (agent != null && agent.enabled) agent.Warp(targetPos);
+                    comp.transform.position = targetPos;
+                }
+                object hpStat = GetStatValue(zombie, "health");
+                Debug.Log($"[GDIAG_ZOMBIE_SETUP] zombie={GetMember(GetMember(zombie, "AvatarDescription"), "Id")} zPos={zPos} playerPos={GetMember(ch, "Position")} hpBefore={hpStat}");
+            }
+            else
+            {
+                Debug.Log("[GDIAG_ZOMBIE_SETUP] NO LIVE ZOMBIE FOUND!");
+            }
+        }
+        else if (_step == 4 && t - _stepTime >= 0.8f)
+        {
+            _step = 5;
+            _stepTime = t;
+            object ch = GetMember(GetMember(gm, "Player"), "Character");
+            object enemyTarget = GetMember(GetMember(ch, "EnemyTarget"), "Item");
+            Debug.Log($"[GDIAG_ZOMBIE_ATK] enemyTarget={enemyTarget} curTarget={GetMember(GetMember(ch, "CurrentTarget"), "Item")} hpBeforeHit={GetStatValue(_diagZombie, "health")}");
+            var atkCtrlType = Type.GetType("Assets.Core.Game.Battle.Gui.MainUI.Buttons.AttackController, Client");
+            var atkCtrl = UnityEngine.Object.FindFirstObjectByType(atkCtrlType);
+            var flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            atkCtrl?.GetType().GetMethod("OnPointerDown", flags)?.Invoke(atkCtrl, new object[] { null });
+        }
+        else if (_step == 5 && t - _stepTime >= 1.2f)
+        {
+            _step = 6;
+            _stepTime = t;
+            var atkCtrlType = Type.GetType("Assets.Core.Game.Battle.Gui.MainUI.Buttons.AttackController, Client");
+            var atkCtrl = UnityEngine.Object.FindFirstObjectByType(atkCtrlType);
+            var flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            atkCtrl?.GetType().GetMethod("OnPointerUp", flags)?.Invoke(atkCtrl, new object[] { null });
+            Debug.Log($"[GDIAG_ZOMBIE_AFTER] hpAfterHit={GetStatValue(_diagZombie, "health")} isDead={GetMember(_diagZombie, "IsDead")}");
+            Shot("gdiag_combat");
+        }
+        else if (_step == 6 && t - _stepTime >= 0.4f)
+        {
+            _step = 7;
+            _stepTime = t;
+            object sc = curScene.GetType().GetMethod("GetSceneController")?.Invoke(curScene, null);
+            object uiCtrl = GetMember(sc, "InventoryUiController");
+            uiCtrl?.GetType().GetMethod("HideWithBackpack", Type.EmptyTypes)?.Invoke(uiCtrl, null);
+            ShowDialog(gm, "stats");
+        }
+        else if (_step == 7 && t - _stepTime >= 1.2f)
+        {
+            _step = 8;
+            _stepTime = t;
+            object sc = curScene.GetType().GetMethod("GetSceneController")?.Invoke(curScene, null);
+            object uiCtrl = GetMember(sc, "InventoryUiController");
+            object container = GetMember(uiCtrl, "Container");
+            object bp = GetMember(container, "BackpackSlotsController");
+            GameObject bpRoot = GetMember(GetMember(bp, "Container"), "Root") as GameObject;
+            Debug.Log($"[GDIAG_INV] After HideWithBackpack -> StatsDialog: BackpackRoot.activeSelf={bpRoot?.activeSelf} activeInHierarchy={bpRoot?.activeInHierarchy}");
+            Shot("gdiag_inv_after_hide");
+        }
+        else if (_step == 8 && t - _stepTime >= 0.4f)
+        {
+            _step = 9;
+            _stepTime = t;
+            ShowDialog(gm, "character_effects");
+        }
+        else if (_step == 9 && t - _stepTime >= 1.2f)
+        {
+            _step = 10;
+            Shot("gdiag_perks");
+            Debug.Log($"[GDIAG_DONE] exceptions={_exceptions} errors={_errors}");
+            Application.Quit(0);
+        }
+    }
+
+    private object _diagZombie;
+
+    private static string DumpActiveStates(object ch)
+    {
+        if (ch == null) return "";
+        object statesObj = GetMember(ch, "States");
+        object statesDict = GetMember(statesObj, "_states") ?? statesObj;
+        string activeStates = "";
+        if (statesDict is System.Collections.IEnumerable stEnum)
+        {
+            foreach (object kv in stEnum)
+            {
+                object k = GetMember(kv, "Key");
+                object v = GetMember(kv, "Value");
+                object act = GetMember(v, "Activated");
+                if (act is bool ab && ab) activeStates += k + ",";
+            }
+        }
+        return activeStates;
+    }
+
+    private static object GetStatValue(object ch, string statId)
+    {
+        if (ch == null) return null;
+        object stats = GetMember(ch, "Stats");
+        if (stats == null) return null;
+        var indexer = stats.GetType().GetProperty("Item");
+        object res = indexer?.GetValue(stats, new object[] { statId });
+        return res?.GetType().GetMethod("GetAmount")?.Invoke(res, null);
+    }
+
+    private static void DumpActions(string tag, object entityActions)
+    {
+        if (entityActions == null) return;
+        object list = GetMember(entityActions, "_actions") ?? GetMember(entityActions, "_activeActions") ?? GetMember(entityActions, "Actions");
+        if (list is System.Collections.IEnumerable en)
+        {
+            string s = "";
+            foreach (object a in en) s += (a?.GetType().Name ?? "null") + ",";
+            Debug.Log($"[GDIAG_{tag}] [{s}]");
         }
     }
 }
