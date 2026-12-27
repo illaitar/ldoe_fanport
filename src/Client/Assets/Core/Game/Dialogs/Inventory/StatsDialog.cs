@@ -776,6 +776,11 @@ namespace Assets.Core.Game.Dialogs.Inventory
             InventoryUiController.Show();
             InventoryUiController.Container.CloseButton.onClick.AddListener(CloseDialog);
             SetInventoryRaycastsBlocked(true);
+            InventoryUiController.Container.TakeAllButton?.SetActive(false);
+            InventoryUiController.Container.MergeButton?.SetActive(false);
+            InventoryUiController.Container.PutAllButton?.SetActive(false);
+            InventoryUiController.Container.VipButton?.SetActive(false);
+            UpdateLevel();
             InventoryUiController.Container.InventoryUiGo.SetActive(true);
             InventoryUiController.Container.EquipSlotsController.Container.Root.SetActive(true);
             ResetStatLabels();

@@ -158,6 +158,80 @@ public static class LdoePlayModeVerifier
         return $"modal='{mdId}', dlg='{dlgId}', ov='{ovId}', scene='{curSceneId}', gsmLoad={gsmLoading}, scenes=[{GetLoadedScenesSummary()}]";
     }
 
+    private static void InspectBattleVisualState(object gm)
+    {
+        try
+        {
+            _log.AppendLine($"[VISUAL_DIAG] QualityLevel={QualitySettings.GetQualityLevel()} ({QualitySettings.names[QualitySettings.GetQualityLevel()]}), Fog={RenderSettings.fog}, AmbientSky={RenderSettings.ambientSkyColor}, GlobalFogColor={Shader.GetGlobalColor("_FogColor")}, FarFogPower={Shader.GetGlobalFloat("_FarFogPower")}");
+            foreach (Camera c in UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsSortMode.None))
+            {
+                if (!c.gameObject.activeInHierarchy) continue;
+                var uacd = c.GetComponent("UniversalAdditionalCameraData");
+                string camType = uacd != null ? (GetMember(uacd, "renderType")?.ToString() ?? "?") : "NO_UACD";
+                _log.AppendLine($"  [CAM] '{c.name}' enabled={c.enabled} depth={c.depth} clear={c.clearFlags} bg={c.backgroundColor} rt={(c.targetTexture != null ? c.targetTexture.name : "null")} uacd={camType} cullingMask=0x{c.cullingMask:X}");
+            }
+            foreach (UnityEngine.UI.Graphic g in UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Graphic>(FindObjectsSortMode.None))
+            {
+                if (!g.enabled || !g.gameObject.activeInHierarchy) continue;
+                RectTransform rt = g.rectTransform;
+                if (rt == null || g.canvas == null) continue;
+                Rect r = rt.rect;
+                Rect cr = g.canvas.rootCanvas.GetComponent<RectTransform>().rect;
+                if (r.width >= cr.width * 0.7f && r.height >= cr.height * 0.7f)
+                {
+                    float effAlpha = g.color.a * g.canvasRenderer.GetAlpha();
+                    CanvasGroup[] cgs = g.GetComponentsInParent<CanvasGroup>(false);
+                    foreach (CanvasGroup cg in cgs) effAlpha *= cg.alpha;
+                    if (effAlpha > 0.02f)
+                    {
+                        string matName = g.material != null ? g.material.name : "null";
+                        string shName = g.material != null && g.material.shader != null ? g.material.shader.name : "null";
+                        _log.AppendLine($"  [FS_GRAPHIC] '{g.gameObject.name}' parent='{g.transform.parent?.name}' canvas='{g.canvas.rootCanvas.name}' mode={g.canvas.rootCanvas.renderMode} col={g.color} effAlpha={effAlpha:F2} mat='{matName}' shader='{shName}'");
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _log.AppendLine($"[VISUAL_DIAG] error: {ex.Message}");
+        }
+    }
+
+    private static void CaptureNamedCameraPng(string camName, string fileName)
+    {
+        try
+        {
+            Camera found = null;
+            foreach (Camera c in UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsSortMode.None))
+            {
+                if (c.gameObject.activeInHierarchy && c.name == camName) { found = c; break; }
+            }
+            if (found == null) { _log.AppendLine($"[CAM_SHOT] '{camName}' not found"); return; }
+            int w = 1280, h = 720;
+            RenderTexture rt = new RenderTexture(w, h, 24);
+            RenderTexture prevT = found.targetTexture;
+            RenderTexture prevA = RenderTexture.active;
+            found.targetTexture = rt;
+            found.Render();
+            RenderTexture.active = rt;
+            Texture2D tex = new Texture2D(w, h, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+            tex.Apply();
+            found.targetTexture = prevT;
+            RenderTexture.active = prevA;
+            UnityEngine.Object.DestroyImmediate(rt);
+            byte[] png = tex.EncodeToPNG();
+            UnityEngine.Object.DestroyImmediate(tex);
+            string fullPath = Path.Combine(ScreenshotDir, fileName);
+            File.WriteAllBytes(fullPath, png);
+            _log.AppendLine($"[CAM_SHOT] Saved {fullPath} via '{camName}' ({png.Length} bytes)");
+        }
+        catch (Exception ex)
+        {
+            _log.AppendLine($"[CAM_SHOT] Failed '{camName}': {ex.Message}");
+        }
+    }
+
     private static void InspectRenderersNearPlayer(object gm)
     {
         try
@@ -410,8 +484,12 @@ public static class LdoePlayModeVerifier
             object curLoc = GetMember(locMgr, "Current");
             object player = GetMember(gm, "Player");
             _log.AppendLine($"[STAGE 2] Base_01 READY at {elapsed:F1}s! Location={GetMember(curLoc, "Id")}, Player={GetMember(player, "Name")}");
+            QualitySettings.SetQualityLevel(3, true);
+            InspectBattleVisualState(gm);
             InspectRenderersNearPlayer(gm);
             CaptureMain3DCameraPng("01_base01_3d.png");
+            CaptureNamedCameraPng("UICamera", "01_base01_uicam.png");
+            CaptureNamedCameraPng("UIHudCamera", "01_base01_uihudcam.png");
         }
 
         if (_stage == 2 && elapsed - _stageTime >= 3.0)
