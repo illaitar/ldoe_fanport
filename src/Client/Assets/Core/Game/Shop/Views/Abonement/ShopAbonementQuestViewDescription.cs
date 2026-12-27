@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Shop.Views.Abonement
         public bool IsPremium { get; private set; }
         public bool IsDaily { get; private set; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; private set; }
-        public ShopAbonementQuestViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Abonement.ShopAbonementQuestViewDescription..ctor"); }
+        public ShopAbonementQuestViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

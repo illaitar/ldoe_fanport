@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
     {
         private readonly global::Assets.Core.Sync.Controllers.Inventories.InventoryTooltipModel _model;
         private readonly global::Assets.Core.Manager.ModelViews.TooltipModelView _tooltipModelView;
-        public InventoryTooltipController(global::Assets.Core.Sync.Controllers.Inventories.InventoryTooltipModel model, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.InventoryTooltipController..ctor"); }
+        public InventoryTooltipController(global::Assets.Core.Sync.Controllers.Inventories.InventoryTooltipModel model, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView) { }
         private void OnShown(global::Models.Model.InventoryItem.IInventoryItemDescription itemDescription, global::UnityEngine.Vector3 position, global::UnityEngine.Vector3 offset) => throw new global::System.NotImplementedException("RVA 0x5604188");
         private void OnHidden() => throw new global::System.NotImplementedException("RVA 0x56041a0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56041b8");

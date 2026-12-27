@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount Amount { get; private set; }
         public bool AmountFromLimits { get; private set; }
         public global::System.Nullable<global::Assets.Core.Models.Shop.Model.Enums.PackType> LimitType { get; private set; }
-        public ShopPackExpiringModelLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackExpiringModelLogicViewDescription..ctor"); }
+        public ShopPackExpiringModelLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Sync.Skins
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward UnlockReward { get; }
-        public SyncSkinDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Skins.SyncSkinDescription..ctor"); }
+        public SyncSkinDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

@@ -17,7 +17,7 @@ namespace Assets.Core.Sync.Controllers.Wardrobe
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.SkinPreview.Providers.SkinProviders.CustomSkinProvider _skinProvider;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.SkinPreview.Providers.InventoryBodyPartProviders.SkinnedEquipBodyPartProvider _bodyPartProvider;
         public event global::System.Action ChangeSkinCompleted;
-        public SyncSkinsGroupController(global::Assets.Core.Sync.Controllers.Wardrobe.SyncWardrobeContext context, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerModel, global::Assets.Core.Sync.Views.Wardrobe.SyncSkinsGroupView view, global::Assets.Core.Sync.Views.Wardrobe.SyncGroupsViewData viewData) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Wardrobe.SyncSkinsGroupController..ctor"); }
+        public SyncSkinsGroupController(global::Assets.Core.Sync.Controllers.Wardrobe.SyncWardrobeContext context, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerModel, global::Assets.Core.Sync.Views.Wardrobe.SyncSkinsGroupView view, global::Assets.Core.Sync.Views.Wardrobe.SyncGroupsViewData viewData) { }
         public void SetGroup(global::Models.Model.SkinGroup.ISkinGroupDescription groupDescription) => throw new global::System.NotImplementedException("RVA 0x55335fc");
         private int GetAvailableSkinsCount() => throw new global::System.NotImplementedException("RVA 0x5533b18");
         private void RemoveSkinButtons() => throw new global::System.NotImplementedException("RVA 0x5533e48");

@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Store.EndGame
         public global::Assets.Core.Game.Dialogs.Store.EndGame.PlayerShopCategoryBlockContainer TryTake(string prefabKey, global::UnityEngine.Transform parent) => throw new global::System.NotImplementedException("RVA 0x4e15958");
         public void Release(string prefabKey, global::Assets.Core.Game.Dialogs.Store.EndGame.PlayerShopCategoryBlockContainer container) => throw new global::System.NotImplementedException("RVA 0x4e15a50");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e15b7c");
-        public EndGameShopBlockContainerPool() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.EndGame.EndGameShopBlockContainerPool..ctor"); }
+        public EndGameShopBlockContainerPool() { }
     }
 }

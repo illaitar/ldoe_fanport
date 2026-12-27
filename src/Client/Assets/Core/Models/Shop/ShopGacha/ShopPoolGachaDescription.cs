@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Shop.ShopGacha
     {
         public string InboxItemId { get; private set; }
         public global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Models.Shop.ShopGacha.ShopPoolGachaGroupDescription> GroupsDescriptions { get; private set; }
-        public ShopPoolGachaDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.ShopPoolGachaDescription..ctor"); }
+        public ShopPoolGachaDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

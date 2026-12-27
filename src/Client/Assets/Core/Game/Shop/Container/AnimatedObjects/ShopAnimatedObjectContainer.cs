@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Container.AnimatedObjects
     {
         public global::UnityEngine.Animator Animator;
         public global::UnityEngine.SkinnedMeshRenderer MeshRenderer;
-        public ShopAnimatedObjectContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Container.AnimatedObjects.ShopAnimatedObjectContainer..ctor"); }
+        public ShopAnimatedObjectContainer() { }
     }
 }

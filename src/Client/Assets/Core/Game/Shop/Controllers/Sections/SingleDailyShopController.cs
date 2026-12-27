@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Shop.Controllers.Sections
         private readonly global::Assets.Core.Game.Shop.Payment.IPayment _refreshPayment;
         private readonly global::Assets.Core.Game.Shop.Payment.AdsActionPayment _adsRefreshPayment;
         private global::Assets.Core.Game.Dialogs.AdsButtonController _adsButtonController;
-        public SingleDailyShopController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Containers.Sections.ShopSingleDailySectionContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Sections.SingleDailyShopController..ctor"); }
+        public SingleDailyShopController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Containers.Sections.ShopSingleDailySectionContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4952c88");
         private void OnShopRefreshed() => throw new global::System.NotImplementedException("RVA 0x4953d94");
         private void UpdateBigSlotState() => throw new global::System.NotImplementedException("RVA 0x4953494");

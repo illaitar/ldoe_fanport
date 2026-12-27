@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.ReceivedItems
         private readonly global::Assets.Core.Manager.ModelViews.TooltipModelView _tooltip;
         private readonly global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo _reward;
         private bool _isPointerDown;
-        public SingleItemCountController(global::Assets.Core.Sync.Views.SingleItemCountView view, global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo reward, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Assets.Core.Manager.LoadManager loadManager, bool isShowOne = false) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.ReceivedItems.SingleItemCountController..ctor"); }
+        public SingleItemCountController(global::Assets.Core.Sync.Views.SingleItemCountView view, global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo reward, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Assets.Core.Manager.LoadManager loadManager, bool isShowOne = false) { }
         private void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData pointer) => throw new global::System.NotImplementedException("RVA 0x549ef8c");
         private void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData pointer) => throw new global::System.NotImplementedException("RVA 0x549f0a8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x549f0d0");

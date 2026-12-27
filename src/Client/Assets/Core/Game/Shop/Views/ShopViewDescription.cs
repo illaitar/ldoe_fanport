@@ -24,7 +24,7 @@ namespace Assets.Core.Game.Shop.Views
         public global::Assets.Core.Game.Shop.Views.ShopBannersViewDescription Banners { get; }
         public bool NativeSizeInboxItems { get; }
         public global::Assets.Core.Game.Shop.Views.ShopVipViewDescription VipViewDescription { get; }
-        public ShopViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.ShopViewDescription..ctor"); }
+        public ShopViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public virtual global::Assets.Core.Game.Dialogs.Preinitialized.IPreinitializedDialogController CreateShopDialogController(global::Assets.Core.Manager.GameManager manager, global::UnityEngine.RectTransform canvasTransform) => throw new global::System.NotImplementedException("RVA 0x488f06c");
         public bool StoreHaveNewPackNotification(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x488f0e0");
         public bool StoreHaveAdPackNotification(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x488f3bc");

@@ -32,6 +32,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.ChineseNewYear
         public void SetAmount(string amount) => throw new global::System.NotImplementedException("RVA 0x51bfab0");
         public void SetSelected(bool selected) => throw new global::System.NotImplementedException("RVA 0x51bfac8");
         public void SetState(bool isEnable, bool isClaimed, bool isVip) => throw new global::System.NotImplementedException("RVA 0x51bfae8");
-        public ChineseNewYearItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.ChineseNewYear.ChineseNewYearItemContainer..ctor"); }
+        public ChineseNewYearItemContainer() { }
     }
 }

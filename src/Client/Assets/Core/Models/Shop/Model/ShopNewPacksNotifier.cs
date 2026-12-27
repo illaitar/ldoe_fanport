@@ -15,7 +15,7 @@ namespace Assets.Core.Models.Shop.Model
         private string _cachedNotificationShopViewId;
         private bool _isRecomputingHasNewPacksCache;
         private bool _hasNewPacksCacheInvalidatedDuringRecompute;
-        internal ShopNewPacksNotifier(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Models.Shop.Model.IShopPacksSource packs) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.ShopNewPacksNotifier..ctor"); }
+        internal ShopNewPacksNotifier(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Models.Shop.Model.IShopPacksSource packs) { }
         public bool HasNewPacks() => throw new global::System.NotImplementedException("RVA 0x5bf7ba0");
         public global::System.Collections.Generic.List<global::Assets.Core.Models.Shop.Model.DefaultShopPackModel> GetNewPackModels() => throw new global::System.NotImplementedException("RVA 0x5bf85a4");
         public bool CleanupUnavailableNewPacks() => throw new global::System.NotImplementedException("RVA 0x5bf8b48");

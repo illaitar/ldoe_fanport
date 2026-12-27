@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.AutoPass
         private global::TMPro.CustomText _silverText;
         public void SetSilver(string text) => throw new global::System.NotImplementedException("RVA 0x54c6010");
         public void Animate() => throw new global::System.NotImplementedException("RVA 0x54c6028");
-        public AutoPassSilverView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.AutoPass.AutoPassSilverView..ctor"); }
+        public AutoPassSilverView() { }
     }
 }

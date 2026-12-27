@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views.Abonement
     {
         public string LevelId { get; }
         public int Position { get; }
-        public ShopAbonementServerResourcePositionViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Abonement.ShopAbonementServerResourcePositionViewDescription..ctor"); }
+        public ShopAbonementServerResourcePositionViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

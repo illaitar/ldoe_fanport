@@ -37,7 +37,7 @@ namespace Assets.Core.Models.Shop.Model
         {
             get => throw new global::System.NotImplementedException("RVA 0x5c0158c");
         }
-        public ShopModel(global::Assets.Core.Models.Entity.EntityContext context, global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.ShopModel..ctor"); }
+        public ShopModel(global::Assets.Core.Models.Entity.EntityContext context, global::System.Collections.Generic.IDictionary<string, object> initNode) { }
         public void Init(global::System.Collections.Generic.IDictionary<string, object> initNode) => throw new global::System.NotImplementedException("RVA 0x5c0253c");
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x5c02494");
         public T GetPackModel<T>(string packId) where T : global::Assets.Core.Models.Shop.Model.IShopPackModel => throw new global::System.NotImplementedException("RVA 0x684f4a4");

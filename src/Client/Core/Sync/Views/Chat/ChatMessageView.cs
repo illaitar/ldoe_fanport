@@ -17,6 +17,6 @@ namespace Core.Sync.Views.Chat
         public void Init(global::Assets.Core.Manager.GameManager gameManager) => throw new global::System.NotImplementedException("RVA 0x57047ac");
         public void SetMessage(string playerName, string text, string battleTag) => throw new global::System.NotImplementedException("RVA 0x57047e4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5704838");
-        public ChatMessageView() { throw new global::System.NotImplementedException("RVA Core.Sync.Views.Chat.ChatMessageView..ctor"); }
+        public ChatMessageView() { }
     }
 }

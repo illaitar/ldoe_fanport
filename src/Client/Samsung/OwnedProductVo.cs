@@ -20,6 +20,6 @@ namespace Samsung
         public string mPurchaseId;
         public string mPurchaseDate;
         public string mPassThroughParam;
-        public OwnedProductVo() { throw new global::System.NotImplementedException("RVA Samsung.OwnedProductVo..ctor"); }
+        public OwnedProductVo() { }
     }
 }

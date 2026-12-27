@@ -7,9 +7,9 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers
     {
         private readonly global::LdoeClient.Models.Battle.IHealthModel _healthModel;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent _targetTriggersComponent;
-        public ResourceTargetTriggersController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent targetTriggersComponent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers.ResourceTargetTriggersController..ctor"); }
+        public ResourceTargetTriggersController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent targetTriggersComponent) { }
         private void OnDied(string obj) => throw new global::System.NotImplementedException("RVA 0x574ee7c");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x574ee80");
+        private void Update() { }
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x574ef74");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x574f070");
     }

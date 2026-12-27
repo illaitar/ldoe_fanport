@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers
         private readonly global::UnityEngine.YieldInstruction _hideDelay;
         private readonly global::UnityEngine.YieldInstruction _appearDelay;
         private global::UnityEngine.Coroutine _coroutine;
-        public ReceivedRewardsAnimationBattlePassController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.ReceivedRewardsBattlePassView view, global::Assets.Core.Sync.Views.Dialog.BattlePass.Models.RewardsPaginationModel<global::LdoeClient.Models.BattlePass.IBattlePassRewardModel> rewardsPagination, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.ReceivedRewardsAnimationBattlePassController..ctor"); }
+        public ReceivedRewardsAnimationBattlePassController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.ReceivedRewardsBattlePassView view, global::Assets.Core.Sync.Views.Dialog.BattlePass.Models.RewardsPaginationModel<global::LdoeClient.Models.BattlePass.IBattlePassRewardModel> rewardsPagination, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void SetNewRewards() => throw new global::System.NotImplementedException("RVA 0x549c784");
         private void UnsetOldRewards() => throw new global::System.NotImplementedException("RVA 0x549c834");
         private global::System.Collections.IEnumerator HideItems() => throw new global::System.NotImplementedException("RVA 0x549c8c0");

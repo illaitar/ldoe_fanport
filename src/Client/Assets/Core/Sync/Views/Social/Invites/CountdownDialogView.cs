@@ -38,6 +38,6 @@ namespace Assets.Core.Sync.Views.Social.Invites
         public void AddListener() => throw new global::System.NotImplementedException("RVA 0x541d29c");
         public void RemoveListener() => throw new global::System.NotImplementedException("RVA 0x541d64c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x541d734");
-        public CountdownDialogView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Invites.CountdownDialogView..ctor"); }
+        public CountdownDialogView() { }
     }
 }

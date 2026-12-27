@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Preview
         protected override void CreateObjects(global::Assets.Core.Manager.GameManager gameManager) => throw new global::System.NotImplementedException("RVA 0x542c0e0");
         protected override void ReleaseObjects() => throw new global::System.NotImplementedException("RVA 0x542c268");
         protected override void DrawObjects() => throw new global::System.NotImplementedException("RVA 0x542c2d4");
-        public SyncMeshPreview() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Preview.SyncMeshPreview..ctor"); }
+        public SyncMeshPreview() { }
     }
 }

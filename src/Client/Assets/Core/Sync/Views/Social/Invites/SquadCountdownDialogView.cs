@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.Social.Invites
         public void SetGearScore(int gearScore) => throw new global::System.NotImplementedException("RVA 0x541db80");
         public void SetThreatLevel(int level) => throw new global::System.NotImplementedException("RVA 0x541dc68");
         public void SetPrice(int price) => throw new global::System.NotImplementedException("RVA 0x541dd18");
-        public SquadCountdownDialogView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Invites.SquadCountdownDialogView..ctor"); }
+        public SquadCountdownDialogView() { }
     }
 }

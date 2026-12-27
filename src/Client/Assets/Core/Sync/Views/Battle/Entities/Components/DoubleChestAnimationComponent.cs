@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         public override void Attach() => throw new global::System.NotImplementedException("RVA 0x54bb3c4");
         public override void Detach() => throw new global::System.NotImplementedException("RVA 0x54bb428");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x54bb480");
-        public DoubleChestAnimationComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.DoubleChestAnimationComponent..ctor"); }
+        public DoubleChestAnimationComponent() { }
     }
 }

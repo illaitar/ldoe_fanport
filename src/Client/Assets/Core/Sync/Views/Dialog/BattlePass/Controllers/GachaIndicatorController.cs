@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers
         private readonly global::LdoeClient.Models.BattlePass.IBattlePassModel _battlePass;
         private readonly global::LdoeClient.Models.BattlePass.IBattlePassInfiniteLevelRewardsModel _infiniteReward;
         private readonly global::LdoeClient.Models.BattlePass.IBattlePassLevelModel _level;
-        public GachaIndicatorController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.GachaIndicatorView view, global::LdoeClient.Models.BattlePass.IBattlePassModel battlePass) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.GachaIndicatorController..ctor"); }
+        public GachaIndicatorController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.GachaIndicatorView view, global::LdoeClient.Models.BattlePass.IBattlePassModel battlePass) { }
         private void UpdateAmount() => throw new global::System.NotImplementedException("RVA 0x5496f0c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5496ff8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x549728c");

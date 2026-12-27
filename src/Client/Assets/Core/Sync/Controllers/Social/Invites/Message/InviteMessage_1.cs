@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Controllers.Social.Invites.Message
             get => throw new global::System.NotImplementedException("RVA 0x6df4f6c");
         }
         public abstract string Message { get; }
-        protected InviteMessage(global::Assets.Core.Sync.Controllers.Social.Invites.ISocialInviteWrapper invite) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Invites.Message.InviteMessage`1..ctor"); }
+        protected InviteMessage(global::Assets.Core.Sync.Controllers.Social.Invites.ISocialInviteWrapper invite) { }
     }
 }

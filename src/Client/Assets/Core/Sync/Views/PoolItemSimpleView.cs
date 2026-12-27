@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.Views
             get => throw new global::System.NotImplementedException("RVA 0x540c0c8");
         }
         public virtual void SetActive(bool active) => throw new global::System.NotImplementedException("RVA 0x540bfdc");
-        public PoolItemSimpleView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.PoolItemSimpleView..ctor"); }
+        public PoolItemSimpleView() { }
     }
 }

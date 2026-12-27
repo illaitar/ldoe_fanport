@@ -134,7 +134,7 @@ namespace Assets.Core.Game.Dialogs.WeaponTable.WeaponMods
             OnSelectMode(newitem.ModeId);
             if (newitem != null)
             {
-                _manager.SoundManager.PlaySound("sounds/interface/weapon_modify");
+                _manager.SoundManager.PlaySound("sounds_interface_weapon_modify");
             }
         }
 

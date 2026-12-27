@@ -26,6 +26,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         private void OnSelected(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ReputationEventNpcViewDescription> self, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ReputationEventNpcViewDescription oldItem, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ReputationEventNpcViewDescription newItem) => throw new global::System.NotImplementedException("RVA 0x4e86814");
         public void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e86880");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e868f8");
-        public ReputationEventNpcTabController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ReputationEventNpcTabController..ctor"); }
+        public ReputationEventNpcTabController() { }
     }
 }

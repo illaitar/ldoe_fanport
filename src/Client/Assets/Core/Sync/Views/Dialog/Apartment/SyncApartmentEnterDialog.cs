@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x54a0bf8");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x54a0ee4");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x54a0f00");
-        public SyncApartmentEnterDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.SyncApartmentEnterDialog..ctor"); }
+        public SyncApartmentEnterDialog() { }
     }
 }

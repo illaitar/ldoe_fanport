@@ -120,7 +120,7 @@ namespace Assets.Core.Game.Battle.Transport.Motorcycle
             yield return new global::UnityEngine.WaitForSeconds(delay);
             if (_manager.SoundManager != null)
             {
-                _manager.SoundManager.PlaySound("sounds/other/chest_zombie_drop_to_chopper");
+                _manager.SoundManager.PlaySound("sounds_other_chest_zombie_drop_to_chopper");
             }
 
             character.Inventories.Cells.ToListFromPool(out List<global::Assets.Core.Models.InventoryModels.InventoryCell.IInventoryCell> cells);
@@ -152,7 +152,7 @@ namespace Assets.Core.Game.Battle.Transport.Motorcycle
             yield return new global::UnityEngine.WaitForSeconds(delay);
             if (_manager.SoundManager != null)
             {
-                _manager.SoundManager.PlaySound("sounds/other/take_loot");
+                _manager.SoundManager.PlaySound("sounds_other_take_loot");
             }
 
             global::Assets.Core.Models.InventoryModels.InventoryCell.IInventoryCell targetCell = characterController.Model.Inventories.InventoryParts[0].Cells[0];
@@ -174,7 +174,7 @@ namespace Assets.Core.Game.Battle.Transport.Motorcycle
             yield return new global::UnityEngine.WaitForSeconds(delay);
             if (_manager.SoundManager != null)
             {
-                _manager.SoundManager.PlaySound("sounds/other/take_loot");
+                _manager.SoundManager.PlaySound("sounds_other_take_loot");
             }
 
             global::Assets.Core.Models.InventoryModels.InventoryCell.IInventoryCell targetCell = characterController.Model.Inventories.InventoryParts[0].Cells[0];

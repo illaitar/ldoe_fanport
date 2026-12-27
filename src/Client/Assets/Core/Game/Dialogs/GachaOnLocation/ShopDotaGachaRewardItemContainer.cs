@@ -31,6 +31,6 @@ namespace Assets.Core.Game.Dialogs.GachaOnLocation
         public void SetElementalModifierDescription(string description) => throw new global::System.NotImplementedException("RVA 0x4dab188");
         public void SetElementalModifierIconAlpha(float alpha) => throw new global::System.NotImplementedException("RVA 0x4dab18c");
         public void SetRewardProbabilityText(string text, int colorState) => throw new global::System.NotImplementedException("RVA 0x4dab21c");
-        public ShopDotaGachaRewardItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GachaOnLocation.ShopDotaGachaRewardItemContainer..ctor"); }
+        public ShopDotaGachaRewardItemContainer() { }
     }
 }

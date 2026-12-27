@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon
         private readonly string _playerId;
         private readonly string _defaultMesh;
         public BikeMiniMapIconController(global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent minimapComponent, global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription viewDescriptions, global::LdoeClient.Models.Fields.StringField owner, string playerId, string defaultMesh) : base((global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent)default, (global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon.BikeMiniMapIconController..ctor"); }
-        public override void Reset() => throw new global::System.NotImplementedException("RVA 0x57518d8");
+        public override void Reset() { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x57518dc");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5751964");
     }

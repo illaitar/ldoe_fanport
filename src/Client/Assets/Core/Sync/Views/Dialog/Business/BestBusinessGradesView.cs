@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Dialog.Business
         {
             get => throw new global::System.NotImplementedException("RVA 0x547fe20");
         }
-        public BestBusinessGradesView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Business.BestBusinessGradesView..ctor"); }
+        public BestBusinessGradesView() { }
     }
 }

@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
         public abstract global::Assets.Core.Sync.Views.Combine.CombineComponent CombineComponent { get; }
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x54b70d8");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x54b7110");
-        protected BaseResourceItemEntityView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.BaseResourceItemEntityView..ctor"); }
+        protected BaseResourceItemEntityView() { }
     }
 }

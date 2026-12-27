@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.SuperGame
         public void Init(global::Assets.Core.Manager.GameManager manager, string stackId, string rewardAmount) => throw new global::System.NotImplementedException("RVA 0x4ddb5ac");
         public void SetOpenedCount(int count) => throw new global::System.NotImplementedException("RVA 0x4ddbbb4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4ddcc7c");
-        public SuperGameReward() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.SuperGame.SuperGameReward..ctor"); }
+        public SuperGameReward() { }
     }
 }

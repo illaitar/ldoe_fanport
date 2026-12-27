@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.Item
         public void SetItemInfo(global::Assets.Core.Manager.GameManager manager, string id, string icon, int amount, string name, string description) => throw new global::System.NotImplementedException("RVA 0x49e19c4");
         public void SetLimit(int value) => throw new global::System.NotImplementedException("RVA 0x49e1aac");
         private void HideLimit() => throw new global::System.NotImplementedException("RVA 0x49e198c");
-        public SyncShopBuyItemDialogView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.Item.SyncShopBuyItemDialogView..ctor"); }
+        public SyncShopBuyItemDialogView() { }
     }
 }

@@ -15,6 +15,6 @@ namespace Assets.Core.Models.Sync
         {
             get => throw new global::System.NotImplementedException("RVA 0x5ba08e4");
         }
-        public SyncCraftRecipeViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncCraftRecipeViewDescription..ctor"); }
+        public SyncCraftRecipeViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

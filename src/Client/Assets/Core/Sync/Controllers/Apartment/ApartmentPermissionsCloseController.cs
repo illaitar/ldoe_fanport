@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Apartment
     {
         private readonly global::Assets.Core.Sync.Views.Apartment.ApartmentVisitPermissionsView _view;
         private readonly global::LdoeClient.Utils.BroadcastMessageModel _broadcast;
-        public ApartmentPermissionsCloseController(global::Assets.Core.Sync.Views.Apartment.ApartmentVisitPermissionsView view, global::LdoeClient.Utils.BroadcastMessageModel broadcast) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.ApartmentPermissionsCloseController..ctor"); }
+        public ApartmentPermissionsCloseController(global::Assets.Core.Sync.Views.Apartment.ApartmentVisitPermissionsView view, global::LdoeClient.Utils.BroadcastMessageModel broadcast) { }
         private void OnMessageReceived(global::LdoeClient.Utils.BroadcastChannel channel, byte message) => throw new global::System.NotImplementedException("RVA 0x575fbfc");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x575fc40");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x575fcd0");

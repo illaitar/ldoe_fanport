@@ -65,7 +65,7 @@ namespace Assets.Core.UI.Common.PriceView
         {
             if (!_syncPriceAction.CheckPrice(_manager.Player))
             {
-                _manager.SoundManager.PlaySound("sounds/interface/main_click");
+                _manager.SoundManager.PlaySound("sounds_interface_main_click");
                 _manager.ModelView.DialogsModel.PreinitializedDialogsModelView.ShowDialog(
                     "shop",
                     new Dictionary<string, object> { { "category", "money" } });

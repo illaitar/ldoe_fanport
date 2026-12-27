@@ -11,6 +11,6 @@ namespace Core.Game.Shop.Containers.Gacha.PoolGacha
         [global::UnityEngine.SpaceAttribute]
         public global::TMPro.CustomText ItemsSendText;
         public global::Assets.Core.Any.Tween.AlphaAnimation ItemsSendTextAnimation;
-        public ShopPoolGachaButtonsContainer() { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Containers.Gacha.PoolGacha.ShopPoolGachaButtonsContainer..ctor"); }
+        public ShopPoolGachaButtonsContainer() { }
     }
 }

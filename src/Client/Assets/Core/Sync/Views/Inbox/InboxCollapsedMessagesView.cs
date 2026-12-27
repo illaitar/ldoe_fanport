@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Inbox
         [global::UnityEngine.SerializeField]
         private global::UnityEngine.Transform _content;
         public void AddMessage(global::Assets.Core.Sync.Views.Inbox.InboxCollapsedMessageView view) => throw new global::System.NotImplementedException("RVA 0x5434cec");
-        public InboxCollapsedMessagesView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inbox.InboxCollapsedMessagesView..ctor"); }
+        public InboxCollapsedMessagesView() { }
     }
 }

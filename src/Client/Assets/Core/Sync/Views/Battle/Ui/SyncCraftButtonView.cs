@@ -26,6 +26,6 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         public override void Disable() => throw new global::System.NotImplementedException("RVA 0x54b3bcc");
         public void SetRecipesCount(int count) => throw new global::System.NotImplementedException("RVA 0x54b3c00");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x54b3c70");
-        public SyncCraftButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.SyncCraftButtonView..ctor"); }
+        public SyncCraftButtonView() { }
     }
 }

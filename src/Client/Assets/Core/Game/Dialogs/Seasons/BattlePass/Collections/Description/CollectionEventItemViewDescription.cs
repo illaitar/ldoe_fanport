@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Collections.Description
         public string ReceivedRequirementId { get; }
         public string ItemCaption { get; }
         public string ItemDescription { get; }
-        public CollectionEventItemViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Collections.Description.CollectionEventItemViewDescription..ctor"); }
+        public CollectionEventItemViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

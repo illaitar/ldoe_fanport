@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::Assets.Core.Sync.Views.Inventories.SlotView _view;
         private readonly int _requiredBusiness;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogs;
-        public BlockedSlotController(global::Assets.Core.Sync.Views.Inventories.SlotView view, int requiredBusiness, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.BlockedSlotController..ctor"); }
+        public BlockedSlotController(global::Assets.Core.Sync.Views.Inventories.SlotView view, int requiredBusiness, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { }
         private void OnCliked(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x55ff62c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55ff778");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55ff830");

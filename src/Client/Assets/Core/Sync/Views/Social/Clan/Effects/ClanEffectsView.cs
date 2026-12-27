@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Effects
         {
             get => throw new global::System.NotImplementedException("RVA 0x5429c20");
         }
-        public ClanEffectsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Effects.ClanEffectsView..ctor"); }
+        public ClanEffectsView() { }
     }
 }

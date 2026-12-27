@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Inventories
         }
         public void Show(global::UnityEngine.Sprite icon) => throw new global::System.NotImplementedException("RVA 0x5431f68");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x5431fc8");
-        public WorkbenchInfoView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.WorkbenchInfoView..ctor"); }
+        public WorkbenchInfoView() { }
     }
 }

@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Views
         public void SetTimeLeft(string timeLeft) => throw new global::System.NotImplementedException("RVA 0x546c3c4");
         public void SetExpiring(bool isExpiring) => throw new global::System.NotImplementedException("RVA 0x546c3dc");
         public void SetSubCaption(string subCaption) => throw new global::System.NotImplementedException("RVA 0x546c3f8");
-        public PvpTimerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpTimerView..ctor"); }
+        public PvpTimerView() { }
     }
 }

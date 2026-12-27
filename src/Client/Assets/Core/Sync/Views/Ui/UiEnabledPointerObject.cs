@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Ui
         public override void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54120ec");
         public virtual void Enable() => throw new global::System.NotImplementedException("RVA 0x541212c");
         public virtual void Disable() => throw new global::System.NotImplementedException("RVA 0x5412138");
-        public UiEnabledPointerObject() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.UiEnabledPointerObject..ctor"); }
+        public UiEnabledPointerObject() { }
     }
 }

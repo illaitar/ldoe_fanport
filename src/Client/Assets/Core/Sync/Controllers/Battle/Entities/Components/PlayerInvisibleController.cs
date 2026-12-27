@@ -10,9 +10,9 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.Body.BodyComponent _bodyComponent;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.Components.WeaponController _weaponController;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.Components.Appearance.AppearanceController _appearanceController;
-        public PlayerInvisibleController(global::LdoeClient.Models.Battle.IInvisibleModel model, global::Assets.Core.Sync.Views.Battle.Entities.Components.PlayerInvisibleViewComponent view, global::Assets.Core.Sync.Views.Battle.Entities.Components.Body.BodyComponent bodyComponent, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.WeaponController weaponController, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.Appearance.AppearanceController appearanceController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.PlayerInvisibleController..ctor"); }
+        public PlayerInvisibleController(global::LdoeClient.Models.Battle.IInvisibleModel model, global::Assets.Core.Sync.Views.Battle.Entities.Components.PlayerInvisibleViewComponent view, global::Assets.Core.Sync.Views.Battle.Entities.Components.Body.BodyComponent bodyComponent, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.WeaponController weaponController, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.Appearance.AppearanceController appearanceController) { }
         private void OnHidingChangedChanged() => throw new global::System.NotImplementedException("RVA 0x5748e98");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5748e9c");
+        private void Update() { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5748fb0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5749048");
     }

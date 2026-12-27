@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha
         [global::UnityEngine.SerializeField]
         private global::TMPro.CustomText _petRank;
         public void UpdateRank(string rankText) => throw new global::System.NotImplementedException("RVA 0x497e6a8");
-        public FullHeightGachaDogRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.FullHeightGachaDogRewardContainer..ctor"); }
+        public FullHeightGachaDogRewardContainer() { }
     }
 }

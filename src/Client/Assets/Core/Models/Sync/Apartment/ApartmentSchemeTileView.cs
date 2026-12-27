@@ -8,6 +8,6 @@ namespace Assets.Core.Models.Sync.Apartment
         public global::System.ValueTuple<int, int> Position { get; }
         public float Rotation { get; }
         public string Sprite { get; }
-        public ApartmentSchemeTileView(global::System.ValueTuple<int, int> position, float rotation, string sprite) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Apartment.ApartmentSchemeTileView..ctor"); }
+        public ApartmentSchemeTileView(global::System.ValueTuple<int, int> position, float rotation, string sprite) { this = default; }
     }
 }

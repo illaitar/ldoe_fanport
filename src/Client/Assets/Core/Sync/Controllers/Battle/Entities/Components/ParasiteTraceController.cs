@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
     public class ParasiteTraceController : global::LdoeClient.Controllers.IController
     {
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.SfxsComponent _sfxComponent;
-        public ParasiteTraceController(global::Assets.Core.Sync.Views.Battle.Entities.Components.SfxsComponent sfxComponent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.ParasiteTraceController..ctor"); }
+        public ParasiteTraceController(global::Assets.Core.Sync.Views.Battle.Entities.Components.SfxsComponent sfxComponent) { }
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x5733300");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5733378");
     }

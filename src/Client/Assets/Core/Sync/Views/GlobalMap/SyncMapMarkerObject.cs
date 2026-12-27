@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.GlobalMap
         {
             get => throw new global::System.NotImplementedException("RVA 0x5435b60");
         }
-        public SyncMapMarkerObject() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.GlobalMap.SyncMapMarkerObject..ctor"); }
+        public SyncMapMarkerObject() { }
     }
 }

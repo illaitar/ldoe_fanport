@@ -17,7 +17,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Search
         private readonly global::Framework.Legacy.Core.Callbacks.ICallbacks _clanListPageCallbacks;
         private readonly global::Framework.Legacy.Core.Callbacks.ICallbacks _firstPageCallbacks;
         private int _currentPage;
-        public ClansPaginationListController(global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext, global::Assets.Core.Sync.Views.Social.Clan.Search.ClanSearchPanelViewContainer view, global::Assets.Core.Sync.Selectors.ClanItemValueSelector clanItemValueSelector) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Search.ClansPaginationListController..ctor"); }
+        public ClansPaginationListController(global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext, global::Assets.Core.Sync.Views.Social.Clan.Search.ClanSearchPanelViewContainer view, global::Assets.Core.Sync.Selectors.ClanItemValueSelector clanItemValueSelector) { }
         private void OnRefreshClicked() => throw new global::System.NotImplementedException("RVA 0x55c7bc8");
         public void Refresh() => throw new global::System.NotImplementedException("RVA 0x55c7cb4");
         public void ClearList() => throw new global::System.NotImplementedException("RVA 0x55c7db4");

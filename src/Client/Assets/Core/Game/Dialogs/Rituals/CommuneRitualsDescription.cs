@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Rituals
         public string StartPriceResource { get; }
         public string ModelId { get; }
         public global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.Rituals.CommuneRitualsCardDescription> Cards { get; }
-        public CommuneRitualsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Rituals.CommuneRitualsDescription..ctor"); }
+        public CommuneRitualsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

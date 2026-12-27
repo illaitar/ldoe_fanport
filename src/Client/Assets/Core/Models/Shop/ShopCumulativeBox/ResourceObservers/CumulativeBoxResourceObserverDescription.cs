@@ -6,6 +6,6 @@ namespace Assets.Core.Models.Shop.ShopCumulativeBox.ResourceObservers
     public abstract class CumulativeBoxResourceObserverDescription : global::Assets.Core.Models.Description.TypedDescription
     {
         public string ResourceId { get; }
-        protected CumulativeBoxResourceObserverDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopCumulativeBox.ResourceObservers.CumulativeBoxResourceObserverDescription..ctor"); }
+        protected CumulativeBoxResourceObserverDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

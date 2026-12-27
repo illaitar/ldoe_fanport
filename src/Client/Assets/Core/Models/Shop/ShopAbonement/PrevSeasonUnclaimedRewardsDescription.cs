@@ -8,6 +8,6 @@ namespace Assets.Core.Models.Shop.ShopAbonement
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement ClaimRewardsRequirement { get; }
         public string PrevSeasonId { get; }
         public string ClaimRewardsDialogTerm { get; }
-        public PrevSeasonUnclaimedRewardsDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopAbonement.PrevSeasonUnclaimedRewardsDescription..ctor"); }
+        public PrevSeasonUnclaimedRewardsDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

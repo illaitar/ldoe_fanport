@@ -23,6 +23,6 @@ namespace Assets.Core.Sync.Views.Inventories
         public void BeginScrollDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x542fe20");
         public void ScrollDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x542fec0");
         public void EndScrollDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x542ff60");
-        public InventoryView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.InventoryView..ctor"); }
+        public InventoryView() { }
     }
 }

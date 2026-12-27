@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.Dialog.Benches
         public void SetCategoryText(string text) => throw new global::System.NotImplementedException("RVA 0x5485ad4");
         public void SetLocked(bool value) => throw new global::System.NotImplementedException("RVA 0x5485aec");
         public void SetRequirementText(string text) => throw new global::System.NotImplementedException("RVA 0x5485af8");
-        public SyncBenchCategoryView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Benches.SyncBenchCategoryView..ctor"); }
+        public SyncBenchCategoryView() { }
     }
 }

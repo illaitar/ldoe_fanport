@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Customization
         private readonly global::Assets.Core.Sync.Controllers.Customization.SyncCustomizationContext _context;
         private readonly global::Assets.Core.Sync.Views.Customization.SyncCustomizationNameView _view;
         private readonly global::LdoeClient.Models.IClientTagModel _tagModel;
-        public SyncCustomizationNameController(global::Assets.Core.Sync.Controllers.Customization.SyncCustomizationContext context, global::Assets.Core.Sync.Views.Customization.SyncCustomizationNameView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Customization.SyncCustomizationNameController..ctor"); }
+        public SyncCustomizationNameController(global::Assets.Core.Sync.Controllers.Customization.SyncCustomizationContext context, global::Assets.Core.Sync.Views.Customization.SyncCustomizationNameView view) { }
         private void OnRenameClicked() => throw new global::System.NotImplementedException("RVA 0x567ff20");
         private void OnTagChanged(string oldBattleTag, string newBattleTag) => throw new global::System.NotImplementedException("RVA 0x56802ec");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56803a8");

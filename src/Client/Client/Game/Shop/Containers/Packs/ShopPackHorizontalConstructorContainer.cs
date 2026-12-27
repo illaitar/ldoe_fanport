@@ -108,6 +108,6 @@ namespace Client.Game.Shop.Containers.Packs
         public void SetPriceEnabledState(bool state) => throw new global::System.NotImplementedException("RVA 0x4fed254");
         public void SetNewItemAmounts(global::System.ValueTuple<int, int> firstPaymentValues, global::System.ValueTuple<int, int> secondPaymentValues, global::System.ValueTuple<int, int> thirdPaymentValues) => throw new global::System.NotImplementedException("RVA 0x4fed2d8");
         public void SetOldItemState(int firstPaymentOldValue, int secondPaymentOldValue, int thirdPaymentOldValue) => throw new global::System.NotImplementedException("RVA 0x4fed2dc");
-        public ShopPackHorizontalConstructorContainer() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Containers.Packs.ShopPackHorizontalConstructorContainer..ctor"); }
+        public ShopPackHorizontalConstructorContainer() { }
     }
 }

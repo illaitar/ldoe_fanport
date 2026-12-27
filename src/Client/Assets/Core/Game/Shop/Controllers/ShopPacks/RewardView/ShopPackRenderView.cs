@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.RewardView
         private int _override3dOrder;
         public override global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferRewardType RewardType { get; }
         public override void UpdateWith(global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription packViewDescription, global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> rewardViewInfos) => throw new global::System.NotImplementedException("RVA 0x49c6f50");
-        private void OnDestroy() => throw new global::System.NotImplementedException("RVA 0x49c712c");
-        public ShopPackRenderView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.RewardView.ShopPackRenderView..ctor"); }
+        private void OnDestroy() { }
+        public ShopPackRenderView() { }
     }
 }

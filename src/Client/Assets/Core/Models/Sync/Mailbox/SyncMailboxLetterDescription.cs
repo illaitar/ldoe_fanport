@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Sync.Mailbox
     {
         public string Type { get; }
         public long Period { get; }
-        public SyncMailboxLetterDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.SyncMailboxLetterDescription..ctor"); }
+        public SyncMailboxLetterDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

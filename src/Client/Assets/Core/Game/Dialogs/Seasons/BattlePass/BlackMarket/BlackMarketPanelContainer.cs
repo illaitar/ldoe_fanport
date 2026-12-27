@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketBottomPanelController BlackMarketBottomPanelController;
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketTabController[] Tabs;
         public global::UnityEngine.GameObject NotifyGO;
-        public BlackMarketPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketPanelContainer..ctor"); }
+        public BlackMarketPanelContainer() { }
     }
 }

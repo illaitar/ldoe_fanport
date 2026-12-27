@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         public global::TMPro.CustomText Count;
         public global::TMPro.CustomText WeaponModules;
         public global::Assets.Core.Game.UI.State.StateGroup RarityState;
-        public ShopPackGuaranteedBestRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackGuaranteedBestRewardContainer..ctor"); }
+        public ShopPackGuaranteedBestRewardContainer() { }
     }
 }

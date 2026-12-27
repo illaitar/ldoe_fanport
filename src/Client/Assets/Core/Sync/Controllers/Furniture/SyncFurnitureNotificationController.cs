@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Furniture
         private readonly global::LdoeClient.Models.Furniture.IFurnitureNotificationModel _furnitures;
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Furniture.SyncFurnitureViewDescription> _furnitureViewDescriptions;
         private readonly global::Assets.Core.Sync.Controllers.Skins.SyncQueueNotifyController _queueNotifyController;
-        public SyncFurnitureNotificationController(global::LdoeClient.Models.Furniture.IFurnitureNotificationModel furnitures, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Furniture.SyncFurnitureViewDescription> furnitureViewDescriptions, global::Assets.Core.Sync.Controllers.Skins.SyncQueueNotifyController queueNotifyController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Furniture.SyncFurnitureNotificationController..ctor"); }
+        public SyncFurnitureNotificationController(global::LdoeClient.Models.Furniture.IFurnitureNotificationModel furnitures, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Furniture.SyncFurnitureViewDescription> furnitureViewDescriptions, global::Assets.Core.Sync.Controllers.Skins.SyncQueueNotifyController queueNotifyController) { }
         private void OnFurnitureAdded(global::Models.Model.FurnitureDescription.IFurnitureDescription description, int amount) => throw new global::System.NotImplementedException("RVA 0x5656f74");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5657064");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5657154");

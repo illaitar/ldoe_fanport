@@ -24,7 +24,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Spells
         {
             set => throw new global::System.NotImplementedException("RVA 0x56bfc68");
         }
-        public SpellDpadInputController(global::LdoeClient.Controllers.SyncUnreliableUdpInputGenerator.IBattleSyncUnreliableUdpInputGenerator inputGenerator, global::Framework.Legacy.Core.Factories.IFactories factories, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Sync.Controllers.Battle.Spells.SyncSpellViewDescription> spellViewDescriptions, global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, string playerId) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Spells.SpellDpadInputController..ctor"); }
+        public SpellDpadInputController(global::LdoeClient.Controllers.SyncUnreliableUdpInputGenerator.IBattleSyncUnreliableUdpInputGenerator inputGenerator, global::Framework.Legacy.Core.Factories.IFactories factories, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Sync.Controllers.Battle.Spells.SyncSpellViewDescription> spellViewDescriptions, global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, string playerId) { }
         public void Attach(global::Assets.Core.Sync.TargetSystem.AllowedCommands.IAllowedCommands commands) => throw new global::System.NotImplementedException("RVA 0x56bf5e0");
         public void SetCurrentSpell(global::Models.Model.Spell.ISpellDescription spellDescription) => throw new global::System.NotImplementedException("RVA 0x56bf690");
         private void CallSpellChanged(global::Models.Model.Spell.ISpellDescription spellDescription, global::Models.Maths.Vector2D point) => throw new global::System.NotImplementedException("RVA 0x56bfa10");

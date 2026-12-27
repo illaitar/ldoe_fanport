@@ -9,6 +9,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         public override void Detach() => throw new global::System.NotImplementedException("RVA 0x54bb338");
         public abstract void SetOpenPercent(float percent, bool isInstance);
         public abstract void Dispose();
-        protected BaseChestAnimationComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.BaseChestAnimationComponent..ctor"); }
+        protected BaseChestAnimationComponent() { }
     }
 }

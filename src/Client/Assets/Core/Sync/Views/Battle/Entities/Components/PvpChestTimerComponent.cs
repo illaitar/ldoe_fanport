@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         private readonly global::Utils.ParseTimeSettings _parseTimeSettings;
         public void SetTimeLeft(long timeLeft) => throw new global::System.NotImplementedException("RVA 0x54bd630");
         public void SetAvailable(bool isUnlockable) => throw new global::System.NotImplementedException("RVA 0x54bd6c0");
-        public PvpChestTimerComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.PvpChestTimerComponent..ctor"); }
+        public PvpChestTimerComponent() { }
     }
 }

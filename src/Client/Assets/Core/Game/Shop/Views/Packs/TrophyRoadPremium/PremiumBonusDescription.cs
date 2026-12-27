@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Views.Packs.TrophyRoadPremium
         public string Icon { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Labels.ILabel Name { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement ClaimRequirement { get; }
-        public PremiumBonusDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.TrophyRoadPremium.PremiumBonusDescription..ctor"); }
+        public PremiumBonusDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         private void SetRank(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo) => throw new global::System.NotImplementedException("RVA 0x49c1194");
         private void SetElementalAttack(global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo) => throw new global::System.NotImplementedException("RVA 0x49c11b8");
         private void ShowAmount(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo) => throw new global::System.NotImplementedException("RVA 0x49c12f0");
-        public ShopPackOfferSingleRewardStackViewContentView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferSingleRewardStackViewContentView..ctor"); }
+        public ShopPackOfferSingleRewardStackViewContentView() { }
     }
 }

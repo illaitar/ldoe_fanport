@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
         public override void SetPrice(string price, string oldPrice = default, string icon = default) => throw new global::System.NotImplementedException("RVA 0x49e9c14");
         public void UpdateVipPoints(int pointsAmount) => throw new global::System.NotImplementedException("RVA 0x49e9c18");
         private void CheckVipPanelActive(int pointsAmount = 0) => throw new global::System.NotImplementedException("RVA 0x49e9c60");
-        public ShopRfmGachaDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopRfmGachaDialogContainer..ctor"); }
+        public ShopRfmGachaDialogContainer() { }
     }
 }

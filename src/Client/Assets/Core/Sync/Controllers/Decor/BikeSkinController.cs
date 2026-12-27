@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Decor
     {
         private readonly global::LdoeClient.Models.Battle.Bikes.ISelectedBikeSkinModel _model;
         private readonly global::Assets.Core.Sync.Controllers.Decor.SyncBikeSkinGenerator _skinGenerator;
-        public BikeSkinController(global::Assets.Core.Sync.Views.Battle.BikeView view, global::LdoeClient.Models.Battle.Bikes.ISelectedBikeSkinModel model, global::Assets.Core.Manager.LoadManager loadManager, global::Client.Models.References.References references) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.BikeSkinController..ctor"); }
+        public BikeSkinController(global::Assets.Core.Sync.Views.Battle.BikeView view, global::LdoeClient.Models.Battle.Bikes.ISelectedBikeSkinModel model, global::Assets.Core.Manager.LoadManager loadManager, global::Client.Models.References.References references) { }
         private void OnSkinChange(string oldValue, string newValue) => throw new global::System.NotImplementedException("RVA 0x565ce00");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x565cf30");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x565d124");

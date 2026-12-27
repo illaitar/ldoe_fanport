@@ -21,6 +21,6 @@ namespace Assets.Core.Models.Shop.ShopAbonement
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward ClaimPremiumLevelReward { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward ClaimInfinityLevelReward { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement CircuitActiveRequirement { get; }
-        public BattlePassCircuit(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopAbonement.BattlePassCircuit..ctor"); }
+        public BattlePassCircuit(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

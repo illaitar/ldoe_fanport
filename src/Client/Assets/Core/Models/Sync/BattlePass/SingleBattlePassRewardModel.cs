@@ -28,7 +28,7 @@ namespace Assets.Core.Models.Sync.BattlePass
         {
             get => throw new global::System.NotImplementedException("RVA 0x5bb4b18");
         }
-        public SingleBattlePassRewardModel(bool isPremium, int rewardLevel, global::Assets.Core.Models.Resources.IResource claimedRewards, global::LdoeClient.Models.BattlePass.IBattlePassModel battlePass, global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.BattlePass.SingleBattlePassRewardModel..ctor"); }
+        public SingleBattlePassRewardModel(bool isPremium, int rewardLevel, global::Assets.Core.Models.Resources.IResource claimedRewards, global::LdoeClient.Models.BattlePass.IBattlePassModel battlePass, global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo) { }
         private void OnAmountChanged(global::Assets.Core.Models.Resources.IResource resource, double oldvalue, double newvalue) => throw new global::System.NotImplementedException("RVA 0x5bb496c");
         public void AddListeners() => throw new global::System.NotImplementedException("RVA 0x5bb4b20");
         public void RemoveListeners() => throw new global::System.NotImplementedException("RVA 0x5bb4c10");

@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket
         private void UpdateMysteryBoxReward() => throw new global::System.NotImplementedException("RVA 0x4e959cc");
         private void RemoveListeners() => throw new global::System.NotImplementedException("RVA 0x4e95a08");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e95bb0");
-        public BlackMarketRewardsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketRewardsController..ctor"); }
+        public BlackMarketRewardsController() { }
     }
 }

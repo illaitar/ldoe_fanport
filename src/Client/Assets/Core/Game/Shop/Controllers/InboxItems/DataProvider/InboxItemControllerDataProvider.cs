@@ -37,7 +37,7 @@ namespace Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider
         {
             get => throw new global::System.NotImplementedException("RVA 0x4968074");
         }
-        public InboxItemControllerDataProvider(global::Assets.Core.Models.Shop.ShopInboxItem.IShopInboxItem item, global::Client.Models.References.References references) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.InboxItemControllerDataProvider..ctor"); }
+        public InboxItemControllerDataProvider(global::Assets.Core.Models.Shop.ShopInboxItem.IShopInboxItem item, global::Client.Models.References.References references) { }
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x4967bfc");
         private void OnItemChanged(global::Assets.Core.Models.Shop.ShopInboxItem.IShopInboxItem item, int oldValue, int newValue) => throw new global::System.NotImplementedException("RVA 0x4967cec");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x4967d10");

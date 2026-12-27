@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter _nowGetter;
         private readonly global::UnityEngine.YieldInstruction _waiter;
         private global::UnityEngine.Coroutine _spellProgressCoroutine;
-        public SlotSpellController(global::LdoeClient.Models.Inventories.ISlotModel model, global::Assets.Core.Sync.Views.Inventories.SlotView view, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.SlotSpellController..ctor"); }
+        public SlotSpellController(global::LdoeClient.Models.Inventories.ISlotModel model, global::Assets.Core.Sync.Views.Inventories.SlotView view, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter) { }
         public void UpdateSpell(long startTs, global::Models.Model.Spell.ISpellDescription spellDescription) => throw new global::System.NotImplementedException("RVA 0x5608d30");
         private void StopProgressCoroutine() => throw new global::System.NotImplementedException("RVA 0x560b358");
         private global::System.Collections.IEnumerator UpdateSpellProgress(long startTs, global::Models.Model.Spell.ISpellDescription spell) => throw new global::System.NotImplementedException("RVA 0x560b2c8");

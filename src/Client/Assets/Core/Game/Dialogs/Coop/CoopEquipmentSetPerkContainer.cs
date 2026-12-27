@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x522e05c");
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x522e17c");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x522e29c");
-        public CoopEquipmentSetPerkContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopEquipmentSetPerkContainer..ctor"); }
+        public CoopEquipmentSetPerkContainer() { }
     }
 }

@@ -9,7 +9,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         private const string SentinelId = "__sale_price";
         private const string BaseSentinelId = "__sale_price_base";
         private static readonly global::System.Collections.Generic.HashSet<string> OwnedTypes;
-        private ShopSalePrice() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopSalePrice..ctor"); }
+        private ShopSalePrice() { }
         public void Reconcile(global::Assets.Core.Game.Shop.PackLogic.ShopPacksLogicSupervisor supervisor, global::Assets.Core.Models.Shop.Model.IShopPackModel shopPack) => throw new global::System.NotImplementedException("RVA 0x490bbec");
         private static bool TryResolvePriceMultiplier(global::Assets.Core.Models.Shop.Model.SaleItemState saleItem, out float priceMultiplier) => throw new global::System.NotImplementedException("RVA 0x490c1d8");
         private static void RestoreBasePrice(global::Assets.Core.Game.Shop.PackLogic.ShopPacksLogicSupervisor supervisor) => throw new global::System.NotImplementedException("RVA 0x490c3c0");

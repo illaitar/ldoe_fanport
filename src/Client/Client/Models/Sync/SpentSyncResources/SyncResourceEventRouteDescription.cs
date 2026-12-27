@@ -8,6 +8,6 @@ namespace Client.Models.Sync.SpentSyncResources
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; }
         public global::Assets.Core.Models.Comprasion.IComparison Comparison { get; }
         public string TargetResource { get; }
-        public SyncResourceEventRouteDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Client.Models.Sync.SpentSyncResources.SyncResourceEventRouteDescription..ctor"); }
+        public SyncResourceEventRouteDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle.SelfWorkbenches
         private readonly global::Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.WorkbenchMiniMapController _miniMapController;
         private readonly global::Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.WorkbenchProcessController _processController;
         private readonly global::Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.WorkbenchVisualController _workbenchVisualController;
-        public TimeFuelWorkbenchController(global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchModel slotWorkbench, global::Assets.Core.Sync.Views.Battle.SelfWorkbenchView view, global::Assets.Core.Sync.Models.ISyncCommonCombineModel combineModel, bool enableMinimapIcon, global::Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process.IProcess process) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.TimeFuelWorkbenchController..ctor"); }
+        public TimeFuelWorkbenchController(global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchModel slotWorkbench, global::Assets.Core.Sync.Views.Battle.SelfWorkbenchView view, global::Assets.Core.Sync.Models.ISyncCommonCombineModel combineModel, bool enableMinimapIcon, global::Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process.IProcess process) { }
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x56f3624");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56f37a0");
     }

@@ -9,6 +9,6 @@ namespace Assets.Core.Models.Sync
         public readonly int BorderState;
         public readonly int RewardAnimationState;
         public readonly string RewardSound;
-        public RewardBoxRarityViewDescription(global::System.Collections.Generic.IDictionary<string, object> data) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.RewardBoxRarityViewDescription..ctor"); }
+        public RewardBoxRarityViewDescription(global::System.Collections.Generic.IDictionary<string, object> data) { this = default; }
     }
 }

@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.BoostPopularity
     {
         private readonly global::LdoeClient.Models.PopularityClanBoost.IPopularityClanBoostModel _boostModel;
         private readonly global::Assets.Core.Sync.Controllers.Decor.Sub.BoostPopularity.SyncWelcomeView _view;
-        public BoostWelcomeController(global::LdoeClient.Models.PopularityClanBoost.IPopularityClanBoostModel boostModel, global::Assets.Core.Sync.Controllers.Decor.Sub.BoostPopularity.SyncWelcomeView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.BoostPopularity.BoostWelcomeController..ctor"); }
+        public BoostWelcomeController(global::LdoeClient.Models.PopularityClanBoost.IPopularityClanBoostModel boostModel, global::Assets.Core.Sync.Controllers.Decor.Sub.BoostPopularity.SyncWelcomeView view) { }
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x56766d0");
         private void OnTsChanged() => throw new global::System.NotImplementedException("RVA 0x56768f8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56768fc");

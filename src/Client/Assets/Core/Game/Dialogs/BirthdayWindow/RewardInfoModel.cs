@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Dialogs.BirthdayWindow
         public int Index { get; }
         public bool Claimed { get; private set; }
         public global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo RewardInfo { get; private set; }
-        public RewardInfoModel(string id, int index, global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward reward, global::Assets.Core.Models.Users.PlayerStorageModel storageModel, global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfoSerializer infoSerializer, global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BirthdayWindow.RewardInfoModel..ctor"); }
+        public RewardInfoModel(string id, int index, global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward reward, global::Assets.Core.Models.Users.PlayerStorageModel storageModel, global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfoSerializer infoSerializer, global::Assets.Core.Manager.GameManager manager) { }
         public void ClaimReward(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x52a83a8");
         public void ResetInfo(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Arguments.IArguments arguments = default) => throw new global::System.NotImplementedException("RVA 0x52a8214");
         public void ResetClaimed(global::Assets.Core.Models.Arguments.IArguments arguments = default) => throw new global::System.NotImplementedException("RVA 0x52a8598");

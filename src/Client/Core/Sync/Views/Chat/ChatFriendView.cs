@@ -21,6 +21,6 @@ namespace Core.Sync.Views.Chat
         public void SetOnline(bool isOnline) => throw new global::System.NotImplementedException("RVA 0x57035d0");
         public void ReleaseTexts() => throw new global::System.NotImplementedException("RVA 0x5703638");
         public void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5703668");
-        public ChatFriendView() { throw new global::System.NotImplementedException("RVA Core.Sync.Views.Chat.ChatFriendView..ctor"); }
+        public ChatFriendView() { }
     }
 }

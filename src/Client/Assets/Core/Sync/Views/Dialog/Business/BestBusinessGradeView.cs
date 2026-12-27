@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Dialog.Business
         public void SetName(string name) => throw new global::System.NotImplementedException("RVA 0x547fd44");
         public void SetLevel(string level) => throw new global::System.NotImplementedException("RVA 0x547fde8");
         public void SetImage(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x547fe00");
-        public BestBusinessGradeView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Business.BestBusinessGradeView..ctor"); }
+        public BestBusinessGradeView() { }
     }
 }

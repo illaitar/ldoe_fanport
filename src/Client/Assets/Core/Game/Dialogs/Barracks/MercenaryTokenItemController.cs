@@ -30,6 +30,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52bf64c");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x52bf808");
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x52bf834");
-        public MercenaryTokenItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.MercenaryTokenItemController..ctor"); }
+        public MercenaryTokenItemController() { }
     }
 }

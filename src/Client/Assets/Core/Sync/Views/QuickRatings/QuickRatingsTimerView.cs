@@ -9,6 +9,6 @@ namespace Assets.Core.Sync.Views.QuickRatings
         private global::TMPro.CustomText _timer;
         private readonly global::Utils.ParseTimeSettings _parseTimeSettings;
         public void SetRemainingTime(double remainingTime) => throw new global::System.NotImplementedException("RVA 0x542ab44");
-        public QuickRatingsTimerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.QuickRatings.QuickRatingsTimerView..ctor"); }
+        public QuickRatingsTimerView() { }
     }
 }

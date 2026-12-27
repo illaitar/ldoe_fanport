@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon
     {
         private readonly global::LdoeClient.Models.Battle.IHealthModel _healthModel;
         public PlayerMiniMapIconController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent miniMapIconView, global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription viewDescriptions) : base((global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent)default, (global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon.PlayerMiniMapIconController..ctor"); }
-        public override void Reset() => throw new global::System.NotImplementedException("RVA 0x5752570");
+        public override void Reset() { }
         private void OnDied(string entityId) => throw new global::System.NotImplementedException("RVA 0x5752574");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5752590");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5752754");

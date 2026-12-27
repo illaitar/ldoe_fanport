@@ -17,7 +17,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Requests
         private readonly global::Assets.Core.Sync.Controllers.Social.Clan.Requests.ClanDeclineRequestsController _declineController;
         private global::Assets.Core.Sync.Controllers.Social.Clan.Requests.AbstractClanRequestsController _requestController;
         private int _toggledCount;
-        public ClanRequestsController(global::Assets.Core.Sync.Contexts.SocialClanControllerContext context, global::Assets.Core.Sync.Views.Social.Clan.Requests.ClanRequestsView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Requests.ClanRequestsController..ctor"); }
+        public ClanRequestsController(global::Assets.Core.Sync.Contexts.SocialClanControllerContext context, global::Assets.Core.Sync.Views.Social.Clan.Requests.ClanRequestsView view) { }
         private void AddRequest(string id) => throw new global::System.NotImplementedException("RVA 0x55cf1ec");
         private void RemoveRequest(string id) => throw new global::System.NotImplementedException("RVA 0x55cf690");
         private void OnRequestToggleClicked(global::Assets.Core.Sync.Controllers.Social.Clan.Requests.ClanRequestLineController controller, bool value) => throw new global::System.NotImplementedException("RVA 0x55cf8c0");

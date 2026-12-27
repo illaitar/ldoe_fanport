@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         public void UpdateEvolveWithMercenary(global::Models.Model.Mercenaries.Mercenary.IMercenary mercenary, global::Assets.Core.Models.NewMercenaries.Mercenaries mercenaryCollection) => throw new global::System.NotImplementedException("RVA 0x52b97c4");
         public void ClearEvolveStates() => throw new global::System.NotImplementedException("RVA 0x52b99e4");
         public void ClearGearScore() => throw new global::System.NotImplementedException("RVA 0x52bddd0");
-        public MercenaryGearScoreController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.MercenaryGearScoreController..ctor"); }
+        public MercenaryGearScoreController() { }
     }
 }

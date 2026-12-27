@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Social.Invites
         protected readonly global::LdoeClient.Controllers.Time.TimeController _timeController;
         protected global::Assets.Core.Sync.Controllers.Social.Invites.Message.IInviteMessage _currentMessage;
         protected global::Assets.Core.Sync.Views.Social.Invites.CountdownDialogView _currentView;
-        public InviteDialogController(global::Assets.Core.Sync.Controllers.Social.Invites.InvitesQueueModel invitesQueueModel, global::Assets.Core.Sync.Views.Social.Invites.CountdownDialogView view, global::Assets.Core.Manager.ISoundManager soundManager, global::LdoeClient.Controllers.Time.TimeController timeController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Invites.InviteDialogController..ctor"); }
+        public InviteDialogController(global::Assets.Core.Sync.Controllers.Social.Invites.InvitesQueueModel invitesQueueModel, global::Assets.Core.Sync.Views.Social.Invites.CountdownDialogView view, global::Assets.Core.Manager.ISoundManager soundManager, global::LdoeClient.Controllers.Time.TimeController timeController) { }
         private void OnInviteAdded() => throw new global::System.NotImplementedException("RVA 0x55ae974");
         protected virtual void OnConfirmed() => throw new global::System.NotImplementedException("RVA 0x55ae9c0");
         protected virtual void OnDenied() => throw new global::System.NotImplementedException("RVA 0x55aeb88");

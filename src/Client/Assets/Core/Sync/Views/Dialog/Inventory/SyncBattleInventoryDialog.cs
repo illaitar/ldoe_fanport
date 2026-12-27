@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Views.Dialog.Inventory
         private void OnSpellStarted(long ts, global::Models.Model.Spell.ISpellDescription spellDescription, global::Models.Model.SpellTarget.ISpellTarget spellTarget) => throw new global::System.NotImplementedException("RVA 0x5477bb8");
         protected override void OnHideDispose() => throw new global::System.NotImplementedException("RVA 0x5476edc");
         protected override void OnSceneDispose() => throw new global::System.NotImplementedException("RVA 0x5477c98");
-        protected SyncBattleInventoryDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Inventory.SyncBattleInventoryDialog..ctor"); }
+        protected SyncBattleInventoryDialog() { }
     }
 }

@@ -17,9 +17,9 @@ namespace Assets.Core.Game.Dialogs.Rituals
         {
             get => throw new global::System.NotImplementedException("RVA 0x4ea24f8");
         }
-        public CommuneRitualsModel(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Rituals.CommuneRitualsDescription description) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Rituals.CommuneRitualsModel..ctor"); }
+        public CommuneRitualsModel(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Rituals.CommuneRitualsDescription description) { }
         private global::System.Collections.Generic.IList<string> GetNewRandomRituals(global::System.Collections.Generic.IList<string> previousRituals) => throw new global::System.NotImplementedException("RVA 0x4ea2500");
         public void UpdateTimer() => throw new global::System.NotImplementedException("RVA 0x4ea1d74");
-        private void Reset() => throw new global::System.NotImplementedException("RVA 0x4ea2fc8");
+        private void Reset() { }
     }
 }

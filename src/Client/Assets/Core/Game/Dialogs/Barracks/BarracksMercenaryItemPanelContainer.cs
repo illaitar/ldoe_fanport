@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         {
             get => throw new global::System.NotImplementedException("RVA 0x52ba9c8");
         }
-        public BarracksMercenaryItemPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.BarracksMercenaryItemPanelContainer..ctor"); }
+        public BarracksMercenaryItemPanelContainer() { }
     }
 }

@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha
         private void OnBoxFallen() => throw new global::System.NotImplementedException("RVA 0x496d134");
         private global::System.Collections.IEnumerator PlayOpenAfterrFallSound() => throw new global::System.NotImplementedException("RVA 0x496d19c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x496d230");
-        public ShopGachaBoxController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.ShopGachaBoxController..ctor"); }
+        public ShopGachaBoxController() { }
     }
 }

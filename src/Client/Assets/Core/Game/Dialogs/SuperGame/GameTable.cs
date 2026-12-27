@@ -31,6 +31,6 @@ namespace Assets.Core.Game.Dialogs.SuperGame
         private global::System.Collections.IEnumerator AnimateWin(global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.SuperGame.GameCoin> openedCoins) => throw new global::System.NotImplementedException("RVA 0x4dd8b8c");
         private bool CheckWin() => throw new global::System.NotImplementedException("RVA 0x4dd8a3c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4dd8c3c");
-        public GameTable() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.SuperGame.GameTable..ctor"); }
+        public GameTable() { }
     }
 }

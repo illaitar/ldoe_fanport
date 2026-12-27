@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Controllers.Ui.Chat.Lines.Actions
         {
             get => throw new global::System.NotImplementedException("RVA 0x557c0d8");
         }
-        protected AbstractIgnoreChatAction(global::LdoeClient.Models.Chat.IBlackListModel blackListModel, string id, global::LdoeClient.Models.Chat.MessageValue.IMessageValue message) : base((string)default, (global::LdoeClient.Models.Chat.MessageValue.IMessageValue)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Chat.Lines.Actions.AbstractIgnoreChatAction..ctor"); }
+        protected AbstractIgnoreChatAction(global::LdoeClient.Models.Chat.IBlackListModel blackListModel, string id, global::LdoeClient.Models.Chat.MessageValue.IMessageValue message) : base(id, (global::LdoeClient.Models.Chat.MessageValue.IMessageValue)default) { }
     }
 }

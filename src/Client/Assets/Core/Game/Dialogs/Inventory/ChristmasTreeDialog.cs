@@ -116,7 +116,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             UpdateRatingView();
             if (cell.Stack != null && cell.Stack.GetAmount() > 0)
             {
-                Manager.SoundManager.PlaySound("sounds/new_year_toy");
+                Manager.SoundManager.PlaySound("sounds_new_year_toy");
             }
         }
 

@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Constructor
         public void SetActiveState(bool isActive) => throw new global::System.NotImplementedException("RVA 0x49efa78");
         public void SetRibbonType(int ribbonState) => throw new global::System.NotImplementedException("RVA 0x49efa9c");
         public void SetRibbonTerm(string ribbonText) => throw new global::System.NotImplementedException("RVA 0x49efab8");
-        public UIShopRibbonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopRibbonView..ctor"); }
+        public UIShopRibbonView() { }
     }
 }

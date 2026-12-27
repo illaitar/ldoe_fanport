@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
         private readonly global::LdoeClient.Models.Battle.Stalls.IStallItemsModel _stallItemsModel;
         private readonly global::LdoeClient.Senders.Stalls.TakeItemFromStallSender _takeBackSender;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogs;
-        public TraderStallFastMoveController(global::LdoeClient.Models.Inventories.IInventoryModel backpack, global::LdoeClient.Models.Battle.Stalls.IStallItemsModel stallItemsModel, global::LdoeClient.Senders.Stalls.TakeItemFromStallSender takeBackSender, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.TraderStallFastMoveController..ctor"); }
+        public TraderStallFastMoveController(global::LdoeClient.Models.Inventories.IInventoryModel backpack, global::LdoeClient.Models.Battle.Stalls.IStallItemsModel stallItemsModel, global::LdoeClient.Senders.Stalls.TakeItemFromStallSender takeBackSender, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { }
         private void OnFastMovedToStall(global::LdoeClient.Models.Inventories.InventorySlotValue slot) => throw new global::System.NotImplementedException("RVA 0x5629278");
         private void OnFastMovedToBackpack(global::LdoeClient.Models.Battle.Stalls.IStallItemModel item) => throw new global::System.NotImplementedException("RVA 0x5629490");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56297c0");

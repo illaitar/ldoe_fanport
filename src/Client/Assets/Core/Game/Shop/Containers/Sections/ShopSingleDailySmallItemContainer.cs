@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Containers.Sections
     {
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Game.Shop.RewardInfo.RewardCell RewardCell { get; private set; }
-        public ShopSingleDailySmallItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Sections.ShopSingleDailySmallItemContainer..ctor"); }
+        public ShopSingleDailySmallItemContainer() { }
     }
 }

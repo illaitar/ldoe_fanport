@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Shop.Controllers.Abonement
         public int rewardIndex { get; set; }
         public global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo { get; set; }
         public bool userChoseRandom { get; set; }
-        public BattlePassChooseOneDialogResult(int rewardIndex, global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo, bool userChoseRandom) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Abonement.BattlePassChooseOneDialogResult..ctor"); }
+        public BattlePassChooseOneDialogResult(int rewardIndex, global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo, bool userChoseRandom) { }
         public override string ToString() => throw new global::System.NotImplementedException("RVA 0x49a538c");
         protected virtual bool PrintMembers(global::System.Text.StringBuilder builder) => throw new global::System.NotImplementedException("RVA 0x49a5474");
         public static bool operator !=(global::Assets.Core.Game.Shop.Controllers.Abonement.BattlePassChooseOneDialogResult left, global::Assets.Core.Game.Shop.Controllers.Abonement.BattlePassChooseOneDialogResult right) => throw new global::System.NotImplementedException("RVA 0x49a55a4");
@@ -20,7 +20,7 @@ namespace Assets.Core.Game.Shop.Controllers.Abonement
         public override int GetHashCode() => throw new global::System.NotImplementedException("RVA 0x49a5600");
         public override bool Equals(object obj) => throw new global::System.NotImplementedException("RVA 0x49a57c4");
         public virtual bool Equals(global::Assets.Core.Game.Shop.Controllers.Abonement.BattlePassChooseOneDialogResult other) => throw new global::System.NotImplementedException("RVA 0x49a57c4");
-        protected BattlePassChooseOneDialogResult(global::Assets.Core.Game.Shop.Controllers.Abonement.BattlePassChooseOneDialogResult original) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Abonement.BattlePassChooseOneDialogResult..ctor"); }
+        protected BattlePassChooseOneDialogResult(global::Assets.Core.Game.Shop.Controllers.Abonement.BattlePassChooseOneDialogResult original) { }
         public void Deconstruct(out int rewardIndex, out global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo, out bool userChoseRandom) => throw new global::System.NotImplementedException("RVA 0x49a59c4");
     }
 }

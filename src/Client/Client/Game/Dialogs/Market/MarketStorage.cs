@@ -18,7 +18,7 @@ namespace Client.Game.Dialogs.Market
             get => throw new global::System.NotImplementedException("RVA 0x512b314");
             set => throw new global::System.NotImplementedException("RVA 0x512e5b0");
         }
-        public MarketStorage(global::Assets.Core.Models.Users.Player player, string marketId) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.MarketStorage..ctor"); }
+        public MarketStorage(global::Assets.Core.Models.Users.Player player, string marketId) { }
         public static int GetBoughtCount(global::Assets.Core.Models.Users.Player player, string marketId, string trackingId) => throw new global::System.NotImplementedException("RVA 0x512f248");
         public global::System.Collections.Generic.List<int> GetItems(string poolId) => throw new global::System.NotImplementedException("RVA 0x512cb38");
         public global::System.Collections.Generic.List<int> GetStates(string poolId) => throw new global::System.NotImplementedException("RVA 0x512ce84");

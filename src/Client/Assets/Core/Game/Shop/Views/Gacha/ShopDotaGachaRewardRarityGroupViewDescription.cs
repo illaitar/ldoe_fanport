@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Views.Gacha
         public int RarityState { get; }
         public string RarityTerm { get; }
         public string RaritySound { get; }
-        public ShopDotaGachaRewardRarityGroupViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Gacha.ShopDotaGachaRewardRarityGroupViewDescription..ctor"); }
+        public ShopDotaGachaRewardRarityGroupViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

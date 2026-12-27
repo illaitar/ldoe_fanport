@@ -22,6 +22,6 @@ namespace Assets.Core.Game.Shop.Constructor
         public global::Assets.Core.Models.ElementalDamageRules.IElementalAttackViewDescription ElementalDescriptionList;
         public bool HasModules;
         public string ModulesText;
-        public ConstructorItemData() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.ConstructorItemData..ctor"); }
+        public ConstructorItemData() { }
     }
 }

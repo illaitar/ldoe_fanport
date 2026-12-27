@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.QuickTournament
         private readonly global::LdoeClient.Models.QuickRatings.IQuickRatingModel _quickRating;
         private readonly global::UnityEngine.YieldInstruction _waitFrame;
         private global::UnityEngine.Coroutine _tickCoroutine;
-        public QuickRatingTimerController(global::Assets.Core.Sync.Views.QuickRatings.QuickRatingsTimerView view, global::LdoeClient.Models.QuickRatings.IQuickRatingModel quickRating) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.QuickTournament.QuickRatingTimerController..ctor"); }
+        public QuickRatingTimerController(global::Assets.Core.Sync.Views.QuickRatings.QuickRatingsTimerView view, global::LdoeClient.Models.QuickRatings.IQuickRatingModel quickRating) { }
         private void StartTimer() => throw new global::System.NotImplementedException("RVA 0x55edd34");
         private global::System.Collections.IEnumerator Tick() => throw new global::System.NotImplementedException("RVA 0x55ede60");
         private void StopTimer() => throw new global::System.NotImplementedException("RVA 0x55ede20");

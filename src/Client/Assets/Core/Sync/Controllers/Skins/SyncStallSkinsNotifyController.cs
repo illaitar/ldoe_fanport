@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Skins
     public class SyncStallSkinsNotifyController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::System.Collections.Generic.List<global::LdoeClient.Controllers.Controller> _controllers;
-        public SyncStallSkinsNotifyController(global::LdoeClient.Models.IStallSkinsModel stallSkinsModel, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncStallSkinsViewDescription> stallSkinsViewDescriptions, global::Assets.Core.Sync.Controllers.Skins.SyncQueueNotifyController notifyController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Skins.SyncStallSkinsNotifyController..ctor"); }
+        public SyncStallSkinsNotifyController(global::LdoeClient.Models.IStallSkinsModel stallSkinsModel, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncStallSkinsViewDescription> stallSkinsViewDescriptions, global::Assets.Core.Sync.Controllers.Skins.SyncQueueNotifyController notifyController) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55e1df0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55e1f24");
     }

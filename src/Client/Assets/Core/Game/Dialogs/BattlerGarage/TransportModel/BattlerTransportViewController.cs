@@ -17,9 +17,9 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.TransportModel
         private void OnTransportSelected(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryTransportDescription> self, global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryTransportDescription olditem, global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryTransportDescription newitem) => throw new global::System.NotImplementedException("RVA 0x52ae9e0");
         private void DisposeCurrentModel() => throw new global::System.NotImplementedException("RVA 0x52ae520");
         private void InstantiateModel(global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryTransportDescription transportDescription) => throw new global::System.NotImplementedException("RVA 0x52ae5d4");
-        private void OnEnable() => throw new global::System.NotImplementedException("RVA 0x52aea08");
-        private void OnDisable() => throw new global::System.NotImplementedException("RVA 0x52aeaa4");
+        private void OnEnable() { }
+        private void OnDisable() { }
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52aeac8");
-        public BattlerTransportViewController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.TransportModel.BattlerTransportViewController..ctor"); }
+        public BattlerTransportViewController() { }
     }
 }

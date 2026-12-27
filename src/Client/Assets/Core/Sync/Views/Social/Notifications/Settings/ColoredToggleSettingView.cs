@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Social.Notifications.Settings
         [global::UnityEngine.SerializeField]
         private global::UnityEngine.UI.Image _background;
         public void SetColor(global::UnityEngine.Color color) => throw new global::System.NotImplementedException("RVA 0x541c5f8");
-        public ColoredToggleSettingView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Notifications.Settings.ColoredToggleSettingView..ctor"); }
+        public ColoredToggleSettingView() { }
     }
 }

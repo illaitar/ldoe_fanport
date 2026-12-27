@@ -35,7 +35,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Members
         {
             get => throw new global::System.NotImplementedException("RVA 0x55d2680");
         }
-        public ClanMemberController(global::LdoeClient.Models.Tournaments.TournamentMemberCollectionController tournaments, global::LdoeClient.Models.Clan.IClanMembersModel clanMembersModel, global::LdoeClient.Models.Clan.IClanMemberModel member, global::Assets.Core.Sync.Views.Social.Clan.Members.ClanMemberView view, global::Core.Sync.ViewDescriptions.ClanRanksViewDescription ranksViewDescription, global::Framework.Legacy.Core.Now.INow now, global::Assets.Core.Sync.Views.Social.SocialDialogDescription socialDialogDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Members.ClanMemberController..ctor"); }
+        public ClanMemberController(global::LdoeClient.Models.Tournaments.TournamentMemberCollectionController tournaments, global::LdoeClient.Models.Clan.IClanMembersModel clanMembersModel, global::LdoeClient.Models.Clan.IClanMemberModel member, global::Assets.Core.Sync.Views.Social.Clan.Members.ClanMemberView view, global::Core.Sync.ViewDescriptions.ClanRanksViewDescription ranksViewDescription, global::Framework.Legacy.Core.Now.INow now, global::Assets.Core.Sync.Views.Social.SocialDialogDescription socialDialogDescription) { }
         private void SetOnline(bool isOnline) => throw new global::System.NotImplementedException("RVA 0x55d29c0");
         private void UpdateRank() => throw new global::System.NotImplementedException("RVA 0x55d29dc");
         public void UpdateManageLabel() => throw new global::System.NotImplementedException("RVA 0x55d2be0");

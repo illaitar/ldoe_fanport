@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Controllers.Inbox
         {
             get => throw new global::System.NotImplementedException("RVA 0x5648230");
         }
-        public NotifyInboxMessageWrapper(string header, string body, string footer) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inbox.NotifyInboxMessageWrapper..ctor"); }
+        public NotifyInboxMessageWrapper(string header, string body, string footer) { }
     }
 }

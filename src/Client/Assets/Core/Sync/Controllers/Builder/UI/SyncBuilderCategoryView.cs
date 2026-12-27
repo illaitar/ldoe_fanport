@@ -9,6 +9,6 @@ namespace Assets.Core.Sync.Controllers.Builder.UI
         private global::Assets.Core.Game.UI.State.StateGroup _stateGroup;
         public override void Select(bool isSelected) => throw new global::System.NotImplementedException("RVA 0x56a456c");
         public override void Enable(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x56a4590");
-        public SyncBuilderCategoryView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.UI.SyncBuilderCategoryView..ctor"); }
+        public SyncBuilderCategoryView() { }
     }
 }

@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Dialogs.WinFailBattler
         public global::I2.Loc.Localize RightButtonText;
         [global::UnityEngine.HeaderAttribute("Rewards")]
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.RewardCell> RewardCells;
-        public WinFailBattlerDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.WinFailBattler.WinFailBattlerDialogContainer..ctor"); }
+        public WinFailBattlerDialogContainer() { }
     }
 }

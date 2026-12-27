@@ -9,8 +9,8 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.Item
         private readonly global::Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.Item.SyncShopBuyItemDialogView _view;
         private readonly global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription _itemViewDescription;
         private readonly global::Assets.Core.Manager.GameManager _manager;
-        public SyncShopItemDialogInfoController(global::Assets.Core.Game.Shop.Controllers.SyncDaily.SyncDailyShopSlotInfo.ISyncDailyShopSlotInfo slotInfo, global::Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.Item.SyncShopBuyItemDialogView view, global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription itemViewDescription, global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.Item.SyncShopItemDialogInfoController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x49e1b14");
+        public SyncShopItemDialogInfoController(global::Assets.Core.Game.Shop.Controllers.SyncDaily.SyncDailyShopSlotInfo.ISyncDailyShopSlotInfo slotInfo, global::Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.Item.SyncShopBuyItemDialogView view, global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription itemViewDescription, global::Assets.Core.Manager.GameManager manager) { }
+        private void Update() { }
         private void SetSold() => throw new global::System.NotImplementedException("RVA 0x49e1d50");
         private void SetOwned() => throw new global::System.NotImplementedException("RVA 0x49e1d6c");
         private void SetDefault() => throw new global::System.NotImplementedException("RVA 0x49e1d98");

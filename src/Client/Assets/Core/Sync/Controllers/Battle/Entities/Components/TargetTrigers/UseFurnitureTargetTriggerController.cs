@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers
         private readonly global::LdoeClient.Models.Battle.Entities.Components.ISlotFurnitureComponentModel _slotModel;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers.IUseFurnitureStrategy _useStrategy;
         private readonly string _triggerId;
-        public UseFurnitureTargetTriggerController(global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent triggers, global::LdoeClient.Models.Battle.Entities.Components.ISlotFurnitureComponentModel slotModel, string triggerId, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers.IUseFurnitureStrategy useStrategy) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers.UseFurnitureTargetTriggerController..ctor"); }
+        public UseFurnitureTargetTriggerController(global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent triggers, global::LdoeClient.Models.Battle.Entities.Components.ISlotFurnitureComponentModel slotModel, string triggerId, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers.IUseFurnitureStrategy useStrategy) { }
         private void UpdateTrigger() => throw new global::System.NotImplementedException("RVA 0x574f89c");
         private void OnSlotOccupied() => throw new global::System.NotImplementedException("RVA 0x574f970");
         private void OnSlotReleased() => throw new global::System.NotImplementedException("RVA 0x574f974");

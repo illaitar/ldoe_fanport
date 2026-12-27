@@ -6,7 +6,7 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
     public sealed class ShopPackLocalTimerViewDescription : global::Assets.Core.Models.Description.TypedDescription, global::Assets.Core.Game.Shop.Views.Packs.Logic.IShopPackTimerViewDescription, global::Assets.Core.Models.Description.IDescription, global::Assets.Core.Models.Identified.IIdentified
     {
         public string LocalTimerId { get; }
-        public ShopPackLocalTimerViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLocalTimerViewDescription..ctor"); }
+        public ShopPackLocalTimerViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public bool IsTimerActive(global::Assets.Core.Models.Entity.IEntity entity) => throw new global::System.NotImplementedException("RVA 0x48a48f4");
         public global::System.TimeSpan GetRemainingTime(global::Assets.Core.Models.Entity.IEntity entity) => throw new global::System.NotImplementedException("RVA 0x48a4a50");
     }

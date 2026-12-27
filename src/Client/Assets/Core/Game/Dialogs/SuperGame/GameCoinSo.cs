@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.SuperGame
     public class GameCoinSo : global::UnityEngine.ScriptableObject
     {
         public global::UnityEngine.Mesh[] Coins;
-        public GameCoinSo() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.SuperGame.GameCoinSo..ctor"); }
+        public GameCoinSo() { }
     }
 }

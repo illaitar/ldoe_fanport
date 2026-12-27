@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
     {
         private readonly global::Assets.Core.Sync.Controllers.Inventories.Stall.IStallLikesView _view;
         private readonly global::LdoeClient.Models.Battle.Stalls.IStallLikesModel _model;
-        public StallLikesController(global::Assets.Core.Sync.Controllers.Inventories.Stall.IStallLikesView view, global::LdoeClient.Models.Battle.Stalls.IStallLikesModel model) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.StallLikesController..ctor"); }
+        public StallLikesController(global::Assets.Core.Sync.Controllers.Inventories.Stall.IStallLikesView view, global::LdoeClient.Models.Battle.Stalls.IStallLikesModel model) { }
         private void UpdateLikes() => throw new global::System.NotImplementedException("RVA 0x562571c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x562583c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5625934");

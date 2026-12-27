@@ -38,6 +38,6 @@ namespace Assets.Core.Game.Dialogs.Rates
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x4ea55b8");
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x4ea47a8");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4ea577c");
-        public RatesDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Rates.RatesDialog..ctor"); }
+        public RatesDialog() { }
     }
 }

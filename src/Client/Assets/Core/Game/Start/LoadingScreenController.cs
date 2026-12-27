@@ -43,7 +43,7 @@ namespace Assets.Core.Game.Start
             {
                 alpha = Mathf.MoveTowards(alpha, 1f, Time.deltaTime * Speed);
                 Alpha = alpha;
-                yield return new WaitForEndOfFrame();
+                yield return Application.isBatchMode ? null : new WaitForEndOfFrame();
             }
         }
 
@@ -84,7 +84,7 @@ namespace Assets.Core.Game.Start
             {
                 alpha = Mathf.MoveTowards(alpha, 0f, Time.deltaTime * Speed);
                 Alpha = alpha;
-                yield return new WaitForEndOfFrame();
+                yield return Application.isBatchMode ? null : new WaitForEndOfFrame();
             }
 
             LoadingScreenRoot.SetActive(View, false);

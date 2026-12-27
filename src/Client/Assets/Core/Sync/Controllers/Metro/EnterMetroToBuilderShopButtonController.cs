@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Metro
         private readonly global::LdoeClient.Models.Battle.IFindBattleModel _findBattleModel;
         private readonly global::LdoeClient.Models.Battle.IBattleModel _battleModel;
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
-        public EnterMetroToBuilderShopButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView view, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Metro.EnterMetroToBuilderShopButtonController..ctor"); }
+        public EnterMetroToBuilderShopButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView view, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::Assets.Core.Manager.ISoundManager soundManager) { }
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x55f59c8");
         private void OnFail(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x55f5b18");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55f5b34");

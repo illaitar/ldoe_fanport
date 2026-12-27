@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Shop.Views.Gacha
         public string ItemsSentTerm { get; }
         public global::System.Collections.Generic.Dictionary<string, string> RewardsImages { get; }
         public string PetRankTerm { get; }
-        public ShopFullHeightDotaGachaViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Gacha.ShopFullHeightDotaGachaViewDescription..ctor"); }
+        public ShopFullHeightDotaGachaViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public override global::System.ValueTuple<global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo>, global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo>> GetViewRewardsInfo(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x48aa010");
     }
 }

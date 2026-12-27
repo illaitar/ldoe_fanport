@@ -9,6 +9,6 @@ namespace Samsung
         public string mPurchaseId;
         public string mStatusString;
         public int mStatusCode;
-        public ConsumeVo() { throw new global::System.NotImplementedException("RVA Samsung.ConsumeVo..ctor"); }
+        public ConsumeVo() { }
     }
 }

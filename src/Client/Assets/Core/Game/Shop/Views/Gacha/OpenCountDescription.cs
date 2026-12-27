@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views.Gacha
     {
         public string OpenCountAmountId { get; }
         public int RarityState { get; }
-        public OpenCountDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Gacha.OpenCountDescription..ctor"); }
+        public OpenCountDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

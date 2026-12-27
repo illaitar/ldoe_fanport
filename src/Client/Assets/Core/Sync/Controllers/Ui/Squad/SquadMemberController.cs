@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Squad
         private readonly global::Assets.Core.Sync.Views.Ui.Squad.SquadPanelView _squadPanelView;
         private readonly global::Assets.Core.Manager.IObjectsCacheManager _cacheManager;
         private global::Assets.Core.Sync.Views.Ui.Squad.SquadMemberView _squadMemberView;
-        public SquadMemberController(global::Assets.Core.Manager.ISoundManager soundManager, global::LdoeClient.Models.Squad.ISquadModel squadModel, global::LdoeClient.Models.Squad.ISquadMemberModel squadMemberModel, global::LdoeClient.Models.Squad.ISquadMembersModel squadMembersModel, global::Assets.Core.Sync.Views.Ui.Squad.SquadPanelView squadPanelView, global::Assets.Core.Manager.IObjectsCacheManager cacheManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Squad.SquadMemberController..ctor"); }
+        public SquadMemberController(global::Assets.Core.Manager.ISoundManager soundManager, global::LdoeClient.Models.Squad.ISquadModel squadModel, global::LdoeClient.Models.Squad.ISquadMemberModel squadMemberModel, global::LdoeClient.Models.Squad.ISquadMembersModel squadMembersModel, global::Assets.Core.Sync.Views.Ui.Squad.SquadPanelView squadPanelView, global::Assets.Core.Manager.IObjectsCacheManager cacheManager) { }
         private void OnKickButtonClick() => throw new global::System.NotImplementedException("RVA 0x55543e8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55546f0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5554f78");

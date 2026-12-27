@@ -7,6 +7,6 @@ namespace Assets.Core.Sync.Controllers.Decor
     {
         public event global::System.Action Completed;
         public void CallComplete() => throw new global::System.NotImplementedException("RVA 0x5667148");
-        public SyncNpcAnimatorListener() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncNpcAnimatorListener..ctor"); }
+        public SyncNpcAnimatorListener() { }
     }
 }

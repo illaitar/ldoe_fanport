@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
         private readonly global::Assets.Core.Sync.Views.Inventories.StallInventoryView _view;
         private readonly global::LdoeClient.Models.Battle.Stalls.IStallTitleModel _stallTitle;
         private readonly global::LdoeClient.Models.IClientTagModel _stallOwnerTag;
-        public StallBannerController(global::Assets.Core.Sync.Views.Inventories.StallInventoryView view, global::LdoeClient.Models.Battle.Stalls.IStallModel stall) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.StallBannerController..ctor"); }
+        public StallBannerController(global::Assets.Core.Sync.Views.Inventories.StallInventoryView view, global::LdoeClient.Models.Battle.Stalls.IStallModel stall) { }
         private void UpdateBanner() => throw new global::System.NotImplementedException("RVA 0x5622448");
         private void OnTagChanged(string oldBattleTag, string newBattleTag) => throw new global::System.NotImplementedException("RVA 0x5622504");
         private void UpdateTag() => throw new global::System.NotImplementedException("RVA 0x5622508");

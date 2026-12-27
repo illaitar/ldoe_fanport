@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
         {
             get => throw new global::System.NotImplementedException("RVA 0x489637c");
         }
-        public ShopCollectionPacksViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopCollectionPacksViewDescription..ctor"); }
+        public ShopCollectionPacksViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         public string Icon { get; }
         public string Name { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount Amount { get; }
-        public MercenaryStatDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.MercenaryStatDescription..ctor"); }
+        public MercenaryStatDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

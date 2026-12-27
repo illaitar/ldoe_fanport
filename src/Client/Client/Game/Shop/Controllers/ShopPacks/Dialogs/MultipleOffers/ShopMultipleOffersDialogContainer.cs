@@ -27,6 +27,6 @@ namespace Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers
         {
             get => throw new global::System.NotImplementedException("RVA 0x4fddacc");
         }
-        public ShopMultipleOffersDialogContainer() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.ShopMultipleOffersDialogContainer..ctor"); }
+        public ShopMultipleOffersDialogContainer() { }
     }
 }

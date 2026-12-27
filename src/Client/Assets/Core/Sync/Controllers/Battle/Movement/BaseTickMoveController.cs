@@ -21,9 +21,9 @@ namespace Assets.Core.Sync.Controllers.Battle.Movement
         {
             get => throw new global::System.NotImplementedException("RVA 0x56f7950");
         }
-        protected BaseTickMoveController(global::Assets.Core.Sync.Controllers.MoveWrappers.IMoveWrapper moveWrapper, global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView view, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::LdoeClient.Models.Battle.IClientWorldEntities simulatedEntities) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Movement.BaseTickMoveController..ctor"); }
+        protected BaseTickMoveController(global::Assets.Core.Sync.Controllers.MoveWrappers.IMoveWrapper moveWrapper, global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView view, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::LdoeClient.Models.Battle.IClientWorldEntities simulatedEntities) { }
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x56f7350");
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x56f74f0");
+        public void Update() { }
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x56f7540");
         protected abstract void Update(global::UnityEngine.Vector3 position, float speed, float angle);
         protected bool IsMoving(global::UnityEngine.Vector3 position) => throw new global::System.NotImplementedException("RVA 0x56f7590");

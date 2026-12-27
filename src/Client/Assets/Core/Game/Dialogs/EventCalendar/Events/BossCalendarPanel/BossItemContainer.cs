@@ -40,6 +40,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel
         public void SetState(bool isEnable, bool isClaimed) => throw new global::System.NotImplementedException("RVA 0x51c9ff0");
         public void SetIcon(global::UnityEngine.Sprite sprite, global::UnityEngine.Color color) => throw new global::System.NotImplementedException("RVA 0x51ca024");
         public void SetRarity(int rarity) => throw new global::System.NotImplementedException("RVA 0x51ca08c");
-        public BossItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.BossItemContainer..ctor"); }
+        public BossItemContainer() { }
     }
 }

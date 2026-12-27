@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.Views.Payment
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement SelectionRequirement { get; private set; }
         public global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription TruePaymentDescription { get; }
         public global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription FalsePaymentDescription { get; }
-        public RequirementPaymentDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Payment.RequirementPaymentDescription..ctor"); }
+        public RequirementPaymentDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
         public override global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription GetActualPaymentDescription(global::Assets.Core.Models.Users.Player player) => throw new global::System.NotImplementedException("RVA 0x4893dbc");
         public void SetupTrueRequirement() => throw new global::System.NotImplementedException("RVA 0x4893e8c");
     }

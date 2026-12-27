@@ -19,7 +19,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         {
             get => throw new global::System.NotImplementedException("RVA 0x574b99c");
         }
-        public WeaponController(global::LdoeClient.Models.Inventories.ISlotModel slot, global::Assets.Core.Sync.Views.Battle.Entities.Components.Body.BodyComponent bodyComponent, bool isUi, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription> itemViewDescriptions, bool hasShadow) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.WeaponController..ctor"); }
+        public WeaponController(global::LdoeClient.Models.Inventories.ISlotModel slot, global::Assets.Core.Sync.Views.Battle.Entities.Components.Body.BodyComponent bodyComponent, bool isUi, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription> itemViewDescriptions, bool hasShadow) { }
         public void Show() => throw new global::System.NotImplementedException("RVA 0x574ba20");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x574bc20");
         public void Lock() => throw new global::System.NotImplementedException("RVA 0x574bc40");

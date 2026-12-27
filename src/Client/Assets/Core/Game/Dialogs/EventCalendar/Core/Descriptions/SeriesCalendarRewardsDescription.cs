@@ -7,7 +7,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions
     {
         private readonly global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward>> _periodRewards;
         public override global::System.Collections.Generic.IList<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward> DefaultRewards { get; }
-        public SeriesCalendarRewardsDescription(global::System.Collections.Generic.IDictionary<string, object> node) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.SeriesCalendarRewardsDescription..ctor"); }
+        public SeriesCalendarRewardsDescription(global::System.Collections.Generic.IDictionary<string, object> node) : base(node) { }
         public override global::System.Collections.Generic.IList<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward> GetRewards(global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription eventDescription, global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments, global::System.Nullable<long> periodIndex = default) => throw new global::System.NotImplementedException("RVA 0x51e196c");
     }
 }

@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Dialogs.ArenaDialog.Descriptions
         public int RateAmount { get; }
         public string StartActionId { get; }
         public global::System.Collections.Generic.IList<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward> Rewards { get; }
-        public ArenaItemViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.ArenaDialog.Descriptions.ArenaItemViewDescription..ctor"); }
+        public ArenaItemViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
         public bool CheckToFight(global::Assets.Core.Models.Users.Player player) => throw new global::System.NotImplementedException("RVA 0x52d4714");
         public void StartFight(global::Assets.Core.Models.Users.Player player) => throw new global::System.NotImplementedException("RVA 0x52d4984");
     }

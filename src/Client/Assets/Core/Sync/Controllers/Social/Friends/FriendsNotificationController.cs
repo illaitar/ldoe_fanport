@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Social.Friends
         private readonly global::System.Collections.Generic.Dictionary<global::LdoeClient.Models.Friends.IFriendModel, global::LdoeClient.Controllers.Controller> _onlineControllers;
         private global::Assets.Core.Models.Sync.Notifications.SideNotificationModel _sideNotification;
         private global::LdoeClient.Models.Friends.IFriendsModel _friends;
-        public FriendsNotificationController(global::Assets.Core.Manager.GameManager gameManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Friends.FriendsNotificationController..ctor"); }
+        public FriendsNotificationController(global::Assets.Core.Manager.GameManager gameManager) { }
         private void AddOnlineController(global::LdoeClient.Models.Friends.IFriendModel friend) => throw new global::System.NotImplementedException("RVA 0x55b4000");
         private void RemoveOnlineController(global::LdoeClient.Models.Friends.IFriendModel friend) => throw new global::System.NotImplementedException("RVA 0x55b40b0");
         private void OnFriendMemberAdded(global::LdoeClient.Models.Friends.IFriendModel friend) => throw new global::System.NotImplementedException("RVA 0x55b4140");

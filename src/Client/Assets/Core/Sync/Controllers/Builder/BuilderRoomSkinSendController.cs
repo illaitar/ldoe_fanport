@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Builder
     public class BuilderRoomSkinSendController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::System.Collections.Generic.IEnumerable<global::LdoeClient.Controllers.IController> _controllers;
-        public BuilderRoomSkinSendController(global::LdoeClient.Models.Builder.IBuilderRoomSkinPredictionModel roomSkinModel, global::LdoeClient.Senders.Builder.BuilderRoomSkin.IBuilderRoomSkinSender sender) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.BuilderRoomSkinSendController..ctor"); }
+        public BuilderRoomSkinSendController(global::LdoeClient.Models.Builder.IBuilderRoomSkinPredictionModel roomSkinModel, global::LdoeClient.Senders.Builder.BuilderRoomSkin.IBuilderRoomSkinSender sender) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x569da9c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x569dda8");
     }

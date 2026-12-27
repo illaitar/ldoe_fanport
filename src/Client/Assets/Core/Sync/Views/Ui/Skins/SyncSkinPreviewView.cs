@@ -48,6 +48,6 @@ namespace Assets.Core.Sync.Views.Ui.Skins
         {
             get => throw new global::System.NotImplementedException("RVA 0x5415a10");
         }
-        public SyncSkinPreviewView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Skins.SyncSkinPreviewView..ctor"); }
+        public SyncSkinPreviewView() { }
     }
 }

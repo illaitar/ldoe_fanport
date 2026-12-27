@@ -26,7 +26,7 @@ namespace Assets.Assets.Core.Sync.Utils
             {
                 get => throw new global::System.NotImplementedException("RVA 0x53d4bbc");
             }
-            public PingTask(string clusterId, string host) { throw new global::System.NotImplementedException("RVA Assets.Assets.Core.Sync.Utils.ClusterSelector.PingTask..ctor"); }
+            public PingTask(string clusterId, string host) { }
             public void Destroy() => throw new global::System.NotImplementedException("RVA 0x53d4bc4");
         }
 
@@ -42,7 +42,7 @@ namespace Assets.Assets.Core.Sync.Utils
         {
             get => throw new global::System.NotImplementedException("RVA 0x53d4a60");
         }
-        public ClusterSelector(global::UnityEngine.MonoBehaviour monoBehaviour, global::Framework.Legacy.Core.Collection.IReadOnlyCollection<global::Models.Model.ClusterDescription.IClusterDescription> clusters, global::LdoeClient.Utils.INetworkStatistic statistic) { throw new global::System.NotImplementedException("RVA Assets.Assets.Core.Sync.Utils.ClusterSelector..ctor"); }
+        public ClusterSelector(global::UnityEngine.MonoBehaviour monoBehaviour, global::Framework.Legacy.Core.Collection.IReadOnlyCollection<global::Models.Model.ClusterDescription.IClusterDescription> clusters, global::LdoeClient.Utils.INetworkStatistic statistic) { }
         public void CheckCluster() => throw new global::System.NotImplementedException("RVA 0x53d47b4");
         public global::Framework.Legacy.Core.Awaiter.IAwaiter<string> GetClusterAsync() => throw new global::System.NotImplementedException("RVA 0x53d4848");
         public void GetCluster(global::System.Action<string> callback) => throw new global::System.NotImplementedException("RVA 0x53d4960");

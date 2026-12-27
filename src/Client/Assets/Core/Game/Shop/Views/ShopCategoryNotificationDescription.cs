@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Shop.Views
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount Amount { get; }
         public bool IsUseIcon { get; }
         public string IconId { get; }
-        public ShopCategoryNotificationDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.ShopCategoryNotificationDescription..ctor"); }
+        public ShopCategoryNotificationDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

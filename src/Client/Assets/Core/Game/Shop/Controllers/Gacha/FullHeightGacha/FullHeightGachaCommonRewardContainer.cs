@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha
         public void UpdateCount(int amount) => throw new global::System.NotImplementedException("RVA 0x497e5c8");
         public void SetImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x497e664");
         public void SetRarityState(int state) => throw new global::System.NotImplementedException("RVA 0x497e67c");
-        public FullHeightGachaCommonRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.FullHeightGachaCommonRewardContainer..ctor"); }
+        public FullHeightGachaCommonRewardContainer() { }
     }
 }

@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         private void StopSound() => throw new global::System.NotImplementedException("RVA 0x56692a0");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5669358");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x566940c");
-        public SyncSoundDecorController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncSoundDecorController..ctor"); }
+        public SyncSoundDecorController() { }
     }
 }

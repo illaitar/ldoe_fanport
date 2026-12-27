@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Behaviours.Battle
     {
         private readonly global::LdoeClient.Models.Inventories.InventorySlotValue _slotValue;
         private readonly global::Assets.Core.Sync.Controllers.Inventories.InventoriesItemManager _itemManager;
-        public UseBattleInventoryItemBehaviour(global::LdoeClient.Models.Battle.IHealthModel playerHealthModel, global::LdoeClient.Models.Inventories.InventorySlotValue slotValue, global::Assets.Core.Sync.Controllers.Inventories.InventoriesItemManager itemManager, global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription viewDescription) : base((global::LdoeClient.Models.Battle.IHealthModel)default, (string)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Behaviours.Battle.UseBattleInventoryItemBehaviour..ctor"); }
+        public UseBattleInventoryItemBehaviour(global::LdoeClient.Models.Battle.IHealthModel playerHealthModel, global::LdoeClient.Models.Inventories.InventorySlotValue slotValue, global::Assets.Core.Sync.Controllers.Inventories.InventoriesItemManager itemManager, global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription viewDescription) : base((global::LdoeClient.Models.Battle.IHealthModel)default, (string)default) { }
         public override bool Check() => throw new global::System.NotImplementedException("RVA 0x5642fa8");
         public override void Use() => throw new global::System.NotImplementedException("RVA 0x5643160");
     }

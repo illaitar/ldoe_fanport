@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Decor
     {
         private readonly global::Assets.Core.Sync.Views.BikePlaceView _view;
         private readonly global::LdoeClient.Models.Battle.Bikes.IBikeModel _model;
-        public HomeBikeMinimapIconController(global::Assets.Core.Sync.Views.BikePlaceView view, global::LdoeClient.Models.Battle.Bikes.IBikeModel model) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.HomeBikeMinimapIconController..ctor"); }
+        public HomeBikeMinimapIconController(global::Assets.Core.Sync.Views.BikePlaceView view, global::LdoeClient.Models.Battle.Bikes.IBikeModel model) { }
         private void UpdateIcon() => throw new global::System.NotImplementedException("RVA 0x565f480");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x565f53c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x565f634");

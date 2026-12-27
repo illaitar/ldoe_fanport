@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons.CellsControllers
         protected override void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x4fc6adc");
         protected override void InnerOnPointerDown() => throw new global::System.NotImplementedException("RVA 0x4fc6b08");
         protected override void InnerOnPointerUp() => throw new global::System.NotImplementedException("RVA 0x4fc6c8c");
-        public WeatherDialogItem() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.CellsControllers.WeatherDialogItem..ctor"); }
+        public WeatherDialogItem() { }
     }
 }

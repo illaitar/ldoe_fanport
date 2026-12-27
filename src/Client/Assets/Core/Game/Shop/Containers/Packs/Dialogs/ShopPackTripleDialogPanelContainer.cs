@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         public global::UnityEngine.Animation BoughtAnimation;
         public global::UnityEngine.Animation SelectingAnimation;
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackDialogItemController> Items;
-        public ShopPackTripleDialogPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackTripleDialogPanelContainer..ctor"); }
+        public ShopPackTripleDialogPanelContainer() { }
     }
 }

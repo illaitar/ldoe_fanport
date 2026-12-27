@@ -39,6 +39,6 @@ namespace Assets.Core.Game.Dialogs.Store.Containers
         public void SetElementalModifierActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x4e28224");
         public void SetElementalModifierSpriteItem(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x4e282c0");
         public void SetElementalModifierDescription(string description) => throw new global::System.NotImplementedException("RVA 0x4e28358");
-        public InboxItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.Containers.InboxItemContainer..ctor"); }
+        public InboxItemContainer() { }
     }
 }

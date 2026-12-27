@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs.AutoPassLocation
         private readonly global::Assets.Core.Sync.Views.AutoPass.AutoPassSilverView _view;
         private readonly global::LdoeClient.Models.GlobalMap.AutoPass.IAutoPassRewardModel _autoPassModel;
         private readonly global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription _viewDescription;
-        public AutoPassSilverController(global::Assets.Core.Sync.Views.AutoPass.AutoPassSilverView view, global::LdoeClient.Models.GlobalMap.AutoPass.IAutoPassRewardModel autoPassModel, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.AutoPassLocation.AutoPassSilverController..ctor"); }
+        public AutoPassSilverController(global::Assets.Core.Sync.Views.AutoPass.AutoPassSilverView view, global::LdoeClient.Models.GlobalMap.AutoPass.IAutoPassRewardModel autoPassModel, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription viewDescription) { }
         private void UpdateSilver() => throw new global::System.NotImplementedException("RVA 0x551b6d0");
         private void OnRewardsUpdated() => throw new global::System.NotImplementedException("RVA 0x551b93c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x551b940");

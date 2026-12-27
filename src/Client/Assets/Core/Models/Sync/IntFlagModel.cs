@@ -15,7 +15,7 @@ namespace Assets.Core.Models.Sync
         {
             get => throw new global::System.NotImplementedException("RVA 0x5b9eb70");
         }
-        public IntFlagModel(string key, int defaultValue = 0) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.IntFlagModel..ctor"); }
+        public IntFlagModel(string key, int defaultValue = 0) { }
         public void Serialize(global::Assets.Core.Any.ISerializeWriter writer) => throw new global::System.NotImplementedException("RVA 0x5b9eb78");
     }
 }

@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x5451740");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5451750");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x5451780");
-        public SyncDailyGiftDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncDailyGiftDialog..ctor"); }
+        public SyncDailyGiftDialog() { }
     }
 }

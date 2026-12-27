@@ -22,6 +22,6 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Views
         }
         public global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpRewardItemView> InstantiateRewards(global::System.Collections.Generic.IEnumerable<bool> rewardOrder) => throw new global::System.NotImplementedException("RVA 0x546bdb8");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x546c170");
-        public PvpRewardPanelView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpRewardPanelView..ctor"); }
+        public PvpRewardPanelView() { }
     }
 }

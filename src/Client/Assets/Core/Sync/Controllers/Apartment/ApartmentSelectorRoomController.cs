@@ -10,11 +10,11 @@ namespace Assets.Core.Sync.Controllers.Apartment
         private readonly global::Assets.Core.Sync.Views.Apartment.ApartmentRoomView _view;
         private readonly global::UnityEngine.Camera _camera;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
-        public ApartmentSelectorRoomController(global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::LdoeClient.Models.Builder.IBuilderUiInputModel model, global::Assets.Core.Sync.Views.Apartment.ApartmentRoomView view, global::UnityEngine.Camera camera, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.ApartmentSelectorRoomController..ctor"); }
+        public ApartmentSelectorRoomController(global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::LdoeClient.Models.Builder.IBuilderUiInputModel model, global::Assets.Core.Sync.Views.Apartment.ApartmentRoomView view, global::UnityEngine.Camera camera, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void CheckSelectedRoomCollider(global::UnityEngine.Ray ray) => throw new global::System.NotImplementedException("RVA 0x5760dfc");
         private void OnTapped() => throw new global::System.NotImplementedException("RVA 0x5760fe0");
         private void OnTap(global::Assets.Core.Game.Battle.Touch.TouchControllerGesture gesture) => throw new global::System.NotImplementedException("RVA 0x57610bc");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5761208");
+        private void Update() { }
         private void OnCategoryChanged() => throw new global::System.NotImplementedException("RVA 0x57612e0");
         private void OnRoomChanged() => throw new global::System.NotImplementedException("RVA 0x576149c");
         private void OnModeChanged(bool isEnable) => throw new global::System.NotImplementedException("RVA 0x57614a0");

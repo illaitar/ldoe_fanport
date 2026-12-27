@@ -48,6 +48,6 @@ namespace Assets.Core.Sync.Views.Social.Friends
         public void RemoveFriendLine(global::Assets.Core.Sync.Views.Social.Friends.SocialFriendView line) => throw new global::System.NotImplementedException("RVA 0x541e888");
         public void SortViews(global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.Social.Friends.SocialFriendView> list) => throw new global::System.NotImplementedException("RVA 0x541e91c");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x541eab8");
-        public SocialFriendsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Friends.SocialFriendsView..ctor"); }
+        public SocialFriendsView() { }
     }
 }

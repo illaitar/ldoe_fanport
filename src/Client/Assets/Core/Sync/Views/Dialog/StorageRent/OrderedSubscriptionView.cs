@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Dialog.StorageRent
         {
             get => throw new global::System.NotImplementedException("RVA 0x5460ff8");
         }
-        public OrderedSubscriptionView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.StorageRent.OrderedSubscriptionView..ctor"); }
+        public OrderedSubscriptionView() { }
     }
 }

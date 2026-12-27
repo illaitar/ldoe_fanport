@@ -8,8 +8,8 @@ namespace Assets.Core.Models.Shop.ShopRedirect
         public static readonly global::Assets.Core.Models.Shop.ShopRedirect.ShopRedirectDescription Empty;
         public bool HasRedirect { get; }
         public string Value { get; }
-        private ShopRedirectDescription() : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopRedirect.ShopRedirectDescription..ctor"); }
-        protected ShopRedirectDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopRedirect.ShopRedirectDescription..ctor"); }
+        private ShopRedirectDescription() : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { }
+        protected ShopRedirectDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
         public virtual global::System.Collections.Generic.Dictionary<string, object> GetShopDialogParams() => throw new global::System.NotImplementedException("RVA 0x5bc96d4");
     }
 }

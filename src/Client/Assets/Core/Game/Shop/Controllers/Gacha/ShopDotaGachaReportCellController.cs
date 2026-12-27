@@ -32,6 +32,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha
         public void SetElementalModifierActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x496bf00");
         public void SetElementalModifierSpriteItem(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x496bf9c");
         public void SetElementalModifierDescription(string description) => throw new global::System.NotImplementedException("RVA 0x496c034");
-        public ShopDotaGachaReportCellController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.ShopDotaGachaReportCellController..ctor"); }
+        public ShopDotaGachaReportCellController() { }
     }
 }

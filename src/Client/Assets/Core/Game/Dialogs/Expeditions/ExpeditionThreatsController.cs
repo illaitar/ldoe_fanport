@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::Assets.Core.Game.Dialogs.Expeditions.Expedition _currentExpedition;
         private readonly global::Assets.Core.Game.Dialogs.Expeditions.MercenariesPanelContainer _container;
-        public ExpeditionThreatsController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Expeditions.MercenariesPanelContainer container, global::Assets.Core.Game.Dialogs.Expeditions.Expedition currentExpedition) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ExpeditionThreatsController..ctor"); }
+        public ExpeditionThreatsController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Expeditions.MercenariesPanelContainer container, global::Assets.Core.Game.Dialogs.Expeditions.Expedition currentExpedition) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x518c5b0");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x518c9e8");
     }

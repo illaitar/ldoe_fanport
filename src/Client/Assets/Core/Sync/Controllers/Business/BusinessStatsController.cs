@@ -10,12 +10,12 @@ namespace Assets.Core.Sync.Controllers.Business
         private readonly global::Models.Model.Long.ILong _clanPopularity;
         private readonly global::LdoeClient.Models.Battle.Stalls.IStallModel _playerStall;
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncBusinessGradeViewDescription> _viewDescriptions;
-        public BusinessStatsController(global::Assets.Core.Sync.Views.Dialog.Business.BusinessStatsView view, global::LdoeClient.Models.Battle.Business.IBusinessModel business, global::Models.Model.Long.ILong clanPopularity, global::LdoeClient.Models.Battle.Stalls.IStallModel playerStall, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncBusinessGradeViewDescription> viewDescriptions) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Business.BusinessStatsController..ctor"); }
+        public BusinessStatsController(global::Assets.Core.Sync.Views.Dialog.Business.BusinessStatsView view, global::LdoeClient.Models.Battle.Business.IBusinessModel business, global::Models.Model.Long.ILong clanPopularity, global::LdoeClient.Models.Battle.Stalls.IStallModel playerStall, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncBusinessGradeViewDescription> viewDescriptions) { }
         private void UpdateGrade() => throw new global::System.NotImplementedException("RVA 0x568c880");
         private void UpdateSpeech() => throw new global::System.NotImplementedException("RVA 0x568c93c");
         private void UpdatePlayerPopularity() => throw new global::System.NotImplementedException("RVA 0x568cb0c");
         private void UpdateClanPopularity() => throw new global::System.NotImplementedException("RVA 0x568cc44");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x568cd00");
+        private void Update() { }
         private void OnValueChanged(global::Models.Model.Long.ILong model, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x568cd28");
         private void OnGradeCountChanged(int oldValue, int newValue) => throw new global::System.NotImplementedException("RVA 0x568cd2c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x568cd30");

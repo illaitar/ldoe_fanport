@@ -41,6 +41,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha
         public void UpdateMercenaryReward(string titleTerm, int amount, global::Assets.Core.Game.SyncRewardInfo.MercenaryRewardType rewardTypeState, int rarityState, global::UnityEngine.Sprite sprite, global::UnityEngine.Sprite factionSprite) => throw new global::System.NotImplementedException("RVA 0x497e8c4");
         public void UpdateBottomTip(string term) => throw new global::System.NotImplementedException("RVA 0x497e9e4");
         public void UpdateRewardState(global::Assets.Core.Game.SyncRewardInfo.MercenaryRewardType type) => throw new global::System.NotImplementedException("RVA 0x497e9fc");
-        public FullHeightGachaRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.FullHeightGachaRewardContainer..ctor"); }
+        public FullHeightGachaRewardContainer() { }
     }
 }

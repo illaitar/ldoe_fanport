@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers
     {
         private readonly global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.AnnouncePanelBattlePassView _view;
         private readonly global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassViewDescription _viewDescription;
-        public AnnounceNextSeasonPanelController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.AnnouncePanelBattlePassView view, global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.AnnounceNextSeasonPanelController..ctor"); }
+        public AnnounceNextSeasonPanelController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.AnnouncePanelBattlePassView view, global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassViewDescription viewDescription) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x548ec30");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x548ed10");
     }

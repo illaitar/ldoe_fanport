@@ -5,6 +5,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
 {
     public class MinerParasiteView : global::Assets.Core.Sync.Views.Battle.Entities.BaseEnemyCharacterView
     {
-        public MinerParasiteView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.MinerParasiteView..ctor"); }
+        public MinerParasiteView() { }
     }
 }

@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine
         public string LockedDescription { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement UnlockRequirement { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement CompleteRequirement { get; }
-        public VaccineGlobalEventViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccineGlobalEventViewDescription..ctor"); }
+        public VaccineGlobalEventViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
         private static global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement BuildRequirement(global::System.Collections.Generic.IDictionary<string, object> requirementNode) => throw new global::System.NotImplementedException("RVA 0x4e41ab0");
     }
 }

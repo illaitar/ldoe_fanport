@@ -17,6 +17,6 @@ namespace Core.Sync.Views.Chat
         public void SetContentOffset(float topOffset, bool showLastMessage) => throw new global::System.NotImplementedException("RVA 0x57030a0");
         public void SetLayoutHorizontal() => throw new global::System.NotImplementedException("RVA 0x5704880");
         public void SetLayoutVertical() => throw new global::System.NotImplementedException("RVA 0x5704884");
-        public ChatScrollerView() { throw new global::System.NotImplementedException("RVA Core.Sync.Views.Chat.ChatScrollerView..ctor"); }
+        public ChatScrollerView() { }
     }
 }

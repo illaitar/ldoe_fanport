@@ -33,6 +33,6 @@ namespace Assets.Core.Sync.Views.QuickRatings
         public void SetPoints(int points) => throw new global::System.NotImplementedException("RVA 0x542a63c");
         public void SetIsPlayer(bool isPlayer) => throw new global::System.NotImplementedException("RVA 0x542a67c");
         private global::UnityEngine.Color GetColor(int placement) => throw new global::System.NotImplementedException("RVA 0x542a594");
-        public QuickRatingsParticipantView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.QuickRatings.QuickRatingsParticipantView..ctor"); }
+        public QuickRatingsParticipantView() { }
     }
 }

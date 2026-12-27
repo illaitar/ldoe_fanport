@@ -17,7 +17,7 @@ namespace Assets.Core.Sync.Controllers.Social.Invites
         {
             get => throw new global::System.NotImplementedException("RVA 0x55afa7c");
         }
-        protected SocialInviteWrapper(long showTime, long serverExpirationTs, global::Framework.Legacy.Core.Now.INow now) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Invites.SocialInviteWrapper..ctor"); }
+        protected SocialInviteWrapper(long showTime, long serverExpirationTs, global::Framework.Legacy.Core.Now.INow now) { }
         public abstract void SendAcceptInvite();
     }
 }

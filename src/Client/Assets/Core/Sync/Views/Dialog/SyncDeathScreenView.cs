@@ -39,6 +39,6 @@ namespace Assets.Core.Sync.Views.Dialog
         private void OnReviveButtonClick() => throw new global::System.NotImplementedException("RVA 0x545207c");
         public void SetProgressVisible(bool isVisible) => throw new global::System.NotImplementedException("RVA 0x54520f4");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x5452150");
-        public SyncDeathScreenView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncDeathScreenView..ctor"); }
+        public SyncDeathScreenView() { }
     }
 }

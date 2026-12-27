@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         public void Init(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x4e8275c");
         public void Fill(global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ChestEventStackViewDescription> viewDescriptionList) => throw new global::System.NotImplementedException("RVA 0x4e82b80");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e84f98");
-        public ChestEventRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ChestEventRewardController..ctor"); }
+        public ChestEventRewardController() { }
     }
 }

@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Tasks
         [global::UnityEngine.SerializeField]
         private global::TMPro.CustomText _description;
         public void SetDescription(string description) => throw new global::System.NotImplementedException("RVA 0x5417ce8");
-        public TaskDescriptionView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Tasks.TaskDescriptionView..ctor"); }
+        public TaskDescriptionView() { }
     }
 }

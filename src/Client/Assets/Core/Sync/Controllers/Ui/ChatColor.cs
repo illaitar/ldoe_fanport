@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Controllers.Ui
     {
         public string Id;
         public global::UnityEngine.Color Color;
-        public ChatColor() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.ChatColor..ctor"); }
+        public ChatColor() { }
     }
 }

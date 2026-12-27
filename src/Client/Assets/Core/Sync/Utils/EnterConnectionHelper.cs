@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Utils
         private void OnConnected() => throw new global::System.NotImplementedException("RVA 0x54c96e8");
         private void OnFailed() => throw new global::System.NotImplementedException("RVA 0x54c98ac");
         private void RemoveListeners() => throw new global::System.NotImplementedException("RVA 0x54c9718");
-        public EnterConnectionHelper() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.EnterConnectionHelper..ctor"); }
+        public EnterConnectionHelper() { }
     }
 }

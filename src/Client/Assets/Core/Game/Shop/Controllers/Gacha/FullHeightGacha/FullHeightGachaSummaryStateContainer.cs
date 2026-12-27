@@ -93,6 +93,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha
         }
         public void SetItemsSentTerm(string term) => throw new global::System.NotImplementedException("RVA 0x497f150");
         public void SetCount(int amount) => throw new global::System.NotImplementedException("RVA 0x497f168");
-        public FullHeightGachaSummaryStateContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.FullHeightGachaSummaryStateContainer..ctor"); }
+        public FullHeightGachaSummaryStateContainer() { }
     }
 }

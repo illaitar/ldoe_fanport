@@ -7,7 +7,7 @@ namespace Assets.Core.Models.Sync
     {
         public global::Models.Maths.Vector2D Size { get; }
         public string PrefabAddressables { get; }
-        public SyncLocationThemeDecorationViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncLocationThemeDecorationViewDescription..ctor"); }
+        public SyncLocationThemeDecorationViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         private void DebugAddressables() => throw new global::System.NotImplementedException("RVA 0x5ba3210");
     }
 }

@@ -19,7 +19,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54f5990");
         }
-        public VomitCommand(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, string id, string groupId, global::UnityEngine.Transform targetTransform, float targetMarkSize, global::Models.SpellCastChecker.ISpellCastChecker spellCastChecker, int selfId) : base((global::Assets.Core.Sync.Contexts.CommandGenerateContext)default, (string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.VomitCommand..ctor"); }
+        public VomitCommand(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, string id, string groupId, global::UnityEngine.Transform targetTransform, float targetMarkSize, global::Models.SpellCastChecker.ISpellCastChecker spellCastChecker, int selfId) : base((global::Assets.Core.Sync.Contexts.CommandGenerateContext)default, id, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         protected override void UseSpell() => throw new global::System.NotImplementedException("RVA 0x54f5860");
     }
 }

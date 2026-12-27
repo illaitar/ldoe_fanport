@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog.Contai
         public global::UnityEngine.GameObject Root;
         public global::TMPro.CustomText Amount;
         public global::UnityEngine.UI.Image Image;
-        public MidSeasonPanelRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog.Containers.MidSeasonPanelRewardContainer..ctor"); }
+        public MidSeasonPanelRewardContainer() { }
     }
 }

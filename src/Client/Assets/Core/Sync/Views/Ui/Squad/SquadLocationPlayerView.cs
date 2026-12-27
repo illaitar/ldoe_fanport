@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
     public class SquadLocationPlayerView : global::Assets.Core.Sync.Views.SimpleView
     {
         public void RotateTo(global::UnityEngine.Vector3 targetPosition) => throw new global::System.NotImplementedException("RVA 0x54133a8");
-        public SquadLocationPlayerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadLocationPlayerView..ctor"); }
+        public SquadLocationPlayerView() { }
     }
 }

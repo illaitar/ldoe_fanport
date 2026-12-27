@@ -23,6 +23,6 @@ namespace Assets.Core.Sync.Views.Inventories
         {
             get => throw new global::System.NotImplementedException("RVA 0x542f06c");
         }
-        public DormitoryTasksView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.DormitoryTasksView..ctor"); }
+        public DormitoryTasksView() { }
     }
 }

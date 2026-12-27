@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopSelectItemsPackDialog
         public global::Assets.Core.Game.UI.SwipeControl SwipeControl;
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Controllers.ShopSelectItemsPackDialog.ShopSelectItemsPackItemController> Items;
         public global::Assets.Core.Any.Tween.LineAnimation ScrollAnimation;
-        public ShopSelectItemsPackRewardsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopSelectItemsPackDialog.ShopSelectItemsPackRewardsContainer..ctor"); }
+        public ShopSelectItemsPackRewardsContainer() { }
     }
 }

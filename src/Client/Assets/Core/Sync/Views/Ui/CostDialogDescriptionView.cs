@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Ui
         public void SetHeader(string text) => throw new global::System.NotImplementedException("RVA 0x540f2fc");
         public void SetAmount<T>(T amount) => throw new global::System.NotImplementedException("RVA 0x65eaa90");
         public void SetDescription(string description) => throw new global::System.NotImplementedException("RVA 0x540f314");
-        public CostDialogDescriptionView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.CostDialogDescriptionView..ctor"); }
+        public CostDialogDescriptionView() { }
     }
 }

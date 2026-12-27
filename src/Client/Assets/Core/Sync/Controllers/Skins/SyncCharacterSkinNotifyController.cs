@@ -13,10 +13,10 @@ namespace Assets.Core.Sync.Controllers.Skins
         private readonly global::Assets.Core.Models.Users.Player _player;
         private readonly global::LdoeClient.Models.Skins.ISkinsModel _skinsModel;
         private readonly global::System.Collections.Generic.Dictionary<global::LdoeClient.Models.Skins.ISkinModel, string> _syncSkinsToGroup;
-        public SyncCharacterSkinNotifyController(global::LdoeClient.Models.Skins.ISkinModel skinModel, global::Assets.Core.Models.Sync.Skins.SyncSkinDescription skinDescription, global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinViewDescription viewDescription, global::Assets.Core.Models.Users.Player player, global::Assets.Core.Sync.Controllers.Skins.SyncQueueNotifyController notifyController, string notifyHeader, global::LdoeClient.Models.Skins.ISkinsModel skinsModel, global::System.Collections.Generic.Dictionary<global::LdoeClient.Models.Skins.ISkinModel, string> syncSkinsToGroup) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Skins.SyncCharacterSkinNotifyController..ctor"); }
+        public SyncCharacterSkinNotifyController(global::LdoeClient.Models.Skins.ISkinModel skinModel, global::Assets.Core.Models.Sync.Skins.SyncSkinDescription skinDescription, global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinViewDescription viewDescription, global::Assets.Core.Models.Users.Player player, global::Assets.Core.Sync.Controllers.Skins.SyncQueueNotifyController notifyController, string notifyHeader, global::LdoeClient.Models.Skins.ISkinsModel skinsModel, global::System.Collections.Generic.Dictionary<global::LdoeClient.Models.Skins.ISkinModel, string> syncSkinsToGroup) { }
         private void OnRequirementCompleted() => throw new global::System.NotImplementedException("RVA 0x55dee14");
         private void OnUnlockChanged() => throw new global::System.NotImplementedException("RVA 0x55def30");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x55dee18");
+        private void Update() { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55df08c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55df270");
     }

@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::UnityEngine.GameObject Root { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::I2.Loc.Localize TaskTitle { get; private set; }
-        public CoopTaskItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopTaskItemContainer..ctor"); }
+        public CoopTaskItemContainer() { }
     }
 }

@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         [global::UnityEngine.SerializeField]
         private global::UnityEngine.GameObject _consumableFuel;
         public void SetEnable(bool isEnable) => throw new global::System.NotImplementedException("RVA 0x54bbb50");
-        public ConsumableFuelViewComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.ConsumableFuelViewComponent..ctor"); }
+        public ConsumableFuelViewComponent() { }
     }
 }

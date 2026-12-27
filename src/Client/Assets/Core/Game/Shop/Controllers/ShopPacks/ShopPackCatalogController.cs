@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
     public class ShopPackCatalogController : global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackStandardController
     {
         public override void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.ShopDialogController shopController, global::Assets.Core.Game.Shop.SectionsBuilder.ShopPackViewInfo packViewInfo) => throw new global::System.NotImplementedException("RVA 0x49b0fe8");
-        public ShopPackCatalogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackCatalogController..ctor"); }
+        public ShopPackCatalogController() { }
     }
 }

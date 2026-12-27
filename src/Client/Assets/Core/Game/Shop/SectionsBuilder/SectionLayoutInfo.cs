@@ -7,7 +7,7 @@ namespace Assets.Core.Game.Shop.SectionsBuilder
     {
         public global::Assets.Core.Game.Shop.Views.Sections.ShopSectionViewDescription SectionView { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.SectionsBuilder.ShopPackViewInfo> AssignedPacks { get; }
-        public SectionLayoutInfo(global::Assets.Core.Game.Shop.Views.Sections.ShopSectionViewDescription sectionView) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.SectionsBuilder.SectionLayoutInfo..ctor"); }
+        public SectionLayoutInfo(global::Assets.Core.Game.Shop.Views.Sections.ShopSectionViewDescription sectionView) { }
         public bool CheckToAdd(global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase newPack) => throw new global::System.NotImplementedException("RVA 0x48b489c");
     }
 }

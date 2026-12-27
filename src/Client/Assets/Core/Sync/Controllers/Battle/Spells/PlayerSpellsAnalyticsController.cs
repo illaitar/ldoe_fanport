@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Spells
     {
         private readonly global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext _context;
         private global::System.Collections.Generic.HashSet<string> _coopSkills;
-        public PlayerSpellsAnalyticsController(global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Spells.PlayerSpellsAnalyticsController..ctor"); }
+        public PlayerSpellsAnalyticsController(global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext context) { }
         public void OnCastComplete(global::Models.Model.Spell.ISpellDescription spellDescription) => throw new global::System.NotImplementedException("RVA 0x56be9b8");
         private void PrepareForClanCoop() => throw new global::System.NotImplementedException("RVA 0x56bda80");
     }

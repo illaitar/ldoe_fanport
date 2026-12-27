@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Utils
         {
             get => throw new global::System.NotImplementedException("RVA 0x54d5c5c");
         }
-        public TransformValue(long ts, global::UnityEngine.Vector3 position) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.TransformValue..ctor"); }
+        public TransformValue(long ts, global::UnityEngine.Vector3 position) { }
     }
 }

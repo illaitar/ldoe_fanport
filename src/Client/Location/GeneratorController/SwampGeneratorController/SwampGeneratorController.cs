@@ -369,7 +369,7 @@ namespace Location.GeneratorController.SwampGeneratorController
         // PORTED_RVA: 0x5595434
         private void CreateFollowingWaterPlane()
         {
-            GameObject prefab = _parameters.BundleLoader.Get<GameObject>("prefab/SwampWater");
+            GameObject prefab = _parameters.BundleLoader.Get<GameObject>("prefab_SwampWater");
             GameObject instance = Instantiate(prefab, Vector3.zero, Quaternion.identity, transform);
             _waterFollowComponent = instance.GetComponent<GameObjectFollowTarget>();
             Renderer waterRenderer = instance.GetComponentInChildren<Renderer>();

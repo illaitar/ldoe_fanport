@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Social.Invites
         {
             get => throw new global::System.NotImplementedException("RVA 0x55afc14");
         }
-        public SquadReadyCheckFailModel(global::LdoeClient.Models.IUserTempModel userTempModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Invites.SquadReadyCheckFailModel..ctor"); }
+        public SquadReadyCheckFailModel(global::LdoeClient.Models.IUserTempModel userTempModel) { }
         private void OnUpdated() => throw new global::System.NotImplementedException("RVA 0x55b136c");
         public void AddListener() => throw new global::System.NotImplementedException("RVA 0x55b14c0");
         public void RemoveListener() => throw new global::System.NotImplementedException("RVA 0x55b15b4");

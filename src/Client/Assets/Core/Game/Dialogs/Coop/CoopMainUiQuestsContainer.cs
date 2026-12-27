@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::Assets.Core.Game.UI.State.StateElementBase ShowState { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Coop.CoopQuestItemContainer> QuestsContainers { get; private set; }
-        public CoopMainUiQuestsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopMainUiQuestsContainer..ctor"); }
+        public CoopMainUiQuestsContainer() { }
     }
 }

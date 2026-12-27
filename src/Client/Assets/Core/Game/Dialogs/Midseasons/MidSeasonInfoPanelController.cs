@@ -17,10 +17,10 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4fbdccc");
         protected override void OnShow(global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonViewDescription description) => throw new global::System.NotImplementedException("RVA 0x4fbdcd0");
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x4fbe0d0");
+        public void Update() { }
         private void SetTime(double time) => throw new global::System.NotImplementedException("RVA 0x4fbe044");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x4fbe2b4");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4fbe40c");
-        public MidSeasonInfoPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonInfoPanelController..ctor"); }
+        public MidSeasonInfoPanelController() { }
     }
 }

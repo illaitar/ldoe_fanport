@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Views.Dialog
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5439684");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x5439720");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x5439730");
-        public SyncCurrencyInfoDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncCurrencyInfoDialog..ctor"); }
+        public SyncCurrencyInfoDialog() { }
     }
 }

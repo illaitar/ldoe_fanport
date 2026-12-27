@@ -6,7 +6,7 @@ namespace Core.Game.Shop.Controllers.Abonement
     public class ServerFreeAbonementRewardExecutor : global::Core.Game.Shop.Controllers.Abonement.ServerAbonementRewardExecutor
     {
         private readonly global::Assets.Core.Models.Shop.ShopAbonement.Circuit _circuit;
-        public ServerFreeAbonementRewardExecutor(global::Assets.Core.Manager.GameManager manager, global::Core.Game.Shop.Controllers.Abonement.ServerResourceData resourceData, string abonementId, global::Assets.Core.Models.Shop.ShopAbonement.Circuit circuit) : base((global::Assets.Core.Manager.GameManager)default, (global::Core.Game.Shop.Controllers.Abonement.ServerResourceData)default, (string)default, (bool)default) { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.Abonement.ServerFreeAbonementRewardExecutor..ctor"); }
+        public ServerFreeAbonementRewardExecutor(global::Assets.Core.Manager.GameManager manager, global::Core.Game.Shop.Controllers.Abonement.ServerResourceData resourceData, string abonementId, global::Assets.Core.Models.Shop.ShopAbonement.Circuit circuit) : base((global::Assets.Core.Manager.GameManager)default, (global::Core.Game.Shop.Controllers.Abonement.ServerResourceData)default, abonementId, (bool)default) { }
         protected override global::Assets.Core.Manager.ServerCommands.ClientCommand GetCommand(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x5c1fed0");
     }
 }

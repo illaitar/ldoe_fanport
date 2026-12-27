@@ -14,7 +14,7 @@ namespace Assets.Core.Game.Dialogs.Coop
         private double _endTs;
         private bool _thereIsEndTs;
         private bool _isAttached;
-        public CoopLeaderboardClanInfoPanelController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.CoopLeaderboardDialogDescription dialogDescription, global::Assets.Core.Game.Dialogs.Coop.CoopLeaderboardClanInfoPanelContainer container, global::LdoeClient.Models.Tournaments.TournamentMemberModelController tournamentMember) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopLeaderboardClanInfoPanelController..ctor"); }
+        public CoopLeaderboardClanInfoPanelController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.CoopLeaderboardDialogDescription dialogDescription, global::Assets.Core.Game.Dialogs.Coop.CoopLeaderboardClanInfoPanelContainer container, global::LdoeClient.Models.Tournaments.TournamentMemberModelController tournamentMember) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x523ec7c");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x523efac");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x523ee34");

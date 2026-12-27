@@ -16,6 +16,6 @@ namespace Core.Sync.ViewDescriptions
         public global::UnityEngine.Color32 GetColorByType(global::Core.Sync.ViewDescriptions.StatusRequestType group) => throw new global::System.NotImplementedException("RVA 0x5706138");
         public string GetColorHex(global::Core.Sync.ViewDescriptions.StatusRequestType group) => throw new global::System.NotImplementedException("RVA 0x5706194");
         private string ColorToHex(global::UnityEngine.Color32 color) => throw new global::System.NotImplementedException("RVA 0x57061f8");
-        public StatusRequestColorsViewDescription() { throw new global::System.NotImplementedException("RVA Core.Sync.ViewDescriptions.StatusRequestColorsViewDescription..ctor"); }
+        public StatusRequestColorsViewDescription() { }
     }
 }

@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Inbox
         public void Show(global::Assets.Core.Sync.Controllers.Inbox.IInboxMessageWrapper wrapper) => throw new global::System.NotImplementedException("RVA 0x7e6bfb0");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x7e6c0a0");
         protected abstract void InnerShow(T wrapper);
-        protected BaseInboxMessageView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inbox.BaseInboxMessageView`1..ctor"); }
+        protected BaseInboxMessageView() { }
     }
 }

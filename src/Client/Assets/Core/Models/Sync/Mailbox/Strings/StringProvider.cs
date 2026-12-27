@@ -5,7 +5,7 @@ namespace Assets.Core.Models.Sync.Mailbox.Strings
 {
     public abstract class StringProvider : global::Assets.Core.Models.Sync.Mailbox.Strings.IStringProvider
     {
-        protected StringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.Strings.StringProvider..ctor"); }
+        protected StringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
         public abstract string GetString(global::Assets.Core.Models.Entity.EntityContext context);
     }
 }

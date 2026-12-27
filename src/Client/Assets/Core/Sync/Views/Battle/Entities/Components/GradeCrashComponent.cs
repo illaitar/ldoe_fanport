@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         {
             get => throw new global::System.NotImplementedException("RVA 0x54bc3f8");
         }
-        public GradeCrashComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.GradeCrashComponent..ctor"); }
+        public GradeCrashComponent() { }
     }
 }

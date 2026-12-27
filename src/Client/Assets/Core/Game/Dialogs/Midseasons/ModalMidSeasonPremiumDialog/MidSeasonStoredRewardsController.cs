@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog
         private void MoveScrollToRight() => throw new global::System.NotImplementedException("RVA 0x4fc3ce4");
         private void RemoveListeners() => throw new global::System.NotImplementedException("RVA 0x4fc3df8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4fc3ef0");
-        public MidSeasonStoredRewardsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog.MidSeasonStoredRewardsController..ctor"); }
+        public MidSeasonStoredRewardsController() { }
     }
 }

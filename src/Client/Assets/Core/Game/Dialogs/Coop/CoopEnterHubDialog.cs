@@ -31,6 +31,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         protected override void OnBackgroundButtonClick() => throw new global::System.NotImplementedException("RVA 0x5223c68");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x5223c70");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x5223c80");
-        public CoopEnterHubDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopEnterHubDialog..ctor"); }
+        public CoopEnterHubDialog() { }
     }
 }

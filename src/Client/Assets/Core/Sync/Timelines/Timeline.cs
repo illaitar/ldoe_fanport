@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Timelines
         private readonly global::LdoeClient.Timelines.TimelineData[] _timeline;
         private int _currentTimelineIndex;
         private int _lastTimelineIndex;
-        public Timeline(long period, global::LdoeClient.Models.Battle.INavGridModel navGridModel, global::LdoeClient.Models.Battle.IMoveModel model, global::LdoeClient.Models.Battle.INavModel navModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Timelines.Timeline..ctor"); }
+        public Timeline(long period, global::LdoeClient.Models.Battle.INavGridModel navGridModel, global::LdoeClient.Models.Battle.IMoveModel model, global::LdoeClient.Models.Battle.INavModel navModel) { }
         public global::LdoeClient.Timelines.TimelineData Get(long ts) => throw new global::System.NotImplementedException("RVA 0x54d7768");
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x54d7f84");
         private global::LdoeClient.Timelines.TimelineData Interpolate(global::LdoeClient.Timelines.TimelineData prevData, global::LdoeClient.Timelines.TimelineData nextData, long ts) => throw new global::System.NotImplementedException("RVA 0x54d79c0");

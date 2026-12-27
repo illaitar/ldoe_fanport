@@ -13,7 +13,7 @@ namespace Client.Game.Shop.Controllers.OfferChain
         {
             get => throw new global::System.NotImplementedException("RVA 0x4fe7bd0");
         }
-        public ShopOfferChainDialogController(global::Assets.Core.Manager.GameManager manager, string prefabKey, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, (string)default, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.OfferChain.ShopOfferChainDialogController..ctor"); }
+        public ShopOfferChainDialogController(global::Assets.Core.Manager.GameManager manager, string prefabKey, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, prefabKey, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4fe7dbc");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x4fe7f04");
         private global::Assets.Core.Game.Shop.Payment.IPayment CreateAndAttachPaymentForPack(global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription description, global::Client.Game.Shop.Controllers.OfferChain.ShopOfferChainItemCellView cellView, out global::Assets.Core.Game.Shop.Payment.PaymentHandler priceReadyHandler) => throw new global::System.NotImplementedException("RVA 0x4fe9210");

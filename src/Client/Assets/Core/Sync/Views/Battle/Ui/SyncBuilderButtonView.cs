@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         private global::UnityEngine.UI.Image _icon;
         public override void Enable() => throw new global::System.NotImplementedException("RVA 0x54b36d4");
         public override void Disable() => throw new global::System.NotImplementedException("RVA 0x54b36fc");
-        public SyncBuilderButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.SyncBuilderButtonView..ctor"); }
+        public SyncBuilderButtonView() { }
     }
 }

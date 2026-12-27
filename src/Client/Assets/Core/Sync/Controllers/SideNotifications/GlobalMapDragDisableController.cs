@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.SideNotifications
     {
         private readonly global::Assets.Core.Sync.Views.SideNotificationView _view;
         private readonly global::CameraDrag _cameraDrag;
-        public GlobalMapDragDisableController(global::Assets.Core.Sync.Views.SideNotificationView view, global::CameraDrag cameraDrag) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.SideNotifications.GlobalMapDragDisableController..ctor"); }
+        public GlobalMapDragDisableController(global::Assets.Core.Sync.Views.SideNotificationView view, global::CameraDrag cameraDrag) { }
         private void OnDragStart() => throw new global::System.NotImplementedException("RVA 0x55e209c");
         private void OnDragEnd() => throw new global::System.NotImplementedException("RVA 0x55e20b8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55e20d4");

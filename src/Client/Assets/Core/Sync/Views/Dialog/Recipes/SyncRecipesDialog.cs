@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.Views.Dialog.Recipes
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x54687f4");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5468904");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x546893c");
-        public SyncRecipesDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Recipes.SyncRecipesDialog..ctor"); }
+        public SyncRecipesDialog() { }
     }
 }

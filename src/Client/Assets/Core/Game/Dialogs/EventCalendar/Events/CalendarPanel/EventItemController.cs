@@ -31,6 +31,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel
         public void RefreshState() => throw new global::System.NotImplementedException("RVA 0x51d1384");
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x51d1ad4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51d1b6c");
-        public EventItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel.EventItemController..ctor"); }
+        public EventItemController() { }
     }
 }

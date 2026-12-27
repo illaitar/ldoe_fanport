@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
         public bool PriceButtonAlwaysOn { get; }
         public int ButtonState { get; private set; }
         public bool IsItemIcon { get; }
-        protected ShopPackWithPriceStatesViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopPackWithPriceStatesViewDescription..ctor"); }
+        protected ShopPackWithPriceStatesViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

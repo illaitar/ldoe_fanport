@@ -31,6 +31,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
         }
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x54b7ae8");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x54b7b5c");
-        public CarAlarmEntityView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.CarAlarmEntityView..ctor"); }
+        public CarAlarmEntityView() { }
     }
 }

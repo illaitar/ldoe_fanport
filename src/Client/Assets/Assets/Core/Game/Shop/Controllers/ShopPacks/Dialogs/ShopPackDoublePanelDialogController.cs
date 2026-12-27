@@ -38,7 +38,7 @@ namespace Assets.Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         private global::Assets.Core.Models.Shop.Model.IShopPackModel _shopPackModel;
         public void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.ShopPackDoublePanelViewDescription panelViewDescription, global::Assets.Core.Game.Shop.Payment.IPayment payment, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription shopPackViewDescription) => throw new global::System.NotImplementedException("RVA 0x53e16e0");
         private void InitLogicSupervisor() => throw new global::System.NotImplementedException("RVA 0x53e1ea8");
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x53e1964");
+        public void Update() { }
         public void HideAllLogicsObjects() => throw new global::System.NotImplementedException("RVA 0x53e1fb8");
         public void SetProfit(string profit) => throw new global::System.NotImplementedException("RVA 0x53e1fc8");
         public void HideProfit() => throw new global::System.NotImplementedException("RVA 0x53e2008");
@@ -50,6 +50,6 @@ namespace Assets.Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         public void UpdateVipPoints(int pointsAmount) => throw new global::System.NotImplementedException("RVA 0x53e2644");
         public void SetRewards(global::System.Collections.Generic.List<global::System.ValueTuple<string, int>> rewards) => throw new global::System.NotImplementedException("RVA 0x53e269c");
         public void HideRewards() => throw new global::System.NotImplementedException("RVA 0x53e2980");
-        public ShopPackDoublePanelDialogController() { throw new global::System.NotImplementedException("RVA Assets.Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackDoublePanelDialogController..ctor"); }
+        public ShopPackDoublePanelDialogController() { }
     }
 }

@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
     {
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.WorldObjectEntityView _view;
         private readonly global::Assets.Core.Models.Sync.SyncCharacterViewDescription _viewDescription;
-        public WorldObjectDelayedAnimationsController(global::Assets.Core.Sync.Views.Battle.Entities.WorldObjectEntityView view, global::Assets.Core.Models.Sync.SyncCharacterViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.WorldObjectDelayedAnimationsController..ctor"); }
+        public WorldObjectDelayedAnimationsController(global::Assets.Core.Sync.Views.Battle.Entities.WorldObjectEntityView view, global::Assets.Core.Models.Sync.SyncCharacterViewDescription viewDescription) { }
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x574c3f4");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x574c6f0");
     }

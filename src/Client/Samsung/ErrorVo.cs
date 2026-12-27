@@ -9,6 +9,6 @@ namespace Samsung
         public int errorCode;
         public string errorString;
         public string extraString;
-        public ErrorVo() { throw new global::System.NotImplementedException("RVA Samsung.ErrorVo..ctor"); }
+        public ErrorVo() { }
     }
 }

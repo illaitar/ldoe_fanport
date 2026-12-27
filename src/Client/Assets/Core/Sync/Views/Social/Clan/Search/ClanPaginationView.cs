@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Search
         private void OnNextClicked() => throw new global::System.NotImplementedException("RVA 0x5420f54");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x5420f70");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x5421058");
-        public ClanPaginationView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Search.ClanPaginationView..ctor"); }
+        public ClanPaginationView() { }
     }
 }

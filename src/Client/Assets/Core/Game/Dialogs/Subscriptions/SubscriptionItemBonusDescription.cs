@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
     {
         public string Icon { get; private set; }
         public string Name { get; private set; }
-        public SubscriptionItemBonusDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.SubscriptionItemBonusDescription..ctor"); }
+        public SubscriptionItemBonusDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

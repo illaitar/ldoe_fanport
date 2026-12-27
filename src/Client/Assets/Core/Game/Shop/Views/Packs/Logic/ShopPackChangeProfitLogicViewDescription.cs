@@ -6,7 +6,7 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
     public class ShopPackChangeProfitLogicViewDescription : global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription
     {
         public string Profit { get; }
-        public ShopPackChangeProfitLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackChangeProfitLogicViewDescription..ctor"); }
-        public ShopPackChangeProfitLogicViewDescription(string id, string profit) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackChangeProfitLogicViewDescription..ctor"); }
+        public ShopPackChangeProfitLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
+        public ShopPackChangeProfitLogicViewDescription(string id, string profit) : base(id, (global::System.Collections.Generic.IDictionary<string, object>)default) { }
     }
 }

@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Shop.Views.Sections
 {
     public sealed class EmptyShopSectionViewDescription : global::Assets.Core.Game.Shop.Views.Sections.ShopSectionViewDescription
     {
-        public EmptyShopSectionViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Sections.EmptyShopSectionViewDescription..ctor"); }
+        public EmptyShopSectionViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

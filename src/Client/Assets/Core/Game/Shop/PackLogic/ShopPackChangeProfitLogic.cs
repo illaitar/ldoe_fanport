@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.PackLogic
         public ShopPackChangeProfitLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackChangeProfitLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackProfitTsContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackChangeProfitLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackProfitTsContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackChangeProfitLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x491097c");
         protected void DrawProfit() => throw new global::System.NotImplementedException("RVA 0x49109cc");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x4910b04");
+        public override void Update() { }
     }
 }

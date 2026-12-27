@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Views.Inventories
         private void UpdateProgress() => throw new global::System.NotImplementedException("RVA 0x542f6dc");
         private void StopFuelCoroutine() => throw new global::System.NotImplementedException("RVA 0x542f740");
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x542f818");
-        public FuelProgressView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.FuelProgressView..ctor"); }
+        public FuelProgressView() { }
     }
 }

@@ -6,6 +6,6 @@ namespace Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions
     public class GachaDeterminedRewardsGeneratorDescription : global::Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions.GachaRewardsGeneratorDescription
     {
         public global::System.Collections.Generic.List<global::Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions.GachaDeterminedRewardDescription> DeterminedRewards { get; private set; }
-        public GachaDeterminedRewardsGeneratorDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions.GachaDeterminedRewardsGeneratorDescription..ctor"); }
+        public GachaDeterminedRewardsGeneratorDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
     }
 }

@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Views.GlobalMap
         }
         public void Init() => throw new global::System.NotImplementedException("RVA 0x5436a38");
         public bool TryGetView(string key, out global::Assets.Core.Sync.Views.GlobalMap.SyncMapPointView syncMapPointView) => throw new global::System.NotImplementedException("RVA 0x5436cc4");
-        public SyncMapPointsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.GlobalMap.SyncMapPointsView..ctor"); }
+        public SyncMapPointsView() { }
     }
 }

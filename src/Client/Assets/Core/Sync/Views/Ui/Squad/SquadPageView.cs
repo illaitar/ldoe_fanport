@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         [global::UnityEngine.SerializeField]
         private global::UnityEngine.GameObject _root;
         public void SetPageEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x5414158");
-        protected SquadPageView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadPageView..ctor"); }
+        protected SquadPageView() { }
     }
 }

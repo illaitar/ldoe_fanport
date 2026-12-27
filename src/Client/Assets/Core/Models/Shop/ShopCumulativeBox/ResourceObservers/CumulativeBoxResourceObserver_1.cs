@@ -8,7 +8,7 @@ namespace Assets.Core.Models.Shop.ShopCumulativeBox.ResourceObservers
         protected readonly TDescription _description;
         protected global::Assets.Core.Models.Entity.IEntity _player;
         public event global::Assets.Core.Models.Shop.ShopCumulativeBox.ResourceObservers.ResourceChanged OnResourceChanged;
-        protected CumulativeBoxResourceObserver(TDescription description) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopCumulativeBox.ResourceObservers.CumulativeBoxResourceObserver`1..ctor"); }
+        protected CumulativeBoxResourceObserver(TDescription description) { }
         public void Attach(global::Assets.Core.Models.Entity.IEntity player) => throw new global::System.NotImplementedException("RVA 0x82b3c60");
         protected abstract void OnAttach();
         public abstract void Detach();

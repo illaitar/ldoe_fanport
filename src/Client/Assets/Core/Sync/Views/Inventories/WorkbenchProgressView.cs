@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.Views.Inventories
         private global::System.Collections.IEnumerator ProgressCoroutine() => throw new global::System.NotImplementedException("RVA 0x54329c8");
         private void StopProgressCoroutine() => throw new global::System.NotImplementedException("RVA 0x5432850");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x5432a5c");
-        public WorkbenchProgressView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.WorkbenchProgressView..ctor"); }
+        public WorkbenchProgressView() { }
     }
 }

@@ -31,6 +31,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
         public void ChangeName(string packName) => throw new global::System.NotImplementedException("RVA 0x49e878c");
         public void SetLockState(bool isLocked, string lockDescription, string lockTimeDescription = default) => throw new global::System.NotImplementedException("RVA 0x49e87a4");
         public void SetLockTime(double restSeconds) => throw new global::System.NotImplementedException("RVA 0x49e87c4");
-        public ShopPackMultiBannerContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopPackMultiBannerContainer..ctor"); }
+        public ShopPackMultiBannerContainer() { }
     }
 }

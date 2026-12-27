@@ -382,7 +382,7 @@ namespace Assets.Core.Game.Dialogs.GoToLocation
             }
             if (_modelView.CheckRefillPrice())
             {
-                _manager.SoundManager.PlaySound("sounds/other/coin");
+                _manager.SoundManager.PlaySound("sounds_other_coin");
                 _commandModel.AddAction(new FillEnergyByCoinsCommand(_manager.Player));
                 return;
             }

@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Views.Customization
     public class SyncCustomizationItemViewData : global::Assets.Core.Models.Description.Description
     {
         private readonly global::System.Collections.Generic.IDictionary<string, global::Assets.Core.Sync.Utils.ReadOnlyList.IReadOnlyList<string>> _schemeSkins;
-        public SyncCustomizationItemViewData(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Customization.SyncCustomizationItemViewData..ctor"); }
+        public SyncCustomizationItemViewData(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public global::Assets.Core.Sync.Utils.ReadOnlyList.IReadOnlyList<string> GetSchemeSkins(string schemeId) => throw new global::System.NotImplementedException("RVA 0x54abb00");
     }
 }

@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Controllers
         private readonly global::LdoeClient.Models.Pvp.Rewards.IPvpLevelModel _level;
         private readonly global::LdoeClient.Models.Pvp.Rewards.IPvpLevelRewardsModel _levelRewards;
         private readonly global::LdoeClient.Controllers.Controller _tooltipController;
-        public PvpRewardLevelController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpRewardItemView view, global::LdoeClient.Models.Pvp.Rewards.IPvpLevelModel level, global::LdoeClient.Models.Pvp.Rewards.IPvpLevelRewardsModel levelRewards, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext pvpContext) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpRewardLevelController..ctor"); }
+        public PvpRewardLevelController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpRewardItemView view, global::LdoeClient.Models.Pvp.Rewards.IPvpLevelModel level, global::LdoeClient.Models.Pvp.Rewards.IPvpLevelRewardsModel levelRewards, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext pvpContext) { }
         private global::LdoeClient.Controllers.Controller CreateTooltipController(global::LdoeClient.Models.Pvp.Rewards.IPvpLevelRewardsModel levelRewards, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext pvpContext) => throw new global::System.NotImplementedException("RVA 0x5470838");
         private void OnProgressChanged() => throw new global::System.NotImplementedException("RVA 0x5470f1c");
         private void OnStateChanged() => throw new global::System.NotImplementedException("RVA 0x5470fd8");

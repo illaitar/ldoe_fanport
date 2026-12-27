@@ -20,6 +20,6 @@ namespace Assets.Core.Sync
         void global::Assets.Core.Game.Scenes.ISceneController.OnSceneLoad(global::Assets.Core.Manager.GameManager manager, string sceneName) => throw new global::System.NotImplementedException("RVA 0x5407648");
         void global::Assets.Core.Game.Scenes.ISceneController.OnSceneUnload() => throw new global::System.NotImplementedException("RVA 0x540768c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x54076d4");
-        public SyncInventorySceneController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.SyncInventorySceneController..ctor"); }
+        public SyncInventorySceneController() { }
     }
 }

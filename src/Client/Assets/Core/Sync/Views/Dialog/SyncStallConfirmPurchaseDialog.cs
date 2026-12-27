@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x5458154");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5458ae0");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5458b18");
-        public SyncStallConfirmPurchaseDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncStallConfirmPurchaseDialog..ctor"); }
+        public SyncStallConfirmPurchaseDialog() { }
     }
 }

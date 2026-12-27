@@ -5,6 +5,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
 {
     public class SportsBagEntityView : global::Assets.Core.Sync.Views.Battle.Entities.BaseChestContainerEntityView
     {
-        public SportsBagEntityView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.SportsBagEntityView..ctor"); }
+        public SportsBagEntityView() { }
     }
 }

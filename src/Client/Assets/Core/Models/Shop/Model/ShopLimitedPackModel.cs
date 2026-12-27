@@ -5,6 +5,6 @@ namespace Assets.Core.Models.Shop.Model
 {
     public class ShopLimitedPackModel
     {
-        public ShopLimitedPackModel() { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.ShopLimitedPackModel..ctor"); }
+        public ShopLimitedPackModel() { }
     }
 }

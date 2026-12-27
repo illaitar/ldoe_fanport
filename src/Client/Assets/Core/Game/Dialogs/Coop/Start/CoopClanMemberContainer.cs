@@ -27,6 +27,6 @@ namespace Assets.Core.Game.Dialogs.Coop.Start
         public global::UnityEngine.UI.Button SendGiftButton { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Game.UI.State.StateElementBase InviteButtonState { get; private set; }
-        public CoopClanMemberContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.Start.CoopClanMemberContainer..ctor"); }
+        public CoopClanMemberContainer() { }
     }
 }

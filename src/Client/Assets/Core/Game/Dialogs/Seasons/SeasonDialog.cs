@@ -32,6 +32,6 @@ namespace Assets.Core.Game.Dialogs.Seasons
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x4e2f4ac");
         public void OnCancel(global::UnityEngine.EventSystems.BaseEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e2f4b4");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4e2f4bc");
-        public SeasonDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.SeasonDialog..ctor"); }
+        public SeasonDialog() { }
     }
 }

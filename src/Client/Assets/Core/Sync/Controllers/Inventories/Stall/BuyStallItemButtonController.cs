@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
         private readonly global::LdoeClient.Models.Inventories.IInventoryModel _backpack;
         private readonly global::LdoeClient.Models.Fields.IResourceField _buyResource;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
-        public BuyStallItemButtonController(global::Assets.Core.Sync.Views.ButtonView view, global::LdoeClient.Models.Battle.Stalls.IStallModel stall, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player, global::LdoeClient.Models.Fields.IResourceField buyResource, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.BuyStallItemButtonController..ctor"); }
+        public BuyStallItemButtonController(global::Assets.Core.Sync.Views.ButtonView view, global::LdoeClient.Models.Battle.Stalls.IStallModel stall, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player, global::LdoeClient.Models.Fields.IResourceField buyResource, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x561a318");
         private bool CheckCanBuy() => throw new global::System.NotImplementedException("RVA 0x561a4e8");
         private void UpdateInteractable() => throw new global::System.NotImplementedException("RVA 0x561aacc");

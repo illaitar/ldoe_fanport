@@ -47,6 +47,6 @@ namespace Assets.Core.Sync.GlobalMap
         public void EnableUi(bool state) => throw new global::System.NotImplementedException("RVA 0x5508090");
         public void EnableUiAnimate(bool enable, float time) => throw new global::System.NotImplementedException("RVA 0x55080b0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5508118");
-        public SyncGlobalMapUiController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.SyncGlobalMapUiController..ctor"); }
+        public SyncGlobalMapUiController() { }
     }
 }

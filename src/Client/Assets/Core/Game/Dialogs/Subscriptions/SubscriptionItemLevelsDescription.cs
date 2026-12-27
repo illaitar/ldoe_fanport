@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
     public sealed class SubscriptionItemLevelsDescription
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward Reward { get; }
-        public SubscriptionItemLevelsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.SubscriptionItemLevelsDescription..ctor"); }
+        public SubscriptionItemLevelsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Shop.ShopDefferedSet
     {
         public int Period { get; }
         public int Amount { get; }
-        public RepeatableRewardDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopDefferedSet.RepeatableRewardDescription..ctor"); }
+        public RepeatableRewardDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

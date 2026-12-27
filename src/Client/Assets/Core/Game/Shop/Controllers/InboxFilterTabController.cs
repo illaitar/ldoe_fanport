@@ -10,7 +10,7 @@ namespace Assets.Core.Game.Shop.Controllers
         private readonly global::Assets.Core.Game.Shop.Controllers.InboxFilterTabContainer _container;
         private global::System.Collections.Generic.ICollection<global::Assets.Core.Game.Shop.Controllers.InboxFilterTabController> _tabs;
         private readonly global::Assets.Core.Game.Shop.Controllers.InboxCollectionSorter _collectionSorter;
-        public InboxFilterTabController(string filterTag, string tabNameTerm, global::Assets.Core.Game.Shop.Controllers.InboxFilterTabContainer container, global::Assets.Core.Game.Shop.Controllers.InboxCollectionSorter collectionSorter) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxFilterTabController..ctor"); }
+        public InboxFilterTabController(string filterTag, string tabNameTerm, global::Assets.Core.Game.Shop.Controllers.InboxFilterTabContainer container, global::Assets.Core.Game.Shop.Controllers.InboxCollectionSorter collectionSorter) { }
         public void Init(global::System.Collections.Generic.ICollection<global::Assets.Core.Game.Shop.Controllers.InboxFilterTabController> tabs) => throw new global::System.NotImplementedException("RVA 0x492a2fc");
         private void OnTabClick() => throw new global::System.NotImplementedException("RVA 0x492a3ac");
         public void UpdateNewState(string tabTag, bool value) => throw new global::System.NotImplementedException("RVA 0x492a684");

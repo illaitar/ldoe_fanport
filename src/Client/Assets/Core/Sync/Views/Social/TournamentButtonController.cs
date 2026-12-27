@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Social
         private void UpdateActiveState() => throw new global::System.NotImplementedException("RVA 0x541b628");
         private void UpdateSfxState() => throw new global::System.NotImplementedException("RVA 0x541b62c");
         protected override void OnUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x541b844");
-        public TournamentButtonController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.TournamentButtonController..ctor"); }
+        public TournamentButtonController() { }
     }
 }

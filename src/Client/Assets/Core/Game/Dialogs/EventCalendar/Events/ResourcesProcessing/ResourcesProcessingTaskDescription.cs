@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.ResourcesProcessing
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward Reward { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Labels.ILabel Description { get; }
         public global::System.Collections.Generic.IList<global::Assets.Core.Models.DomainSpecificLanguage.Labels.ILabel> Params { get; }
-        public ResourcesProcessingTaskDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.ResourcesProcessing.ResourcesProcessingTaskDescription..ctor"); }
+        public ResourcesProcessingTaskDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

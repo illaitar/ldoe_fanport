@@ -26,6 +26,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.Collection
         private void UpdateButtonActiveState(global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryTransportDescription transportDescription, global::Framework.Legacy.Core.Either.IEither<global::Framework.Legacy.Core.Value.IValue, global::Models.Model.Battler.Transport.Data.IBattlerTransport> transportGetting) => throw new global::System.NotImplementedException("RVA 0x52b285c");
         private void UpdateState(global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryTransportDescription transportDescription, global::Framework.Legacy.Core.Either.IEither<global::Framework.Legacy.Core.Value.IValue, global::Models.Model.Battler.Transport.Data.IBattlerTransport> transportGetting) => throw new global::System.NotImplementedException("RVA 0x52b21b4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52b3444");
-        public BattlerTransportCollectionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.Collection.BattlerTransportCollectionController..ctor"); }
+        public BattlerTransportCollectionController() { }
     }
 }

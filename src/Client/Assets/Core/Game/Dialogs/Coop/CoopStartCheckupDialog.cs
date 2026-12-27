@@ -28,6 +28,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         protected override void OnBackgroundButtonClick() => throw new global::System.NotImplementedException("RVA 0x523bc64");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x523bc6c");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x523bc7c");
-        public CoopStartCheckupDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopStartCheckupDialog..ctor"); }
+        public CoopStartCheckupDialog() { }
     }
 }

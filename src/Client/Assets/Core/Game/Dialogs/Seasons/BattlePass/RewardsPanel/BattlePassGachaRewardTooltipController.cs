@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
 {
     public class BattlePassGachaRewardTooltipController : global::Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassRewardItemTooltipController
     {
-        public BattlePassGachaRewardTooltipController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassGachaRewardTooltipController..ctor"); }
+        public BattlePassGachaRewardTooltipController() { }
     }
 }

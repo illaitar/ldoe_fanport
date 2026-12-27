@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::Assets.Core.Sync.Views.ItemCountView _view;
         private readonly global::Assets.Core.Manager.ModelViews.TooltipModelView _tooltip;
         private readonly global::Models.Model.StallSkins.IStallSkinDescription _skin;
-        public StallSkinIconController(global::Models.Model.StallSkins.IStallSkinDescription skin, global::Assets.Core.Sync.Views.ItemCountView view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.StallSkinIconController..ctor"); }
+        public StallSkinIconController(global::Models.Model.StallSkins.IStallSkinDescription skin, global::Assets.Core.Sync.Views.ItemCountView view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager) { }
         private void OnClick(global::UnityEngine.EventSystems.PointerEventData pointer) => throw new global::System.NotImplementedException("RVA 0x560bd60");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x560bd80");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x560be10");

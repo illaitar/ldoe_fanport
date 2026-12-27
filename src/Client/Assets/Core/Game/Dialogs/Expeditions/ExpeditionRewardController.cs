@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5188a80");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x5186dcc");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5188aac");
-        public ExpeditionRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ExpeditionRewardController..ctor"); }
+        public ExpeditionRewardController() { }
     }
 }

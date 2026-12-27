@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Utils
         private readonly global::UnityEngine.WaitForSeconds _endCoroutine;
         private int _sendCount;
         private global::UnityEngine.Coroutine _coroutine;
-        public MessageRepeater(global::Assets.Core.Manager.BtlConnectManager.IBtlConnection btlConnection, global::UnityEngine.MonoBehaviour monoBehaviour, global::Framework.Legacy.Core.Message.IMessage message, global::Framework.Legacy.Core.Callbacks.ICallbacks callbacks, int count, float seconds) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.MessageRepeater..ctor"); }
+        public MessageRepeater(global::Assets.Core.Manager.BtlConnectManager.IBtlConnection btlConnection, global::UnityEngine.MonoBehaviour monoBehaviour, global::Framework.Legacy.Core.Message.IMessage message, global::Framework.Legacy.Core.Callbacks.ICallbacks callbacks, int count, float seconds) { }
         private void Send() => throw new global::System.NotImplementedException("RVA 0x54ca3f0");
         private void OnCompleted(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x54ca528");
         private global::System.Collections.IEnumerator DelayCoroutine() => throw new global::System.NotImplementedException("RVA 0x54ca5d0");

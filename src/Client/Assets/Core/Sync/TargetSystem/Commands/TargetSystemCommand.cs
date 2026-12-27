@@ -50,8 +50,8 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         }
         public virtual int Priority { get; set; }
         public string NpcName { get; }
-        protected TargetSystemCommand(string id, string groupId, global::Assets.Core.Sync.TargetSystem.ITransform transform, float targetMarkSize) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.TargetSystemCommand..ctor"); }
-        protected TargetSystemCommand(string id, string groupId, global::Assets.Core.Sync.TargetSystem.ITransform transform, float targetMarkSize, string npcName) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.TargetSystemCommand..ctor"); }
+        protected TargetSystemCommand(string id, string groupId, global::Assets.Core.Sync.TargetSystem.ITransform transform, float targetMarkSize) { }
+        protected TargetSystemCommand(string id, string groupId, global::Assets.Core.Sync.TargetSystem.ITransform transform, float targetMarkSize, string npcName) { }
         public virtual void Run() => throw new global::System.NotImplementedException("RVA 0x54e1944");
         public virtual void Stop() => throw new global::System.NotImplementedException("RVA 0x54f3d0c");
         public virtual void Complete() => throw new global::System.NotImplementedException("RVA 0x54f3d18");

@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs
         protected readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncMapPointViewDescription> _mapPointViewDescriptions;
         protected bool _isEnable;
         public event global::System.Action Close;
-        protected BaseGoToStateController(global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Sync.GlobalMap.Dialogs.SyncGoToDialogContainer view, global::LdoeClient.Models.GlobalMap.ISelectedMapPointModel selectedMapPoint, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncMapPointViewDescription> mapPointViewDescriptions) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.BaseGoToStateController..ctor"); }
+        protected BaseGoToStateController(global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Sync.GlobalMap.Dialogs.SyncGoToDialogContainer view, global::LdoeClient.Models.GlobalMap.ISelectedMapPointModel selectedMapPoint, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncMapPointViewDescription> mapPointViewDescriptions) { }
         public void SetEnable(bool value) => throw new global::System.NotImplementedException("RVA 0x55105d8");
         protected void CallClosed() => throw new global::System.NotImplementedException("RVA 0x550ef9c");
         protected virtual void DrawInfo() => throw new global::System.NotImplementedException("RVA 0x55105e0");

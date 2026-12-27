@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Party
         public void SetLeaderStatus(bool status) => throw new global::System.NotImplementedException("RVA 0x542d1c8");
         public void SetReadyStatus(bool status) => throw new global::System.NotImplementedException("RVA 0x542d1e4");
         public void SetNotReadyStatus(bool status) => throw new global::System.NotImplementedException("RVA 0x542d1f0");
-        public MainScreenPlayerPartyMemberView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Party.MainScreenPlayerPartyMemberView..ctor"); }
+        public MainScreenPlayerPartyMemberView() { }
     }
 }

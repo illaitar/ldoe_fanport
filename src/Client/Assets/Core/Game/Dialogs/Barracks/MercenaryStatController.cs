@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         public void SetStat(global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.StatViewDescription viewDescription, double value) => throw new global::System.NotImplementedException("RVA 0x52bdc78");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x52bdc74");
         private void Clear() => throw new global::System.NotImplementedException("RVA 0x52bde5c");
-        public MercenaryStatController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.MercenaryStatController..ctor"); }
+        public MercenaryStatController() { }
     }
 }

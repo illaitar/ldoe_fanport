@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket
         public void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e91d14");
         private void OnMysteryBoxDialogHidden() => throw new global::System.NotImplementedException("RVA 0x4e91eb8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e91ed4");
-        public BlackMarketMysteryBoxRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketMysteryBoxRewardController..ctor"); }
+        public BlackMarketMysteryBoxRewardController() { }
     }
 }

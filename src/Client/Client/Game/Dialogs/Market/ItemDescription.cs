@@ -15,7 +15,7 @@ namespace Client.Game.Dialogs.Market
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement GroupRequirement { get; }
         public string RewardCustomId { get; }
         public bool ShowCountGradient { get; }
-        protected ItemDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.ItemDescription..ctor"); }
+        protected ItemDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
         public abstract double GetPrice(global::Assets.Core.Manager.GameManager manager);
         public global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo GetRewardInfo(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x51263d0");
         public string GetTrackingId(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x5126448");

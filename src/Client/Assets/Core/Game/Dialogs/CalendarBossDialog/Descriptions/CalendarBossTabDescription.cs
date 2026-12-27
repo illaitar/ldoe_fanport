@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.CalendarBossDialog.Descriptions
         public string NameTerm { get; }
         public string DeadTerm { get; }
         public string StartButtonTerm { get; }
-        public CalendarBossTabDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.CalendarBossDialog.Descriptions.CalendarBossTabDescription..ctor"); }
+        public CalendarBossTabDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

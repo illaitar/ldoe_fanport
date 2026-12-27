@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.C
         public void SetFocused(bool isFocused) => throw new global::System.NotImplementedException("RVA 0x498b9d8");
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x498ba84");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x498bc04");
-        public FullHeightGachaCarouselCell() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.CarouselPreview.FullHeightGachaCarouselCell..ctor"); }
+        public FullHeightGachaCarouselCell() { }
     }
 }

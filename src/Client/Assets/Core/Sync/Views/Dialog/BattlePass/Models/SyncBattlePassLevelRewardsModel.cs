@@ -31,7 +31,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Models
         {
             get => throw new global::System.NotImplementedException("RVA 0x548e19c");
         }
-        public SyncBattlePassLevelRewardsModel(global::LdoeClient.Models.BattlePass.IBattlePassLevelRewardsModel levelRewards, global::Assets.Core.Models.Sync.BattlePass.SingleLevelRewardsBattlePassModel singleLevelRewards, global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassLevelRewardsViewDescription levelRewardsViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Models.SyncBattlePassLevelRewardsModel..ctor"); }
+        public SyncBattlePassLevelRewardsModel(global::LdoeClient.Models.BattlePass.IBattlePassLevelRewardsModel levelRewards, global::Assets.Core.Models.Sync.BattlePass.SingleLevelRewardsBattlePassModel singleLevelRewards, global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassLevelRewardsViewDescription levelRewardsViewDescription) { }
         private void FillRewards() => throw new global::System.NotImplementedException("RVA 0x548d4f0");
         private void AddReward(global::LdoeClient.Models.BattlePass.IBattlePassRewardModel model, global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassRewardViewDescription viewDescription) => throw new global::System.NotImplementedException("RVA 0x548e018");
         public global::System.Tuple<global::LdoeClient.Models.BattlePass.IBattlePassRewardModel, global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassRewardViewDescription> GetReward(int num) => throw new global::System.NotImplementedException("RVA 0x548e124");

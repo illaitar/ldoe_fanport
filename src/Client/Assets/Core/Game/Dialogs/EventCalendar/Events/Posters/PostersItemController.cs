@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Posters
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x51ae470");
         public void UpdateView() => throw new global::System.NotImplementedException("RVA 0x51b068c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51b08d4");
-        public PostersItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Posters.PostersItemController..ctor"); }
+        public PostersItemController() { }
     }
 }

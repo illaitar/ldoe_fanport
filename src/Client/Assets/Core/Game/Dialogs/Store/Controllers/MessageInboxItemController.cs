@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Store.Controllers
         public override void Prepare() => throw new global::System.NotImplementedException("RVA 0x4e26a20");
         private void OnTakeClick() => throw new global::System.NotImplementedException("RVA 0x4e26a8c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e26aac");
-        public MessageInboxItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.Controllers.MessageInboxItemController..ctor"); }
+        public MessageInboxItemController() { }
     }
 }

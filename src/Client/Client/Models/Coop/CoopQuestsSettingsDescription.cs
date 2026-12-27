@@ -7,6 +7,6 @@ namespace Client.Models.Coop
     {
         public global::Assets.Core.Models.Description.Descriptions<global::Client.Models.Coop.CoopQuestDescription> LobbyQuests { get; }
         public global::Assets.Core.Models.Description.Descriptions<global::Client.Models.Coop.CoopQuestDescription> BattleQuests { get; }
-        public CoopQuestsSettingsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Models.Coop.CoopQuestsSettingsDescription..ctor"); }
+        public CoopQuestsSettingsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

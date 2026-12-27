@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         private global::UnityEngine.Animator _animator;
         public override void StartProcess(string resultItemId) => throw new global::System.NotImplementedException("RVA 0x54bfc90");
         public override void StopProcess() => throw new global::System.NotImplementedException("RVA 0x54bfcc8");
-        public WaterfilterWorkbenchProcessComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.WaterfilterWorkbenchProcessComponent..ctor"); }
+        public WaterfilterWorkbenchProcessComponent() { }
     }
 }

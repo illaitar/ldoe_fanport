@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle
         private readonly global::LdoeClient.Models.Battle.IEntitiesModel _entitiesModel;
         private readonly global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator _viewGenerator;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.Components.HealthHistory.DrawHealthHistoryHelper _drawHealthHistory;
-        public SyncDamageFromPlayerController(global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel, global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator viewGenerator, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.HealthHistory.DrawHealthHistoryHelper drawHealthHistory) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SyncDamageFromPlayerController..ctor"); }
+        public SyncDamageFromPlayerController(global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel, global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator viewGenerator, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.HealthHistory.DrawHealthHistoryHelper drawHealthHistory) { }
         private void OnContainerAdded(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer entityContainer) => throw new global::System.NotImplementedException("RVA 0x56aead4");
         private void OnEnemyServerModelAdded(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container, bool _) => throw new global::System.NotImplementedException("RVA 0x56aed88");
         private void OnEnemyServerModelRemoved(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container, bool _) => throw new global::System.NotImplementedException("RVA 0x56af04c");

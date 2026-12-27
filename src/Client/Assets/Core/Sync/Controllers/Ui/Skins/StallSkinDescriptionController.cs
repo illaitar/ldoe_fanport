@@ -9,9 +9,9 @@ namespace Assets.Core.Sync.Controllers.Ui.Skins
         private readonly global::LdoeClient.Utils.Selection<global::Models.Model.StallSkins.IStallSkinDescription> _selection;
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncStallSkinsViewDescription> _skinsViewDescription;
         private readonly global::LdoeClient.Models.Battle.Business.IBusinessModel _business;
-        public StallSkinDescriptionController(global::Assets.Core.Sync.Views.Ui.Skins.SyncSkinInfoView infoView, global::LdoeClient.Utils.Selection<global::Models.Model.StallSkins.IStallSkinDescription> selection, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncStallSkinsViewDescription> skinsViewDescription, global::LdoeClient.Models.Battle.Business.IBusinessModel business) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Skins.StallSkinDescriptionController..ctor"); }
+        public StallSkinDescriptionController(global::Assets.Core.Sync.Views.Ui.Skins.SyncSkinInfoView infoView, global::LdoeClient.Utils.Selection<global::Models.Model.StallSkins.IStallSkinDescription> selection, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncStallSkinsViewDescription> skinsViewDescription, global::LdoeClient.Models.Battle.Business.IBusinessModel business) { }
         private void OnSelected(global::LdoeClient.Utils.Selection<global::Models.Model.StallSkins.IStallSkinDescription> self, global::Models.Model.StallSkins.IStallSkinDescription oldItem, global::Models.Model.StallSkins.IStallSkinDescription newItem) => throw new global::System.NotImplementedException("RVA 0x5559afc");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5559b00");
+        private void Update() { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5559e34");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5559ee0");
     }

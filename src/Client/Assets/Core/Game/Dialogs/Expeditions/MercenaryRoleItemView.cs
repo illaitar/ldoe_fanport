@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x51908dc");
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5195c48");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5195c64");
-        public MercenaryRoleItemView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.MercenaryRoleItemView..ctor"); }
+        public MercenaryRoleItemView() { }
     }
 }

@@ -9,7 +9,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Posters
         public string RestartSyncAction { get; }
         public string RestartPlaceAnalytics { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.EventCalendar.Events.Posters.PostersItemDescription> Items { get; }
-        public PostersCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Posters.PostersCalendarEventDescription..ctor"); }
+        public PostersCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public override int GetRewardsAmountForClaim(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x51ad630");
         private int GetItemsForClaimAmount(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x51ad634");
     }

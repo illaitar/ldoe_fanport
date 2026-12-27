@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Controllers
     {
         private readonly global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpLevelView _view;
         private readonly global::LdoeClient.Models.Pvp.Rewards.IPvpLevelModel _level;
-        public PvpLevelController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpLevelView view, global::LdoeClient.Models.Pvp.Rewards.IPvpLevelModel level) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpLevelController..ctor"); }
+        public PvpLevelController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpLevelView view, global::LdoeClient.Models.Pvp.Rewards.IPvpLevelModel level) { }
         private void UpdateLevel() => throw new global::System.NotImplementedException("RVA 0x5470334");
         private void OnProgressChanged() => throw new global::System.NotImplementedException("RVA 0x54705c4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x54705c8");

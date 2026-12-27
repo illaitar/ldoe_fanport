@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Shop.Views
         public string BannerImage { get; }
         public string BannerText { get; }
         public global::Assets.Core.Game.Shop.Views.EndGameShopCategoryGradientsDescription BackgroundGradients { get; private set; }
-        public EndGameShopCategoryDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.EndGameShopCategoryDescription..ctor"); }
+        public EndGameShopCategoryDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Challenges
         public global::UnityEngine.UI.Image Background;
         public float SelectedAlpha;
         public float UnselectedAlpha;
-        public ChallengesWeekContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Challenges.ChallengesWeekContainer..ctor"); }
+        public ChallengesWeekContainer() { }
     }
 }

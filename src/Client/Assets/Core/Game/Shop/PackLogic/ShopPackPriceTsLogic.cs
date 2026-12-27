@@ -25,7 +25,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         public ShopPackPriceTsLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackPriceTsLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackPriceTsContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackPriceTsLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackPriceTsContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackPriceTsLogic..ctor"); }
         private void UpdatePeriodBorders() => throw new global::System.NotImplementedException("RVA 0x49160c4");
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4916220");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x491665c");
+        public override void Update() { }
         protected override void OnComplete() => throw new global::System.NotImplementedException("RVA 0x4916f80");
         private void WaitPrices() => throw new global::System.NotImplementedException("RVA 0x49163f0");
         private void OnInPeriodPaymentPriceReady(global::Assets.Core.Game.Shop.Payment.IPayment payment) => throw new global::System.NotImplementedException("RVA 0x4916fec");

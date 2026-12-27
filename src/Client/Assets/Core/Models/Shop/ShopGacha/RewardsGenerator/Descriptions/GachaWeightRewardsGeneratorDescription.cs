@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions
     {
         public string RandomId { get; private set; }
         public global::System.Collections.Generic.List<global::Assets.Core.Models.DomainSpecificLanguage.Reward.WeightReward.IWeightReward> WeightRewards { get; private set; }
-        public GachaWeightRewardsGeneratorDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions.GachaWeightRewardsGeneratorDescription..ctor"); }
+        public GachaWeightRewardsGeneratorDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
     }
 }

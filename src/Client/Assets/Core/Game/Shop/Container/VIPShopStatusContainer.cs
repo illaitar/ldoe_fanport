@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Container
         [global::UnityEngine.SerializeField]
         private global::TMPro.CustomText _vipText;
         public void UpdateVip(bool superVip, string vipText) => throw new global::System.NotImplementedException("RVA 0x49f9488");
-        public VIPShopStatusContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Container.VIPShopStatusContainer..ctor"); }
+        public VIPShopStatusContainer() { }
     }
 }

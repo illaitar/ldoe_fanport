@@ -6,8 +6,8 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions
     public sealed class SimpleCalendarRewardsDescription : global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.CalendarRewardsDescription
     {
         public override global::System.Collections.Generic.IList<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward> DefaultRewards { get; }
-        public SimpleCalendarRewardsDescription(global::System.Collections.Generic.IDictionary<string, object> node) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.SimpleCalendarRewardsDescription..ctor"); }
-        public SimpleCalendarRewardsDescription(global::System.Collections.Generic.IList<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward> rewards) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.SimpleCalendarRewardsDescription..ctor"); }
+        public SimpleCalendarRewardsDescription(global::System.Collections.Generic.IDictionary<string, object> node) : base(node) { }
+        public SimpleCalendarRewardsDescription(global::System.Collections.Generic.IList<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward> rewards) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { }
         public override global::System.Collections.Generic.IList<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward> GetRewards(global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription eventDescription, global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments, global::System.Nullable<long> periodIndex = default) => throw new global::System.NotImplementedException("RVA 0x51e243c");
     }
 }

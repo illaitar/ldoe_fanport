@@ -72,8 +72,8 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components.Body
         {
             get => throw new global::System.NotImplementedException("RVA 0x54c3080");
         }
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x54c10f8");
-        public void LateUpdate() => throw new global::System.NotImplementedException("RVA 0x54c124c");
+        private void Awake() { }
+        public void LateUpdate() { }
         private void PreInit() => throw new global::System.NotImplementedException("RVA 0x54c10fc");
         public void Init(global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Models.Characters.CharacterGender gender, global::Assets.Core.Models.Sync.SyncCharacterViewDescription viewDescription, float animationMoveSpeed, global::UnityEngine.Vector3 hitPosition, global::UnityEngine.Transform moveTransform, bool isPlayer) => throw new global::System.NotImplementedException("RVA 0x54c145c");
         public void Redraw() => throw new global::System.NotImplementedException("RVA 0x54c1abc");
@@ -104,6 +104,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components.Body
         private void OnAnimatorIK(int layerIndex) => throw new global::System.NotImplementedException("RVA 0x54c2a74");
         public void PlaySoundStep(int moveMode) => throw new global::System.NotImplementedException("RVA 0x54c3044");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x54c3088");
-        public BodyComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.Body.BodyComponent..ctor"); }
+        public BodyComponent() { }
     }
 }

@@ -9,9 +9,9 @@ namespace Assets.Core.Sync.Controllers.Business
         private readonly global::Assets.Core.Manager.LoadManager _loadManager;
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncBusinessGradeViewDescription> _viewDescriptions;
         private readonly global::LdoeClient.Models.Battle.Business.IBusinessModel _business;
-        public BusinessGradeRewardController(global::Assets.Core.Sync.Views.Dialog.Business.BusinessRewardView view, global::LdoeClient.Models.Battle.Business.IBusinessModel business, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncBusinessGradeViewDescription> viewDescriptions) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Business.BusinessGradeRewardController..ctor"); }
+        public BusinessGradeRewardController(global::Assets.Core.Sync.Views.Dialog.Business.BusinessRewardView view, global::LdoeClient.Models.Battle.Business.IBusinessModel business, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncBusinessGradeViewDescription> viewDescriptions) { }
         private void OnGradeChanged(int oldValue, int newValue) => throw new global::System.NotImplementedException("RVA 0x568c288");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x568c28c");
+        private void Update() { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x568c42c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x568c524");
     }

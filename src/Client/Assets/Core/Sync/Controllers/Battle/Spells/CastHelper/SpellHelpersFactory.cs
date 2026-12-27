@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Spells.CastHelper
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Sync.Controllers.Battle.Spells.SyncSpellViewDescription> _spellViewDescriptions;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter _nowGetter;
         private readonly string _playerId;
-        public SpellHelpersFactory(global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext context, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Sync.Controllers.Battle.Spells.SyncSpellViewDescription> spellViewDescriptions, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter, string playerId) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Spells.CastHelper.SpellHelpersFactory..ctor"); }
+        public SpellHelpersFactory(global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext context, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Sync.Controllers.Battle.Spells.SyncSpellViewDescription> spellViewDescriptions, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter, string playerId) { }
         public global::Assets.Core.Sync.Controllers.Battle.Spells.CastHelper.ICastHelper Build(global::Models.Model.Spell.ISpellDescription description, global::Models.Model.SpellTarget.ISpellTarget target, global::Assets.Core.Sync.Controllers.Battle.Entities.ISyncEntityController targetController, global::Assets.Core.Sync.Controllers.Battle.Entities.SyncCharacterController selfController) => throw new global::System.NotImplementedException("RVA 0x56e8e64");
     }
 }

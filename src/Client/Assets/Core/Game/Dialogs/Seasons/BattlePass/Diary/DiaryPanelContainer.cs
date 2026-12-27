@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Diary
         public global::TMPro.CustomText FinalizeText;
         public global::UnityEngine.Color AvailableRewardColor;
         public global::UnityEngine.Color NotAvailableRewardColor;
-        public DiaryPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Diary.DiaryPanelContainer..ctor"); }
+        public DiaryPanelContainer() { }
     }
 }

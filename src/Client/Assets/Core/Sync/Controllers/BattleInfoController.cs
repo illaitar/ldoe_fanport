@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers
         private readonly global::LdoeClient.Models.IUserModel _userModel;
         private readonly global::LdoeClient.Models.Battle.IBattleModel _battleModel;
         private readonly global::LdoeClient.Models.Battle.IEntitiesModel _entitiesModel;
-        public BattleInfoController(global::Assets.Core.Sync.Views.Ui.HomeBattleInfoView view, global::LdoeClient.Models.Metro.IMetroEntranceModel metroEntranceModel, global::Models.Model.Long.ILong popularity, global::LdoeClient.Models.IUserModel userModel, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.BattleInfoController..ctor"); }
+        public BattleInfoController(global::Assets.Core.Sync.Views.Ui.HomeBattleInfoView view, global::LdoeClient.Models.Metro.IMetroEntranceModel metroEntranceModel, global::Models.Model.Long.ILong popularity, global::LdoeClient.Models.IUserModel userModel, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel) { }
         private void OnValueChanged(global::Models.Model.Long.ILong model, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x551e5b4");
         private void UpdateMetroInfo() => throw new global::System.NotImplementedException("RVA 0x551e670");
         private void SetMetroName() => throw new global::System.NotImplementedException("RVA 0x551e734");

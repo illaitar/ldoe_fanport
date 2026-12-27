@@ -67,6 +67,6 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Views
         private int GetOrderShift(global::Assets.Core.Sync.Views.Dialog.Apartment.Controllers.UserInfos.MemberType memberType) => throw new global::System.NotImplementedException("RVA 0x54a1c4c");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x54a1c70");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x54a1e94");
-        public SocialApartmentsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Views.SocialApartmentsView..ctor"); }
+        public SocialApartmentsView() { }
     }
 }

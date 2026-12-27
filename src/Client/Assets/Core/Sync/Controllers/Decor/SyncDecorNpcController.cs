@@ -55,12 +55,12 @@ namespace Assets.Core.Sync.Controllers.Decor
         private global::Assets.Core.Game.Battle.Character.CharacterGenerationData _viewNew;
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x56606d8");
         private void PlayIdlePose() => throw new global::System.NotImplementedException("RVA 0x56633c8");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x56635e0");
+        private void Update() { }
         private void SelectAction() => throw new global::System.NotImplementedException("RVA 0x566353c");
         private void DoAction() => throw new global::System.NotImplementedException("RVA 0x566364c");
         private void OnCompleted() => throw new global::System.NotImplementedException("RVA 0x566378c");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5660fac");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x566113c");
-        public SyncDecorNpcController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncDecorNpcController..ctor"); }
+        public SyncDecorNpcController() { }
     }
 }

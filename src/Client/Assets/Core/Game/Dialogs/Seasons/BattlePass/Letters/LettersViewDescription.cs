@@ -16,7 +16,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters
         public string CompleteEventTip { get; }
         public string CompleteCollectionReward { get; }
         public string ResourceId { get; }
-        public LettersViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.LettersViewDescription..ctor"); }
+        public LettersViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
         public bool IsCompleteCollection(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x4e6309c");
         public bool IsShowFinalLocation(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x4e63208");
         public bool IsCompleteEvent(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x4e63374");

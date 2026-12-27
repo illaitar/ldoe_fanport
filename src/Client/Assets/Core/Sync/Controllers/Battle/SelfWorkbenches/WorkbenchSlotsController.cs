@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Battle.SelfWorkbenches
     public class WorkbenchSlotsController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::System.Collections.Generic.List<global::LdoeClient.Controllers.IController> _controllers;
-        public WorkbenchSlotsController(global::Assets.Core.Manager.GameManager gameManager, global::Models.Model.WorkbenchSlot.IWorkbenchSlotsComponent component, global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchesModel models, global::LdoeClient.Models.Battle.Entities.IWorkbenchSlotsModel slots, global::LdoeClient.Models.Battle.Business.IBusinessMinimapModel businessMinimapModel, global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.Battle.WorkbenchSlotView> views, bool isMetro) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.WorkbenchSlotsController..ctor"); }
+        public WorkbenchSlotsController(global::Assets.Core.Manager.GameManager gameManager, global::Models.Model.WorkbenchSlot.IWorkbenchSlotsComponent component, global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchesModel models, global::LdoeClient.Models.Battle.Entities.IWorkbenchSlotsModel slots, global::LdoeClient.Models.Battle.Business.IBusinessMinimapModel businessMinimapModel, global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.Battle.WorkbenchSlotView> views, bool isMetro) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56f4dc0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56f4f5c");
     }

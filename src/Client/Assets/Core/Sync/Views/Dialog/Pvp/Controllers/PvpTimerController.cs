@@ -15,7 +15,7 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Controllers
         private readonly string _subCaptionOngoing;
         private readonly global::Models.Model.PvpSettingsDescription.IPvpSettingsDescription _settings;
         private readonly global::Framework.Legacy.Core.Now.INow _now;
-        public PvpTimerController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpTimerView view, global::LdoeClient.Models.Pvp.IPvpEnterModel pvpEnter, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpTimerController..ctor"); }
+        public PvpTimerController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpTimerView view, global::LdoeClient.Models.Pvp.IPvpEnterModel pvpEnter, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext context) { }
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x5473158");
         private void UpdateTime() => throw new global::System.NotImplementedException("RVA 0x547338c");
         private void UpdateVisible() => throw new global::System.NotImplementedException("RVA 0x5473170");

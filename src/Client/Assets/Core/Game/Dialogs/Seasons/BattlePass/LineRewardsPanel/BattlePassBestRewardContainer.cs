@@ -56,6 +56,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel
         public void SetElementalModifierActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x4e55f40");
         public void SetElementalModifierSpriteItem(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x4e55fdc");
         public void SetElementalModifierDescription(string description) => throw new global::System.NotImplementedException("RVA 0x4e56074");
-        public BattlePassBestRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel.BattlePassBestRewardContainer..ctor"); }
+        public BattlePassBestRewardContainer() { }
     }
 }

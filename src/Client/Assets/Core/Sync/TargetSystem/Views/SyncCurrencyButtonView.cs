@@ -10,8 +10,8 @@ namespace Assets.Core.Sync.TargetSystem.Views
         public event global::System.Action ButtonClicked;
         [field: global::UnityEngine.SerializeField]
         public global::UnityEngine.CanvasGroup RootCanvasGroup { get; private set; }
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x54d888c");
+        private void Awake() { }
         private void OnButtonClick() => throw new global::System.NotImplementedException("RVA 0x54d891c");
-        public SyncCurrencyButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Views.SyncCurrencyButtonView..ctor"); }
+        public SyncCurrencyButtonView() { }
     }
 }

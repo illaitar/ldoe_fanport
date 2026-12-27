@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Ui
     {
         private readonly global::Assets.Core.Sync.Views.Battle.Ui.SyncCraftButtonView _view;
         private readonly global::LdoeClient.Models.Craft.ICraftRecipesModel _craftRecipesModel;
-        public SyncCraftButtonNotificationController(global::Assets.Core.Sync.Views.Battle.Ui.SyncCraftButtonView view, global::LdoeClient.Models.Craft.ICraftRecipesModel craftRecipesModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.SyncCraftButtonNotificationController..ctor"); }
+        public SyncCraftButtonNotificationController(global::Assets.Core.Sync.Views.Battle.Ui.SyncCraftButtonView view, global::LdoeClient.Models.Craft.ICraftRecipesModel craftRecipesModel) { }
         private void UpdateNotificationIcon() => throw new global::System.NotImplementedException("RVA 0x553bbe0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x553bc9c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x553bd94");

@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.Views.Battle
         private void OnCombineEntityCombineRemove(global::Assets.Core.Sync.Views.Combine.ICombineComponent component) => throw new global::System.NotImplementedException("RVA 0x54b28dc");
         private void CallCombineEntityRemoved(global::Assets.Core.Sync.Views.Combine.ICombineComponent component) => throw new global::System.NotImplementedException("RVA 0x54b28f8");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x54b291c");
-        public CombinableViewsGenerator() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.CombinableViewsGenerator..ctor"); }
+        public CombinableViewsGenerator() { }
     }
 }

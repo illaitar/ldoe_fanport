@@ -30,6 +30,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e52668");
         private void ShowStandardTooltip() => throw new global::System.NotImplementedException("RVA 0x4e51dd0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e52694");
-        public BattlePassRewardItemTooltipController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassRewardItemTooltipController..ctor"); }
+        public BattlePassRewardItemTooltipController() { }
     }
 }

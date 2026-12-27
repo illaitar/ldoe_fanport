@@ -15,11 +15,11 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard
         private void DisposeRewards() => throw new global::System.NotImplementedException("RVA 0x4e67bbc");
         public void UpdatePremium(bool premium) => throw new global::System.NotImplementedException("RVA 0x4e67c50");
         public void SetStageAchived(bool achived, float progress) => throw new global::System.NotImplementedException("RVA 0x4e67c74");
-        private void OnEnable() => throw new global::System.NotImplementedException("RVA 0x4e67e30");
+        private void OnEnable() { }
         private global::System.Collections.IEnumerator UpdatePointerCoroutine() => throw new global::System.NotImplementedException("RVA 0x4e67e50");
         private void UpdatePointer() => throw new global::System.NotImplementedException("RVA 0x4e67d0c");
         public void SetStageName(string text) => throw new global::System.NotImplementedException("RVA 0x4e67ee4");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e67f08");
-        public LeaderboardStageRewardsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.LeaderboardStageRewardsController..ctor"); }
+        public LeaderboardStageRewardsController() { }
     }
 }

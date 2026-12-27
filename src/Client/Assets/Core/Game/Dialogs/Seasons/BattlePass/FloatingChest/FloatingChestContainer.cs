@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestBottomPanelController BottomPanelController;
         [global::UnityEngine.SpaceAttribute]
         public global::UnityEngine.GameObject Notify;
-        public FloatingChestContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestContainer..ctor"); }
+        public FloatingChestContainer() { }
     }
 }

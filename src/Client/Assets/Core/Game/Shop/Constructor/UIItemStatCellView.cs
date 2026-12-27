@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Constructor
         public void SetIcon(global::UnityEngine.Sprite icon) => throw new global::System.NotImplementedException("RVA 0x49f1c74");
         public void SetTitle(string term) => throw new global::System.NotImplementedException("RVA 0x49f1c8c");
         public void SetValue(string value) => throw new global::System.NotImplementedException("RVA 0x49f1ca4");
-        public UIItemStatCellView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIItemStatCellView..ctor"); }
+        public UIItemStatCellView() { }
     }
 }

@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views.Dialog.Business
         }
         public void SetCompleted(bool isCompleted) => throw new global::System.NotImplementedException("RVA 0x5480028");
         public void SetButtonInteractable(bool interactable) => throw new global::System.NotImplementedException("RVA 0x548008c");
-        public BusinessTaskView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Business.BusinessTaskView..ctor"); }
+        public BusinessTaskView() { }
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.Controllers.Abonement
         private readonly global::Assets.Core.Models.Seasons.SeasonDescription _seasonDescription;
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::Assets.Core.Models.Shop.ShopAbonement.Circuit _circuit;
-        public PremiumAccessPackOpener(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Seasons.SeasonDescription seasonDescription, global::Assets.Core.Models.Shop.ShopAbonement.Circuit circuit) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Abonement.PremiumAccessPackOpener..ctor"); }
+        public PremiumAccessPackOpener(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Seasons.SeasonDescription seasonDescription, global::Assets.Core.Models.Shop.ShopAbonement.Circuit circuit) { }
         public void OpenPremiumPack() => throw new global::System.NotImplementedException("RVA 0x49ae2a8");
     }
 }

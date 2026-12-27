@@ -26,6 +26,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         private void OnSyncControllerInited() => throw new global::System.NotImplementedException("RVA 0x56642c8");
         private void OnSpeechStarted() => throw new global::System.NotImplementedException("RVA 0x566484c");
         private void OnSpeechFinished() => throw new global::System.NotImplementedException("RVA 0x5664864");
-        public SyncDormitoryTaskGiverNpcController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncDormitoryTaskGiverNpcController..ctor"); }
+        public SyncDormitoryTaskGiverNpcController() { }
     }
 }

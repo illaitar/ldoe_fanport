@@ -10,6 +10,6 @@ namespace Assets.Core.Models.Sync.Mailbox.Templates.StringTemplates
         {
             get => throw new global::System.NotImplementedException("RVA 0x5bb0dec");
         }
-        public CompositeStringTemplate(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.Templates.StringTemplates.CompositeStringTemplate..ctor"); }
+        public CompositeStringTemplate(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

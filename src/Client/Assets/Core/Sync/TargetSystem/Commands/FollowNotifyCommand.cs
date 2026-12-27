@@ -16,7 +16,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54e3280");
         }
-        public FollowNotifyCommand(global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, string term) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.FollowNotifyCommand..ctor"); }
+        public FollowNotifyCommand(global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, string term) : base(term, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54e31c8");
     }
 }

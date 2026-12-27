@@ -23,7 +23,7 @@ namespace Assets.Core.Game.Shop.Controllers
         {
             get => throw new global::System.NotImplementedException("RVA 0x4927e90");
         }
-        public InboxCollectionSorter(global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxCollectionSorter..ctor"); }
+        public InboxCollectionSorter(global::Assets.Core.Manager.GameManager manager) { }
         public void Init(global::Assets.Core.Game.Shop.Controllers.SortedInboxItemsViewCollection collection) => throw new global::System.NotImplementedException("RVA 0x49286e4");
         private void OnCollectionChanged(global::Assets.Core.Game.Shop.Controllers.SortedInboxItemsViewCollection collection) => throw new global::System.NotImplementedException("RVA 0x492878c");
         private void FilterCollection() => throw new global::System.NotImplementedException("RVA 0x4928c60");

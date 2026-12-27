@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Controllers.Wardrobe
         {
             get => throw new global::System.NotImplementedException("RVA 0x5537230");
         }
-        public SyncWardrobeContext(global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Wardrobe.SyncWardrobeContext..ctor"); }
+        public SyncWardrobeContext(global::Assets.Core.Manager.GameManager manager) { }
     }
 }

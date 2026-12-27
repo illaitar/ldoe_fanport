@@ -14,7 +14,7 @@ namespace Assets.Core.Models.Shop.ShopAbonement
         {
             get => throw new global::System.NotImplementedException("RVA 0x5be4dbc");
         }
-        public ShopAbonementLevelDescriptions(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopAbonement.ShopAbonementLevelDescriptions..ctor"); }
+        public ShopAbonementLevelDescriptions(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public global::System.Collections.Generic.IEnumerator<global::System.Collections.Generic.KeyValuePair<string, global::Assets.Core.Models.Shop.ShopAbonement.ShopAbonementLevelDescription>> GetEnumerator() => throw new global::System.NotImplementedException("RVA 0x5be5374");
         global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => throw new global::System.NotImplementedException("RVA 0x5be5408");
     }

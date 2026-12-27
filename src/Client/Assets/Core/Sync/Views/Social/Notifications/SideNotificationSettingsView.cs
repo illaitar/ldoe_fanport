@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Social.Notifications
             get => throw new global::System.NotImplementedException("RVA 0x541c5e8");
         }
         public void ScrollToSetting(global::Assets.Core.Sync.Views.Social.Notifications.Settings.ToggleSettingView view) => throw new global::System.NotImplementedException("RVA 0x541c39c");
-        public SideNotificationSettingsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Notifications.SideNotificationSettingsView..ctor"); }
+        public SideNotificationSettingsView() { }
     }
 }

@@ -9,6 +9,6 @@ namespace Assets.Core.Models.Sync
         public int Min;
         public int Max;
         public global::UnityEngine.Color Color;
-        public SquadLocationRadiationViewDescription(global::System.Collections.Generic.IDictionary<string, object> value) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SquadLocationRadiationViewDescription..ctor"); }
+        public SquadLocationRadiationViewDescription(global::System.Collections.Generic.IDictionary<string, object> value) { this = default; }
     }
 }

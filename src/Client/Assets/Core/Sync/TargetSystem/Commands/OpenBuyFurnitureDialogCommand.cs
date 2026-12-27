@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54e4fc0");
         }
-        public OpenBuyFurnitureDialogCommand(global::Assets.Core.Sync.TargetSystem.Views.BuilderShopTargetTriggerView view, global::LdoeClient.Models.BuilderShop.IBuilderShopModel builderShopModel, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, global::UnityEngine.Vector3 position) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.OpenBuyFurnitureDialogCommand..ctor"); }
+        public OpenBuyFurnitureDialogCommand(global::Assets.Core.Sync.TargetSystem.Views.BuilderShopTargetTriggerView view, global::LdoeClient.Models.BuilderShop.IBuilderShopModel builderShopModel, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, global::UnityEngine.Vector3 position) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54e4e04");
     }
 }

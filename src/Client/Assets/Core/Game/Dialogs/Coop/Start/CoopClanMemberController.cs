@@ -24,7 +24,7 @@ namespace Assets.Core.Game.Dialogs.Coop.Start
         {
             get => throw new global::System.NotImplementedException("RVA 0x525e1f8");
         }
-        public CoopClanMemberController(global::Assets.Core.Manager.GameManager manager, global::LdoeClient.Models.Clan.IClanMemberModel model, global::Assets.Core.Game.Dialogs.Coop.Start.CoopClanMemberContainer container, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogViewDescription dialogViewDescription, global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.Start.CoopClanMemberController..ctor"); }
+        public CoopClanMemberController(global::Assets.Core.Manager.GameManager manager, global::LdoeClient.Models.Clan.IClanMemberModel model, global::Assets.Core.Game.Dialogs.Coop.Start.CoopClanMemberContainer container, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogViewDescription dialogViewDescription, global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x525e624");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x525f9c0");
         private void UpdateKeysImage() => throw new global::System.NotImplementedException("RVA 0x525f790");

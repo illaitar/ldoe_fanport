@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Containers
     {
         public global::UnityEngine.GameObject Root;
         public global::UnityEngine.RectTransform RootTransform;
-        protected ContainerBase() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Containers.ContainerBase..ctor"); }
+        protected ContainerBase() { }
     }
 }

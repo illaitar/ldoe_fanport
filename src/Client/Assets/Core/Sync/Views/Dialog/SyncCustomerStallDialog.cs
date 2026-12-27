@@ -32,6 +32,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override global::Assets.Core.Sync.Controllers.Inventories.ISelectedInventoriesModel CreateSelectedInventoriesModel() => throw new global::System.NotImplementedException("RVA 0x543b380");
         protected override void SetSelectedInventoriesModel() => throw new global::System.NotImplementedException("RVA 0x543b45c");
         protected override void OnHideDispose() => throw new global::System.NotImplementedException("RVA 0x543b5f8");
-        public SyncCustomerStallDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncCustomerStallDialog..ctor"); }
+        public SyncCustomerStallDialog() { }
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Builder
         private readonly global::LdoeClient.Models.Builder.IBuilderSelectorModel _builderSelectorModel;
         private readonly global::Assets.Core.Game.Battle.Builder.BuilderSelectorController _selector;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.BattleEntitiesController _battleEntitiesController;
-        public SyncBuilderSelectorController(global::LdoeClient.Models.Builder.IBuilderSelectorModel builderSelectorModel, global::Assets.Core.Game.Battle.Builder.BuilderSelectorController selector, global::Assets.Core.Sync.Controllers.Battle.Entities.BattleEntitiesController battleEntitiesController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.SyncBuilderSelectorController..ctor"); }
+        public SyncBuilderSelectorController(global::LdoeClient.Models.Builder.IBuilderSelectorModel builderSelectorModel, global::Assets.Core.Game.Battle.Builder.BuilderSelectorController selector, global::Assets.Core.Sync.Controllers.Battle.Entities.BattleEntitiesController battleEntitiesController) { }
         private void OnShown(string entityId, bool isSlot) => throw new global::System.NotImplementedException("RVA 0x56a0db0");
         private void OnHidden() => throw new global::System.NotImplementedException("RVA 0x56a0f68");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56a0f80");

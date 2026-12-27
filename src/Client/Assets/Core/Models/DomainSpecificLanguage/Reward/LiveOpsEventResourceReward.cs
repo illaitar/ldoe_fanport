@@ -39,7 +39,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
             Model = descrNode.GetString("model", string.Empty);
             ResourceId = descrNode.GetString("resource", string.Empty);
             Amount = BuildTyped<IAmount>(descrNode.GetValue("amount", 0));
-            Operation = descrNode.GetEnum<OperationType>("operation", null).AssertIsTrue("Operation is not specified for '{0}' reward", "live_ops_event_resource");
+            Operation = descrNode.GetEnum<OperationType>("operation", OperationType.Set).AssertIsTrue("Operation is not specified for '{0}' reward", "live_ops_event_resource");
         }
 
         // PORTED_RVA: 0x46ffa9c

@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Shop.ShopCumulativeBox
     {
         public string Stage { get; }
         public int Amount { get; }
-        public CoinsStageDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopCumulativeBox.CoinsStageDescription..ctor"); }
+        public CoinsStageDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

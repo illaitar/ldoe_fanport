@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Dialog.Recipes
         private global::TMPro.CustomText _ingredientCount;
         public void SetIngredientIcon(global::UnityEngine.Sprite item) => throw new global::System.NotImplementedException("RVA 0x546897c");
         public void SetIngredientCount(int count) => throw new global::System.NotImplementedException("RVA 0x54689b4");
-        public SyncWorkbenchIngredientView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Recipes.SyncWorkbenchIngredientView..ctor"); }
+        public SyncWorkbenchIngredientView() { }
     }
 }

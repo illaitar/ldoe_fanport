@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationInfoRewardsController Rewards;
         public global::TMPro.CustomText InfoCaption;
         public global::TMPro.CustomText InfoDescription;
-        public InvestigationInfoContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationInfoContainer..ctor"); }
+        public InvestigationInfoContainer() { }
     }
 }

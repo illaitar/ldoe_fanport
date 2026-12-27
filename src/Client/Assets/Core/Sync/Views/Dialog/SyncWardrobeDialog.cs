@@ -25,6 +25,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x545c9a0");
         public void OnCancel(global::UnityEngine.EventSystems.BaseEventData eventData) => throw new global::System.NotImplementedException("RVA 0x545c9a8");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x545c9b0");
-        public SyncWardrobeDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncWardrobeDialog..ctor"); }
+        public SyncWardrobeDialog() { }
     }
 }

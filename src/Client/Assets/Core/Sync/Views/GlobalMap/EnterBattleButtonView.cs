@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.Views.GlobalMap
             get => throw new global::System.NotImplementedException("RVA 0x54350b8");
         }
         public void SetLoadingState(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x54350c0");
-        public EnterBattleButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.GlobalMap.EnterBattleButtonView..ctor"); }
+        public EnterBattleButtonView() { }
     }
 }

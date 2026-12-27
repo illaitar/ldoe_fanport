@@ -41,6 +41,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Requests
         private void OnToggleAreaDown(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x54238a8");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x5423908");
         public void Dettach() => throw new global::System.NotImplementedException("RVA 0x5423aa0");
-        public ClanRequestsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Requests.ClanRequestsView..ctor"); }
+        public ClanRequestsView() { }
     }
 }

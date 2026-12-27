@@ -58,6 +58,6 @@ namespace Assets.Core.Sync.Views.Market
         }
         public void SetMiniMapIconVisible(bool isVisible) => throw new global::System.NotImplementedException("RVA 0x542d364");
         public void ShowDefaultSkin(bool value) => throw new global::System.NotImplementedException("RVA 0x542d394");
-        public SyncMarketView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Market.SyncMarketView..ctor"); }
+        public SyncMarketView() { }
     }
 }

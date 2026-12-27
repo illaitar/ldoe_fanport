@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Shop.Container
         public global::UnityEngine.RectTransform LightedTransform;
         public global::Assets.Core.Any.Tween.LineAnimation LightedAnimation;
         public global::Assets.Core.Game.UI.State.StateRectTransform LightedRectTransform;
-        public ShopDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Container.ShopDialogContainer..ctor"); }
+        public ShopDialogContainer() { }
     }
 }

@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         public int RarityState { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount QuestCurrentCounterAmount { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount QuestMaxCounterAmount { get; }
-        public MidSeasonContractCardDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractCardDescription..ctor"); }
+        public MidSeasonContractCardDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

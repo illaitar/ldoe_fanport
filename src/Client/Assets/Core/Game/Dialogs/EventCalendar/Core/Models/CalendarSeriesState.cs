@@ -16,7 +16,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Models
         {
             get => throw new global::System.NotImplementedException("RVA 0x51d6d54");
         }
-        public CalendarSeriesState(global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.CalendarSeriesDescription description, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items.IEventCalendarItemModel eventModel, double startTs, double endTs, double nowTs) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Models.CalendarSeriesState..ctor"); }
+        public CalendarSeriesState(global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.CalendarSeriesDescription description, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items.IEventCalendarItemModel eventModel, double startTs, double endTs, double nowTs) { }
         public bool IsValidFor(global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.CalendarSeriesDescription description, double startTs, double endTs, double nowTs) => throw new global::System.NotImplementedException("RVA 0x51d712c");
         private static double GetExclusiveEndTs(double startTs, double endTs) => throw new global::System.NotImplementedException("RVA 0x51d6f50");
         public global::System.Collections.Generic.IEnumerable<global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.CalendarEventPeriod> GetPeriods(double rangeStartTs, double rangeEndTs) => throw new global::System.NotImplementedException("RVA 0x51d71a0");

@@ -16,7 +16,7 @@ namespace Assets.Core.Sync.Controllers.Craft
         private global::UnityEngine.Coroutine _holdCoroutine;
         public event global::System.Action<global::Models.Model.InventoryItem.IInventoryItemDescription, global::UnityEngine.Vector3, global::UnityEngine.Vector3> Hold;
         public event global::System.Action Up;
-        public SyncRecipePriceItemController(global::Assets.Core.Sync.Views.Craft.SyncRecipePriceItemView view, global::LdoeClient.Models.Inventories.IInventoryModel inventory, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Craft.SyncRecipePriceItemController..ctor"); }
+        public SyncRecipePriceItemController(global::Assets.Core.Sync.Views.Craft.SyncRecipePriceItemView view, global::LdoeClient.Models.Inventories.IInventoryModel inventory, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager) { }
         public void SetItem(global::Models.Model.InventoryItem.IInventoryItemDescription itemDescription, int amount) => throw new global::System.NotImplementedException("RVA 0x5686960");
         private void OnItemChanged() => throw new global::System.NotImplementedException("RVA 0x5686d08");
         private void UpdateAmount() => throw new global::System.NotImplementedException("RVA 0x5686c10");

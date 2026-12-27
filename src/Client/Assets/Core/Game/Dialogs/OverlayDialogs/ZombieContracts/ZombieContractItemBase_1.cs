@@ -144,7 +144,7 @@ namespace Assets.Core.Game.Dialogs.OverlayDialogs.ZombieContracts
         // PORTED_RVA: 0x8112808
         private void OnSelectButtonClick()
         {
-            _manager.SoundManager.PlaySound("sounds/interface/turn_tab_click");
+            _manager.SoundManager.PlaySound("sounds_interface_turn_tab_click");
             if (!Equals(_selection.Item, Model) && CheckSelect())
             {
                 _selection.Item = Model;

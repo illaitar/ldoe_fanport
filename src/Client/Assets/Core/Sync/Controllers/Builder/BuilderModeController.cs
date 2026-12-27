@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Builder
         private readonly global::Assets.Core.Sync.TargetSystem.Controllers.ToggleCommandsController _toggleCommandsController;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
         private readonly global::Assets.Core.Sync.Views.Builder.UI.BuilderView _builderView;
-        public BuilderModeController(global::LdoeClient.Models.Builder.IBuilderModel model, global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, global::Assets.Core.Game.Dialogs.DialogsController dialogsController, global::Assets.Core.Sync.TargetSystem.Controllers.ToggleCommandsController toggleCommandsController, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.BuilderModeController..ctor"); }
+        public BuilderModeController(global::LdoeClient.Models.Builder.IBuilderModel model, global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, global::Assets.Core.Game.Dialogs.DialogsController dialogsController, global::Assets.Core.Sync.TargetSystem.Controllers.ToggleCommandsController toggleCommandsController, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void OnBuilderClosed() => throw new global::System.NotImplementedException("RVA 0x569c4f0");
         private void OnModeChanged(bool isEnable) => throw new global::System.NotImplementedException("RVA 0x569c5c0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x569c670");

@@ -10,8 +10,8 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::LdoeClient.Models.Battle.IClientWorldEntities _simulatedEntities;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetFindersComponent _findersComponent;
         private readonly global::LdoeClient.Models.Builder.BuilderModel _builderModel;
-        public TargetFindersController(global::LdoeClient.Models.Battle.IBattleModel battleModel, global::LdoeClient.Models.Battle.IHealthModel healthModel, global::LdoeClient.Models.Battle.IClientWorldEntities simulatedEntities, global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetFindersComponent findersComponent, global::LdoeClient.Models.Builder.BuilderModel builderModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetFindersController..ctor"); }
-        public void Reset() => throw new global::System.NotImplementedException("RVA 0x5735958");
+        public TargetFindersController(global::LdoeClient.Models.Battle.IBattleModel battleModel, global::LdoeClient.Models.Battle.IHealthModel healthModel, global::LdoeClient.Models.Battle.IClientWorldEntities simulatedEntities, global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetFindersComponent findersComponent, global::LdoeClient.Models.Builder.BuilderModel builderModel) { }
+        public void Reset() { }
         private void OnDisconnected() => throw new global::System.NotImplementedException("RVA 0x574a4c4");
         private void OnDied(string entityId) => throw new global::System.NotImplementedException("RVA 0x574a55c");
         private void OnBuilderModeChanged(bool isEnable) => throw new global::System.NotImplementedException("RVA 0x574a560");

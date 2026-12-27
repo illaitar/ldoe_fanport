@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Behaviours.User
         private readonly global::Assets.Core.Sync.Controllers.Inventories.InventoriesItemManager _itemManager;
         private readonly global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription _viewDescription;
         private readonly global::LdoeClient.Models.Inventories.IInventoryModel _equipInventory;
-        public EquipUserInventoryItemBehaviour(global::LdoeClient.Models.IUserModel userModel, global::LdoeClient.Models.Inventories.InventorySlotValue slotValue, global::LdoeClient.Models.Inventories.ISlotModel targetSlot, global::Assets.Core.Sync.Controllers.Inventories.InventoriesItemManager itemManager, global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Behaviours.User.EquipUserInventoryItemBehaviour..ctor"); }
+        public EquipUserInventoryItemBehaviour(global::LdoeClient.Models.IUserModel userModel, global::LdoeClient.Models.Inventories.InventorySlotValue slotValue, global::LdoeClient.Models.Inventories.ISlotModel targetSlot, global::Assets.Core.Sync.Controllers.Inventories.InventoriesItemManager itemManager, global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription viewDescription) { }
         public override bool Check() => throw new global::System.NotImplementedException("RVA 0x563d9dc");
         public override void Use() => throw new global::System.NotImplementedException("RVA 0x563dab8");
         public override string GetButtonLabel() => throw new global::System.NotImplementedException("RVA 0x563daf0");

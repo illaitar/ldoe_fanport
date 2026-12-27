@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Dialog.Business
         private global::TMPro.CustomText _rewardLabel;
         public void SetImage(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x547fe84");
         public void SetRewardName(string rewardName) => throw new global::System.NotImplementedException("RVA 0x547fe9c");
-        public BusinessRewardView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Business.BusinessRewardView..ctor"); }
+        public BusinessRewardView() { }
     }
 }

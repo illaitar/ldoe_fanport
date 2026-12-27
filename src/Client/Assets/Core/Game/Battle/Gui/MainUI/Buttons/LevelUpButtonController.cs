@@ -76,7 +76,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.Buttons
                 return;
             }
 
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             dialog.Show();
         }
 

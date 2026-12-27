@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Dialog.QuickRatings
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x5468fb0");
         protected override void OnBackgroundButtonClick() => throw new global::System.NotImplementedException("RVA 0x5468fc0");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x5469074");
-        public SyncQuickRatingRewardsBoxPreviewDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.QuickRatings.SyncQuickRatingRewardsBoxPreviewDialog..ctor"); }
+        public SyncQuickRatingRewardsBoxPreviewDialog() { }
     }
 }

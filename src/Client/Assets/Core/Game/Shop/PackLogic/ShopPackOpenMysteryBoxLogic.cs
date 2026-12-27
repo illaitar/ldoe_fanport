@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         private readonly global::Assets.Core.Models.DomainSpecificLanguage.Requirement.RequirementObserver.IRequirementObserver _openRequirementObserver;
         public ShopPackOpenMysteryBoxLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackOpenMysteryBoxLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopLogicContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackOpenMysteryBoxLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopLogicContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackOpenMysteryBoxLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4915730");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x4915ab8");
+        public override void Update() { }
         private void OnOpenRequirementCompleted(global::Assets.Core.Models.DomainSpecificLanguage.Requirement.RequirementObserver.IRequirementObserver observer) => throw new global::System.NotImplementedException("RVA 0x4915abc");
         private void OpenMysteryBox() => throw new global::System.NotImplementedException("RVA 0x4915934");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4915ac0");

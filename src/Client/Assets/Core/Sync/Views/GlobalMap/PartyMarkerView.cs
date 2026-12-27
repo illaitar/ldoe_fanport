@@ -5,6 +5,6 @@ namespace Assets.Core.Sync.Views.GlobalMap
 {
     public class PartyMarkerView : global::Assets.Core.Sync.Views.GlobalMap.MarkerView
     {
-        public PartyMarkerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.GlobalMap.PartyMarkerView..ctor"); }
+        public PartyMarkerView() { }
     }
 }

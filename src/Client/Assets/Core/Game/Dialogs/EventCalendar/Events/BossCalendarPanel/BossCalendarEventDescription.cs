@@ -21,7 +21,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel
         public string AnalyticsCategory { get; }
         public string AnalyticsAction { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward ClaimAllReward { get; }
-        public BossCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.BossCalendarEventDescription..ctor"); }
+        public BossCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public override int GetRewardsAmountForClaim(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x51c5910");
         public global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.BossItemDescription> GetCurrentItems(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x51c5cec");
         private int GetItemsForClaimAmount(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x51c5914");

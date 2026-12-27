@@ -26,7 +26,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         {
             get => throw new global::System.NotImplementedException("RVA 0x491b04c");
         }
-        public ShopPacksLogicSupervisor(global::Assets.Core.Manager.GameManager manager, global::System.Collections.Generic.IDictionary<string, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription> logicsViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopLogicContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel model) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPacksLogicSupervisor..ctor"); }
+        public ShopPacksLogicSupervisor(global::Assets.Core.Manager.GameManager manager, global::System.Collections.Generic.IDictionary<string, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription> logicsViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopLogicContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel model) { }
         public void Init() => throw new global::System.NotImplementedException("RVA 0x491b1d8");
         public bool HasLogic(string id) => throw new global::System.NotImplementedException("RVA 0x491be1c");
         public bool HasActivePriceLogic() => throw new global::System.NotImplementedException("RVA 0x491be74");
@@ -35,7 +35,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         private void TryInitVisibilityTracker() => throw new global::System.NotImplementedException("RVA 0x491bb70");
         public void RestartLogics() => throw new global::System.NotImplementedException("RVA 0x491c768");
         public void AddNewLogic(global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription logicViewDescription) => throw new global::System.NotImplementedException("RVA 0x491ca00");
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x491cd70");
+        public void Update() { }
         private void LogicStateChanged(global::Assets.Core.Game.Shop.PackLogic.IShopPackLogic logic) => throw new global::System.NotImplementedException("RVA 0x491d66c");
         public void BecameVisible() => throw new global::System.NotImplementedException("RVA 0x491d690");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x491d82c");

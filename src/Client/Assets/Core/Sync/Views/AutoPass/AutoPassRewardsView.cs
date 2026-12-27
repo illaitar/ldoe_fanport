@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.AutoPass
         public void Animate(float delay) => throw new global::System.NotImplementedException("RVA 0x54c5b40");
         private global::System.Collections.IEnumerator AnimateAppearance(float delay) => throw new global::System.NotImplementedException("RVA 0x54c5bcc");
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x54c5b88");
-        public AutoPassRewardsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.AutoPass.AutoPassRewardsView..ctor"); }
+        public AutoPassRewardsView() { }
     }
 }

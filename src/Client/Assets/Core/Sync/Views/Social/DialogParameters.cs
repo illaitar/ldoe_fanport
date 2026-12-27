@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Social
         public T GetParam<T>(string key) => throw new global::System.NotImplementedException("RVA 0x6615a60");
         public T ConsumeParam<T>(string key) => throw new global::System.NotImplementedException("RVA 0x6615764");
         public bool Contains(string key) => throw new global::System.NotImplementedException("RVA 0x5417fa8");
-        public DialogParameters() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.DialogParameters..ctor"); }
+        public DialogParameters() { }
     }
 }

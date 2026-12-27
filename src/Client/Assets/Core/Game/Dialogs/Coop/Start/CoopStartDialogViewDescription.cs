@@ -31,6 +31,6 @@ namespace Assets.Core.Game.Dialogs.Coop.Start
         public string TutorialAnalyticsCategory { get; }
         public string TutorialAnalyticsAction { get; }
         public global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogEquipmentSetImageViewDescription> EquipmentSetDescriptions { get; }
-        public CoopStartDialogViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogViewDescription..ctor"); }
+        public CoopStartDialogViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

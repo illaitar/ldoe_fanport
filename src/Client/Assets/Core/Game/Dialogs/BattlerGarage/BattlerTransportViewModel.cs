@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage
     {
         public readonly global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryTransportDescription> TransportSelection;
         public global::Assets.Core.Game.Dialogs.BattlerGarage.BattlerGarageViewDescription ViewDescription { get; }
-        public BattlerTransportViewModel(global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.BattlerTransportViewModel..ctor"); }
+        public BattlerTransportViewModel(global::Assets.Core.Manager.GameManager manager) { }
     }
 }

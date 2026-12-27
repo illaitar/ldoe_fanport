@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.RentingOut.Notifications
     {
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::System.Collections.Generic.List<global::LdoeClient.Controllers.IController> _planControllers;
-        public RentingOutNotificationController(global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.RentingOut.Notifications.RentingOutNotificationController..ctor"); }
+        public RentingOutNotificationController(global::Assets.Core.Manager.GameManager manager) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55e8400");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55e8a68");
     }

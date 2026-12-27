@@ -63,6 +63,6 @@ namespace Client.Game.Dialogs.Market
         private void OnItemClicked(global::Client.Game.Dialogs.Market.MarketRewardCell item) => throw new global::System.NotImplementedException("RVA 0x512f32c");
         private void SelectNewItem(global::Client.Game.Dialogs.Market.MarketRewardCell item) => throw new global::System.NotImplementedException("RVA 0x512d9e0");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x512f34c");
-        public MarketDialogController() { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.MarketDialogController..ctor"); }
+        public MarketDialogController() { }
     }
 }

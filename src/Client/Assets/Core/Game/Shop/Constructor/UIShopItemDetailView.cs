@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Constructor
         public void UpdateView(global::Assets.Core.Game.Shop.Constructor.ShopHeaderData headerData, global::Assets.Core.Game.Shop.Constructor.ShopLotData lotData, global::Client.Game.Dialogs.Market.ItemDescription itemDescription) => throw new global::System.NotImplementedException("RVA 0x49f0320");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49f0524");
         private void UpdateStats(global::Client.Game.Dialogs.Market.ItemDescription itemDescription) => throw new global::System.NotImplementedException("RVA 0x49f039c");
-        public UIShopItemDetailView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopItemDetailView..ctor"); }
+        public UIShopItemDetailView() { }
     }
 }

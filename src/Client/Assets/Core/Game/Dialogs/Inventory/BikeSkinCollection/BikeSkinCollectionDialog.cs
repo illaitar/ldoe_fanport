@@ -211,7 +211,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.BikeSkinCollection
         // PORTED_RVA: 0x51622d8
         protected override void OnDispose()
         {
-            if (InitedController)
+            if (IsShow)
             {
                 InnerDispose();
             }

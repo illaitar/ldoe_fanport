@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Controllers.SyncDaily
     {
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x4944874");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x4944878");
-        protected DailyShopSlotController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.SyncDaily.DailyShopSlotController..ctor"); }
+        protected DailyShopSlotController() { }
     }
 }

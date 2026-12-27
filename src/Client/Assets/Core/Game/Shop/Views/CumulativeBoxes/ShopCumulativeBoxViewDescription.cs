@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views.CumulativeBoxes
     {
         public string Name { get; private set; }
         public string InboxSprite { get; private set; }
-        public ShopCumulativeBoxViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.CumulativeBoxes.ShopCumulativeBoxViewDescription..ctor"); }
+        public ShopCumulativeBoxViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

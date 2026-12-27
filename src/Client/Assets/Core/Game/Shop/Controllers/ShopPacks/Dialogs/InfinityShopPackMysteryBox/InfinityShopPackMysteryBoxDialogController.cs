@@ -56,6 +56,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.InfinityShopPackMy
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x49dd054");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49de0b0");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x49de2c0");
-        public InfinityShopPackMysteryBoxDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.InfinityShopPackMysteryBox.InfinityShopPackMysteryBoxDialogController..ctor"); }
+        public InfinityShopPackMysteryBoxDialogController() { }
     }
 }

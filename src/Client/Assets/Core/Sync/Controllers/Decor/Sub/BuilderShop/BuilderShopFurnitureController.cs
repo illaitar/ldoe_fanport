@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.BuilderShop
         private readonly global::Assets.Core.Sync.Views.BuilderShop.BuilderShopSlotView _view;
         private readonly global::Assets.Core.Sync.Views.FurnitureViewGenerator _viewGenerator;
         private global::Assets.Core.Sync.Views.Battle.Entities.BuilderEntityView _furnitureView;
-        public BuilderShopFurnitureController(global::Assets.Core.Models.Sync.Furniture.SyncFurnitureViewDescription viewDescription, global::Assets.Core.Sync.Views.BuilderShop.BuilderShopSlotView view, global::Assets.Core.Sync.Views.FurnitureViewGenerator viewGenerator) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.BuilderShop.BuilderShopFurnitureController..ctor"); }
+        public BuilderShopFurnitureController(global::Assets.Core.Models.Sync.Furniture.SyncFurnitureViewDescription viewDescription, global::Assets.Core.Sync.Views.BuilderShop.BuilderShopSlotView view, global::Assets.Core.Sync.Views.FurnitureViewGenerator viewGenerator) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56733ac");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x567342c");
     }

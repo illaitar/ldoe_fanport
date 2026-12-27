@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
     {
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonInfoCardController> InfoCards;
         public global::TMPro.CustomText TimerText;
-        public MidSeasonInfoPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonInfoPanelContainer..ctor"); }
+        public MidSeasonInfoPanelContainer() { }
     }
 }

@@ -28,6 +28,6 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         public void SetActiveProgress(bool value) => throw new global::System.NotImplementedException("RVA 0x54b4fbc");
         public override void Enable() => throw new global::System.NotImplementedException("RVA 0x54b4fc8");
         public override void Disable() => throw new global::System.NotImplementedException("RVA 0x54b4ff0");
-        public SyncQuickSlotButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.SyncQuickSlotButtonView..ctor"); }
+        public SyncQuickSlotButtonView() { }
     }
 }

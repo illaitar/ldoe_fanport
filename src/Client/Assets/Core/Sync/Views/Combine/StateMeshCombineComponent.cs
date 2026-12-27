@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Views.Combine
         private string _currentStateId;
         protected override void Init() => throw new global::System.NotImplementedException("RVA 0x54ae0e8");
         public void SetState(string stateId) => throw new global::System.NotImplementedException("RVA 0x54ae2ac");
-        public StateMeshCombineComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Combine.StateMeshCombineComponent..ctor"); }
+        public StateMeshCombineComponent() { }
     }
 }

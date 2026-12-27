@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Social.Settings.Notifications.Settings
     {
         private readonly global::Assets.Core.Models.Sync.Settings.BoolFlagSetting _blobSetting;
         private readonly global::Assets.Core.Sync.Views.Social.Notifications.Settings.ToggleSettingView _view;
-        public BoolFlagToggleSettingController(global::Assets.Core.Sync.Views.Social.Notifications.Settings.ToggleSettingView view, global::Assets.Core.Models.Sync.Settings.BoolFlagSetting blobSetting) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Settings.Notifications.Settings.BoolFlagToggleSettingController..ctor"); }
+        public BoolFlagToggleSettingController(global::Assets.Core.Sync.Views.Social.Notifications.Settings.ToggleSettingView view, global::Assets.Core.Models.Sync.Settings.BoolFlagSetting blobSetting) { }
         private void OnToggleChanged() => throw new global::System.NotImplementedException("RVA 0x55ac0b4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55ac0f0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55ac238");

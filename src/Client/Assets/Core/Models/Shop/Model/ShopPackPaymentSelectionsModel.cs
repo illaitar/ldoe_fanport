@@ -19,6 +19,6 @@ namespace Assets.Core.Models.Shop.Model
         public void SetVariantId(string slotKey, string variantId) => throw new global::System.NotImplementedException("RVA 0x5c061c0");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x5c06228");
         public void Serialize(global::Assets.Core.Any.ISerializeWriter writer) => throw new global::System.NotImplementedException("RVA 0x5c06278");
-        public ShopPackPaymentSelectionsModel() { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.ShopPackPaymentSelectionsModel..ctor"); }
+        public ShopPackPaymentSelectionsModel() { }
     }
 }

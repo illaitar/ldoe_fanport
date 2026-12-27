@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Ui
         private readonly global::LdoeClient.Models.Builder.IBuilderModel _builderModel;
         private readonly global::Assets.Core.Sync.Views.Battle.Ui.SyncBuilderButtonView _view;
         public bool IsEnable { get; private set; }
-        public SyncBuilderButtonController(global::Assets.Core.Manager.ISoundManager soundManager, global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::Assets.Core.Sync.Views.Battle.Ui.SyncBuilderButtonView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.SyncBuilderButtonController..ctor"); }
+        public SyncBuilderButtonController(global::Assets.Core.Manager.ISoundManager soundManager, global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::Assets.Core.Sync.Views.Battle.Ui.SyncBuilderButtonView view) { }
         private void OnButtonClick(global::UnityEngine.EventSystems.PointerEventData data) => throw new global::System.NotImplementedException("RVA 0x553b280");
         public void Enable() => throw new global::System.NotImplementedException("RVA 0x553b3bc");
         public void Disable() => throw new global::System.NotImplementedException("RVA 0x553b44c");

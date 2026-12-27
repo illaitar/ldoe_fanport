@@ -42,6 +42,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x523a40c");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x523a410");
         protected override global::UnityEngine.GameObject GetRoot() => throw new global::System.NotImplementedException("RVA 0x523a418");
-        public CoopSelectMapDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopSelectMapDialogController..ctor"); }
+        public CoopSelectMapDialogController() { }
     }
 }

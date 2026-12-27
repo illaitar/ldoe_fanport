@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
     public class ShopPackSingleViewDescription : global::Assets.Core.Game.Shop.Views.Packs.ShopPackWithPriceStatesViewDescription
     {
         public bool HideSmallImage { get; private set; }
-        public ShopPackSingleViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopPackSingleViewDescription..ctor"); }
+        public ShopPackSingleViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

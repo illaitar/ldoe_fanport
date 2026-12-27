@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons.CellsControllers
         public global::TMPro.CustomText WeaponSlots;
         public global::TMPro.CustomText Amount;
         public global::Assets.Core.Game.UI.State.StateElementBase TierState;
-        public CellRewardItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.CellsControllers.CellRewardItemContainer..ctor"); }
+        public CellRewardItemContainer() { }
     }
 }

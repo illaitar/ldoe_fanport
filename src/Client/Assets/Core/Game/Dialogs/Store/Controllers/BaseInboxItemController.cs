@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.Store.Controllers
         protected abstract void TakeItem();
         protected abstract void OnDispose();
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e21f34");
-        protected BaseInboxItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.Controllers.BaseInboxItemController..ctor"); }
+        protected BaseInboxItemController() { }
     }
 }

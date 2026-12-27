@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
             get => throw new global::System.NotImplementedException("RVA 0x54bbb08");
         }
         public void SetHiddenObjectsVisible(bool value) => throw new global::System.NotImplementedException("RVA 0x54bba98");
-        public ChestInfectionComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.ChestInfectionComponent..ctor"); }
+        public ChestInfectionComponent() { }
     }
 }

@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
     public class ShowerFxController : global::LdoeClient.Controllers.IController
     {
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.ShowerFxComponent _fxComponent;
-        public ShowerFxController(global::Assets.Core.Sync.Views.Battle.Entities.Components.ShowerFxComponent fxComponent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.ShowerFxController..ctor"); }
+        public ShowerFxController(global::Assets.Core.Sync.Views.Battle.Entities.Components.ShowerFxComponent fxComponent) { }
         public void Play() => throw new global::System.NotImplementedException("RVA 0x574a2f8");
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x574a310");
         public void SmoothStop(float seconds) => throw new global::System.NotImplementedException("RVA 0x574a328");

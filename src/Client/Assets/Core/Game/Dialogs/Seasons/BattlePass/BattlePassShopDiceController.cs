@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e39f3c");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e3a04c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e3a078");
-        public BattlePassShopDiceController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopDiceController..ctor"); }
+        public BattlePassShopDiceController() { }
     }
 }

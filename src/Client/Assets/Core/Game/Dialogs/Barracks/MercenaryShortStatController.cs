@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         public void ShowMercenaryStats(global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryDescription mercenaryDescription) => throw new global::System.NotImplementedException("RVA 0x52b8948");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x52b8934");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x52ba44c");
-        public MercenaryShortStatController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.MercenaryShortStatController..ctor"); }
+        public MercenaryShortStatController() { }
     }
 }

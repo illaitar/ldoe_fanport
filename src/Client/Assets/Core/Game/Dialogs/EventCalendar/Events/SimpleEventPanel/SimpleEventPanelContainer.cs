@@ -57,6 +57,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.SimpleEventPanel
         public void DrawSimpleRewards(global::Assets.Core.Manager.GameManager manager, global::System.Collections.Generic.IList<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward> rewardsStacks) => throw new global::System.NotImplementedException("RVA 0x51a2e18");
         public void DisposeSimpleRewards() => throw new global::System.NotImplementedException("RVA 0x51a31e4");
         public void DrawArtReward(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x51a3318");
-        public SimpleEventPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.SimpleEventPanel.SimpleEventPanelContainer..ctor"); }
+        public SimpleEventPanelContainer() { }
     }
 }

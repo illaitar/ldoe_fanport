@@ -28,7 +28,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Members
         private readonly global::Assets.Core.Game.Dialogs.SystemNotificationDialog _notificationDialog;
         private readonly global::LdoeClient.Models.Chat.IChatsModel _chatsModel;
         private readonly global::Assets.Core.Sync.Contexts.SocialClanControllerContext _context;
-        public ClanMembersController(global::LdoeClient.Models.Tournaments.TournamentMemberCollectionController tournaments, global::Assets.Core.Sync.Contexts.SocialClanControllerContext context, global::Assets.Core.Sync.Views.Social.Clan.Members.ClanMembersView view, global::Assets.Core.Sync.Views.Social.SocialDialogDescription socialDialogDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Members.ClanMembersController..ctor"); }
+        public ClanMembersController(global::LdoeClient.Models.Tournaments.TournamentMemberCollectionController tournaments, global::Assets.Core.Sync.Contexts.SocialClanControllerContext context, global::Assets.Core.Sync.Views.Social.Clan.Members.ClanMembersView view, global::Assets.Core.Sync.Views.Social.SocialDialogDescription socialDialogDescription) { }
         private void AddMember(global::LdoeClient.Models.Clan.IClanMemberModel member) => throw new global::System.NotImplementedException("RVA 0x55d57b8");
         private void RemoveMember(global::LdoeClient.Models.Clan.IClanMemberModel member) => throw new global::System.NotImplementedException("RVA 0x55d5bc0");
         private void OnMemberManageClicked(global::UnityEngine.Vector3 position, global::LdoeClient.Models.Clan.IClanMemberModel clanMember) => throw new global::System.NotImplementedException("RVA 0x55d5db8");

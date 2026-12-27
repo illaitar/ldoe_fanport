@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs.Tasks.Slums
         private readonly global::Assets.Core.Sync.Views.Tasks.TaskDescriptionView _view;
         private readonly global::LdoeClient.Models.ISlumsModel _slumsModel;
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Sync.Views.Tasks.TasksViewDescription> _slumsViewDescriptions;
-        public SlumTaskDescriptionController(global::Assets.Core.Sync.Views.Tasks.TaskDescriptionView view, global::LdoeClient.Models.ISlumsModel slumsModel, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Sync.Views.Tasks.TasksViewDescription> slumsViewDescriptions, global::Framework.Legacy.Core.Now.INow now) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.Tasks.Slums.SlumTaskDescriptionController..ctor"); }
+        public SlumTaskDescriptionController(global::Assets.Core.Sync.Views.Tasks.TaskDescriptionView view, global::LdoeClient.Models.ISlumsModel slumsModel, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Sync.Views.Tasks.TasksViewDescription> slumsViewDescriptions, global::Framework.Legacy.Core.Now.INow now) { }
         private void UpdateDescription() => throw new global::System.NotImplementedException("RVA 0x55151b8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55154e0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55155d8");

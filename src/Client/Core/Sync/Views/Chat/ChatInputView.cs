@@ -13,7 +13,7 @@ namespace Core.Sync.Views.Chat
         public event global::System.Action<string> Submitted;
         public event global::System.Action Selected;
         public event global::System.Action Deselected;
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x5704350");
+        private void Awake() { }
         public void SetEnable(bool value) => throw new global::System.NotImplementedException("RVA 0x5704520");
         public void SetPlaceholderText(string text) => throw new global::System.NotImplementedException("RVA 0x570453c");
         public string GetInputText() => throw new global::System.NotImplementedException("RVA 0x570455c");
@@ -22,7 +22,7 @@ namespace Core.Sync.Views.Chat
         private void OnSubmit(string str) => throw new global::System.NotImplementedException("RVA 0x5704604");
         private void OnSelected() => throw new global::System.NotImplementedException("RVA 0x5704674");
         private void OnDeselected() => throw new global::System.NotImplementedException("RVA 0x5704690");
-        private void OnDestroy() => throw new global::System.NotImplementedException("RVA 0x57046ac");
-        public ChatInputView() { throw new global::System.NotImplementedException("RVA Core.Sync.Views.Chat.ChatInputView..ctor"); }
+        private void OnDestroy() { }
+        public ChatInputView() { }
     }
 }

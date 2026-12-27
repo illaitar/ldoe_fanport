@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Rates.Descriptions
         public string TimerLabel { get; }
         public string TicketsSound { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Rates.Descriptions.RatesItemViewDescription> Items { get; }
-        public RatesViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Rates.Descriptions.RatesViewDescription..ctor"); }
+        public RatesViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

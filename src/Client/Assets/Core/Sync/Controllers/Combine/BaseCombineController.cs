@@ -10,14 +10,14 @@ namespace Assets.Core.Sync.Controllers.Combine
         private readonly global::Assets.Core.Sync.Views.Scenes.SyncSceneView _view;
         private readonly global::LdoeClient.Models.Battle.ITickModel _tickModel;
         private bool _isDirty;
-        protected BaseCombineController(global::Assets.Core.Sync.Views.Scenes.SyncSceneView view, global::LdoeClient.Models.Battle.ITickModel beforeRenderTickModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Combine.BaseCombineController..ctor"); }
+        protected BaseCombineController(global::Assets.Core.Sync.Views.Scenes.SyncSceneView view, global::LdoeClient.Models.Battle.ITickModel beforeRenderTickModel) { }
         public void CombineViews(global::System.Collections.Generic.HashSet<global::Assets.Core.Sync.Views.Combine.ICombineComponent> views) => throw new global::System.NotImplementedException("RVA 0x5688050");
         protected void Add(global::Assets.Core.Sync.Views.Combine.ICombineComponent view) => throw new global::System.NotImplementedException("RVA 0x5688210");
         protected void Remove(global::Assets.Core.Sync.Views.Combine.ICombineComponent view) => throw new global::System.NotImplementedException("RVA 0x5688548");
         protected global::Assets.Core.Sync.Controllers.Combine.ICombineChunk GetChunk(global::UnityEngine.Vector3 position) => throw new global::System.NotImplementedException("RVA 0x5688444");
         protected virtual global::System.Tuple<int, int> PositionToGrid(global::UnityEngine.Vector3 position) => throw new global::System.NotImplementedException("RVA 0x56886d4");
         protected virtual global::Assets.Core.Sync.Controllers.Combine.ICombineChunk CreateChunk(global::System.Tuple<int, int> chunk) => throw new global::System.NotImplementedException("RVA 0x5688800");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x56888f8");
+        private void Update() { }
         private void Recombine() => throw new global::System.NotImplementedException("RVA 0x5688ac0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5688bc4");
         private void MarkDirty() => throw new global::System.NotImplementedException("RVA 0x5688340");

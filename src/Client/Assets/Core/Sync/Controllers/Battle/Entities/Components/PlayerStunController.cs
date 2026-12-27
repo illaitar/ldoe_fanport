@@ -9,8 +9,8 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::Assets.Core.Sync.Controllers.Ui.UiInterfaceManager _uiInterfaceManager;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Movement.MoveController _moveController;
         private bool _isStunned;
-        public PlayerStunController(global::LdoeClient.Models.Battle.IStunModel stunModel, global::Assets.Core.Sync.Controllers.Ui.UiInterfaceManager uiInterfaceManager, global::Assets.Core.Sync.Controllers.Battle.Movement.MoveController moveController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.PlayerStunController..ctor"); }
-        public void Reset() => throw new global::System.NotImplementedException("RVA 0x5735a14");
+        public PlayerStunController(global::LdoeClient.Models.Battle.IStunModel stunModel, global::Assets.Core.Sync.Controllers.Ui.UiInterfaceManager uiInterfaceManager, global::Assets.Core.Sync.Controllers.Battle.Movement.MoveController moveController) { }
+        public void Reset() { }
         private void OnStunChanged(bool isStunned) => throw new global::System.NotImplementedException("RVA 0x5749120");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x5736124");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5736828");

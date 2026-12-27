@@ -8,8 +8,8 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.Characte
         private readonly global::Assets.Core.Game.Shop.Controllers.SyncDaily.SyncDailyShopSlotInfo.ISyncDailyShopSlotInfo _slotInfo;
         private readonly global::Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.CharacterSkin.SyncShopBuyCharacterSkinDialogView _view;
         private readonly global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinViewDescription _skinViewDescription;
-        public SyncShopSkinDialogInfoController(global::Assets.Core.Game.Shop.Controllers.SyncDaily.SyncDailyShopSlotInfo.ISyncDailyShopSlotInfo slotInfo, global::Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.CharacterSkin.SyncShopBuyCharacterSkinDialogView view, global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinViewDescription skinViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.CharacterSkin.SyncShopSkinDialogInfoController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x49e395c");
+        public SyncShopSkinDialogInfoController(global::Assets.Core.Game.Shop.Controllers.SyncDaily.SyncDailyShopSlotInfo.ISyncDailyShopSlotInfo slotInfo, global::Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.CharacterSkin.SyncShopBuyCharacterSkinDialogView view, global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinViewDescription skinViewDescription) { }
+        private void Update() { }
         private void SetSold() => throw new global::System.NotImplementedException("RVA 0x49e3b98");
         private void SetOwned() => throw new global::System.NotImplementedException("RVA 0x49e3bb4");
         private void SetDefault() => throw new global::System.NotImplementedException("RVA 0x49e3be0");

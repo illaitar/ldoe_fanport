@@ -26,6 +26,6 @@ namespace Assets.Core.Game.Shop.Containers.Vip
         public global::I2.Loc.Localize Tip;
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.Shop.Controllers.Vip.ShopVipDiceController DiceController;
-        public ShoVipDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Vip.ShoVipDialogContainer..ctor"); }
+        public ShoVipDialogContainer() { }
     }
 }

@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description
     public class BlackMarketSimpleRewardsDescription
     {
         public global::System.Collections.Generic.List<global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description.BlackMarketSimpleRewardDescription>> VariantsOfRewards { get; }
-        public BlackMarketSimpleRewardsDescription(global::System.Collections.Generic.IList<global::System.Collections.Generic.IDictionary<string, object>> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description.BlackMarketSimpleRewardsDescription..ctor"); }
+        public BlackMarketSimpleRewardsDescription(global::System.Collections.Generic.IList<global::System.Collections.Generic.IDictionary<string, object>> descrNode) { }
     }
 }

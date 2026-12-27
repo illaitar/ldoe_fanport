@@ -7,7 +7,7 @@ namespace Assets.Core.Game.Shop.PackLogic
     {
         public ShopPackAdsLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackAdsLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackAdsContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackAdsLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackAdsContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackAdsLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x490f4cc");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x490f55c");
+        public override void Update() { }
         private void OnAwardedForAds(string actionId) => throw new global::System.NotImplementedException("RVA 0x490f560");
         public override void OtherLogicChanged() => throw new global::System.NotImplementedException("RVA 0x490f644");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x490f704");

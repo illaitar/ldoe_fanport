@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext _context;
         private readonly global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer _container;
         private global::LdoeClient.Models.Battle.Entities.ChestContainerEntityModel _simulatedModel;
-        public ChestStateAnalyticsController(global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext context, global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.ChestStateAnalyticsController..ctor"); }
+        public ChestStateAnalyticsController(global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext context, global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5744fa8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x574525c");
         private void ChestStateOnValueChanged(global::LdoeClient.Models.Battle.IChestStateModel chestState, global::LdoeClient.Models.Battle.ChestState oldValue, global::LdoeClient.Models.Battle.ChestState newValue) => throw new global::System.NotImplementedException("RVA 0x574535c");

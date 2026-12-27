@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Behaviours
         private readonly global::LdoeClient.Models.Inventories.InventorySlotValue _slotValue;
         private readonly global::LdoeClient.Models.Battle.Stalls.IStallsModel _stallsModel;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogsController;
-        public SellStallInventoryItemBehaviour(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::LdoeClient.Models.Inventories.InventorySlotValue slotValue, global::LdoeClient.Models.Battle.Stalls.IStallsModel stallsModel, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogsController) : base((global::LdoeClient.Models.Battle.IHealthModel)default, (string)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Behaviours.SellStallInventoryItemBehaviour..ctor"); }
+        public SellStallInventoryItemBehaviour(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::LdoeClient.Models.Inventories.InventorySlotValue slotValue, global::LdoeClient.Models.Battle.Stalls.IStallsModel stallsModel, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogsController) : base((global::LdoeClient.Models.Battle.IHealthModel)default, (string)default) { }
         public override bool Check() => throw new global::System.NotImplementedException("RVA 0x563cfd4");
         public override void Use() => throw new global::System.NotImplementedException("RVA 0x563d490");
     }

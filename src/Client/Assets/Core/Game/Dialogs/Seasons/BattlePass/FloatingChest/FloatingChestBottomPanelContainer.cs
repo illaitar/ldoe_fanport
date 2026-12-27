@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         public global::UnityEngine.UI.Button OpenButton;
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestStorageCellController[] Cells;
         public global::Assets.Core.Game.Dialogs.Craft.Controllers.LabelNotifyController LabelNotifyController;
-        public FloatingChestBottomPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestBottomPanelContainer..ctor"); }
+        public FloatingChestBottomPanelContainer() { }
     }
 }

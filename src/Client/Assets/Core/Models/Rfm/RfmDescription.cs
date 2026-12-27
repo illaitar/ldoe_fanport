@@ -11,7 +11,7 @@ namespace Assets.Core.Models.Rfm
         public string RecencyAmountId { get; }
         public string FrequencyAmountId { get; }
         public string MonetaryAmountId { get; }
-        public RfmDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Rfm.RfmDescription..ctor"); }
+        public RfmDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public string GetCategory(global::Assets.Core.Models.Entity.IEntity entity) => throw new global::System.NotImplementedException("RVA 0x5c0b0d4");
     }
 }

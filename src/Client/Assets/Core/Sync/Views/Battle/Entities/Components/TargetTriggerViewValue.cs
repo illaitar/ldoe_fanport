@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         {
             get => throw new global::System.NotImplementedException("RVA 0x54bef44");
         }
-        public TargetTriggerViewValue(string id, global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView trigger) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggerViewValue..ctor"); }
+        public TargetTriggerViewValue(string id, global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView trigger) { }
     }
 }

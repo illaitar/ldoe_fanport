@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Craft
         private readonly global::Assets.Core.Sync.Controllers.Craft.SyncRecipeController _recipeController;
         private bool _craftResult;
         private global::Assets.Core.Sync.Controllers.Craft.ISyncRecipeCellController _lastClickedRecipeCellController;
-        public SyncCraftController(global::Assets.Core.Sync.Views.Craft.SyncCraftViewContainer container, global::LdoeClient.Models.Inventories.IInventoryModel backpackInventory, global::LdoeClient.Models.Inventories.IInventoryModel equipInventory, global::Assets.Core.Sync.Controllers.Craft.SyncCraftContext context, bool isBattle) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Craft.SyncCraftController..ctor"); }
+        public SyncCraftController(global::Assets.Core.Sync.Views.Craft.SyncCraftViewContainer container, global::LdoeClient.Models.Inventories.IInventoryModel backpackInventory, global::LdoeClient.Models.Inventories.IInventoryModel equipInventory, global::Assets.Core.Sync.Controllers.Craft.SyncCraftContext context, bool isBattle) { }
         private void CreateCellControllers() => throw new global::System.NotImplementedException("RVA 0x5680e54");
         private int RecipesOrderComparison(global::Models.Model.CraftRecipeDescription.ICraftRecipeDescription recipe1, global::Models.Model.CraftRecipeDescription.ICraftRecipeDescription recipe2) => throw new global::System.NotImplementedException("RVA 0x56817fc");
         private void OnCraft() => throw new global::System.NotImplementedException("RVA 0x5681978");

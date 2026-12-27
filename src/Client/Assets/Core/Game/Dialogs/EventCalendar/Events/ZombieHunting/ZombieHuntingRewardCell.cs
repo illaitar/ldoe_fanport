@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.ZombieHunting
         private void SetTypeState(bool isRewardPremium, bool isRewardForCorrectWeapon, bool isPlayerUseCorrectWeapon, bool isContractCompleted) => throw new global::System.NotImplementedException("RVA 0x51a2904");
         private void SetLockState(bool isRewardPremium, bool isPlayerPremium, bool isRewardForCorrectWeapon, bool isPlayerUseCorrectWeapon, bool isContractCompleted) => throw new global::System.NotImplementedException("RVA 0x51a2978");
         private void SetAnimationState(bool isRewardPremium, bool isPlayerPremium, bool isRewardForCorrectWeapon, bool isPlayerUseCorrectWeapon, bool isContractCompleted) => throw new global::System.NotImplementedException("RVA 0x51a29f0");
-        public ZombieHuntingRewardCell() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.ZombieHunting.ZombieHuntingRewardCell..ctor"); }
+        public ZombieHuntingRewardCell() { }
     }
 }

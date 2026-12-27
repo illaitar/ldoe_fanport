@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Apartment
         }
         public void SetCurve(global::UnityEngine.AnimationCurve curve) => throw new global::System.NotImplementedException("RVA 0x54c7008");
         public void SetTime(float relativeTime) => throw new global::System.NotImplementedException("RVA 0x54c7010");
-        public SunLightBlockerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Apartment.SunLightBlockerView..ctor"); }
+        public SunLightBlockerView() { }
     }
 }

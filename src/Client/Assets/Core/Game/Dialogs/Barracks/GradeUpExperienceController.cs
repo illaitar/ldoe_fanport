@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         [global::UnityEngine.SerializeField]
         private global::Assets.Core.Game.UI.State.StateElementBase _maxUpgradeLevelStateGroup;
         public void UpdateAdditionalViewByExp(global::Models.Resources.ExperienceResource experienceResource, string levelTerm, int expToAdd) => throw new global::System.NotImplementedException("RVA 0x52bcaf0");
-        public GradeUpExperienceController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.GradeUpExperienceController..ctor"); }
+        public GradeUpExperienceController() { }
     }
 }

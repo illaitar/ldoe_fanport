@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Builder
         private readonly global::LdoeClient.Controllers.IController _inputController;
         private readonly global::LdoeClient.Controllers.IController _builderSelectorController;
         private readonly global::LdoeClient.Controllers.IController _uiBuilderController;
-        public SyncBuilderController(global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator viewGenerator, global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, global::UnityEngine.Transform locationTransform) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.SyncBuilderController..ctor"); }
+        public SyncBuilderController(global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator viewGenerator, global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, global::UnityEngine.Transform locationTransform) { }
         private void OnModeChanged(bool isEnable) => throw new global::System.NotImplementedException("RVA 0x56a0814");
         private void Enable() => throw new global::System.NotImplementedException("RVA 0x56a0820");
         private void Disable() => throw new global::System.NotImplementedException("RVA 0x56a0a40");

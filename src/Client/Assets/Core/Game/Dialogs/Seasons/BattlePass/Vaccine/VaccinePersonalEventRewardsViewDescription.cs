@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine
     {
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccineEventRewardViewDescription> FreeRewards { get; }
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccineEventRewardViewDescription PremiumReward { get; }
-        public VaccinePersonalEventRewardsViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccinePersonalEventRewardsViewDescription..ctor"); }
+        public VaccinePersonalEventRewardsViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

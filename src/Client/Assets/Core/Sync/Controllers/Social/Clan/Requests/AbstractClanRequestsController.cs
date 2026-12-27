@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Requests
         protected void CallComplete() => throw new global::System.NotImplementedException("RVA 0x55cbd08");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55cbd24");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55cbd28");
-        protected AbstractClanRequestsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Requests.AbstractClanRequestsController..ctor"); }
+        protected AbstractClanRequestsController() { }
     }
 }

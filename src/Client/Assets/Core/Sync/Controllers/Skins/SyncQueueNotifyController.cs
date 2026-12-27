@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Skins
         private readonly global::Assets.Core.Sync.Views.Dialog.Recipes.SyncRecipeNotifyView _view;
         private readonly global::System.Collections.Generic.Queue<global::Assets.Core.Sync.Controllers.Skins.SyncNotifyData> _queue;
         private readonly global::Assets.Core.Sync.Controllers.Skins.NotifyLockModel _notifyLock;
-        public SyncQueueNotifyController(global::Assets.Core.Sync.Views.Dialog.Recipes.SyncRecipeNotifyView view, global::Assets.Core.Sync.Controllers.Skins.NotifyLockModel notifyLock) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Skins.SyncQueueNotifyController..ctor"); }
+        public SyncQueueNotifyController(global::Assets.Core.Sync.Views.Dialog.Recipes.SyncRecipeNotifyView view, global::Assets.Core.Sync.Controllers.Skins.NotifyLockModel notifyLock) { }
         public void AddNotify(string captionTerm, string graphicId, global::Assets.Core.Sync.Views.Dialog.Recipes.NotifyStrategy strategy) => throw new global::System.NotImplementedException("RVA 0x55defd8");
         public void MonoUpdate() => throw new global::System.NotImplementedException("RVA 0x55df54c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55df600");

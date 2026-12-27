@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle.SelectArea
         protected readonly global::Assets.Core.Sync.Controllers.Battle.Spells.SyncSpellViewDescription _spellViewDescription;
         protected readonly global::UnityEngine.Transform _parent;
         private global::Assets.Core.Sync.Views.Battle.SelectArea.CircleSelectAreaView _border;
-        protected BaseSelectAreaController(global::Assets.Core.Manager.IObjectsCacheManager objectsCacheManager, global::Assets.Core.Sync.Controllers.Battle.Spells.SyncSpellViewDescription spellViewDescription, global::UnityEngine.Transform parent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SelectArea.BaseSelectAreaController..ctor"); }
+        protected BaseSelectAreaController(global::Assets.Core.Manager.IObjectsCacheManager objectsCacheManager, global::Assets.Core.Sync.Controllers.Battle.Spells.SyncSpellViewDescription spellViewDescription, global::UnityEngine.Transform parent) { }
         protected abstract void Init();
         protected global::Assets.Core.Sync.Views.Battle.SelectArea.CircleSelectAreaView CreateCircleSelectAreaView(global::UnityEngine.Color color, float radius, int angle, float innerRadius, float borderWidth, float borderAlpha) => throw new global::System.NotImplementedException("RVA 0x56f5efc");
         protected abstract void Dispose();

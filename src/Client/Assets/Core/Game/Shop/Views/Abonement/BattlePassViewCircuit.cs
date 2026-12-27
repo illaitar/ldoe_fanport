@@ -27,6 +27,6 @@ namespace Assets.Core.Game.Shop.Views.Abonement
         public global::Assets.Core.Game.Shop.Views.Abonement.IHeaderBestRewardsDescription HeaderBestRewards { get; }
         public bool InfinityRewardUsesPools { get; }
         public global::System.Collections.Generic.IList<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward> InfinityRewardPossibleRewardsPreview { get; }
-        public BattlePassViewCircuit(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Abonement.BattlePassViewCircuit..ctor"); }
+        public BattlePassViewCircuit(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

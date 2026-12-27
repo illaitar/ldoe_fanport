@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState
         [global::UnityEngine.SerializeField]
         private global::Assets.Core.Game.UI.State.StateCustomTextColor _rewardProbabilityTextColor;
         public void SetRewardProbabilityText(string text, int colorState) => throw new global::System.NotImplementedException("RVA 0x498898c");
-        public GachaRewardProbabilityContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.GachaRewardProbabilityContainer..ctor"); }
+        public GachaRewardProbabilityContainer() { }
     }
 }

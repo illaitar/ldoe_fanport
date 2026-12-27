@@ -16,7 +16,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement PremiumRewardClaimedRequirement { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount ProgressAmount { get; }
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccinePersonalEventRewardsViewDescription RewardsView { get; }
-        public VaccinePersonalEventViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccinePersonalEventViewDescription..ctor"); }
+        public VaccinePersonalEventViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
         private static global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement BuildRequirement(global::System.Collections.Generic.IDictionary<string, object> requirementNode) => throw new global::System.NotImplementedException("RVA 0x4e42cfc");
         public void AwardPlayer(global::Assets.Core.Manager.GameManager manager, bool isPremiumUnlocked) => throw new global::System.NotImplementedException("RVA 0x4e42e3c");
         public int GetRewardsCount(global::Assets.Core.Manager.GameManager manager, bool isPremiumUnlocked) => throw new global::System.NotImplementedException("RVA 0x4e43310");

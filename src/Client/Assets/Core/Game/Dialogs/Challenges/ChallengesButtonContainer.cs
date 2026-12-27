@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.Challenges
         public global::UnityEngine.Animator Animator;
         [global::UnityEngine.SpaceAttribute]
         public global::UnityEngine.UI.Button Button;
-        public ChallengesButtonContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Challenges.ChallengesButtonContainer..ctor"); }
+        public ChallengesButtonContainer() { }
     }
 }

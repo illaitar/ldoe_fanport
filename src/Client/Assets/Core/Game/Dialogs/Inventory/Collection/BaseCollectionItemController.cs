@@ -86,7 +86,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.Collection
             {
                 return;
             }
-            _manager.SoundManager.PlaySound("sounds/interfce/drop");
+            _manager.SoundManager.PlaySound("sounds_interfce_drop");
             UpdateState(newAmount);
         }
 

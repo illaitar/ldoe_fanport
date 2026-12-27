@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         public override void StartProcess(string resultItemId) => throw new global::System.NotImplementedException("RVA 0x54bbd74");
         public override void StopProcess() => throw new global::System.NotImplementedException("RVA 0x54bbec8");
         private void RemoveCurrentItem() => throw new global::System.NotImplementedException("RVA 0x54bbe28");
-        public DryingrackWorkbenchProcessComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.DryingrackWorkbenchProcessComponent..ctor"); }
+        public DryingrackWorkbenchProcessComponent() { }
     }
 }

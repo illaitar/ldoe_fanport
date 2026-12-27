@@ -9,6 +9,6 @@ namespace Assets.Core.Sync.Controllers.Apartment
         private void OnTap(global::Assets.Core.Game.Battle.Touch.TouchControllerGesture gesture) => throw new global::System.NotImplementedException("RVA 0x57604d4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5760648");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x57606ec");
-        public ApartmentRoomInputSelectionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.ApartmentRoomInputSelectionController..ctor"); }
+        public ApartmentRoomInputSelectionController() { }
     }
 }

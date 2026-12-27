@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities
         private readonly global::LdoeClient.Models.Battle.INavGridModel _navGridModel;
         private readonly int _period;
         private readonly global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Sync.Timelines.Timeline> _timelines;
-        public BattleTimelinesController(global::LdoeClient.Controllers.Time.TimeController timeController, global::LdoeClient.Models.Battle.INavGridModel navGridModel, int period) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.BattleTimelinesController..ctor"); }
+        public BattleTimelinesController(global::LdoeClient.Controllers.Time.TimeController timeController, global::LdoeClient.Models.Battle.INavGridModel navGridModel, int period) { }
         public global::Assets.Core.Sync.Timelines.Timeline CreateTimeline(string id, global::LdoeClient.Models.Battle.IMoveModel model, global::LdoeClient.Models.Battle.INavModel navModel) => throw new global::System.NotImplementedException("RVA 0x5726b30");
         public void Remove(string entityId) => throw new global::System.NotImplementedException("RVA 0x5726dc8");
         public void ResetTimeline(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container) => throw new global::System.NotImplementedException("RVA 0x5726e20");

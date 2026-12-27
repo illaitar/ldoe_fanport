@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         private void RemoveStallListeners(global::LdoeClient.Models.Battle.Stalls.IStallModel model) => throw new global::System.NotImplementedException("RVA 0x5665244");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x56653b8");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56657bc");
-        public SyncInformationStandDecorController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncInformationStandDecorController..ctor"); }
+        public SyncInformationStandDecorController() { }
     }
 }

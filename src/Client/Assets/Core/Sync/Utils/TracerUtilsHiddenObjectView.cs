@@ -8,12 +8,12 @@ namespace Assets.Core.Sync.Utils
         private int _delay;
         public event global::System.Action<global::Assets.Core.Sync.Utils.TracerUtilsHiddenObjectView> Free;
         public void SetColor(global::UnityEngine.Color color) => throw new global::System.NotImplementedException("RVA 0x54d5670");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x54d5770");
+        private void Update() { }
         private void CallFree() => throw new global::System.NotImplementedException("RVA 0x54d57e8");
         public void SetPostion(global::UnityEngine.Vector3 position) => throw new global::System.NotImplementedException("RVA 0x54d5808");
         public void SetActive(bool active) => throw new global::System.NotImplementedException("RVA 0x54d5850");
         public void SetDelay(int fadespeed) => throw new global::System.NotImplementedException("RVA 0x54d58b8");
         public void SetScale(float scale) => throw new global::System.NotImplementedException("RVA 0x54d58c0");
-        public TracerUtilsHiddenObjectView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.TracerUtilsHiddenObjectView..ctor"); }
+        public TracerUtilsHiddenObjectView() { }
     }
 }

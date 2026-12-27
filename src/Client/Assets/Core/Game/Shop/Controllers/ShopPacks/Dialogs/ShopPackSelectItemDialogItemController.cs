@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         private void ShowTooltip() => throw new global::System.NotImplementedException("RVA 0x49d5c58");
         private void HideTooltip() => throw new global::System.NotImplementedException("RVA 0x49d5d90");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49d5dbc");
-        public ShopPackSelectItemDialogItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackSelectItemDialogItemController..ctor"); }
+        public ShopPackSelectItemDialogItemController() { }
     }
 }

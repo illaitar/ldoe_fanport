@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x5437a1c");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5437e60");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5437e7c");
-        public SyncClanBoostDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncClanBoostDialog..ctor"); }
+        public SyncClanBoostDialog() { }
     }
 }

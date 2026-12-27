@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.EventQuestsBoard.Descriptions
         public global::System.Collections.Generic.List<string> AssaultQuests { get; }
         public global::System.Collections.Generic.List<string> StealthQuests { get; }
         public global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Dialogs.EventQuestsBoard.Descriptions.EventQuestsBoardItemViewDescription> Quests { get; }
-        public EventQuestsBoardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventQuestsBoard.Descriptions.EventQuestsBoardViewDescription..ctor"); }
+        public EventQuestsBoardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

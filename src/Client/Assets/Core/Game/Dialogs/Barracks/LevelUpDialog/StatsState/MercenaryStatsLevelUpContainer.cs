@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.StatsState
         public global::I2.Loc.Localize PerkName;
         public global::UnityEngine.UI.Image PerkIcon;
         public void UpdatePerk(string perkTerm, string perkName, global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x52ca814");
-        public MercenaryStatsLevelUpContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.StatsState.MercenaryStatsLevelUpContainer..ctor"); }
+        public MercenaryStatsLevelUpContainer() { }
     }
 }

@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         protected override void InitContent() => throw new global::System.NotImplementedException("RVA 0x49baf44");
         protected override void DrawPrice() => throw new global::System.NotImplementedException("RVA 0x49bb4f8");
         private void DrawRewards() => throw new global::System.NotImplementedException("RVA 0x49bb0d8");
-        public ShopPackDotaGachaController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackDotaGachaController..ctor"); }
+        public ShopPackDotaGachaController() { }
     }
 }

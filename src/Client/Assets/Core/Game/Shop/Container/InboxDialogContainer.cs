@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Shop.Container
         public global::Assets.Core.Game.UI.State.StateElementBase SearchNotFoundState;
         public global::Assets.Core.Game.UI.State.StateCanvasGroup StateCanvasGroup;
         public void SetCanvasGroupActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x49f919c");
-        public InboxDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Container.InboxDialogContainer..ctor"); }
+        public InboxDialogContainer() { }
     }
 }

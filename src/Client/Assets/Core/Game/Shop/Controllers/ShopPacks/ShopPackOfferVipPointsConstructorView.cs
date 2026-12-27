@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         private global::TMPro.CustomText _vipPointsAmountLabel;
         public void UpdateVipPoints(int pointsAmount) => throw new global::System.NotImplementedException("RVA 0x49c4880");
         public void HideAllLogicsObjects() => throw new global::System.NotImplementedException("RVA 0x49c48dc");
-        public ShopPackOfferVipPointsConstructorView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferVipPointsConstructorView..ctor"); }
+        public ShopPackOfferVipPointsConstructorView() { }
     }
 }

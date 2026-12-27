@@ -43,7 +43,7 @@ namespace Assets.Core.Game.Dialogs.OverlayDialogs.Reputation
         // PORTED_RVA: 0x4f5517c
         protected override void OnInit()
         {
-            OpenDialogSoundId = "sounds/reputation_dialog";
+            OpenDialogSoundId = "sounds_reputation_dialog";
         }
 
         // PORTED_RVA: 0x4f551c8

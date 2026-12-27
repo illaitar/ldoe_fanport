@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x565f97c");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x565f994");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x565faac");
-        public OutMinimapDecorController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.OutMinimapDecorController..ctor"); }
+        public OutMinimapDecorController() { }
     }
 }

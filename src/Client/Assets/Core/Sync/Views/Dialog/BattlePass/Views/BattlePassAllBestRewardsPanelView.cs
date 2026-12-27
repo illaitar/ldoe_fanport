@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
         private void OnOpenDialogButtonClick() => throw new global::System.NotImplementedException("RVA 0x5489f14");
         public void AddListeners() => throw new global::System.NotImplementedException("RVA 0x5489f30");
         public void RemoveListeners() => throw new global::System.NotImplementedException("RVA 0x5489fc0");
-        public BattlePassAllBestRewardsPanelView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.BattlePassAllBestRewardsPanelView..ctor"); }
+        public BattlePassAllBestRewardsPanelView() { }
     }
 }

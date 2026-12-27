@@ -7,7 +7,7 @@ namespace Assets.Core.Game.Shop.Controllers
     {
         protected readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::System.Collections.Generic.ICollection<string> _syncItems;
-        protected BaseInboxFilter(string id, global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.BaseInboxFilter..ctor"); }
+        protected BaseInboxFilter(string id, global::Assets.Core.Manager.GameManager manager) { }
         public void Filter(global::System.Collections.Generic.ICollection<global::Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.IInboxItemControllerDataProvider> collection, string tabTag) => throw new global::System.NotImplementedException("RVA 0x4924084");
         protected abstract void FilterSingleCollection(global::System.Collections.Generic.ICollection<global::Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.IInboxItemControllerDataProvider> collection);
         private void FilterSyncCollection(global::System.Collections.Generic.ICollection<global::Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.IInboxItemControllerDataProvider> collection) => throw new global::System.NotImplementedException("RVA 0x4924528");

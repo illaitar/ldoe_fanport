@@ -13,6 +13,6 @@ namespace Core.Sync.Views.Chat
         public void SetHeader(string header) => throw new global::System.NotImplementedException("RVA 0x5703f2c");
         public void SetHeaderTerm(string headerTerm) => throw new global::System.NotImplementedException("RVA 0x5703f44");
         public void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5703f5c");
-        public ChatHeaderView() { throw new global::System.NotImplementedException("RVA Core.Sync.Views.Chat.ChatHeaderView..ctor"); }
+        public ChatHeaderView() { }
     }
 }

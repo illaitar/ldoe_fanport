@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Dialog.Business
         private global::UnityEngine.GameObject _content;
         public override void Select(bool isSelected) => throw new global::System.NotImplementedException("RVA 0x547fe30");
         public override void Enable(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x547fe78");
-        public BusinessInfoTabView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Business.BusinessInfoTabView..ctor"); }
+        public BusinessInfoTabView() { }
     }
 }

@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Contracts.Notifications
     {
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Sync.Controllers.Ui.Contracts.Notifications.ContractProgressNotificationController> _progressControllers;
-        public ContractNotificationsController(global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Contracts.Notifications.ContractNotificationsController..ctor"); }
+        public ContractNotificationsController(global::Assets.Core.Manager.GameManager manager) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x556b348");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x556bb10");
     }

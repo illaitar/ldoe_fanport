@@ -100,6 +100,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.ZombieHunting
         public void PlayCompleteContractAnimation(bool showInstant) => throw new global::System.NotImplementedException("RVA 0x519f2d8");
         public void PlayHideOldContractAnimation() => throw new global::System.NotImplementedException("RVA 0x519f3bc");
         public void PlayShowNewContractAnimation(bool showInstant) => throw new global::System.NotImplementedException("RVA 0x519f46c");
-        public ZombieHuntingContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.ZombieHunting.ZombieHuntingContainer..ctor"); }
+        public ZombieHuntingContainer() { }
     }
 }

@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Shop.Constructor
         private global::UnityEngine.GameObject DrawVehicle(string id, global::UnityEngine.Transform rootContainer) => throw new global::System.NotImplementedException("RVA 0x49ef5d0");
         private global::UnityEngine.GameObject DrawFurniture(string id, global::UnityEngine.Transform rootContainer) => throw new global::System.NotImplementedException("RVA 0x49ef3c4");
         public void DisposePreview() => throw new global::System.NotImplementedException("RVA 0x49ef27c");
-        public PreviewController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.PreviewController..ctor"); }
+        public PreviewController() { }
     }
 }

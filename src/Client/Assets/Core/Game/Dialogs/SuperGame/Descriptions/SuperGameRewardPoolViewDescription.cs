@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.SuperGame.Descriptions
         public readonly global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.SuperGame.Descriptions.SuperGameRewardViewDescription> Rewards;
         public int Weight { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; }
-        public SuperGameRewardPoolViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.SuperGame.Descriptions.SuperGameRewardPoolViewDescription..ctor"); }
+        public SuperGameRewardPoolViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

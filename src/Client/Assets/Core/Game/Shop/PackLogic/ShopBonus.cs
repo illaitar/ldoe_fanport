@@ -20,7 +20,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         private const string AmountsId = "__bonus_amounts";
         private static readonly global::System.Collections.Generic.HashSet<string> OwnedTypes;
         private static readonly string[] Sentinels;
-        private ShopBonus() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopBonus..ctor"); }
+        private ShopBonus() { }
         public void Reconcile(global::Assets.Core.Game.Shop.PackLogic.ShopPacksLogicSupervisor supervisor, global::Assets.Core.Models.Shop.Model.IShopPackModel shopPack) => throw new global::System.NotImplementedException("RVA 0x4909968");
         private static global::Assets.Core.Game.Shop.PackLogic.ShopBonus.BonusState ComputeState(global::Assets.Core.Models.Shop.Model.IShopPackModel shopPack, global::Assets.Core.Game.Shop.Views.Packs.BonusesDescription bonuses) => throw new global::System.NotImplementedException("RVA 0x490a068");
         private static bool IsInLastWindow(global::Assets.Core.Models.Shop.Model.IShopPackModel shopPack, global::Assets.Core.Game.Shop.Views.Packs.BonusesDescription bonuses) => throw new global::System.NotImplementedException("RVA 0x490a310");

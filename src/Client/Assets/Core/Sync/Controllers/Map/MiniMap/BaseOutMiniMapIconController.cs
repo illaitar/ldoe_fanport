@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Map.MiniMap
         private readonly global::UnityEngine.Sprite _deadIcon;
         private readonly bool _rotateAwayFromPlayer;
         public event global::System.Action<global::Assets.Core.Sync.Controllers.Map.MiniMap.IOutMiniMapIconController> Released;
-        protected BaseOutMiniMapIconController(global::Assets.Core.Sync.Views.Map.MiniMap.OutMiniMapIconView view, global::UnityEngine.Transform playerTransform, global::UnityEngine.Transform trackedTransform, float borderDistance, float miniMapScale, bool rotateAwayFromPlayer) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Map.MiniMap.BaseOutMiniMapIconController..ctor"); }
+        protected BaseOutMiniMapIconController(global::Assets.Core.Sync.Views.Map.MiniMap.OutMiniMapIconView view, global::UnityEngine.Transform playerTransform, global::UnityEngine.Transform trackedTransform, float borderDistance, float miniMapScale, bool rotateAwayFromPlayer) { }
         public void UpdatePosition() => throw new global::System.NotImplementedException("RVA 0x55f60e0");
         protected abstract global::UnityEngine.Vector3 GetTrackedPosition();
         protected void CallReleased() => throw new global::System.NotImplementedException("RVA 0x55f6314");

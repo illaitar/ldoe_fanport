@@ -29,13 +29,13 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions.Views
             _progressBar = Manager.CacheManager.Take<LootChestProgressBarController>(CacheType.Object, "loot_progress_bar");
             _progressBar.Init(Manager.CacheManager, Manager.TsNow, BattleController.BattleUiController.MainCanvas, BattleController.BattleUiController.MainCamera);
             _progressBar.Show(new FollowTransformTarget(_characterController.CachedTransform, true), Action.Description.Duration, 1f, Vector3.up * 160f);
-            _typingSound = Manager.SoundManager.PlaySound("sounds/other/keyboard_typing");
+            _typingSound = Manager.SoundManager.PlaySound("sounds_other_keyboard_typing");
         }
 
         // PORTED_RVA: 0x45f20bc
         private void OnSuccessUnlock()
         {
-            Manager.SoundManager.PlaySound("sounds/other/access_garanted");
+            Manager.SoundManager.PlaySound("sounds_other_access_garanted");
         }
 
         // PORTED_RVA: 0x45f2118

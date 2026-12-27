@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         protected override void OnStateChanged() => throw new global::System.NotImplementedException("RVA 0x49b0f2c");
         private bool CheckPriceButtonEnable() => throw new global::System.NotImplementedException("RVA 0x49b0e64");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49b0f60");
-        public ShopPackAnimatedController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackAnimatedController..ctor"); }
+        public ShopPackAnimatedController() { }
     }
 }

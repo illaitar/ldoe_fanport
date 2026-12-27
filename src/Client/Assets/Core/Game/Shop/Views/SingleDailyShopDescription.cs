@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Shop.Views
         public global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription AdsRefreshPayment { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement RefreshButtonActive { get; }
         public string RandomId { get; }
-        public SingleDailyShopDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.SingleDailyShopDescription..ctor"); }
+        public SingleDailyShopDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

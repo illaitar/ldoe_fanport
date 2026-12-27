@@ -15,7 +15,7 @@ namespace Assets.Core.Models.Rfm
         {
             get => throw new global::System.NotImplementedException("RVA 0x5c0b2b8");
         }
-        public RfmModel(global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Rfm.RfmDescription> rfmDescriptions, global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Rfm.RfmModel..ctor"); }
+        public RfmModel(global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Rfm.RfmDescription> rfmDescriptions, global::System.Collections.Generic.IDictionary<string, object> initNode) { }
         public void CheckCategory(global::Assets.Core.Manager.GameManager gameManager) => throw new global::System.NotImplementedException("RVA 0x5c0b368");
         private double GetMonetary(global::Assets.Core.Models.Rfm.RfmDescription description, global::Assets.Core.Models.Users.Player entity) => throw new global::System.NotImplementedException("RVA 0x5c0b9b0");
         private double GetFrequently(global::Assets.Core.Models.Rfm.RfmDescription description, global::Assets.Core.Models.Users.Player entity) => throw new global::System.NotImplementedException("RVA 0x5c0b850");

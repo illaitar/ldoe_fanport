@@ -6,6 +6,6 @@ namespace Assets.Core.Client.RoslynJsonSchemaGeneration
     [global::System.AttributeUsageAttribute((global::System.AttributeTargets)(384))]
     public class RoslynMinMaxAttribute : global::System.Attribute
     {
-        public RoslynMinMaxAttribute(int min, int max) { throw new global::System.NotImplementedException("RVA Assets.Core.Client.RoslynJsonSchemaGeneration.RoslynMinMaxAttribute..ctor"); }
+        public RoslynMinMaxAttribute(int min, int max) { }
     }
 }

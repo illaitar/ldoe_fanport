@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Controllers
     {
         public global::TMPro.CustomText Name;
         public global::UnityEngine.UI.Toggle ActiveToggle;
-        public InboxFilterItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxFilterItemContainer..ctor"); }
+        public InboxFilterItemContainer() { }
     }
 }

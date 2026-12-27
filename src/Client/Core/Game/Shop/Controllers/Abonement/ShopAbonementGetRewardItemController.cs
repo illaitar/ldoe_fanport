@@ -11,6 +11,6 @@ namespace Core.Game.Shop.Controllers.Abonement
         public void PrepareToAnimation() => throw new global::System.NotImplementedException("RVA 0x5c2045c");
         private void SetElementalModifier(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo singleRewardInfo) => throw new global::System.NotImplementedException("RVA 0x5c20290");
         protected override void OnTurnOff() => throw new global::System.NotImplementedException("RVA 0x5c205f8");
-        public ShopAbonementGetRewardItemController() { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.Abonement.ShopAbonementGetRewardItemController..ctor"); }
+        public ShopAbonementGetRewardItemController() { }
     }
 }

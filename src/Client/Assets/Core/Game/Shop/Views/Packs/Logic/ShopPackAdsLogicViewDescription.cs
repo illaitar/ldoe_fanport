@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
     public class ShopPackAdsLogicViewDescription : global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription
     {
         public global::System.Collections.Generic.HashSet<string> AdsActionList { get; }
-        public ShopPackAdsLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackAdsLogicViewDescription..ctor"); }
+        public ShopPackAdsLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

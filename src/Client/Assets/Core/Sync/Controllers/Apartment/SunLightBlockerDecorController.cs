@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Apartment
         private readonly global::Assets.Core.Models.TsNow.ITsNow _now;
         private readonly global::LdoeClient.Models.Battle.ITickModel _tick;
         private int _counter;
-        public SunLightBlockerDecorController(global::Assets.Core.Sync.Views.Apartment.SunLightBlockerView view, global::Assets.Core.Models.TsNow.ITsNow now, global::LdoeClient.Models.Battle.ITickModel tick, global::UnityEngine.AnimationCurve sunBlockerCurve) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.SunLightBlockerDecorController..ctor"); }
+        public SunLightBlockerDecorController(global::Assets.Core.Sync.Views.Apartment.SunLightBlockerView view, global::Assets.Core.Models.TsNow.ITsNow now, global::LdoeClient.Models.Battle.ITickModel tick, global::UnityEngine.AnimationCurve sunBlockerCurve) { }
         private void UpdateBlockerAlpha() => throw new global::System.NotImplementedException("RVA 0x5762eb4");
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x5762f88");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5762fc4");

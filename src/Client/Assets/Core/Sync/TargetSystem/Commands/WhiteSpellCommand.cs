@@ -34,7 +34,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54f5cb0");
         }
-        public WhiteSpellCommand(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, global::Models.SpellCastChecker.ISpellCastChecker spellCastChecker, string id, string groupId, global::Assets.Core.Sync.TargetSystem.CustomTransform transform, float targetMarkSize) : base((global::Assets.Core.Sync.Contexts.CommandGenerateContext)default, (string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.WhiteSpellCommand..ctor"); }
+        public WhiteSpellCommand(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, global::Models.SpellCastChecker.ISpellCastChecker spellCastChecker, string id, string groupId, global::Assets.Core.Sync.TargetSystem.CustomTransform transform, float targetMarkSize) : base((global::Assets.Core.Sync.Contexts.CommandGenerateContext)default, id, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         protected override void UseSpell() => throw new global::System.NotImplementedException("RVA 0x54f5b5c");
     }
 }

@@ -28,7 +28,7 @@ namespace Assets.Core.Sync.Views.Battle.SelectArea
         public void SetRotation(float angle) => throw new global::System.NotImplementedException("RVA 0x54b6890");
         public void SetParent(global::UnityEngine.Transform parent) => throw new global::System.NotImplementedException("RVA 0x54b68fc");
         private void SetRotationInternal(float angle) => throw new global::System.NotImplementedException("RVA 0x54b6898");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x54b6928");
-        public LineSelectAreaView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.SelectArea.LineSelectAreaView..ctor"); }
+        private void Update() { }
+        public LineSelectAreaView() { }
     }
 }

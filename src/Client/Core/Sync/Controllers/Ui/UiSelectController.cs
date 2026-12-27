@@ -17,7 +17,7 @@ namespace Core.Sync.Controllers.Ui
         {
             get => throw new global::System.NotImplementedException("RVA 0x5706d88");
         }
-        public UiSelectController(global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Scripts.Views.UI.UiGroupSelectView groupSelect, string clickSound = default) { throw new global::System.NotImplementedException("RVA Core.Sync.Controllers.Ui.UiSelectController..ctor"); }
+        public UiSelectController(global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Scripts.Views.UI.UiGroupSelectView groupSelect, string clickSound = default) { }
         public void SetSelectItem(string id) => throw new global::System.NotImplementedException("RVA 0x5706d90");
         public void SetActiveItem(string id, bool isActive) => throw new global::System.NotImplementedException("RVA 0x5706e70");
         public void SetEnableItem(string id, bool value) => throw new global::System.NotImplementedException("RVA 0x5706fdc");

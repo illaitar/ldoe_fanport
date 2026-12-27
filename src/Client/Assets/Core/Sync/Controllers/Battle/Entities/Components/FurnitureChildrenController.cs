@@ -14,9 +14,9 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.BaseBuilderComponent _parentBuilderComponent;
         private global::Assets.Core.Sync.Views.Battle.Entities.BuilderEntityView _childView;
         private global::LdoeClient.Controllers.IController _furnitureVisibilityController;
-        public FurnitureChildrenController(global::LdoeClient.Models.Battle.Entities.IFurnitureEntityModel model, global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiInputModel, global::Assets.Core.Sync.Views.Battle.Entities.Components.FurnitureChildrenComponent view, global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator battleEntitiesViewGenerator, global::Assets.Core.Sync.Views.Battle.Entities.Components.BaseBuilderComponent parentBuilderComponent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.FurnitureChildrenController..ctor"); }
+        public FurnitureChildrenController(global::LdoeClient.Models.Battle.Entities.IFurnitureEntityModel model, global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiInputModel, global::Assets.Core.Sync.Views.Battle.Entities.Components.FurnitureChildrenComponent view, global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator battleEntitiesViewGenerator, global::Assets.Core.Sync.Views.Battle.Entities.Components.BaseBuilderComponent parentBuilderComponent) { }
         private void OnSlotChanged(global::LdoeClient.Models.Builder.IBuilderComponentModel obj) => throw new global::System.NotImplementedException("RVA 0x5745bfc");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5745e18");
+        private void Update() { }
         private void DrawView(global::Models.Model.FurnitureDescription.IFurnitureDescription description) => throw new global::System.NotImplementedException("RVA 0x5746104");
         private void OnSlotStateChanged(global::LdoeClient.Models.Builder.IBuilderComponentModel obj) => throw new global::System.NotImplementedException("RVA 0x57466cc");
         private void DisposeView() => throw new global::System.NotImplementedException("RVA 0x5745f40");

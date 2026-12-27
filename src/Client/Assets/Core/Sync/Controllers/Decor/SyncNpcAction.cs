@@ -27,6 +27,6 @@ namespace Assets.Core.Sync.Controllers.Decor
             get => throw new global::System.NotImplementedException("RVA 0x5663994");
         }
         public float GetDelay() => throw new global::System.NotImplementedException("RVA 0x566377c");
-        public SyncNpcAction() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncNpcAction..ctor"); }
+        public SyncNpcAction() { }
     }
 }

@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.GlobalMap
         private readonly global::Assets.Core.Manager.IObjectsCacheManager _cacheManager;
         private readonly global::Assets.Core.Sync.Views.GlobalMap.SyncMapPointsView _mapPointsView;
         private readonly global::System.Collections.Generic.IDictionary<global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel, global::Assets.Core.Sync.Controllers.GlobalMap.SyncRoadController> _roads;
-        public SyncGlobalMapRoadsController(global::LdoeClient.Models.GlobalMap.Road.IGlobalMapRoadsModel mapRoadsModel, global::Assets.Core.Manager.IObjectsCacheManager cacheManager, global::Assets.Core.Sync.Views.GlobalMap.SyncMapPointsView mapPointsView) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.GlobalMap.SyncGlobalMapRoadsController..ctor"); }
+        public SyncGlobalMapRoadsController(global::LdoeClient.Models.GlobalMap.Road.IGlobalMapRoadsModel mapRoadsModel, global::Assets.Core.Manager.IObjectsCacheManager cacheManager, global::Assets.Core.Sync.Views.GlobalMap.SyncMapPointsView mapPointsView) { }
         public void AttachRoad(global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel road) => throw new global::System.NotImplementedException("RVA 0x565159c");
         public void DetachRoad(global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel road) => throw new global::System.NotImplementedException("RVA 0x5651c54");
         private global::Assets.Core.Sync.Controllers.GlobalMap.SyncRoadController CreateRoadController(bool isPlayer) => throw new global::System.NotImplementedException("RVA 0x56524a8");

@@ -9,6 +9,6 @@ namespace Assets.Core.Models.Sync.Rating
         public string Description { get; }
         public string Icon { get; }
         public global::System.Collections.Generic.List<float> Amounts { get; }
-        public SyncBuffViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Rating.SyncBuffViewDescription..ctor"); }
+        public SyncBuffViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

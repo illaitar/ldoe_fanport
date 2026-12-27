@@ -43,6 +43,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void SetCharacterSpeech(string label) => throw new global::System.NotImplementedException("RVA 0x51892d0");
         public void SetTimerLabel(string label) => throw new global::System.NotImplementedException("RVA 0x51892e8");
         public void SetExpeditionTimer(bool active, double time) => throw new global::System.NotImplementedException("RVA 0x5189300");
-        public ExpeditionRewardsInfoDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ExpeditionRewardsInfoDialogContainer..ctor"); }
+        public ExpeditionRewardsInfoDialogContainer() { }
     }
 }

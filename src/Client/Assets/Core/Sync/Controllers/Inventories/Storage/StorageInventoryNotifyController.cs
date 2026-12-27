@@ -8,8 +8,8 @@ namespace Assets.Core.Sync.Controllers.Inventories.Storage
         private readonly global::Assets.Core.Sync.Controllers.Inventories.InventoriesContext _context;
         private readonly global::LdoeClient.Models.Battle.Entities.Storage.IStorageInventoryModel _storageInventory;
         private readonly global::Assets.Core.Sync.Views.Inventories.Storage.StorageNotificationView _view;
-        public StorageInventoryNotifyController(global::Assets.Core.Sync.Controllers.Inventories.InventoriesContext context, global::LdoeClient.Models.Battle.Entities.Storage.IStorageInventoryModel storageInventory, global::Assets.Core.Sync.Views.Inventories.Storage.StorageNotificationView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Storage.StorageInventoryNotifyController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5616684");
+        public StorageInventoryNotifyController(global::Assets.Core.Sync.Controllers.Inventories.InventoriesContext context, global::LdoeClient.Models.Battle.Entities.Storage.IStorageInventoryModel storageInventory, global::Assets.Core.Sync.Views.Inventories.Storage.StorageNotificationView view) { }
+        private void Update() { }
         private void ActivateNotificationView(string headerTerm, string bodyTerm, string buttonTerm) => throw new global::System.NotImplementedException("RVA 0x5616934");
         private void OnNotificationViewClicked() => throw new global::System.NotImplementedException("RVA 0x5616a20");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5616ab4");

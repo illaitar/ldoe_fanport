@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.Views.Dialog.Benches
         private void SyncBenchControllerOnClick(global::Assets.Core.Sync.Controllers.Benches.SyncBenchController sender, global::Models.Model.CharacterDescription.ICharacterDescription workbench, bool isBuildAllow) => throw new global::System.NotImplementedException("RVA 0x54880c8");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x54886b8");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5488a44");
-        public SyncBenchesListDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Benches.SyncBenchesListDialog..ctor"); }
+        public SyncBenchesListDialog() { }
     }
 }

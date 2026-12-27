@@ -34,6 +34,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         private void RefreshPayDetachCallbacks() => throw new global::System.NotImplementedException("RVA 0x4fb6e4c");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x4fb7310");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4fb75b8");
-        public MidSeasonContractsPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractsPanelController..ctor"); }
+        public MidSeasonContractsPanelController() { }
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Behaviours
         private readonly global::LdoeClient.Models.Battle.Stalls.IStallsModel _stallsModel;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogsController;
         private readonly global::LdoeClient.Models.Battle.IHealthModel _healthModel;
-        public StallInventoryItemBehaviourFactory(global::LdoeClient.Models.Battle.Stalls.IStallsModel stallsModel, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogsController, global::LdoeClient.Models.Battle.IHealthModel healthModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Behaviours.StallInventoryItemBehaviourFactory..ctor"); }
+        public StallInventoryItemBehaviourFactory(global::LdoeClient.Models.Battle.Stalls.IStallsModel stallsModel, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogsController, global::LdoeClient.Models.Battle.IHealthModel healthModel) { }
         public global::Assets.Core.Sync.Controllers.Inventories.Behaviours.IInventoryItemBehaviour Build(global::LdoeClient.Models.Inventories.InventorySlotValue slotValue) => throw new global::System.NotImplementedException("RVA 0x563d6fc");
     }
 }

@@ -186,7 +186,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.GasStation
         private void InnerDispose()
         {
             InventoryUiController.Container.CloseButton.onClick.RemoveListener(CloseDialog);
-            _hudsManager.Dispose();
+            _hudsManager?.Dispose();
             if (_description != null)
             {
                 _description.Resource.AmountChanged -= OnResourceChanged;

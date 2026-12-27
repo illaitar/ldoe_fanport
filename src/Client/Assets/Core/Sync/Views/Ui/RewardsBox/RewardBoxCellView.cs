@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Ui.RewardsBox
             get => throw new global::System.NotImplementedException("RVA 0x5415f34");
         }
         public void SetBorder(int type) => throw new global::System.NotImplementedException("RVA 0x5415f18");
-        public RewardBoxCellView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.RewardsBox.RewardBoxCellView..ctor"); }
+        public RewardBoxCellView() { }
     }
 }

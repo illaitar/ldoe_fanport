@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         {
             get => throw new global::System.NotImplementedException("RVA 0x54b5c30");
         }
-        public UseButtonState() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.UseButtonState..ctor"); }
+        public UseButtonState() { }
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inbox
         private readonly global::UnityEngine.GameObject _noLettersPanel;
         private readonly global::UnityEngine.GameObject _lettersPanel;
         private readonly global::LdoeClient.Models.Mailbox.IMailboxModel _mailbox;
-        public SyncMailboxPanelsController(global::UnityEngine.GameObject noLettersPanel, global::UnityEngine.GameObject lettersPanel, global::LdoeClient.Models.Mailbox.IMailboxModel mailbox) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inbox.SyncMailboxPanelsController..ctor"); }
+        public SyncMailboxPanelsController(global::UnityEngine.GameObject noLettersPanel, global::UnityEngine.GameObject lettersPanel, global::LdoeClient.Models.Mailbox.IMailboxModel mailbox) { }
         private void UpdatePanels() => throw new global::System.NotImplementedException("RVA 0x56483a4");
         private void OnMessageCountChanged(global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel letter) => throw new global::System.NotImplementedException("RVA 0x56484ec");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56484f0");

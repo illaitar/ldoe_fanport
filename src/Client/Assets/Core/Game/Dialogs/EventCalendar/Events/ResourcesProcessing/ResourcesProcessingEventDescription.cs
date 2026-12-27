@@ -10,7 +10,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.ResourcesProcessing
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount ResetTimerInterval { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward ResetReward { get; }
         public global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.EventCalendar.Events.ResourcesProcessing.ResourcesProcessingTaskDescription> Tasks { get; }
-        public ResourcesProcessingEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.ResourcesProcessing.ResourcesProcessingEventDescription..ctor"); }
+        public ResourcesProcessingEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public override int GetRewardsAmountForClaim(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x51a8784");
         private int GetItemsForClaimAmount(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x51a8788");
     }

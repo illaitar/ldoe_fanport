@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Controllers.Combine
         {
             get => throw new global::System.NotImplementedException("RVA 0x568a498");
         }
-        public CombineChunk(global::Assets.Core.Sync.Views.Scenes.SyncSceneView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Combine.CombineChunk..ctor"); }
+        public CombineChunk(global::Assets.Core.Sync.Views.Scenes.SyncSceneView view) { }
         public void AddView(global::Assets.Core.Sync.Views.Combine.ICombineComponent view) => throw new global::System.NotImplementedException("RVA 0x56890b0");
         public void RemoveView(global::Assets.Core.Sync.Views.Combine.ICombineComponent view) => throw new global::System.NotImplementedException("RVA 0x5689560");
         public void Recombine(bool force) => throw new global::System.NotImplementedException("RVA 0x5689ad0");

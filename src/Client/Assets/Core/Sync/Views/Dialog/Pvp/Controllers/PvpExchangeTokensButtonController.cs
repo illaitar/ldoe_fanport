@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Controllers
         private readonly global::Framework.Legacy.Core.Callbacks.ICallbacks _callback;
         private readonly global::Assets.Core.Game.Dialogs.SystemNotificationDialog _notification;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
-        public PvpExchangeTokensButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView button, global::LdoeClient.Models.Pvp.Rewards.IPvpRewardsModel rewards, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext pvpContext) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpExchangeTokensButtonController..ctor"); }
+        public PvpExchangeTokensButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView button, global::LdoeClient.Models.Pvp.Rewards.IPvpRewardsModel rewards, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext pvpContext) { }
         private void OnBackpackChanged() => throw new global::System.NotImplementedException("RVA 0x546eb04");
         private void UpdateInteractable() => throw new global::System.NotImplementedException("RVA 0x546eb08");
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x546ebd0");

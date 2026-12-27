@@ -9,7 +9,7 @@ namespace Assets.Core.Game.Shop.Constructor
         {
             public readonly global::Assets.Core.Manager.LoaderType LoaderType;
             public readonly string PrefabId;
-            public PrefabCacheKey(global::Assets.Core.Manager.LoaderType loaderType, string prefabId) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopItemCellView.PrefabCacheKey..ctor"); }
+            public PrefabCacheKey(global::Assets.Core.Manager.LoaderType loaderType, string prefabId) { this = default; }
             public bool Equals(global::Assets.Core.Game.Shop.Constructor.UIShopItemCellView.PrefabCacheKey other) => throw new global::System.NotImplementedException("RVA 0x49f490c");
             public override bool Equals(object obj) => throw new global::System.NotImplementedException("RVA 0x49f490c");
             public override int GetHashCode() => throw new global::System.NotImplementedException("RVA 0x49f4998");
@@ -91,12 +91,12 @@ namespace Assets.Core.Game.Shop.Constructor
         private void UpdateElementalView(global::Assets.Core.Game.Shop.Constructor.ConstructorItemData packItemData, global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Constructor.UIShopItemCellSubviewsConfig subviewsConfig) => throw new global::System.NotImplementedException("RVA 0x49f35b0");
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x49f4484");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x49f45f4");
-        private void OnDestroy() => throw new global::System.NotImplementedException("RVA 0x49f4710");
+        private void OnDestroy() { }
         private void HideTooltip() => throw new global::System.NotImplementedException("RVA 0x49f2e00");
         public void SetElementalModifierActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x49f2e48");
         public void SetElementalModifierSpriteItem(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x49f4734");
         public void SetElementalModifierDescription(string description) => throw new global::System.NotImplementedException("RVA 0x49f47cc");
         private static void ResetStatics() => throw new global::System.NotImplementedException("RVA 0x49f47d0");
-        public UIShopItemCellView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopItemCellView..ctor"); }
+        public UIShopItemCellView() { }
     }
 }

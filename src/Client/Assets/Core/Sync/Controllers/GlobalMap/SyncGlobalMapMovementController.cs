@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.GlobalMap
     {
         private readonly global::Assets.Core.Sync.Controllers.GlobalMap.SyncGlobalMapMarkersController _markersController;
         private readonly global::Assets.Core.Sync.Controllers.GlobalMap.SyncGlobalMapRoadsController _roadsController;
-        public SyncGlobalMapMovementController(global::Assets.Core.Sync.Controllers.GlobalMap.SyncGlobalMapMarkersController markersController, global::Assets.Core.Sync.Controllers.GlobalMap.SyncGlobalMapRoadsController roadsController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.GlobalMap.SyncGlobalMapMovementController..ctor"); }
+        public SyncGlobalMapMovementController(global::Assets.Core.Sync.Controllers.GlobalMap.SyncGlobalMapMarkersController markersController, global::Assets.Core.Sync.Controllers.GlobalMap.SyncGlobalMapRoadsController roadsController) { }
         private void OnRoadStarted(global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel road) => throw new global::System.NotImplementedException("RVA 0x5651588");
         private void OnRoadStopped(global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel road) => throw new global::System.NotImplementedException("RVA 0x5651c40");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5651df4");

@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine
         public global::I2.Loc.Localize TipLocalize;
         [global::UnityEngine.SpaceAttribute]
         public global::UnityEngine.GameObject Notify;
-        public VaccinePanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccinePanelContainer..ctor"); }
+        public VaccinePanelContainer() { }
     }
 }

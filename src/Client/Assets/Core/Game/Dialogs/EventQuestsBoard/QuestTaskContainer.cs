@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.EventQuestsBoard
         [global::UnityEngine.SerializeField]
         private global::Assets.Core.Game.UI.State.StateGroup TaskStates;
         public void Setup(string taskName, string amount, string max, bool complete) => throw new global::System.NotImplementedException("RVA 0x519c834");
-        public QuestTaskContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventQuestsBoard.QuestTaskContainer..ctor"); }
+        public QuestTaskContainer() { }
     }
 }

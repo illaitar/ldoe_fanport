@@ -63,6 +63,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         public void ShowError(string error) => throw new global::System.NotImplementedException("RVA 0x5415158");
         public void HideError() => throw new global::System.NotImplementedException("RVA 0x5415228");
         private global::System.Collections.IEnumerator HideErrorCoroutine() => throw new global::System.NotImplementedException("RVA 0x54151bc");
-        public SquadTeamPageView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadTeamPageView..ctor"); }
+        public SquadTeamPageView() { }
     }
 }

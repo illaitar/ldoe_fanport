@@ -7,6 +7,6 @@ namespace Client.Models.Coop.Tournaments
     {
         public global::Assets.Core.Models.Description.Descriptions<global::Client.Models.Coop.Tournaments.TournamentDescription> Tournaments { get; }
         public global::System.Collections.Generic.IDictionary<string, int> RewardsPriority { get; }
-        public CoopTournamentsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Models.Coop.Tournaments.CoopTournamentsDescription..ctor"); }
+        public CoopTournamentsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

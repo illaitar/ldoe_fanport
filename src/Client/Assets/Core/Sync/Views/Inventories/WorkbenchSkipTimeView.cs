@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Views.Inventories
         public void HideLoader() => throw new global::System.NotImplementedException("RVA 0x5432d44");
         public void AddListener() => throw new global::System.NotImplementedException("RVA 0x5432d70");
         public void RemoveListener() => throw new global::System.NotImplementedException("RVA 0x5432e00");
-        public WorkbenchSkipTimeView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.WorkbenchSkipTimeView..ctor"); }
+        public WorkbenchSkipTimeView() { }
     }
 }

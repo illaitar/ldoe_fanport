@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.TransportList.InfinityScroll
 {
     public class InfinityBattlerTransportsScrollView : global::OneP.InfinityScrollView.InfinityScrollView<global::Assets.Core.Game.Dialogs.BattlerGarage.TransportList.InfinityScroll.BattlerTransportScrollItemController>
     {
-        public InfinityBattlerTransportsScrollView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.TransportList.InfinityScroll.InfinityBattlerTransportsScrollView..ctor"); }
+        public InfinityBattlerTransportsScrollView() { }
     }
 }

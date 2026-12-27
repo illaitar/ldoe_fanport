@@ -274,7 +274,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.DeathScreen
         // PORTED_RVA: 0x4cee584
         private void OnFreeInsuranceReviveButtonClicked()
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (!_freeInsuranceReviveAction.Check(_manager.Player, _arguments))
             {
                 return;
@@ -287,7 +287,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.DeathScreen
         // PORTED_RVA: 0x4cee778
         private async void OnAdsInsuranceReviveButtonClicked()
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (!_adsInsuranceReviveAction.Check(_manager.Player, _arguments))
             {
                 return;
@@ -338,7 +338,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.DeathScreen
         // PORTED_RVA: 0x4cee930
         private void OnReviveButtonClick()
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             _manager.AnalyticsManager.SendRevival("free_revive", _manager.LocationsManager.Current?.Id);
             _manager.Player.SetRevive();
             _battleController.Location.StopOnLeave();
@@ -348,7 +348,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.DeathScreen
         // PORTED_RVA: 0x4ceea38
         private async void OnCoinReviveButtonClicked()
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (_isProcessing || !_manager.Player.ServerCommandModel.IsEmpty || _manager.LocationsManager.Current == null || !_coinReviveAction.CheckRequirement(_manager.Player))
             {
                 return;

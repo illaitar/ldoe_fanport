@@ -43,6 +43,6 @@ namespace Assets.Core.Game.Dialogs.Barracks.LevelUpDialog
         private void SetVisibleCells(bool value) => throw new global::System.NotImplementedException("RVA 0x52c6a14");
         private void ClearCells() => throw new global::System.NotImplementedException("RVA 0x52c7ad0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52c7c84");
-        public MercenaryLevelUpController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.MercenaryLevelUpController..ctor"); }
+        public MercenaryLevelUpController() { }
     }
 }

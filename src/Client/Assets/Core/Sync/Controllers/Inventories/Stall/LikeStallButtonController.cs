@@ -15,7 +15,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
         private string _notLikedText;
         private string _likedText;
         private bool _isWaiting;
-        public LikeStallButtonController(global::Assets.Core.Sync.Views.Ui.LikeButtonView view, global::Models.Model.StringSetModel.IStringSetModel playerLikes, global::LdoeClient.Models.Battle.Stalls.IStallModel stall, global::Framework.Legacy.Resource.Expiring.ExpiringResource likesLimit, global::LdoeClient.Senders.Stalls.ChangeStallLikeSender likeSender, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.LikeStallButtonController..ctor"); }
+        public LikeStallButtonController(global::Assets.Core.Sync.Views.Ui.LikeButtonView view, global::Models.Model.StringSetModel.IStringSetModel playerLikes, global::LdoeClient.Models.Battle.Stalls.IStallModel stall, global::Framework.Legacy.Resource.Expiring.ExpiringResource likesLimit, global::LdoeClient.Senders.Stalls.ChangeStallLikeSender likeSender, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void OnLikesChanged(global::Models.Model.StringSetModel.IStringSetModel model) => throw new global::System.NotImplementedException("RVA 0x562030c");
         private void UpdateInteractable() => throw new global::System.NotImplementedException("RVA 0x5620324");
         private void UpdateLiked() => throw new global::System.NotImplementedException("RVA 0x5620424");

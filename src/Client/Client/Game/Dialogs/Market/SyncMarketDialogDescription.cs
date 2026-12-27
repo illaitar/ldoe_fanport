@@ -6,6 +6,6 @@ namespace Client.Game.Dialogs.Market
     public sealed class SyncMarketDialogDescription : global::Client.Game.Dialogs.Market.MarketDialogDescription
     {
         public string CurrencyResource { get; }
-        public SyncMarketDialogDescription(string id, global::System.Collections.Generic.IDictionary<string, object> node) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.SyncMarketDialogDescription..ctor"); }
+        public SyncMarketDialogDescription(string id, global::System.Collections.Generic.IDictionary<string, object> node) : base(id, node) { }
     }
 }

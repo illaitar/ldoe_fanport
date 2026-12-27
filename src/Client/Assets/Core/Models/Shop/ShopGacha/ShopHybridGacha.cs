@@ -16,7 +16,7 @@ namespace Assets.Core.Models.Shop.ShopGacha
         {
             get => throw new global::System.NotImplementedException("RVA 0x5bdafb8");
         }
-        public ShopHybridGacha(global::System.Collections.Generic.IDictionary<string, object> initNode, global::Assets.Core.Models.Shop.ShopGacha.ShopHybridGachaDescription description) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.ShopHybridGacha..ctor"); }
+        public ShopHybridGacha(global::System.Collections.Generic.IDictionary<string, object> initNode, global::Assets.Core.Models.Shop.ShopGacha.ShopHybridGachaDescription description) { }
         public void AwardGachaRewards(global::Assets.Core.Models.Entity.IEntity player, int count = 1) => throw new global::System.NotImplementedException("RVA 0x5bdaff0");
         public global::System.Collections.Generic.List<int> AlreadyGotMainRewardIndexes() => throw new global::System.NotImplementedException("RVA 0x5bdaff4");
         public global::System.Collections.Generic.List<int> AlreadyGotAdditionalRewardIndexes() => throw new global::System.NotImplementedException("RVA 0x5bdb05c");

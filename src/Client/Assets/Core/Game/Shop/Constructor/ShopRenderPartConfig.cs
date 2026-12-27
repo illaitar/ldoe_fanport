@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Constructor
         public bool StaticCapture;
         public global::Assets.Core.Game.Shop.Constructor.RenderPartConfig ObjectConfig;
         public global::Assets.Core.Game.Shop.Constructor.RenderPartConfig CameraConfig;
-        public ShopRenderPartConfig() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.ShopRenderPartConfig..ctor"); }
+        public ShopRenderPartConfig() { }
     }
 }

@@ -12,8 +12,8 @@ namespace Assets.Core.Game.Shop
         private readonly global::Assets.Core.Game.Shop.Views.ShopVipViewDescription _vipViewDescription;
         private readonly global::Assets.Core.Game.Shop.Container.HorizontalShopDialogContainer _horizontalContainer;
         private bool _inited;
-        public ShopVipNotificationController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.ShopVipNotificationController..ctor"); }
-        public ShopVipNotificationController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.ShopVipViewDescription vipViewDescription, global::Assets.Core.Game.Shop.Container.HorizontalShopDialogContainer horizontalShopDialogContainer) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.ShopVipNotificationController..ctor"); }
+        public ShopVipNotificationController() { }
+        public ShopVipNotificationController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.ShopVipViewDescription vipViewDescription, global::Assets.Core.Game.Shop.Container.HorizontalShopDialogContainer horizontalShopDialogContainer) { }
         public void Init() => throw new global::System.NotImplementedException("RVA 0x4888050");
         public void OnShow() => throw new global::System.NotImplementedException("RVA 0x48882f4");
         public void OnHide() => throw new global::System.NotImplementedException("RVA 0x48885d8");

@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Shop.Views.Gacha
         public string Material { get; }
         public global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Shop.Views.Gacha.ShopPoolGachaGroupViewDescription> GroupsDescriptions { get; }
         public string RewardsProbabilityStateId { get; }
-        public ShopPoolGachaViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Gacha.ShopPoolGachaViewDescription..ctor"); }
+        public ShopPoolGachaViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.DailyGift
         public void SetRequirementMessageVisible(bool value) => throw new global::System.NotImplementedException("RVA 0x54aac7c");
         public void SetRequirement(int businessGrade) => throw new global::System.NotImplementedException("RVA 0x54aaca0");
         public void SetTime(long time) => throw new global::System.NotImplementedException("RVA 0x54aad8c");
-        public SyncDailyGiftLockView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.DailyGift.SyncDailyGiftLockView..ctor"); }
+        public SyncDailyGiftLockView() { }
     }
 }

@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
     {
         public global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo SingleRewardInfo { get; }
         public bool IsClaimed { get; private set; }
-        public ExpeditionRewardInfo(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo singleRewardInfo, bool isClaimed) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ExpeditionRewardInfo..ctor"); }
+        public ExpeditionRewardInfo(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo singleRewardInfo, bool isClaimed) { }
     }
 }

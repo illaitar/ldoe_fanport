@@ -7,7 +7,7 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
     {
         public global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription PaymentDescription { get; private set; }
         public float PriceMultiplier { get; }
-        public ShopPackChangePriceLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackChangePriceLogicViewDescription..ctor"); }
-        public ShopPackChangePriceLogicViewDescription(string id, global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription paymentDescription, float priceMultiplier = 0f) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackChangePriceLogicViewDescription..ctor"); }
+        public ShopPackChangePriceLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
+        public ShopPackChangePriceLogicViewDescription(string id, global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription paymentDescription, float priceMultiplier = 0f) : base(id, (global::System.Collections.Generic.IDictionary<string, object>)default) { }
     }
 }

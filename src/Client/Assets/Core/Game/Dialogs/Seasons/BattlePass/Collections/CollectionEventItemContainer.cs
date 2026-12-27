@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Collections
         [global::UnityEngine.SpaceAttribute]
         public global::UnityEngine.Color RewardBackColor;
         public global::UnityEngine.Color RewardBackCompletedColor;
-        public CollectionEventItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Collections.CollectionEventItemContainer..ctor"); }
+        public CollectionEventItemContainer() { }
     }
 }

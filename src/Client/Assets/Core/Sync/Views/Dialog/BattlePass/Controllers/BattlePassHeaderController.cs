@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers
         private readonly global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.HeaderBattlePassView _view;
         private readonly global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassViewDescription _viewDescription;
         private readonly global::Assets.Core.Models.Users.Player _player;
-        public BattlePassHeaderController(global::LdoeClient.Models.BattlePass.IBattlePassModel battlePass, global::Assets.Core.Models.Users.Player player, global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.HeaderBattlePassView view, global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.BattlePassHeaderController..ctor"); }
+        public BattlePassHeaderController(global::LdoeClient.Models.BattlePass.IBattlePassModel battlePass, global::Assets.Core.Models.Users.Player player, global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.HeaderBattlePassView view, global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassViewDescription viewDescription) { }
         private void UpdateCaption() => throw new global::System.NotImplementedException("RVA 0x5497594");
         private void SetCurrentSeasonHeader() => throw new global::System.NotImplementedException("RVA 0x549795c");
         private void SetNextSeasonHeader() => throw new global::System.NotImplementedException("RVA 0x54978b8");

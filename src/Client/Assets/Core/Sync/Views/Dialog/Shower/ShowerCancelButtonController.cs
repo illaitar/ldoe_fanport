@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Views.Dialog.Shower
         private readonly global::UnityEngine.UI.Button _button;
         private readonly global::System.Action _action;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
-        public ShowerCancelButtonController(global::UnityEngine.UI.Button button, global::System.Action action, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Shower.ShowerCancelButtonController..ctor"); }
+        public ShowerCancelButtonController(global::UnityEngine.UI.Button button, global::System.Action action, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x5463c14");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x5463c80");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5463d10");

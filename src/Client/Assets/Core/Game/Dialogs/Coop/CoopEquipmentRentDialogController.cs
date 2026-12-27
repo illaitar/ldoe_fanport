@@ -44,6 +44,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x522906c");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x5229070");
         protected override global::UnityEngine.GameObject GetRoot() => throw new global::System.NotImplementedException("RVA 0x5229078");
-        public CoopEquipmentRentDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopEquipmentRentDialogController..ctor"); }
+        public CoopEquipmentRentDialogController() { }
     }
 }

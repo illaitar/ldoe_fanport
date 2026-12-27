@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Inventories.Storage
         [global::UnityEngine.SerializeField]
         private global::TMPro.CustomText _ownerLabel;
         public void SetText(string text) => throw new global::System.NotImplementedException("RVA 0x5433d80");
-        public StorageOwnerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.Storage.StorageOwnerView..ctor"); }
+        public StorageOwnerView() { }
     }
 }

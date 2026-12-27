@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Battle.SelfWorkbenches
         private readonly global::LdoeClient.Models.Battle.Entities.IWorkbenchSlotModel _model;
         private readonly global::Assets.Core.Sync.Views.Battle.WorkbenchSlotView _view;
         private global::LdoeClient.Controllers.IController _currentSlotStateController;
-        public MetroWorkbenchSlotController(global::Assets.Core.Manager.GameManager gameManager, global::Models.Model.WorkbenchSlot.IWorkbenchSlotsComponent component, global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchesModel models, global::LdoeClient.Models.Battle.Entities.IWorkbenchSlotModel model, global::Assets.Core.Sync.Views.Battle.WorkbenchSlotView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.MetroWorkbenchSlotController..ctor"); }
+        public MetroWorkbenchSlotController(global::Assets.Core.Manager.GameManager gameManager, global::Models.Model.WorkbenchSlot.IWorkbenchSlotsComponent component, global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchesModel models, global::LdoeClient.Models.Battle.Entities.IWorkbenchSlotModel model, global::Assets.Core.Sync.Views.Battle.WorkbenchSlotView view) { }
         private global::LdoeClient.Controllers.IController CreateSlotStateController() => throw new global::System.NotImplementedException("RVA 0x56f3214");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56f34c8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56f3580");

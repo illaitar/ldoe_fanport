@@ -13,7 +13,7 @@ namespace Assets.Core.Models.Shop.View
         public bool IsHideExpiringTime { get; }
         public bool IsNullMaterial { get; }
         public bool IsHideButton { get; }
-        public ShopInboxItemViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.View.ShopInboxItemViewDescription..ctor"); }
+        public ShopInboxItemViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public global::System.Collections.Generic.ICollection<string> GetItemTags(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x5bc9174");
     }
 }

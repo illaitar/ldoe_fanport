@@ -9,8 +9,8 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
         public bool IsRestartable { get; private set; }
         public bool IsExcludeForDialog { get; private set; }
         public bool CanAutoChangeContainer { get; private set; }
-        protected ShopPackLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription..ctor"); }
-        protected ShopPackLogicViewDescription(string id, string type) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription..ctor"); }
+        protected ShopPackLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
+        protected ShopPackLogicViewDescription(string id, string type) : base(id, (global::System.Collections.Generic.IDictionary<string, object>)default) { }
         public void ChangeId(string newId) => throw new global::System.NotImplementedException("RVA 0x48a4cbc");
     }
 }

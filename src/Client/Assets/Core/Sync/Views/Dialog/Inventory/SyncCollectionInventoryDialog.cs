@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.Dialog.Inventory
         protected override global::Assets.Core.Sync.Controllers.Inventories.ISelectedInventoriesModel CreateSelectedInventoriesModel() => throw new global::System.NotImplementedException("RVA 0x547992c");
         protected override void SetSelectedInventoriesModel() => throw new global::System.NotImplementedException("RVA 0x5479a08");
         protected override void OnHideDispose() => throw new global::System.NotImplementedException("RVA 0x5479ba4");
-        public SyncCollectionInventoryDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Inventory.SyncCollectionInventoryDialog..ctor"); }
+        public SyncCollectionInventoryDialog() { }
     }
 }

@@ -63,6 +63,6 @@ namespace Assets.Core.Sync.Views.Inventories.Storage
         public void EndScrollDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54336bc");
         public void ResetScroll() => throw new global::System.NotImplementedException("RVA 0x543375c");
         public bool TryGetTab(string id, out global::Assets.Core.Sync.Views.Inventories.Storage.StorageTabView view) => throw new global::System.NotImplementedException("RVA 0x5433884");
-        public StorageInventoryView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.Storage.StorageInventoryView..ctor"); }
+        public StorageInventoryView() { }
     }
 }

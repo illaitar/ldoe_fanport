@@ -37,6 +37,6 @@ namespace Assets.Core.Sync.Controllers.Ui.Skins
         private void Activate() => throw new global::System.NotImplementedException("RVA 0x555ecb4");
         private void Deactivate() => throw new global::System.NotImplementedException("RVA 0x555ee10");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x555eea0");
-        public SyncSkinsDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Skins.SyncSkinsDialog..ctor"); }
+        public SyncSkinsDialog() { }
     }
 }

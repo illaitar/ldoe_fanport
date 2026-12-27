@@ -6,7 +6,7 @@ namespace Assets.Core.Game.Shop.Views.Abonement
     public class SingleBestRewardsDescription : global::Assets.Core.Game.Shop.Views.Abonement.IBestRewardsDescription
     {
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Views.Abonement.SeasonLineAbonementBestRewardViewDescription> _bestRewards;
-        public SingleBestRewardsDescription(global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Abonement.SingleBestRewardsDescription..ctor"); }
+        public SingleBestRewardsDescription(global::System.Collections.Generic.IDictionary<string, object> initNode) { }
         public global::System.Collections.Generic.IList<global::Assets.Core.Game.Shop.Views.Abonement.SeasonLineAbonementBestRewardViewDescription> GetBestRewards(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments = default) => throw new global::System.NotImplementedException("RVA 0x48b2cdc");
     }
 }

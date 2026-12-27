@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Controllers.Squad
         private global::LdoeClient.Models.Battle.Entities.IHealthBattleEntityModel _healthModel;
         private const string PartyMemberOffline = "sync_hud_party_member_status_offline";
         private const string PartyMemberAnotherLocation = "sync_hud_party_member_status_another_location";
-        public MainScreenPartyMemberController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Sync.Controllers.Squad.MainScreenPartyMemberContainer container, global::LdoeClient.Models.Battle.IWorldBattleCharactersModel battleCharactersModel, global::LdoeClient.Models.Battle.IEntitiesModel entities) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Squad.MainScreenPartyMemberController..ctor"); }
+        public MainScreenPartyMemberController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Sync.Controllers.Squad.MainScreenPartyMemberContainer container, global::LdoeClient.Models.Battle.IWorldBattleCharactersModel battleCharactersModel, global::LdoeClient.Models.Battle.IEntitiesModel entities) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x558496c");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x5584f60");
         public void UpdatePlayerModel(global::Models.Entities.PartyRoom.PartyMemberModel model) => throw new global::System.NotImplementedException("RVA 0x5583ab8");

@@ -11,6 +11,6 @@ namespace Assets.Core.Models.Sync.BattlePass
         public string FreeClaimedRewards { get; }
         public string PremiumClaimedRewards { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassLevelDescription> Levels { get; }
-        public SyncBattlePassDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.BattlePass.SyncBattlePassDescription..ctor"); }
+        public SyncBattlePassDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

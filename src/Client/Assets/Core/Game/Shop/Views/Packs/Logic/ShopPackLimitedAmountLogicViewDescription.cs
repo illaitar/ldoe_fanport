@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
         public bool IsShowLimitOnStop { get; }
         public bool HideLimitValue { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement LimitVisibilityRequirement { get; }
-        public ShopPackLimitedAmountLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLimitedAmountLogicViewDescription..ctor"); }
+        public ShopPackLimitedAmountLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

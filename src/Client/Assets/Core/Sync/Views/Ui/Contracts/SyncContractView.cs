@@ -58,7 +58,7 @@ namespace Assets.Core.Sync.Views.Ui.Contracts
         {
             get => throw new global::System.NotImplementedException("RVA 0x54167d8");
         }
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x541672c");
+        private void Awake() { }
         private void OnButtonClick() => throw new global::System.NotImplementedException("RVA 0x54167bc");
         public void SetEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x54167f0");
         public void SetName(string text) => throw new global::System.NotImplementedException("RVA 0x5416810");
@@ -72,6 +72,6 @@ namespace Assets.Core.Sync.Views.Ui.Contracts
         public void SetOrderIndex(long index, int index2) => throw new global::System.NotImplementedException("RVA 0x5416c34");
         public void SetState(global::LdoeClient.Models.Contracts.ContractState state) => throw new global::System.NotImplementedException("RVA 0x5416c48");
         public void PlayShowAnimation() => throw new global::System.NotImplementedException("RVA 0x5416eec");
-        public SyncContractView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Contracts.SyncContractView..ctor"); }
+        public SyncContractView() { }
     }
 }

@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.Views.GlobalMap
     public class SyncGlobalMapUserView
     {
         private void SetPosition(global::Models.Maths.Vector2D position) => throw new global::System.NotImplementedException("RVA 0x5436184");
-        public SyncGlobalMapUserView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.GlobalMap.SyncGlobalMapUserView..ctor"); }
+        public SyncGlobalMapUserView() { }
     }
 }

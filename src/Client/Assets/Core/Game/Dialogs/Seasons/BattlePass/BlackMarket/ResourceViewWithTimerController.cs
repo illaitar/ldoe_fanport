@@ -9,7 +9,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket
         private readonly global::TMPro.CustomText _timerText;
         private readonly global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount _finishTime;
         private readonly global::Common.ReactCore.IController _resourceViewController;
-        public ResourceViewWithTimerController(global::Assets.Core.Manager.GameManager manager, global::UnityEngine.UI.Image resourceImage, global::TMPro.CustomText resourceAmountText, global::TMPro.CustomText timerText, global::Assets.Core.Models.Resources.IResource resource, global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount finishTime) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.ResourceViewWithTimerController..ctor"); }
+        public ResourceViewWithTimerController(global::Assets.Core.Manager.GameManager manager, global::UnityEngine.UI.Image resourceImage, global::TMPro.CustomText resourceAmountText, global::TMPro.CustomText timerText, global::Assets.Core.Models.Resources.IResource resource, global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount finishTime) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4e96bbc");
         private void OnSecondRateTick() => throw new global::System.NotImplementedException("RVA 0x4e96ccc");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x4e96ee0");

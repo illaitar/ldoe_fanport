@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
         private readonly global::Models.Model.StringSetModel.IStringSetModel _viewedStalls;
         private readonly global::LdoeClient.Senders.Stalls.MarkStallViewedSender _sender;
         private readonly global::LdoeClient.Models.Battle.Stalls.IStallModel _stall;
-        public MarkStallViewedController(global::Models.Model.StringSetModel.IStringSetModel viewedStalls, global::LdoeClient.Senders.Stalls.MarkStallViewedSender sender, global::LdoeClient.Models.Battle.Stalls.IStallModel stall) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.MarkStallViewedController..ctor"); }
+        public MarkStallViewedController(global::Models.Model.StringSetModel.IStringSetModel viewedStalls, global::LdoeClient.Senders.Stalls.MarkStallViewedSender sender, global::LdoeClient.Models.Battle.Stalls.IStallModel stall) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5620ac0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5620ca8");
     }

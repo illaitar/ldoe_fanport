@@ -19,7 +19,7 @@ namespace Assets.Core.Sync.Views.Wardrobe
         {
             get => throw new global::System.NotImplementedException("RVA 0x540dae4");
         }
-        public SyncGroupsViewData(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Wardrobe.SyncGroupsViewData..ctor"); }
+        public SyncGroupsViewData(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
         public global::System.Collections.Generic.IEnumerator<global::System.Collections.Generic.KeyValuePair<string, global::Assets.Core.Sync.Views.Wardrobe.SyncSkinsGroupViewData>> GetEnumerator() => throw new global::System.NotImplementedException("RVA 0x540d8f4");
         global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => throw new global::System.NotImplementedException("RVA 0x540d994");
     }

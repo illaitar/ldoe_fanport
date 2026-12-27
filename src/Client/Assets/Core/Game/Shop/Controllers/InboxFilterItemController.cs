@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Shop.Controllers
 {
     public class InboxFilterItemController
     {
-        public InboxFilterItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxFilterItemController..ctor"); }
+        public InboxFilterItemController() { }
     }
 }

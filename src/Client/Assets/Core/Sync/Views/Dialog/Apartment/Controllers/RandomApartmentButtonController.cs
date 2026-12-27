@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Controllers
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
         private readonly global::LdoeClient.Callbacks.EventCallbacks _callbacks;
         private readonly global::LdoeClient.Models.Apartment.IApartmentVisitLimitModel _apartmentVisitLimit;
-        public RandomApartmentButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView button, global::LdoeClient.Senders.Apartment.FindApartmentBattleSender sender, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog, global::Assets.Core.Manager.SoundManager soundManager, global::LdoeClient.Models.Apartment.IApartmentVisitLimitModel apartmentVisitLimit) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Controllers.RandomApartmentButtonController..ctor"); }
+        public RandomApartmentButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView button, global::LdoeClient.Senders.Apartment.FindApartmentBattleSender sender, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog, global::Assets.Core.Manager.SoundManager soundManager, global::LdoeClient.Models.Apartment.IApartmentVisitLimitModel apartmentVisitLimit) { }
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x54a79f4");
         private void OnFindFailed(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x54a7b1c");
         private void OnAck(global::Framework.Legacy.Core.Value.IValue obj) => throw new global::System.NotImplementedException("RVA 0x54a7d34");

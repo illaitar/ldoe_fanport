@@ -32,6 +32,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x52bb338");
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x52bbe38");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52bc01c");
-        public BarracksMercenariesScrollItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.BarracksMercenariesScrollItemController..ctor"); }
+        public BarracksMercenariesScrollItemController() { }
     }
 }

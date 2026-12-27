@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.Views.Quests
         public void SetDescriptionText(string text) => throw new global::System.NotImplementedException("RVA 0x542af20");
         public void SetTaskProgress(int current, int total) => throw new global::System.NotImplementedException("RVA 0x542af38");
         public void SetComplete(bool isComplete) => throw new global::System.NotImplementedException("RVA 0x542afd4");
-        public TaskView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Quests.TaskView..ctor"); }
+        public TaskView() { }
     }
 }

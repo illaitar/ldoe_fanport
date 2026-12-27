@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Descriptions
         public string RewardToolTipCaption { get; }
         public string RewardToolTipDescription { get; }
         public int NecessaryLevel { get; }
-        public SpecialRewardDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Descriptions.SpecialRewardDescription..ctor"); }
+        public SpecialRewardDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

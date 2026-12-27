@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Decor
     {
         private readonly global::Assets.Core.Sync.Controllers.Decor.BikeLabelView _view;
         private readonly global::LdoeClient.Models.Battle.Bikes.IBikeLabelModel _model;
-        public BikeLabelDecorController(global::Assets.Core.Sync.Controllers.Decor.BikeLabelView view, global::LdoeClient.Models.Battle.Bikes.IBikeLabelModel model) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.BikeLabelDecorController..ctor"); }
+        public BikeLabelDecorController(global::Assets.Core.Sync.Controllers.Decor.BikeLabelView view, global::LdoeClient.Models.Battle.Bikes.IBikeLabelModel model) { }
         private void UpdateText() => throw new global::System.NotImplementedException("RVA 0x565c0bc");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x565c1a4");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x565c29c");

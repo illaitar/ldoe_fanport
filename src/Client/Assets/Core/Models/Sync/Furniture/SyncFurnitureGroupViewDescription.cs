@@ -8,6 +8,6 @@ namespace Assets.Core.Models.Sync.Furniture
         public string Name { get; }
         public string Icon { get; }
         public int Order { get; }
-        public SyncFurnitureGroupViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Furniture.SyncFurnitureGroupViewDescription..ctor"); }
+        public SyncFurnitureGroupViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

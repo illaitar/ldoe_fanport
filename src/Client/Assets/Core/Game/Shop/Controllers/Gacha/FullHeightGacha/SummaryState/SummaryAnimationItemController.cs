@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.SummaryState
         private readonly global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.FullHeightGachaRewardResultDrawer _drawer;
         private global::UnityEngine.Coroutine _animationRoutine;
         private readonly global::Assets.Core.Game.Shop.Views.Gacha.ShopFullHeightDotaGachaViewDescription _viewDescription;
-        public SummaryAnimationItemController(global::Assets.Core.Game.Shop.RewardResultInfo.SingleRewardResultInfo info, global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.SummaryState.FullHeightGachaSummaryItemContainer container, global::Assets.Core.Game.Shop.Views.Gacha.ShopFullHeightDotaGachaViewDescription gachaViewDescription, float itemPositionX) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.SummaryState.SummaryAnimationItemController..ctor"); }
+        public SummaryAnimationItemController(global::Assets.Core.Game.Shop.RewardResultInfo.SingleRewardResultInfo info, global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.SummaryState.FullHeightGachaSummaryItemContainer container, global::Assets.Core.Game.Shop.Views.Gacha.ShopFullHeightDotaGachaViewDescription gachaViewDescription, float itemPositionX) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4985e78");
         private void PlayOpenSummaryItemSound() => throw new global::System.NotImplementedException("RVA 0x4985fe8");
         private void OnAnimationEnd() => throw new global::System.NotImplementedException("RVA 0x4986018");

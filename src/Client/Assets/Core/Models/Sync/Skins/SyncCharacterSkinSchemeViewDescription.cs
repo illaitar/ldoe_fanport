@@ -14,8 +14,8 @@ namespace Assets.Core.Models.Sync.Skins
         {
             get => throw new global::System.NotImplementedException("RVA 0x5ba8ef0");
         }
-        public SyncCharacterSkinSchemeViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Skins.SyncCharacterSkinSchemeViewDescription..ctor"); }
-        public SyncCharacterSkinSchemeViewDescription() : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Skins.SyncCharacterSkinSchemeViewDescription..ctor"); }
+        public SyncCharacterSkinSchemeViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
+        public SyncCharacterSkinSchemeViewDescription() : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { }
         public bool Contains(string key) => throw new global::System.NotImplementedException("RVA 0x5ba8f48");
     }
 }

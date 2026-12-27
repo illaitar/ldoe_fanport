@@ -490,7 +490,7 @@ namespace Assets.Core.Sync.Controllers
         {
             get => throw new global::System.NotImplementedException("RVA 0x55307a0");
         }
-        public SyncSenders(global::Framework.Legacy.Core.References.IReferences references, global::Assets.Core.Manager.BtlConnectManager.IBtlConnection btlConnection, global::Framework.Legacy.Core.Now.INow userNow, global::LdoeClient.Controllers.ISyncModels models, global::LdoeClient.Network.IClusterSelector clusterSelector, global::Assets.Core.Manager.IGameManagerContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.SyncSenders..ctor"); }
+        public SyncSenders(global::Framework.Legacy.Core.References.IReferences references, global::Assets.Core.Manager.BtlConnectManager.IBtlConnection btlConnection, global::Framework.Legacy.Core.Now.INow userNow, global::LdoeClient.Controllers.ISyncModels models, global::LdoeClient.Network.IClusterSelector clusterSelector, global::Assets.Core.Manager.IGameManagerContext context) { }
         public void MonoUpdate() => throw new global::System.NotImplementedException("RVA 0x552e348");
     }
 }

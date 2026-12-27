@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
     {
         public string ExpiringResourceId { get; private set; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount MaxAmountToStartCooldown { get; private set; }
-        public ShopPackCooldownByExpringResourceLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackCooldownByExpringResourceLogicViewDescription..ctor"); }
+        public ShopPackCooldownByExpringResourceLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

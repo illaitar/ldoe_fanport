@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha
         [global::UnityEngine.SerializeField]
         private global::Assets.Core.Game.UI.State.StateGroup _dialogState;
         public void SetDialogState(int state) => throw new global::System.NotImplementedException("RVA 0x497e54c");
-        public FullHeightGachaDialogStateContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.FullHeightGachaDialogStateContainer..ctor"); }
+        public FullHeightGachaDialogStateContainer() { }
     }
 }

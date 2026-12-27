@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Squad
         private readonly string _playerId;
         private readonly global::System.Collections.Generic.List<global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer> _attachedContainers;
         private readonly global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Sync.Controllers.Squad.MainScreenSquadMemberController> _memberControllers;
-        public MainScreenSquadController(global::Assets.Core.Sync.Controllers.Squad.SquadContext context, string playerId, global::Assets.Core.Sync.Views.Party.MainScreenPartyView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Squad.MainScreenSquadController..ctor"); }
+        public MainScreenSquadController(global::Assets.Core.Sync.Controllers.Squad.SquadContext context, string playerId, global::Assets.Core.Sync.Views.Party.MainScreenPartyView view) { }
         private void AttachCharacterContainer(global::LdoeClient.Models.Battle.IWorldBattleCharacterModel battleCharacterModel) => throw new global::System.NotImplementedException("RVA 0x55876fc");
         private void OnSimulatedAdded(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container, bool isFirstUpdate) => throw new global::System.NotImplementedException("RVA 0x5587c94");
         private void CreateMemberController(global::LdoeClient.Models.Battle.Entities.IHealthBattleEntityModel characterModel) => throw new global::System.NotImplementedException("RVA 0x5587a8c");

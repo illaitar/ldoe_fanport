@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Utils
         {
             get => throw new global::System.NotImplementedException("RVA 0x54cd0b4");
         }
-        public RotationValue(long ts, float rotate) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.RotationValue..ctor"); }
+        public RotationValue(long ts, float rotate) { }
     }
 }

@@ -23,6 +23,6 @@ namespace Assets.Core.Game.Shop.Containers.Sections
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Containers.Sections.ShopSingleDailyMediumItemContainer> MediumItemContainers { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Containers.Sections.ShopSingleDailySmallItemContainer> SmallItemContainers { get; private set; }
-        public ShopSingleDailySectionContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Sections.ShopSingleDailySectionContainer..ctor"); }
+        public ShopSingleDailySectionContainer() { }
     }
 }

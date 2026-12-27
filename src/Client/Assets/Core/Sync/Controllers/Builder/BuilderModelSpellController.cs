@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Controllers.Builder
         private readonly global::LdoeClient.Senders.Battle.StopCastSender _stopCastSender;
         private readonly global::Assets.Core.Sync.Utils.ICastProducer _castProducer;
         private readonly global::LdoeClient.Controllers.SyncUnreliableUdpInputGenerator.BattleSyncUnreliableUdpInputGenerator _inputGenerator;
-        public BuilderModelSpellController(global::LdoeClient.Models.Builder.IBuilderModel model, global::Assets.Core.Sync.Utils.ICastProducer castProducer, global::LdoeClient.Controllers.SyncUnreliableUdpInputGenerator.BattleSyncUnreliableUdpInputGenerator inputGenerator, global::Assets.Core.Sync.Controllers.SyncSenders syncSenders, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.BuilderModelSpellController..ctor"); }
+        public BuilderModelSpellController(global::LdoeClient.Models.Builder.IBuilderModel model, global::Assets.Core.Sync.Utils.ICastProducer castProducer, global::LdoeClient.Controllers.SyncUnreliableUdpInputGenerator.BattleSyncUnreliableUdpInputGenerator inputGenerator, global::Assets.Core.Sync.Controllers.SyncSenders syncSenders, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerModel) { }
         private void OnModeChanged(bool isEnable) => throw new global::System.NotImplementedException("RVA 0x569ca08");
         private void OnSpellCompleted(global::Models.Model.Spell.ISpellDescription spell, global::Models.Model.SpellTarget.ISpellTarget target) => throw new global::System.NotImplementedException("RVA 0x569cdc4");
         private void SendStartBuildSpell() => throw new global::System.NotImplementedException("RVA 0x569cc94");

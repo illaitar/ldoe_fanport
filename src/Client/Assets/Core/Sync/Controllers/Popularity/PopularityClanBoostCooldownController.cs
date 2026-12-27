@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Popularity
         private readonly global::LdoeClient.Models.PopularityClanBoost.IPopularityClanBoostModel _boostModel;
         private readonly global::LdoeClient.Models.Battle.ITickModel _tickModel;
         private readonly global::LdoeClient.Network.IUdpWrapper _udpWrapper;
-        public PopularityClanBoostCooldownController(global::Assets.Core.Sync.Views.Popularity.PopularityClanBoostView view, global::LdoeClient.Models.PopularityClanBoost.IPopularityClanBoostModel boostModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::LdoeClient.Network.IUdpWrapper udpWrapper) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Popularity.PopularityClanBoostCooldownController..ctor"); }
+        public PopularityClanBoostCooldownController(global::Assets.Core.Sync.Views.Popularity.PopularityClanBoostView view, global::LdoeClient.Models.PopularityClanBoost.IPopularityClanBoostModel boostModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::LdoeClient.Network.IUdpWrapper udpWrapper) { }
         private void UpdateTime() => throw new global::System.NotImplementedException("RVA 0x55f20d4");
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x55f2218");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55f221c");

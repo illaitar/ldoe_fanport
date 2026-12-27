@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.Views.Builder
     public class FoundationAvailableGridView : global::Assets.Core.Sync.Views.SimpleView
     {
         public void SetGrid(float startX, float startY, int sizeX, int sizeY, float cellSize) => throw new global::System.NotImplementedException("RVA 0x54af0dc");
-        public FoundationAvailableGridView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Builder.FoundationAvailableGridView..ctor"); }
+        public FoundationAvailableGridView() { }
     }
 }

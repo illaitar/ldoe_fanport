@@ -66,6 +66,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void SetRequiredGs(string gs) => throw new global::System.NotImplementedException("RVA 0x5191484");
         public void SetTransportName(string name) => throw new global::System.NotImplementedException("RVA 0x5192178");
         public void SetThreatPanelActive(bool value) => throw new global::System.NotImplementedException("RVA 0x518c898");
-        public MercenariesPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.MercenariesPanelContainer..ctor"); }
+        public MercenariesPanelContainer() { }
     }
 }

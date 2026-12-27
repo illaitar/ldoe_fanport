@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private global::System.Collections.Generic.IDictionary<global::LdoeClient.Models.Inventories.IInventoryModel, global::LdoeClient.Models.Inventories.IInventoryModel> _fastMoveInventoriesPairs;
         public event global::System.Action<global::LdoeClient.Models.Inventories.InventorySlotValue, global::LdoeClient.Models.Inventories.InventorySlotValue> FastMoved;
         public event global::System.Action Changed;
-        protected BaseSelectedInventoriesModel(global::LdoeClient.Models.Inventories.IInventoriesModel inventoriesModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.BaseSelectedInventoriesModel..ctor"); }
+        protected BaseSelectedInventoriesModel(global::LdoeClient.Models.Inventories.IInventoriesModel inventoriesModel) { }
         public void SetInventories(global::System.Collections.Generic.List<global::LdoeClient.Models.Inventories.IInventoryModel> inventories, global::System.Collections.Generic.IDictionary<global::LdoeClient.Models.Inventories.IInventoryModel, global::LdoeClient.Models.Inventories.IInventoryModel> fastMoveInventoriesPairs) => throw new global::System.NotImplementedException("RVA 0x55fec4c");
         private void OnFastMoved(global::LdoeClient.Models.Inventories.InventorySlotValue slotValue) => throw new global::System.NotImplementedException("RVA 0x55fece0");
         private void CallFastMoved(global::LdoeClient.Models.Inventories.InventorySlotValue slotValueFrom, global::LdoeClient.Models.Inventories.InventorySlotValue slotValueTo) => throw new global::System.NotImplementedException("RVA 0x55ff1cc");

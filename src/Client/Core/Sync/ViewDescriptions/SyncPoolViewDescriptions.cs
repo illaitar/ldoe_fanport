@@ -6,6 +6,6 @@ namespace Core.Sync.ViewDescriptions
     [global::UnityEngine.CreateAssetMenuAttribute(fileName = "SyncPoolViewDescriptions", menuName = "ScriptableObjects/SyncPoolViewDescriptions")]
     public class SyncPoolViewDescriptions : global::Core.Sync.ViewDescriptions.ViewDescriptionsCollection<global::Core.Sync.ViewDescriptions.SyncPoolItemViewDescription>
     {
-        public SyncPoolViewDescriptions() { throw new global::System.NotImplementedException("RVA Core.Sync.ViewDescriptions.SyncPoolViewDescriptions..ctor"); }
+        public SyncPoolViewDescriptions() { }
     }
 }

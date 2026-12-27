@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Controllers.Skins
         public readonly string CaptionTerm;
         public readonly string SpriteId;
         public readonly global::Assets.Core.Sync.Views.Dialog.Recipes.NotifyStrategy Strategy;
-        public SyncNotifyData(string captionTerm, string spriteId, global::Assets.Core.Sync.Views.Dialog.Recipes.NotifyStrategy strategy) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Skins.SyncNotifyData..ctor"); }
+        public SyncNotifyData(string captionTerm, string spriteId, global::Assets.Core.Sync.Views.Dialog.Recipes.NotifyStrategy strategy) { this = default; }
     }
 }

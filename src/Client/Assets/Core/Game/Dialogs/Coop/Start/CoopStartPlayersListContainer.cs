@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Coop.Start
         public global::UnityEngine.GameObject ClanPanelGo { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Game.Dialogs.Coop.Start.CoopPlayerOptionsContainer OptionsContainer { get; private set; }
-        public CoopStartPlayersListContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.Start.CoopStartPlayersListContainer..ctor"); }
+        public CoopStartPlayersListContainer() { }
     }
 }

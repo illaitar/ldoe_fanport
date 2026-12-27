@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Chest.Buttons
     {
         private readonly global::Assets.Core.Sync.Controllers.Inventories.Chest.Buttons.TakeChestButtonController _takeAllController;
         private readonly global::Assets.Core.Sync.Controllers.Inventories.Chest.Buttons.PutChestButtonController _putAllController;
-        public ChestButtonsController(global::Assets.Core.Sync.Views.Inventories.ChestButtonsView view, global::LdoeClient.Models.Inventories.IInventoryModel targetInventory, global::LdoeClient.Models.Battle.Entities.IBattleEntityModel targetEntityModel, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter now, global::Assets.Core.Sync.Controllers.SyncSenders senders, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Chest.Buttons.ChestButtonsController..ctor"); }
+        public ChestButtonsController(global::Assets.Core.Sync.Views.Inventories.ChestButtonsView view, global::LdoeClient.Models.Inventories.IInventoryModel targetInventory, global::LdoeClient.Models.Battle.Entities.IBattleEntityModel targetEntityModel, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter now, global::Assets.Core.Sync.Controllers.SyncSenders senders, global::Assets.Core.Manager.ISoundManager soundManager) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x563bdd0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x563be08");
     }

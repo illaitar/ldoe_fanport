@@ -45,6 +45,6 @@ namespace Assets.Core.Sync.Views.GlobalMap
         public void SetEnableTimer(bool value) => throw new global::System.NotImplementedException("RVA 0x54365d0");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x5436694");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x5436898");
-        public SyncMapPointView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.GlobalMap.SyncMapPointView..ctor"); }
+        public SyncMapPointView() { }
     }
 }

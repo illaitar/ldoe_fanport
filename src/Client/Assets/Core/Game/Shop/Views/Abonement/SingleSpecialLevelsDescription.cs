@@ -6,7 +6,7 @@ namespace Assets.Core.Game.Shop.Views.Abonement
     public class SingleSpecialLevelsDescription : global::Assets.Core.Game.Shop.Views.Abonement.ISpecialLevelsDescription
     {
         private readonly global::System.Collections.Generic.HashSet<string> _specialLevels;
-        public SingleSpecialLevelsDescription(global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Abonement.SingleSpecialLevelsDescription..ctor"); }
+        public SingleSpecialLevelsDescription(global::System.Collections.Generic.IDictionary<string, object> initNode) { }
         public global::System.Collections.Generic.ISet<string> GetSpecialLevels(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments = default) => throw new global::System.NotImplementedException("RVA 0x48b2d58");
     }
 }

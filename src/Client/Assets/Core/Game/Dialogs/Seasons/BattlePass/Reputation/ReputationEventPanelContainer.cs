@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ReputationEventNpcTabController[] Tabs;
         [global::UnityEngine.SpaceAttribute]
         public global::UnityEngine.GameObject Notify;
-        public ReputationEventPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ReputationEventPanelContainer..ctor"); }
+        public ReputationEventPanelContainer() { }
     }
 }

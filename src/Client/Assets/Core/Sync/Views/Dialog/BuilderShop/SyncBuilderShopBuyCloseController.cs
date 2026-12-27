@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Views.Dialog.BuilderShop
     {
         private readonly global::LdoeClient.Models.BuilderShop.IBuilderShopModel _model;
         private readonly global::System.Action _onClose;
-        public SyncBuilderShopBuyCloseController(global::LdoeClient.Models.BuilderShop.IBuilderShopModel model, global::System.Action onClose) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BuilderShop.SyncBuilderShopBuyCloseController..ctor"); }
+        public SyncBuilderShopBuyCloseController(global::LdoeClient.Models.BuilderShop.IBuilderShopModel model, global::System.Action onClose) { }
         private void OnTsChanged(long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x5482cfc");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5482d1c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5482e0c");

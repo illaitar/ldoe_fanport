@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.Views.Dialog.Tournament
         public void SetActiveReward(bool active) => throw new global::System.NotImplementedException("RVA 0x545f014");
         public void SetIcon(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x545f020");
         public void SetItemCount(int count) => throw new global::System.NotImplementedException("RVA 0x545f058");
-        public SyncTournamentRewardCellView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Tournament.SyncTournamentRewardCellView..ctor"); }
+        public SyncTournamentRewardCellView() { }
     }
 }

@@ -13,8 +13,8 @@ namespace Core.Game.Shop.Controllers.AnimatedObjects
         private int _lastPlayedAnimationIndex;
         public void Init(global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Game.Scenes.IResourcesContext resourceContext, global::Assets.Core.Game.Shop.Views.Packs.ShopPackAnimatedViewDescription packViewDescription, string startAnimationTrigger) => throw new global::System.NotImplementedException("RVA 0x5c1dc08");
         public void Animate() => throw new global::System.NotImplementedException("RVA 0x5c1dd84");
-        private void OnEnable() => throw new global::System.NotImplementedException("RVA 0x5c1df60");
+        private void OnEnable() { }
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5c1df8c");
-        public ShopAnimatedObjectController() { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.AnimatedObjects.ShopAnimatedObjectController..ctor"); }
+        public ShopAnimatedObjectController() { }
     }
 }

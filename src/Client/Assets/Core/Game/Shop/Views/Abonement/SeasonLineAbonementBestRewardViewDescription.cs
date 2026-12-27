@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Views.Abonement
         public int Level { get; }
         public int Position { get; }
         public string Sprite { get; }
-        public SeasonLineAbonementBestRewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Abonement.SeasonLineAbonementBestRewardViewDescription..ctor"); }
+        public SeasonLineAbonementBestRewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

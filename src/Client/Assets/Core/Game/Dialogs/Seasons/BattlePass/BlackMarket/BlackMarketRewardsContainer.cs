@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketMysteryBoxRewardController MysteryBoxReward;
         public global::Assets.Core.Game.UI.State.StateGameObject InfoPanelLocker;
         public global::TMPro.CustomText LockDescription;
-        public BlackMarketRewardsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketRewardsContainer..ctor"); }
+        public BlackMarketRewardsContainer() { }
     }
 }

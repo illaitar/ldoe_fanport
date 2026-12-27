@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Spells.SpellPlayer
         protected readonly global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext _spellContext;
         private readonly global::Assets.Core.Manager.Audio.SoundPriority _soundPriority;
         public event global::System.Action Completed;
-        protected BaseSpellStage(long startTs, long endTs, bool fromPlayer, global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext spellContext) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Spells.SpellPlayer.BaseSpellStage..ctor"); }
+        protected BaseSpellStage(long startTs, long endTs, bool fromPlayer, global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext spellContext) { }
         public void Update(long newTs) => throw new global::System.NotImplementedException("RVA 0x56c1280");
         public void FastStart(long startTs) => throw new global::System.NotImplementedException("RVA 0x56c0fac");
         public void SimpleStart() => throw new global::System.NotImplementedException("RVA 0x56c0fec");

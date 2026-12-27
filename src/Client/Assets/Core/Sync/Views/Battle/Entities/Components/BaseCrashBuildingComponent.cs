@@ -19,10 +19,10 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         protected abstract global::System.Collections.Generic.List<global::CombinedMeshRenderer> UnbrokenRenderers { get; }
         public void UpdateState(bool isBroken, bool isImmediate) => throw new global::System.NotImplementedException("RVA 0x54ba0d4");
         private void UpdateStates(bool value) => throw new global::System.NotImplementedException("RVA 0x54ba10c");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x54ba27c");
+        private void Update() { }
         private void SetDissolve(float dissolve) => throw new global::System.NotImplementedException("RVA 0x54ba334");
         public override void Detach() => throw new global::System.NotImplementedException("RVA 0x54ba43c");
         protected virtual void Dispose() => throw new global::System.NotImplementedException("RVA 0x54ba45c");
-        protected BaseCrashBuildingComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.BaseCrashBuildingComponent..ctor"); }
+        protected BaseCrashBuildingComponent() { }
     }
 }

@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Battle.Location.Triggers
         // PORTED_RVA: 0x4ac1b38
         public override void PlaySoundOpen()
         {
-            Manager.SoundManager.PlaySound("sounds/other/metall_door_break");
+            Manager.SoundManager.PlaySound("sounds_other_metall_door_break");
         }
 
         // PORTED_RVA: 0x4ac1b94

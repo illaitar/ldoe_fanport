@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Views
         public string MenuIcon { get; }
         public bool ShowTimer { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount EndTs { get; }
-        public ShopCategoryDiscountCouponDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.ShopCategoryDiscountCouponDescription..ctor"); }
+        public ShopCategoryDiscountCouponDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

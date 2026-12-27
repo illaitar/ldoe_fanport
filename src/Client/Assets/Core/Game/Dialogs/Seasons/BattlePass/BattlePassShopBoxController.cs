@@ -33,6 +33,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         private global::System.Collections.Generic.HashSet<string> GetBlackList() => throw new global::System.NotImplementedException("RVA 0x4e38dc8");
         private void OnItemSelected(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopBoxOpenedCellController> self, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopBoxOpenedCellController olditem, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopBoxOpenedCellController newitem) => throw new global::System.NotImplementedException("RVA 0x4e39410");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e39654");
-        public BattlePassShopBoxController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopBoxController..ctor"); }
+        public BattlePassShopBoxController() { }
     }
 }

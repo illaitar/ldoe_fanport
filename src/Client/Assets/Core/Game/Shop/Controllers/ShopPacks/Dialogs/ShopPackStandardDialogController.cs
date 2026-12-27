@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         protected override void InitContent() => throw new global::System.NotImplementedException("RVA 0x49cb99c");
         protected virtual void DrawImage() => throw new global::System.NotImplementedException("RVA 0x49d61fc");
         protected virtual bool IsNeedDrawBigItem() => throw new global::System.NotImplementedException("RVA 0x49d63e8");
-        public ShopPackStandardDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackStandardDialogController..ctor"); }
+        public ShopPackStandardDialogController() { }
     }
 }

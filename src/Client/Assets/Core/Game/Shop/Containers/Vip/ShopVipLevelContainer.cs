@@ -23,6 +23,6 @@ namespace Assets.Core.Game.Shop.Containers.Vip
         public global::Assets.Core.Game.UI.State.StateGroup PreviewState;
         [global::UnityEngine.SpaceAttribute]
         public global::UnityEngine.UI.VerticalLayoutGroup VerticalLayoutGroup;
-        public ShopVipLevelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Vip.ShopVipLevelContainer..ctor"); }
+        public ShopVipLevelContainer() { }
     }
 }

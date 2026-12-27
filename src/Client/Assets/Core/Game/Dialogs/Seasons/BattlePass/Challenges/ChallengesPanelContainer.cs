@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Challenges
         public global::Assets.Core.Game.UI.State.StateGameObject DailyTimerState;
         public global::I2.Loc.Localize DailyTimerDescription;
         public global::TMPro.CustomText DailyTimer;
-        public ChallengesPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Challenges.ChallengesPanelContainer..ctor"); }
+        public ChallengesPanelContainer() { }
     }
 }

@@ -11,12 +11,12 @@ namespace Assets.Core.Sync.Controllers.Battle.Spells.CastHelper
         private readonly global::System.Collections.Generic.Queue<global::Assets.Core.Sync.Controllers.Battle.Spells.CastHelper.ICastHelperStage> _components;
         private global::Assets.Core.Sync.Controllers.Battle.Spells.CastHelper.ICastHelperStage _current;
         private bool _isStarted;
-        protected BaseCastHelper(global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext spellContext, global::Models.Model.Spell.ISpellDescription spellDescription, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Spells.CastHelper.BaseCastHelper..ctor"); }
+        protected BaseCastHelper(global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext spellContext, global::Models.Model.Spell.ISpellDescription spellDescription, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter) { }
         protected abstract void FillComponents(long ts);
         protected void AddComponent(global::Assets.Core.Sync.Controllers.Battle.Spells.CastHelper.ICastHelperStage stage) => throw new global::System.NotImplementedException("RVA 0x56e8290");
         private void PlayNext(long currentTs, bool isWhole = false) => throw new global::System.NotImplementedException("RVA 0x56e83b8");
         private void OnComponentCompleted() => throw new global::System.NotImplementedException("RVA 0x56e8534");
-        public virtual void Update() => throw new global::System.NotImplementedException("RVA 0x56e86c0");
+        public virtual void Update() { }
         public virtual void Start(long ts) => throw new global::System.NotImplementedException("RVA 0x56e87ec");
         public virtual void AckByServer(long ts) => throw new global::System.NotImplementedException("RVA 0x56e8820");
         public void Complete() => throw new global::System.NotImplementedException("RVA 0x56e8824");

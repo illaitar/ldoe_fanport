@@ -9,6 +9,6 @@ namespace Assets.Core.Models.Sync.Skins
         public int SkinPart { get; }
         public global::UnityEngine.Vector3 Pivot { get; }
         public float Scale { get; }
-        public SyncCharacterSkinBodyPartViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Skins.SyncCharacterSkinBodyPartViewDescription..ctor"); }
+        public SyncCharacterSkinBodyPartViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

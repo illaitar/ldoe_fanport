@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::Assets.Core.Models.Sync.SyncCharacterViewDescription _viewDescription;
         private global::UnityEngine.Coroutine _soundCoroutine;
         private bool _isEnable;
-        public IdleCharacterSoundController(global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView view, global::Assets.Core.Models.Sync.SyncCharacterViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.IdleCharacterSoundController..ctor"); }
+        public IdleCharacterSoundController(global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView view, global::Assets.Core.Models.Sync.SyncCharacterViewDescription viewDescription) { }
         public void SetEnable(bool value) => throw new global::System.NotImplementedException("RVA 0x5746f44");
         private global::System.Collections.IEnumerator IdleSound() => throw new global::System.NotImplementedException("RVA 0x5746f4c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5746fe0");

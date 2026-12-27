@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.ZombieHunting
         public global::Assets.Core.Game.UI.State.StateElementBase TypeState { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Game.UI.State.StateElementBase AnimationState { get; private set; }
-        public ZombieHuntingRewardCellContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.ZombieHunting.ZombieHuntingRewardCellContainer..ctor"); }
+        public ZombieHuntingRewardCellContainer() { }
     }
 }

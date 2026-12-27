@@ -28,6 +28,6 @@ namespace Core.Sync.Views.Ui
         public abstract void Enable(bool isEnabled);
         public virtual void SetNotification(bool isEnabled, int state, string count) => throw new global::System.NotImplementedException("RVA 0x5702e54");
         public virtual void SetAnimation(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x5702e58");
-        protected UiSelectView() { throw new global::System.NotImplementedException("RVA Core.Sync.Views.Ui.UiSelectView..ctor"); }
+        protected UiSelectView() { }
     }
 }

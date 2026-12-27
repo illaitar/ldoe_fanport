@@ -48,6 +48,6 @@ namespace Assets.Core.Sync.Views.Party
         public void SetKnockoutBarVisible(bool visible) => throw new global::System.NotImplementedException("RVA 0x542d0b0");
         public void SetKnockColor() => throw new global::System.NotImplementedException("RVA 0x542d0bc");
         public void SetDefaultColor() => throw new global::System.NotImplementedException("RVA 0x542d0d0");
-        public MainScreenPartyMemberView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Party.MainScreenPartyMemberView..ctor"); }
+        public MainScreenPartyMemberView() { }
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         private global::Assets.Core.Models.Shop.ShopCumulativeBox.ShopCumulativeBox _box;
         public ShopPackCumulativeLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackCumulativeLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackCumulativeContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackCumulativeLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackCumulativeContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackCumulativeLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4911564");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x4911674");
+        public override void Update() { }
         private void OnBoxChanged(global::Assets.Core.Models.Shop.ShopCumulativeBox.ShopCumulativeBox shopCumulativeBox) => throw new global::System.NotImplementedException("RVA 0x4911678");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4911718");
     }

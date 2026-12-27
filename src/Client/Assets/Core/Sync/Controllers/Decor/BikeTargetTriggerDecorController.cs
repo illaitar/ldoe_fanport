@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Decor
     {
         private readonly global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView _view;
         private readonly global::LdoeClient.Models.Battle.Bikes.IBikeModel _bikeModel;
-        public BikeTargetTriggerDecorController(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::LdoeClient.Models.Battle.Bikes.IBikeModel bikeModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.BikeTargetTriggerDecorController..ctor"); }
+        public BikeTargetTriggerDecorController(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::LdoeClient.Models.Battle.Bikes.IBikeModel bikeModel) { }
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x565e568");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x565e628");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x565e720");

@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
         public global::System.ValueTuple<int, int> FirstPaymentValues { get; private set; }
         public global::System.ValueTuple<int, int> SecondPaymentValues { get; private set; }
         public global::System.ValueTuple<int, int> ThirdPaymentValues { get; private set; }
-        public ShopPackAmountsReplacementLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackAmountsReplacementLogicViewDescription..ctor"); }
-        public ShopPackAmountsReplacementLogicViewDescription(string id, global::System.ValueTuple<int, int> first, global::System.ValueTuple<int, int> second, global::System.ValueTuple<int, int> third) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackAmountsReplacementLogicViewDescription..ctor"); }
+        public ShopPackAmountsReplacementLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
+        public ShopPackAmountsReplacementLogicViewDescription(string id, global::System.ValueTuple<int, int> first, global::System.ValueTuple<int, int> second, global::System.ValueTuple<int, int> third) : base(id, (global::System.Collections.Generic.IDictionary<string, object>)default) { }
     }
 }

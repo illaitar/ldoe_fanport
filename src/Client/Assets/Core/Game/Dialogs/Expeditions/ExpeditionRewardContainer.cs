@@ -26,6 +26,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void SetElementalModifierActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x51887e0");
         public void SetElementalModifierSpriteItem(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x518887c");
         public void SetElementalModifierDescription(string description) => throw new global::System.NotImplementedException("RVA 0x5188914");
-        public ExpeditionRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ExpeditionRewardContainer..ctor"); }
+        public ExpeditionRewardContainer() { }
     }
 }

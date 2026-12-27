@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x54890dc");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x54891fc");
         private global::Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.BattlePassAllBestRewardsItemController BuildController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.BattlePassAllBestRewardsItemView view, global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassBestRewardViewDescription rewardViewDescription) => throw new global::System.NotImplementedException("RVA 0x5489398");
-        public SyncBattlePassAllBestRewardsDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.SyncBattlePassAllBestRewardsDialog..ctor"); }
+        public SyncBattlePassAllBestRewardsDialog() { }
     }
 }

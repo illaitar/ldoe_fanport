@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
         }
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x54b83c4");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x54b8404");
-        public StoneNodeEntityView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.StoneNodeEntityView..ctor"); }
+        public StoneNodeEntityView() { }
     }
 }

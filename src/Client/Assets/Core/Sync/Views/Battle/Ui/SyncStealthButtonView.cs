@@ -23,6 +23,6 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         public void SetSneakOn() => throw new global::System.NotImplementedException("RVA 0x54b5738");
         public void SetSneakOff() => throw new global::System.NotImplementedException("RVA 0x54b5758");
         public void SetScale(global::UnityEngine.Vector3 vector3) => throw new global::System.NotImplementedException("RVA 0x54b5778");
-        public SyncStealthButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.SyncStealthButtonView..ctor"); }
+        public SyncStealthButtonView() { }
     }
 }

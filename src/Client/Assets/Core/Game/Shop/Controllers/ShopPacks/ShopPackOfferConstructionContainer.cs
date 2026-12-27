@@ -33,6 +33,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         public void SetPrice(string price, string oldPrice = default, string icon = default) => throw new global::System.NotImplementedException("RVA 0x49c1a9c");
         public void SetProfit(string profit) => throw new global::System.NotImplementedException("RVA 0x49c1b80");
         public void HideProfit() => throw new global::System.NotImplementedException("RVA 0x49c1c0c");
-        public ShopPackOfferConstructionContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferConstructionContainer..ctor"); }
+        public ShopPackOfferConstructionContainer() { }
     }
 }

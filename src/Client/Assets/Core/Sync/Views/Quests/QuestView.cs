@@ -26,6 +26,6 @@ namespace Assets.Core.Sync.Views.Quests
         public void SetTimerVisible(bool isVisible) => throw new global::System.NotImplementedException("RVA 0x542adcc");
         public void SetTime(long ts) => throw new global::System.NotImplementedException("RVA 0x542add8");
         public void SetActive(bool value) => throw new global::System.NotImplementedException("RVA 0x542aebc");
-        public QuestView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Quests.QuestView..ctor"); }
+        public QuestView() { }
     }
 }

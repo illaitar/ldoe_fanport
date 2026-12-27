@@ -28,6 +28,6 @@ namespace Assets.Core.Game.Shop.Views
         public string CurrentLevelTerm { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Views.ShopVipLevelViewDescription> Levels { get; }
         public int ShowNotifyMaxLevel { get; }
-        public ShopVipViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.ShopVipViewDescription..ctor"); }
+        public ShopVipViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

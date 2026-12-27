@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.UI.State.StateGameObject RollIconState;
         public global::TMPro.CustomText RollLabel;
-        public InfinityShopPackMysteryBoxDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.InfinityShopPackMysteryBoxDialogContainer..ctor"); }
+        public InfinityShopPackMysteryBoxDialogContainer() { }
     }
 }

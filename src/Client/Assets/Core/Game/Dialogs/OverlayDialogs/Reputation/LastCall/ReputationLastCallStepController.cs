@@ -125,7 +125,7 @@ namespace Assets.Core.Game.Dialogs.OverlayDialogs.Reputation.LastCall
                 _manager,
                 _rewardInfos,
                 _container.RewardsRoot,
-                new Left<string, GameObject>("prefab/LastCallItemCell"));
+                new Left<string, GameObject>("prefab_LastCallItemCell"));
             _container.SetRewardsCount(_description.RewardsCountTerm, _rewardCells.Count);
         }
 

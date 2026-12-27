@@ -7,7 +7,7 @@ namespace Client.Game.Shop.Controllers.Sections
     {
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::Client.Game.Shop.Containers.Packs.ShopPackConstructorContainer _container;
-        public ShopConstructorController(global::Assets.Core.Manager.GameManager manager, global::Client.Game.Shop.Containers.Packs.ShopPackConstructorContainer container) { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.Sections.ShopConstructorController..ctor"); }
+        public ShopConstructorController(global::Assets.Core.Manager.GameManager manager, global::Client.Game.Shop.Containers.Packs.ShopPackConstructorContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4fe7b34");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x4fe7b38");
     }

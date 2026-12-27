@@ -194,7 +194,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             {
                 return;
             }
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             _manager.Player.AddStateTrigger("put_all_button_clicked");
             bool moved = Move(_character.Inventories, _lootInventories, "put_all");
             if (_lootInventoriesParams.DefaultNotifications && !moved)
@@ -243,7 +243,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
                 _deleteDialog = null;
                 return;
             }
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             _deleteDialog.AddOnClose(OnDeleteDialogClose);
             _deleteDialog.Show();
         }
@@ -255,7 +255,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             {
                 return;
             }
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             global::Assets.Core.Models.InventoryModels.InventoryCell.IInventoryCell selectedCell = _currentSelectedCell;
             if (selectedCell == null)
             {
@@ -375,7 +375,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
             {
                 return;
             }
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             global::Assets.Core.Game.Dialogs.Inventory.InventoryCellController slot = _inventoryViewModel.Slots[targetCell];
             global::Assets.Core.Models.InventoryModels.InventoryStack.IInventoryStack stack = targetCell.Stack;
             global::Assets.Core.Manager.CrashlyticsManager.InventoryUseButtonLog(slot);
@@ -750,7 +750,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
                 slot.Inventories.DragItemTo(slot.InventoryIndex, slot.InventoryCell, slotTo.Inventories, slotTo.InventoryIndex, slotTo.InventoryCell);
                 _analyticsSender.SendMove(slot.Inventories, movedStack, "use");
             }
-            _manager.SoundManager.PlaySound("sounds/other/take_loot");
+            _manager.SoundManager.PlaySound("sounds_other_take_loot");
         }
 
         // PORTED_RVA: 0x504dce4
@@ -833,7 +833,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         // PORTED_RVA: 0x50509f8
         protected virtual void CallTakeAll()
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (_character.Inventories == null)
             {
                 return;
@@ -850,7 +850,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         // PORTED_RVA: 0x5050b94
         protected virtual void CallTakeFromTo(int startIndex, int endIndex)
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (_character.Inventories == null)
             {
                 return;
@@ -896,7 +896,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         // PORTED_RVA: 0x5050f20
         private void CallMerge(global::Assets.Core.Models.InventoryModels.IInventories targetInventories, global::Assets.Core.Game.Dialogs.Craft.Controllers.LabelNotifyController sortFailedNotifyController)
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (targetInventories == null)
             {
                 return;
@@ -913,7 +913,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         // PORTED_RVA: 0x5051178
         private void CallMerge(global::Assets.Core.Models.InventoryModels.IInventories targetInventories, global::Assets.Core.Game.Dialogs.Craft.Controllers.LabelNotifyController sortFailedNotifyController, int startIndex, int endIndex, global::System.Func<global::Assets.Core.Models.InventoryModels.InventoryStack.IInventoryStack, global::System.ValueTuple<float, float>> valueProvider = default)
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (targetInventories == null)
             {
                 return;

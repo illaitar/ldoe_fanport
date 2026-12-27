@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inbox
         private readonly global::LdoeClient.Models.Mailbox.IMailboxModel _mailbox;
         private readonly global::Assets.Core.Sync.Controllers.Inbox.LetterWrapperFactory _factory;
         private global::LdoeClient.Controllers.Controller _currentController;
-        public InboxMessageDetailedController(global::LdoeClient.Models.Mailbox.IMailboxModel mailbox, global::Assets.Core.Sync.Controllers.Inbox.LetterWrapperFactory factory) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inbox.InboxMessageDetailedController..ctor"); }
+        public InboxMessageDetailedController(global::LdoeClient.Models.Mailbox.IMailboxModel mailbox, global::Assets.Core.Sync.Controllers.Inbox.LetterWrapperFactory factory) { }
         private void OnMessageSelected(global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel letter) => throw new global::System.NotImplementedException("RVA 0x5645ef0");
         private void OnMessageRemoved(global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel letter) => throw new global::System.NotImplementedException("RVA 0x5646188");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5646268");

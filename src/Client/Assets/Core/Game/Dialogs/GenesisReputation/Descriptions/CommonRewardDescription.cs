@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Descriptions
         public string RewardSpritePath { get; }
         public string RewardToolTipCaption { get; }
         public string RewardToolTipDescription { get; }
-        public CommonRewardDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Descriptions.CommonRewardDescription..ctor"); }
+        public CommonRewardDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

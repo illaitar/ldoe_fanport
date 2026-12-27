@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Challenges
         public void Show() => throw new global::System.NotImplementedException("RVA 0x4e8d8b0");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x4e8d934");
         public void ShowPremium(bool locked) => throw new global::System.NotImplementedException("RVA 0x4e8d95c");
-        public ChallengesItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Challenges.ChallengesItemController..ctor"); }
+        public ChallengesItemController() { }
     }
 }

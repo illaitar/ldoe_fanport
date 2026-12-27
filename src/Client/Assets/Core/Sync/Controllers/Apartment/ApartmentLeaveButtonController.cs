@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Apartment
         private readonly global::LdoeClient.Models.Battle.IBattleModel _battle;
         private readonly global::LdoeClient.Models.Battle.IFindBattleModel _findBattleModel;
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
-        public ApartmentLeaveButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView view, global::LdoeClient.Models.Battle.IBattleModel battle, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.ApartmentLeaveButtonController..ctor"); }
+        public ApartmentLeaveButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView view, global::LdoeClient.Models.Battle.IBattleModel battle, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::Assets.Core.Manager.ISoundManager soundManager) { }
         private void UpdateVisible() => throw new global::System.NotImplementedException("RVA 0x575dbc0");
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x575dcf8");
         private void OnFindFailed(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x575de48");

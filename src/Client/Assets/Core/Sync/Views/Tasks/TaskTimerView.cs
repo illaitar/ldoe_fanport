@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Tasks
         private readonly global::Utils.ParseTimeSettings _settingsLessThanHour;
         private const long _hour = 3600000L;
         public void SetTimeLeft(long timeLeft) => throw new global::System.NotImplementedException("RVA 0x5417d08");
-        public TaskTimerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Tasks.TaskTimerView..ctor"); }
+        public TaskTimerView() { }
     }
 }

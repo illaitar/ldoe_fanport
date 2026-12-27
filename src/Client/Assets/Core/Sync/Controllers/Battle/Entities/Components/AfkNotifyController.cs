@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter _nowGetter;
         private readonly global::Assets.Core.Game.Dialogs.SystemNotificationDialog _notificationDialog;
         private int _index;
-        public AfkNotifyController(global::LdoeClient.Models.Battle.Entities.Components.AfkModel afkModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.AfkNotifyController..ctor"); }
+        public AfkNotifyController(global::LdoeClient.Models.Battle.Entities.Components.AfkModel afkModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog) { }
         private void OnTsChanged() => throw new global::System.NotImplementedException("RVA 0x5741a7c");
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x5741b90");
         private void CalculateIndex() => throw new global::System.NotImplementedException("RVA 0x5741a80");

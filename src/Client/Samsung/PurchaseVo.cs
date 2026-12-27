@@ -25,6 +25,6 @@ namespace Samsung
         public string mReserved1;
         public string mReserved2;
         public string mOrderId;
-        public PurchaseVo() { throw new global::System.NotImplementedException("RVA Samsung.PurchaseVo..ctor"); }
+        public PurchaseVo() { }
     }
 }

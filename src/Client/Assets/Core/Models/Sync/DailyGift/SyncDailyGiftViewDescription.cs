@@ -10,7 +10,7 @@ namespace Assets.Core.Models.Sync.DailyGift
         public int DefaultAnimation { get; }
         public float AnimationDelay { get; }
         public float AnimationTime { get; }
-        public SyncDailyGiftViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.DailyGift.SyncDailyGiftViewDescription..ctor"); }
+        public SyncDailyGiftViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
         public global::Assets.Core.Models.Sync.DailyGift.SyncDailyGiftItemRarityViewDescription GetItemRarity(string id) => throw new global::System.NotImplementedException("RVA 0x5bb4568");
     }
 }

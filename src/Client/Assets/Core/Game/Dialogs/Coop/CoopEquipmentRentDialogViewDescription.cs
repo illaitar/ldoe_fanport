@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public float CategoryPadding { get; }
         public string CoopKeysPackId { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Coop.CoopEquipmentCategoryDescription> CategoryList { get; }
-        public CoopEquipmentRentDialogViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopEquipmentRentDialogViewDescription..ctor"); }
+        public CoopEquipmentRentDialogViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

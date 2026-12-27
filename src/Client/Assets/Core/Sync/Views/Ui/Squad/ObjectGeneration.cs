@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
     {
         public int Generation;
         public global::UnityEngine.UI.Image Image;
-        public ObjectGeneration() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.ObjectGeneration..ctor"); }
+        public ObjectGeneration() { }
     }
 }

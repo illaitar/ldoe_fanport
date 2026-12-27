@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::Assets.Core.Sync.Views.ItemCountView _countView;
         private readonly global::Assets.Core.Models.Sync.SyncQuickTournamentTierView _viewDescription;
         private readonly global::Assets.Core.Manager.ModelViews.TooltipModelView _tooltip;
-        public NextTournamentTierRewardController(global::Assets.Core.Sync.Views.ItemCountView countView, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.Sync.SyncQuickTournamentTierView viewDescription, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.NextTournamentTierRewardController..ctor"); }
+        public NextTournamentTierRewardController(global::Assets.Core.Sync.Views.ItemCountView countView, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.Sync.SyncQuickTournamentTierView viewDescription, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip) { }
         private void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5606070");
         private void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5606088");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5606154");

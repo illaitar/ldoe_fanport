@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Chat
         public void SetPlayer(global::LdoeClient.Models.Chat.MessageValue.TagValues.TagValue data) => throw new global::System.NotImplementedException("RVA 0x54ae734");
         public void ReleaseTexts() => throw new global::System.NotImplementedException("RVA 0x54ae7ec");
         public void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54ae81c");
-        public MutedPlayerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Chat.MutedPlayerView..ctor"); }
+        public MutedPlayerView() { }
     }
 }

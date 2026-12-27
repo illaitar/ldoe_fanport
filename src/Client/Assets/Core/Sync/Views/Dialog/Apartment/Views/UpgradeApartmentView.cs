@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Views
             get => throw new global::System.NotImplementedException("RVA 0x54a27b0");
         }
         public void UpdateState(bool hasGrades) => throw new global::System.NotImplementedException("RVA 0x54a278c");
-        public UpgradeApartmentView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Views.UpgradeApartmentView..ctor"); }
+        public UpgradeApartmentView() { }
     }
 }

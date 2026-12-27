@@ -8,6 +8,6 @@ namespace Core.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleBuyDialogBehavior
         private global::Assets.Core.Game.Shop.Views.Gacha.ShopPoolGachaViewDescription _gachaViewDescription;
         public override void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription packViewDescription, global::Assets.Core.Game.Shop.Containers.Gacha.ShopMultipleBuyDialogContainer container, global::Assets.Core.Game.Shop.Payment.IPayment firstPayment, global::Assets.Core.Game.Shop.Payment.IPayment secondPayment, global::Assets.Core.Game.Shop.Payment.IPayment thirdPayment) => throw new global::System.NotImplementedException("RVA 0x5c17350");
         public override void OnShow() => throw new global::System.NotImplementedException("RVA 0x5c1746c");
-        public ShopMultipleBuyPoolGachaDialogBehavior() { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleBuyDialogBehaviors.ShopMultipleBuyPoolGachaDialogBehavior..ctor"); }
+        public ShopMultipleBuyPoolGachaDialogBehavior() { }
     }
 }

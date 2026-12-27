@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description
     {
         public string AvatarImage { get; }
         public string NpcName { get; }
-        public InvestigationNoteNpcViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationNoteNpcViewDescription..ctor"); }
+        public InvestigationNoteNpcViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) : base(node) { }
     }
 }

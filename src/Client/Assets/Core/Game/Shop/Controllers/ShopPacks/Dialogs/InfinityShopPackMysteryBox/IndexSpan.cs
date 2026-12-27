@@ -11,7 +11,7 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.InfinityShopPackMy
         private readonly int _unwrapStart;
         private readonly int _unwrapEnd;
         private readonly int _size;
-        public IndexSpan(int unwrapStart, int unwrapEnd, int size) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.InfinityShopPackMysteryBox.IndexSpan..ctor"); }
+        public IndexSpan(int unwrapStart, int unwrapEnd, int size) { this = default; }
         public bool ContainsUnwrapIndex(int unwrapIndex) => throw new global::System.NotImplementedException("RVA 0x49db24c");
         public bool ContainsWrapIndex(int wrapIndex) => throw new global::System.NotImplementedException("RVA 0x49db270");
         public static global::Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.InfinityShopPackMysteryBox.IndexSpan GetShortestSpan(int unwrapStart, int wrapEnd, int size) => throw new global::System.NotImplementedException("RVA 0x49db2a8");

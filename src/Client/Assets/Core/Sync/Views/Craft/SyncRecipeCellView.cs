@@ -31,6 +31,6 @@ namespace Assets.Core.Sync.Views.Craft
         public void SetLabelNewRecipe(bool active) => throw new global::System.NotImplementedException("RVA 0x54acc00");
         public void ShowDefaultBackground() => throw new global::System.NotImplementedException("RVA 0x54acc74");
         public void ShowSelectedBackground() => throw new global::System.NotImplementedException("RVA 0x54acc94");
-        public SyncRecipeCellView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Craft.SyncRecipeCellView..ctor"); }
+        public SyncRecipeCellView() { }
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Wardrobe
         private readonly global::System.Collections.Generic.Dictionary<global::Models.Model.SkinGroup.ISkinGroupDescription, global::Assets.Core.Sync.Views.Wardrobe.SyncSkinsGroupButtonView> _groupButtons;
         private readonly global::System.Collections.Generic.Dictionary<global::Assets.Core.Sync.Views.Wardrobe.SyncSkinsGroupButtonView, global::Models.Model.SkinGroup.ISkinGroupDescription> _buttonsGroups;
         public event global::System.Action<global::Models.Model.SkinGroup.ISkinGroupDescription> GroupSelected;
-        public SyncSkinsGroupSelectionController(global::Assets.Core.Sync.Views.Wardrobe.SyncWardrobeContainer container, global::LdoeClient.Models.Skins.ISelectedSkinsModel selectedSkinsModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Wardrobe.SyncSkinsGroupSelectionController..ctor"); }
+        public SyncSkinsGroupSelectionController(global::Assets.Core.Sync.Views.Wardrobe.SyncWardrobeContainer container, global::LdoeClient.Models.Skins.ISelectedSkinsModel selectedSkinsModel) { }
         public void SetGroup(global::Models.Model.SkinGroup.ISkinGroupDescription groupDescription) => throw new global::System.NotImplementedException("RVA 0x5536ca4");
         private void OnGroupButtonClicked(global::Assets.Core.Sync.Views.Wardrobe.SyncSkinsGroupButtonView button) => throw new global::System.NotImplementedException("RVA 0x5536e08");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5536e90");

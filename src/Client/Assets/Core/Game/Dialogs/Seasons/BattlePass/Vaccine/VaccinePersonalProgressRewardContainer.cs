@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine
         public global::UnityEngine.UI.Image StateImage;
         public global::TMPro.CustomText Amount;
         public global::Assets.Core.Game.UI.State.StateImage RewardState;
-        public VaccinePersonalProgressRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccinePersonalProgressRewardContainer..ctor"); }
+        public VaccinePersonalProgressRewardContainer() { }
     }
 }

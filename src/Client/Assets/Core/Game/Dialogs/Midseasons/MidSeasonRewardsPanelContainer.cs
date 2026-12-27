@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         [global::UnityEngine.SpaceAttribute]
         public global::UnityEngine.GameObject VipNotification;
         public global::TMPro.CustomText VipNotificationText;
-        public MidSeasonRewardsPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonRewardsPanelContainer..ctor"); }
+        public MidSeasonRewardsPanelContainer() { }
     }
 }

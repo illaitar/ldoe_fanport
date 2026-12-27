@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Constructor
         public void SetActiveState(bool isActive) => throw new global::System.NotImplementedException("RVA 0x49ef9b8");
         public void SetLimitType(int limitState) => throw new global::System.NotImplementedException("RVA 0x49ef9dc");
         public void SetLimitTerm(string text) => throw new global::System.NotImplementedException("RVA 0x49ef9f8");
-        public UIShopLimitView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopLimitView..ctor"); }
+        public UIShopLimitView() { }
     }
 }

@@ -60,6 +60,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Members
         private void OnSended() => throw new global::System.NotImplementedException("RVA 0x5426e24");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5426e28");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x5426e50");
-        public EditClanRankDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Members.EditClanRankDialog..ctor"); }
+        public EditClanRankDialog() { }
     }
 }

@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::UnityEngine.Color32 _commonLabelColor;
         private readonly global::UnityEngine.Color32 _clanLabelColor;
         private readonly global::UnityEngine.Color32 _ownerLabelColor;
-        public UserLabelController(global::Assets.Core.Sync.Views.Battle.Entities.Components.LabelViewComponent view, global::LdoeClient.Models.IUserModel userModel, global::LdoeClient.Models.Battle.IWorldBattleCharacterModel battleCharacter, global::LdoeClient.Models.Dormitory.IDormitoryMembersModel dormitoryMembers, bool isOwner) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.UserLabelController..ctor"); }
+        public UserLabelController(global::Assets.Core.Sync.Views.Battle.Entities.Components.LabelViewComponent view, global::LdoeClient.Models.IUserModel userModel, global::LdoeClient.Models.Battle.IWorldBattleCharacterModel battleCharacter, global::LdoeClient.Models.Dormitory.IDormitoryMembersModel dormitoryMembers, bool isOwner) { }
         private void UpdateName() => throw new global::System.NotImplementedException("RVA 0x574aca8");
         private void OnBattleCharacterChanged(global::LdoeClient.Models.Battle.IWorldBattleCharacterModel model, string oldname, string newname) => throw new global::System.NotImplementedException("RVA 0x574b1b0");
         private void OnBattleTagChanged(string oldBattleTag, string newBattleTag) => throw new global::System.NotImplementedException("RVA 0x574b1b4");

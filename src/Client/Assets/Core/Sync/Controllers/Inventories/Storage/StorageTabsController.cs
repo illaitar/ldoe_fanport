@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Storage
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
         private readonly global::Assets.Core.Manager.LoadManager _loadManager;
         private readonly global::System.Collections.Generic.List<global::LdoeClient.Controllers.IController> _tabsControllers;
-        public StorageTabsController(global::Assets.Core.Sync.Views.Inventories.Storage.StorageInventoryView view, global::LdoeClient.Models.Battle.Entities.Storage.IStorageModel storage, global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Manager.LoadManager loadManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Storage.StorageTabsController..ctor"); }
+        public StorageTabsController(global::Assets.Core.Sync.Views.Inventories.Storage.StorageInventoryView view, global::LdoeClient.Models.Battle.Entities.Storage.IStorageModel storage, global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Manager.LoadManager loadManager) { }
         private void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x5618ffc");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5619520");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56196bc");

@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Shop
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x487adfc");
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x487b030");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x487b190");
-        public ExtPaymentDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.ExtPaymentDialogController..ctor"); }
+        public ExtPaymentDialogController() { }
     }
 }

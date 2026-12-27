@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         {
             get => throw new global::System.NotImplementedException("RVA 0x54b4ebc");
         }
-        public SyncIdentifiedEmotionButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.SyncIdentifiedEmotionButtonView..ctor"); }
+        public SyncIdentifiedEmotionButtonView() { }
     }
 }

@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.States.Controllers
         protected readonly float _moveMagnitude;
         private global::Assets.Core.Sync.Controllers.Battle.Entities.States.States.IBodyState _current;
         protected global::Models.Maths.Vector2D _lastPosition;
-        protected BaseBodyStatesController(T model, global::Assets.Core.Sync.Utils.ICastProducer castProducer, global::Assets.Core.Sync.Controllers.Battle.Movement.ITickMoveController tickMoveController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.States.Controllers.BaseBodyStatesController`1..ctor"); }
+        protected BaseBodyStatesController(T model, global::Assets.Core.Sync.Utils.ICastProducer castProducer, global::Assets.Core.Sync.Controllers.Battle.Movement.ITickMoveController tickMoveController) { }
         public abstract void Init();
         private void OnStateChanged(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Sync.Controllers.Battle.Entities.States.Controllers.BodyState> self, global::Assets.Core.Sync.Controllers.Battle.Entities.States.Controllers.BodyState oldItem, global::Assets.Core.Sync.Controllers.Battle.Entities.States.Controllers.BodyState newItem) => throw new global::System.NotImplementedException("RVA 0x7bfcbc4");
         private void ClearState() => throw new global::System.NotImplementedException("RVA 0x7bfcdc0");

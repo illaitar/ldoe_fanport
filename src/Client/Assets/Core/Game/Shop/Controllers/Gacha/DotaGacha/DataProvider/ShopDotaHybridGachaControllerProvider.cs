@@ -26,7 +26,7 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha.DataProvider
         {
             get => throw new global::System.NotImplementedException("RVA 0x499b010");
         }
-        public ShopDotaHybridGachaControllerProvider(global::Assets.Core.Manager.GameManager gameManager, string gachaId) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha.DataProvider.ShopDotaHybridGachaControllerProvider..ctor"); }
+        public ShopDotaHybridGachaControllerProvider(global::Assets.Core.Manager.GameManager gameManager, string gachaId) { }
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x499b474");
         public void UpdateGachaRewardInfos() => throw new global::System.NotImplementedException("RVA 0x499b618");
         public bool Check() => throw new global::System.NotImplementedException("RVA 0x499b61c");

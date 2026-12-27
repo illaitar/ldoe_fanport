@@ -28,6 +28,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         protected abstract void OnDispose();
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x4e2dd68");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e35488");
-        protected BattlePassPanelControllerBase() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassPanelControllerBase..ctor"); }
+        protected BattlePassPanelControllerBase() { }
     }
 }

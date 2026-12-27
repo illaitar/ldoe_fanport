@@ -29,6 +29,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.ResourcesProcessing
         private global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> BuildRewardsInfo() => throw new global::System.NotImplementedException("RVA 0x51aac0c");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x51a98b0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51aadf8");
-        public ResourcesProcessingTaskController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.ResourcesProcessing.ResourcesProcessingTaskController..ctor"); }
+        public ResourcesProcessingTaskController() { }
     }
 }

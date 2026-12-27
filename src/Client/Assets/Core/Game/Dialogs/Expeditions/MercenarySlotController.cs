@@ -20,9 +20,9 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void UpdateMercenaryView() => throw new global::System.NotImplementedException("RVA 0x5197ba8");
         private void UpdateMercenaryView(global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryDescription currentMercenary) => throw new global::System.NotImplementedException("RVA 0x5197ba8");
         private void SetFractionsView(global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryDescription mercenaryDescription) => throw new global::System.NotImplementedException("RVA 0x5197d00");
-        private void OnEnable() => throw new global::System.NotImplementedException("RVA 0x5197e48");
-        private void OnDisable() => throw new global::System.NotImplementedException("RVA 0x5197e9c");
+        private void OnEnable() { }
+        private void OnDisable() { }
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5197ed0");
-        public MercenarySlotController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.MercenarySlotController..ctor"); }
+        public MercenarySlotController() { }
     }
 }

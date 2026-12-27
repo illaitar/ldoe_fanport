@@ -14,7 +14,7 @@ namespace Assets.Core.Game.Dialogs.Coop.Start
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Coop.Start.CoopPartyMemberController> _memberControllers;
         private readonly global::Assets.Core.Game.Dialogs.Coop.Start.CoopPlayerOptionsController _optionsController;
         private readonly global::Models.PartyRoom.PartyRoomInvites _invitesModel;
-        public CoopStartPlayersListController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartPlayersListContainer container, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogViewDescription dialogViewDescription, global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.Start.CoopStartPlayersListController..ctor"); }
+        public CoopStartPlayersListController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartPlayersListContainer container, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogViewDescription dialogViewDescription, global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x526cb68");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x526db80");
         private void OnInvitesStatusUpdated(int oldState, int newState, string name, long index) => throw new global::System.NotImplementedException("RVA 0x526e174");

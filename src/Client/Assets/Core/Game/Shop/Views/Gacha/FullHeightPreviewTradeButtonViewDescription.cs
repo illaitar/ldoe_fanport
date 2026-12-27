@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views.Gacha
     {
         public float TradeCurrencyCost { get; }
         public global::Assets.Core.Game.Dialogs.CurrencyView.CurrencyViewDescription TradeCurrency { get; }
-        public FullHeightPreviewTradeButtonViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Gacha.FullHeightPreviewTradeButtonViewDescription..ctor"); }
+        public FullHeightPreviewTradeButtonViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

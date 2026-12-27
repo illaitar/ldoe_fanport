@@ -17,7 +17,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54e6ff4");
         }
-        public OpenRentingOutStorageDialogCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::LdoeClient.Models.Battle.Business.IBusinessMinimapModel businessMinimapModel, global::LdoeClient.Models.Battle.RentingOut.IRentingOutStorageModel storage, global::LdoeClient.Models.Battle.Business.IBusinessModel business, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, global::Assets.Core.Any.SpeechHud.SpeechController speechController) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.OpenRentingOutStorageDialogCommand..ctor"); }
+        public OpenRentingOutStorageDialogCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::LdoeClient.Models.Battle.Business.IBusinessMinimapModel businessMinimapModel, global::LdoeClient.Models.Battle.RentingOut.IRentingOutStorageModel storage, global::LdoeClient.Models.Battle.Business.IBusinessModel business, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, global::Assets.Core.Any.SpeechHud.SpeechController speechController) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54e6c54");
     }
 }

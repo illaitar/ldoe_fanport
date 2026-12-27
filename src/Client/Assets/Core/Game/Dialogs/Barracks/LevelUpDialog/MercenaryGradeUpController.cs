@@ -23,6 +23,6 @@ namespace Assets.Core.Game.Dialogs.Barracks.LevelUpDialog
         private void UpdateContracts() => throw new global::System.NotImplementedException("RVA 0x52c451c");
         private void OnApplyContract() => throw new global::System.NotImplementedException("RVA 0x52c5244");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52c52ec");
-        public MercenaryGradeUpController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.MercenaryGradeUpController..ctor"); }
+        public MercenaryGradeUpController() { }
     }
 }

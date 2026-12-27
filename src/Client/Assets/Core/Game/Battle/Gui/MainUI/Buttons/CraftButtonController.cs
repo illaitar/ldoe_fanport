@@ -60,7 +60,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.Buttons
         // PORTED_RVA: 0x4d06338
         protected override void StateDeactivated()
         {
-            _manager.SoundManager.PlaySound("sounds/craft/window");
+            _manager.SoundManager.PlaySound("sounds_craft_window");
             _manager.ModelView.DialogsModel.ShowDialogAsync(new DialogParams("craft"));
         }
 

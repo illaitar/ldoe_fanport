@@ -23,6 +23,6 @@ namespace Assets.Core.Sync.Views.Dialog.Inventory
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x5479198");
         protected override void OnHideDispose() => throw new global::System.NotImplementedException("RVA 0x5479230");
         protected override void OnSceneDispose() => throw new global::System.NotImplementedException("RVA 0x5479504");
-        public SyncChestInventoryDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Inventory.SyncChestInventoryDialog..ctor"); }
+        public SyncChestInventoryDialog() { }
     }
 }

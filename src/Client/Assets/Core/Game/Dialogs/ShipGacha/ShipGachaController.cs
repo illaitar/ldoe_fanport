@@ -37,6 +37,6 @@ namespace Assets.Core.Game.Dialogs.ShipGacha
         private void DisposeControllers() => throw new global::System.NotImplementedException("RVA 0x4e2b57c");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4e2b5f0");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x4e2b61c");
-        public ShipGachaController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.ShipGacha.ShipGachaController..ctor"); }
+        public ShipGachaController() { }
     }
 }

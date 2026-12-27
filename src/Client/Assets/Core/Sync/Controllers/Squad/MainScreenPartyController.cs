@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Squad
         private readonly global::Models.Entities.PartyRoom.PartyMembersModel _syncPartyModel;
         private readonly global::Assets.Core.Sync.Controllers.Squad.MainScreenPartyContainer _container;
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Sync.Controllers.Squad.MainScreenPartyMemberController> _memberControllers;
-        public MainScreenPartyController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Sync.Controllers.Squad.MainScreenPartyContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Squad.MainScreenPartyController..ctor"); }
+        public MainScreenPartyController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Sync.Controllers.Squad.MainScreenPartyContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x5582260");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x5582e1c");
         private void OnPartyMembersAdded(global::Framework.Legacy.Core.Property.IProperty property) => throw new global::System.NotImplementedException("RVA 0x5583040");

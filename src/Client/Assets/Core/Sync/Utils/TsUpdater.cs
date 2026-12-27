@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Utils
         private readonly long _precision;
         private long _lastTs;
         public event global::System.Action<long> Changed;
-        public TsUpdater(long precision = 1000L) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.TsUpdater..ctor"); }
+        public TsUpdater(long precision = 1000L) { }
         public void SetTs(long ts) => throw new global::System.NotImplementedException("RVA 0x54d5df0");
     }
 }

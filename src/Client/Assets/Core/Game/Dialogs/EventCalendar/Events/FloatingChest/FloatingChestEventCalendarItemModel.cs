@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest
             get => throw new global::System.NotImplementedException("RVA 0x51b53fc");
         }
         public float CurrentTrackerPositionX { get; private set; }
-        public FloatingChestEventCalendarItemModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest.FloatingChestCalendarEventDescription description, global::System.Collections.Generic.IDictionary<string, object> initNode) : base((global::Assets.Core.Models.Entity.EntityContext)default, (global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest.FloatingChestEventCalendarItemModel..ctor"); }
+        public FloatingChestEventCalendarItemModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest.FloatingChestCalendarEventDescription description, global::System.Collections.Generic.IDictionary<string, object> initNode) : base((global::Assets.Core.Models.Entity.EntityContext)default, (global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription)default, initNode) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x51b54e0");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x51b55f8");
         public void UpdateNotification() => throw new global::System.NotImplementedException("RVA 0x51b46a8");

@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         public static readonly global::Assets.Core.Game.Shop.PackLogic.ShopSaleLimited Instance;
         public const string SentinelId = "__sale_limited_model";
         private static readonly global::System.Collections.Generic.HashSet<string> OwnedTypes;
-        private ShopSaleLimited() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopSaleLimited..ctor"); }
+        private ShopSaleLimited() { }
         public void Reconcile(global::Assets.Core.Game.Shop.PackLogic.ShopPacksLogicSupervisor supervisor, global::Assets.Core.Models.Shop.Model.IShopPackModel shopPack) => throw new global::System.NotImplementedException("RVA 0x490b470");
     }
 }

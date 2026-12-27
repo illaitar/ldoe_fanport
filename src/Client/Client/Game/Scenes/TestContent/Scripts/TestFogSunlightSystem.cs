@@ -11,7 +11,7 @@ namespace Client.Game.Scenes.TestContent.Scripts
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4fee15c");
         protected override void SetGameManagerUIMode(bool state) => throw new global::System.NotImplementedException("RVA 0x4fee1e0");
         protected override void UpdateLightColor(float currentTime) => throw new global::System.NotImplementedException("RVA 0x4fee1e4");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x4fee208");
-        public TestFogSunlightSystem() { throw new global::System.NotImplementedException("RVA Client.Game.Scenes.TestContent.Scripts.TestFogSunlightSystem..ctor"); }
+        private void Update() { }
+        public TestFogSunlightSystem() { }
     }
 }

@@ -34,6 +34,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         }
         public void SetDescription(string term) => throw new global::System.NotImplementedException("RVA 0x4e39e98");
         public void SetTime(string time) => throw new global::System.NotImplementedException("RVA 0x4e39eb0");
-        public BattlePassShopContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopContainer..ctor"); }
+        public BattlePassShopContainer() { }
     }
 }

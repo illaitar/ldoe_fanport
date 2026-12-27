@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation
         public global::Assets.Core.Game.UI.State.StateGroup RewardState;
         public global::UnityEngine.UI.Image Icon;
         public global::TMPro.CustomText Amount;
-        public InvestigationInfoRewardItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationInfoRewardItemContainer..ctor"); }
+        public InvestigationInfoRewardItemContainer() { }
     }
 }

@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Apartment
         public void SetItem(string id) => throw new global::System.NotImplementedException("RVA 0x54c616c");
         private static void RemoveChilds(global::UnityEngine.Transform rootTransform) => throw new global::System.NotImplementedException("RVA 0x54c6388");
         private static void CreateCombinedMeshRenderers(global::UnityEngine.Transform root) => throw new global::System.NotImplementedException("RVA 0x54c6448");
-        public ApartmentConstructionView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Apartment.ApartmentConstructionView..ctor"); }
+        public ApartmentConstructionView() { }
     }
 }

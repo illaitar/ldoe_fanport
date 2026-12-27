@@ -122,12 +122,12 @@ namespace Assets.Core.Game.Dialogs.OverlayDialogs.ZombieContracts.ZombieExplorat
         {
             if (_manager.Player.Character.Inventories.FreeCellsCount() == 0)
             {
-                _manager.SoundManager.PlaySound("sounds/interface/main_click");
+                _manager.SoundManager.PlaySound("sounds_interface_main_click");
                 InventoryNotification.Show(LocalizationManager.GetTermTranslation("ui_notify_inventory_is_full", true));
                 return;
             }
 
-            _manager.SoundManager.PlaySound("sounds/character/craft_success");
+            _manager.SoundManager.PlaySound("sounds_character_craft_success");
             _items.Clear();
             foreach (ZombieExplorationRecipeItem recipeItem in RecipeItems)
             {

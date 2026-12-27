@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Metro
         private readonly global::LdoeClient.Models.Battle.IFindBattleModel _findBattleModel;
         private readonly global::LdoeClient.Models.Metro.IMetroTravelModel _metroTravelModel;
         private readonly global::Assets.Core.Game.Dialogs.SystemNotificationDialog _notificationDialog;
-        public EnterMetroErrorNotificationController(global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::LdoeClient.Models.Metro.IMetroTravelModel metroTravelModel, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Metro.EnterMetroErrorNotificationController..ctor"); }
+        public EnterMetroErrorNotificationController(global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::LdoeClient.Models.Metro.IMetroTravelModel metroTravelModel, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog) { }
         private void OnFindFail(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x55f4094");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55f43c8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55f44bc");

@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views
             get => throw new global::System.NotImplementedException("RVA 0x540bfc4");
             set => throw new global::System.NotImplementedException("RVA 0x540bfcc");
         }
-        public OrderedSimpleView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.OrderedSimpleView..ctor"); }
+        public OrderedSimpleView() { }
     }
 }

@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Controllers.Apartment
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x575ea38");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x575f618");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x575f68c");
-        public ApartmentMainController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.ApartmentMainController..ctor"); }
+        public ApartmentMainController() { }
     }
 }

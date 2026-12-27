@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.InfinityShopPackMy
         public int MaxAdditionalSpinRewards;
         public float MinSpinTime;
         public float MaxSpinTime;
-        public InfinityShopPackMysteryBoxAnimationConfig() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.InfinityShopPackMysteryBox.InfinityShopPackMysteryBoxAnimationConfig..ctor"); }
+        public InfinityShopPackMysteryBoxAnimationConfig() { }
     }
 }

@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Controllers
     {
         private readonly global::LdoeClient.Models.Apartment.IApartmentGradeModel _grade;
         private readonly global::Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentDescriptionView _view;
-        public MyApartmentGradeController(global::LdoeClient.Models.Apartment.IApartmentGradeModel grade, global::Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentDescriptionView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Controllers.MyApartmentGradeController..ctor"); }
+        public MyApartmentGradeController(global::LdoeClient.Models.Apartment.IApartmentGradeModel grade, global::Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentDescriptionView view) { }
         private void UpdateGrade() => throw new global::System.NotImplementedException("RVA 0x54a5af8");
         private void OnGradeChanged() => throw new global::System.NotImplementedException("RVA 0x54a5c24");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x54a5c28");

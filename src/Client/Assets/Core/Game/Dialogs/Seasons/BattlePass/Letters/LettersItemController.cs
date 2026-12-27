@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters
         private void OnSelect(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.Description.LetterViewDescription> self, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.Description.LetterViewDescription oldItem, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.Description.LetterViewDescription newItem) => throw new global::System.NotImplementedException("RVA 0x4e63e00");
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x4e63eb0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e63f28");
-        public LettersItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.LettersItemController..ctor"); }
+        public LettersItemController() { }
     }
 }

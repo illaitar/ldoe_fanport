@@ -38,7 +38,7 @@ namespace Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider
         {
             get => throw new global::System.NotImplementedException("RVA 0x496a100");
         }
-        public SyncGachaInboxItemControllerDataProvider(global::LdoeClient.Models.Gacha.IGachaModel gacha, global::Assets.Core.Models.Sync.SyncGachaViewDescription viewDescription, global::System.Collections.Generic.HashSet<object> newSyncItems) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.SyncGachaInboxItemControllerDataProvider..ctor"); }
+        public SyncGachaInboxItemControllerDataProvider(global::LdoeClient.Models.Gacha.IGachaModel gacha, global::Assets.Core.Models.Sync.SyncGachaViewDescription viewDescription, global::System.Collections.Generic.HashSet<object> newSyncItems) { }
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x49698ec");
         private void OnAmountChanged(string id, int oldValue, int newValue) => throw new global::System.NotImplementedException("RVA 0x4969a94");
         private void OnExpiringTsChanged(string id, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x4969c7c");

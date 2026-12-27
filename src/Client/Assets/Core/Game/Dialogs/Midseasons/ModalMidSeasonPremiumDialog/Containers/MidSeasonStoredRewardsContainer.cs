@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog.Contai
         public int MinCountRewardsForScroll;
         public float CountItemsInOneScroll;
         public float ScrollDuration;
-        public MidSeasonStoredRewardsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog.Containers.MidSeasonStoredRewardsContainer..ctor"); }
+        public MidSeasonStoredRewardsContainer() { }
     }
 }

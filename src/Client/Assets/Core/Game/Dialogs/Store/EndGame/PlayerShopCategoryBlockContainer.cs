@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.Store.EndGame
         public global::Assets.Core.Any.Tween.LineAnimation LineAnimation { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Store.EndGame.EndGameShopItemContainer> ItemContainers { get; private set; }
-        public PlayerShopCategoryBlockContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.EndGame.PlayerShopCategoryBlockContainer..ctor"); }
+        public PlayerShopCategoryBlockContainer() { }
     }
 }

@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         public global::UnityEngine.RectTransform ImageRect;
         public global::UnityEngine.UI.Image Icon;
         public global::TMPro.CustomText Amount;
-        public FloatingChestBestRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestBestRewardContainer..ctor"); }
+        public FloatingChestBestRewardContainer() { }
     }
 }

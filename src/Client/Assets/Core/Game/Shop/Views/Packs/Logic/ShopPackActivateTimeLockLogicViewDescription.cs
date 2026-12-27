@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount EndLockTsAmount { get; private set; }
         public string TimeLockDescription { get; private set; }
         public bool FreezeAfterCompleted { get; private set; }
-        public ShopPackActivateTimeLockLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackActivateTimeLockLogicViewDescription..ctor"); }
+        public ShopPackActivateTimeLockLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

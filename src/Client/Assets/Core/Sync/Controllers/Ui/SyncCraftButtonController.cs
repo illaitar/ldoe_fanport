@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Controllers.Ui
         {
             get => throw new global::System.NotImplementedException("RVA 0x553b95c");
         }
-        public SyncCraftButtonController(global::Assets.Core.Sync.Views.Battle.Ui.SyncCraftButtonView view, global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Manager.ModelViews.DialogModelView dialogsModel, global::Assets.Core.Game.Battle.InputModule.InputController inputController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.SyncCraftButtonController..ctor"); }
+        public SyncCraftButtonController(global::Assets.Core.Sync.Views.Battle.Ui.SyncCraftButtonView view, global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Manager.ModelViews.DialogModelView dialogsModel, global::Assets.Core.Game.Battle.InputModule.InputController inputController) { }
         private void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x553b7a8");
         public void Enable() => throw new global::System.NotImplementedException("RVA 0x553b910");
         public void Disable() => throw new global::System.NotImplementedException("RVA 0x553b938");

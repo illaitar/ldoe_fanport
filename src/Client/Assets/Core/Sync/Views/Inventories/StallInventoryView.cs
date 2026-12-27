@@ -51,6 +51,6 @@ namespace Assets.Core.Sync.Views.Inventories
         public void SetBannerText(string value) => throw new global::System.NotImplementedException("RVA 0x5431458");
         public void SetLikeCount(long value) => throw new global::System.NotImplementedException("RVA 0x54314d8");
         public void SetViewCount(long value) => throw new global::System.NotImplementedException("RVA 0x5431518");
-        public StallInventoryView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.StallInventoryView..ctor"); }
+        public StallInventoryView() { }
     }
 }

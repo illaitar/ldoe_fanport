@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         private global::System.Collections.IEnumerator SmoothStopCoroutine(float duration) => throw new global::System.NotImplementedException("RVA 0x54be0b8");
         private void StopSmoothCoroutine() => throw new global::System.NotImplementedException("RVA 0x54be004");
         public override void Detach() => throw new global::System.NotImplementedException("RVA 0x54be15c");
-        public ShowerFxComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.ShowerFxComponent..ctor"); }
+        public ShowerFxComponent() { }
     }
 }

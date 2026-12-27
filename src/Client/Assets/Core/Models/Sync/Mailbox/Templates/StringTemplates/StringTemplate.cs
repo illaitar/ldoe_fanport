@@ -12,7 +12,7 @@ namespace Assets.Core.Models.Sync.Mailbox.Templates.StringTemplates
             get => throw new global::System.NotImplementedException("RVA 0x5bb15ec");
         }
         public abstract string Template { get; }
-        protected StringTemplate() { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.Templates.StringTemplates.StringTemplate..ctor"); }
+        protected StringTemplate() { }
         public string BuildString(global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x5bb1330");
         private string Evaluate(global::System.Text.RegularExpressions.Match match, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x5bb1434");
         protected virtual string GetMatchValue(global::System.Text.RegularExpressions.Match match) => throw new global::System.NotImplementedException("RVA 0x5bb15d4");

@@ -303,7 +303,7 @@ namespace Assets.Core.Game.Dialogs
         // PORTED_RVA: 0x4d33458
         private void OnMusicChange()
         {
-            Manager.SoundManager.PlaySound("sounds/interface/main_click");
+            Manager.SoundManager.PlaySound("sounds_interface_main_click");
             bool flag = !Manager.SoundManager.IsMuteBattle;
             LdoePlayerPrefs.SetInt("music_mute", flag ? 1 : 0);
             Container.MusicToggle.ChangeState(flag);
@@ -314,7 +314,7 @@ namespace Assets.Core.Game.Dialogs
         // PORTED_RVA: 0x4d33568
         private void OnSoundChange()
         {
-            Manager.SoundManager.PlaySound("sounds/interface/main_click");
+            Manager.SoundManager.PlaySound("sounds_interface_main_click");
             bool flag = !Manager.SoundManager.IsMute;
             LdoePlayerPrefs.SetInt("mute", flag ? 1 : 0);
             Container.SoundToggle.ChangeState(flag);
@@ -346,7 +346,7 @@ namespace Assets.Core.Game.Dialogs
         // PORTED_RVA: 0x4d336b0
         protected override void OnNativeReturn()
         {
-            Manager.SoundManager.PlaySound("sounds/interface/main_click");
+            Manager.SoundManager.PlaySound("sounds_interface_main_click");
             DialogsController.HideDialog();
         }
 

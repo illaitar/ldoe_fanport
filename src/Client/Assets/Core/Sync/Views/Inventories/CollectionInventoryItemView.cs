@@ -36,6 +36,6 @@ namespace Assets.Core.Sync.Views.Inventories
         private void SetCompleteState(bool isComplete) => throw new global::System.NotImplementedException("RVA 0x542eb2c");
         public void SetMaxCount(int maxAmount) => throw new global::System.NotImplementedException("RVA 0x542eb70");
         public void OnDrop(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x542eb78");
-        public CollectionInventoryItemView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.CollectionInventoryItemView..ctor"); }
+        public CollectionInventoryItemView() { }
     }
 }

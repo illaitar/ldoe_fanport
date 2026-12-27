@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationFractionTabController[] Tabs;
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationInfoController Info;
         public global::UnityEngine.GameObject Notify;
-        public InvestigationPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationPanelContainer..ctor"); }
+        public InvestigationPanelContainer() { }
     }
 }

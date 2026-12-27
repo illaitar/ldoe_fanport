@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Social.Clan
         private global::TMPro.CustomText _description;
         public void SetCaption(string text) => throw new global::System.NotImplementedException("RVA 0x5420074");
         public void SetDescription(string text) => throw new global::System.NotImplementedException("RVA 0x54200c8");
-        public LockClanView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.LockClanView..ctor"); }
+        public LockClanView() { }
     }
 }

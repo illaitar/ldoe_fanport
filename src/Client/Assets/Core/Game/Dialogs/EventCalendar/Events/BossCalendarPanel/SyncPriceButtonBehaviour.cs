@@ -10,7 +10,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel
         private readonly global::Assets.Core.Models.DomainSpecificLanguage.Price.SyncPrices.ISyncPriceAction _price;
         private readonly global::Framework.Legacy.Ecs.Resource.IResource _resource;
         public event global::System.Action<double, double> ResourceUpdated;
-        public SyncPriceButtonBehaviour(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.IPriceButtonContainer container, global::Assets.Core.Models.DomainSpecificLanguage.Price.SyncPrices.ISyncPriceAction price, global::Framework.Legacy.Ecs.Resource.IResource resource) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.SyncPriceButtonBehaviour..ctor"); }
+        public SyncPriceButtonBehaviour(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.IPriceButtonContainer container, global::Assets.Core.Models.DomainSpecificLanguage.Price.SyncPrices.ISyncPriceAction price, global::Framework.Legacy.Ecs.Resource.IResource resource) { }
         public void Init() => throw new global::System.NotImplementedException("RVA 0x51cee78");
         public bool CheckInteractable(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x51cf2fc");
         public bool CheckActive(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x51cf304");

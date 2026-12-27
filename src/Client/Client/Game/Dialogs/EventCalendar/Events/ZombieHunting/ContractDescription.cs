@@ -15,6 +15,6 @@ namespace Client.Game.Dialogs.EventCalendar.Events.ZombieHunting
         public int Difficulty { get; }
         public global::System.Collections.Generic.List<string> QuestSpecificTerms { get; }
         public global::System.Collections.Generic.IList<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward> CompleteRewards { get; }
-        public ContractDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.EventCalendar.Events.ZombieHunting.ContractDescription..ctor"); }
+        public ContractDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Inbox
         {
             get => throw new global::System.NotImplementedException("RVA 0x5434d30");
         }
-        public InboxDetailedMessagesView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inbox.InboxDetailedMessagesView..ctor"); }
+        public InboxDetailedMessagesView() { }
     }
 }

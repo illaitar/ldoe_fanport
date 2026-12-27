@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall.Notifications
         private readonly global::Assets.Core.Sync.Controllers.Inventories.Stall.Notifications.StallLikeNotificationController _likeNotificationController;
         private readonly global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription _costResource;
         private readonly string _purchaseText;
-        public StallNotificationController(global::LdoeClient.Models.Battle.Stalls.IStallModel stall, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel notification, global::Client.Models.References.References references, global::Framework.Legacy.Ecs.Timers.ITimers timers) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.Notifications.StallNotificationController..ctor"); }
+        public StallNotificationController(global::LdoeClient.Models.Battle.Stalls.IStallModel stall, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel notification, global::Client.Models.References.References references, global::Framework.Legacy.Ecs.Timers.ITimers timers) { }
         private void Attach(global::LdoeClient.Models.Battle.Stalls.IStallItemModel stallItem) => throw new global::System.NotImplementedException("RVA 0x562dd04");
         private void Detach(global::LdoeClient.Models.Battle.Stalls.IStallItemModel stallItem) => throw new global::System.NotImplementedException("RVA 0x562ddc0");
         private void Clear() => throw new global::System.NotImplementedException("RVA 0x562de5c");

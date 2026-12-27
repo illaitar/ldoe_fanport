@@ -27,6 +27,6 @@ namespace Assets.Core.Game.Shop.Controllers.Abonement
         public void SetToolTipMode(bool tooltipMode) => throw new global::System.NotImplementedException("RVA 0x49a5260");
         public void SetChooseRewardTerm(string term) => throw new global::System.NotImplementedException("RVA 0x49a5284");
         public void SetBoxIcon(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x49a529c");
-        public BattlePassChooseOneDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Abonement.BattlePassChooseOneDialogContainer..ctor"); }
+        public BattlePassChooseOneDialogContainer() { }
     }
 }

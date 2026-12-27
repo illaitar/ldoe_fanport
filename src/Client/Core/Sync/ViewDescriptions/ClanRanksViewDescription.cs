@@ -7,6 +7,6 @@ namespace Core.Sync.ViewDescriptions
     public class ClanRanksViewDescription : global::Core.Sync.ViewDescriptions.ViewDescriptionsCollection<global::Core.Sync.ViewDescriptions.ClanRankViewDescription>
     {
         public readonly string UnknownRankTerm;
-        public ClanRanksViewDescription() { throw new global::System.NotImplementedException("RVA Core.Sync.ViewDescriptions.ClanRanksViewDescription..ctor"); }
+        public ClanRanksViewDescription() { }
     }
 }

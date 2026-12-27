@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.ShipEventPanel
         public global::System.Collections.Generic.IList<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward> SimpleRewards { get; }
         public string ActiveEventTerm { get; }
         public global::Assets.Core.Game.Dialogs.EventCalendar.Events.ShipEventPanel.OpenOverlayDialogDescription OpenOverlayDialogDescription { get; private set; }
-        public ShipCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.ShipEventPanel.ShipCalendarEventDescription..ctor"); }
+        public ShipCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

@@ -28,6 +28,6 @@ namespace Assets.Core.Sync.Views.Dialog
         public void OnCancel(global::UnityEngine.EventSystems.BaseEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54393e8");
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x5438ee0");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x54393f0");
-        public SyncCraftDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncCraftDialog..ctor"); }
+        public SyncCraftDialog() { }
     }
 }

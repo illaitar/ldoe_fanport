@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Inbox.Messages
         private readonly global::Assets.Core.Models.Sync.Mailbox.Templates.NotifyLetterTemplate _template;
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
         private readonly global::Assets.Core.Models.Arguments.IArguments _arguments;
-        public NotifyInboxMessageController(global::Assets.Core.Sync.Views.Inbox.NotifyInboxMessageView view, global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel letter, global::Assets.Core.Models.Sync.Mailbox.Templates.NotifyLetterTemplate template, global::Assets.Core.Models.Entity.EntityContext entityContext, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inbox.Messages.NotifyInboxMessageController..ctor"); }
+        public NotifyInboxMessageController(global::Assets.Core.Sync.Views.Inbox.NotifyInboxMessageView view, global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel letter, global::Assets.Core.Models.Sync.Mailbox.Templates.NotifyLetterTemplate template, global::Assets.Core.Models.Entity.EntityContext entityContext, global::Assets.Core.Manager.ISoundManager soundManager) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5648c24");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5648e38");
     }

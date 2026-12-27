@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.GlobalMap.UI
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x550c678");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x550c6bc");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x550c768");
-        public SyncWaitingButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView..ctor"); }
+        public SyncWaitingButtonView() { }
     }
 }

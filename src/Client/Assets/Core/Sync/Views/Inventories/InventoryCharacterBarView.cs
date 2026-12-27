@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Views.Inventories
         public void SetLevel(int level) => throw new global::System.NotImplementedException("RVA 0x542e000");
         public void SetPlayerName(string playerName, string playerTag) => throw new global::System.NotImplementedException("RVA 0x542de80");
         protected override void SetHealth(string health) => throw new global::System.NotImplementedException("RVA 0x542f940");
-        public InventoryCharacterBarView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.InventoryCharacterBarView..ctor"); }
+        public InventoryCharacterBarView() { }
     }
 }

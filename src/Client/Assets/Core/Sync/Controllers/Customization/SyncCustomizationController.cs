@@ -18,7 +18,7 @@ namespace Assets.Core.Sync.Controllers.Customization
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.SkinPreview.Providers.SchemeProviders.CustomSchemeProvider _schemeProvider;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.SkinPreview.Providers.SkinProviders.CustomSkinProvider _skinProvider;
         public event global::System.Action Completed;
-        public SyncCustomizationController(global::Assets.Core.Sync.Controllers.Customization.SyncCustomizationContext context, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerModel, global::Assets.Core.Sync.Views.Customization.SyncCustomizationViewContainer container, global::Assets.Core.Sync.Views.Customization.SyncCustomizationViewData viewData) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Customization.SyncCustomizationController..ctor"); }
+        public SyncCustomizationController(global::Assets.Core.Sync.Controllers.Customization.SyncCustomizationContext context, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerModel, global::Assets.Core.Sync.Views.Customization.SyncCustomizationViewContainer container, global::Assets.Core.Sync.Views.Customization.SyncCustomizationViewData viewData) { }
         private void OnGenderSelected(global::Models.Model.SkinScheme.ISkinSchemeDescription skinSchemeDescription) => throw new global::System.NotImplementedException("RVA 0x567bcfc");
         private void OnItemChanged() => throw new global::System.NotImplementedException("RVA 0x567ca50");
         private void UpdateAppearanceData() => throw new global::System.NotImplementedException("RVA 0x567c500");

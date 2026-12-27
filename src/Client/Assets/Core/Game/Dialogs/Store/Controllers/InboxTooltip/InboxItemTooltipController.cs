@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.Store.Controllers.InboxTooltip
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e270b0");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e27150");
         private static global::Assets.Core.Game.Dialogs.Store.Controllers.InboxTooltip.IInboxItemTooltipHandler BuildTooltipHandler(global::Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.IInboxItemControllerDataProvider itemDataProvider, global::Assets.Core.Manager.GameManager manager, global::UnityEngine.RectTransform tooltipTransform) => throw new global::System.NotImplementedException("RVA 0x4e26c34");
-        public InboxItemTooltipController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.Controllers.InboxTooltip.InboxItemTooltipController..ctor"); }
+        public InboxItemTooltipController() { }
     }
 }

@@ -5,7 +5,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers
 {
     public sealed class BunkersCalendarQuestsPoolItemDescription : global::Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.BunkersCalendarPoolItemDescription<global::Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.BunkersCalendarEventQuestDescription>
     {
-        public BunkersCalendarQuestsPoolItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default, (global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.BunkersCalendarEventQuestDescription>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.BunkersCalendarQuestsPoolItemDescription..ctor"); }
+        public BunkersCalendarQuestsPoolItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode, (global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.BunkersCalendarEventQuestDescription>)default) { }
         private static global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.BunkersCalendarEventQuestDescription> BuildItems(global::System.Collections.Generic.IDictionary<string, object> descrNode) => throw new global::System.NotImplementedException("RVA 0x51c1914");
     }
 }

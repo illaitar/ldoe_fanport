@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         private void UpdateVisible() => throw new global::System.NotImplementedException("RVA 0x56660bc");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5666204");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5666390");
-        public SyncMetroMinimapIconDecorController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncMetroMinimapIconDecorController..ctor"); }
+        public SyncMetroMinimapIconDecorController() { }
     }
 }

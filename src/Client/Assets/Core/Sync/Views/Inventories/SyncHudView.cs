@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.Views.Inventories
         public void Show(string text) => throw new global::System.NotImplementedException("RVA 0x5431be0");
         private void OnAnimationFinish(global::Assets.Core.Any.Tween.TweenAnimation animation) => throw new global::System.NotImplementedException("RVA 0x5431ce8");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x5431cec");
-        public SyncHudView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.SyncHudView..ctor"); }
+        public SyncHudView() { }
     }
 }

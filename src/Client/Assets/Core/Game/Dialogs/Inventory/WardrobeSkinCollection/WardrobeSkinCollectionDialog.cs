@@ -177,7 +177,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.WardrobeSkinCollection
         // PORTED_RVA: 0x508e50c
         private void OnClaimClick()
         {
-            Manager.SoundManager.PlaySound("sounds/interface/main_click");
+            Manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (_collection.CheckToComplete(Player))
             {
                 _collection.StartComplete(Player, null);

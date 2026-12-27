@@ -30,8 +30,8 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         {
             get => throw new global::System.NotImplementedException("RVA 0x54b4834");
         }
-        private void Start() => throw new global::System.NotImplementedException("RVA 0x54b44ac");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x54b4618");
+        private void Start() { }
+        private void Update() { }
         public override void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54b47b4");
         public override void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54b47c0");
         public void Show() => throw new global::System.NotImplementedException("RVA 0x54b47e0");
@@ -42,6 +42,6 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         private void Close() => throw new global::System.NotImplementedException("RVA 0x54b467c");
         public void Enable() => throw new global::System.NotImplementedException("RVA 0x54b480c");
         public void Disable() => throw new global::System.NotImplementedException("RVA 0x54b481c");
-        public SyncEmotionButtonsContainerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.SyncEmotionButtonsContainerView..ctor"); }
+        public SyncEmotionButtonsContainerView() { }
     }
 }

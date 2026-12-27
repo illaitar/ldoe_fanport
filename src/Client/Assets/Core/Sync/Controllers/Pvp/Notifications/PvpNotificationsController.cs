@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Pvp.Notifications
     {
         private readonly global::Assets.Core.Manager.GameManager _gameManager;
         private readonly global::LdoeClient.Models.Battle.IBattleWorldModel _worldModel;
-        public PvpNotificationsController(global::Assets.Core.Manager.GameManager gameManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Pvp.Notifications.PvpNotificationsController..ctor"); }
+        public PvpNotificationsController(global::Assets.Core.Manager.GameManager gameManager) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55ef7ec");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55ef958");
         private void OnPvpKillAdded(int killer, int victim) => throw new global::System.NotImplementedException("RVA 0x55efac4");

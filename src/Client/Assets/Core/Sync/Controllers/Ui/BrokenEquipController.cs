@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Ui
         private readonly global::LdoeClient.Models.Inventories.IInventoryModel _inventory;
         private readonly global::Assets.Core.Sync.Views.Ui.BrokenEquipView _view;
         private readonly string[] _equipSlotIds;
-        public BrokenEquipController(global::LdoeClient.Models.Inventories.IInventoryModel inventory, global::Assets.Core.Sync.Views.Ui.BrokenEquipView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.BrokenEquipController..ctor"); }
+        public BrokenEquipController(global::LdoeClient.Models.Inventories.IInventoryModel inventory, global::Assets.Core.Sync.Views.Ui.BrokenEquipView view) { }
         private void OnDurabilityChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, int oldValue, int newValue) => throw new global::System.NotImplementedException("RVA 0x5537aac");
         private void OnItemDescriptionChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, global::Models.Model.InventoryItem.IInventoryItemDescription item, global::Models.Model.InventoryItem.IInventoryItemDescription newItem) => throw new global::System.NotImplementedException("RVA 0x5537ca8");
         private void UpdateSlotDurability(global::LdoeClient.Models.Inventories.ISlotModel slotModel) => throw new global::System.NotImplementedException("RVA 0x5537ab0");

@@ -14,8 +14,8 @@ namespace Assets.Core.Sync.TargetSystem.Controllers
         {
             get => throw new global::System.NotImplementedException("RVA 0x54df5f4");
         }
-        public VomitCommandController(global::Assets.Core.Sync.TargetSystem.Controllers.CommandsController commandsController, global::Assets.Core.Sync.TargetSystem.Controllers.SimpleCommandGenerate simpleCommandGenerate, global::LdoeClient.Models.Battle.ITimeEffectsModel timeEffectsModel, global::Models.Model.TimeEffect.ITimeEffectDescription overdoseDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Controllers.VomitCommandController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x54df5cc");
+        public VomitCommandController(global::Assets.Core.Sync.TargetSystem.Controllers.CommandsController commandsController, global::Assets.Core.Sync.TargetSystem.Controllers.SimpleCommandGenerate simpleCommandGenerate, global::LdoeClient.Models.Battle.ITimeEffectsModel timeEffectsModel, global::Models.Model.TimeEffect.ITimeEffectDescription overdoseDescription) { }
+        private void Update() { }
         private void OnRemoved(global::Models.Model.TimeEffect.ITimeEffect obj) => throw new global::System.NotImplementedException("RVA 0x54df738");
         private void OnAdded(global::Models.Model.TimeEffect.ITimeEffect obj) => throw new global::System.NotImplementedException("RVA 0x54df73c");
         private void AddCommand() => throw new global::System.NotImplementedException("RVA 0x54df6a0");

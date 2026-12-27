@@ -22,11 +22,11 @@ namespace Assets.Core.Sync.Controllers.Battle.Spells.SpellPlayer.Crossbow
         public void Init(global::Assets.Core.Manager.ObjectsCacheManager cacheManager, global::UnityEngine.Vector3 position, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.TakeDamage.IDamageComponent damageComponent, global::Assets.Core.Sync.Controllers.Battle.Spells.SyncSpellViewDescription spellViewDescription, bool fromPlayer, global::Assets.Core.Manager.SoundManager soundManager) => throw new global::System.NotImplementedException("RVA 0x56e3d40");
         public void Init(global::Assets.Core.Manager.ObjectsCacheManager cacheManager, global::UnityEngine.Vector3 position, global::UnityEngine.Vector3 target) => throw new global::System.NotImplementedException("RVA 0x56e3d40");
         private void BaseInit(global::Assets.Core.Manager.ObjectsCacheManager cacheManager, global::UnityEngine.Vector3 position, global::UnityEngine.Vector3 target) => throw new global::System.NotImplementedException("RVA 0x56e44ec");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x56e45c4");
+        private void Update() { }
         private void TakeDamage() => throw new global::System.NotImplementedException("RVA 0x56e4780");
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x56e3d48");
         public override void Prepare() => throw new global::System.NotImplementedException("RVA 0x56e48dc");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x56e48e8");
-        public FlyingCrossbowArrow() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Spells.SpellPlayer.Crossbow.FlyingCrossbowArrow..ctor"); }
+        public FlyingCrossbowArrow() { }
     }
 }

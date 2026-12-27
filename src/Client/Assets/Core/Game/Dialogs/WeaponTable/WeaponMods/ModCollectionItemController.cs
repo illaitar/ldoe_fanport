@@ -62,7 +62,7 @@ namespace Assets.Core.Game.Dialogs.WeaponTable.WeaponMods
         // PORTED_RVA: 0x4dc2b00
         private void OnAddClick()
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (_collection.CheckItemIsBuilt(_id))
             {
                 return;

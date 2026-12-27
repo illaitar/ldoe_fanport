@@ -16,7 +16,7 @@ namespace Assets.Core.Game.Shop.Controllers.Sections
         protected override void OnPackSelected(global::Assets.Core.Game.Shop.Controllers.ShopPacks.IShopPackSelectableController selectedPack) => throw new global::System.NotImplementedException("RVA 0x4950c1c");
         protected override void OnPackStateChanged(global::Assets.Core.Game.Shop.Controllers.ShopPacks.IShopPackSelectableController packController) => throw new global::System.NotImplementedException("RVA 0x4951334");
         protected override void OnUpdate() => throw new global::System.NotImplementedException("RVA 0x49514a8");
-        private void OnEnable() => throw new global::System.NotImplementedException("RVA 0x4951680");
+        private void OnEnable() { }
         private void OnBuyButtonClick() => throw new global::System.NotImplementedException("RVA 0x495188c");
         private void DetachPrices() => throw new global::System.NotImplementedException("RVA 0x4950f40");
         private void AttachPrice(string packId) => throw new global::System.NotImplementedException("RVA 0x4951158");
@@ -26,6 +26,6 @@ namespace Assets.Core.Game.Shop.Controllers.Sections
         private void DetachPayments() => throw new global::System.NotImplementedException("RVA 0x4951c10");
         private void DisposePayments() => throw new global::System.NotImplementedException("RVA 0x495237c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x495253c");
-        public ShopWeaponSectionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Sections.ShopWeaponSectionController..ctor"); }
+        public ShopWeaponSectionController() { }
     }
 }

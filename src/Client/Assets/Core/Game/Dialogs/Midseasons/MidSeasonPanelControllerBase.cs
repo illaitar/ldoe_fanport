@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         protected abstract void OnInit();
         protected abstract void OnDispose();
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x4fbeb3c");
-        protected MidSeasonPanelControllerBase() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonPanelControllerBase..ctor"); }
+        protected MidSeasonPanelControllerBase() { }
     }
 }

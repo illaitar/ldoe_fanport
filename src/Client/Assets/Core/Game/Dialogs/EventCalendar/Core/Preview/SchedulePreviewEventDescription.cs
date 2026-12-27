@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Preview
         public string PrefabAddressable { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount StartInLocalTimeZoneTsAmount { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount EndInLocalTimeZoneTsAmount { get; }
-        public SchedulePreviewEventDescription(string spritePath, string prefabAddressable, int sortOrder, global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount startInLocalTimeZoneTsAmount, global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount endInLocalTimeZoneTsAmount) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Preview.SchedulePreviewEventDescription..ctor"); }
+        public SchedulePreviewEventDescription(string spritePath, string prefabAddressable, int sortOrder, global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount startInLocalTimeZoneTsAmount, global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount endInLocalTimeZoneTsAmount) { }
     }
 }

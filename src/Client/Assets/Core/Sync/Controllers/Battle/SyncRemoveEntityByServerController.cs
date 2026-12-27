@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle
         private readonly global::LdoeClient.Models.Battle.IEntitiesModel _entitiesModel;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.BattleEntitiesController _battleEntitiesController;
         private readonly global::System.Collections.Generic.HashSet<string> _targets;
-        public SyncRemoveEntityByServerController(global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel, global::Assets.Core.Sync.Controllers.Battle.Entities.BattleEntitiesController battleEntitiesController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SyncRemoveEntityByServerController..ctor"); }
+        public SyncRemoveEntityByServerController(global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel, global::Assets.Core.Sync.Controllers.Battle.Entities.BattleEntitiesController battleEntitiesController) { }
         private void OnContainerAdded(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer entityContainer) => throw new global::System.NotImplementedException("RVA 0x56b2354");
         private void OnEnemyServerModelAdded(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container, bool _) => throw new global::System.NotImplementedException("RVA 0x56b2608");
         private void OnEnemyServerModelRemoved(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container, bool _) => throw new global::System.NotImplementedException("RVA 0x56b28cc");

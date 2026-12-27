@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.ArenaDialog
         public global::TMPro.CustomText Perk;
         public global::TMPro.CustomText RateLabel;
         public global::Assets.Core.Game.UI.State.StateElementBase RateState;
-        public ArenaDialogItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.ArenaDialog.ArenaDialogItemContainer..ctor"); }
+        public ArenaDialogItemContainer() { }
     }
 }

@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons.CellsControllers
     public sealed class ContractCellRewardController : global::Assets.Core.Game.Dialogs.Midseasons.CellsControllers.BaseCellRewardItem<global::Assets.Core.Game.Dialogs.Midseasons.ContractCellRewardContainer>
     {
         public void UpdateStates(int premiumState, int conditionState) => throw new global::System.NotImplementedException("RVA 0x4fc5330");
-        public ContractCellRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.CellsControllers.ContractCellRewardController..ctor"); }
+        public ContractCellRewardController() { }
     }
 }

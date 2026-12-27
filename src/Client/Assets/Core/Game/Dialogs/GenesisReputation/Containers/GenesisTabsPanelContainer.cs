@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Containers
     public class GenesisTabsPanelContainer : global::UnityEngine.MonoBehaviour
     {
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.GenesisReputation.Controllers.GenesisTabController> TabsControllers;
-        public GenesisTabsPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Containers.GenesisTabsPanelContainer..ctor"); }
+        public GenesisTabsPanelContainer() { }
     }
 }

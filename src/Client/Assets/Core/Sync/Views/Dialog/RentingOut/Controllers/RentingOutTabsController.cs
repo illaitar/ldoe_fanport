@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Views.Dialog.RentingOut.Controllers
         private readonly global::Assets.Core.Sync.Views.Dialog.Apartment.Views.SyncTabsView _tabsView;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
         private global::LdoeClient.Controllers.Controller _currentTab;
-        public RentingOutTabsController(global::LdoeClient.Models.Battle.RentingOut.IRentingOutStorageModel rentingOut, global::Assets.Core.Sync.Views.Dialog.RentingOut.Views.RentingOutView view, global::Assets.Core.Sync.Views.Dialog.RentingOut.RentingOutContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.RentingOut.Controllers.RentingOutTabsController..ctor"); }
+        public RentingOutTabsController(global::LdoeClient.Models.Battle.RentingOut.IRentingOutStorageModel rentingOut, global::Assets.Core.Sync.Views.Dialog.RentingOut.Views.RentingOutView view, global::Assets.Core.Sync.Views.Dialog.RentingOut.RentingOutContext context) { }
         private void OnTabSelected(string tab) => throw new global::System.NotImplementedException("RVA 0x5467f7c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x546804c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x546816c");

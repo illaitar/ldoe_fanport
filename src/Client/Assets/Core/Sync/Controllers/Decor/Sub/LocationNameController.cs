@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub
         private readonly global::TMPro.TextMeshPro _homeLabel;
         private readonly global::TMPro.TextMeshPro _enterLabel;
         private readonly global::LdoeClient.Models.Metro.IMetroLocationNameModel _locationNameModel;
-        public LocationNameController(global::TMPro.TextMeshPro homeLabel, global::TMPro.TextMeshPro enterLabel, global::LdoeClient.Models.Metro.IMetroLocationNameModel locationNameModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.LocationNameController..ctor"); }
+        public LocationNameController(global::TMPro.TextMeshPro homeLabel, global::TMPro.TextMeshPro enterLabel, global::LdoeClient.Models.Metro.IMetroLocationNameModel locationNameModel) { }
         private string GetName() => throw new global::System.NotImplementedException("RVA 0x566ce4c");
         private void UpdateLabel() => throw new global::System.NotImplementedException("RVA 0x566cfcc");
         private void OnLocalize() => throw new global::System.NotImplementedException("RVA 0x566d018");

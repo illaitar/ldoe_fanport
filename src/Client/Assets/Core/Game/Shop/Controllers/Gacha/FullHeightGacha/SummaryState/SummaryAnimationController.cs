@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.SummaryState
         private global::Common.ReactCore.IController _alphaAnimationController;
         private global::System.Collections.Generic.Queue<global::Assets.Core.Game.Shop.RewardResultInfo.SingleRewardResultInfo> _animationQueue;
         private global::UnityEngine.Coroutine _animationRoutine;
-        public SummaryAnimationController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.FullHeightGachaSummaryStateContainer container, global::Assets.Core.Game.Shop.Views.Gacha.ShopFullHeightDotaGachaViewDescription description) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.SummaryState.SummaryAnimationController..ctor"); }
+        public SummaryAnimationController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.FullHeightGachaSummaryStateContainer container, global::Assets.Core.Game.Shop.Views.Gacha.ShopFullHeightDotaGachaViewDescription description) { }
         public void SetAnimationQueue(global::System.Collections.Generic.IEnumerable<global::Assets.Core.Game.Shop.RewardResultInfo.SingleRewardResultInfo> animationQueue) => throw new global::System.NotImplementedException("RVA 0x498516c");
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4985260");
         private void AnimateItems() => throw new global::System.NotImplementedException("RVA 0x4985438");

@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         protected override void ButtonControlOnClick() => throw new global::System.NotImplementedException("RVA 0x49b4938");
         private void OnDialogClose(string dialogId) => throw new global::System.NotImplementedException("RVA 0x49b4c88");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49b4e14");
-        public ShopPackConstructionOfferChainController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackConstructionOfferChainController..ctor"); }
+        public ShopPackConstructionOfferChainController() { }
     }
 }

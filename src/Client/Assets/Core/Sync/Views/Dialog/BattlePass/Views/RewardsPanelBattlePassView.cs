@@ -53,6 +53,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
         private float GetOffset(int level) => throw new global::System.NotImplementedException("RVA 0x548c32c");
         private void RemoveAnimationRoutine() => throw new global::System.NotImplementedException("RVA 0x548be7c");
         public void AnimateExperience(bool animated) => throw new global::System.NotImplementedException("RVA 0x548c3e8");
-        public RewardsPanelBattlePassView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.RewardsPanelBattlePassView..ctor"); }
+        public RewardsPanelBattlePassView() { }
     }
 }

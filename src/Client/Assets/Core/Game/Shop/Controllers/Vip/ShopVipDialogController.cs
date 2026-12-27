@@ -21,7 +21,7 @@ namespace Assets.Core.Game.Shop.Controllers.Vip
         {
             get => throw new global::System.NotImplementedException("RVA 0x493fefc");
         }
-        public ShopVipDialogController(global::Assets.Core.Manager.GameManager manager, string prefabKey, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, (string)default, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Vip.ShopVipDialogController..ctor"); }
+        public ShopVipDialogController(global::Assets.Core.Manager.GameManager manager, string prefabKey, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, prefabKey, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { }
         private void ReturnToShop() => throw new global::System.NotImplementedException("RVA 0x494013c");
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x49402b4");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x49408e4");

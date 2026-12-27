@@ -68,7 +68,7 @@ namespace Core.Sync.Views.Chat
         {
             get => throw new global::System.NotImplementedException("RVA 0x5705668");
         }
-        protected void Awake() => throw new global::System.NotImplementedException("RVA 0x5705220");
+        protected void Awake() { }
         private void OnBackClicked() => throw new global::System.NotImplementedException("RVA 0x570539c");
         private void OnCloseClick() => throw new global::System.NotImplementedException("RVA 0x57053b8");
         private void OnGoToClick() => throw new global::System.NotImplementedException("RVA 0x57053f8");
@@ -81,6 +81,6 @@ namespace Core.Sync.Views.Chat
         public void ShowInputField(bool isShow) => throw new global::System.NotImplementedException("RVA 0x570559c");
         public void HideAllInput() => throw new global::System.NotImplementedException("RVA 0x57055d4");
         public void ClearInput() => throw new global::System.NotImplementedException("RVA 0x5705600");
-        public SideChatView() { throw new global::System.NotImplementedException("RVA Core.Sync.Views.Chat.SideChatView..ctor"); }
+        public SideChatView() { }
     }
 }

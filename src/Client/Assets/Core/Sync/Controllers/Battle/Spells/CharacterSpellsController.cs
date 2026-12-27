@@ -16,7 +16,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Spells
         {
             get => throw new global::System.NotImplementedException("RVA 0x56bd870");
         }
-        public CharacterSpellsController(global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext context, global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView view, global::LdoeClient.Models.Battle.Entities.IBattleEntityModel model, global::LdoeClient.Models.Fields.ISelectedSpellField selectedSpellField, global::Models.Model.SpellTarget.ISpellTarget spellTarget, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Spells.CharacterSpellsController..ctor"); }
+        public CharacterSpellsController(global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext context, global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView view, global::LdoeClient.Models.Battle.Entities.IBattleEntityModel model, global::LdoeClient.Models.Fields.ISelectedSpellField selectedSpellField, global::Models.Model.SpellTarget.ISpellTarget spellTarget, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter) { }
         protected virtual void OnTick() => throw new global::System.NotImplementedException("RVA 0x56baea8");
         public virtual void Start(long ts) => throw new global::System.NotImplementedException("RVA 0x56baf50");
         public virtual void Complete(global::Models.Model.Spell.ISpellDescription spellDescription, global::Models.Model.SpellTarget.ISpellTarget spellTarget) => throw new global::System.NotImplementedException("RVA 0x56bb2a0");

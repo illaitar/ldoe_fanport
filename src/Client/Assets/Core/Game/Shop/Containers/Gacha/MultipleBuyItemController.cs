@@ -10,9 +10,9 @@ namespace Assets.Core.Game.Shop.Containers.Gacha
         private global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription> _logics;
         private global::Assets.Core.Game.Shop.PackLogic.ShopPacksLogicSupervisor _logicSupervisor;
         private global::Assets.Core.Models.Shop.Model.IShopPackModel _packModel;
-        public MultipleBuyItemController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Containers.Gacha.MultipleBuyItemContainer container, global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription> logics, global::Assets.Core.Models.Shop.Model.IShopPackModel model) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Gacha.MultipleBuyItemController..ctor"); }
+        public MultipleBuyItemController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Containers.Gacha.MultipleBuyItemContainer container, global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription> logics, global::Assets.Core.Models.Shop.Model.IShopPackModel model) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x49ec1c8");
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x49ec268");
+        public void Update() { }
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x49ec27c");
     }
 }

@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         protected override void InitContent() => throw new global::System.NotImplementedException("RVA 0x49d521c");
         private void OnItemSelected(global::LdoeClient.Utils.Selection<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> self, global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo oldItem, global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo newItem) => throw new global::System.NotImplementedException("RVA 0x49d56a8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49d570c");
-        public ShopPackSelectItemDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackSelectItemDialogController..ctor"); }
+        public ShopPackSelectItemDialogController() { }
     }
 }

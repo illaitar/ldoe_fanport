@@ -30,6 +30,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         public void AttachToView(global::Assets.Core.Sync.Views.Ui.Squad.SquadInviteMemberView view) => throw new global::System.NotImplementedException("RVA 0x5412884");
         public void ResetScroll() => throw new global::System.NotImplementedException("RVA 0x54128b8");
         public void SetSquadMemberSearchButtonEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x54128d8");
-        public SquadInvitePanelView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadInvitePanelView..ctor"); }
+        public SquadInvitePanelView() { }
     }
 }

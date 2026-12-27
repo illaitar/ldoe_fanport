@@ -18,7 +18,7 @@ namespace Assets.Core.Sync.Controllers.Customization
         {
             get => throw new global::System.NotImplementedException("RVA 0x56808cc");
         }
-        public SyncGenderButtonController(global::LdoeClient.Models.Battle.IAppearanceModel appearanceModel, global::Models.Model.SkinScheme.ISkinSchemeDescription schemeDescription, global::Assets.Core.Sync.Views.Customization.SyncCustomizationGenderButtonView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Customization.SyncGenderButtonController..ctor"); }
+        public SyncGenderButtonController(global::LdoeClient.Models.Battle.IAppearanceModel appearanceModel, global::Models.Model.SkinScheme.ISkinSchemeDescription schemeDescription, global::Assets.Core.Sync.Views.Customization.SyncCustomizationGenderButtonView view) { }
         public void SetScheme(global::Models.Model.SkinScheme.ISkinSchemeDescription schemeDescription) => throw new global::System.NotImplementedException("RVA 0x567c260");
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x56806e0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5680700");

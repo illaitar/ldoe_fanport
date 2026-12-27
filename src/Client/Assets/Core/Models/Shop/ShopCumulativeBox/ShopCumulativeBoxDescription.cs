@@ -9,7 +9,7 @@ namespace Assets.Core.Models.Shop.ShopCumulativeBox
         public global::System.Collections.Generic.List<global::Assets.Core.Models.Shop.ShopCumulativeBox.CoinsStageDescription> CoinsStages { get; }
         public global::Assets.Core.Models.Shop.ShopCumulativeBox.ResourceObservers.CumulativeBoxResourceObserverDescription ResourceObserverDescription { get; }
         public int ResourceStartValue { get; }
-        public ShopCumulativeBoxDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopCumulativeBox.ShopCumulativeBoxDescription..ctor"); }
+        public ShopCumulativeBoxDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public global::Assets.Core.Models.Shop.ShopCumulativeBox.CoinsStageDescription GetCoinsStageDescription(string currentStage) => throw new global::System.NotImplementedException("RVA 0x5be2174");
     }
 }

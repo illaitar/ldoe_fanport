@@ -6,6 +6,6 @@ namespace Assets.Core.Client.RoslynJsonSchemaGeneration
     [global::System.AttributeUsageAttribute((global::System.AttributeTargets)(384))]
     public class RoslynIgnoreMemberAttribute : global::System.Attribute
     {
-        public RoslynIgnoreMemberAttribute() { throw new global::System.NotImplementedException("RVA Assets.Core.Client.RoslynJsonSchemaGeneration.RoslynIgnoreMemberAttribute..ctor"); }
+        public RoslynIgnoreMemberAttribute() { }
     }
 }

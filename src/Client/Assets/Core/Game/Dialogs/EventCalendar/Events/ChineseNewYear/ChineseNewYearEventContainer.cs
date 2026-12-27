@@ -46,6 +46,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.ChineseNewYear
         public override void SetImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x51bda70");
         public void ShowTipText(string tip) => throw new global::System.NotImplementedException("RVA 0x51bda88");
         public void HideTipText() => throw new global::System.NotImplementedException("RVA 0x51bdac8");
-        public ChineseNewYearEventContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.ChineseNewYear.ChineseNewYearEventContainer..ctor"); }
+        public ChineseNewYearEventContainer() { }
     }
 }

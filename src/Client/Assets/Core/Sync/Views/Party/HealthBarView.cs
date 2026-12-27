@@ -27,9 +27,9 @@ namespace Assets.Core.Sync.Views.Party
         public void SetKnockColor() => throw new global::System.NotImplementedException("RVA 0x542cb88");
         public void SetDefaultColor() => throw new global::System.NotImplementedException("RVA 0x542cbb4");
         public void SetHealth(float healthPercent, bool animate) => throw new global::System.NotImplementedException("RVA 0x542cbe0");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x542cc48");
+        private void Update() { }
         private float GetSpeed(float currentValue) => throw new global::System.NotImplementedException("RVA 0x542ce68");
         public void SetRadBlocked(float blockedPercent) => throw new global::System.NotImplementedException("RVA 0x542cebc");
-        public HealthBarView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Party.HealthBarView..ctor"); }
+        public HealthBarView() { }
     }
 }

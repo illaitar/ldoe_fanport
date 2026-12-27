@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
     {
         protected override void InitContent() => throw new global::System.NotImplementedException("RVA 0x49c8df4");
         protected override void TryToBuy() => throw new global::System.NotImplementedException("RVA 0x49c9764");
-        public ShopPackAdvertisementDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackAdvertisementDialogController..ctor"); }
+        public ShopPackAdvertisementDialogController() { }
     }
 }

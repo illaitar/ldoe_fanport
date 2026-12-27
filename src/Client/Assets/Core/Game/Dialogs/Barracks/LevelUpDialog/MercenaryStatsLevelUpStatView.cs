@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.Barracks.LevelUpDialog
         [global::UnityEngine.SerializeField]
         private global::TMPro.CustomText statNewValueLabel;
         public void ReloadView(global::Assets.Core.Manager.GameManager manager, double oldValue, double newValue, string statKey) => throw new global::System.NotImplementedException("RVA 0x52c333c");
-        public MercenaryStatsLevelUpStatView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.MercenaryStatsLevelUpStatView..ctor"); }
+        public MercenaryStatsLevelUpStatView() { }
     }
 }

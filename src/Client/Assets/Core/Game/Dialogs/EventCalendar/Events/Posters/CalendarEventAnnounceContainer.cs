@@ -56,6 +56,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Posters
         public void SetBottomPanelTip(string term, int state, global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x51ab858");
         public void SetEventLockState(int state) => throw new global::System.NotImplementedException("RVA 0x51ab8bc");
         public void SetEventLockText(string text) => throw new global::System.NotImplementedException("RVA 0x51ab8d8");
-        public CalendarEventAnnounceContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Posters.CalendarEventAnnounceContainer..ctor"); }
+        public CalendarEventAnnounceContainer() { }
     }
 }

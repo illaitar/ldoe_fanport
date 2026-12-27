@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         public void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonInfoCardViewDescription description) => throw new global::System.NotImplementedException("RVA 0x4fbdab4");
         public void Show() => throw new global::System.NotImplementedException("RVA 0x4fbdae4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4fbdbd0");
-        public MidSeasonInfoCardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonInfoCardController..ctor"); }
+        public MidSeasonInfoCardController() { }
     }
 }

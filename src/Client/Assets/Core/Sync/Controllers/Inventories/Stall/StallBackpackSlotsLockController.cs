@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
     {
         private readonly global::LdoeClient.Models.Inventories.ISizeInventoryModel _backpack;
         private readonly global::System.Collections.Generic.List<global::LdoeClient.Controllers.Controller> _slotControllers;
-        public StallBackpackSlotsLockController(global::LdoeClient.Models.Inventories.ISizeInventoryModel backpack) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.StallBackpackSlotsLockController..ctor"); }
+        public StallBackpackSlotsLockController(global::LdoeClient.Models.Inventories.ISizeInventoryModel backpack) { }
         private void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x5621b94");
         private void OnSizeChanged(int oldsize, int newsize) => throw new global::System.NotImplementedException("RVA 0x5621f80");
         private void Clear() => throw new global::System.NotImplementedException("RVA 0x5621f98");

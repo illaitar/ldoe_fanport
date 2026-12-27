@@ -34,6 +34,6 @@ namespace Assets.Core.Game.Dialogs.PrizeExchange
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x4ed8b9c");
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x4ed8bcc");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4ed8c6c");
-        public PrizeExchangeDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.PrizeExchange.PrizeExchangeDialog..ctor"); }
+        public PrizeExchangeDialog() { }
     }
 }

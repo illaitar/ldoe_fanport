@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Shop.ReferenceItems
         {
             get => throw new global::System.NotImplementedException("RVA 0x7a91aa4");
         }
-        protected ShopItemReference(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.ShopDialogController shopController, TViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.ReferenceItems.ShopItemReference`1..ctor"); }
+        protected ShopItemReference(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.ShopDialogController shopController, TViewDescription viewDescription) { }
         public abstract global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase GetPackViewDescription();
         public abstract string GetName();
         public abstract void Open();

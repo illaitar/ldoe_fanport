@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         public override void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo singleRewardInfo, string itemsName = default, bool hideTooltip = false) => throw new global::System.NotImplementedException("RVA 0x49d5064");
         public void ShowGlow() => throw new global::System.NotImplementedException("RVA 0x49d4938");
         public void SetFrame(int state) => throw new global::System.NotImplementedException("RVA 0x49d45ec");
-        public ShopPackMysteryBoxDialogItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackMysteryBoxDialogItemController..ctor"); }
+        public ShopPackMysteryBoxDialogItemController() { }
     }
 }

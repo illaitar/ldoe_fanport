@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Sync
     {
         public string Icon { get; }
         public string Name { get; }
-        public SyncStorageRentalPlanViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncStorageRentalPlanViewDescription..ctor"); }
+        public SyncStorageRentalPlanViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

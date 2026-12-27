@@ -19,6 +19,6 @@ namespace Assets.Core.Models.Shop.ShopGacha
         }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward OpenReward { get; }
         public bool ClearAwardedAdditionalRewards { get; }
-        public ShopDotaGachaDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.ShopDotaGachaDescription..ctor"); }
+        public ShopDotaGachaDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

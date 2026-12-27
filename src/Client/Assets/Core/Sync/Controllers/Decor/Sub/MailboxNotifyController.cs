@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub
         private readonly global::UnityEngine.Transform _notifyTransform;
         private readonly global::Assets.Core.Manager.GameManager _gameManager;
         private global::Assets.Core.Game.Battle.NotifyMarkers.NotifyMarkerController _notifyMarkerController;
-        public MailboxNotifyController(global::LdoeClient.Models.Mailbox.IMailboxModel mailbox, global::Assets.Core.Game.Battle.IUiController uiController, global::UnityEngine.Transform notifyTransform, global::Assets.Core.Manager.GameManager gameManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.MailboxNotifyController..ctor"); }
+        public MailboxNotifyController(global::LdoeClient.Models.Mailbox.IMailboxModel mailbox, global::Assets.Core.Game.Battle.IUiController uiController, global::UnityEngine.Transform notifyTransform, global::Assets.Core.Manager.GameManager gameManager) { }
         private void UpdateMarker() => throw new global::System.NotImplementedException("RVA 0x566d16c");
         private void OnMailboxChanged(global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel letter) => throw new global::System.NotImplementedException("RVA 0x566d39c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x566d3a0");

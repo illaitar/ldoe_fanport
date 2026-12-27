@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Controllers
     {
         private readonly global::LdoeClient.Models.IPopularityModel _popularity;
         private readonly global::Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentDescriptionView _view;
-        public MyApartmentPopularityController(global::LdoeClient.Models.IPopularityModel popularity, global::Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentDescriptionView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Controllers.MyApartmentPopularityController..ctor"); }
+        public MyApartmentPopularityController(global::LdoeClient.Models.IPopularityModel popularity, global::Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentDescriptionView view) { }
         private void UpdatePopularity() => throw new global::System.NotImplementedException("RVA 0x54a6750");
         private void OnPopularityChanged() => throw new global::System.NotImplementedException("RVA 0x54a6808");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x54a680c");

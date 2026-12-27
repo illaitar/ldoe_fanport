@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         private void OnGradeCountChanged(int oldValue, int newValue) => throw new global::System.NotImplementedException("RVA 0x5660ea8");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5660eac");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5661040");
-        public SyncBikeNpcController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncBikeNpcController..ctor"); }
+        public SyncBikeNpcController() { }
     }
 }

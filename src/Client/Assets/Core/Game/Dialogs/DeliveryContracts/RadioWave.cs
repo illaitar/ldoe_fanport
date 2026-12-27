@@ -27,10 +27,10 @@ namespace Assets.Core.Game.Dialogs.DeliveryContracts
         [global::UnityEngine.SerializeField]
         private float _targetValue;
         private readonly global::UnityEngine.Vector2[] _points;
-        private void OnEnable() => throw new global::System.NotImplementedException("RVA 0x52042ec");
+        private void OnEnable() { }
         public void Stop(bool immediate = false) => throw new global::System.NotImplementedException("RVA 0x52043bc");
         public void SetRandomValue() => throw new global::System.NotImplementedException("RVA 0x52043cc");
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x520441c");
-        public RadioWave() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.DeliveryContracts.RadioWave..ctor"); }
+        public void Update() { }
+        public RadioWave() { }
     }
 }

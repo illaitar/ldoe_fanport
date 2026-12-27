@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
 {
     public class ShopPackMessageContainer : global::Assets.Core.Game.Shop.Containers.Packs.ShopPackContainer
     {
-        public ShopPackMessageContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopPackMessageContainer..ctor"); }
+        public ShopPackMessageContainer() { }
     }
 }

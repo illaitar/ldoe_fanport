@@ -51,7 +51,7 @@ namespace Assets.Core.Game.Dialogs.Craft.Controllers
         // PORTED_RVA: 0x5218e6c
         private void OnButtonClick()
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (_recipe != null)
             {
                 _recipe.BuyRecipe.BuyReward.Award(_manager.Player);

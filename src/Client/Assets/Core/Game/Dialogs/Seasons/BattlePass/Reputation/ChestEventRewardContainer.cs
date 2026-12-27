@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ChestEventRewardStackController[] RewardStacks;
         public global::TMPro.CustomText AdditionalStacks;
-        public ChestEventRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ChestEventRewardContainer..ctor"); }
+        public ChestEventRewardContainer() { }
     }
 }

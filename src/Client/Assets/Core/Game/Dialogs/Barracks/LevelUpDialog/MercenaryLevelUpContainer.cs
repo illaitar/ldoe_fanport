@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.Barracks.LevelUpDialog
         public global::Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.HoldButton MinusButton;
         public global::UnityEngine.UI.Button ApplyTokenButton;
         public global::UnityEngine.UI.Button BuyResourceButton;
-        public MercenaryLevelUpContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.MercenaryLevelUpContainer..ctor"); }
+        public MercenaryLevelUpContainer() { }
     }
 }

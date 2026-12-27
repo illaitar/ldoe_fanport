@@ -11,7 +11,7 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha
         private readonly global::Assets.Core.Game.Dialogs.CurrencyView.CurrencyViewDescription _currencyViewDescription;
         private readonly global::Assets.Core.Game.Dialogs.CurrencyView.ICurrencyViewInfo _currencyViewInfo;
         private readonly global::UnityEngine.Sprite _inboxSprite;
-        public TradeBuyButtonViewController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Gacha.FullHeightPreviewTradeButtonViewDescription tradeButtonDescription, string inboxSprite, global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.TradeBuyButtonContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.TradeBuyButtonViewController..ctor"); }
+        public TradeBuyButtonViewController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Gacha.FullHeightPreviewTradeButtonViewDescription tradeButtonDescription, string inboxSprite, global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.TradeBuyButtonContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4982a14");
         private void UpdateIcons() => throw new global::System.NotImplementedException("RVA 0x4982b78");
         private void OnInfoChanged() => throw new global::System.NotImplementedException("RVA 0x4982f20");

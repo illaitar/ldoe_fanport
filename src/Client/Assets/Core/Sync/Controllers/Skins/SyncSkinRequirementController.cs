@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Skins
     {
         private readonly global::Assets.Core.Models.DomainSpecificLanguage.Requirement.RequirementObserver.IRequirementObserver _observer;
         public event global::System.Action Completed;
-        public SyncSkinRequirementController(global::Assets.Core.Models.Sync.Skins.SyncSkinDescription skinDescription, global::Assets.Core.Models.Users.Player player) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Skins.SyncSkinRequirementController..ctor"); }
+        public SyncSkinRequirementController(global::Assets.Core.Models.Sync.Skins.SyncSkinDescription skinDescription, global::Assets.Core.Models.Users.Player player) { }
         public bool Check() => throw new global::System.NotImplementedException("RVA 0x55def34");
         private void OnCompleted(global::Assets.Core.Models.DomainSpecificLanguage.Requirement.RequirementObserver.IRequirementObserver observer) => throw new global::System.NotImplementedException("RVA 0x55e0258");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55e0274");

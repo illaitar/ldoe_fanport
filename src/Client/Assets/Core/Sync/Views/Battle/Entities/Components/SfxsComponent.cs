@@ -9,8 +9,8 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         [global::UnityEngine.SerializeField]
         private global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.Battle.Entities.Components.SfxInstanceControllerValue> _list;
         private readonly global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Sync.Views.Battle.Entities.Components.SfxInstanceControllerValue> _values;
-        public void OnBeforeSerialize() => throw new global::System.NotImplementedException("RVA 0x54bd750");
-        public void OnAfterDeserialize() => throw new global::System.NotImplementedException("RVA 0x54bd754");
+        public void OnBeforeSerialize() { }
+        public void OnAfterDeserialize() { }
         public void PlaySfx(string id, global::UnityEngine.Vector3 targetPosition, global::UnityEngine.Vector3 sourcePosition) => throw new global::System.NotImplementedException("RVA 0x54b8bd8");
         public void PlaySfx(string id, global::UnityEngine.Vector3 targetPosition, global::UnityEngine.Quaternion targetRotation, global::UnityEngine.Transform parentTransform = default) => throw new global::System.NotImplementedException("RVA 0x54b8bd8");
         public void PlaySfx(string id) => throw new global::System.NotImplementedException("RVA 0x54b8bd8");
@@ -21,6 +21,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         private bool TryGetValue(string id, out global::Assets.Core.Sync.Views.Battle.Entities.Components.SfxInstanceControllerValue value) => throw new global::System.NotImplementedException("RVA 0x54bd930");
         public override void Attach() => throw new global::System.NotImplementedException("RVA 0x54bdb80");
         public override void Detach() => throw new global::System.NotImplementedException("RVA 0x54bdcf8");
-        public SfxsComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.SfxsComponent..ctor"); }
+        public SfxsComponent() { }
     }
 }

@@ -6,7 +6,7 @@ namespace Assets.Core.Game.Shop.Controllers.SyncDaily
     public abstract class DailyShopProductController : global::LdoeClient.Controllers.Controller
     {
         protected readonly global::Models.Model.DailyShop.IDailyShopProductDescription _product;
-        protected DailyShopProductController(global::Models.Model.DailyShop.IDailyShopProductDescription product) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.SyncDaily.DailyShopProductController..ctor"); }
+        protected DailyShopProductController(global::Models.Model.DailyShop.IDailyShopProductDescription product) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x4944108");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x494410c");
     }

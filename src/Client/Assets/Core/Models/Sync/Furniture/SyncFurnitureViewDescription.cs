@@ -16,7 +16,7 @@ namespace Assets.Core.Models.Sync.Furniture
         public bool CustomizationFurniture { get; }
         public string UseAnimation { get; set; }
         public string UseSound { get; set; }
-        public SyncFurnitureViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Furniture.SyncFurnitureViewDescription..ctor"); }
+        public SyncFurnitureViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         private void DebugAddressables() => throw new global::System.NotImplementedException("RVA 0x5bb3a3c");
     }
 }

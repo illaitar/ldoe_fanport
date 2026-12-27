@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.DailyLoginEventPanel
         public int RarityState { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward Reward { get; }
         public string RandomId { get; }
-        public DailyLoginItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.DailyLoginEventPanel.DailyLoginItemDescription..ctor"); }
+        public DailyLoginItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

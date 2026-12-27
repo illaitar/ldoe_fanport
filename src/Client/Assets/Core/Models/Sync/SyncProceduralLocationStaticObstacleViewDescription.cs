@@ -7,7 +7,7 @@ namespace Assets.Core.Models.Sync
     {
         public global::UnityEngine.Vector3 Rotation { get; }
         public string PrefabAddressables { get; }
-        public SyncProceduralLocationStaticObstacleViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncProceduralLocationStaticObstacleViewDescription..ctor"); }
+        public SyncProceduralLocationStaticObstacleViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         private void DebugAddressables() => throw new global::System.NotImplementedException("RVA 0x5ba5250");
     }
 }

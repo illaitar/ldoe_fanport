@@ -7,6 +7,6 @@ namespace Assets.Core.Sync.Controllers.Inventories.Drag.Implementations
     {
         protected override void Attach(global::LdoeClient.Models.Battle.Stalls.IStallItemModel item) => throw new global::System.NotImplementedException("RVA 0x5636210");
         protected override void Detach(global::LdoeClient.Models.Battle.Stalls.IStallItemModel item) => throw new global::System.NotImplementedException("RVA 0x5636480");
-        public StallInterruptDragModel() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Drag.Implementations.StallInterruptDragModel..ctor"); }
+        public StallInterruptDragModel() { }
     }
 }

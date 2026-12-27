@@ -18,7 +18,7 @@ namespace Assets.Core.Models.Shop.Model
         {
             get => throw new global::System.NotImplementedException("RVA 0x5c07b24");
         }
-        public StandardShopPackModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase description, global::System.Collections.Generic.IDictionary<string, object> initNode) : base((global::Assets.Core.Models.Entity.EntityContext)default, (global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.StandardShopPackModel..ctor"); }
+        public StandardShopPackModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase description, global::System.Collections.Generic.IDictionary<string, object> initNode) : base((global::Assets.Core.Models.Entity.EntityContext)default, (global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase)default, initNode) { }
         public bool IsSale() => throw new global::System.NotImplementedException("RVA 0x5c072dc");
         protected override void OnFinishPayment(string transactionId, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x5c07318");
         private void AddMainLimit(int amount) => throw new global::System.NotImplementedException("RVA 0x5c07904");

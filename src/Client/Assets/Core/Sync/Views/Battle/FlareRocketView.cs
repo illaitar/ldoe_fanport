@@ -22,6 +22,6 @@ namespace Assets.Core.Sync.Views.Battle
         public void Init(global::Assets.Core.Manager.IObjectsCacheManager cacheManager) => throw new global::System.NotImplementedException("RVA 0x54b2e8c");
         public void Play(float duration, global::System.Action update, global::System.Action onElapsed) => throw new global::System.NotImplementedException("RVA 0x54b2e94");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x54b2eac");
-        public FlareRocketView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.FlareRocketView..ctor"); }
+        public FlareRocketView() { }
     }
 }

@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.TargetSystem.Views
         private global::UnityEngine.UI.Image _image;
         public void SetColor(global::UnityEngine.Color color) => throw new global::System.NotImplementedException("RVA 0x54d8554");
         public void SetRange(int min, int max) => throw new global::System.NotImplementedException("RVA 0x54d85bc");
-        public RangeRadiationView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Views.RangeRadiationView..ctor"); }
+        public RangeRadiationView() { }
     }
 }

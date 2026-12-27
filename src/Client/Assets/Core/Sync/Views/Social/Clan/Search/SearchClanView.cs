@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Search
         public void SetLevel(string level) => throw new global::System.NotImplementedException("RVA 0x54225fc");
         public void SetJoinType(string joinType) => throw new global::System.NotImplementedException("RVA 0x5422614");
         public void SetSelected(bool isSelect) => throw new global::System.NotImplementedException("RVA 0x542262c");
-        public SearchClanView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Search.SearchClanView..ctor"); }
+        public SearchClanView() { }
     }
 }

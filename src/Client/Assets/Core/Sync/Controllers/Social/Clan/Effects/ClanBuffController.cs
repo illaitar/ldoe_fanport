@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Effects
         private readonly global::Assets.Core.Sync.Views.Social.Clan.Effects.ClanBuffView _view;
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Rating.SyncBuffViewDescription> _buffsViewDescriptions;
         private readonly global::Models.Model.Buffs.IBuffs _buffs;
-        public ClanBuffController(global::Models.Model.ClanMemberBuffs.IClanMemberBuffs memberBuffs, global::LdoeClient.Models.Clan.IClanMemberModel member, global::Assets.Core.Sync.Views.Social.Clan.Effects.ClanBuffView view, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Rating.SyncBuffViewDescription> buffsViewDescriptions, global::Models.Model.Buffs.IBuffs buffs) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Effects.ClanBuffController..ctor"); }
+        public ClanBuffController(global::Models.Model.ClanMemberBuffs.IClanMemberBuffs memberBuffs, global::LdoeClient.Models.Clan.IClanMemberModel member, global::Assets.Core.Sync.Views.Social.Clan.Effects.ClanBuffView view, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Rating.SyncBuffViewDescription> buffsViewDescriptions, global::Models.Model.Buffs.IBuffs buffs) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55d9c3c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55da398");
     }

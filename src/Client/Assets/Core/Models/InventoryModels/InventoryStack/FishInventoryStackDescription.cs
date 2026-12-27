@@ -62,7 +62,7 @@ namespace Assets.Core.Models.InventoryModels.InventoryStack
             RecordResource = descrNode.GetString("record_resource", "");
             IsMobile = descrNode.GetBool("is_mobile", true);
             IsFullNotification = descrNode.GetBool("is_full_notification", true);
-            FishCatchSound = descrNode.GetString("fish_catch_sound", "sounds/fishing/catch_fish");
+            FishCatchSound = descrNode.GetString("fish_catch_sound", "sounds_fishing_catch_fish");
         }
     }
 }

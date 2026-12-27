@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Dialogs.ShipGacha
         public void ShowItemsSendMessage() => throw new global::System.NotImplementedException("RVA 0x4e28428");
         public void HideItemsSendMessage() => throw new global::System.NotImplementedException("RVA 0x4e28464");
         public void ResetItemsSendMessage() => throw new global::System.NotImplementedException("RVA 0x4e284a0");
-        public ShipGachaButtonsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.ShipGacha.ShipGachaButtonsContainer..ctor"); }
+        public ShipGachaButtonsContainer() { }
     }
 }

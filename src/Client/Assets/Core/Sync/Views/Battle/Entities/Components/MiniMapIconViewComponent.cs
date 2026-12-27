@@ -21,7 +21,7 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         [global::UnityEngine.SerializeField]
         private float _scale;
         private global::UnityEngine.Mesh _mesh;
-        private void Start() => throw new global::System.NotImplementedException("RVA 0x54bcc40");
+        private void Start() { }
         private void RecalculateDepth() => throw new global::System.NotImplementedException("RVA 0x54bcd58");
         public void SetMesh(global::UnityEngine.Mesh mesh) => throw new global::System.NotImplementedException("RVA 0x54bcb84");
         public global::UnityEngine.Mesh GetMesh() => throw new global::System.NotImplementedException("RVA 0x54bcf4c");
@@ -32,6 +32,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         public void SetRotation(float angle) => throw new global::System.NotImplementedException("RVA 0x54bd020");
         public void SetFixedRotation() => throw new global::System.NotImplementedException("RVA 0x54bcebc");
         public void DiscardRotation() => throw new global::System.NotImplementedException("RVA 0x54b8758");
-        public MiniMapIconViewComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent..ctor"); }
+        public MiniMapIconViewComponent() { }
     }
 }

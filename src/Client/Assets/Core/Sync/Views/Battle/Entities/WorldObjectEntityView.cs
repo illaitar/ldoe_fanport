@@ -31,6 +31,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
         public void PlayVfxCoroutine(float delay) => throw new global::System.NotImplementedException("RVA 0x54b8e64");
         public void StopDelayedAnimations() => throw new global::System.NotImplementedException("RVA 0x54b8ef8");
         private global::System.Collections.IEnumerator DelayedAnimationCoroutine(int id, string trigger, float delay) => throw new global::System.NotImplementedException("RVA 0x54b8dc4");
-        public WorldObjectEntityView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.WorldObjectEntityView..ctor"); }
+        public WorldObjectEntityView() { }
     }
 }

@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers
     {
         private readonly global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.LevelBattlePassView _view;
         private readonly global::LdoeClient.Models.BattlePass.IBattlePassLevelModel _levelModel;
-        public LevelBattlePassController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.LevelBattlePassView view, global::LdoeClient.Models.BattlePass.IBattlePassLevelModel levelModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.LevelBattlePassController..ctor"); }
+        public LevelBattlePassController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.LevelBattlePassView view, global::LdoeClient.Models.BattlePass.IBattlePassLevelModel levelModel) { }
         private void UpdateExperience() => throw new global::System.NotImplementedException("RVA 0x54999c0");
         private void UpdateLevel() => throw new global::System.NotImplementedException("RVA 0x5499c48");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5499da0");

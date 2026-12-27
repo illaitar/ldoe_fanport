@@ -10,9 +10,9 @@ namespace Assets.Core.Game.Shop.CategoryRibbonBuilders
         protected readonly global::Assets.Core.Game.Shop.Container.ShopCategoryContainer _container;
         public bool IsActive { get; private set; }
         public bool IsUpdatable { get; protected set; }
-        protected ShopCategoryRibbonBuilder(global::Assets.Core.Manager.GameManager manager, TViewDescription viewDescription, global::Assets.Core.Game.Shop.Container.ShopCategoryContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.CategoryRibbonBuilders.ShopCategoryRibbonBuilder`1..ctor"); }
+        protected ShopCategoryRibbonBuilder(global::Assets.Core.Manager.GameManager manager, TViewDescription viewDescription, global::Assets.Core.Game.Shop.Container.ShopCategoryContainer container) { }
         public void Build() => throw new global::System.NotImplementedException("RVA 0x7a91a24");
-        public virtual void Update() => throw new global::System.NotImplementedException("RVA 0x7a91a38");
+        public virtual void Update() { }
         protected abstract void OnBuilding();
         protected void CallCompleted() => throw new global::System.NotImplementedException("RVA 0x7a91a3c");
     }

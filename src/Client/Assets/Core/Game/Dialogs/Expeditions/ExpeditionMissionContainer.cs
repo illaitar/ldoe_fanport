@@ -45,6 +45,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void SetState(int state) => throw new global::System.NotImplementedException("RVA 0x518762c");
         public void SetActiveProgressBar(bool isActive) => throw new global::System.NotImplementedException("RVA 0x5187648");
         public void SetSelected(bool isSelected) => throw new global::System.NotImplementedException("RVA 0x5187654");
-        public ExpeditionMissionContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ExpeditionMissionContainer..ctor"); }
+        public ExpeditionMissionContainer() { }
     }
 }

@@ -12,7 +12,7 @@ namespace Assets.Core.Models.Coop
         private readonly global::Models.PartyRoom.PartyRoomInvites _battleInvitesModel;
         private readonly global::Models.Entities.PartyRoom.PartyMembersModel _syncPartyModel;
         private readonly global::Assets.Core.Game.Dialogs.SystemNotificationDialog _notificationDialog;
-        public CoopInvitesController(global::Assets.Core.Models.Users.Player player) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Coop.CoopInvitesController..ctor"); }
+        public CoopInvitesController(global::Assets.Core.Models.Users.Player player) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x5e30a24");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x5e31414");
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x5e30a28");

@@ -11,7 +11,7 @@ namespace Assets.Core.Game.Dialogs.Coop
         private readonly global::LdoeClient.Models.IUserModel _userModel;
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Coop.CoopLeaderboardClanPanel> _clanPanels;
         private bool _isAttached;
-        public CoopLeaderboardClansRatingPanelController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.CoopLeaderboardClansRatingPanelContainer container, global::LdoeClient.Models.Tournaments.TournamentMemberModelController tournamentMember) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopLeaderboardClansRatingPanelController..ctor"); }
+        public CoopLeaderboardClansRatingPanelController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.CoopLeaderboardClansRatingPanelContainer container, global::LdoeClient.Models.Tournaments.TournamentMemberModelController tournamentMember) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x523f998");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x523fe7c");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x523fd7c");

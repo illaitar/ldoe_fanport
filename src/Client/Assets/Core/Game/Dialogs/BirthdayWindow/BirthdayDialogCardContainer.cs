@@ -63,7 +63,7 @@ namespace Assets.Core.Game.Dialogs.BirthdayWindow
         public void ResetItemAnimation(global::System.Action animationEndedCallback, global::System.Action rerollAnimationHalfPlayer) => throw new global::System.NotImplementedException("RVA 0x52982e8");
         private global::System.Collections.IEnumerator RerollAnimation(global::System.Action firstStageEndedCallback, global::System.Action rerollAnimationHalfPlayer) => throw new global::System.NotImplementedException("RVA 0x5299c1c");
         public void StopClaimAnimation() => throw new global::System.NotImplementedException("RVA 0x5298cf8");
-        private void OnDisable() => throw new global::System.NotImplementedException("RVA 0x5299ce0");
-        public BirthdayDialogCardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogCardContainer..ctor"); }
+        private void OnDisable() { }
+        public BirthdayDialogCardContainer() { }
     }
 }

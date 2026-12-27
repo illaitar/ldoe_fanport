@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Social.Invites
         private readonly global::Assets.Core.Sync.Controllers.Social.Invites.SquadReadyCheckFailModel _readyCheckFailModel;
         private readonly global::Assets.Core.Sync.Views.Social.Invites.SquadCountdownDialogView _inviteView;
         private readonly global::Assets.Core.Game.Dialogs.SystemNotificationDialog _notificationDialog;
-        public SquadFailInviteController(global::Assets.Core.Sync.Controllers.Social.Invites.SquadReadyCheckFailModel readyCheckFailModel, global::Assets.Core.Sync.Views.Social.Invites.SquadCountdownDialogView inviteView, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Invites.SquadFailInviteController..ctor"); }
+        public SquadFailInviteController(global::Assets.Core.Sync.Controllers.Social.Invites.SquadReadyCheckFailModel readyCheckFailModel, global::Assets.Core.Sync.Views.Social.Invites.SquadCountdownDialogView inviteView, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog) { }
         private void OnReadyCheckFailed(string reason) => throw new global::System.NotImplementedException("RVA 0x55afae4");
         private void HandleFail() => throw new global::System.NotImplementedException("RVA 0x55afae8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55afb60");

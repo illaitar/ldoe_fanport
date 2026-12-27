@@ -30,6 +30,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation
         private void RemoveListeners() => throw new global::System.NotImplementedException("RVA 0x5172dc4");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x5172f6c");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x5172fd4");
-        public GenesisReputationDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.GenesisReputationDialog..ctor"); }
+        public GenesisReputationDialog() { }
     }
 }

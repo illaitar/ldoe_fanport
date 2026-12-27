@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Controllers.Inventories.Behaviours
         protected void CallStateUpdate() => throw new global::System.NotImplementedException("RVA 0x563ce20");
         public virtual void Activate() => throw new global::System.NotImplementedException("RVA 0x563ce3c");
         public virtual void Deactivate() => throw new global::System.NotImplementedException("RVA 0x563ce40");
-        protected InventoryItemBehaviour() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Behaviours.InventoryItemBehaviour..ctor"); }
+        protected InventoryItemBehaviour() { }
     }
 }

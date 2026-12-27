@@ -6,7 +6,7 @@ namespace Assets.Core.Game.Shop.Views.Packs.ShowRewards
     public class ShopPackDotaGachaShowRewardViewDescription : global::Assets.Core.Game.Shop.Views.Packs.ShowRewards.ShopPackShowRewardViewDescription
     {
         private readonly string _gachaId;
-        public ShopPackDotaGachaShowRewardViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShowRewards.ShopPackDotaGachaShowRewardViewDescription..ctor"); }
+        public ShopPackDotaGachaShowRewardViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         protected override global::System.Collections.Generic.IList<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> RewardsToShow(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x489f9c8");
     }
 }

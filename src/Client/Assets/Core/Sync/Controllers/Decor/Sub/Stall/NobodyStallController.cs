@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.Stall
     public class NobodyStallController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::Assets.Core.Sync.Views.Market.SyncMarketView _view;
-        public NobodyStallController(global::Assets.Core.Sync.Views.Market.SyncMarketView view, global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription minimapViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.Stall.NobodyStallController..ctor"); }
+        public NobodyStallController(global::Assets.Core.Sync.Views.Market.SyncMarketView view, global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription minimapViewDescription) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x566ead8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x566eafc");
     }

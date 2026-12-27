@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.BikeSkin
         private void OnFailedBought() => throw new global::System.NotImplementedException("RVA 0x49e4744");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x49e4754");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x49e4a38");
-        public DailyShopBikeSkinDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.BikeSkin.DailyShopBikeSkinDialog..ctor"); }
+        public DailyShopBikeSkinDialog() { }
     }
 }

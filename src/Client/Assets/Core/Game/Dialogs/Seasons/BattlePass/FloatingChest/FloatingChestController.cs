@@ -29,6 +29,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x4e7b474");
         private void OnBottomPanelButtonActionCompleted() => throw new global::System.NotImplementedException("RVA 0x4e7b58c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e7b5d8");
-        public FloatingChestController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestController..ctor"); }
+        public FloatingChestController() { }
     }
 }

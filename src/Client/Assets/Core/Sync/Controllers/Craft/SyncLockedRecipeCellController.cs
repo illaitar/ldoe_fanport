@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Controllers.Craft
             get => throw new global::System.NotImplementedException("RVA 0x56854a8");
         }
         public int BusinessGrade { get; }
-        public SyncLockedRecipeCellController(global::Assets.Core.Sync.Views.Craft.SyncRecipeCellView view, global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Sync.Controllers.Craft.ISyncRecipeCellController> selection, int businessGrade) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Craft.SyncLockedRecipeCellController..ctor"); }
+        public SyncLockedRecipeCellController(global::Assets.Core.Sync.Views.Craft.SyncRecipeCellView view, global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Sync.Controllers.Craft.ISyncRecipeCellController> selection, int businessGrade) { }
         public void SetSelected(bool selected) => throw new global::System.NotImplementedException("RVA 0x56852f4");
         private void OnClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5685324");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5685378");

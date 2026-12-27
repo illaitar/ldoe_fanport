@@ -63,6 +63,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::Assets.Core.Game.UI.State.StateElementBase InteractableFrameState { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Game.UI.State.StateElementBase BackgroundState { get; private set; }
-        public CoopStartPartyMemberContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopStartPartyMemberContainer..ctor"); }
+        public CoopStartPartyMemberContainer() { }
     }
 }

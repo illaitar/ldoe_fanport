@@ -9,6 +9,6 @@ namespace Assets.Core.Models.Rfm
         public double TimerWarningPeriod { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement RfmAvailableRequirement { get; }
         public string RandomId { get; }
-        public RfmOffersDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Rfm.RfmOffersDescription..ctor"); }
+        public RfmOffersDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

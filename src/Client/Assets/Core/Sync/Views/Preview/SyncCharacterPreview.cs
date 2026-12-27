@@ -43,6 +43,6 @@ namespace Assets.Core.Sync.Views.Preview
         protected override void CreateObjects(global::Assets.Core.Manager.GameManager gameManager) => throw new global::System.NotImplementedException("RVA 0x542b2d0");
         protected override void ReleaseObjects() => throw new global::System.NotImplementedException("RVA 0x542b6bc");
         protected override void DrawObjects() => throw new global::System.NotImplementedException("RVA 0x542b788");
-        public SyncCharacterPreview() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Preview.SyncCharacterPreview..ctor"); }
+        public SyncCharacterPreview() { }
     }
 }

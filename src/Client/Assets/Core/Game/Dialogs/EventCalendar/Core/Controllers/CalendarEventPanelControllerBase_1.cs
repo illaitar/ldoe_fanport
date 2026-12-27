@@ -22,7 +22,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Controllers
         {
             get => throw new global::System.NotImplementedException("RVA 0x81202e0");
         }
-        protected CalendarEventPanelControllerBase(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items.IEventCalendarItemModel itemModel, TContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Controllers.CalendarEventPanelControllerBase`1..ctor"); }
+        protected CalendarEventPanelControllerBase(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items.IEventCalendarItemModel itemModel, TContainer container) { }
         public void Init() => throw new global::System.NotImplementedException("RVA 0x8120348");
         public void Show() => throw new global::System.NotImplementedException("RVA 0x8120368");
         private void UpdateTutorialButton() => throw new global::System.NotImplementedException("RVA 0x812055c");

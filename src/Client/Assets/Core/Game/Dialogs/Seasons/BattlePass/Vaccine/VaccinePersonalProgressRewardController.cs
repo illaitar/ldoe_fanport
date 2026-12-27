@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e46240");
         private void UpdateRewardStackInfo() => throw new global::System.NotImplementedException("RVA 0x4e45fd0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e46288");
-        public VaccinePersonalProgressRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccinePersonalProgressRewardController..ctor"); }
+        public VaccinePersonalProgressRewardController() { }
     }
 }

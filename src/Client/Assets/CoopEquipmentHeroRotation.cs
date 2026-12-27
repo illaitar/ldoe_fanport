@@ -8,6 +8,6 @@ namespace Assets
         [field: global::UnityEngine.SerializeField]
         public global::UnityEngine.UI.Button TargetButton { get; private set; }
         public void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x53c6da0");
-        public CoopEquipmentHeroRotation() { throw new global::System.NotImplementedException("RVA Assets.CoopEquipmentHeroRotation..ctor"); }
+        public CoopEquipmentHeroRotation() { }
     }
 }

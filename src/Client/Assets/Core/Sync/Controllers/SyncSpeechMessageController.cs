@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.BattleEntitiesController _battleEntitiesController;
         private readonly global::LdoeClient.Models.Battle.IHealthModel _healthModel;
         private readonly global::LdoeClient.Models.Chat.LocalChatModel _chatModel;
-        public SyncSpeechMessageController(global::Assets.Core.Any.SpeechHud.SpeechController speechController, global::Assets.Core.Sync.Controllers.Battle.Entities.BattleEntitiesController battleEntitiesController, global::LdoeClient.Models.Chat.IChatsModel chatModel, global::LdoeClient.Models.Battle.IHealthModel healthModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.SyncSpeechMessageController..ctor"); }
+        public SyncSpeechMessageController(global::Assets.Core.Any.SpeechHud.SpeechController speechController, global::Assets.Core.Sync.Controllers.Battle.Entities.BattleEntitiesController battleEntitiesController, global::LdoeClient.Models.Chat.IChatsModel chatModel, global::LdoeClient.Models.Battle.IHealthModel healthModel) { }
         private void OnChatModelUpdated(global::LdoeClient.Models.Chat.MessageValue.IMessageValue message) => throw new global::System.NotImplementedException("RVA 0x55308b4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5530a84");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5530b94");

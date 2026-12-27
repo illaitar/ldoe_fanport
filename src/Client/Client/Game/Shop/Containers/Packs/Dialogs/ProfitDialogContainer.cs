@@ -9,6 +9,6 @@ namespace Client.Game.Shop.Containers.Packs.Dialogs
         public global::TMPro.CustomText ProfitLabel;
         public void SetProfit(string profit) => throw new global::System.NotImplementedException("RVA 0x4fed3d0");
         public void HideProfit() => throw new global::System.NotImplementedException("RVA 0x4fed4c4");
-        public ProfitDialogContainer() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Containers.Packs.Dialogs.ProfitDialogContainer..ctor"); }
+        public ProfitDialogContainer() { }
     }
 }

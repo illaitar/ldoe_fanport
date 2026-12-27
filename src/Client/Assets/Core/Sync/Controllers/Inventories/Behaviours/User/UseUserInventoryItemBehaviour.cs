@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Behaviours.User
         private readonly global::Assets.Core.Sync.Controllers.Inventories.InventoriesItemManager _itemManager;
         private readonly global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription _viewDescription;
         private readonly global::LdoeClient.Models.Fields.LimitedResourceField _urineResource;
-        public UseUserInventoryItemBehaviour(global::LdoeClient.Models.IUserModel userModel, global::LdoeClient.Models.Inventories.InventorySlotValue slotValue, global::Assets.Core.Sync.Controllers.Inventories.InventoriesItemManager itemManager, global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Behaviours.User.UseUserInventoryItemBehaviour..ctor"); }
+        public UseUserInventoryItemBehaviour(global::LdoeClient.Models.IUserModel userModel, global::LdoeClient.Models.Inventories.InventorySlotValue slotValue, global::Assets.Core.Sync.Controllers.Inventories.InventoriesItemManager itemManager, global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription viewDescription) { }
         public override bool Check() => throw new global::System.NotImplementedException("RVA 0x563de28");
         public override void Use() => throw new global::System.NotImplementedException("RVA 0x563e0a0");
         public override string GetButtonLabel() => throw new global::System.NotImplementedException("RVA 0x563e0c8");

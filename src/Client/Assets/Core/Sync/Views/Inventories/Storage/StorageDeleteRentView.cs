@@ -26,6 +26,6 @@ namespace Assets.Core.Sync.Views.Inventories.Storage
         private void OnClick(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5433160");
         public void AddListeners() => throw new global::System.NotImplementedException("RVA 0x543317c");
         public void RemoveListeners() => throw new global::System.NotImplementedException("RVA 0x543320c");
-        public StorageDeleteRentView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.Storage.StorageDeleteRentView..ctor"); }
+        public StorageDeleteRentView() { }
     }
 }

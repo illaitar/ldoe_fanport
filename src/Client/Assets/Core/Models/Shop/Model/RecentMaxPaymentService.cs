@@ -11,8 +11,8 @@ namespace Assets.Core.Models.Shop.Model
         public bool IsInitialized { get; private set; }
         public int Value { get; private set; }
         public long Ts { get; private set; }
-        internal RecentMaxPaymentService(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Models.Shop.Model.IShopPacksSource packsSource, bool isInitialized, int value, long ts) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.RecentMaxPaymentService..ctor"); }
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x5bff190");
+        internal RecentMaxPaymentService(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Models.Shop.Model.IShopPacksSource packsSource, bool isInitialized, int value, long ts) { }
+        public void Update() { }
         private void OnTransactionsInitialized() => throw new global::System.NotImplementedException("RVA 0x5bff3cc");
         private void AttachTransactions() => throw new global::System.NotImplementedException("RVA 0x5bff464");
         private void Recalculate() => throw new global::System.NotImplementedException("RVA 0x5bff284");

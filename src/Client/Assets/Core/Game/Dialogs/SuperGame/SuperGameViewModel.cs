@@ -16,7 +16,7 @@ namespace Assets.Core.Game.Dialogs.SuperGame
         private readonly global::Assets.Core.Game.Dialogs.SuperGame.Descriptions.SuperGameRewardViewDescription _rewardView;
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.SuperGame.Descriptions.SuperGameRewardViewDescription> _attemptedRewards;
         private readonly global::Assets.Core.Models.Arguments.IArguments _args;
-        public SuperGameViewModel(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.SuperGame.Descriptions.SuperGameDialogViewDescription view) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.SuperGame.SuperGameViewModel..ctor"); }
+        public SuperGameViewModel(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.SuperGame.Descriptions.SuperGameDialogViewDescription view) { }
         private global::Assets.Core.Game.Dialogs.SuperGame.Descriptions.SuperGameRewardPoolViewDescription GetAttemptedPool() => throw new global::System.NotImplementedException("RVA 0x4ddd084");
         public global::System.Collections.Generic.List<int> GetCoins() => throw new global::System.NotImplementedException("RVA 0x4ddb6dc");
         public global::Assets.Core.Game.Dialogs.SuperGame.Descriptions.SuperGameRewardViewDescription GetRewardView() => throw new global::System.NotImplementedException("RVA 0x4ddd4c4");

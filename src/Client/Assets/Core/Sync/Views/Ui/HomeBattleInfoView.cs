@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Ui
         public void SetActive(bool value) => throw new global::System.NotImplementedException("RVA 0x540f7d4");
         public void SetName(string str) => throw new global::System.NotImplementedException("RVA 0x540f7f4");
         public void SetPopularity(long value) => throw new global::System.NotImplementedException("RVA 0x540f874");
-        public HomeBattleInfoView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.HomeBattleInfoView..ctor"); }
+        public HomeBattleInfoView() { }
     }
 }

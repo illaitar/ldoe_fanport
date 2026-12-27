@@ -45,6 +45,6 @@ namespace Assets.Core.Sync.Views.BuilderShop
         public void SetEnableWall(bool value) => throw new global::System.NotImplementedException("RVA 0x54aeaec");
         private void EnableTarget() => throw new global::System.NotImplementedException("RVA 0x54aeaa0");
         private void DisableTarget() => throw new global::System.NotImplementedException("RVA 0x54ae9cc");
-        public BuilderShopSlotView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.BuilderShop.BuilderShopSlotView..ctor"); }
+        public BuilderShopSlotView() { }
     }
 }

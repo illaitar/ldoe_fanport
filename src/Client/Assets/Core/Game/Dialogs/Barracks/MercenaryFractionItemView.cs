@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x52bc260");
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x52bc5b0");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x52bc5cc");
-        public MercenaryFractionItemView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.MercenaryFractionItemView..ctor"); }
+        public MercenaryFractionItemView() { }
     }
 }

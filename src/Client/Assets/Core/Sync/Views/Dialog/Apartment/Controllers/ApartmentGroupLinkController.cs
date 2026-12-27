@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Controllers
         private readonly global::LdoeClient.Models.Battle.ITickModel _tickModel;
         private readonly bool _isOnTop;
         private readonly float _topLinkOffset;
-        public ApartmentGroupLinkController(global::Assets.Core.Sync.Views.Dialog.Apartment.Views.ApartmentGroupLinkView view, global::UnityEngine.RectTransform focusedTransform, global::UnityEngine.UI.ScrollRect scroll, global::LdoeClient.Models.Battle.ITickModel tickModel, bool isOnTop, float topLinkOffset) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Controllers.ApartmentGroupLinkController..ctor"); }
+        public ApartmentGroupLinkController(global::Assets.Core.Sync.Views.Dialog.Apartment.Views.ApartmentGroupLinkView view, global::UnityEngine.RectTransform focusedTransform, global::UnityEngine.UI.ScrollRect scroll, global::LdoeClient.Models.Battle.ITickModel tickModel, bool isOnTop, float topLinkOffset) { }
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x54a34f8");
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x54a360c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x54a3784");

@@ -68,6 +68,6 @@ namespace Assets.Core.Game.Shop.Views.SyncDaily
         public void SetRare(int rare) => throw new global::System.NotImplementedException("RVA 0x4891790");
         public void SetPriceAmount(int value) => throw new global::System.NotImplementedException("RVA 0x48917ac");
         public void SetPriceImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x48917ec");
-        public DailyShopSlotView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.SyncDaily.DailyShopSlotView..ctor"); }
+        public DailyShopSlotView() { }
     }
 }

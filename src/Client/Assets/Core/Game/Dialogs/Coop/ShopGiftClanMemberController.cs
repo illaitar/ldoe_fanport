@@ -23,7 +23,7 @@ namespace Assets.Core.Game.Dialogs.Coop
         {
             get => throw new global::System.NotImplementedException("RVA 0x52443cc");
         }
-        public ShopGiftClanMemberController(global::Assets.Core.Manager.GameManager manager, global::LdoeClient.Models.Clan.IClanMemberModel model, global::Assets.Core.Game.Dialogs.Coop.Start.CoopClanMemberContainer container, global::Assets.Core.Game.Dialogs.Coop.Start.ShopGiftClanMemberDialogViewDescription dialogViewDescription, global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext, string packId) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.ShopGiftClanMemberController..ctor"); }
+        public ShopGiftClanMemberController(global::Assets.Core.Manager.GameManager manager, global::LdoeClient.Models.Clan.IClanMemberModel model, global::Assets.Core.Game.Dialogs.Coop.Start.CoopClanMemberContainer container, global::Assets.Core.Game.Dialogs.Coop.Start.ShopGiftClanMemberDialogViewDescription dialogViewDescription, global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext, string packId) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x524465c");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x5244eb8");
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x5244c20");

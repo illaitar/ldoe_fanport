@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Views.Dialog.Shower
         private readonly global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel _playerModel;
         private readonly int _targetId;
         private readonly global::Models.Model.SpellCustomScripts.TakeShowerSpellCustomScriptDescription _spellData;
-        public UseShowerController(global::UnityEngine.UI.Button button, global::TMPro.CustomText progressText, global::LdoeClient.Senders.Battle.UidSpellSender sender, global::LdoeClient.Controllers.SyncUnreliableUdpInputGenerator.BattleSyncUnreliableUdpInputGenerator inputGenerator, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerModel, int targetId, global::Models.Model.SpellCustomScripts.TakeShowerSpellCustomScriptDescription spellData) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Shower.UseShowerController..ctor"); }
+        public UseShowerController(global::UnityEngine.UI.Button button, global::TMPro.CustomText progressText, global::LdoeClient.Senders.Battle.UidSpellSender sender, global::LdoeClient.Controllers.SyncUnreliableUdpInputGenerator.BattleSyncUnreliableUdpInputGenerator inputGenerator, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerModel, int targetId, global::Models.Model.SpellCustomScripts.TakeShowerSpellCustomScriptDescription spellData) { }
         public void Use() => throw new global::System.NotImplementedException("RVA 0x5464440");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x54644a0");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x54647f0");

@@ -8,8 +8,8 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.BuilderShop
         private readonly global::LdoeClient.Models.BuilderShop.BuilderShopSlotModel _model;
         private readonly global::Assets.Core.Sync.Views.BuilderShop.BuilderShopSlotView _view;
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Furniture.SyncFurnitureViewDescription> _furnitureViewDescriptions;
-        public BuilderShopWallController(global::LdoeClient.Models.BuilderShop.BuilderShopSlotModel model, global::Assets.Core.Sync.Views.BuilderShop.BuilderShopSlotView view, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Furniture.SyncFurnitureViewDescription> furnitureViewDescriptions) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.BuilderShop.BuilderShopWallController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5674d8c");
+        public BuilderShopWallController(global::LdoeClient.Models.BuilderShop.BuilderShopSlotModel model, global::Assets.Core.Sync.Views.BuilderShop.BuilderShopSlotView view, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Furniture.SyncFurnitureViewDescription> furnitureViewDescriptions) { }
+        private void Update() { }
         private void OnItemChanged(global::Models.Model.BuilderShopItemDescription.IBuilderShopItemDescription oldValue, global::Models.Model.BuilderShopItemDescription.IBuilderShopItemDescription newValue) => throw new global::System.NotImplementedException("RVA 0x5674fa8");
         private void OnBoughtChanged(bool oldValue, bool newValue) => throw new global::System.NotImplementedException("RVA 0x5674fac");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5674fb0");

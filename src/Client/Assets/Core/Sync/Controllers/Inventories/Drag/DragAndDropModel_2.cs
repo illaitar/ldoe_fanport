@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Drag
         private readonly global::Assets.Core.Sync.Controllers.Inventories.Drag.DragModel<TSource> _dragModel;
         private readonly global::Assets.Core.Sync.Controllers.Inventories.Drag.DropModel<TDestination> _dropModel;
         public event global::System.Action<TSource, TDestination> Dropped;
-        public DragAndDropModel(global::Assets.Core.Sync.Controllers.Inventories.Drag.DragModel<TSource> dragModel, global::Assets.Core.Sync.Controllers.Inventories.Drag.DropModel<TDestination> dropModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Drag.DragAndDropModel`2..ctor"); }
+        public DragAndDropModel(global::Assets.Core.Sync.Controllers.Inventories.Drag.DragModel<TSource> dragModel, global::Assets.Core.Sync.Controllers.Inventories.Drag.DropModel<TDestination> dropModel) { }
         private void OnDropped(TDestination destination, global::UnityEngine.EventSystems.PointerEventData pointer) => throw new global::System.NotImplementedException("RVA 0x85da830");
         public void AddListeners() => throw new global::System.NotImplementedException("RVA 0x85da8c8");
         public void RemoveListeners() => throw new global::System.NotImplementedException("RVA 0x85da948");

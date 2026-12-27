@@ -8,6 +8,6 @@ namespace Client.Game.Dialogs.EventCalendar.Events.ZombieHunting
         public string ContractId { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount Weight { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; }
-        public ContractPoolItem(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.EventCalendar.Events.ZombieHunting.ContractPoolItem..ctor"); }
+        public ContractPoolItem(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

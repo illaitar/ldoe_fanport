@@ -20,6 +20,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Amount
         // PORTED_RVA: 0x47cabf0
         protected override double OnGenerate(IEntity entity, IArguments arguments = default)
         {
+            if (entity.Context.References.CalendarDescription == null) return 0.0;
             return entity.Context.References.CalendarDescription.Events[_event].StartTsAmount.Generate(entity, arguments);
         }
     }

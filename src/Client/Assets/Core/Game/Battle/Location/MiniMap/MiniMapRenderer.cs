@@ -137,7 +137,7 @@ namespace Assets.Core.Game.Battle.Location.MiniMap
             meshRenderer.lightProbeUsage = LightProbeUsage.Off;
             meshRenderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
             meshRenderer.sortingOrder = -1;
-            _exitZoneMaterial = new Material(_loader.Get<Shader>("shader/UnlitAlphaVertexColor"));
+            _exitZoneMaterial = new Material(_loader.Get<Shader>("shader_UnlitAlphaVertexColor"));
             meshRenderer.sharedMaterial = _exitZoneMaterial;
             _exitZoneMesh = new Mesh();
             _exitZoneMesh.vertices = new Vector3[12]

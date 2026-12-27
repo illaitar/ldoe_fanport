@@ -9,8 +9,8 @@ namespace Assets.Core.Sync.Controllers.Inventories.Backpack
         private readonly global::Assets.Core.Sync.Views.Inventories.BackpackInventoryView _backpackInventoryView;
         private readonly global::Assets.Core.Sync.Controllers.Inventories.Behaviours.User.IInventoryItemBehaviourFactory _behaviourFactory;
         private global::Assets.Core.Sync.Controllers.Inventories.Behaviours.IInventoryItemBehaviour _itemUseBehaviour;
-        public UseButtonController(global::Assets.Core.Sync.Controllers.Inventories.SelectedSlotModel selectedSlotModel, global::Assets.Core.Sync.Views.Inventories.BackpackInventoryView backpackInventoryView, global::Assets.Core.Sync.Controllers.Inventories.Behaviours.User.IInventoryItemBehaviourFactory behaviourFactory) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Backpack.UseButtonController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x56445a0");
+        public UseButtonController(global::Assets.Core.Sync.Controllers.Inventories.SelectedSlotModel selectedSlotModel, global::Assets.Core.Sync.Views.Inventories.BackpackInventoryView backpackInventoryView, global::Assets.Core.Sync.Controllers.Inventories.Behaviours.User.IInventoryItemBehaviourFactory behaviourFactory) { }
+        private void Update() { }
         private void CreateItemUseBehaviour() => throw new global::System.NotImplementedException("RVA 0x564472c");
         private void RemoveItemUseBehaviour() => throw new global::System.NotImplementedException("RVA 0x56445c0");
         private void OnItemUseBehaviourStateUpdate() => throw new global::System.NotImplementedException("RVA 0x5644a60");

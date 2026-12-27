@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         public global::Assets.Core.Game.Dialogs.Barracks.InfinityBarracksMercenariesScrollView ScrollView;
         public global::UnityEngine.UI.ScrollRect ContentScrollRect;
         public global::UnityEngine.RectTransform SectionsContent;
-        public BarracksMercenariesListPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.BarracksMercenariesListPanelContainer..ctor"); }
+        public BarracksMercenariesListPanelContainer() { }
     }
 }

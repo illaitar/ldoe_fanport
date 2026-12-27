@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Controllers
         private readonly global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView _view;
         private readonly global::LdoeClient.Models.Battle.IFindBattleModel _findBattleModel;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
-        public MyApartmentEnterButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView view, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Controllers.MyApartmentEnterButtonController..ctor"); }
+        public MyApartmentEnterButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView view, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void OnFailed(global::Framework.Legacy.Core.Value.IValue obj) => throw new global::System.NotImplementedException("RVA 0x54a5738");
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x54a5754");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x54a5838");

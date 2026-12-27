@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Shop.Constructor
         [global::UnityEngine.SerializeField]
         private global::UnityEngine.UI.Image _staticImage;
         public void Init(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo reward, global::Assets.Core.Manager.LoadManager loadManager) => throw new global::System.NotImplementedException("RVA 0x49f49cc");
-        public UIShopItemSpriteView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopItemSpriteView..ctor"); }
+        public UIShopItemSpriteView() { }
     }
 }

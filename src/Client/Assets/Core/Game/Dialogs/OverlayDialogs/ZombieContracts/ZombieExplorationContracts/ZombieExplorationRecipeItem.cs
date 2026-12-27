@@ -123,7 +123,7 @@ namespace Assets.Core.Game.Dialogs.OverlayDialogs.ZombieContracts.ZombieExplorat
         // PORTED_RVA: 0x4f2454c
         protected void PlayClickSound()
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
         }
 
         // PORTED_RVA: 0x4f248b0

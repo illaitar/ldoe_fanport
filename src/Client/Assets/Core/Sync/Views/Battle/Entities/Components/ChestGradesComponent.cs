@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         private global::UnityEngine.GameObject _currentGradeObject;
         public void ActivateGrade(int grade) => throw new global::System.NotImplementedException("RVA 0x54bb918");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x54bba00");
-        public ChestGradesComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.ChestGradesComponent..ctor"); }
+        public ChestGradesComponent() { }
     }
 }

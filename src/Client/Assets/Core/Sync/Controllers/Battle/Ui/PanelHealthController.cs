@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Ui
         private readonly global::Assets.Core.Sync.TargetSystem.Views.SyncHealthPanelView _view;
         protected readonly global::LdoeClient.Models.IClientTagModel _tagModel;
         private readonly global::LdoeClient.Models.Battle.CharacterHealthModel _characterHealthModel;
-        public PanelHealthController(global::Assets.Core.Sync.TargetSystem.Views.SyncHealthPanelView view, global::LdoeClient.Models.IClientTagModel tagModel, global::LdoeClient.Models.Battle.CharacterHealthModel characterHealthModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Ui.PanelHealthController..ctor"); }
+        public PanelHealthController(global::Assets.Core.Sync.TargetSystem.Views.SyncHealthPanelView view, global::LdoeClient.Models.IClientTagModel tagModel, global::LdoeClient.Models.Battle.CharacterHealthModel characterHealthModel) { }
         protected virtual void SetName() => throw new global::System.NotImplementedException("RVA 0x56b444c");
         private void OnTagChanged(string oldBattleTag, string newBattleTag) => throw new global::System.NotImplementedException("RVA 0x56b4510");
         private void OnAmountChanged(string entityId, long oldAmount, long newAmount) => throw new global::System.NotImplementedException("RVA 0x56b451c");

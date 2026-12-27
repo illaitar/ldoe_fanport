@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core
     public class AllEventCalendarDescription : global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.CalendarEventDescriptionBase
     {
         public global::System.Collections.Generic.List<string> ExcludedEvents { get; }
-        public AllEventCalendarDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.AllEventCalendarDescription..ctor"); }
+        public AllEventCalendarDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         public void SetLocationName(string locationName) => throw new global::System.NotImplementedException("RVA 0x54141a8");
         public void SetLocationSprite(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x54141c0");
         public void SetMemberCount(int count, int maxCount) => throw new global::System.NotImplementedException("RVA 0x54141d8");
-        public SquadPanelView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadPanelView..ctor"); }
+        public SquadPanelView() { }
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers
         private readonly global::LdoeClient.Controllers.ISyncModels _models;
         private readonly global::Assets.Core.Manager.LoadingScreensManager _loadManager;
         private readonly global::Assets.Core.Manager.ModelViews.DialogModelView _dialogModelView;
-        public SyncFakeLoadScreenController(global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Manager.LoadingScreensManager loadManager, global::Assets.Core.Manager.ModelViews.DialogModelView dialogModelView) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.SyncFakeLoadScreenController..ctor"); }
+        public SyncFakeLoadScreenController(global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Manager.LoadingScreensManager loadManager, global::Assets.Core.Manager.ModelViews.DialogModelView dialogModelView) { }
         private void OnFakeScreenShowStart() => throw new global::System.NotImplementedException("RVA 0x552350c");
         private void OnFakeScreenHideStart() => throw new global::System.NotImplementedException("RVA 0x552360c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5523644");

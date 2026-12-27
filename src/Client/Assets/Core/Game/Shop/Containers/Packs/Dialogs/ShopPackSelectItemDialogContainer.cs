@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Sync.Views.Ui.Image3d Icon3D;
         public override void UpdateVipPoints(int pointsAmount) => throw new global::System.NotImplementedException("RVA 0x49eae00");
-        public ShopPackSelectItemDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackSelectItemDialogContainer..ctor"); }
+        public ShopPackSelectItemDialogContainer() { }
     }
 }

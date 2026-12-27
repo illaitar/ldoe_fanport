@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         public global::Assets.Core.Game.UI.State.StateGroup CumulativeLevelStateGroup;
         public void UpdateOverheadAmountLabel() => throw new global::System.NotImplementedException("RVA 0x49ea41c");
         public override void UpdateVipPoints(int pointsAmount) => throw new global::System.NotImplementedException("RVA 0x49ea420");
-        public ShopPackCumulativeDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackCumulativeDialogContainer..ctor"); }
+        public ShopPackCumulativeDialogContainer() { }
     }
 }

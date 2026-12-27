@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
     {
         private readonly global::LdoeClient.Models.Battle.IHealthModel _healthModel;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity.EntityRemoveController _entityRemoveController;
-        public CarAlarmDeathController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity.EntityRemoveController entityRemoveController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.CarAlarmDeathController..ctor"); }
+        public CarAlarmDeathController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity.EntityRemoveController entityRemoveController) { }
         private void OnDied(string entityId) => throw new global::System.NotImplementedException("RVA 0x57448f0");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x5728aa8");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5728e4c");

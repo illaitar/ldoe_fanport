@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         public void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ReputationEventNpcViewDescription> selection, global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement premiumRequirement) => throw new global::System.NotImplementedException("RVA 0x4e851bc");
         private void OnSelected(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ReputationEventNpcViewDescription> self, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ReputationEventNpcViewDescription oldItem, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ReputationEventNpcViewDescription newItem) => throw new global::System.NotImplementedException("RVA 0x4e85378");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e85e94");
-        public ReputationEventNpcInfoController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ReputationEventNpcInfoController..ctor"); }
+        public ReputationEventNpcInfoController() { }
     }
 }

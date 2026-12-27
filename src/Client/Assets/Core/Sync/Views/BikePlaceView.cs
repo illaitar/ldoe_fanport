@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views
         }
         public void SetLocked(bool isLocked) => throw new global::System.NotImplementedException("RVA 0x540aabc");
         public void SetIconVisible(bool isVisible) => throw new global::System.NotImplementedException("RVA 0x540ab2c");
-        public BikePlaceView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.BikePlaceView..ctor"); }
+        public BikePlaceView() { }
     }
 }

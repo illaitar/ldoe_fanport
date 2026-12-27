@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Barracks.LevelUpDialog
         public global::UnityEngine.UI.Button BuyButton;
         public global::UnityEngine.GameObject LockedPanel;
         public global::I2.Loc.Localize LockText;
-        public MercenaryGradeUpContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.MercenaryGradeUpContainer..ctor"); }
+        public MercenaryGradeUpContainer() { }
     }
 }

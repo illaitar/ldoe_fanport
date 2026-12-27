@@ -23,6 +23,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::TMPro.CustomText RecommendedPlayerCount { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Game.UI.State.StateElementBase LocationThreat { get; private set; }
-        public CoopStartCheckupDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopStartCheckupDialogContainer..ctor"); }
+        public CoopStartCheckupDialogContainer() { }
     }
 }

@@ -32,7 +32,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan
         {
             get => throw new global::System.NotImplementedException("RVA 0x55bfca8");
         }
-        public CreateClanController(global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext, global::Assets.Core.Sync.Views.Social.Clan.CreateClanView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.CreateClanController..ctor"); }
+        public CreateClanController(global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext, global::Assets.Core.Sync.Views.Social.Clan.CreateClanView view) { }
         private void SetupLanguages(global::Framework.Legacy.Core.Collection.IReadOnlyCollection<global::Models.Model.ClanLanguage.IClanLanguageDescription> clanLanguages, global::Core.Sync.ViewDescriptions.ClanLanguagesViewDescription languagesViewDescription) => throw new global::System.NotImplementedException("RVA 0x55bf4dc");
         private void OnNameChanged(string text) => throw new global::System.NotImplementedException("RVA 0x55bfac8");
         private void OnDescriptionChanged(string text) => throw new global::System.NotImplementedException("RVA 0x55bfc90");

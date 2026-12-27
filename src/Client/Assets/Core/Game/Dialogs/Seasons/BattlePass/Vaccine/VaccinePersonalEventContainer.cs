@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine
         public global::UnityEngine.UI.Image ProgressBar;
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccinePersonalProgressRewardController> FreeRewards;
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccinePersonalProgressRewardController PremiumReward;
-        public VaccinePersonalEventContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccinePersonalEventContainer..ctor"); }
+        public VaccinePersonalEventContainer() { }
     }
 }

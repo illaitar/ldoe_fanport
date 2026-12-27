@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.QuickTournament
         private readonly global::UnityEngine.UI.Button _chatButton;
         private readonly global::LdoeClient.Utils.BroadcastMessageModel _broadcast;
         private readonly global::System.Action _closeDialog;
-        public QuickRatingChatButtonController(global::LdoeClient.Utils.BroadcastMessageModel broadcast, global::UnityEngine.UI.Button chatButton, global::System.Action closeDialog) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.QuickTournament.QuickRatingChatButtonController..ctor"); }
+        public QuickRatingChatButtonController(global::LdoeClient.Utils.BroadcastMessageModel broadcast, global::UnityEngine.UI.Button chatButton, global::System.Action closeDialog) { }
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x55e9194");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55e91d4");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55e9280");

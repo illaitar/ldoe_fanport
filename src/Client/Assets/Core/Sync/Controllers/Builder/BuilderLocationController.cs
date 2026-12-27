@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Controllers.Builder
         private readonly global::UnityEngine.Transform _locationTransform;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.BattleEntitiesController _battleEntitiesController;
         private global::Assets.Core.Sync.Controllers.Builder.BaseBuilderObjectController _builderObjectController;
-        public BuilderLocationController(global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator viewGenerator, global::UnityEngine.Transform locationTransform) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.BuilderLocationController..ctor"); }
+        public BuilderLocationController(global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator viewGenerator, global::UnityEngine.Transform locationTransform) { }
         private void OnBuilderObjectCreated(bool edit) => throw new global::System.NotImplementedException("RVA 0x569bbec");
         private void OnBuilderObjectCleared(bool isRemoved) => throw new global::System.NotImplementedException("RVA 0x569c114");
         private void ClearObjectController(bool isRemoved) => throw new global::System.NotImplementedException("RVA 0x569c094");

@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Shop.Container.Sections
     public class ShopHeaderSectionContainer : global::Assets.Core.Game.Shop.Container.Sections.ShopSectionContainer
     {
         public global::I2.Loc.Localize TextLocalize;
-        public ShopHeaderSectionContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Container.Sections.ShopHeaderSectionContainer..ctor"); }
+        public ShopHeaderSectionContainer() { }
     }
 }

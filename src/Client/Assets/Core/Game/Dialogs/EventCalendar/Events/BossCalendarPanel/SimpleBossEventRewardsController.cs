@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel
         public void RefreshRewards() => throw new global::System.NotImplementedException("RVA 0x51c9e6c");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x51c9bb4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51ce0fc");
-        public SimpleBossEventRewardsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.SimpleBossEventRewardsController..ctor"); }
+        public SimpleBossEventRewardsController() { }
     }
 }

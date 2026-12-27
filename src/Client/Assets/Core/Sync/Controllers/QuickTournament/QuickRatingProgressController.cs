@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.QuickTournament
         private readonly global::Assets.Core.Sync.Views.QuickRatings.QuickRatingsProgressView _view;
         private readonly global::LdoeClient.Models.QuickRatings.IQuickRatingParticipantModel _playerParticipantModel;
         private readonly global::Models.Model.QuickTournament.IQuickTournamentDescription _tournamentDescription;
-        public QuickRatingProgressController(global::Assets.Core.Sync.Views.QuickRatings.QuickRatingsProgressView view, global::LdoeClient.Models.QuickRatings.IQuickRatingParticipantModel playerParticipantModel, global::Models.Model.QuickTournament.IQuickTournamentDescription tournamentDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.QuickTournament.QuickRatingProgressController..ctor"); }
+        public QuickRatingProgressController(global::Assets.Core.Sync.Views.QuickRatings.QuickRatingsProgressView view, global::LdoeClient.Models.QuickRatings.IQuickRatingParticipantModel playerParticipantModel, global::Models.Model.QuickTournament.IQuickTournamentDescription tournamentDescription) { }
         private void UpdateStage() => throw new global::System.NotImplementedException("RVA 0x55eccc4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55eccc8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55ecdd4");

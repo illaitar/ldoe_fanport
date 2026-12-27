@@ -19,7 +19,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         public ShopPackProfitTsLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackProfitTsLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackProfitTsContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackProfitTsLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackProfitTsContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackProfitTsLogic..ctor"); }
         private void UpdatePeriodBorders() => throw new global::System.NotImplementedException("RVA 0x49173f8");
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4917554");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x4917a28");
+        public override void Update() { }
         protected override void OnComplete() => throw new global::System.NotImplementedException("RVA 0x4917c98");
         private void DrawInPeriodProfit() => throw new global::System.NotImplementedException("RVA 0x49177ac");
         private void DrawOutPeriodProfit() => throw new global::System.NotImplementedException("RVA 0x49178ec");

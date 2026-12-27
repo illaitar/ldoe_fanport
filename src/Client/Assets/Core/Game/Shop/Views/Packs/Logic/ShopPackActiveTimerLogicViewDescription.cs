@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
     public class ShopPackActiveTimerLogicViewDescription : global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount Amount { get; private set; }
-        public ShopPackActiveTimerLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackActiveTimerLogicViewDescription..ctor"); }
+        public ShopPackActiveTimerLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

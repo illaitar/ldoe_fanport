@@ -7,6 +7,6 @@ namespace Assets.Core.Sync.Controllers.Battle.TargetSelectFilters.Base
     {
         public global::System.Collections.Generic.IList<T> Filter(global::Models.Maths.Vector2D sourcePosition, global::System.Collections.Generic.IEnumerable<T> targets, global::System.Func<T, global::Models.Maths.Vector2D> extractPosition) => throw new global::System.NotImplementedException("RVA 0x7f9ccc4");
         protected abstract bool CheckTarget(T item, global::Models.Maths.Vector2D sourcePosition, global::Models.Maths.Vector2D targetPosition);
-        protected BaseTargetSelectFilter() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.TargetSelectFilters.Base.BaseTargetSelectFilter`1..ctor"); }
+        protected BaseTargetSelectFilter() { }
     }
 }

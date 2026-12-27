@@ -28,7 +28,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         {
             get => throw new global::System.NotImplementedException("RVA 0x7a9410c");
         }
-        protected ShopPackLogic(global::Assets.Core.Manager.GameManager manager, TShopPackLogicViewDescription logicViewDescription, TShopPackLogicContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackLogic`2..ctor"); }
+        protected ShopPackLogic(global::Assets.Core.Manager.GameManager manager, TShopPackLogicViewDescription logicViewDescription, TShopPackLogicContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) { }
         public void Init() => throw new global::System.NotImplementedException("RVA 0x7a94190");
         protected abstract void OnInit();
         protected virtual void OnFailCheck() => throw new global::System.NotImplementedException("RVA 0x7a942fc");

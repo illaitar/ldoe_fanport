@@ -8,8 +8,8 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.BikeSkin
         private readonly global::Assets.Core.Game.Shop.Controllers.SyncDaily.SyncDailyShopSlotInfo.ISyncDailyShopSlotInfo _slotInfo;
         private readonly global::Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.BikeSkin.SyncShopBuyBikeSkinDialogView _view;
         private readonly global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinViewDescription _skinViewDescription;
-        public SyncShopBikeSkinDialogInfoController(global::Assets.Core.Game.Shop.Controllers.SyncDaily.SyncDailyShopSlotInfo.ISyncDailyShopSlotInfo slotInfo, global::Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.BikeSkin.SyncShopBuyBikeSkinDialogView view, global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinViewDescription skinViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.BikeSkin.SyncShopBikeSkinDialogInfoController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x49e4c00");
+        public SyncShopBikeSkinDialogInfoController(global::Assets.Core.Game.Shop.Controllers.SyncDaily.SyncDailyShopSlotInfo.ISyncDailyShopSlotInfo slotInfo, global::Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.BikeSkin.SyncShopBuyBikeSkinDialogView view, global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinViewDescription skinViewDescription) { }
+        private void Update() { }
         private void SetSold() => throw new global::System.NotImplementedException("RVA 0x49e4e3c");
         private void SetOwned() => throw new global::System.NotImplementedException("RVA 0x49e4e58");
         private void SetDefault() => throw new global::System.NotImplementedException("RVA 0x49e4e84");

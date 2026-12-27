@@ -30,6 +30,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x54bc8a0");
         private void InnerSet() => throw new global::System.NotImplementedException("RVA 0x54bc520");
         private void OnChangeLocalize() => throw new global::System.NotImplementedException("RVA 0x54bc8d4");
-        public LabelViewComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.LabelViewComponent..ctor"); }
+        public LabelViewComponent() { }
     }
 }

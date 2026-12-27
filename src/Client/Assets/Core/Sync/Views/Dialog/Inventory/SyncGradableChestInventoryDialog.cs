@@ -31,6 +31,6 @@ namespace Assets.Core.Sync.Views.Dialog.Inventory
         protected override global::Assets.Core.Sync.Controllers.Inventories.ISelectedInventoriesModel CreateSelectedInventoriesModel() => throw new global::System.NotImplementedException("RVA 0x547b0c0");
         protected override void SetSelectedInventoriesModel() => throw new global::System.NotImplementedException("RVA 0x547b19c");
         protected override void OnHideDispose() => throw new global::System.NotImplementedException("RVA 0x547b420");
-        public SyncGradableChestInventoryDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Inventory.SyncGradableChestInventoryDialog..ctor"); }
+        public SyncGradableChestInventoryDialog() { }
     }
 }

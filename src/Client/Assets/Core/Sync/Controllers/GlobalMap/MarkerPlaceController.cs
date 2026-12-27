@@ -16,7 +16,7 @@ namespace Assets.Core.Sync.Controllers.GlobalMap
         {
             get => throw new global::System.NotImplementedException("RVA 0x564d188");
         }
-        public MarkerPlaceController(global::Assets.Core.Sync.Views.GlobalMap.MarkerView view, global::Assets.Core.Manager.IObjectsCacheManager cacheManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.GlobalMap.MarkerPlaceController..ctor"); }
+        public MarkerPlaceController(global::Assets.Core.Sync.Views.GlobalMap.MarkerView view, global::Assets.Core.Manager.IObjectsCacheManager cacheManager) { }
         public void AttachRoad(global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel road) => throw new global::System.NotImplementedException("RVA 0x564bc84");
         public void DetachRoad(global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel road) => throw new global::System.NotImplementedException("RVA 0x564c4fc");
         private void UpdateMarkerType() => throw new global::System.NotImplementedException("RVA 0x564cdf4");

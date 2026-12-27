@@ -377,7 +377,7 @@ namespace Assets.Core.Game.Dialogs.PlayerPerks
 		// PORTED_RVA: 0x4edc5f4
 		private void PlaySound()
 		{
-			_manager.SoundManager.PlaySound("sounds/interface/main_click");
+			_manager.SoundManager.PlaySound("sounds_interface_main_click");
 		}
 
 		// PORTED_RVA: 0x4eddc5c

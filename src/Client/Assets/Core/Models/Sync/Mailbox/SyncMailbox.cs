@@ -11,7 +11,7 @@ namespace Assets.Core.Models.Sync.Mailbox
         {
             get => throw new global::System.NotImplementedException("RVA 0x5bae1a4");
         }
-        public SyncMailbox(global::LdoeClient.Models.Mailbox.IPutMailboxModel mailbox) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.SyncMailbox..ctor"); }
+        public SyncMailbox(global::LdoeClient.Models.Mailbox.IPutMailboxModel mailbox) { }
         public void PutMessage(global::Assets.Core.Models.Sync.Mailbox.Letters.IMailboxLetter letter) => throw new global::System.NotImplementedException("RVA 0x5badc4c");
         private void InnerPutMessage(global::Assets.Core.Models.Sync.Mailbox.Letters.IMailboxLetter letter) => throw new global::System.NotImplementedException("RVA 0x5badc5c");
         private void OnDeleted(global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel letter) => throw new global::System.NotImplementedException("RVA 0x5badfa8");

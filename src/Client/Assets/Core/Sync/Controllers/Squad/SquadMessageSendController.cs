@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Squad
         private readonly global::LdoeClient.Senders.Squad.SquadRequestMessageSender _sender;
         private readonly global::Assets.Core.Game.Dialogs.SystemNotificationDialog _notificationDialog;
         private readonly global::LdoeClient.Callbacks.EventCallbacks _eventCallbacks;
-        public SquadMessageSendController(global::LdoeClient.Models.Squad.ISquadModel squadModel, global::LdoeClient.Models.Squad.ISquadMembersModel squadMembersModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::LdoeClient.Senders.Squad.SquadRequestMessageSender sender, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Squad.SquadMessageSendController..ctor"); }
+        public SquadMessageSendController(global::LdoeClient.Models.Squad.ISquadModel squadModel, global::LdoeClient.Models.Squad.ISquadMembersModel squadMembersModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::LdoeClient.Senders.Squad.SquadRequestMessageSender sender, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog) { }
         private void SendSyncSquadMemberMessage(global::LdoeClient.Models.Squad.ISquadMemberModel squadMemberModel) => throw new global::System.NotImplementedException("RVA 0x5589384");
         private void OnSquadMemberAdd(global::LdoeClient.Models.Squad.ISquadMemberModel addedMember) => throw new global::System.NotImplementedException("RVA 0x5589b08");
         private void OnSquadMemberRemove(global::LdoeClient.Models.Squad.ISquadMemberModel squadMemberModel) => throw new global::System.NotImplementedException("RVA 0x5589c04");

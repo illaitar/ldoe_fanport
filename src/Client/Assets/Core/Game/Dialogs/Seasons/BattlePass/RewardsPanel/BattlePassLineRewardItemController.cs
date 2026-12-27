@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         private void SetElementalModifier(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo singleRewardInfo) => throw new global::System.NotImplementedException("RVA 0x4e51414");
         private void SetNew(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo singleRewardInfo, global::System.Collections.Generic.IReadOnlyDictionary<string, global::Assets.Core.Game.Shop.Views.Abonement.BattlePassNewRewardViewDescription> viewDescriptionNewRewards) => throw new global::System.NotImplementedException("RVA 0x4e51540");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e517d8");
-        public BattlePassLineRewardItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassLineRewardItemController..ctor"); }
+        public BattlePassLineRewardItemController() { }
     }
 }

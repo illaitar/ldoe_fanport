@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Containers
         public global::Assets.Core.Game.Dialogs.EventCalendar.Core.Containers.EventCalendarMenuButtonContainer MainEventButton;
         public global::Assets.Core.Game.Dialogs.EventCalendar.Core.Containers.EventCalendarMenuButtonContainer MenuButtonTemplate;
         public global::Assets.Core.Game.Dialogs.EventCalendar.Core.Controllers.CalendarLockController CalendarLockController;
-        public EventsCalendarMainContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Containers.EventsCalendarMainContainer..ctor"); }
+        public EventsCalendarMainContainer() { }
     }
 }

@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon.ChestMiniMapIconController _miniMapIconController;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.BaseChestAnimationComponent _animationComponent;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent _targetTriggersComponent;
-        public CarAlarmChestStateController(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container, global::Assets.Core.Sync.Views.Battle.Entities.CarAlarmEntityView view, global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription minimapViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.CarAlarmChestStateController..ctor"); }
+        public CarAlarmChestStateController(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container, global::Assets.Core.Sync.Views.Battle.Entities.CarAlarmEntityView view, global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription minimapViewDescription) { }
         public void OnServerRemove(bool isBattleEndClear) => throw new global::System.NotImplementedException("RVA 0x57444f8");
         private void OnChestStateChanged(global::LdoeClient.Models.Battle.IChestStateModel chestState, global::LdoeClient.Models.Battle.ChestState oldValue, global::LdoeClient.Models.Battle.ChestState newValue) => throw new global::System.NotImplementedException("RVA 0x5744588");
         private void OnServerEmptied() => throw new global::System.NotImplementedException("RVA 0x5744698");

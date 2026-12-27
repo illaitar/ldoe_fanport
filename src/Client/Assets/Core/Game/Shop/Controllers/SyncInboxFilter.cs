@@ -6,7 +6,7 @@ namespace Assets.Core.Game.Shop.Controllers
     public sealed class SyncInboxFilter : global::Assets.Core.Game.Shop.Controllers.IInboxFilter
     {
         private readonly global::Assets.Core.Manager.GameManager _manager;
-        public SyncInboxFilter(global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.SyncInboxFilter..ctor"); }
+        public SyncInboxFilter(global::Assets.Core.Manager.GameManager manager) { }
         public void Filter(global::System.Collections.Generic.ICollection<global::Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.IInboxItemControllerDataProvider> collection, string tabTag) => throw new global::System.NotImplementedException("RVA 0x493fb3c");
     }
 }

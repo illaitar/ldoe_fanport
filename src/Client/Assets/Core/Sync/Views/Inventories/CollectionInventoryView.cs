@@ -41,6 +41,6 @@ namespace Assets.Core.Sync.Views.Inventories
         public void AddListener() => throw new global::System.NotImplementedException("RVA 0x542eee0");
         public void RemoveListener() => throw new global::System.NotImplementedException("RVA 0x542ef70");
         public void EnableFinishButton(bool enable) => throw new global::System.NotImplementedException("RVA 0x542f000");
-        public CollectionInventoryView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.CollectionInventoryView..ctor"); }
+        public CollectionInventoryView() { }
     }
 }

@@ -53,6 +53,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers
         public void SetShopButtonImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x51c35c4");
         public void SetShopButtonLabel(string title) => throw new global::System.NotImplementedException("RVA 0x51c35ac");
         public void SetShopButton(bool isActive) => throw new global::System.NotImplementedException("RVA 0x51c35a0");
-        public BunkersPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.BunkersPanelContainer..ctor"); }
+        public BunkersPanelContainer() { }
     }
 }

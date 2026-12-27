@@ -10,7 +10,7 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
         private readonly global::Assets.Core.Game.Dialogs.Subscriptions.SubscriptionItemRewardsContainer _container;
         private readonly global::Assets.Core.Game.Dialogs.Subscriptions.SubscriptionsViewsDescription _subscriptionViewDescription;
         private readonly global::System.Collections.Generic.Dictionary<int, int> _states;
-        public SubscriptionItemRewardsController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Subscriptions.UpgradableClientSubscriptionItem model, global::Assets.Core.Game.Dialogs.Subscriptions.SubscriptionItemRewardsContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.SubscriptionItemRewardsController..ctor"); }
+        public SubscriptionItemRewardsController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Subscriptions.UpgradableClientSubscriptionItem model, global::Assets.Core.Game.Dialogs.Subscriptions.SubscriptionItemRewardsContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4de5ae0");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x4de5eec");
         private void OnModelChanged() => throw new global::System.NotImplementedException("RVA 0x4de6110");

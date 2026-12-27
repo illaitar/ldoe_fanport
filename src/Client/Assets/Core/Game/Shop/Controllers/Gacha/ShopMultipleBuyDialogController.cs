@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha
         private void Deactivate() => throw new global::System.NotImplementedException("RVA 0x4970b78");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4970b94");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x4970bc0");
-        public ShopMultipleBuyDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.ShopMultipleBuyDialogController..ctor"); }
+        public ShopMultipleBuyDialogController() { }
     }
 }

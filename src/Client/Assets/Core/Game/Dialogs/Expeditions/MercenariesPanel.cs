@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         private int SortSlotByPriority(global::Assets.Core.Game.Dialogs.Expeditions.MercenarySlotController slotController1, global::Assets.Core.Game.Dialogs.Expeditions.MercenarySlotController slotController2) => throw new global::System.NotImplementedException("RVA 0x5192fbc");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x5193008");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x519315c");
-        public MercenariesPanel() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.MercenariesPanel..ctor"); }
+        public MercenariesPanel() { }
     }
 }

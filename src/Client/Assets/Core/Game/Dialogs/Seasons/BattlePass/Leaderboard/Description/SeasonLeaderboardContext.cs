@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description
         public global::Assets.Core.Models.Seasons.SeasonDescription SeasonDescription { get; }
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.LeaderboardDescription Description { get; }
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.LeaderboardViewDescription ViewDescription { get; }
-        public SeasonLeaderboardContext(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Seasons.SeasonDescription seasonDescription, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.LeaderboardDescription description, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.LeaderboardViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.SeasonLeaderboardContext..ctor"); }
+        public SeasonLeaderboardContext(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Seasons.SeasonDescription seasonDescription, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.LeaderboardDescription description, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.LeaderboardViewDescription viewDescription) { }
     }
 }

@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Shop.Controllers.Sections
         private global::Assets.Core.Game.Shop.Controllers.ShopResourcesDisplayController _resourcesController;
         public void Init(global::Assets.Core.Manager.GameManager gameManager) => throw new global::System.NotImplementedException("RVA 0x494e2e8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x494e2fc");
-        public ShopInboxSectionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Sections.ShopInboxSectionController..ctor"); }
+        public ShopInboxSectionController() { }
     }
 }

@@ -7,6 +7,6 @@ namespace Core.Game.Shop.Controllers.Abonement
     {
         public int ResourceAmount { get; }
         public string ServerResourceId { get; }
-        public ServerResourceData(string resourceId, int amount) { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.Abonement.ServerResourceData..ctor"); }
+        public ServerResourceData(string resourceId, int amount) { }
     }
 }

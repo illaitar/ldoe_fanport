@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.C
         protected global::UnityEngine.Vector3 _tooltipOffset;
         public virtual void SetView(global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.IFullHeightGachaRewardResultContainer container, TViewInfo viewInfo, global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x7b923ac");
         public virtual void SetTooltip(global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.IFullHeightGachaRewardResultContainer container, TViewInfo viewInfo, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView) => throw new global::System.NotImplementedException("RVA 0x7b925bc");
-        protected SummaryResultViewInfoContainerSetter() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.ContainerSetters.SummaryResultViewInfoContainerSetter`1..ctor"); }
+        protected SummaryResultViewInfoContainerSetter() { }
     }
 }

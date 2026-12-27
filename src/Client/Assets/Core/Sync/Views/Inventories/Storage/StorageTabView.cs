@@ -34,6 +34,6 @@ namespace Assets.Core.Sync.Views.Inventories.Storage
         private void SetOwnerEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x5434088");
         public void SetOwner(string owner, global::UnityEngine.Sprite item) => throw new global::System.NotImplementedException("RVA 0x54340f4");
         public void SetSelected(bool isSelected) => throw new global::System.NotImplementedException("RVA 0x54341c8");
-        public StorageTabView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.Storage.StorageTabView..ctor"); }
+        public StorageTabView() { }
     }
 }

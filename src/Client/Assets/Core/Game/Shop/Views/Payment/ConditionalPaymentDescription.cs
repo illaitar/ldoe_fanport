@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.Views.Payment
         public global::System.Collections.Generic.IReadOnlyList<global::Assets.Core.Game.Shop.Views.Payment.ConditionalPaymentVariant> Variants { get; }
         public string PackId { get; private set; }
         public string SlotKey { get; private set; }
-        public ConditionalPaymentDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Payment.ConditionalPaymentDescription..ctor"); }
+        public ConditionalPaymentDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
         public void SetPackId(string packId, string slotKey) => throw new global::System.NotImplementedException("RVA 0x4892b14");
         public global::Assets.Core.Game.Shop.Views.Payment.ConditionalPaymentVariant SelectVariant(global::Assets.Core.Models.Users.Player player, global::Assets.Core.Models.Arguments.IArguments arguments = default) => throw new global::System.NotImplementedException("RVA 0x4892eac");
         public global::Assets.Core.Game.Shop.Views.Payment.ConditionalPaymentVariant GetPinnedVariant(global::Assets.Core.Models.Users.Player player, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel, global::Assets.Core.Models.Arguments.IArguments arguments = default) => throw new global::System.NotImplementedException("RVA 0x489319c");

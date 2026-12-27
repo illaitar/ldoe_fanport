@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         }
         public void ActivateGrade(int grade) => throw new global::System.NotImplementedException("RVA 0x54bc15c");
         protected override void Dispose() => throw new global::System.NotImplementedException("RVA 0x54bc278");
-        public GradableChestCrashComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.GradableChestCrashComponent..ctor"); }
+        public GradableChestCrashComponent() { }
     }
 }

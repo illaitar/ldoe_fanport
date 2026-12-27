@@ -9,10 +9,10 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         [global::UnityEngine.SerializeField]
         private global::System.Collections.Generic.List<global::CombinedMeshRenderer> _renderers;
         private global::System.Collections.Generic.Dictionary<global::CombinedMeshRenderer, global::UnityEngine.Material> _defaultMaterials;
-        public void Awake() => throw new global::System.NotImplementedException("RVA 0x54bad68");
+        public void Awake() { }
         public override void Default() => throw new global::System.NotImplementedException("RVA 0x54baee4");
         protected override void SetMaterial(global::UnityEngine.Material material, global::UnityEngine.MaterialPropertyBlock materialPropertyBlock) => throw new global::System.NotImplementedException("RVA 0x54bb078");
         void global::Assets.Core.Sync.Views.Battle.Entities.Components.IConfigureBuilderComponent.SetRenderers(global::System.Collections.Generic.IEnumerable<global::CombinedMeshRenderer> meshRenderers) => throw new global::System.NotImplementedException("RVA 0x54bb1d4");
-        public BuilderComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.BuilderComponent..ctor"); }
+        public BuilderComponent() { }
     }
 }

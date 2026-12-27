@@ -34,7 +34,7 @@ namespace Assets.Core.Models.Rfm
         {
             get => throw new global::System.NotImplementedException("RVA 0x5c0c484");
         }
-        public RfmOfferModel(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Rfm.RfmOffersDescription description, global::Assets.Core.Models.GlobalMapMovementModel.GlobalMapMovement globalMapMovement, global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Rfm.RfmOfferModel..ctor"); }
+        public RfmOfferModel(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Rfm.RfmOffersDescription description, global::Assets.Core.Models.GlobalMapMovementModel.GlobalMapMovement globalMapMovement, global::System.Collections.Generic.IDictionary<string, object> initNode) { }
         public void Update(double deltaTime) => throw new global::System.NotImplementedException("RVA 0x5c0d3bc");
         private global::Assets.Core.Models.Rfm.RfmOpenType GetUpdateType() => throw new global::System.NotImplementedException("RVA 0x5c0d5b8");
         private void OnInsideLocationChanged() => throw new global::System.NotImplementedException("RVA 0x5c0d6b0");

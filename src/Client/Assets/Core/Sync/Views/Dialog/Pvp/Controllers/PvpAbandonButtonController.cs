@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Controllers
         private readonly global::LdoeClient.Callbacks.EventCallbacks _callbacks;
         private readonly global::Assets.Core.Game.Dialogs.SystemNotificationDialog _notification;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
-        public PvpAbandonButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView abandonButton, global::LdoeClient.Models.Pvp.IPvpEnterModel enter, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpAbandonButtonController..ctor"); }
+        public PvpAbandonButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView abandonButton, global::LdoeClient.Models.Pvp.IPvpEnterModel enter, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext context) { }
         private void OnParticipatingChanged() => throw new global::System.NotImplementedException("RVA 0x546c544");
         private void UpdateVisible() => throw new global::System.NotImplementedException("RVA 0x546c548");
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x546c608");

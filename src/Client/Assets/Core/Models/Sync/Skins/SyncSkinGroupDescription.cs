@@ -7,7 +7,7 @@ namespace Assets.Core.Models.Sync.Skins
     {
         private readonly string _defaultSkin;
         private readonly global::System.Collections.Generic.IDictionary<string, global::Assets.Core.Models.Sync.Skins.SyncSkinDescription> _skins;
-        public SyncSkinGroupDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Skins.SyncSkinGroupDescription..ctor"); }
+        public SyncSkinGroupDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public global::Assets.Core.Models.Sync.Skins.SyncSkinDescription GetSkin(string skinId) => throw new global::System.NotImplementedException("RVA 0x5ba96b0");
         public global::Assets.Core.Models.Sync.Skins.SyncSkinDescription TryGetSkin(string skinId) => throw new global::System.NotImplementedException("RVA 0x5ba97e4");
     }

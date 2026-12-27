@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Ui.QuickRatings
         private readonly global::Assets.Core.Sync.Views.Ui.QuickRatings.SyncQuickRatingButtonView _view;
         private readonly global::LdoeClient.Models.QuickRatings.IQuickRatingModel _ratingModel;
         private readonly global::LdoeClient.Models.QuickRatings.IQuickRatingStartModel _ratingStartModel;
-        public SyncQuickRatingButtonTopController(global::Assets.Core.Sync.Views.Ui.QuickRatings.SyncQuickRatingButtonView view, global::LdoeClient.Models.QuickRatings.IQuickRatingModel ratingModel, global::LdoeClient.Models.QuickRatings.IQuickRatingStartModel ratingStartModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.QuickRatings.SyncQuickRatingButtonTopController..ctor"); }
+        public SyncQuickRatingButtonTopController(global::Assets.Core.Sync.Views.Ui.QuickRatings.SyncQuickRatingButtonView view, global::LdoeClient.Models.QuickRatings.IQuickRatingModel ratingModel, global::LdoeClient.Models.QuickRatings.IQuickRatingStartModel ratingStartModel) { }
         private void UpdateButton() => throw new global::System.NotImplementedException("RVA 0x556595c");
         private void OnAvailableChanged() => throw new global::System.NotImplementedException("RVA 0x5566034");
         private void UpdateText() => throw new global::System.NotImplementedException("RVA 0x5565b84");

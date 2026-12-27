@@ -12,8 +12,8 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon
         private readonly global::LdoeClient.Models.Fields.IBoolField _isEliteField;
         private readonly global::Models.Model.QuickTournament.IQuickTournamentDescription _tournament;
         public EnemyMiniMapIconController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent miniMapIconView, global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription viewDescriptions, string defaultMesh, string tournamentMesh, global::LdoeClient.Models.QuickRatings.IQuickRatingModel quickRatingModel, global::LdoeClient.Models.Fields.IBoolField isEliteField, global::Models.Model.QuickTournament.IQuickTournamentDescription tournament) : base((global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent)default, (global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon.EnemyMiniMapIconController..ctor"); }
-        public override void Reset() => throw new global::System.NotImplementedException("RVA 0x5751b9c");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5751ba0");
+        public override void Reset() { }
+        private void Update() { }
         private void OnDied(string entityId) => throw new global::System.NotImplementedException("RVA 0x5751df8");
         private void OnPlayStageStarted() => throw new global::System.NotImplementedException("RVA 0x5751e14");
         private void OnPlayStageFinished() => throw new global::System.NotImplementedException("RVA 0x5751e18");

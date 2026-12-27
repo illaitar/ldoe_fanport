@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Shop.ShopCumulativeBox
     {
         public int ResourceValue { get; private set; }
         public global::Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions.GachaRewardsGeneratorDescription RewardsGenerator { get; private set; }
-        public ShopCumulativeBoxRewardStageDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopCumulativeBox.ShopCumulativeBoxRewardStageDescription..ctor"); }
+        public ShopCumulativeBoxRewardStageDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

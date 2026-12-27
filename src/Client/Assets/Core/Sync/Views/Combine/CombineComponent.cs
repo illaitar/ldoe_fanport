@@ -27,8 +27,8 @@ namespace Assets.Core.Sync.Views.Combine
         public void CallCombineAdd() => throw new global::System.NotImplementedException("RVA 0x54adcd4");
         public void CallCombineRemove() => throw new global::System.NotImplementedException("RVA 0x54add04");
         protected global::Assets.Scripts.Views.Combine.CombineContext CreateContext(global::Assets.Scripts.Views.Combine.CombineObject combineObject) => throw new global::System.NotImplementedException("RVA 0x54add30");
-        protected void Awake() => throw new global::System.NotImplementedException("RVA 0x54ade08");
+        protected void Awake() { }
         protected abstract void Init();
-        protected CombineComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Combine.CombineComponent..ctor"); }
+        protected CombineComponent() { }
     }
 }

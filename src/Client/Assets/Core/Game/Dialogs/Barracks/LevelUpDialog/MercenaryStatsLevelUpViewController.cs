@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Dialogs.Barracks.LevelUpDialog
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x52c3710");
         private global::Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.MercenaryLocalData GetNewData() => throw new global::System.NotImplementedException("RVA 0x52c38ac");
         private void OnApplyButtonClickHandler() => throw new global::System.NotImplementedException("RVA 0x52c3ec8");
-        public MercenaryStatsLevelUpViewController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.MercenaryStatsLevelUpViewController..ctor"); }
+        public MercenaryStatsLevelUpViewController() { }
     }
 }

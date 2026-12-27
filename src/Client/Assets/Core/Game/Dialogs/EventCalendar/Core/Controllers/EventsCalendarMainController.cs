@@ -16,7 +16,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Controllers
         private bool _inited;
         private bool _showed;
         public event global::System.Action Changed;
-        public EventsCalendarMainController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Containers.EventsCalendarMainContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Controllers.EventsCalendarMainController..ctor"); }
+        public EventsCalendarMainController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Containers.EventsCalendarMainContainer container) { }
         public void Init() => throw new global::System.NotImplementedException("RVA 0x51e6db8");
         public bool GetNotificationState() => throw new global::System.NotImplementedException("RVA 0x51e744c");
         public int GetUnclaimedRewardsAmount() => throw new global::System.NotImplementedException("RVA 0x51e7560");

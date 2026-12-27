@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
     {
         public global::Assets.Core.Game.Start.SingleSyncSwitchScreen.CharacterSwitchScreenContainer Character { get; set; }
         public global::Assets.Core.Game.Battle.Equipment.EquipmentController Weapon { get; set; }
-        public MercenariesViewDataCacheValue(global::Assets.Core.Game.Start.SingleSyncSwitchScreen.CharacterSwitchScreenContainer character, global::Assets.Core.Game.Battle.Equipment.EquipmentController weapon) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.MercenariesViewDataCacheValue..ctor"); }
+        public MercenariesViewDataCacheValue(global::Assets.Core.Game.Start.SingleSyncSwitchScreen.CharacterSwitchScreenContainer character, global::Assets.Core.Game.Battle.Equipment.EquipmentController weapon) { }
     }
 }

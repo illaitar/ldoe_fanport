@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard
         {
             get => throw new global::System.NotImplementedException("RVA 0x4e69894");
         }
-        public RewardsSubPanelController(global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.SeasonLeaderboardContext context, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.RewardsSubPanelContainer container, global::Assets.Core.Models.Shop.ShopAbonement.Circuit currentCircuit) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.RewardsSubPanelController..ctor"); }
+        public RewardsSubPanelController(global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.SeasonLeaderboardContext context, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.RewardsSubPanelContainer container, global::Assets.Core.Models.Shop.ShopAbonement.Circuit currentCircuit) { }
         public void Show() => throw new global::System.NotImplementedException("RVA 0x4e68e80");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x4e691f4");
         private void InitRewards() => throw new global::System.NotImplementedException("RVA 0x4e68de0");

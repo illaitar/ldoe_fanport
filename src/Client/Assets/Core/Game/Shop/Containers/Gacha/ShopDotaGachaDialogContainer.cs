@@ -30,6 +30,6 @@ namespace Assets.Core.Game.Shop.Containers.Gacha
         public global::Assets.Core.Game.Shop.Controllers.Gacha.ShopDotaGachaReportCellsController ReportsController;
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Game.UI.State.StateElementBase RewardsProbabilityStateElement { get; private set; }
-        public ShopDotaGachaDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Gacha.ShopDotaGachaDialogContainer..ctor"); }
+        public ShopDotaGachaDialogContainer() { }
     }
 }

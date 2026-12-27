@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward ShowReward { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward HideReward { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward ClickReward { get; }
-        public MidSeasonInfoPanelDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonInfoPanelDescription..ctor"); }
+        public MidSeasonInfoPanelDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

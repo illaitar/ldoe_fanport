@@ -29,6 +29,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
         public global::Assets.Core.Any.Tween.LineAnimation ScrollAnimation { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Game.UI.State.StateElementBase UpgradableSubscriptionAvailabilityState { get; private set; }
-        public SubscriptionsDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.SubscriptionsDialogContainer..ctor"); }
+        public SubscriptionsDialogContainer() { }
     }
 }

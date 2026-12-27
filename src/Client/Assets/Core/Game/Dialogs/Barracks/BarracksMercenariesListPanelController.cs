@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         private int SortByAvailable(global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryDescription mercenaryDescription1, global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryDescription mercenaryDescription2) => throw new global::System.NotImplementedException("RVA 0x52baccc");
         private void InitScroll(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x52ba9d8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52baf0c");
-        public BarracksMercenariesListPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.BarracksMercenariesListPanelController..ctor"); }
+        public BarracksMercenariesListPanelController() { }
     }
 }

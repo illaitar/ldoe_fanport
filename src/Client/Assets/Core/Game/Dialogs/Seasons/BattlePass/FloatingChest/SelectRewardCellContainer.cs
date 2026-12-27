@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         public void SetElementalModifierActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x4e76b28");
         public void SetElementalModifierSpriteItem(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x4e76bc4");
         public void SetElementalModifierDescription(string description) => throw new global::System.NotImplementedException("RVA 0x4e76c5c");
-        public SelectRewardCellContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.SelectRewardCellContainer..ctor"); }
+        public SelectRewardCellContainer() { }
     }
 }

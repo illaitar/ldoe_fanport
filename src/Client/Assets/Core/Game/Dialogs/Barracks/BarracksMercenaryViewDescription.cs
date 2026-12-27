@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         public global::UnityEngine.Color DefaultMercenaryColor { get; }
         public global::UnityEngine.Color DisabledMercenaryColor { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward OnShowReward { get; }
-        public BarracksMercenaryViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.BarracksMercenaryViewDescription..ctor"); }
+        public BarracksMercenaryViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Ui
         private readonly string _description;
         private readonly global::LdoeClient.Models.Fields.IResourceField _resource;
         private readonly global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription _resourceViewDescription;
-        public CostDialogDescriptionController(global::Assets.Core.Sync.Views.Ui.CostDialogDescriptionView view, string name, string description, global::LdoeClient.Models.Fields.IResourceField resource, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription resourceViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.CostDialogDescriptionController..ctor"); }
+        public CostDialogDescriptionController(global::Assets.Core.Sync.Views.Ui.CostDialogDescriptionView view, string name, string description, global::LdoeClient.Models.Fields.IResourceField resource, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription resourceViewDescription) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5538cc0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5538e08");
     }

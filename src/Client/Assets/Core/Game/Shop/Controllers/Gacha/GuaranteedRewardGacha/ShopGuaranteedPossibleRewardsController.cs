@@ -22,6 +22,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.GuaranteedRewardGacha
         private void HideRewards() => throw new global::System.NotImplementedException("RVA 0x4972768");
         public void HidePossibleRewards() => throw new global::System.NotImplementedException("RVA 0x4972798");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x497279c");
-        public ShopGuaranteedPossibleRewardsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.GuaranteedRewardGacha.ShopGuaranteedPossibleRewardsController..ctor"); }
+        public ShopGuaranteedPossibleRewardsController() { }
     }
 }

@@ -23,13 +23,13 @@ namespace Assets.Core.Manager
         {
             _manager = manager;
             InitProcess = DialogsController.Init(_manager, null, "start_preload_dialogs");
-            _manager.ModelView.DialogsModel.SetDialogs(DialogsController);
+            _manager.ModelView.ModalDialogModelView.SetDialogs(DialogsController);
             return CompletedAwaiter.Default<Unit>();
         }
 
         public override void Dispose()
         {
-            _manager.ModelView.DialogsModel.ClearDialogs();
+            _manager.ModelView.ModalDialogModelView.ClearDialogs();
             DialogsController.Dispose();
         }
 

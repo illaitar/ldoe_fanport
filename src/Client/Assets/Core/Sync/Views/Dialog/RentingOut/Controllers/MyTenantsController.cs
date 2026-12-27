@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Views.Dialog.RentingOut.Controllers
         private readonly global::Assets.Core.Sync.Views.Dialog.RentingOut.Views.MyTenantsView _view;
         private readonly global::System.Collections.Generic.List<global::LdoeClient.Controllers.IController> _myTenantsPlanControllers;
         private readonly global::Assets.Core.Sync.Views.Dialog.Apartment.Models.ReorderSimpleViewModel _reorder;
-        public MyTenantsController(global::LdoeClient.Models.Battle.RentingOut.IRentingOutStorageModel rentingOutStorage, global::Assets.Core.Sync.Views.Dialog.RentingOut.Views.MyTenantsView view, global::Framework.Legacy.Core.Now.INow now, global::Client.Models.References.References references) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.RentingOut.Controllers.MyTenantsController..ctor"); }
+        public MyTenantsController(global::LdoeClient.Models.Battle.RentingOut.IRentingOutStorageModel rentingOutStorage, global::Assets.Core.Sync.Views.Dialog.RentingOut.Views.MyTenantsView view, global::Framework.Legacy.Core.Now.INow now, global::Client.Models.References.References references) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5466698");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5466878");
     }

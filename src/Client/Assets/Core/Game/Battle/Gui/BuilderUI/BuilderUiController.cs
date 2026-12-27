@@ -213,7 +213,7 @@ namespace Assets.Core.Game.Battle.Gui.BuilderUI
         // PORTED_RVA: 0x4ca7d80
         private void OnCloseClick()
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             _battleController.BattleUiModelView.UiSelection.Item = UiState.Main;
             _battleController.BuilderController.ChangeBuilderMode(false);
         }

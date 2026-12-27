@@ -31,6 +31,6 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         public void SetAlpha(float alpha) => throw new global::System.NotImplementedException("RVA 0x54b3564");
         public override void Enable() => throw new global::System.NotImplementedException("RVA 0x54b3570");
         public override void Disable() => throw new global::System.NotImplementedException("RVA 0x54b3598");
-        public SyncAttackButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.SyncAttackButtonView..ctor"); }
+        public SyncAttackButtonView() { }
     }
 }

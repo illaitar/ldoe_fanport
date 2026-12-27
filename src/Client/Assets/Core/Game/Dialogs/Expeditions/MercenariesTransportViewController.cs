@@ -20,10 +20,10 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void Init(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x5190cb8");
         public void SetupNewModel(global::Assets.Core.Game.Dialogs.BattlerGarage.BattlerTransportPreviewDescription preview) => throw new global::System.NotImplementedException("RVA 0x5192134");
         private void InstantiateModel(global::Assets.Core.Game.Dialogs.BattlerGarage.BattlerTransportPreviewDescription preview) => throw new global::System.NotImplementedException("RVA 0x5194390");
-        private void OnEnable() => throw new global::System.NotImplementedException("RVA 0x51945c8");
-        private void OnDisable() => throw new global::System.NotImplementedException("RVA 0x519465c");
+        private void OnEnable() { }
+        private void OnDisable() { }
         private void DisposeCurrentModel() => throw new global::System.NotImplementedException("RVA 0x5194324");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5194680");
-        public MercenariesTransportViewController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.MercenariesTransportViewController..ctor"); }
+        public MercenariesTransportViewController() { }
     }
 }

@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Views.Battle
         }
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x54b2dbc");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x54b2e1c");
-        public ConsumableFuelWorkbenchView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.ConsumableFuelWorkbenchView..ctor"); }
+        public ConsumableFuelWorkbenchView() { }
     }
 }

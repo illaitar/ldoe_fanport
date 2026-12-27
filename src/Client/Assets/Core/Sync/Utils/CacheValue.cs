@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Utils
         private readonly global::Framework.Legacy.Core.Format.IFormat _format;
         private readonly global::Framework.Legacy.Core.Now.INow _now;
         private readonly string _key;
-        public CacheValue(global::Framework.Legacy.Core.Format.IFormat format, global::Framework.Legacy.Core.Now.INow now, string key) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.CacheValue..ctor"); }
+        public CacheValue(global::Framework.Legacy.Core.Format.IFormat format, global::Framework.Legacy.Core.Now.INow now, string key) { }
         public global::Framework.Legacy.Core.Value.IValue GetData() => throw new global::System.NotImplementedException("RVA 0x54c8400");
         public void SetData(global::Framework.Legacy.Core.Value.IValue value, long lifeTs) => throw new global::System.NotImplementedException("RVA 0x54c8724");
     }

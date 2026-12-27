@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
             get => throw new global::System.NotImplementedException("RVA 0x4e3bc70");
         }
         public bool IsActive { get; private set; }
-        public BattlePassShopPreviewRewardController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopPreviewRewardContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopPreviewRewardController..ctor"); }
+        public BattlePassShopPreviewRewardController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopPreviewRewardContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4e3bd98");
         public void DrawPreview(global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.CalendarShopPreviewDescription previewDescription, bool animatePreviews = false) => throw new global::System.NotImplementedException("RVA 0x4e3be4c");
         public void HidePreview() => throw new global::System.NotImplementedException("RVA 0x4e3bfa0");

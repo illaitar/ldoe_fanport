@@ -28,6 +28,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         private int GetLevelSpecialRewardsCount(global::System.Collections.Generic.IEnumerable<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> rewardsInfo, string specialRewardId) => throw new global::System.NotImplementedException("RVA 0x4e4dfec");
         private void SortCounterTransformsByOrder() => throw new global::System.NotImplementedException("RVA 0x4e4dbd8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e4e310");
-        public BattlePassLineSpecialRewardCountersController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassLineSpecialRewardCountersController..ctor"); }
+        public BattlePassLineSpecialRewardCountersController() { }
     }
 }

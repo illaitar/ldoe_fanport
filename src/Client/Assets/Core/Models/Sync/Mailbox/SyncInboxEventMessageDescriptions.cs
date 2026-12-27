@@ -6,7 +6,7 @@ namespace Assets.Core.Models.Sync.Mailbox
     public class SyncInboxEventMessageDescriptions
     {
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Models.Sync.Mailbox.SyncInboxEventMessageDescription> _descriptions;
-        public SyncInboxEventMessageDescriptions(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.SyncInboxEventMessageDescriptions..ctor"); }
+        public SyncInboxEventMessageDescriptions(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
         public global::System.Collections.Generic.List<global::Assets.Core.Models.Sync.Mailbox.SyncInboxEventMessageDescription> GetMessagesToShow(int version, long ts) => throw new global::System.NotImplementedException("RVA 0x5bad2fc");
     }
 }

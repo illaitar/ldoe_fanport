@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.Controllers.Ui.Chat.Lines.Actions
         {
             get => throw new global::System.NotImplementedException("RVA 0x557bf34");
         }
-        protected AbstractFriendChatAction(global::LdoeClient.Models.Friends.IFriendsModel friendsModel, global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement requirement, global::Assets.Core.Models.Users.Player player, string id, global::LdoeClient.Models.Chat.MessageValue.IMessageValue message) : base((string)default, (global::LdoeClient.Models.Chat.MessageValue.IMessageValue)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Chat.Lines.Actions.AbstractFriendChatAction..ctor"); }
+        protected AbstractFriendChatAction(global::LdoeClient.Models.Friends.IFriendsModel friendsModel, global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement requirement, global::Assets.Core.Models.Users.Player player, string id, global::LdoeClient.Models.Chat.MessageValue.IMessageValue message) : base(id, (global::LdoeClient.Models.Chat.MessageValue.IMessageValue)default) { }
     }
 }

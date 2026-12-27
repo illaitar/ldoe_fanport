@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle.SelfWorkbenches
         private readonly global::Assets.Core.Sync.Views.Battle.SelfWorkbenchView _view;
         private readonly global::LdoeClient.Models.Battle.Entities.IWorkbenchProcessModel _model;
         private readonly global::LdoeClient.Models.Battle.ItemsCollection.IItemsCollectionModel _collectionModel;
-        public WorkbenchVisualController(global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchModel slotWorkbench, global::Assets.Core.Sync.Views.Battle.SelfWorkbenchView view, global::LdoeClient.Models.Battle.Entities.IWorkbenchProcessModel model) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.WorkbenchVisualController..ctor"); }
+        public WorkbenchVisualController(global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchModel slotWorkbench, global::Assets.Core.Sync.Views.Battle.SelfWorkbenchView view, global::LdoeClient.Models.Battle.Entities.IWorkbenchProcessModel model) { }
         private void UpdateCombine() => throw new global::System.NotImplementedException("RVA 0x56f50fc");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56f51c8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56f535c");

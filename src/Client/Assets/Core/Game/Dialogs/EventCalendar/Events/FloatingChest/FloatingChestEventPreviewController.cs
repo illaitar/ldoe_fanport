@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x51b8a7c");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x51b8dcc");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51b8df8");
-        public FloatingChestEventPreviewController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest.FloatingChestEventPreviewController..ctor"); }
+        public FloatingChestEventPreviewController() { }
     }
 }

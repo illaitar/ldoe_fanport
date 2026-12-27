@@ -5,7 +5,7 @@ namespace Client.Game.Dialogs.Market
 {
     public sealed class FirstItemSequencerDescription : global::Client.Game.Dialogs.Market.ItemSequencerDescriptionBase
     {
-        public FirstItemSequencerDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.FirstItemSequencerDescription..ctor"); }
+        public FirstItemSequencerDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
         public override global::System.Collections.Generic.IEnumerable<int> GetIndicesSequence(global::Assets.Core.Manager.GameManager manager, int slotsCount, global::System.Collections.Generic.IReadOnlyList<global::Client.Game.Dialogs.Market.IBlackMarketItemDescription> items, global::System.Collections.Generic.HashSet<string> exceededItems) => throw new global::System.NotImplementedException("RVA 0x512659c");
     }
 }

@@ -6,7 +6,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel
     public class AllEventsPanelDateConverter
     {
         private readonly global::Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel.DateFormatDescription _description;
-        public AllEventsPanelDateConverter(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel.AllEventsPanelDateConverter..ctor"); }
+        public AllEventsPanelDateConverter(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
         public string ConvertToString(global::System.DateTime dateTime) => throw new global::System.NotImplementedException("RVA 0x51cf960");
     }
 }

@@ -21,6 +21,6 @@ namespace Assets.Core.Sync.Views.Social
         private void UpdateRequestsIcon() => throw new global::System.NotImplementedException("RVA 0x54182fc");
         protected override void StateDeactivated() => throw new global::System.NotImplementedException("RVA 0x5418580");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x541864c");
-        public SocialButtonController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.SocialButtonController..ctor"); }
+        public SocialButtonController() { }
     }
 }

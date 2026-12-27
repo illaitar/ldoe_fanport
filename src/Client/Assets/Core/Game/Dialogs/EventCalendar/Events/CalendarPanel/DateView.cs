@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel
         private string CalcDayOfWeekTerm(global::System.DateTime date) => throw new global::System.NotImplementedException("RVA 0x51d03ac");
         private bool IsToday(global::System.DateTime date) => throw new global::System.NotImplementedException("RVA 0x51d0308");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51d052c");
-        public DateView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel.DateView..ctor"); }
+        public DateView() { }
     }
 }

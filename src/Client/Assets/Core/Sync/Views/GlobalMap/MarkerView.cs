@@ -43,7 +43,7 @@ namespace Assets.Core.Sync.Views.GlobalMap
         }
         public void SetPosition(global::UnityEngine.Vector3 position) => throw new global::System.NotImplementedException("RVA 0x54354bc");
         public void SetTimeLeft(string timeLeft) => throw new global::System.NotImplementedException("RVA 0x54354d4");
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x54354ec");
+        public void Update() { }
         private void OnExpandDown(global::UnityEngine.EventSystems.PointerEventData pointerEventData) => throw new global::System.NotImplementedException("RVA 0x5435570");
         private void OnExpandUp(global::UnityEngine.EventSystems.PointerEventData pointerEventData) => throw new global::System.NotImplementedException("RVA 0x543557c");
         public void ShowTimeLeft() => throw new global::System.NotImplementedException("RVA 0x54355b0");
@@ -57,6 +57,6 @@ namespace Assets.Core.Sync.Views.GlobalMap
         public void HideExlips() => throw new global::System.NotImplementedException("RVA 0x543590c");
         public void Init(global::Assets.Core.Manager.ObjectsCacheManager cacheManager, global::UnityEngine.Canvas canvas, global::UnityEngine.Camera mainCamera) => throw new global::System.NotImplementedException("RVA 0x5435a88");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5435b04");
-        protected MarkerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.GlobalMap.MarkerView..ctor"); }
+        protected MarkerView() { }
     }
 }

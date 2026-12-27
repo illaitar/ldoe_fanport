@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         private void SetMaxLevelView() => throw new global::System.NotImplementedException("RVA 0x4e3da24");
         private void ChangeGoViewsByLevel(bool isMaxLevel) => throw new global::System.NotImplementedException("RVA 0x4e3ddcc");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e3dfc4");
-        public LevelPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.LevelPanelController..ctor"); }
+        public LevelPanelController() { }
     }
 }

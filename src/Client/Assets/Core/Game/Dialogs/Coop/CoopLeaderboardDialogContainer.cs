@@ -27,6 +27,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public string FirstAnimation { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public string SecondAnimation { get; private set; }
-        public CoopLeaderboardDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopLeaderboardDialogContainer..ctor"); }
+        public CoopLeaderboardDialogContainer() { }
     }
 }

@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x565f1a4");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x565f400");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x565f438");
-        public BuilderShopDecorController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.BuilderShopDecorController..ctor"); }
+        public BuilderShopDecorController() { }
     }
 }

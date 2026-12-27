@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         private readonly global::Assets.Core.Models.Users.Player _player;
         private readonly global::Assets.Core.Models.Shop.ShopAbonement.ShopQuestsBoxDescription _abonementDescription;
         private bool _questReseted;
-        public SeasonQuestObserver(global::Assets.Core.Models.Users.Player player, global::Assets.Core.Models.Shop.ShopAbonement.ShopQuestsBoxDescription abonementDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.SeasonQuestObserver..ctor"); }
+        public SeasonQuestObserver(global::Assets.Core.Models.Users.Player player, global::Assets.Core.Models.Shop.ShopAbonement.ShopQuestsBoxDescription abonementDescription) { }
         public void UpdateState() => throw new global::System.NotImplementedException("RVA 0x4e3eb5c");
     }
 }

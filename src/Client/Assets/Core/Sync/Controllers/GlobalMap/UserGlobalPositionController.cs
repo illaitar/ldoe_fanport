@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.GlobalMap
     public class UserGlobalPositionController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::LdoeClient.Models.GlobalMap.IGlobalMapUserModel _globalMapUser;
-        public UserGlobalPositionController(global::LdoeClient.Models.GlobalMap.IGlobalMapUserModel globalMapUser) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.GlobalMap.UserGlobalPositionController..ctor"); }
+        public UserGlobalPositionController(global::LdoeClient.Models.GlobalMap.IGlobalMapUserModel globalMapUser) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5656d0c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5656d10");
     }

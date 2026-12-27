@@ -38,6 +38,6 @@ namespace Assets.Core.Sync.Views.Dialog.Tournament
         private void ResetButton() => throw new global::System.NotImplementedException("RVA 0x545f468");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x545fa00");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x5460d44");
-        public SyncTournamentRewardDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Tournament.SyncTournamentRewardDialog..ctor"); }
+        public SyncTournamentRewardDialog() { }
     }
 }

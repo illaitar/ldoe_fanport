@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.Characte
         private void OnFailedBought() => throw new global::System.NotImplementedException("RVA 0x49e33f0");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x49e3400");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x49e378c");
-        public DailyShopSkinDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.CharacterSkin.DailyShopSkinDialog..ctor"); }
+        public DailyShopSkinDialog() { }
     }
 }

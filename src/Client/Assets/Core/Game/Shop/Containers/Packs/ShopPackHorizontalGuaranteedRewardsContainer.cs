@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackGuaranteedBestRewardContainer> BestRewards;
         public global::Assets.Core.Game.UI.State.StateGroup ImagePositionStateGroup;
         public global::I2.Loc.Localize PossibleRewardsLabel;
-        public ShopPackHorizontalGuaranteedRewardsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopPackHorizontalGuaranteedRewardsContainer..ctor"); }
+        public ShopPackHorizontalGuaranteedRewardsContainer() { }
     }
 }

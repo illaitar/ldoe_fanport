@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.LabelViewComponent _view;
         private readonly bool _isShowBubble;
         private readonly global::LdoeClient.Models.Battle.IBubbleModel _bubbleModel;
-        public BubbleController(global::LdoeClient.Models.Battle.IBubbleModel bubbleModel, global::Assets.Core.Sync.Views.Battle.Entities.Components.LabelViewComponent view, bool isShowBubble) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.BubbleController..ctor"); }
+        public BubbleController(global::LdoeClient.Models.Battle.IBubbleModel bubbleModel, global::Assets.Core.Sync.Views.Battle.Entities.Components.LabelViewComponent view, bool isShowBubble) { }
         private void OnBubbleStarted() => throw new global::System.NotImplementedException("RVA 0x5743918");
         private void OnBubbleEnded() => throw new global::System.NotImplementedException("RVA 0x5743930");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5743948");

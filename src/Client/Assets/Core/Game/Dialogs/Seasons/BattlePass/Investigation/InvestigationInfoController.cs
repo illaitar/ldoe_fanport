@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation
         private void OnSelected(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationFractionViewDescription> self, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationFractionViewDescription oldItem, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationFractionViewDescription newItem) => throw new global::System.NotImplementedException("RVA 0x4e6aa6c");
         private void OnNoteSelected(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationNoteViewDescription> self, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationNoteViewDescription oldItem, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationNoteViewDescription newItem) => throw new global::System.NotImplementedException("RVA 0x4e6b008");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e6b328");
-        public InvestigationInfoController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationInfoController..ctor"); }
+        public InvestigationInfoController() { }
     }
 }

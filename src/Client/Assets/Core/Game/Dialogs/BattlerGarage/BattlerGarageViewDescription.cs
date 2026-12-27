@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage
         public string GearScoreTerm { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount RequiredLvlAmount { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward OnShowReward { get; }
-        public BattlerGarageViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.BattlerGarageViewDescription..ctor"); }
+        public BattlerGarageViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

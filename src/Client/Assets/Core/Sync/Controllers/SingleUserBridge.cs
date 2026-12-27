@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Controllers
         {
             get => throw new global::System.NotImplementedException("RVA 0x5522ce8");
         }
-        public SingleUserBridge(global::Assets.Core.Manager.IGameManagerContext gameManagerContext) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.SingleUserBridge..ctor"); }
+        public SingleUserBridge(global::Assets.Core.Manager.IGameManagerContext gameManagerContext) { }
     }
 }

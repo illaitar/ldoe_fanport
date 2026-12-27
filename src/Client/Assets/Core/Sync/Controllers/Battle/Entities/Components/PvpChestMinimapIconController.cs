@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent _view;
         private readonly global::LdoeClient.Models.Battle.IChestStateModel _chestState;
         private readonly global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription _viewDescriptions;
-        public PvpChestMinimapIconController(global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent view, global::LdoeClient.Models.Battle.IChestStateModel chestState, global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription viewDescriptions) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.PvpChestMinimapIconController..ctor"); }
+        public PvpChestMinimapIconController(global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent view, global::LdoeClient.Models.Battle.IChestStateModel chestState, global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription viewDescriptions) { }
         private void OnValueChanged(global::LdoeClient.Models.Battle.IChestStateModel stateModel, global::LdoeClient.Models.Battle.ChestState oldState, global::LdoeClient.Models.Battle.ChestState newState) => throw new global::System.NotImplementedException("RVA 0x57491fc");
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x5749200");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5749304");

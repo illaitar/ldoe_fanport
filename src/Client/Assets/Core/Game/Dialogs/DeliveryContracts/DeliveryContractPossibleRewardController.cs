@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Dialogs.DeliveryContracts
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x51fcb14");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x51fccb0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51fccdc");
-        public DeliveryContractPossibleRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractPossibleRewardController..ctor"); }
+        public DeliveryContractPossibleRewardController() { }
     }
 }

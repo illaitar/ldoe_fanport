@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.Controllers.Battle.Spells.SpellPlayer.InputAdapter
     public class SpellInputAdapterFactory : global::Framework.Legacy.Core.Factory.RegisterFactory<global::Assets.Core.Sync.Controllers.Battle.Spells.SpellPlayer.InputAdapter.ISpellInputAdapter, global::Assets.Core.Sync.Controllers.Battle.Spells.SpellPlayer.InputAdapter.SpellInputAdapterContext>
     {
         protected override string GetType(global::Assets.Core.Sync.Controllers.Battle.Spells.SpellPlayer.InputAdapter.SpellInputAdapterContext argument) => throw new global::System.NotImplementedException("RVA 0x56df8bc");
-        public SpellInputAdapterFactory() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Spells.SpellPlayer.InputAdapter.SpellInputAdapterFactory..ctor"); }
+        public SpellInputAdapterFactory() { }
     }
 }

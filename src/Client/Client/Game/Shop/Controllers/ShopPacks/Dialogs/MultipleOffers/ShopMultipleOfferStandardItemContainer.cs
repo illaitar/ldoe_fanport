@@ -57,6 +57,6 @@ namespace Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers
         public void DestroyRuntimeRewardCells() => throw new global::System.NotImplementedException("RVA 0x4fd956c");
         private void CapturePreinitializedRewardCellsCount() => throw new global::System.NotImplementedException("RVA 0x4fd9b94");
         public override void DrawPersonalOffer(bool isPersonal) => throw new global::System.NotImplementedException("RVA 0x4fd9be8");
-        public ShopMultipleOfferStandardItemContainer() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.ShopMultipleOfferStandardItemContainer..ctor"); }
+        public ShopMultipleOfferStandardItemContainer() { }
     }
 }

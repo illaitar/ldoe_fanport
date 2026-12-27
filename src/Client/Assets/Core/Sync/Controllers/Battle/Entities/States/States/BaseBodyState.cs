@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.States.States
         public abstract void Update();
         public virtual void Activate() => throw new global::System.NotImplementedException("RVA 0x573a2ec");
         public virtual void Deactivate() => throw new global::System.NotImplementedException("RVA 0x573a2f0");
-        protected BaseBodyState() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.States.States.BaseBodyState..ctor"); }
+        protected BaseBodyState() { }
     }
 }

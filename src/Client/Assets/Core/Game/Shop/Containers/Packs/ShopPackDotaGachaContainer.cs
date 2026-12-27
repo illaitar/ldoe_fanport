@@ -50,6 +50,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
         public void HideProfit() => throw new global::System.NotImplementedException("RVA 0x49e6408");
         public virtual void SetPrice(string price, string oldPrice = default, string icon = default) => throw new global::System.NotImplementedException("RVA 0x49e6424");
         public override void HideAllLogicsObjects() => throw new global::System.NotImplementedException("RVA 0x49e64e8");
-        public ShopPackDotaGachaContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopPackDotaGachaContainer..ctor"); }
+        public ShopPackDotaGachaContainer() { }
     }
 }

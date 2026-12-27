@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard
         public global::TMPro.CustomText PointsCountText;
         public global::System.Collections.Generic.List<global::TMPro.CustomText> Tasks;
         public global::TMPro.CustomText NoTasksText;
-        public RatingSubPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.RatingSubPanelContainer..ctor"); }
+        public RatingSubPanelContainer() { }
     }
 }

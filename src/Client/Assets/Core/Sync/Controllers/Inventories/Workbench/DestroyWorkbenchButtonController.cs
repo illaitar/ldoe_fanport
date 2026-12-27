@@ -13,8 +13,8 @@ namespace Assets.Core.Sync.Controllers.Inventories.Workbench
         private readonly global::System.Action _closeDialog;
         private readonly global::Assets.Core.Manager.ModelViews.DialogModelView _dialogModel;
         private readonly global::Models.Model.WorkbenchSlot.IWorkbenchSlotsComponent _workbenchSlotsComponent;
-        public DestroyWorkbenchButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView view, global::LdoeClient.Senders.DestroySlotWorkbenchMessageSender destroySlotSender, global::LdoeClient.Models.Battle.Entities.IWorkbenchSlotModel slot, global::Assets.Core.Game.Dialogs.SystemNotificationDialog systemNotificationDialog, global::System.Action closeDialog, global::Assets.Core.Manager.ModelViews.DialogModelView dialogModel, global::Models.Model.WorkbenchSlot.IWorkbenchSlotsComponent workbenchSlotsComponent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Workbench.DestroyWorkbenchButtonController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x560d790");
+        public DestroyWorkbenchButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView view, global::LdoeClient.Senders.DestroySlotWorkbenchMessageSender destroySlotSender, global::LdoeClient.Models.Battle.Entities.IWorkbenchSlotModel slot, global::Assets.Core.Game.Dialogs.SystemNotificationDialog systemNotificationDialog, global::System.Action closeDialog, global::Assets.Core.Manager.ModelViews.DialogModelView dialogModel, global::Models.Model.WorkbenchSlot.IWorkbenchSlotsComponent workbenchSlotsComponent) { }
+        private void Update() { }
         private void OnAck(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x560d8d4");
         private void OnFail(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x560d910");
         private void OnButtonClicked() => throw new global::System.NotImplementedException("RVA 0x560da30");

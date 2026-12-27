@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.Controllers.Battle.ClientDebugger
         public void DeactivateAttackCircle() => throw new global::System.NotImplementedException("RVA 0x575920c");
         public void ActivateUseCircle() => throw new global::System.NotImplementedException("RVA 0x575942c");
         public void DeactivateUseCircle() => throw new global::System.NotImplementedException("RVA 0x5759524");
-        public ClientSpellRangeDebugIndicator() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.ClientDebugger.ClientSpellRangeDebugIndicator..ctor"); }
+        public ClientSpellRangeDebugIndicator() { }
     }
 }

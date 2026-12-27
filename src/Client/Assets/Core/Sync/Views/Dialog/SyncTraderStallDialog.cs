@@ -37,6 +37,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x545a230");
         protected override global::Assets.Core.Sync.Controllers.Inventories.Behaviours.User.IInventoryItemBehaviourFactory BuildBehaviourFactory() => throw new global::System.NotImplementedException("RVA 0x545bdfc");
         protected override void OnHideDispose() => throw new global::System.NotImplementedException("RVA 0x545c0fc");
-        public SyncTraderStallDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncTraderStallDialog..ctor"); }
+        public SyncTraderStallDialog() { }
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         public static readonly global::Assets.Core.Game.Shop.PackLogic.ShopSaleExpiring Instance;
         private const string SentinelId = "__sale_expiring";
         private static readonly global::System.Collections.Generic.HashSet<string> OwnedTypes;
-        private ShopSaleExpiring() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopSaleExpiring..ctor"); }
+        private ShopSaleExpiring() { }
         public void Reconcile(global::Assets.Core.Game.Shop.PackLogic.ShopPacksLogicSupervisor supervisor, global::Assets.Core.Models.Shop.Model.IShopPackModel shopPack) => throw new global::System.NotImplementedException("RVA 0x490ac88");
         private static global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackExpiringLogicViewDescription BuildViewDescription(global::Assets.Core.Models.Shop.Model.ActiveSaleState activeSale) => throw new global::System.NotImplementedException("RVA 0x490b270");
     }

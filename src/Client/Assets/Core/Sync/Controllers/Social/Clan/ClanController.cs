@@ -21,8 +21,8 @@ namespace Assets.Core.Sync.Controllers.Social.Clan
         private string _currentTab;
         private readonly global::LdoeClient.Models.Tournaments.TournamentMemberCollectionController _tournaments;
         private const string TournamentPointsIcon = "<sprite index=84> ";
-        public ClanController(global::LdoeClient.Models.Tournaments.TournamentMemberCollectionController tournaments, global::Assets.Core.Sync.Contexts.SocialClanControllerContext context, global::Assets.Core.Sync.Views.Dialog.Social.Clan.ClanView view, global::Assets.Core.Sync.Views.Social.SocialDialogDescription socialDialogDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.ClanController..ctor"); }
-        public void Reset() => throw new global::System.NotImplementedException("RVA 0x55bbfd4");
+        public ClanController(global::LdoeClient.Models.Tournaments.TournamentMemberCollectionController tournaments, global::Assets.Core.Sync.Contexts.SocialClanControllerContext context, global::Assets.Core.Sync.Views.Dialog.Social.Clan.ClanView view, global::Assets.Core.Sync.Views.Social.SocialDialogDescription socialDialogDescription) { }
+        public void Reset() { }
         private void OnEditClanInfo() => throw new global::System.NotImplementedException("RVA 0x55bbfe0");
         private void OnTabSelected(global::LdoeClient.Utils.Selection<global::Assets.Core.Sync.Views.Ui.IUiSelectView> self, global::Assets.Core.Sync.Views.Ui.IUiSelectView olditem, global::Assets.Core.Sync.Views.Ui.IUiSelectView newitem) => throw new global::System.NotImplementedException("RVA 0x55bc140");
         private void OnAddMemberClicked() => throw new global::System.NotImplementedException("RVA 0x55bc430");

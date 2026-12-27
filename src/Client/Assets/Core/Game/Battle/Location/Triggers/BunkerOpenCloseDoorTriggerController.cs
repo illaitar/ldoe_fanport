@@ -37,7 +37,7 @@ namespace Assets.Core.Game.Battle.Location.Triggers
             {
                 Container.TweenAnimation.PlayInvert(immediately);
             }
-            Manager.SoundManager.PlaySound("sounds/other/metall_door_hydraulic");
+            Manager.SoundManager.PlaySound("sounds_other_metall_door_hydraulic");
         }
 
         // PORTED_RVA: 0x4ac14c0

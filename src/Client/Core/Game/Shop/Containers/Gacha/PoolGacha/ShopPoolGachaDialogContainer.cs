@@ -18,6 +18,6 @@ namespace Core.Game.Shop.Containers.Gacha.PoolGacha
         [field: global::UnityEngine.SerializeField]
         [field: global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.UI.State.StateElementBase RewardsProbabilityStateElement { get; private set; }
-        public ShopPoolGachaDialogContainer() { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Containers.Gacha.PoolGacha.ShopPoolGachaDialogContainer..ctor"); }
+        public ShopPoolGachaDialogContainer() { }
     }
 }

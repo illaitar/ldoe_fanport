@@ -22,7 +22,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description
         public string TabsResourceId { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount EndLockTsAmount { get; }
         public string RandomId { get; }
-        public BlackMarketTabDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description.BlackMarketTabDescription..ctor"); }
+        public BlackMarketTabDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
         public bool IsMainRewardReceived(global::Assets.Core.Models.Users.Player player) => throw new global::System.NotImplementedException("RVA 0x4e907b4");
         public bool IsUnlocked(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.Arguments arguments) => throw new global::System.NotImplementedException("RVA 0x4e905e4");
     }

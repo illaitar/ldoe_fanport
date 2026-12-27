@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Views
         public void SetRequiredGearScore(string requiredGearScore) => throw new global::System.NotImplementedException("RVA 0x546b80c");
         public void SetActualGearScore(string actualGearScore) => throw new global::System.NotImplementedException("RVA 0x546b824");
         public void SetEnough(bool isEnough) => throw new global::System.NotImplementedException("RVA 0x546b83c");
-        public PvpGearScoreView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpGearScoreView..ctor"); }
+        public PvpGearScoreView() { }
     }
 }

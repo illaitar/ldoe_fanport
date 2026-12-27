@@ -9,6 +9,6 @@ namespace Assets.Core.Models.Sync.Apartment
         public readonly float MaxX;
         public readonly float MinY;
         public readonly float MaxY;
-        public CameraLocationSize(global::System.Collections.Generic.IDictionary<string, object> descNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Apartment.CameraLocationSize..ctor"); }
+        public CameraLocationSize(global::System.Collections.Generic.IDictionary<string, object> descNode) { this = default; }
     }
 }

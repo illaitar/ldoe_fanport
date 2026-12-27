@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description
     {
         public string Descripton { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; }
-        public LeaderboardTaskDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.LeaderboardTaskDescription..ctor"); }
+        public LeaderboardTaskDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

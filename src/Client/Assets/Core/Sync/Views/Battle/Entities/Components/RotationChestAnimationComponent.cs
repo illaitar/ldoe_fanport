@@ -16,8 +16,8 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         private bool _isEnable;
         private global::UnityEngine.Quaternion _targetRotate;
         public override void SetOpenPercent(float percent, bool isInstance) => throw new global::System.NotImplementedException("RVA 0x54bb764");
-        private void LateUpdate() => throw new global::System.NotImplementedException("RVA 0x54bb80c");
+        private void LateUpdate() { }
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x54bb900");
-        public RotationChestAnimationComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.RotationChestAnimationComponent..ctor"); }
+        public RotationChestAnimationComponent() { }
     }
 }

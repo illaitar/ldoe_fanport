@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54f3dd0");
         }
-        public UnlockChestTargetSystemCommand(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, global::Assets.Core.Sync.TargetSystem.Views.EntityTargetTriggerView view, string enemyId, global::Models.SpellCastChecker.ISpellCastChecker spellCastChecker) : base((global::Assets.Core.Sync.Contexts.CommandGenerateContext)default, (string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.UnlockChestTargetSystemCommand..ctor"); }
+        public UnlockChestTargetSystemCommand(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, global::Assets.Core.Sync.TargetSystem.Views.EntityTargetTriggerView view, string enemyId, global::Models.SpellCastChecker.ISpellCastChecker spellCastChecker) : base((global::Assets.Core.Sync.Contexts.CommandGenerateContext)default, enemyId, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         protected override void UseSpell() => throw new global::System.NotImplementedException("RVA 0x54f410c");
         protected override bool CheckUseSpell() => throw new global::System.NotImplementedException("RVA 0x54f4234");
     }

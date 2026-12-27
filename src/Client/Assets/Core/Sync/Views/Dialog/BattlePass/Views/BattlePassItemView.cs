@@ -44,6 +44,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
         public void SetRarity(global::Assets.Core.Models.Sync.BattlePass.SeasonRewardRibbon rarity) => throw new global::System.NotImplementedException("RVA 0x548a13c");
         public void SetGlowAnimationEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x548a158");
         public void ShowBestReward() => throw new global::System.NotImplementedException("RVA 0x548a1fc");
-        public BattlePassItemView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.BattlePassItemView..ctor"); }
+        public BattlePassItemView() { }
     }
 }

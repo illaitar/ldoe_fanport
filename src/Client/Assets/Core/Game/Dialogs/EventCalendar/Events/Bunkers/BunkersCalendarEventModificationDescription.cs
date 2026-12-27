@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers
     {
         public string BunkerModificationDescription { get; }
         public string BunkerModificationIcon { get; }
-        public BunkersCalendarEventModificationDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.BunkersCalendarEventModificationDescription..ctor"); }
+        public BunkersCalendarEventModificationDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

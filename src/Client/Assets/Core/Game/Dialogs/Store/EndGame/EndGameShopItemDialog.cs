@@ -58,6 +58,6 @@ namespace Assets.Core.Game.Dialogs.Store.EndGame
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x4e1e500");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x4e1e544");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4e1e574");
-        public EndGameShopItemDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.EndGame.EndGameShopItemDialog..ctor"); }
+        public EndGameShopItemDialog() { }
     }
 }

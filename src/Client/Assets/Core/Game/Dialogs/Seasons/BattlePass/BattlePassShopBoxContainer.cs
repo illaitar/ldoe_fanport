@@ -71,6 +71,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         public void DrawBestRewards(global::Assets.Core.Manager.GameManager manager, global::System.Collections.Generic.IList<global::System.ValueTuple<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward, int>> rewards) => throw new global::System.NotImplementedException("RVA 0x4e35a70");
         public void HideTakeRewards() => throw new global::System.NotImplementedException("RVA 0x4e35e04");
         public void DrawTakeRewards(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.InventoryModels.IInventories storage, global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopBoxOpenedCellController> selection) => throw new global::System.NotImplementedException("RVA 0x4e35f38");
-        public BattlePassShopBoxContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopBoxContainer..ctor"); }
+        public BattlePassShopBoxContainer() { }
     }
 }

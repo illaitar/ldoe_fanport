@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         public void Select() => throw new global::System.NotImplementedException("RVA 0x4e3fbe0");
         public void DeSelect() => throw new global::System.NotImplementedException("RVA 0x4e3fcd4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e3fcfc");
-        public SeasonBattlePassTab() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.SeasonBattlePassTab..ctor"); }
+        public SeasonBattlePassTab() { }
     }
 }

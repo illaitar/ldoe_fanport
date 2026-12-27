@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Skins
         private readonly global::LdoeClient.Models.IStallSkinsModel _stallSkinsModel;
         private long _popularity;
         private readonly global::System.Collections.Generic.ICollection<global::LdoeClient.Models.StallSkins.IStallSkinModel> _stallSkinModels;
-        public StallSkinsTotalPopularityController(global::TMPro.CustomText text, global::LdoeClient.Models.IStallSkinsModel stallSkinsModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Skins.StallSkinsTotalPopularityController..ctor"); }
+        public StallSkinsTotalPopularityController(global::TMPro.CustomText text, global::LdoeClient.Models.IStallSkinsModel stallSkinsModel) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x555bdfc");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x555c27c");
         private void AttachStallSkins() => throw new global::System.NotImplementedException("RVA 0x555be14");

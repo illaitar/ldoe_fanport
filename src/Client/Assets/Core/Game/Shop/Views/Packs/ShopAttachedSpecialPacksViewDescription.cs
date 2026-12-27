@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward Reward { get; private set; }
         public string RandomId { get; private set; }
         public global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Shop.Views.Packs.ShopAttachedSpecialPackViewDescription> Packs { get; private set; }
-        public ShopAttachedSpecialPacksViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopAttachedSpecialPacksViewDescription..ctor"); }
+        public ShopAttachedSpecialPacksViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

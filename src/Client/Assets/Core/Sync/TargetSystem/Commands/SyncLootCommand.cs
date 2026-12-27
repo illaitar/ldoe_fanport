@@ -26,7 +26,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54f3a7c");
         }
-        public SyncLootCommand(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, global::Assets.Core.Sync.TargetSystem.Views.EntityTargetTriggerView view, global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer targetContainer, global::Assets.Core.Sync.Controllers.Battle.Entities.ISyncEntityController targetTargetController, global::Assets.Core.Models.Sync.SyncCharacterViewDescription targetViewDescription, global::LdoeClient.Models.Battle.Entities.IBattleEntityModel player) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.SyncLootCommand..ctor"); }
+        public SyncLootCommand(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, global::Assets.Core.Sync.TargetSystem.Views.EntityTargetTriggerView view, global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer targetContainer, global::Assets.Core.Sync.Controllers.Battle.Entities.ISyncEntityController targetTargetController, global::Assets.Core.Models.Sync.SyncCharacterViewDescription targetViewDescription, global::LdoeClient.Models.Battle.Entities.IBattleEntityModel player) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54f31a8");
     }
 }

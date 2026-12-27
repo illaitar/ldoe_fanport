@@ -9,7 +9,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         private bool _isPackActive;
         public ShopPackActiveTimerLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackActiveTimerLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackActiveTimerContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackActiveTimerLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackActiveTimerContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackActiveTimerLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x490eb68");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x490eb84");
+        public override void Update() { }
         private void SetState(bool state) => throw new global::System.NotImplementedException("RVA 0x490ee08");
     }
 }

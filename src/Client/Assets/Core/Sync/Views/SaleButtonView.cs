@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views
         }
         public void SetSale(bool isSale) => throw new global::System.NotImplementedException("RVA 0x540c15c");
         public void SetSaleText(string text) => throw new global::System.NotImplementedException("RVA 0x540c178");
-        public SaleButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.SaleButtonView..ctor"); }
+        public SaleButtonView() { }
     }
 }

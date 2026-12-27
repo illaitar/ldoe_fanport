@@ -30,6 +30,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
         public virtual void HideAllLogicsObjects() => throw new global::System.NotImplementedException("RVA 0x49e5aa0");
         public void UpdateCoupon(bool isCouponNeedToShow, bool isRibbon) => throw new global::System.NotImplementedException("RVA 0x49e5aa4");
         public void UpdateHeader(int state, string label) => throw new global::System.NotImplementedException("RVA 0x49e5b7c");
-        protected ShopPackContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopPackContainer..ctor"); }
+        protected ShopPackContainer() { }
     }
 }

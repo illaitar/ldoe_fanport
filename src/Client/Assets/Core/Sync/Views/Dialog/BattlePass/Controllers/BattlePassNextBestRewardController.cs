@@ -15,9 +15,9 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers
         private readonly global::LdoeClient.Models.Battle.ITickModel _tickModel;
         private global::System.Tuple<int, int> _reward;
         private global::LdoeClient.Models.BattlePass.IBattlePassRewardModel _currentRewardModel;
-        public BattlePassNextBestRewardController(global::LdoeClient.Models.BattlePass.IBattlePassLevelModel model, global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.BattlePassNextBestRewardView view, global::System.Collections.Generic.IReadOnlyList<global::System.Tuple<int, int>> bestRewards, global::Assets.Core.Sync.Views.Dialog.BattlePass.Models.SyncBattlePassRewardsModel syncBattlePassRewardsModel, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.RewardsPanelBattlePassView rewardsPanelView, global::LdoeClient.Models.Battle.ITickModel tickModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.BattlePassNextBestRewardController..ctor"); }
+        public BattlePassNextBestRewardController(global::LdoeClient.Models.BattlePass.IBattlePassLevelModel model, global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.BattlePassNextBestRewardView view, global::System.Collections.Generic.IReadOnlyList<global::System.Tuple<int, int>> bestRewards, global::Assets.Core.Sync.Views.Dialog.BattlePass.Models.SyncBattlePassRewardsModel syncBattlePassRewardsModel, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.RewardsPanelBattlePassView rewardsPanelView, global::LdoeClient.Models.Battle.ITickModel tickModel) { }
         private void OnLevelChanged() => throw new global::System.NotImplementedException("RVA 0x54914fc");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5491500");
+        private void Update() { }
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x549224c");
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x54922ac");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x54922b0");

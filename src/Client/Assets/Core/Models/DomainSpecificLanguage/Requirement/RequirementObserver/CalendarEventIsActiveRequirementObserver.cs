@@ -18,13 +18,13 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Requirement.RequirementObser
         // PORTED_RVA: 0x47884e8
         protected override void OnAttach()
         {
-            _eventCalendar.EventChanged += OnEventChanged;
+            if (_eventCalendar != null) _eventCalendar.EventChanged += OnEventChanged;
         }
 
         // PORTED_RVA: 0x4788578
         protected override void OnDetach()
         {
-            _eventCalendar.EventChanged -= OnEventChanged;
+            if (_eventCalendar != null) _eventCalendar.EventChanged -= OnEventChanged;
         }
 
         // PORTED_RVA: 0x4788608

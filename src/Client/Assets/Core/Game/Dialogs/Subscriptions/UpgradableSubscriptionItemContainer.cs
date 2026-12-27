@@ -40,6 +40,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
         public void SetDescription(string nameTerm, string descriptionTerm, global::UnityEngine.Sprite image) => throw new global::System.NotImplementedException("RVA 0x4de869c");
         public void SetVipPoints(int vipPointsAmount) => throw new global::System.NotImplementedException("RVA 0x4de86f4");
         public void UpdateState(int state) => throw new global::System.NotImplementedException("RVA 0x4de8758");
-        public UpgradableSubscriptionItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.UpgradableSubscriptionItemContainer..ctor"); }
+        public UpgradableSubscriptionItemContainer() { }
     }
 }

@@ -28,6 +28,6 @@ namespace Assets.Assets.Core.Sync.Views.Ui
         private void CallValueChanged(int value) => throw new global::System.NotImplementedException("RVA 0x53d3934");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x53d39d4");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x53d3b3c");
-        public UiSliderView() { throw new global::System.NotImplementedException("RVA Assets.Assets.Core.Sync.Views.Ui.UiSliderView..ctor"); }
+        public UiSliderView() { }
     }
 }

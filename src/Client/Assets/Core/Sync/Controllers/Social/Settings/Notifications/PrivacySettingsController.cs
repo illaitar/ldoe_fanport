@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Controllers.Social.Settings.Notifications
         private readonly global::System.Collections.Generic.List<global::LdoeClient.Controllers.Controller> _settingControllers;
         private int _settingToScrollDown;
         private global::Assets.Core.Sync.Views.Social.Notifications.Settings.ToggleSettingView _viewScrollTo;
-        public PrivacySettingsController(global::Assets.Core.Sync.Views.Social.Notifications.SideNotificationSettingsView view, global::Assets.Core.Models.Sync.Settings.SettingsModel settings, global::Assets.Core.Manager.IObjectsCacheManager cacheManager, global::Assets.Core.Sync.Views.Social.IDialogParameters dialogParameters) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Settings.Notifications.PrivacySettingsController..ctor"); }
+        public PrivacySettingsController(global::Assets.Core.Sync.Views.Social.Notifications.SideNotificationSettingsView view, global::Assets.Core.Models.Sync.Settings.SettingsModel settings, global::Assets.Core.Manager.IObjectsCacheManager cacheManager, global::Assets.Core.Sync.Views.Social.IDialogParameters dialogParameters) { }
         private void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x55aab90");
         private void AddColoredIntFlagSetting(global::Assets.Core.Models.Sync.Settings.ColoredToggleIntSetting coloredToggleIntSetting) => throw new global::System.NotImplementedException("RVA 0x55ab038");
         private void AddLabelSetting(global::Assets.Core.Models.Sync.Settings.LabelSetting labelSetting) => throw new global::System.NotImplementedException("RVA 0x55ab3f8");

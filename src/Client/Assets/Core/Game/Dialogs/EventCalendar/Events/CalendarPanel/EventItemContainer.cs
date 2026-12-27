@@ -26,6 +26,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel
         public void SetArrowEnabled(bool enabled) => throw new global::System.NotImplementedException("RVA 0x51d0a28");
         public void SetPosition(float eventPositionX) => throw new global::System.NotImplementedException("RVA 0x51d0a4c");
         public void SetWidth(float eventWidth) => throw new global::System.NotImplementedException("RVA 0x51d0a8c");
-        public EventItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel.EventItemContainer..ctor"); }
+        public EventItemContainer() { }
     }
 }

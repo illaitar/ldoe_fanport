@@ -14,7 +14,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket
         public global::System.Collections.Generic.List<string> PremiumRewards { get; private set; }
         public global::System.Collections.Generic.HashSet<string> ReceivedRewards { get; private set; }
         public bool IsUnlocked { get; private set; }
-        public BlackMarketTabSaveModel(global::Assets.Core.Models.Users.PlayerStorageModel storageModel, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description.BlackMarketTabDescription tabDescription, global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Arguments.Arguments arguments) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketTabSaveModel..ctor"); }
+        public BlackMarketTabSaveModel(global::Assets.Core.Models.Users.PlayerStorageModel storageModel, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description.BlackMarketTabDescription tabDescription, global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Arguments.Arguments arguments) { }
         public void SetRewardIdAsReceived(string rewardId) => throw new global::System.NotImplementedException("RVA 0x4e93b8c");
         public void SetUnlocked() => throw new global::System.NotImplementedException("RVA 0x4e93e14");
         public void ReadTab() => throw new global::System.NotImplementedException("RVA 0x4e95e60");

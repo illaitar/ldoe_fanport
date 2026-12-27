@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.Controllers.Builder.UI
     public class GroupSelection
     {
         public readonly global::LdoeClient.Utils.Selection<string> CurrentSelected;
-        public GroupSelection() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.UI.GroupSelection..ctor"); }
+        public GroupSelection() { }
     }
 }

@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Chat
         private readonly global::Assets.Core.Sync.Controllers.Ui.Chat.MiniChatContainerController _miniContainerController;
         private readonly global::LdoeClient.Utils.BroadcastMessageModel _broadcast;
         public event global::System.Action<string> SideChatClosed;
-        public ChatsController(global::Assets.Core.Manager.GameManager gameManager, global::Core.Sync.ViewDescriptions.ChatColorsViewDescription colors, global::Core.Sync.Views.Chat.SideChatView sideChatView, global::Core.Sync.Views.Chat.MiniChatView miniChatView, string defaultChat, global::LdoeClient.Models.Chat.LocalChatModel localChat, global::Assets.Core.Game.Battle.BattleController battleController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Chat.ChatsController..ctor"); }
+        public ChatsController(global::Assets.Core.Manager.GameManager gameManager, global::Core.Sync.ViewDescriptions.ChatColorsViewDescription colors, global::Core.Sync.Views.Chat.SideChatView sideChatView, global::Core.Sync.Views.Chat.MiniChatView miniChatView, string defaultChat, global::LdoeClient.Models.Chat.LocalChatModel localChat, global::Assets.Core.Game.Battle.BattleController battleController) { }
         public void ActivateMiniChat() => throw new global::System.NotImplementedException("RVA 0x556d9d4");
         public void OpenPrivateMessage(global::LdoeClient.Models.Friends.IFriendModel friendModel) => throw new global::System.NotImplementedException("RVA 0x556d9f0");
         public void OpenCoopPartyMessage() => throw new global::System.NotImplementedException("RVA 0x556da34");

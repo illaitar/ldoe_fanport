@@ -50,6 +50,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         void global::Assets.Core.Sync.Views.Battle.Entities.Components.IConfigureBuilderComponent.SetContainer(global::UnityEngine.Transform t) => throw new global::System.NotImplementedException("RVA 0x54ba004");
         void global::Assets.Core.Sync.Views.Battle.Entities.Components.IConfigureBuilderComponent.SetRenderers(global::System.Collections.Generic.IEnumerable<global::CombinedMeshRenderer> meshRenderer) => throw new global::System.NotImplementedException("RVA 0x54ba00c");
         void global::Assets.Core.Sync.Views.Battle.Entities.Components.IConfigureBuilderComponent.SetSelectorSize(global::UnityEngine.Vector2 size) => throw new global::System.NotImplementedException("RVA 0x54ba010");
-        protected BaseBuilderComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.BaseBuilderComponent..ctor"); }
+        protected BaseBuilderComponent() { }
     }
 }

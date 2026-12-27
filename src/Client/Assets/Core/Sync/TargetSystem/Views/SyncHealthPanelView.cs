@@ -55,10 +55,10 @@ namespace Assets.Core.Sync.TargetSystem.Views
         public void SetCurrentProgress(int current, float currentPercent, float targetPercent, bool instantly) => throw new global::System.NotImplementedException("RVA 0x54d8b98");
         public void SetActive(bool active) => throw new global::System.NotImplementedException("RVA 0x54d8c90");
         protected virtual void SetHealth(string health) => throw new global::System.NotImplementedException("RVA 0x54d8ce8");
-        private void LateUpdate() => throw new global::System.NotImplementedException("RVA 0x54d8d80");
+        private void LateUpdate() { }
         private void UpdateBlink() => throw new global::System.NotImplementedException("RVA 0x54d8eec");
         private float GetSpeed(float pos, float targetPercent) => throw new global::System.NotImplementedException("RVA 0x54d8e9c");
         public void SetRadBlocked(float blockedPercent) => throw new global::System.NotImplementedException("RVA 0x54d8fbc");
-        public SyncHealthPanelView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Views.SyncHealthPanelView..ctor"); }
+        public SyncHealthPanelView() { }
     }
 }

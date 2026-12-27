@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         {
             get => throw new global::System.NotImplementedException("RVA 0x52c0a38");
         }
-        public MercenaryResourceViewContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.MercenaryResourceViewContainer..ctor"); }
+        public MercenaryResourceViewContainer() { }
     }
 }

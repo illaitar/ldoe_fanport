@@ -15,6 +15,6 @@ namespace Core.Sync.ViewDescriptions
         }
         public string GetColorHex(string group) => throw new global::System.NotImplementedException("RVA 0x570585c");
         private string ColorToHex(global::UnityEngine.Color32 color) => throw new global::System.NotImplementedException("RVA 0x57058c0");
-        public ChatColorsViewDescription() { throw new global::System.NotImplementedException("RVA Core.Sync.ViewDescriptions.ChatColorsViewDescription..ctor"); }
+        public ChatColorsViewDescription() { }
     }
 }

@@ -53,6 +53,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
         {
             get => throw new global::System.NotImplementedException("RVA 0x548c678");
         }
-        public SeasonPanelBattlePassView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.SeasonPanelBattlePassView..ctor"); }
+        public SeasonPanelBattlePassView() { }
     }
 }

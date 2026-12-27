@@ -6,9 +6,9 @@ namespace Assets.Core.Game.Shop.Views.Payment
     public abstract class PaymentDescription : global::Assets.Core.Models.Description.TypedDescription
     {
         public string ActionId { get; }
-        protected PaymentDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Payment.PaymentDescription..ctor"); }
-        protected PaymentDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Payment.PaymentDescription..ctor"); }
-        protected PaymentDescription(string type) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Payment.PaymentDescription..ctor"); }
+        protected PaymentDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
+        protected PaymentDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
+        protected PaymentDescription(string type) : base(type, (global::System.Collections.Generic.IDictionary<string, object>)default) { }
         public virtual global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription GetActualPaymentDescription(global::Assets.Core.Models.Users.Player player) => throw new global::System.NotImplementedException("RVA 0x4893ba0");
     }
 }

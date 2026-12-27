@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Rates.Descriptions
         public string BetRate { get; }
         public string AmountId { get; }
         public string RewardId { get; }
-        public RatesItemViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Rates.Descriptions.RatesItemViewDescription..ctor"); }
+        public RatesItemViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

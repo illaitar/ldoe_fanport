@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Info
     {
         private readonly global::Assets.Core.Sync.Views.Social.Clan.Info.ClanInfoView _view;
         private readonly global::LdoeClient.Models.Clan.IClanModel _clanModel;
-        public ClanInfoController(global::LdoeClient.Models.Clan.IClanModel clanModel, global::Assets.Core.Sync.Views.Social.Clan.Info.ClanInfoView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Info.ClanInfoController..ctor"); }
+        public ClanInfoController(global::LdoeClient.Models.Clan.IClanModel clanModel, global::Assets.Core.Sync.Views.Social.Clan.Info.ClanInfoView view) { }
         private void OnDescriptionChanged() => throw new global::System.NotImplementedException("RVA 0x55d8b4c");
         private void OnDayMessageChanged() => throw new global::System.NotImplementedException("RVA 0x55d8c08");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55d8cc4");

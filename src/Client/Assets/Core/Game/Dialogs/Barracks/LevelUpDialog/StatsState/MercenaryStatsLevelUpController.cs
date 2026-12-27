@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.StatsState
         private void OnConfirmButtonClickHandler() => throw new global::System.NotImplementedException("RVA 0x52cbe70");
         private global::System.Collections.Generic.Dictionary<string, double> GetNewStatsData() => throw new global::System.NotImplementedException("RVA 0x52cae0c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52cbef0");
-        public MercenaryStatsLevelUpController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.StatsState.MercenaryStatsLevelUpController..ctor"); }
+        public MercenaryStatsLevelUpController() { }
     }
 }

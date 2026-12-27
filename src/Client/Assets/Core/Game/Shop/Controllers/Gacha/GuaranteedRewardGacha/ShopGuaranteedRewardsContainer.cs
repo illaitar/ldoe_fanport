@@ -32,6 +32,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.GuaranteedRewardGacha
         [global::UnityEngine.SpaceAttribute]
         public global::UnityEngine.GameObject ItemsIntoInboxGO;
         public global::Assets.Core.Any.Tween.AlphaAnimation ItemsIntoInboxAnimation;
-        public ShopGuaranteedRewardsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.GuaranteedRewardGacha.ShopGuaranteedRewardsContainer..ctor"); }
+        public ShopGuaranteedRewardsContainer() { }
     }
 }

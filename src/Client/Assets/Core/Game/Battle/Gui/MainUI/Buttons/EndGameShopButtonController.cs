@@ -70,7 +70,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.Buttons
         // PORTED_RVA: 0x4d06654
         private void OnClick()
         {
-            Manager.SoundManager.PlaySound("sounds/interface/main_click");
+            Manager.SoundManager.PlaySound("sounds_interface_main_click");
             Manager.ModelView.DialogsModel.ShowOverlayDialog(new DialogParams("end_game_shop_dialog"));
         }
 

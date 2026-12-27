@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle
         private readonly global::LdoeClient.Models.Battle.IAppearanceModel _appearanceModel;
         private global::Models.Model.SkinScheme.ISkinSchemeDescription _currentSchemeDescription;
         public event global::System.Action GenderChanged;
-        public SyncPlayerGenderController(global::LdoeClient.Models.Battle.IAppearanceModel appearanceModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SyncPlayerGenderController..ctor"); }
+        public SyncPlayerGenderController(global::LdoeClient.Models.Battle.IAppearanceModel appearanceModel) { }
         private void OnAppearanceChanged() => throw new global::System.NotImplementedException("RVA 0x56b1eac");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56b2004");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56b2168");

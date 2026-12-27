@@ -8,8 +8,8 @@ namespace Assets.Core.Sync.Controllers.Metro
         private readonly global::UnityEngine.GameObject _currencyGo;
         private readonly global::LdoeClient.Models.Metro.IMetroTravelModel _metro;
         private readonly global::UnityEngine.GameObject[] _costPanel;
-        public EnterMetroCurrencyEnableController(global::UnityEngine.GameObject currencyGo, global::LdoeClient.Models.Metro.IMetroTravelModel metro, global::UnityEngine.GameObject[] costPanel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Metro.EnterMetroCurrencyEnableController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x55f2be4");
+        public EnterMetroCurrencyEnableController(global::UnityEngine.GameObject currencyGo, global::LdoeClient.Models.Metro.IMetroTravelModel metro, global::UnityEngine.GameObject[] costPanel) { }
+        private void Update() { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55f2d6c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55f2e68");
     }

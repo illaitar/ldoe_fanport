@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         public global::Assets.Core.Game.UI.State.StateAnimation StateAnimation;
         public global::Assets.Core.Game.UI.State.StateGameObject ElementalAttackModifierEnabledState;
         public global::UnityEngine.UI.Image ElementalAttackModifierIcon;
-        public FloatingChestStorageCellContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestStorageCellContainer..ctor"); }
+        public FloatingChestStorageCellContainer() { }
     }
 }

@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.RentingOut
     {
         private readonly global::UnityEngine.UI.Button _button;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogs;
-        public RentingOutInfoButtonController(global::UnityEngine.UI.Button button, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.RentingOut.RentingOutInfoButtonController..ctor"); }
+        public RentingOutInfoButtonController(global::UnityEngine.UI.Button button, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { }
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x55e69d8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55e6aa4");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55e6b34");

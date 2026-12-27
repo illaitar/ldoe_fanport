@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Shop.Views
         public string MessageText { get; private set; }
         public string ButtonText { get; private set; }
         public string Icon { get; private set; }
-        public ShopInboxMessageViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.ShopInboxMessageViewDescription..ctor"); }
+        public ShopInboxMessageViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

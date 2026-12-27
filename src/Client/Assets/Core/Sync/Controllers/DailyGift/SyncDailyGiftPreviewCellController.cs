@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.DailyGift
         private readonly global::Assets.Core.Manager.LoadManager _loadManager;
         private readonly global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription _itemViewDescription;
         private readonly global::Assets.Core.Sync.Controllers.Inventories.ItemTooltipController _itemTooltipController;
-        public SyncDailyGiftPreviewCellController(global::Models.Model.InventoryItem.IInventoryItemDescription item, int amount, global::Assets.Core.Sync.Views.DailyGift.SyncDailyGiftCellView view, global::Assets.Core.Sync.Controllers.DailyGift.SyncDailyGiftContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.DailyGift.SyncDailyGiftPreviewCellController..ctor"); }
+        public SyncDailyGiftPreviewCellController(global::Models.Model.InventoryItem.IInventoryItemDescription item, int amount, global::Assets.Core.Sync.Views.DailyGift.SyncDailyGiftCellView view, global::Assets.Core.Sync.Controllers.DailyGift.SyncDailyGiftContext context) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x567a25c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x567a334");
     }

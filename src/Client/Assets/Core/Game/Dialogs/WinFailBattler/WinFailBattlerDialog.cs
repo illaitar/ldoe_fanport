@@ -40,6 +40,6 @@ namespace Assets.Core.Game.Dialogs.WinFailBattler
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x4daeb6c");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x4daeb70");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4daeb78");
-        public WinFailBattlerDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.WinFailBattler.WinFailBattlerDialog..ctor"); }
+        public WinFailBattlerDialog() { }
     }
 }

@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.PackLogic
         private readonly global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement _saleRequirement;
         public ShopPackCheckStartSaleLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackWaitSaleLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackLimitedContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackWaitSaleLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackLimitedContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackCheckStartSaleLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4910c54");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x4910d40");
+        public override void Update() { }
     }
 }

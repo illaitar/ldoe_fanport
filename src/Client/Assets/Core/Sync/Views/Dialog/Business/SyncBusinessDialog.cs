@@ -31,6 +31,6 @@ namespace Assets.Core.Sync.Views.Dialog.Business
         private void Close() => throw new global::System.NotImplementedException("RVA 0x5480e70");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5480e80");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5480f08");
-        public SyncBusinessDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Business.SyncBusinessDialog..ctor"); }
+        public SyncBusinessDialog() { }
     }
 }

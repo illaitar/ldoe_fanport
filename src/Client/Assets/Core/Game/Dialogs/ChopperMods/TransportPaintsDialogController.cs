@@ -155,7 +155,7 @@ namespace Assets.Core.Game.Dialogs.ChopperMods
         private void OnPaintClick()
         {
             _currentSelectedTransport.ChangePaintPattern(Player, _paintId);
-            Manager.SoundManager.PlaySound("sounds/other/paint_spray");
+            Manager.SoundManager.PlaySound("sounds_other_paint_spray");
             UpdateBottomButton();
         }
 

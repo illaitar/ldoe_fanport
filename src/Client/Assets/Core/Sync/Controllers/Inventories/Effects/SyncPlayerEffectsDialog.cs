@@ -20,7 +20,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Effects
             get => throw new global::System.NotImplementedException("RVA 0x5634af8");
         }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x5634b38");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5634fb8");
+        private void Update() { }
         protected override global::UnityEngine.GameObject GetRoot() => throw new global::System.NotImplementedException("RVA 0x5634fd8");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x5634fe0");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x5635110");
@@ -28,6 +28,6 @@ namespace Assets.Core.Sync.Controllers.Inventories.Effects
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x5635334");
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x56351f4");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x5635338");
-        public SyncPlayerEffectsDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Effects.SyncPlayerEffectsDialog..ctor"); }
+        public SyncPlayerEffectsDialog() { }
     }
 }

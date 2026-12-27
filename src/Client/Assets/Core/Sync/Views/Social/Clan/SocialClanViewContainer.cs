@@ -47,6 +47,6 @@ namespace Assets.Core.Sync.Views.Social.Clan
         {
             get => throw new global::System.NotImplementedException("RVA 0x5420154");
         }
-        public SocialClanViewContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.SocialClanViewContainer..ctor"); }
+        public SocialClanViewContainer() { }
     }
 }

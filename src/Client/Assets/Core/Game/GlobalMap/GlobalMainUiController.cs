@@ -53,7 +53,14 @@ namespace Assets.Core.Game.GlobalMap
             Container.EventButtonController?.gameObject.SetSafeActive(false);
             Container.InboxButton?.gameObject.SetSafeActive(false);
             Container.GrowFundButtonController?.gameObject.SetSafeActive(false);
-            Container.TrophyRoadButton?.Init(_manager, null);
+            if (_manager.Player.TrophyRoad != null)
+            {
+                Container.TrophyRoadButton?.Init(_manager, null);
+            }
+            else
+            {
+                Container.TrophyRoadButton?.gameObject.SetSafeActive(false);
+            }
             Container.EndGameShopButton?.gameObject.SetSafeActive(false);
             Container.DailyLoginButton.Init(_manager, null);
             Container.BestiaryButton.Init(_manager, null);

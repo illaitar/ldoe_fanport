@@ -16,7 +16,7 @@ namespace Assets.Core.Game.Dialogs.Coop.Start
         private string _currentPartyLeaderTag;
         private global::Models.PartyRoom.PartyRoomInvites _battleInvites;
         private readonly global::System.Collections.Generic.Dictionary<string, global::Models.Model.ClanCoop.ClanCoopSetDescription> _setsDescriptions;
-        public CoopPartyMemberController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogViewDescription dialogViewDescription, global::Assets.Core.Game.Dialogs.Coop.CoopStartPartyMemberContainer container, global::UnityEngine.GameObject clanPanelGo, global::Assets.Core.Game.Dialogs.Coop.Start.CoopPlayerOptionsController optionsController) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.Start.CoopPartyMemberController..ctor"); }
+        public CoopPartyMemberController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogViewDescription dialogViewDescription, global::Assets.Core.Game.Dialogs.Coop.CoopStartPartyMemberContainer container, global::UnityEngine.GameObject clanPanelGo, global::Assets.Core.Game.Dialogs.Coop.Start.CoopPlayerOptionsController optionsController) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x5260840");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x5260fe8");
         private void OnBattleInvitesUpdated(int oldValue, int newValue, string name, long index) => throw new global::System.NotImplementedException("RVA 0x52615d0");

@@ -13,6 +13,6 @@ namespace Client.Game.Shop.Controllers.OfferChain
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4feae08");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4feb28c");
         private void HideTooltip() => throw new global::System.NotImplementedException("RVA 0x4feaddc");
-        public ShopOfferChainDialogItemController() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.OfferChain.ShopOfferChainDialogItemController..ctor"); }
+        public ShopOfferChainDialogItemController() { }
     }
 }

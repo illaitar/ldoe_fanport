@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Shop.Controllers.InboxItems
         private void AddItem(global::Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.IInboxItemControllerDataProvider itemDataProvider) => throw new global::System.NotImplementedException("RVA 0x49588dc");
         private void DisposeCurrentItem() => throw new global::System.NotImplementedException("RVA 0x4958840");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4958a2c");
-        public InfinityInboxItemGenericController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxItems.InfinityInboxItemGenericController..ctor"); }
+        public InfinityInboxItemGenericController() { }
     }
 }

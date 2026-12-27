@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters
         private void OnCompleteButtonClick() => throw new global::System.NotImplementedException("RVA 0x4e65638");
         public void UpdateView() => throw new global::System.NotImplementedException("RVA 0x4e648c4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e65660");
-        public LettersStatusController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.LettersStatusController..ctor"); }
+        public LettersStatusController() { }
     }
 }

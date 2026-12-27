@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x49cb634");
         protected override void InitContent() => throw new global::System.NotImplementedException("RVA 0x49cb6f4");
         protected override void OnShown() => throw new global::System.NotImplementedException("RVA 0x49cbddc");
-        public ShopPackCumulativeDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackCumulativeDialogController..ctor"); }
+        public ShopPackCumulativeDialogController() { }
     }
 }

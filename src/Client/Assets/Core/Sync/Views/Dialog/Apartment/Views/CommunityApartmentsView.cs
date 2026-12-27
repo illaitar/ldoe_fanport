@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Views
         {
             get => throw new global::System.NotImplementedException("RVA 0x54a12dc");
         }
-        public CommunityApartmentsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Views.CommunityApartmentsView..ctor"); }
+        public CommunityApartmentsView() { }
     }
 }

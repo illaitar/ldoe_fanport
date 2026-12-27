@@ -23,6 +23,6 @@ namespace Assets.Core.Game.Shop.Views
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Views.ShopCategoryNotificationDescription> Stickers { get; }
         public global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.CurrencyView.CurrencyViewDescription> Currencies { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Labels.ILabel AnalyticsLabel { get; }
-        public ShopCategoryViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.ShopCategoryViewDescription..ctor"); }
+        public ShopCategoryViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

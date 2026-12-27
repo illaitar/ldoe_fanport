@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Contracts
         private readonly global::LdoeClient.Models.Contracts.IContractsModel _contractsModel;
         private readonly global::LdoeClient.Models.Battle.IBattleModel _battleModel;
         private readonly global::System.Collections.Generic.List<global::LdoeClient.Controllers.Controller> _controllers;
-        public SyncSelectedContractsController(global::Assets.Core.Sync.Views.Quests.QuestView view, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncContractViewDescription> descriptions, global::LdoeClient.Models.Contracts.IContractsModel contractsModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::LdoeClient.Models.Battle.IBattleModel battleModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Contracts.SyncSelectedContractsController..ctor"); }
+        public SyncSelectedContractsController(global::Assets.Core.Sync.Views.Quests.QuestView view, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncContractViewDescription> descriptions, global::LdoeClient.Models.Contracts.IContractsModel contractsModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::LdoeClient.Models.Battle.IBattleModel battleModel) { }
         private void UpdateVisible() => throw new global::System.NotImplementedException("RVA 0x556a844");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x556a9f4");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x556abfc");

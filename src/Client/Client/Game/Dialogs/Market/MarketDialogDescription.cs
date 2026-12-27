@@ -15,6 +15,6 @@ namespace Client.Game.Dialogs.Market
         public global::Client.Game.Dialogs.Market.ITimerModeDescription TimerMode { get; }
         public string AnalyticsCategory { get; }
         public string AnalyticsBuyLabel { get; }
-        protected MarketDialogDescription(string id, global::System.Collections.Generic.IDictionary<string, object> node) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.MarketDialogDescription..ctor"); }
+        protected MarketDialogDescription(string id, global::System.Collections.Generic.IDictionary<string, object> node) : base(id, node) { }
     }
 }

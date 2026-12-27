@@ -40,7 +40,7 @@ namespace Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider
         {
             get => throw new global::System.NotImplementedException("RVA 0x496ac28");
         }
-        public SyncInboxItemControllerDataProvider(global::Models.Model.InboxItems.IInboxItem item, double itemLifeTime, global::System.Collections.Generic.HashSet<object> newSyncItems) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.SyncInboxItemControllerDataProvider..ctor"); }
+        public SyncInboxItemControllerDataProvider(global::Models.Model.InboxItems.IInboxItem item, double itemLifeTime, global::System.Collections.Generic.HashSet<object> newSyncItems) { }
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x496a4a0");
         private void OnItemChanged(global::Models.Model.InboxItems.IInboxItem item, long ts, int amount) => throw new global::System.NotImplementedException("RVA 0x496a664");
         private void SetExpiringTs(long ts) => throw new global::System.NotImplementedException("RVA 0x496a814");

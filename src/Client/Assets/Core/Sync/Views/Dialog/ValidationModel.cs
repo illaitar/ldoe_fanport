@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Views.Dialog
         {
             get => throw new global::System.NotImplementedException("RVA 0x5454fec");
         }
-        public ValidationModel(global::System.Func<string, bool> validateFunc) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.ValidationModel..ctor"); }
+        public ValidationModel(global::System.Func<string, bool> validateFunc) { }
         public void UpdateText(string text) => throw new global::System.NotImplementedException("RVA 0x5454f90");
     }
 }

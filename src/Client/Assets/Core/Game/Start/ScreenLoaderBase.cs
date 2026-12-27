@@ -55,7 +55,7 @@ namespace Assets.Core.Game.Start
             _loadingScreenController = manager.LoadingScreenController;
             _uidClickable = new Clickable(OnUidButtonClick);
             View.UidButton.AddManipulator(_uidClickable);
-            enabled = true;
+            CallInited();
         }
 
         // PORTED_RVA: 0x4815a08

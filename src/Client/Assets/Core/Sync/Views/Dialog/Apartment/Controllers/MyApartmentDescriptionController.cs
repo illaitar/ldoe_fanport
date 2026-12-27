@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Controllers
         private readonly global::Assets.Core.Manager.LoadManager _loadManager;
         private readonly global::System.Collections.Generic.List<global::UnityEngine.GameObject> _tiles;
         private readonly global::UnityEngine.RectTransform _gridTransform;
-        public MyApartmentDescriptionController(global::Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentDescriptionView view, global::LdoeClient.Models.Apartment.IApartmentGradeModel grade, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Apartment.SyncApartmentGradeViewDescription> viewDescriptions, global::Assets.Core.Manager.LoadManager loadManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Controllers.MyApartmentDescriptionController..ctor"); }
+        public MyApartmentDescriptionController(global::Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentDescriptionView view, global::LdoeClient.Models.Apartment.IApartmentGradeModel grade, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Apartment.SyncApartmentGradeViewDescription> viewDescriptions, global::Assets.Core.Manager.LoadManager loadManager) { }
         private void InstantiateScheme(global::Assets.Core.Models.Sync.Apartment.ApartmentSchemeView scheme) => throw new global::System.NotImplementedException("RVA 0x54a4d8c");
         private void UpdateGrade() => throw new global::System.NotImplementedException("RVA 0x54a5248");
         private void OnGradeChanged() => throw new global::System.NotImplementedException("RVA 0x54a54b4");

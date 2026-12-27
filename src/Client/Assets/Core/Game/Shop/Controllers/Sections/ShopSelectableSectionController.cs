@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Shop.Controllers.Sections
         protected virtual void OnPackStateChanged(global::Assets.Core.Game.Shop.Controllers.ShopPacks.IShopPackSelectableController packController) => throw new global::System.NotImplementedException("RVA 0x494e844");
         private void ClearSelection() => throw new global::System.NotImplementedException("RVA 0x494e6f8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x494e848");
-        public ShopSelectableSectionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Sections.ShopSelectableSectionController..ctor"); }
+        public ShopSelectableSectionController() { }
     }
 }

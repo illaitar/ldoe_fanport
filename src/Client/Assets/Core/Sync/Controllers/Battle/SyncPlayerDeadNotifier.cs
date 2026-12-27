@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Battle
         private readonly global::Assets.Core.Models.TsNow.ITsNow _singleNow;
         private readonly double _singleCreateTs;
         private readonly global::LdoeClient.Senders.ClearDeathReasonSender _sender;
-        public SyncPlayerDeadNotifier(global::LdoeClient.Models.Battle.Death.IDeathModel deathModel, global::Assets.Core.Sync.Views.Dialog.SyncDeathScreenView deathScreen, global::Assets.Core.Models.TsNow.ITsNow singleNow, double singleCreateTs, global::LdoeClient.Senders.ClearDeathReasonSender sender) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SyncPlayerDeadNotifier..ctor"); }
+        public SyncPlayerDeadNotifier(global::LdoeClient.Models.Battle.Death.IDeathModel deathModel, global::Assets.Core.Sync.Views.Dialog.SyncDeathScreenView deathScreen, global::Assets.Core.Models.TsNow.ITsNow singleNow, double singleCreateTs, global::LdoeClient.Senders.ClearDeathReasonSender sender) { }
         public void ShowDeathScreen() => throw new global::System.NotImplementedException("RVA 0x56b1b68");
         public void HideDeathScreen() => throw new global::System.NotImplementedException("RVA 0x56b1ca4");
     }

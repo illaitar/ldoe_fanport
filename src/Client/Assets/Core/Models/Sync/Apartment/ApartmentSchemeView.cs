@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Sync.Apartment
     {
         public global::System.Collections.Generic.IEnumerable<global::Assets.Core.Models.Sync.Apartment.ApartmentSchemeTileView> Tiles { get; }
         public global::System.ValueTuple<int, int> Size { get; }
-        public ApartmentSchemeView(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Apartment.ApartmentSchemeView..ctor"); }
+        public ApartmentSchemeView(global::System.Collections.Generic.IDictionary<string, object> descrNode) { this = default; }
     }
 }

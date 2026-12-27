@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.Wardrobe
             get => throw new global::System.NotImplementedException("RVA 0x540e9e8");
         }
         public global::Assets.Core.Sync.Views.Wardrobe.SyncSkinsGroupButtonView GetGroupButton(string id) => throw new global::System.NotImplementedException("RVA 0x540e748");
-        public SyncWardrobeContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Wardrobe.SyncWardrobeContainer..ctor"); }
+        public SyncWardrobeContainer() { }
     }
 }

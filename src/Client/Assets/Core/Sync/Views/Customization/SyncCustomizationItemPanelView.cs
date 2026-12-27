@@ -22,6 +22,6 @@ namespace Assets.Core.Sync.Views.Customization
         private void OnNextButtonClick() => throw new global::System.NotImplementedException("RVA 0x54ab46c");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x54ab488");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x54ab570");
-        public SyncCustomizationItemPanelView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Customization.SyncCustomizationItemPanelView..ctor"); }
+        public SyncCustomizationItemPanelView() { }
     }
 }

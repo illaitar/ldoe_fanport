@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         private void OnChestTsChanged(global::Assets.Core.Models.Resources.IResource resource, double oldvalue, double newvalue) => throw new global::System.NotImplementedException("RVA 0x4e7ca64");
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e7ca68");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e7caa4");
-        public FloatingChestCurrentPositionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestCurrentPositionController..ctor"); }
+        public FloatingChestCurrentPositionController() { }
     }
 }

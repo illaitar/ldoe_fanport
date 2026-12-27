@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.Views.BuilderShop
     public class BuilderShopSkinView : global::Assets.Core.GameCache.PoolItemController
     {
         public void Init(global::Assets.Core.Manager.IObjectsCacheManager cacheManager) => throw new global::System.NotImplementedException("RVA 0x54ae978");
-        public BuilderShopSkinView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.BuilderShop.BuilderShopSkinView..ctor"); }
+        public BuilderShopSkinView() { }
     }
 }

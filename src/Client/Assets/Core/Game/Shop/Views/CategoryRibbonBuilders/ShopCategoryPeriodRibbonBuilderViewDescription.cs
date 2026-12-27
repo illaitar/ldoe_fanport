@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Views.CategoryRibbonBuilders
         public int OutPeriodRibbonState { get; private set; }
         public string OutPeriodRibbonText { get; private set; }
         public bool UseInPeriodRibbonOnStop { get; private set; }
-        public ShopCategoryPeriodRibbonBuilderViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.CategoryRibbonBuilders.ShopCategoryPeriodRibbonBuilderViewDescription..ctor"); }
+        public ShopCategoryPeriodRibbonBuilderViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
     }
 }

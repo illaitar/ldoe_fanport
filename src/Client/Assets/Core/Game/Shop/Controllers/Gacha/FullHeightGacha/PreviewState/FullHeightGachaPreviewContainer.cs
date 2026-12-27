@@ -39,6 +39,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState
             get => throw new global::System.NotImplementedException("RVA 0x4986910");
         }
         public void UpdatePreviewCarouselView() => throw new global::System.NotImplementedException("RVA 0x4986918");
-        public FullHeightGachaPreviewContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.FullHeightGachaPreviewContainer..ctor"); }
+        public FullHeightGachaPreviewContainer() { }
     }
 }

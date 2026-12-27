@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle
         private readonly global::LdoeClient.Models.IHomeModel _homeModel;
         private readonly global::Assets.Core.Manager.ModelViews.DialogModelView _dialogsModel;
         private global::LdoeClient.Models.HomeState _lastStableState;
-        public ClanLeaveMetroNotificationController(global::LdoeClient.Models.IHomeModel homeModel, global::Assets.Core.Manager.ModelViews.DialogModelView dialogsModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.ClanLeaveMetroNotificationController..ctor"); }
+        public ClanLeaveMetroNotificationController(global::LdoeClient.Models.IHomeModel homeModel, global::Assets.Core.Manager.ModelViews.DialogModelView dialogsModel) { }
         private void OnHomeStateChange(global::LdoeClient.Models.HomeState oldValue, global::LdoeClient.Models.HomeState newValue) => throw new global::System.NotImplementedException("RVA 0x56a7b8c");
         private void ShowMessage(string titleTerm, string bodyTerm) => throw new global::System.NotImplementedException("RVA 0x56a7d0c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56a7e40");

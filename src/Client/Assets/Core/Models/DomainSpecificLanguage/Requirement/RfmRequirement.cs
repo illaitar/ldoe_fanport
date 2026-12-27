@@ -16,7 +16,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Requirement
         protected override bool OnCheck(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments = default)
         {
             global::Assets.Core.Models.Rfm.RfmModel rfmModel = entity.Get<global::Assets.Core.Models.Rfm.RfmModel>("rfm");
-            return _rfmCategories.Contains(rfmModel.CurrentGroupId);
+            return rfmModel != null && _rfmCategories.Contains(rfmModel.CurrentGroupId);
         }
     }
 }

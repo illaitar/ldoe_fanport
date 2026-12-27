@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons.CellsControllers
         protected override void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x7bffba8");
         public void Show() => throw new global::System.NotImplementedException("RVA 0x7bffc50");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x7bffc78");
-        protected BaseCellRewardItem() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.CellsControllers.BaseCellRewardItem`1..ctor"); }
+        protected BaseCellRewardItem() { }
     }
 }

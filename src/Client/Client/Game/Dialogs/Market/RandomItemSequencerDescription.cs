@@ -6,7 +6,7 @@ namespace Client.Game.Dialogs.Market
     public sealed class RandomItemSequencerDescription : global::Client.Game.Dialogs.Market.ItemSequencerDescriptionBase
     {
         private readonly string _randomId;
-        public RandomItemSequencerDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.RandomItemSequencerDescription..ctor"); }
+        public RandomItemSequencerDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
         public override global::System.Collections.Generic.IEnumerable<int> GetIndicesSequence(global::Assets.Core.Manager.GameManager manager, int slotsCount, global::System.Collections.Generic.IReadOnlyList<global::Client.Game.Dialogs.Market.IBlackMarketItemDescription> items, global::System.Collections.Generic.HashSet<string> exceededItems) => throw new global::System.NotImplementedException("RVA 0x51274d8");
         private static int GetRandomIndexFromItemsPool(global::Assets.Core.Models.Randoms.IRandomModel randomModel, global::System.Collections.Generic.List<global::System.ValueTuple<double, int>> items) => throw new global::System.NotImplementedException("RVA 0x51275e0");
     }

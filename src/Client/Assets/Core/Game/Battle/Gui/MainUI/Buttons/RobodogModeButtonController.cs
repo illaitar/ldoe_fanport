@@ -47,7 +47,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.Buttons
         // PORTED_RVA: 0x4d0a018
         protected override void StateDeactivated()
         {
-            Manager.SoundManager.PlaySound("sounds/interface/main_click");
+            Manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (IsDischarged)
             {
                 string termTranslation = LocalizationManager.GetTermTranslation(Manager.References.RobodogModelDescription.NeedChargeHintTerm);

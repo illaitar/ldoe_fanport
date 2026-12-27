@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonInfoCardController> InfoCards;
         public global::TMPro.CustomText TimerText;
         public global::UnityEngine.UI.Button OpenMidSeasonButton;
-        public MidSeasonPromoContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonPromoContainer..ctor"); }
+        public MidSeasonPromoContainer() { }
     }
 }

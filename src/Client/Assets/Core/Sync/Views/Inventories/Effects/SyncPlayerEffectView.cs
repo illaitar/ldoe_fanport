@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Inventories.Effects
         public void SetDescription(string str) => throw new global::System.NotImplementedException("RVA 0x54345dc");
         public void SetDuration(double timeAmount) => throw new global::System.NotImplementedException("RVA 0x54345f4");
         public void SetIcon(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x54346cc");
-        public SyncPlayerEffectView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.Effects.SyncPlayerEffectView..ctor"); }
+        public SyncPlayerEffectView() { }
     }
 }

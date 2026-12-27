@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Ui.EnableControllers
         private readonly global::Assets.Core.Sync.Controllers.Ui.UiInterfaceManager _uiInterfaceManager;
         private readonly global::Assets.Core.Sync.Controllers.Ui.UiEnableType _managedGroup;
         private bool _enabled;
-        public SlotBasedButtonEnableController(global::LdoeClient.Models.Inventories.ISlotModel slot, global::Assets.Core.Sync.Controllers.Ui.UiInterfaceManager uiInterfaceManager, global::Assets.Core.Sync.Controllers.Ui.UiEnableType managedGroup) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.EnableControllers.SlotBasedButtonEnableController..ctor"); }
+        public SlotBasedButtonEnableController(global::LdoeClient.Models.Inventories.ISlotModel slot, global::Assets.Core.Sync.Controllers.Ui.UiInterfaceManager uiInterfaceManager, global::Assets.Core.Sync.Controllers.Ui.UiEnableType managedGroup) { }
         private void OnPredictionChanged() => throw new global::System.NotImplementedException("RVA 0x55672d4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55673bc");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55674b0");

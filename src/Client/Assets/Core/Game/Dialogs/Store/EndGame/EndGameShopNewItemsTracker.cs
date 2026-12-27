@@ -9,7 +9,7 @@ namespace Assets.Core.Game.Dialogs.Store.EndGame
         private class SnapshotData
         {
             public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Store.EndGame.EndGameShopNewItemsTracker.CategoryData> categories;
-            public SnapshotData() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.EndGame.EndGameShopNewItemsTracker.SnapshotData..ctor"); }
+            public SnapshotData() { }
         }
 
         [global::System.Serializable]
@@ -17,7 +17,7 @@ namespace Assets.Core.Game.Dialogs.Store.EndGame
         {
             public string categoryId;
             public global::System.Collections.Generic.List<string> items;
-            public CategoryData() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.EndGame.EndGameShopNewItemsTracker.CategoryData..ctor"); }
+            public CategoryData() { }
         }
 
         private readonly string _prefsKey;
@@ -33,7 +33,7 @@ namespace Assets.Core.Game.Dialogs.Store.EndGame
         {
             get => throw new global::System.NotImplementedException("RVA 0x4e1f668");
         }
-        public EndGameShopNewItemsTracker(string shopId, int shopVersion) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.EndGame.EndGameShopNewItemsTracker..ctor"); }
+        public EndGameShopNewItemsTracker(string shopId, int shopVersion) { }
         public static global::System.Collections.Generic.IEnumerable<global::System.ValueTuple<string, string>> EnumerateItems(global::Assets.Core.Game.Shop.Views.EndGameShopDescription shopDescription) => throw new global::System.NotImplementedException("RVA 0x4e1f670");
         public bool HasUnseenItems(global::Assets.Core.Game.Shop.Views.EndGameShopDescription shopDescription, global::Assets.Core.Models.Users.EndGameShop shop) => throw new global::System.NotImplementedException("RVA 0x4e1f724");
         public void BeginVisit() => throw new global::System.NotImplementedException("RVA 0x4e198dc");

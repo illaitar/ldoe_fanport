@@ -39,6 +39,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x49c4038");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x49c4108");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x49c4110");
-        public ShopPackOfferConstructionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferConstructionController..ctor"); }
+        public ShopPackOfferConstructionController() { }
     }
 }

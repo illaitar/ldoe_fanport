@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::Assets.Core.Manager.ModelViews.TooltipModelView _tooltip;
         private readonly global::Models.Model.SkinGroup.ISkinGroupDescription _skinGroup;
         private readonly global::Models.Model.Skin.ISkinDescription _skin;
-        public SkinIconController(global::Models.Model.SkinGroup.ISkinGroupDescription skinGroup, global::Models.Model.Skin.ISkinDescription skin, global::Assets.Core.Sync.Views.ItemCountView view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.SkinIconController..ctor"); }
+        public SkinIconController(global::Models.Model.SkinGroup.ISkinGroupDescription skinGroup, global::Models.Model.Skin.ISkinDescription skin, global::Assets.Core.Sync.Views.ItemCountView view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager) { }
         private void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData pointer) => throw new global::System.NotImplementedException("RVA 0x5608090");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56080b0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5608140");

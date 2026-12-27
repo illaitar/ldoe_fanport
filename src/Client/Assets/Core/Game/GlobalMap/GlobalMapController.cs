@@ -257,27 +257,7 @@ namespace Assets.Core.Game.GlobalMap
                 }
             }
             AttachSystems();
-            SyncGameManager syncGameManager = _manager.SyncGameManager;
-            if (syncGameManager.IsInited)
-            {
-                _invitesController = new InvitesController(_manager);
-                _invitesController.Activate();
-                _rentNotificationController = new DormitoryRentNotificationController(syncGameManager.Models.DormitoryNotificationModel, _manager.Player.SideNotifications);
-                _rentNotificationController.Activate();
-                _quickRatingFinishedNotificationController = new QuickRatingFinishedNotificationController(syncGameManager.Models.QuickRatingModel, _manager.ModalDialogsManager.SystemNotificationDialog);
-                _quickRatingFinishedNotificationController.Activate();
-                syncGameManager.Models.ChatsModel.MarkReaded(syncGameManager.Models.ChatsModel.GetLocalChat());
-                syncGameManager.Models.ChatsModel.SetCurrentLocalChat(null);
-                string defaultTab = _player.BoolFlags["sync_has_visited"].IsActive ? "private" : "clan";
-                _sideContainerController = new SideChatContainerController(_manager, GlobalMapUiController.Container.SideChatView, _manager.ViewDescriptions.ChatColorsViewDescription, defaultTab, null);
-                _sideContainerController.Closed += OnSideContainerClosed;
-                _notificationsController = new SideNotificationsController(_manager, _manager.Player.SideNotifications, _manager.Player.Settings.NotificationsSettings, GlobalMapUiController.Container.NotificationView, "notify_in_single", _manager.SoundManager, _manager.ViewDescriptions.NotificationSettings, global::Assets.Core.Models.Sync.Notifications.Space.Single);
-                _notificationsController.Activate();
-                _globalMapDragDisableController = new GlobalMapDragDisableController(GlobalMapUiController.Container.NotificationView, GlobalMapUiController.Container.MapCameraDrag);
-                _globalMapDragDisableController.Activate();
-                _syncBattleEnterController = new SyncBattleEnterController(_manager);
-                _syncBattleEnterController.Activate();
-            }
+            // DISABLED_SCOPE: Crater multiplayer invites/chat/sync battle notifications excluded in offline mode
             Container.GlobalMapCanvasController.Init(_manager);
             StartCoroutine(LoadShopScene());
             InventorySceneController inventorySceneController = (InventorySceneController)_childScenes["inventory"];
@@ -291,15 +271,11 @@ namespace Assets.Core.Game.GlobalMap
             _recipeUnlockObserver = new RecipeUnlockObserver(_manager);
             _recipeUnlockObserver.Activate();
             // DISABLED_SCOPE: Sync skin/furniture/room notification controllers excluded
-            _manager.SyncGameManager.MusicPreserver.Clear();
+            _manager.SyncGameManager.MusicPreserver?.Clear();
             _player.Character.ForceDisableConsumableRunning();
-            _player.RfmOffer.UpdateOffers(RfmOpenType.Immediate);
-            _player.SubscriptionsModel.TryToUpdateLastChance();
-            _player.SubscriptionsModel.LastChanceUpdated += OnSubscriptionLastChanceUpdated;
+            // DISABLED_SCOPE: RFM / Subscriptions / DailyLogin / Coop excluded in offline mode
             _characterWeaponBreakController = new CharacterWeaponBreakController(_player.Character, _player.Character.TaggedEquip["weapon"]);
             _characterWeaponBreakController.Activate();
-            _manager.Player.DailyLogin.TryToAutoOpenDialog();
-            _manager.Player.СoopController.TryToUpdateInvitation();
             yield return null;
         }
 
@@ -329,8 +305,14 @@ namespace Assets.Core.Game.GlobalMap
             _manager.Engine.Add(_questTipsSystem);
             _manager.Engine.Add(_eventModelSystems);
             CommonRateSystem<IUpdated> shopModelsSystem = new CommonRateSystem<IUpdated>("shop_models", 1f);
-            shopModelsSystem.Add(_manager.Player.ShopModel);
-            shopModelsSystem.Add(_manager.Player.RfmOffer);
+            if (_manager.Player.ShopModel != null)
+            {
+                shopModelsSystem.Add(_manager.Player.ShopModel);
+            }
+            if (_manager.Player.RfmOffer != null)
+            {
+                shopModelsSystem.Add(_manager.Player.RfmOffer);
+            }
             _manager.Engine.Add(shopModelsSystem);
         }
 
@@ -366,7 +348,7 @@ namespace Assets.Core.Game.GlobalMap
         {
             yield return new WaitForSeconds(0.1f);
             ShowMap();
-            yield return new WaitUntil(() => _manager.ModelView.ShopModelView.IsShopInited);
+            // DISABLED_SCOPE: Shop scene disabled offline, do not wait for IsShopInited
             _manager.ModelView.ShopModelView.ResetShop();
             _autoPassingMonitorController = new AutoPassingMonitorController(_manager);
             _autoPassingMonitorController.Init();
@@ -528,7 +510,10 @@ namespace Assets.Core.Game.GlobalMap
             {
                 return;
             }
-            _manager.Player.SubscriptionsModel.LastChanceUpdated -= OnSubscriptionLastChanceUpdated;
+            if (_manager.Player.SubscriptionsModel != null)
+            {
+                _manager.Player.SubscriptionsModel.LastChanceUpdated -= OnSubscriptionLastChanceUpdated;
+            }
             SwitchCamerasOff();
             _characterWeaponBreakController?.Deactivate();
             _childScenes["shop"].Dispose();

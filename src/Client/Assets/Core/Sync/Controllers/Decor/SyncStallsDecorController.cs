@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x56694ac");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5669e4c");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5669e68");
-        public SyncStallsDecorController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncStallsDecorController..ctor"); }
+        public SyncStallsDecorController() { }
     }
 }

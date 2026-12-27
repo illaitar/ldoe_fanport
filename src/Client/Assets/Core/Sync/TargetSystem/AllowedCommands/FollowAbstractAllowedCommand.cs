@@ -12,12 +12,12 @@ namespace Assets.Core.Sync.TargetSystem.AllowedCommands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54f76dc");
         }
-        protected FollowAbstractAllowedCommand(global::Assets.Core.Sync.TargetSystem.Conditions.FollowTargetCondition followTargetCondition, global::Assets.Core.Sync.TargetSystem.ChooseCommands.IChooseCommand chooseCommand) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.AllowedCommands.FollowAbstractAllowedCommand..ctor"); }
+        protected FollowAbstractAllowedCommand(global::Assets.Core.Sync.TargetSystem.Conditions.FollowTargetCondition followTargetCondition, global::Assets.Core.Sync.TargetSystem.ChooseCommands.IChooseCommand chooseCommand) { }
         public override void SetChooseCommand(global::Assets.Core.Sync.TargetSystem.ChooseCommands.IChooseCommand chooseCommand) => throw new global::System.NotImplementedException("RVA 0x54f7338");
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54f7354");
         public override void Remove(global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand command) => throw new global::System.NotImplementedException("RVA 0x54f7370");
         public override void Stop() => throw new global::System.NotImplementedException("RVA 0x54f73b4");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x54f73d8");
+        public override void Update() { }
         public void SetFixedCommand() => throw new global::System.NotImplementedException("RVA 0x54f73f8");
         public void RemoveFixedCommand() => throw new global::System.NotImplementedException("RVA 0x54f7404");
         protected override global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand FilterCommand() => throw new global::System.NotImplementedException("RVA 0x54f740c");

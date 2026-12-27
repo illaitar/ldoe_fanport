@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Controllers
         private readonly global::Assets.Core.Sync.Views.Dialog.Apartment.Controllers.UserGroupApartmentsController<global::LdoeClient.Models.Friends.IFriendModel> _friendsController;
         private readonly global::Assets.Core.Sync.Views.Dialog.Apartment.Controllers.ApartmentGroupLinkController _topLinkController;
         private readonly global::Assets.Core.Sync.Views.Dialog.Apartment.Controllers.ApartmentGroupLinkController _botLinkController;
-        public SocialApartmentsController(global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Sync.Views.Dialog.Apartment.Views.SocialApartmentsView view, global::Assets.Core.Manager.SoundManager soundManager, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog, global::LdoeClient.Senders.Apartment.FindApartmentBattleSender sender) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Controllers.SocialApartmentsController..ctor"); }
+        public SocialApartmentsController(global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Sync.Views.Dialog.Apartment.Views.SocialApartmentsView view, global::Assets.Core.Manager.SoundManager soundManager, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog, global::LdoeClient.Senders.Apartment.FindApartmentBattleSender sender) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x54a7fe0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x54a804c");
     }

@@ -9,8 +9,8 @@ namespace Assets.Core.Sync.Controllers.GlobalMap
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Sync.Controllers.GlobalMap.SyncMapPointController> _mapPointControllers;
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Sync.Controllers.GlobalMap.SyncFakeMapPointController> _fakeControllers;
         private readonly global::Framework.Legacy.Core.Collection.IReadOnlyCollection<global::Models.Model.MapPoint.IMapPointDescription> _mapPointDescriptions;
-        public SyncGlobalMapStateController(global::Assets.Core.Sync.Views.GlobalMap.SyncMapPointsView mapPointsView, global::Assets.Core.Sync.Controllers.GlobalMap.Context.GlobalMapLocationsContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.GlobalMap.SyncGlobalMapStateController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5653794");
+        public SyncGlobalMapStateController(global::Assets.Core.Sync.Views.GlobalMap.SyncMapPointsView mapPointsView, global::Assets.Core.Sync.Controllers.GlobalMap.Context.GlobalMapLocationsContext context) { }
+        private void Update() { }
         private void OnMapPointClicked(string mapPointId) => throw new global::System.NotImplementedException("RVA 0x56539c0");
         private void OnFakeClicked(string id, string req) => throw new global::System.NotImplementedException("RVA 0x5653b60");
         private void OnStateChanged(global::LdoeClient.Models.HomeState oldState, global::LdoeClient.Models.HomeState newState) => throw new global::System.NotImplementedException("RVA 0x5653d00");

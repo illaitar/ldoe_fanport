@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Dialogs.Store.Controllers.InboxTooltip
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::UnityEngine.RectTransform _tooltipTransform;
         private readonly global::Models.Model.Gacha.IGachaDescription _gachaDescription;
-        public SyncGachaTooltipHandler(global::Assets.Core.Manager.GameManager manager, global::UnityEngine.RectTransform tooltipTransform, global::Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.SyncGachaInboxItemControllerDataProvider dataProvider) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.Controllers.InboxTooltip.SyncGachaTooltipHandler..ctor"); }
+        public SyncGachaTooltipHandler(global::Assets.Core.Manager.GameManager manager, global::UnityEngine.RectTransform tooltipTransform, global::Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.SyncGachaInboxItemControllerDataProvider dataProvider) { }
         public void ShowTooltip() => throw new global::System.NotImplementedException("RVA 0x4e27b70");
         public void HideTooltip() => throw new global::System.NotImplementedException("RVA 0x4e27c28");
     }

@@ -6,6 +6,6 @@ namespace Client.Game.Dialogs.HelpshiftProvider.HelpshiftInstallers
     public sealed class IdleHelpshiftInstaller : global::Client.Game.Dialogs.HelpshiftProvider.HelpshiftInstallers.IHelpshiftInstaller
     {
         public bool TryInstall() => throw new global::System.NotImplementedException("RVA 0x524dff4");
-        public IdleHelpshiftInstaller() { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.HelpshiftProvider.HelpshiftInstallers.IdleHelpshiftInstaller..ctor"); }
+        public IdleHelpshiftInstaller() { }
     }
 }

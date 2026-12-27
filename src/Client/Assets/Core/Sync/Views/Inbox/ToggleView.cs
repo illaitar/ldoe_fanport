@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Inbox
         public void SetEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x543505c");
         void global::UnityEngine.EventSystems.IPointerUpHandler.OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5435078");
         void global::UnityEngine.EventSystems.IPointerDownHandler.OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5435094");
-        public ToggleView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inbox.ToggleView..ctor"); }
+        public ToggleView() { }
     }
 }

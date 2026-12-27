@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::Assets.Core.Models.DomainSpecificLanguage.Labels.ILabel PerkTitle { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Labels.ILabel PerkDescription { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Labels.ILabel PerkFullDescription { get; }
-        public CoopEquipmentSetDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopEquipmentSetDescription..ctor"); }
+        public CoopEquipmentSetDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

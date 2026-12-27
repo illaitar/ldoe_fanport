@@ -7,13 +7,13 @@ namespace Assets.Core.Sync.Views.Combine
     {
         private global::UnityEngine.MeshFilter _meshFilter;
         private global::UnityEngine.MeshRenderer _meshRenderer;
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x54ad788");
-        private void OnDestroy() => throw new global::System.NotImplementedException("RVA 0x54ad82c");
+        private void Awake() { }
+        private void OnDestroy() { }
         public void SetMesh(global::UnityEngine.Mesh combineMesh) => throw new global::System.NotImplementedException("RVA 0x54ad8e8");
         public void SetMaterial(global::UnityEngine.Material material) => throw new global::System.NotImplementedException("RVA 0x54ad930");
         public void SetActive(bool active) => throw new global::System.NotImplementedException("RVA 0x54ad948");
         public void UseShadow(bool useShadow) => throw new global::System.NotImplementedException("RVA 0x54ad970");
         private void DestroyMesh() => throw new global::System.NotImplementedException("RVA 0x54ad830");
-        public CombineChunkView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Combine.CombineChunkView..ctor"); }
+        public CombineChunkView() { }
     }
 }

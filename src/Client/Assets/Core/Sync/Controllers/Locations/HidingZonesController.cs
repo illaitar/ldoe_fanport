@@ -5,7 +5,7 @@ namespace Assets.Core.Sync.Controllers.Locations
 {
     public class HidingZonesController : global::LdoeClient.Controllers.Controller
     {
-        public HidingZonesController(global::Models.Model.HidingZoneDescription.IHidingZoneDescription description, global::LdoeClient.Models.HidingZoneGridModel.IHidingZoneGridModel hidingZoneGrid, global::Assets.Core.Manager.LoadManager loadManager, global::UnityEngine.Transform parent, global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription, global::Assets.Core.Sync.Views.Battle.HidingZoneViewManager hidingZoneViewManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Locations.HidingZonesController..ctor"); }
+        public HidingZonesController(global::Models.Model.HidingZoneDescription.IHidingZoneDescription description, global::LdoeClient.Models.HidingZoneGridModel.IHidingZoneGridModel hidingZoneGrid, global::Assets.Core.Manager.LoadManager loadManager, global::UnityEngine.Transform parent, global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription, global::Assets.Core.Sync.Views.Battle.HidingZoneViewManager hidingZoneViewManager) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55f7ff4");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55f7ff8");
     }

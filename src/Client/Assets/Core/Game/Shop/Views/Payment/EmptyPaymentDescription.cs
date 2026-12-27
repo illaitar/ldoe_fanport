@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Shop.Views.Payment
 {
     public class EmptyPaymentDescription : global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription
     {
-        public EmptyPaymentDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Payment.EmptyPaymentDescription..ctor"); }
+        public EmptyPaymentDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
     }
 }

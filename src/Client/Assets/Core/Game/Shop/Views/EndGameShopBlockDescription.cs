@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views
     {
         public readonly global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Shop.Views.EndGameShopItemDescription> Slots;
         public string Prefab { get; }
-        public EndGameShopBlockDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.EndGameShopBlockDescription..ctor"); }
+        public EndGameShopBlockDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

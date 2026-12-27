@@ -106,6 +106,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.SummaryState
         private void SetAnimatedObjectsToDefault() => throw new global::System.NotImplementedException("RVA 0x4983764");
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4983918");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4983934");
-        public FullHeightGachaSummaryItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.SummaryState.FullHeightGachaSummaryItemContainer..ctor"); }
+        public FullHeightGachaSummaryItemContainer() { }
     }
 }

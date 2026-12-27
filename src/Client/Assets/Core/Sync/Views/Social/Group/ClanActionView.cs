@@ -7,6 +7,6 @@ namespace Assets.Core.Sync.Views.Social.Group
     {
         public override void Select(bool isSelected) => throw new global::System.NotImplementedException("RVA 0x541dd60");
         public override void Enable(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x541dd64");
-        public ClanActionView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Group.ClanActionView..ctor"); }
+        public ClanActionView() { }
     }
 }

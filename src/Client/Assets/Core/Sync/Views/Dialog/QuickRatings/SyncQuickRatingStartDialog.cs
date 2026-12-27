@@ -49,6 +49,6 @@ namespace Assets.Core.Sync.Views.Dialog.QuickRatings
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x546a408");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x546a7b0");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x546a87c");
-        public SyncQuickRatingStartDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.QuickRatings.SyncQuickRatingStartDialog..ctor"); }
+        public SyncQuickRatingStartDialog() { }
     }
 }

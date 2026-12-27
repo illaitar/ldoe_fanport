@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.Stall
         private readonly global::Assets.Core.Manager.LoadManager _loadManager;
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncStallSkinsViewDescription> _stallSkinsViewDescription;
         private global::UnityEngine.GameObject _skinObject;
-        public StallSkinController(global::LdoeClient.Models.Battle.Stalls.ISelectedStallSkinModel model, global::Assets.Core.Sync.Views.Market.SyncMarketView view, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncStallSkinsViewDescription> stallSkinsViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.Stall.StallSkinController..ctor"); }
+        public StallSkinController(global::LdoeClient.Models.Battle.Stalls.ISelectedStallSkinModel model, global::Assets.Core.Sync.Views.Market.SyncMarketView view, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncStallSkinsViewDescription> stallSkinsViewDescription) { }
         private void OnSkinChanged(global::Models.Model.StallSkins.IStallSkinDescription oldValue, global::Models.Model.StallSkins.IStallSkinDescription newValue) => throw new global::System.NotImplementedException("RVA 0x5670b44");
         private void UpdateSkin() => throw new global::System.NotImplementedException("RVA 0x5670b48");
         private void ClearSkin() => throw new global::System.NotImplementedException("RVA 0x5670e3c");

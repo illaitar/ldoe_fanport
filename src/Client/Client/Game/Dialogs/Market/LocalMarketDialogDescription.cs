@@ -6,6 +6,6 @@ namespace Client.Game.Dialogs.Market
     public sealed class LocalMarketDialogDescription : global::Client.Game.Dialogs.Market.MarketDialogDescription
     {
         public global::Assets.Core.Models.Resources.Description.ResourceProviders.IResourceProviderDescription CurrencyResource { get; }
-        public LocalMarketDialogDescription(string id, global::System.Collections.Generic.IDictionary<string, object> node) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.LocalMarketDialogDescription..ctor"); }
+        public LocalMarketDialogDescription(string id, global::System.Collections.Generic.IDictionary<string, object> node) : base(id, node) { }
     }
 }

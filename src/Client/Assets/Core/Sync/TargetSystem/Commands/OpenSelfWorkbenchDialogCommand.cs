@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54e7d54");
         }
-        public OpenSelfWorkbenchDialogCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, global::LdoeClient.Models.Battle.Entities.IWorkbenchSlotModel slot, global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchModel workbench, string name) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.OpenSelfWorkbenchDialogCommand..ctor"); }
+        public OpenSelfWorkbenchDialogCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, global::LdoeClient.Models.Battle.Entities.IWorkbenchSlotModel slot, global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchModel workbench, string name) : base(name, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54e75d8");
     }
 }

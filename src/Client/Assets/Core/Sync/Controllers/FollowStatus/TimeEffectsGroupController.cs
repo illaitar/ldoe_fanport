@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Controllers.FollowStatus
         {
             get => throw new global::System.NotImplementedException("RVA 0x565b754");
         }
-        public TimeEffectsGroupController(global::LdoeClient.Models.Battle.ITimeEffectsModel model, global::Assets.Core.Sync.Views.Ui.SyncStatusItemContainer view, global::Assets.Core.Models.Sync.SyncTimeEffectGroupViewDescription viewDescription, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncTimeEffectViewDescription> effectViewDescriptions) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.FollowStatus.TimeEffectsGroupController..ctor"); }
+        public TimeEffectsGroupController(global::LdoeClient.Models.Battle.ITimeEffectsModel model, global::Assets.Core.Sync.Views.Ui.SyncStatusItemContainer view, global::Assets.Core.Models.Sync.SyncTimeEffectGroupViewDescription viewDescription, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncTimeEffectViewDescription> effectViewDescriptions) { }
         private void UpdateEffects() => throw new global::System.NotImplementedException("RVA 0x565b7e4");
         private void OnAdded(global::Models.Model.TimeEffect.ITimeEffect timeEffect) => throw new global::System.NotImplementedException("RVA 0x565b810");
         private void OnRemoved(global::Models.Model.TimeEffect.ITimeEffect timeEffect) => throw new global::System.NotImplementedException("RVA 0x565ba10");

@@ -17,7 +17,7 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Controllers
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
         private readonly global::LdoeClient.Models.IDonateNotificationModel _donate;
         private readonly global::Models.Model.PvpSettingsDescription.IPvpSettingsDescription _settings;
-        public PvpEnterButtonController(global::Assets.Core.Sync.Views.AutoPass.CostWaitingButtonView button, global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView leaveButton, global::LdoeClient.Models.Pvp.IPvpEnterModel pvpEnter, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpEnterButtonController..ctor"); }
+        public PvpEnterButtonController(global::Assets.Core.Sync.Views.AutoPass.CostWaitingButtonView button, global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView leaveButton, global::LdoeClient.Models.Pvp.IPvpEnterModel pvpEnter, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext context) { }
         private void UpdateInteractable() => throw new global::System.NotImplementedException("RVA 0x546d9dc");
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x546daa0");
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x546daa4");

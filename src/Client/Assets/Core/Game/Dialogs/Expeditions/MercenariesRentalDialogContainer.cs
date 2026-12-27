@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         {
             get => throw new global::System.NotImplementedException("RVA 0x5194314");
         }
-        public MercenariesRentalDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.MercenariesRentalDialogContainer..ctor"); }
+        public MercenariesRentalDialogContainer() { }
     }
 }

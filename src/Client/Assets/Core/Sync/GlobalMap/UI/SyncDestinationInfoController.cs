@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.GlobalMap.UI
         private void OnTransitionChanged(global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel arg1, bool arg2, bool arg3) => throw new global::System.NotImplementedException("RVA 0x550b114");
         private void LocalizationManagerOnOnLocalizeEvent() => throw new global::System.NotImplementedException("RVA 0x550b118");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x550b11c");
-        public SyncDestinationInfoController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.UI.SyncDestinationInfoController..ctor"); }
+        public SyncDestinationInfoController() { }
     }
 }

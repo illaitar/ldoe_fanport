@@ -44,6 +44,6 @@ namespace Assets.Core.Game.Dialogs.DeliveryContracts
         public global::Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractItemContainer[] Items;
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractCargoSlotController[] CargoSlots;
-        public DeliveryContractsDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractsDialogContainer..ctor"); }
+        public DeliveryContractsDialogContainer() { }
     }
 }

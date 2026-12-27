@@ -18,7 +18,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54e1958");
         }
-        public BubbleNotifyCommand(global::Assets.Core.Any.SpeechHud.SpeechController speechController, global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::System.Collections.Generic.List<string> bubbleList) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.BubbleNotifyCommand..ctor"); }
+        public BubbleNotifyCommand(global::Assets.Core.Any.SpeechHud.SpeechController speechController, global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::System.Collections.Generic.List<string> bubbleList) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54e177c");
     }
 }

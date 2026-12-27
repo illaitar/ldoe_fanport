@@ -13,12 +13,12 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         private global::System.Collections.Generic.List<global::UnityEngine.GameObject> _hidenObjects;
         private global::UnityEngine.Material _defaultMaterial;
         private global::Assets.Core.Game.Battle.Character.CharacterGenerationController _characterGenerationController;
-        public void Awake() => throw new global::System.NotImplementedException("RVA 0x54bd1c8");
+        public void Awake() { }
         public void Init(global::Assets.Core.Game.Battle.Character.CharacterGenerationController controller) => throw new global::System.NotImplementedException("RVA 0x54bd288");
         public void SetVisible(bool isVisible) => throw new global::System.NotImplementedException("RVA 0x54bd290");
         public void SetHiding(bool isHiding, global::Assets.Core.Game.Battle.Character.CharacterGenerationData data) => throw new global::System.NotImplementedException("RVA 0x54bd374");
         private void Enable() => throw new global::System.NotImplementedException("RVA 0x54bd524");
         private void Disable() => throw new global::System.NotImplementedException("RVA 0x54bd544");
-        public PlayerInvisibleViewComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.PlayerInvisibleViewComponent..ctor"); }
+        public PlayerInvisibleViewComponent() { }
     }
 }

@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Controllers
             private readonly global::LdoeClient.Models.IBaseUsersModel<T> _hubMembers;
             private readonly global::Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentDescriptionView _view;
             private readonly global::System.Func<T> _getPlayer;
-            public HubPlacementController(global::LdoeClient.Models.IBaseUsersModel<T> hubMembers, global::Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentDescriptionView view, global::System.Func<T> getPlayer) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Controllers.MyApartmentHubPlacementController.HubPlacementController`1..ctor"); }
+            public HubPlacementController(global::LdoeClient.Models.IBaseUsersModel<T> hubMembers, global::Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentDescriptionView view, global::System.Func<T> getPlayer) { }
             private void UpdatePlacement() => throw new global::System.NotImplementedException("RVA 0x6c98cdc");
             public override void Activate() => throw new global::System.NotImplementedException("RVA 0x54a63f8");
             public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x54a63fc");
@@ -19,7 +19,7 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Controllers
         private readonly global::LdoeClient.Controllers.ISyncModels _models;
         private readonly global::Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentDescriptionView _view;
         private global::LdoeClient.Controllers.IController _hubController;
-        public MyApartmentHubPlacementController(global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentDescriptionView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Controllers.MyApartmentHubPlacementController..ctor"); }
+        public MyApartmentHubPlacementController(global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentDescriptionView view) { }
         private void UpdateController() => throw new global::System.NotImplementedException("RVA 0x54a5e14");
         private global::LdoeClient.Models.Clan.IClanMemberModel GetPlayerFromClan() => throw new global::System.NotImplementedException("RVA 0x54a61c0");
         private global::LdoeClient.Models.Dormitory.IDormitoryMemberModel GetPlayerFromDormitory() => throw new global::System.NotImplementedException("RVA 0x54a62dc");

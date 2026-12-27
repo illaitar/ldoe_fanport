@@ -48,6 +48,6 @@ namespace Assets.Core.Sync.Views.Ui
         {
             get => throw new global::System.NotImplementedException("RVA 0x54124e8");
         }
-        public UiStatusView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.UiStatusView..ctor"); }
+        public UiStatusView() { }
     }
 }

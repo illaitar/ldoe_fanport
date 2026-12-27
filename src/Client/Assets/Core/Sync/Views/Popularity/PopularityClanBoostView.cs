@@ -62,6 +62,6 @@ namespace Assets.Core.Sync.Views.Popularity
         private void OnUseClicked() => throw new global::System.NotImplementedException("RVA 0x542ca38");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x542ca54");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x542cae4");
-        public PopularityClanBoostView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Popularity.PopularityClanBoostView..ctor"); }
+        public PopularityClanBoostView() { }
     }
 }

@@ -159,8 +159,8 @@ namespace Assets.Core.Game.Dialogs.Customization
             }
 
             CharacterSkins skins = Manager.Player.Character.Skins;
-            int legs = skins.GetCurrentSkinByCategory(BodyPartTypes.LEGS).ViewDescription.GetBodyPartPreview(_genderCurrent, BodyPartTypes.LEGS, 0, true);
-            int chest = skins.GetCurrentSkinByCategory(BodyPartTypes.CHEST).ViewDescription.GetBodyPartPreview(_genderCurrent, BodyPartTypes.CHEST, 0, true);
+            int legs = skins.GetCurrentSkinByCategory(BodyPartTypes.LEGS, SkinCategories.PANTS).ViewDescription.GetBodyPartPreview(_genderCurrent, BodyPartTypes.LEGS, 0, true);
+            int chest = skins.GetCurrentSkinByCategory(BodyPartTypes.CHEST, SkinCategories.PANTS).ViewDescription.GetBodyPartPreview(_genderCurrent, BodyPartTypes.CHEST, 0, true);
             CharacterGenerationData view = new CharacterGenerationData(
                 _view,
                 _genderCurrent,

@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description
         public global::System.Collections.Generic.List<string> StageAchievedTerms { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement RatingPanelRequirement { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement RewardsPanelRequirement { get; }
-        public LeaderboardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.LeaderboardViewDescription..ctor"); }
+        public LeaderboardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

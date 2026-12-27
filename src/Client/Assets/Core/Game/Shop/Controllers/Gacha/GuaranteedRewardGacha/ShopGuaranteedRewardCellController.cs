@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.GuaranteedRewardGacha
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4973544");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4973580");
         private static void ResetStatics() => throw new global::System.NotImplementedException("RVA 0x49735c8");
-        public ShopGuaranteedRewardCellController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.GuaranteedRewardGacha.ShopGuaranteedRewardCellController..ctor"); }
+        public ShopGuaranteedRewardCellController() { }
     }
 }

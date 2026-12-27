@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Shop.Container
         public global::UnityEngine.GameObject NotifyGift;
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.UI.State.StateGroup ResolutionStateGroup;
-        public ShopCategoryContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Container.ShopCategoryContainer..ctor"); }
+        public ShopCategoryContainer() { }
     }
 }

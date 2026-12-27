@@ -6,6 +6,6 @@ namespace Assets.Core.Client.RoslynJsonSchemaGeneration
     [global::System.AttributeUsageAttribute((global::System.AttributeTargets)(4))]
     public class RoslynIgnoreClassHierarchyMembersAttribute : global::System.Attribute
     {
-        public RoslynIgnoreClassHierarchyMembersAttribute(string[] camelCaseMembers) { throw new global::System.NotImplementedException("RVA Assets.Core.Client.RoslynJsonSchemaGeneration.RoslynIgnoreClassHierarchyMembersAttribute..ctor"); }
+        public RoslynIgnoreClassHierarchyMembersAttribute(string[] camelCaseMembers) { }
     }
 }

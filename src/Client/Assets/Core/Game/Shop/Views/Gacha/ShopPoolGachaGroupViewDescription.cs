@@ -7,7 +7,7 @@ namespace Assets.Core.Game.Shop.Views.Gacha
     {
         private readonly int _animationState;
         private readonly global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Shop.Views.Gacha.ShopPoolGachaCustomAnimationViewDescription> _customAnimations;
-        public ShopPoolGachaGroupViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Gacha.ShopPoolGachaGroupViewDescription..ctor"); }
+        public ShopPoolGachaGroupViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public int GetAnimationState(string rewardId) => throw new global::System.NotImplementedException("RVA 0x48acb08");
     }
 }

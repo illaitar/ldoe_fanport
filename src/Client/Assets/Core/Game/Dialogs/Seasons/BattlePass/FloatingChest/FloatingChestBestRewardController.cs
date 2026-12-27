@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e7ba6c");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e7bcdc");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e7bd08");
-        public FloatingChestBestRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestBestRewardController..ctor"); }
+        public FloatingChestBestRewardController() { }
     }
 }

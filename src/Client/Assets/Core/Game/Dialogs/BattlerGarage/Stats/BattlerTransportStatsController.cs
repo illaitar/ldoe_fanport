@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.Stats
         private void OnTransportSelected(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryTransportDescription> self, global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryTransportDescription olditem, global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryTransportDescription newitem) => throw new global::System.NotImplementedException("RVA 0x52b0544");
         private void UpdateView(global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryTransportDescription transportDescription) => throw new global::System.NotImplementedException("RVA 0x52b013c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52b054c");
-        public BattlerTransportStatsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.Stats.BattlerTransportStatsController..ctor"); }
+        public BattlerTransportStatsController() { }
     }
 }

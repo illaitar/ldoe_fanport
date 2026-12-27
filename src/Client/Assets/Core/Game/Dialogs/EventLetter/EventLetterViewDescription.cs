@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.EventLetter
         public string Image { get; }
         public string RewardId { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.EventLetter.EventLetterPageViewDescription> Pages { get; }
-        public EventLetterViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventLetter.EventLetterViewDescription..ctor"); }
+        public EventLetterViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

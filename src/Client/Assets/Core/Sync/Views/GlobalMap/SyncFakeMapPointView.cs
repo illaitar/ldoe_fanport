@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.Views.GlobalMap
         private void OnColliderClick() => throw new global::System.NotImplementedException("RVA 0x5436010");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x5436034");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x54360d8");
-        public SyncFakeMapPointView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.GlobalMap.SyncFakeMapPointView..ctor"); }
+        public SyncFakeMapPointView() { }
     }
 }

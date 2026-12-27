@@ -36,6 +36,6 @@ namespace Assets.Core.Game.Dialogs.DeliveryContracts
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x51ff21c");
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x51fe864");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x51ff4a4");
-        public DeliveryContractsDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractsDialog..ctor"); }
+        public DeliveryContractsDialog() { }
     }
 }

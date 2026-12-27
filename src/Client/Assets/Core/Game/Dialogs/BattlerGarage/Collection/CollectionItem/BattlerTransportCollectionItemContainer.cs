@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.Collection.CollectionItem
         public global::TMPro.CustomText CurrentAmount;
         public global::TMPro.CustomText MaxAmount;
         public global::Assets.Core.Any.Tween.ScaleAnimation ScaleAnimation;
-        public BattlerTransportCollectionItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.Collection.CollectionItem.BattlerTransportCollectionItemContainer..ctor"); }
+        public BattlerTransportCollectionItemContainer() { }
     }
 }

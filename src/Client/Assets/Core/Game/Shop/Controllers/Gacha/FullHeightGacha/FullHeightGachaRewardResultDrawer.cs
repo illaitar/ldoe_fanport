@@ -9,7 +9,7 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha
         private readonly global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.IFullHeightGachaRewardResultContainer _container;
         private readonly global::Assets.Core.Game.Shop.Views.Gacha.ShopFullHeightDotaGachaViewDescription _gachaViewDescription;
         private global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.IFullHeightGachaItemViewInfo<global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.IFullHeightGachaRewardResultContainer> _itemViewInfo;
-        public FullHeightGachaRewardResultDrawer(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.IFullHeightGachaRewardResultContainer container, global::Assets.Core.Game.Shop.Views.Gacha.ShopFullHeightDotaGachaViewDescription gachaViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.FullHeightGachaRewardResultDrawer..ctor"); }
+        public FullHeightGachaRewardResultDrawer(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.IFullHeightGachaRewardResultContainer container, global::Assets.Core.Game.Shop.Views.Gacha.ShopFullHeightDotaGachaViewDescription gachaViewDescription) { }
         public void UpdateView(global::Assets.Core.Game.Shop.RewardResultInfo.SingleRewardResultInfo curInfo) => throw new global::System.NotImplementedException("RVA 0x497ea88");
         public void UpdateRarity() => throw new global::System.NotImplementedException("RVA 0x497ecfc");
         public void DrawTooltip() => throw new global::System.NotImplementedException("RVA 0x497ee48");

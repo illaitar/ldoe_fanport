@@ -23,11 +23,11 @@ namespace Assets.Core.Sync.Views.Ui
         private void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54113f8");
         private void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5411430");
         private void UpdateAnimator() => throw new global::System.NotImplementedException("RVA 0x5411448");
-        private void LateUpdate() => throw new global::System.NotImplementedException("RVA 0x541153c");
+        private void LateUpdate() { }
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x541155c");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x5411794");
         void global::UnityEngine.EventSystems.IPointerEnterHandler.OnPointerEnter(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54119c4");
         void global::UnityEngine.EventSystems.IPointerExitHandler.OnPointerExit(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54119dc");
-        public LikeButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.LikeButtonView..ctor"); }
+        public LikeButtonView() { }
     }
 }

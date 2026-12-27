@@ -7,6 +7,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
     {
         public abstract void StartProcess(string resultItemId);
         public abstract void StopProcess();
-        protected BaseWorkbenchProcessComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.BaseWorkbenchProcessComponent..ctor"); }
+        protected BaseWorkbenchProcessComponent() { }
     }
 }

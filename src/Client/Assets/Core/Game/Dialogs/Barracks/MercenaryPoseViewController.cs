@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Dialogs.Barracks
         private global::Assets.Core.Game.Battle.Equipment.EquipmentController _weaponPlacer;
         private string _previewPrefabId;
         private string _weaponStackId;
-        public MercenaryPoseViewController(global::Assets.Core.Manager.GameManager manager, global::UnityEngine.Transform characterPlacer, global::Assets.Core.Any.IdentifiedInstanceCache<global::Assets.Core.Game.Dialogs.Expeditions.MercenariesViewDataCacheKey, global::Assets.Core.Game.Dialogs.Expeditions.MercenariesViewDataCacheValue> identifiedInstanceCache) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.MercenaryPoseViewController..ctor"); }
+        public MercenaryPoseViewController(global::Assets.Core.Manager.GameManager manager, global::UnityEngine.Transform characterPlacer, global::Assets.Core.Any.IdentifiedInstanceCache<global::Assets.Core.Game.Dialogs.Expeditions.MercenariesViewDataCacheKey, global::Assets.Core.Game.Dialogs.Expeditions.MercenariesViewDataCacheValue> identifiedInstanceCache) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x52bc5f0");
         public void PlaceCharacter(global::Framework.Legacy.Core.Either.IEither<global::Framework.Legacy.Core.Value.IValue, global::Models.Model.Mercenaries.Mercenary.IMercenary> selectedMercenary, global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryDescription mercenaryViewDescription) => throw new global::System.NotImplementedException("RVA 0x52bc5f4");
         public void PlaceCharacter(global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenariesPreviewDescription preview) => throw new global::System.NotImplementedException("RVA 0x52bc5f4");

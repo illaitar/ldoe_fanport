@@ -29,7 +29,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items
         {
             get => throw new global::System.NotImplementedException("RVA 0x51d92d4");
         }
-        protected EventCalendarItemModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription description, global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items.EventCalendarItemModel..ctor"); }
+        protected EventCalendarItemModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription description, global::System.Collections.Generic.IDictionary<string, object> initNode) { }
         public void Update(double deltaTime) => throw new global::System.NotImplementedException("RVA 0x51d9890");
         private void CheckEventActuality() => throw new global::System.NotImplementedException("RVA 0x51d9b5c");
         private void Deactivate() => throw new global::System.NotImplementedException("RVA 0x51d9f30");

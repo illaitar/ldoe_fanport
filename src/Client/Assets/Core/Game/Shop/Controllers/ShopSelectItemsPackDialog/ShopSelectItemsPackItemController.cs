@@ -23,6 +23,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopSelectItemsPackDialog
         public void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x494c528");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x494c7d4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x494c800");
-        public ShopSelectItemsPackItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopSelectItemsPackDialog.ShopSelectItemsPackItemController..ctor"); }
+        public ShopSelectItemsPackItemController() { }
     }
 }

@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::UnityEngine.UI.Button AcceptButton { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::UnityEngine.UI.Button RejectButton { get; private set; }
-        public CoopInvitationInSquadDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopInvitationInSquadDialogContainer..ctor"); }
+        public CoopInvitationInSquadDialogContainer() { }
     }
 }

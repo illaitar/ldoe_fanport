@@ -22,6 +22,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         public void SetInviteButtonEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x5412818");
         public void MoveTop() => throw new global::System.NotImplementedException("RVA 0x5412834");
         public void MoveBottom() => throw new global::System.NotImplementedException("RVA 0x5412854");
-        public SquadInviteMemberView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadInviteMemberView..ctor"); }
+        public SquadInviteMemberView() { }
     }
 }

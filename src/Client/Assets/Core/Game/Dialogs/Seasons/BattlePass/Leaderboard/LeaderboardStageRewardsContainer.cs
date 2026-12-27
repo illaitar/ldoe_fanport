@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard
         public global::UnityEngine.RectTransform ProgressPointer;
         public global::UnityEngine.RectTransform PointerMoveRect;
         public global::UnityEngine.GameObject ProgressPointerGo;
-        public LeaderboardStageRewardsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.LeaderboardStageRewardsContainer..ctor"); }
+        public LeaderboardStageRewardsContainer() { }
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Squad
         private readonly global::Assets.Core.Sync.Controllers.Squad.SquadContext _context;
         private readonly global::LdoeClient.Models.Battle.Entities.IHealthBattleEntityModel _model;
         private readonly global::Assets.Core.Sync.Views.Party.MainScreenPartyMemberView _view;
-        public MainScreenSquadMemberController(global::Assets.Core.Sync.Controllers.Squad.SquadContext context, global::LdoeClient.Models.Battle.Entities.IHealthBattleEntityModel model, global::Assets.Core.Sync.Views.Party.MainScreenPartyMemberView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Squad.MainScreenSquadMemberController..ctor"); }
+        public MainScreenSquadMemberController(global::Assets.Core.Sync.Controllers.Squad.SquadContext context, global::LdoeClient.Models.Battle.Entities.IHealthBattleEntityModel model, global::Assets.Core.Sync.Views.Party.MainScreenPartyMemberView view) { }
         private void OnHealthChanged(string entityId, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x558891c");
         private void OnMaxHealthChanged() => throw new global::System.NotImplementedException("RVA 0x5588b44");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5588c34");

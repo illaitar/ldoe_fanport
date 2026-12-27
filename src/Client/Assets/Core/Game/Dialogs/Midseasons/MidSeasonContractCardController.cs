@@ -15,7 +15,7 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         private int _difficulty;
         private global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractsPanelDescription _panelDescription;
         private global::Assets.Core.Models.QuestsNew.QuestsCollection _questsCollection;
-        public MidSeasonContractCardController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractCardContainer container, global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractsPanelModelController modelController) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractCardController..ctor"); }
+        public MidSeasonContractCardController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractCardContainer container, global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractsPanelModelController modelController) { }
         public void Init(global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractCardDescription description, global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractsPanelDescription panelDescription, int difficulty, bool isPlayerPremium) => throw new global::System.NotImplementedException("RVA 0x4faed50");
         private void ActivateQuest() => throw new global::System.NotImplementedException("RVA 0x4faee4c");
         private void UpdateContractState() => throw new global::System.NotImplementedException("RVA 0x4faff10");

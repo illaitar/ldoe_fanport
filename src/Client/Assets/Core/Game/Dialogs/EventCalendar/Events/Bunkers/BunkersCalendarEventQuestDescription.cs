@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount CurrentQuestProgressAmount { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount MaxQuestProgressAmount { get; }
         public string RewardImage { get; }
-        public BunkersCalendarEventQuestDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.BunkersCalendarEventQuestDescription..ctor"); }
+        public BunkersCalendarEventQuestDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

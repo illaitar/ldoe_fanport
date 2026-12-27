@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e6c5c8");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e6c740");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e6c788");
-        public InvestigationInfoRewardItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationInfoRewardItemController..ctor"); }
+        public InvestigationInfoRewardItemController() { }
     }
 }

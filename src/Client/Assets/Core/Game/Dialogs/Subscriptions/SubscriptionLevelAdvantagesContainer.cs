@@ -23,6 +23,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
         public global::UnityEngine.UI.ScrollRect PeriodRewardsScroll { get; private set; }
         public void SetLevelCaption(string levelCaption) => throw new global::System.NotImplementedException("RVA 0x4de646c");
         public void SetDaysCountCaption(string daysCountCaption) => throw new global::System.NotImplementedException("RVA 0x4de6484");
-        public SubscriptionLevelAdvantagesContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.SubscriptionLevelAdvantagesContainer..ctor"); }
+        public SubscriptionLevelAdvantagesContainer() { }
     }
 }

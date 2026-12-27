@@ -112,6 +112,6 @@ namespace Assets.Core.Sync.Views.Inventories
         public void OnDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x543134c");
         public void OnBeginDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5431368");
         public void OnEndDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5431384");
-        public SlotView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.SlotView..ctor"); }
+        public SlotView() { }
     }
 }

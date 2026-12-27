@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
         }
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x54b7d18");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x54b7d44");
-        public MineEntityView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.MineEntityView..ctor"); }
+        public MineEntityView() { }
     }
 }

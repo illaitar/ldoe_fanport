@@ -187,7 +187,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.Reputation
         // PORTED_RVA: 0x50a0848
         protected override void OnNativeReturn()
         {
-            Manager.SoundManager.PlaySound("sounds/interface/main_click");
+            Manager.SoundManager.PlaySound("sounds_interface_main_click");
             CloseDialog();
         }
 

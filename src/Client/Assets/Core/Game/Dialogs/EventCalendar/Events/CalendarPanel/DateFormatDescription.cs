@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel
         public readonly string DefaultPattern;
         public global::System.Collections.Generic.List<string> LanguagesWithDdMmPattern { get; }
         public global::System.Collections.Generic.List<string> LanguagesWithMmDdPattern { get; }
-        public DateFormatDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel.DateFormatDescription..ctor"); }
+        public DateFormatDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
         public string GetDatePatternForLanguage(string language) => throw new global::System.NotImplementedException("RVA 0x51cfa50");
     }
 }

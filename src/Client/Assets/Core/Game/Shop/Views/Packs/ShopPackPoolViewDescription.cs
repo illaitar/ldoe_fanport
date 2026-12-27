@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
 {
     public class ShopPackPoolViewDescription : global::Assets.Core.Game.Shop.Views.Packs.ShopPackWithPriceStatesViewDescription
     {
-        public ShopPackPoolViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopPackPoolViewDescription..ctor"); }
+        public ShopPackPoolViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

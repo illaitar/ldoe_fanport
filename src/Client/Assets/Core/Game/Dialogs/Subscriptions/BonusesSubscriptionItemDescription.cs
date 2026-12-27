@@ -6,7 +6,7 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
     public sealed class BonusesSubscriptionItemDescription : global::Assets.Core.Game.Dialogs.Subscriptions.SubscriptionItemDescription
     {
         public global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.Subscriptions.SubscriptionItemBonusDescription> Bonuses { get; private set; }
-        public BonusesSubscriptionItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.BonusesSubscriptionItemDescription..ctor"); }
+        public BonusesSubscriptionItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public override global::Assets.Core.Models.Subscriptions.IClientSubscriptionItem CreateSubscriptionItem(global::Assets.Core.Models.Entity.EntityContext context, global::Models.Model.Subscription.ISubscriptionItem syncClientSubscriptionModel, global::System.Collections.Generic.IDictionary<string, object> initNode) => throw new global::System.NotImplementedException("RVA 0x4de003c");
     }
 }

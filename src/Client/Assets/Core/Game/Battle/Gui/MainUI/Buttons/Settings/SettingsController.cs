@@ -39,7 +39,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.Buttons.Settings
         // PORTED_RVA: 0x4d14344
         protected override void StateDeactivated()
         {
-            Manager.SoundManager.PlaySound("sounds/interface/main_click");
+            Manager.SoundManager.PlaySound("sounds_interface_main_click");
             Manager.ModelView.DialogsModel.ShowDialogAsync(new DialogParams("settings"));
         }
 

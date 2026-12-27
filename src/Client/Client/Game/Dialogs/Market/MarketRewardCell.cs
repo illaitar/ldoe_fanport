@@ -17,7 +17,7 @@ namespace Client.Game.Dialogs.Market
             public readonly global::System.ValueTuple<string, int> PoolPosition;
             public readonly double Price;
             public readonly bool ShowCountGradient;
-            public Data(global::System.ValueTuple<string, int> poolPosition, double price, bool showCountGradient = false) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.MarketRewardCell.Data..ctor"); }
+            public Data(global::System.ValueTuple<string, int> poolPosition, double price, bool showCountGradient = false) { this = default; }
         }
 
         [global::UnityEngine.SerializeField]
@@ -48,6 +48,6 @@ namespace Client.Game.Dialogs.Market
         public void SetState(global::Client.Game.Dialogs.Market.MarketRewardCell.State state) => throw new global::System.NotImplementedException("RVA 0x512d838");
         public void Select(bool isSelected) => throw new global::System.NotImplementedException("RVA 0x512ee3c");
         void global::UnityEngine.EventSystems.IPointerClickHandler.OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5130a74");
-        public MarketRewardCell() { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.MarketRewardCell..ctor"); }
+        public MarketRewardCell() { }
     }
 }

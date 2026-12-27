@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views.Gacha
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward Reward { get; }
-        public ShopGuaranteedPossibleRewardViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Gacha.ShopGuaranteedPossibleRewardViewDescription..ctor"); }
+        public ShopGuaranteedPossibleRewardViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

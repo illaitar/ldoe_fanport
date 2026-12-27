@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Ui
         private readonly global::Assets.Core.Sync.TargetSystem.Views.ISyncCurrencyHighlightView _syncCurrencyHighlightView;
         private readonly global::LdoeClient.Models.Fields.IResourceField _silver;
         private readonly global::LdoeClient.Models.Fields.IResourceField _gold;
-        public SyncCurrencyHighlightController(global::Assets.Core.Models.Sync.ISyncCurrencyHighlightModel syncCurrencyHighlightModel, global::Assets.Core.Sync.TargetSystem.Views.ISyncCurrencyHighlightView syncCurrencyHighlightView, global::LdoeClient.Models.Fields.IResourceField silver, global::LdoeClient.Models.Fields.IResourceField gold) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Ui.SyncCurrencyHighlightController..ctor"); }
+        public SyncCurrencyHighlightController(global::Assets.Core.Models.Sync.ISyncCurrencyHighlightModel syncCurrencyHighlightModel, global::Assets.Core.Sync.TargetSystem.Views.ISyncCurrencyHighlightView syncCurrencyHighlightView, global::LdoeClient.Models.Fields.IResourceField silver, global::LdoeClient.Models.Fields.IResourceField gold) { }
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x56b59d0");
         private void OnResourceChange(string entityId, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x56b5af0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56b5b94");

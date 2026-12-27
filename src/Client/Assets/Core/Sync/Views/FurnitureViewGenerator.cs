@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Views
         {
             get => throw new global::System.NotImplementedException("RVA 0x540bc60");
         }
-        public FurnitureViewGenerator(global::Assets.Core.Manager.GameManager gameManager, global::UnityEngine.Transform locationTransform) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.FurnitureViewGenerator..ctor"); }
+        public FurnitureViewGenerator(global::Assets.Core.Manager.GameManager gameManager, global::UnityEngine.Transform locationTransform) { }
         public global::Assets.Core.Sync.Views.Battle.Entities.BuilderEntityView CreateDraftBuilderObjectView(global::Models.Model.FurnitureDescription.IFurnitureDescription description) => throw new global::System.NotImplementedException("RVA 0x540a5cc");
         public global::Assets.Core.Sync.Views.Battle.Entities.BuilderEntityView CreateDraftView(global::Models.Model.FurnitureDescription.IFurnitureDescription description) => throw new global::System.NotImplementedException("RVA 0x540a744");
         public global::Assets.Core.Sync.Views.Battle.Entities.BuilderEntityView CreateBuilderShopView(global::Assets.Core.Models.Sync.Furniture.SyncFurnitureViewDescription viewDescription) => throw new global::System.NotImplementedException("RVA 0x540bbb0");

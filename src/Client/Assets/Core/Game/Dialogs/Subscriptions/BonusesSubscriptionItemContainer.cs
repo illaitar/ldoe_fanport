@@ -38,6 +38,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
         public void SetBonuses(global::System.ValueTuple<string, global::UnityEngine.Sprite>[] bonuses) => throw new global::System.NotImplementedException("RVA 0x4dde03c");
         public void SetExpirationTime(string time) => throw new global::System.NotImplementedException("RVA 0x4dde268");
         public void SetExpirationTimerState(string subTitle, global::Assets.Core.Game.Dialogs.Subscriptions.BonusesSubscriptionItemContainer.ExpirationState state) => throw new global::System.NotImplementedException("RVA 0x4dde280");
-        public BonusesSubscriptionItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.BonusesSubscriptionItemContainer..ctor"); }
+        public BonusesSubscriptionItemContainer() { }
     }
 }

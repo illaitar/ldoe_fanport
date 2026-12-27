@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Ui
         private readonly global::LdoeClient.Models.Fields.IIntField _radBackground;
         private readonly global::Assets.Core.Sync.TargetSystem.Views.RadiationBackgroundView _view;
         private string _measureTranslation;
-        public RadiationBackgroundController(global::LdoeClient.Models.Fields.IIntField radBackground, global::Assets.Core.Sync.TargetSystem.Views.RadiationBackgroundView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Ui.RadiationBackgroundController..ctor"); }
+        public RadiationBackgroundController(global::LdoeClient.Models.Fields.IIntField radBackground, global::Assets.Core.Sync.TargetSystem.Views.RadiationBackgroundView view) { }
         private void OnRadBackgroundChanged(string entityid, int oldValue, int newValue) => throw new global::System.NotImplementedException("RVA 0x56b503c");
         private void UpdateBackground() => throw new global::System.NotImplementedException("RVA 0x56b5040");
         private void UpdateLocalization() => throw new global::System.NotImplementedException("RVA 0x56b5100");

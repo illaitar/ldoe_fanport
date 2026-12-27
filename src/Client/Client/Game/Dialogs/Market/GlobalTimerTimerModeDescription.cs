@@ -14,7 +14,7 @@ namespace Client.Game.Dialogs.Market
         {
             get => throw new global::System.NotImplementedException("RVA 0x512a7d0");
         }
-        public GlobalTimerTimerModeDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.GlobalTimerTimerModeDescription..ctor"); }
+        public GlobalTimerTimerModeDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
         public global::System.TimeSpan GetRemainingTime(global::Assets.Core.Models.Users.Player player, long lastResetTs) => throw new global::System.NotImplementedException("RVA 0x512a968");
         public bool IsExpired(global::Assets.Core.Models.Users.Player player, long lastResetTs) => throw new global::System.NotImplementedException("RVA 0x512aa1c");
     }

@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Views.MysteryBoxes
         public string AwardSoundId { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement SyncCoinsRequirement { get; }
         public int CoinsAmount { get; }
-        public ShopMysteryBoxViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.MysteryBoxes.ShopMysteryBoxViewDescription..ctor"); }
+        public ShopMysteryBoxViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

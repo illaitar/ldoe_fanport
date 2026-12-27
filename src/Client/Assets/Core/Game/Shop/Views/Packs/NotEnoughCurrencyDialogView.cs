@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
         public global::Assets.Core.Game.Shop.Views.Packs.NotEnoughCurrencyDialogType Type { get; }
         public string Label { get; }
         public string Description { get; }
-        public NotEnoughCurrencyDialogView(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.NotEnoughCurrencyDialogView..ctor"); }
+        public NotEnoughCurrencyDialogView(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

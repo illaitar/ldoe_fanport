@@ -30,7 +30,7 @@ namespace Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers
         {
             get => throw new global::System.NotImplementedException("RVA 0x7a91b0c");
         }
-        protected ShopMultipleOfferItemBaseController(global::Assets.Core.Manager.GameManager manager, string offerId, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription viewDescription, bool isInstantShow, TItemContainer container) { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.ShopMultipleOfferItemBaseController`1..ctor"); }
+        protected ShopMultipleOfferItemBaseController(global::Assets.Core.Manager.GameManager manager, string offerId, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription viewDescription, bool isInstantShow, TItemContainer container) { }
         private void ModelChanged(object sender, global::System.EventArgs e) => throw new global::System.NotImplementedException("RVA 0x7a91d10");
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x7a91e74");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x7a91f0c");
@@ -39,7 +39,7 @@ namespace Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers
         private void InitLogicSupervisor() => throw new global::System.NotImplementedException("RVA 0x7a92148");
         private global::System.Collections.Generic.IDictionary<string, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription> GetDialogLogics() => throw new global::System.NotImplementedException("RVA 0x7a92278");
         private void LogicStateChanged(global::Assets.Core.Game.Shop.PackLogic.IShopPackLogic logic) => throw new global::System.NotImplementedException("RVA 0x7a9251c");
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x7a9252c");
+        public void Update() { }
         private void DisposeLogicSupervisor() => throw new global::System.NotImplementedException("RVA 0x7a9255c");
         private void BuildPayment() => throw new global::System.NotImplementedException("RVA 0x7a92618");
         private void UpdateView() => throw new global::System.NotImplementedException("RVA 0x7a926e0");

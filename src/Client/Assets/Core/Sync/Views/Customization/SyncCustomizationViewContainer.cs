@@ -50,6 +50,6 @@ namespace Assets.Core.Sync.Views.Customization
         private void OnConfirmClicked() => throw new global::System.NotImplementedException("RVA 0x54ac2d0");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x54ac2ec");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x54ac37c");
-        public SyncCustomizationViewContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Customization.SyncCustomizationViewContainer..ctor"); }
+        public SyncCustomizationViewContainer() { }
     }
 }

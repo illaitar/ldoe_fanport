@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x4e3072c");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x4e307e8");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4e30858");
-        public BattlePassCalendarPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassCalendarPanelController..ctor"); }
+        public BattlePassCalendarPanelController() { }
     }
 }

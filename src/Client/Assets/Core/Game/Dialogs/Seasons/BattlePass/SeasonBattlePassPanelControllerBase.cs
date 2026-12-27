@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         protected abstract void OnHide();
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x4e3e1d0");
         public virtual void OnCircuitSwitch(string tabId) => throw new global::System.NotImplementedException("RVA 0x4e3e208");
-        protected SeasonBattlePassPanelControllerBase() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.SeasonBattlePassPanelControllerBase..ctor"); }
+        protected SeasonBattlePassPanelControllerBase() { }
     }
 }

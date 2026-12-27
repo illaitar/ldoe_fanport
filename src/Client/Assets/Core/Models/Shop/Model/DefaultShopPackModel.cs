@@ -57,7 +57,7 @@ namespace Assets.Core.Models.Shop.Model
         public global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase RfmPackDescription { get; private set; }
         public global::Assets.Core.Models.Rfm.RfmOfferDescription RfmOfferDescription { get; private set; }
         public global::Assets.Core.Models.Shop.Model.ActiveSaleState ActiveSale { get; private set; }
-        protected DefaultShopPackModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase description, global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.DefaultShopPackModel..ctor"); }
+        protected DefaultShopPackModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase description, global::System.Collections.Generic.IDictionary<string, object> initNode) { }
         private void InitRfmLimitModel(global::Assets.Core.Game.Shop.Views.Packs.LimitTsShopPackDescription rfmLimitsDescription, global::System.Collections.Generic.IDictionary<string, object> limits) => throw new global::System.NotImplementedException("RVA 0x5befacc");
         private global::System.Collections.Generic.IDictionary<string, object> TryMigrateOldPresentedResource(global::System.Collections.Generic.IDictionary<string, object> node, string oldPresentedResource, double threshold) => throw new global::System.NotImplementedException("RVA 0x5befc58");
         public void Init(global::System.Collections.Generic.IDictionary<string, object> initNode) => throw new global::System.NotImplementedException("RVA 0x5bf013c");

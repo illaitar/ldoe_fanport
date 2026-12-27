@@ -15,7 +15,7 @@ namespace Assets.Core.Sync.GlobalMap
         private readonly global::CameraDrag _cameraDrag;
         private readonly global::UnityEngine.Canvas _uiCanvas;
         private global::System.IDisposable _timer;
-        public SyncGlobalMapLocationEnterController(global::Assets.Core.Manager.GameManager manager, global::LdoeClient.Models.GlobalMap.IGlobalMapUserModel player, global::Assets.Core.Sync.Views.GlobalMap.EnterBattleButtonView view, global::CameraDrag cameraDrag, global::UnityEngine.Canvas uiCanvas) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.SyncGlobalMapLocationEnterController..ctor"); }
+        public SyncGlobalMapLocationEnterController(global::Assets.Core.Manager.GameManager manager, global::LdoeClient.Models.GlobalMap.IGlobalMapUserModel player, global::Assets.Core.Sync.Views.GlobalMap.EnterBattleButtonView view, global::CameraDrag cameraDrag, global::UnityEngine.Canvas uiCanvas) { }
         private bool CheckIsEnterAvailable() => throw new global::System.NotImplementedException("RVA 0x5505534");
         private void EnterSyncLocation() => throw new global::System.NotImplementedException("RVA 0x5505818");
         private void OnFindFail(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x5505be0");

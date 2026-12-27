@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Drag
     {
         private readonly global::Assets.Core.Sync.Controllers.Inventories.Drag.ITakeItemModel<T> _takeItemModel;
         public event global::System.Action<T, global::UnityEngine.EventSystems.PointerEventData> Started;
-        public StartDragModel(global::Assets.Core.Sync.Controllers.Inventories.Drag.ITakeItemModel<T> takeItemModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Drag.StartDragModel`1..ctor"); }
+        public StartDragModel(global::Assets.Core.Sync.Controllers.Inventories.Drag.ITakeItemModel<T> takeItemModel) { }
         public void Start(T source, global::UnityEngine.EventSystems.PointerEventData pointer) => throw new global::System.NotImplementedException("RVA 0x7b6e20c");
     }
 }

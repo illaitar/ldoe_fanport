@@ -21,6 +21,6 @@ namespace Assets.Core.Sync.Views.Dialog.Recipes
             get => throw new global::System.NotImplementedException("RVA 0x5468a1c");
         }
         public void SetRewardName(string name) => throw new global::System.NotImplementedException("RVA 0x54689fc");
-        public SyncWorkbenchRecipeView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Recipes.SyncWorkbenchRecipeView..ctor"); }
+        public SyncWorkbenchRecipeView() { }
     }
 }

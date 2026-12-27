@@ -21,7 +21,7 @@ namespace Assets.Core.Game.Shop.Controllers
         {
             get => throw new global::System.NotImplementedException("RVA 0x492d6cc");
         }
-        protected ShopCategoryControllerBase(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.ShopDialogController shopController, global::Assets.Core.Game.Shop.Views.ShopCategoryViewDescription description) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopCategoryControllerBase..ctor"); }
+        protected ShopCategoryControllerBase(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.ShopDialogController shopController, global::Assets.Core.Game.Shop.Views.ShopCategoryViewDescription description) { }
         public void PrepareInit() => throw new global::System.NotImplementedException("RVA 0x492d6d4");
         public void Init() => throw new global::System.NotImplementedException("RVA 0x492d6d8");
         protected virtual void OnInit() => throw new global::System.NotImplementedException("RVA 0x492bee0");

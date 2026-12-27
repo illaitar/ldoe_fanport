@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views.Dialog.BuilderShop
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5482b54");
         private void OnActivate() => throw new global::System.NotImplementedException("RVA 0x5482c10");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5482c70");
-        public SyncBuilderShopBuyDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BuilderShop.SyncBuilderShopBuyDialog..ctor"); }
+        public SyncBuilderShopBuyDialog() { }
     }
 }

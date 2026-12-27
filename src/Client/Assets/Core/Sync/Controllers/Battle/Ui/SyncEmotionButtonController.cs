@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Ui
     public class SyncEmotionButtonController : global::LdoeClient.Controllers.Controller
     {
         protected readonly global::Assets.Core.Sync.Views.Battle.Ui.SyncEmotionButtonView _view;
-        public SyncEmotionButtonController(global::Assets.Core.Sync.Views.Battle.Ui.SyncEmotionButtonView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Ui.SyncEmotionButtonController..ctor"); }
+        public SyncEmotionButtonController(global::Assets.Core.Sync.Views.Battle.Ui.SyncEmotionButtonView view) { }
         public void Show() => throw new global::System.NotImplementedException("RVA 0x56b6148");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x56b6160");
         public void SetViewUnselected() => throw new global::System.NotImplementedException("RVA 0x56b6178");

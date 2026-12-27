@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Builder.UI
         private readonly global::Assets.Core.Sync.Models.IBuilderItemListModel _builderItemListModel;
         private readonly global::LdoeClient.Utils.BroadcastMessageModel _broadcast;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
-        public SyncUiBuilderItemsController(global::Assets.Core.Sync.Views.Builder.UI.BuilderItemListView view, global::Assets.Core.Sync.Models.IBuilderItemListModel builderItemListModel, global::LdoeClient.Utils.BroadcastMessageModel broadcast, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.UI.SyncUiBuilderItemsController..ctor"); }
+        public SyncUiBuilderItemsController(global::Assets.Core.Sync.Views.Builder.UI.BuilderItemListView view, global::Assets.Core.Sync.Models.IBuilderItemListModel builderItemListModel, global::LdoeClient.Utils.BroadcastMessageModel broadcast, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void UpdateItems() => throw new global::System.NotImplementedException("RVA 0x56a5278");
         private void OnItemClicked(string itemId) => throw new global::System.NotImplementedException("RVA 0x56a544c");
         private void UpdateLocked() => throw new global::System.NotImplementedException("RVA 0x56a5538");

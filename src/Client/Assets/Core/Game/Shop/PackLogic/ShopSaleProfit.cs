@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         public static readonly global::Assets.Core.Game.Shop.PackLogic.ShopSaleProfit Instance;
         private const string SentinelId = "__sale_profit";
         private static readonly global::System.Collections.Generic.HashSet<string> OwnedTypes;
-        private ShopSaleProfit() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopSaleProfit..ctor"); }
+        private ShopSaleProfit() { }
         public void Reconcile(global::Assets.Core.Game.Shop.PackLogic.ShopPacksLogicSupervisor supervisor, global::Assets.Core.Models.Shop.Model.IShopPackModel shopPack) => throw new global::System.NotImplementedException("RVA 0x490c64c");
         private static bool TryResolvePreviewProfit(global::Assets.Core.Models.Shop.Model.ActiveSaleState activeSale, out string profit) => throw new global::System.NotImplementedException("RVA 0x490cbf4");
         public static bool TryComputeItemProfit(global::Assets.Core.Models.Shop.Model.SaleItemState saleItem, out string profit, out double percent) => throw new global::System.NotImplementedException("RVA 0x490d068");

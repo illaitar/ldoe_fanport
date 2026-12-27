@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Shop.Banners
         private global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase> _allPacksViewDescriptions;
         private global::UnityEngine.RectTransform _rootTransform;
         private global::Assets.Core.Game.Shop.Controllers.Sections.ShopSectionController _sectionController;
-        public ShopBannerController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.ShopDialogController shopController, global::Assets.Core.Game.Shop.Views.ShopViewDescription shopViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Banners.ShopBannerController..ctor"); }
+        public ShopBannerController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.ShopDialogController shopController, global::Assets.Core.Game.Shop.Views.ShopViewDescription shopViewDescription) { }
         public void Init(global::UnityEngine.RectTransform bannersTransform) => throw new global::System.NotImplementedException("RVA 0x48b34c4");
         public bool IsNeedToRebuild() => throw new global::System.NotImplementedException("RVA 0x48b3ab8");
         public void Rebuild() => throw new global::System.NotImplementedException("RVA 0x48b3e7c");

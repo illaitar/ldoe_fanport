@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.Views.Payment
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; private set; }
         public string StoreProduct { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward BeforeBuyReward { get; }
-        public OfferPaymentDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Payment.OfferPaymentDescription..ctor"); }
+        public OfferPaymentDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
         public void SetupTrueRequirement() => throw new global::System.NotImplementedException("RVA 0x4893b34");
     }
 }

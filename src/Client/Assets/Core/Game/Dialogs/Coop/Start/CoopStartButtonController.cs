@@ -16,7 +16,7 @@ namespace Assets.Core.Game.Dialogs.Coop.Start
         private string _currentPartyLeaderTag;
         private double _battleStartExpiryTs;
         private readonly global::Models.PartyRoom.PartyRoomInvites _battleInvitesModel;
-        public CoopStartButtonController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogViewDescription dialogViewDescription, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.Start.CoopStartButtonController..ctor"); }
+        public CoopStartButtonController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogViewDescription dialogViewDescription, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x5265fb0");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x5265fb4");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x52665f4");

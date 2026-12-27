@@ -30,7 +30,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54ea89c");
         }
-        protected SpellTargetSystemCommand(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, string id, string groupId, global::Assets.Core.Sync.TargetSystem.ITransform targetTransform, float targetMarkSize) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.SpellTargetSystemCommand..ctor"); }
+        protected SpellTargetSystemCommand(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, string id, string groupId, global::Assets.Core.Sync.TargetSystem.ITransform targetTransform, float targetMarkSize) : base(id, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54ea250");
         private void OnStarted(long serverTime, global::Models.Model.Spell.ISpellDescription spell, global::Models.Model.SpellTarget.ISpellTarget target) => throw new global::System.NotImplementedException("RVA 0x54ea4d0");
         private void OnStopped(global::Models.Model.Spell.ISpellDescription spell, global::Models.Model.SpellTarget.ISpellTarget target) => throw new global::System.NotImplementedException("RVA 0x54ea5d8");

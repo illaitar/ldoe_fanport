@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
         private global::TMPro.CustomText _label;
         public void SetText(string text) => throw new global::System.NotImplementedException("RVA 0x548a0c0");
         public void SetColor(global::UnityEngine.Color color) => throw new global::System.NotImplementedException("RVA 0x548a284");
-        public BattlePassLabelView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.BattlePassLabelView..ctor"); }
+        public BattlePassLabelView() { }
     }
 }

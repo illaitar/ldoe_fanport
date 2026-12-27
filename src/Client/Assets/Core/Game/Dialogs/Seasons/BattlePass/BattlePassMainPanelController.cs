@@ -18,7 +18,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4e33e3c");
         private void InnerInit() => throw new global::System.NotImplementedException("RVA 0x4e33e40");
         public override void OnCircuitSwitch(string tabId) => throw new global::System.NotImplementedException("RVA 0x4e34774");
-        private void Reset() => throw new global::System.NotImplementedException("RVA 0x4e34838");
+        private void Reset() { }
         private void OnPanelsChanged(string panelId) => throw new global::System.NotImplementedException("RVA 0x4e34970");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x4e3498c");
         public override global::System.ValueTuple<bool, int, string> GetNotificationState(global::Assets.Core.Models.Shop.ShopAbonement.Circuit circuit) => throw new global::System.NotImplementedException("RVA 0x4e34c80");
@@ -31,6 +31,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         private void TryUpdateSeason() => throw new global::System.NotImplementedException("RVA 0x4e34a44");
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x4e34850");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4e3546c");
-        public BattlePassMainPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassMainPanelController..ctor"); }
+        public BattlePassMainPanelController() { }
     }
 }

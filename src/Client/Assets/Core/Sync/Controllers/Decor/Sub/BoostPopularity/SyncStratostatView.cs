@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.BoostPopularity
         public void Show() => throw new global::System.NotImplementedException("RVA 0x5676490");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x56764b8");
         private void ResetTriggers() => throw new global::System.NotImplementedException("RVA 0x5676ae8");
-        public SyncStratostatView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.BoostPopularity.SyncStratostatView..ctor"); }
+        public SyncStratostatView() { }
     }
 }

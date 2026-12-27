@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         {
             get => throw new global::System.NotImplementedException("RVA 0x5413390");
         }
-        public SquadLocationPageView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadLocationPageView..ctor"); }
+        public SquadLocationPageView() { }
     }
 }

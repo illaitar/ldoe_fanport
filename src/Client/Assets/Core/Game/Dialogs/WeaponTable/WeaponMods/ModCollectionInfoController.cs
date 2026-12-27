@@ -64,7 +64,7 @@ namespace Assets.Core.Game.Dialogs.WeaponTable.WeaponMods
             Arguments args = new Arguments();
             args.AddEntity("player", _manager.Player);
             args.AddEntity("location", _manager.LocationsManager.Current);
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (_collectionModel.CheckToComplete(_manager.Player))
             {
                 _collectionModel.StartComplete(_manager.Player, args);

@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::Assets.Core.Game.UI.State.StateElementBase JoinButtonPreloaderState { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::UnityEngine.UI.Button LeavePartyButton { get; private set; }
-        public CoopJoinToWaitingRoomDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopJoinToWaitingRoomDialogContainer..ctor"); }
+        public CoopJoinToWaitingRoomDialogContainer() { }
     }
 }

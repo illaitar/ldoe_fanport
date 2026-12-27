@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.DeliveryContracts
         public global::System.Collections.Generic.List<global::Assets.Core.Game.UI.State.StateGraphicColor> Progress;
         public void SetProgress(int progress, bool immediately) => throw new global::System.NotImplementedException("RVA 0x51fcce8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51fcdc8");
-        public DeliveryContractProgress() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractProgress..ctor"); }
+        public DeliveryContractProgress() { }
     }
 }

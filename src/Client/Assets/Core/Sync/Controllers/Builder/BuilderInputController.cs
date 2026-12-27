@@ -15,7 +15,7 @@ namespace Assets.Core.Sync.Controllers.Builder
         {
             get => throw new global::System.NotImplementedException("RVA 0x569b490");
         }
-        public BuilderInputController(global::LdoeClient.Models.Builder.IBuilderModel model, global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiInputModel, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::UnityEngine.Plane groundPlane) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.BuilderInputController..ctor"); }
+        public BuilderInputController(global::LdoeClient.Models.Builder.IBuilderModel model, global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiInputModel, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::UnityEngine.Plane groundPlane) { }
         private void OnTap(global::Assets.Core.Game.Battle.Touch.TouchControllerGesture gesture) => throw new global::System.NotImplementedException("RVA 0x569a668");
         private void FindState() => throw new global::System.NotImplementedException("RVA 0x569adb0");
         private global::Assets.Core.Sync.Views.Battle.Entities.Components.BaseBuilderComponent GetSelectedBuilderCollider(global::UnityEngine.Ray ray) => throw new global::System.NotImplementedException("RVA 0x569b25c");

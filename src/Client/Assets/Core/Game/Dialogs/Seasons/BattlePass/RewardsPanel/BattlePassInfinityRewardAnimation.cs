@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         private static readonly int ItemFall;
         protected override void OnLevelCompleted() => throw new global::System.NotImplementedException("RVA 0x4e4f150");
         protected override void OnLevelIncomplete() => throw new global::System.NotImplementedException("RVA 0x4e4f1c0");
-        public BattlePassInfinityRewardAnimation() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassInfinityRewardAnimation..ctor"); }
+        public BattlePassInfinityRewardAnimation() { }
     }
 }

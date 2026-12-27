@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
 {
     public class ShopPackEmptyViewDescription : global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription
     {
-        public ShopPackEmptyViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopPackEmptyViewDescription..ctor"); }
+        public ShopPackEmptyViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

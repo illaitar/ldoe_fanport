@@ -310,7 +310,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         // PORTED_RVA: 0x5084488
         private void UseFuel()
         {
-            Manager.SoundManager.PlaySound("sounds/interface/fuel");
+            Manager.SoundManager.PlaySound("sounds_interface_fuel");
             _transportModel.UseFuel(Player, _transportModel);
             SetupFuelButtons();
         }

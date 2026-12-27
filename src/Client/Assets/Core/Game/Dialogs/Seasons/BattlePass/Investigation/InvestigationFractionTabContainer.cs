@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation
         public global::UnityEngine.UI.Image BackgroundImage;
         public global::UnityEngine.Color ActiveBackgroundColor;
         public global::UnityEngine.Color InactiveBackgroundColor;
-        public InvestigationFractionTabContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationFractionTabContainer..ctor"); }
+        public InvestigationFractionTabContainer() { }
     }
 }

@@ -6,7 +6,7 @@ namespace Assets.Core.Models.Shop.Model
     public sealed class ShopSaleApplier
     {
         private readonly global::Assets.Core.Manager.GameManager _manager;
-        public ShopSaleApplier(global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.ShopSaleApplier..ctor"); }
+        public ShopSaleApplier(global::Assets.Core.Manager.GameManager manager) { }
         public void Reconcile(global::Assets.Core.Models.Shop.Model.IShopPackModel pack, global::Assets.Core.Game.Shop.Views.Packs.IShopSaleDescription desired) => throw new global::System.NotImplementedException("RVA 0x5c02f54");
         private global::Assets.Core.Models.Shop.Model.ActiveSaleState BuildState(global::Assets.Core.Game.Shop.Views.Packs.IShopSaleDescription desired, global::Assets.Core.Game.Shop.Views.Packs.ShopPackSaleDescription saleDescription, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription packDescription) => throw new global::System.NotImplementedException("RVA 0x5c06600");
         private double ResolveEndTs(global::Assets.Core.Game.Shop.Views.Packs.IShopSaleDescription desired, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription packDescription) => throw new global::System.NotImplementedException("RVA 0x5c06fc8");

@@ -39,6 +39,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         {
             get => throw new global::System.NotImplementedException("RVA 0x52ba63c");
         }
-        public BarracksDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.BarracksDialogContainer..ctor"); }
+        public BarracksDialogContainer() { }
     }
 }

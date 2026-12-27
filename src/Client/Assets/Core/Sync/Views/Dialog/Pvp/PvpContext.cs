@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp
         public global::Assets.Core.Manager.ModelViews.TooltipModelView TooltipModelView { get; }
         public global::LdoeClient.Models.IDonateNotificationModel DonateNotification { get; }
         public global::LdoeClient.Models.Battle.IBattleSessionModel BattleSessionModel { get; }
-        public PvpContext(global::Assets.Core.Manager.GameManager gameManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.PvpContext..ctor"); }
+        public PvpContext(global::Assets.Core.Manager.GameManager gameManager) { }
     }
 }

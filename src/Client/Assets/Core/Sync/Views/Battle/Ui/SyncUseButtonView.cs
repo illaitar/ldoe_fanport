@@ -27,7 +27,7 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         {
             get => throw new global::System.NotImplementedException("RVA 0x54b5b18");
         }
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x54b5798");
+        private void Awake() { }
         public void ShowDefault() => throw new global::System.NotImplementedException("RVA 0x54b58f8");
         public void ShowRed() => throw new global::System.NotImplementedException("RVA 0x54b5978");
         public void ShowShadow() => throw new global::System.NotImplementedException("RVA 0x54b59ac");
@@ -35,6 +35,6 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x54b59e0");
         public void Show() => throw new global::System.NotImplementedException("RVA 0x54b59f0");
         public void SetIconState(string stateId) => throw new global::System.NotImplementedException("RVA 0x54b5a24");
-        public SyncUseButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.SyncUseButtonView..ctor"); }
+        public SyncUseButtonView() { }
     }
 }

@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::TMPro.CustomText Name { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Game.UI.State.StateElementBase SelectedState { get; private set; }
-        public CoopEquipmentCategoryButtonContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopEquipmentCategoryButtonContainer..ctor"); }
+        public CoopEquipmentCategoryButtonContainer() { }
     }
 }

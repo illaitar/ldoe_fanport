@@ -13,8 +13,8 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView _view;
         private readonly global::Assets.Core.Models.Sync.SyncCharacterViewDescription _viewDescription;
         private global::Assets.Core.Manager.Audio.ISoundUnit _drillSound;
-        public MinerIdleDrillSoundController(global::Assets.Core.Manager.ISoundManager soundManager, global::LdoeClient.Models.Battle.IHealthModel healthModel, global::LdoeClient.Models.Battle.IStunModel stunModel, global::LdoeClient.Models.Battle.ITimeEffectsModel timeEffects, global::Models.Model.TimeEffect.ITimeEffectDescription fakeDeath, global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.MinerIdleDrillSoundController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5748778");
+        public MinerIdleDrillSoundController(global::Assets.Core.Manager.ISoundManager soundManager, global::LdoeClient.Models.Battle.IHealthModel healthModel, global::LdoeClient.Models.Battle.IStunModel stunModel, global::LdoeClient.Models.Battle.ITimeEffectsModel timeEffects, global::Models.Model.TimeEffect.ITimeEffectDescription fakeDeath, global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView view) { }
+        private void Update() { }
         private void StartSound() => throw new global::System.NotImplementedException("RVA 0x57489f0");
         private void StopSound() => throw new global::System.NotImplementedException("RVA 0x5748938");
         private void OnTimeEffectRemoved(global::Models.Model.TimeEffect.ITimeEffect timeEffect) => throw new global::System.NotImplementedException("RVA 0x5748b04");

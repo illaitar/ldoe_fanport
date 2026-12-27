@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Views.CategoryRibbonBuilders
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement SelectionRequirement { get; private set; }
         public global::Assets.Core.Game.Shop.Views.CategoryRibbonBuilders.ShopCategoryRibbonBuilderViewDescription TrueRibbonViewDescription { get; private set; }
         public global::Assets.Core.Game.Shop.Views.CategoryRibbonBuilders.ShopCategoryRibbonBuilderViewDescription FalseRibbonViewDescription { get; private set; }
-        public ShopCategoryRequirementRibbonBuilderViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.CategoryRibbonBuilders.ShopCategoryRequirementRibbonBuilderViewDescription..ctor"); }
+        public ShopCategoryRequirementRibbonBuilderViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
     }
 }

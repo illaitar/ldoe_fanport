@@ -6,6 +6,6 @@ namespace Assets.Core.Client.RoslynJsonSchemaGeneration
     [global::System.AttributeUsageAttribute((global::System.AttributeTargets)(4))]
     public class RoslynDescrNodeAccessedImplicitlyAttribute : global::System.Attribute
     {
-        public RoslynDescrNodeAccessedImplicitlyAttribute(string[] keys) { throw new global::System.NotImplementedException("RVA Assets.Core.Client.RoslynJsonSchemaGeneration.RoslynDescrNodeAccessedImplicitlyAttribute..ctor"); }
+        public RoslynDescrNodeAccessedImplicitlyAttribute(string[] keys) { }
     }
 }

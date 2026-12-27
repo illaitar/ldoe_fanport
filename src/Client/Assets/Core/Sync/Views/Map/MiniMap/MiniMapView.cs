@@ -23,6 +23,6 @@ namespace Assets.Core.Sync.Views.Map.MiniMap
         {
             get => throw new global::System.NotImplementedException("RVA 0x542d3f0");
         }
-        public MiniMapView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Map.MiniMap.MiniMapView..ctor"); }
+        public MiniMapView() { }
     }
 }

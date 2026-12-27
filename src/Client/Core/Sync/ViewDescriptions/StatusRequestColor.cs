@@ -8,6 +8,6 @@ namespace Core.Sync.ViewDescriptions
     {
         public global::Core.Sync.ViewDescriptions.StatusRequestType Id;
         public global::UnityEngine.Color Color;
-        public StatusRequestColor() { throw new global::System.NotImplementedException("RVA Core.Sync.ViewDescriptions.StatusRequestColor..ctor"); }
+        public StatusRequestColor() { }
     }
 }

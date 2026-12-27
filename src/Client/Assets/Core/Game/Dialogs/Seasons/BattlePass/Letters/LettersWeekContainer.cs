@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters
     {
         public global::TMPro.CustomText Week;
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.LettersItemController> Items;
-        public LettersWeekContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.LettersWeekContainer..ctor"); }
+        public LettersWeekContainer() { }
     }
 }

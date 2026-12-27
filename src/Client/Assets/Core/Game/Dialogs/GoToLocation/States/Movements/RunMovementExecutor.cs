@@ -36,7 +36,7 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
                     });
                 return CompletedAwaiter.Default<Unit>();
             }
-            _manager.SoundManager.PlaySound("sounds/other/coin");
+            _manager.SoundManager.PlaySound("sounds_other_coin");
             int amount = (int)_refillPrice.GetAmount(_manager.Player);
             _manager.AnalyticsManager.ActionRefill(_refillPrice.Id, amount);
             return new EnergyRefillByAutoTokensExecutor(_manager, runCommand).Execute();

@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
         [global::UnityEngine.SerializeField]
         private global::TMPro.CustomText _amountLabel;
         public void SetAmount(int amount) => throw new global::System.NotImplementedException("RVA 0x548b408");
-        public GachaIndicatorView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.GachaIndicatorView..ctor"); }
+        public GachaIndicatorView() { }
     }
 }

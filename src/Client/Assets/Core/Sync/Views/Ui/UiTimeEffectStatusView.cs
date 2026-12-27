@@ -8,9 +8,9 @@ namespace Assets.Core.Sync.Views.Ui
         [global::UnityEngine.SerializeField]
         private global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.Ui.TimeEffectItemView> _timeEffects;
         private global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Sync.Views.Ui.SyncStatusItemContainer> _timeEffectsDictionary;
-        public void OnBeforeSerialize() => throw new global::System.NotImplementedException("RVA 0x54124f8");
-        public void OnAfterDeserialize() => throw new global::System.NotImplementedException("RVA 0x54124fc");
+        public void OnBeforeSerialize() { }
+        public void OnAfterDeserialize() { }
         public global::Assets.Core.Sync.Views.Ui.SyncStatusItemContainer TryGetValue(string id, out global::Assets.Core.Sync.Views.Ui.SyncStatusItemContainer item) => throw new global::System.NotImplementedException("RVA 0x5412698");
-        public UiTimeEffectStatusView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.UiTimeEffectStatusView..ctor"); }
+        public UiTimeEffectStatusView() { }
     }
 }

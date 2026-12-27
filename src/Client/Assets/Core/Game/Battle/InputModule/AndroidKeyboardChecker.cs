@@ -17,6 +17,10 @@ namespace Assets.Core.Game.Battle.InputModule
         // PORTED_RVA: 0x4a81654
         public void Init()
         {
+            if (global::UnityEngine.Application.platform != global::UnityEngine.RuntimePlatform.Android)
+            {
+                return;
+            }
             InitAndroidJavaEnvironment();
         }
 
@@ -45,6 +49,10 @@ namespace Assets.Core.Game.Battle.InputModule
         // PORTED_RVA: 0x4a81a80
         public bool CheckKeyboardAvaliable()
         {
+            if (global::UnityEngine.Application.platform != global::UnityEngine.RuntimePlatform.Android)
+            {
+                return global::UnityEngine.InputSystem.Keyboard.current != null;
+            }
             bool available = false;
             try
             {

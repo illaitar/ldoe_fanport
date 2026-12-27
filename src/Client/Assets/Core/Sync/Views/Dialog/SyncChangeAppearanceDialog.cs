@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x5437764");
         protected override void OnFirstButtonClick() => throw new global::System.NotImplementedException("RVA 0x5437864");
         protected override void OnSecondButtonClick() => throw new global::System.NotImplementedException("RVA 0x543793c");
-        public SyncChangeAppearanceDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncChangeAppearanceDialog..ctor"); }
+        public SyncChangeAppearanceDialog() { }
     }
 }

@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Ui
         private readonly global::Models.Model.CraftRecipeBook.ICraftRecipeBook _modelRecipeBookRecipeBook;
         private readonly global::Client.Models.References.References _references;
         private global::System.Collections.Generic.HashSet<global::Models.Model.CraftRecipeDescription.ICraftRecipeDescription> _recipes;
-        public SyncRecipeNotifyController(global::Assets.Core.Sync.Views.Dialog.Recipes.SyncRecipeNotifyView view, global::Models.Model.CraftRecipeBook.ICraftRecipeBook modelRecipeBook, global::Client.Models.References.References references) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.SyncRecipeNotifyController..ctor"); }
+        public SyncRecipeNotifyController(global::Assets.Core.Sync.Views.Dialog.Recipes.SyncRecipeNotifyView view, global::Models.Model.CraftRecipeBook.ICraftRecipeBook modelRecipeBook, global::Client.Models.References.References references) { }
         private void ModelRecipeBookRecipeBookOnRecipesChanged() => throw new global::System.NotImplementedException("RVA 0x553f53c");
         private void ShowNotify(global::Models.Model.CraftRecipeDescription.ICraftRecipeDescription description) => throw new global::System.NotImplementedException("RVA 0x553f958");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x553fac4");

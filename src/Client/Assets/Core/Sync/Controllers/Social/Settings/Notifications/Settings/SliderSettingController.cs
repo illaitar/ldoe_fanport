@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Social.Settings.Notifications.Settings
     {
         private readonly global::Assets.Core.Models.Sync.Settings.ResourceSliderSetting _setting;
         private readonly global::Assets.Core.Sync.Views.Social.Notifications.Settings.SliderSettingView _view;
-        public SliderSettingController(global::Assets.Core.Models.Sync.Settings.ResourceSliderSetting setting, global::Assets.Core.Sync.Views.Social.Notifications.Settings.SliderSettingView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Settings.Notifications.Settings.SliderSettingController..ctor"); }
+        public SliderSettingController(global::Assets.Core.Models.Sync.Settings.ResourceSliderSetting setting, global::Assets.Core.Sync.Views.Social.Notifications.Settings.SliderSettingView view) { }
         private void OnValueChanged() => throw new global::System.NotImplementedException("RVA 0x55ac9d8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55acb1c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55acd18");

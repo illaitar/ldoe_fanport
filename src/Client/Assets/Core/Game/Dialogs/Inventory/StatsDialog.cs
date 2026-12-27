@@ -408,7 +408,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         private async IAwaiter<bool> WaitForPreviewSetupSafePoint(SimpleCancellationToken cancellationToken, SimpleCancellationToken lifetimeCancellationToken)
         {
             await AsyncExtensions.WaitForFrames(1);
-            await AsyncExtensions.WaitForConditionAsync(() => IsPreviewSetupCancelled(cancellationToken) || (!_isApplicationPaused && Application.isFocused));
+            await AsyncExtensions.WaitForConditionAsync(() => IsPreviewSetupCancelled(cancellationToken) || (!_isApplicationPaused && (Application.isBatchMode || Application.isFocused)));
             return !IsPreviewSetupCancelled(cancellationToken);
         }
 

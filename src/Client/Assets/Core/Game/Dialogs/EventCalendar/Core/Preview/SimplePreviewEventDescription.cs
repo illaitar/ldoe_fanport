@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Preview
 {
     public class SimplePreviewEventDescription : global::Assets.Core.Game.Dialogs.EventCalendar.Core.Preview.PreviewEventDescriptionBase
     {
-        public SimplePreviewEventDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Preview.SimplePreviewEventDescription..ctor"); }
+        public SimplePreviewEventDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

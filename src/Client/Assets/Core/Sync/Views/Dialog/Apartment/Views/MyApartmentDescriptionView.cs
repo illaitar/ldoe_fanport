@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Views
         public void SetPopularity(int popularity) => throw new global::System.NotImplementedException("RVA 0x54a16e0");
         public void SetLikes(int likes) => throw new global::System.NotImplementedException("RVA 0x54a1720");
         public void SetVisitorsCount(int count, int maxCount) => throw new global::System.NotImplementedException("RVA 0x54a1760");
-        public MyApartmentDescriptionView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentDescriptionView..ctor"); }
+        public MyApartmentDescriptionView() { }
     }
 }

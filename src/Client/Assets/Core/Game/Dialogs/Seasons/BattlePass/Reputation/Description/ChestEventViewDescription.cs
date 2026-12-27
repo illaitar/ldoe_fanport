@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description
         public string NoCurrencyTerm { get; }
         public string SuccessfulBuyTerm { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ChestEventItemViewDescription> Items { get; }
-        public ChestEventViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ChestEventViewDescription..ctor"); }
+        public ChestEventViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

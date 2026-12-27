@@ -12,6 +12,10 @@ namespace Assets.Core.Manager.InitAnalyticsEventParameterDescriptions
         // PORTED_RVA: 0x58c63bc
         public async global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<string, object>> GetAsync(global::Assets.Core.Manager.GameManager manager)
         {
+            if (manager?.NotificationsManager?.NotificationsPermissionGrantedAwaiter == null)
+            {
+                return new global::System.ValueTuple<string, object>(Id, "client_false");
+            }
             bool granted = await manager.NotificationsManager.NotificationsPermissionGrantedAwaiter;
             return new global::System.ValueTuple<string, object>(Id, granted ? "client_true" : "client_false");
         }

@@ -10,7 +10,7 @@ namespace Assets.Core.Models.Coop
         private readonly global::System.Collections.Generic.Dictionary<global::Models.Model.ClanCoop.MobKillPointGrade, global::Assets.Core.Models.Resources.IResource> _pointsResources;
         private global::LdoeClient.Models.Battle.IEntitiesModel _entitiesModel;
         private global::Assets.Core.Models.Resources.IResource _clanTournamentScoreResource;
-        public CoopKillsPointsController(global::Assets.Core.Models.Users.Player player) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Coop.CoopKillsPointsController..ctor"); }
+        public CoopKillsPointsController(global::Assets.Core.Models.Users.Player player) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x5e32458");
         private void OnMobDied(string mobId, global::Models.BattleType.BattleType battleType) => throw new global::System.NotImplementedException("RVA 0x5e32988");
         private void AddResource(global::Models.Model.ClanCoop.MobKillPointGrade grade, int points) => throw new global::System.NotImplementedException("RVA 0x5e32cac");

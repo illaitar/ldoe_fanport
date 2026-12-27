@@ -16,7 +16,7 @@ namespace Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers
         {
             get => throw new global::System.NotImplementedException("RVA 0x4fe0680");
         }
-        public ShopSeveralGoodsOfferCardController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription shopPackViewDescription, global::Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.ShopSeveralGoodsOfferCardContainer container) { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.ShopSeveralGoodsOfferCardController..ctor"); }
+        public ShopSeveralGoodsOfferCardController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription shopPackViewDescription, global::Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.ShopSeveralGoodsOfferCardContainer container) { }
         public void Draw(global::Assets.Core.Game.Shop.RewardInfo.IRewardInfo rewardInfo, bool hideAmount = false) => throw new global::System.NotImplementedException("RVA 0x4fe06e8");
         private void DrawWithConstructorAsync(global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> singleRewardInfos, bool hideAmount) => throw new global::System.NotImplementedException("RVA 0x4fe08a0");
         private void UpdateTooltip(global::System.Collections.Generic.IReadOnlyList<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> singleRewardInfos) => throw new global::System.NotImplementedException("RVA 0x4fe0970");

@@ -44,6 +44,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Search
         private void CallMembersClicked() => throw new global::System.NotImplementedException("RVA 0x5420934");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x5420950");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x5420a4c");
-        public ClanCardInfoView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Search.ClanCardInfoView..ctor"); }
+        public ClanCardInfoView() { }
     }
 }

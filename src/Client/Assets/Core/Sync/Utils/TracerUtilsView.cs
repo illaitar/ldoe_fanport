@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Utils
         public global::Assets.Core.Sync.Utils.TracerUtilsHiddenObjectView Get() => throw new global::System.NotImplementedException("RVA 0x54d590c");
         public void Draw(global::UnityEngine.Vector3 position) => throw new global::System.NotImplementedException("RVA 0x54ce60c");
         private void OnFree(global::Assets.Core.Sync.Utils.TracerUtilsHiddenObjectView obj) => throw new global::System.NotImplementedException("RVA 0x54d5a88");
-        public TracerUtilsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.TracerUtilsView..ctor"); }
+        public TracerUtilsView() { }
     }
 }

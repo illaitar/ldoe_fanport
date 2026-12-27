@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions
         {
             get => throw new global::System.NotImplementedException("RVA 0x51e1d54");
         }
-        public SimpleCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.SimpleCalendarEventDescription..ctor"); }
+        public SimpleCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

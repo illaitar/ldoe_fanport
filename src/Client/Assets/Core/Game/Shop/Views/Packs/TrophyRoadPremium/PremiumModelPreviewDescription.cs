@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Views.Packs.TrophyRoadPremium
         public bool IsBikeSkin { get; }
         public string SkinId { get; }
         public bool IsAvailable { get; }
-        public PremiumModelPreviewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.TrophyRoadPremium.PremiumModelPreviewDescription..ctor"); }
+        public PremiumModelPreviewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

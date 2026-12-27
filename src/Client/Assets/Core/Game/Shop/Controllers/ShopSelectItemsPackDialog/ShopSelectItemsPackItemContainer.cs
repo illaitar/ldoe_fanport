@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopSelectItemsPackDialog
         public global::TMPro.CustomText Amount;
         public global::TMPro.CustomText WeaponModules;
         public global::Assets.Core.Game.UI.State.StateGroup SoldState;
-        public ShopSelectItemsPackItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopSelectItemsPackDialog.ShopSelectItemsPackItemContainer..ctor"); }
+        public ShopSelectItemsPackItemContainer() { }
     }
 }

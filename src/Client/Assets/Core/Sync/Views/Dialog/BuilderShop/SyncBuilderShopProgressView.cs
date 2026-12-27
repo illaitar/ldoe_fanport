@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Views.Dialog.BuilderShop
         private global::System.Collections.IEnumerator FillToFinish() => throw new global::System.NotImplementedException("RVA 0x5483700");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x5483438");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x54836bc");
-        public SyncBuilderShopProgressView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BuilderShop.SyncBuilderShopProgressView..ctor"); }
+        public SyncBuilderShopProgressView() { }
     }
 }

@@ -6,6 +6,6 @@ namespace Samsung
     [global::System.Serializable]
     public class OnGetProductsEvent : global::UnityEngine.Events.UnityEvent<global::Samsung.ProductInfoList>
     {
-        public OnGetProductsEvent() { throw new global::System.NotImplementedException("RVA Samsung.OnGetProductsEvent..ctor"); }
+        public OnGetProductsEvent() { }
     }
 }

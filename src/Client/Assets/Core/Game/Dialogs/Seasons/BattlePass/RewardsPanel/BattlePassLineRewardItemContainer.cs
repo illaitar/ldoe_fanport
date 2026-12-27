@@ -37,6 +37,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         public void SetElementalModifierDescription(string description) => throw new global::System.NotImplementedException("RVA 0x4e511f4");
         public void SetElementalModifierAlpha(float alpha) => throw new global::System.NotImplementedException("RVA 0x4e511f8");
         public void SetCatRank(string rank) => throw new global::System.NotImplementedException("RVA 0x4e51288");
-        public BattlePassLineRewardItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassLineRewardItemContainer..ctor"); }
+        public BattlePassLineRewardItemContainer() { }
     }
 }

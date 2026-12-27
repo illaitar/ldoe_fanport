@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.TargetSystem.Controllers
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::Assets.Core.Sync.Contexts.CommandGenerateContext _commandGenerateContext;
         private readonly global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator _viewGenerator;
-        public SimpleCommandGenerate(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Sync.Contexts.CommandGenerateContext commandGenerateContext, global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator viewGenerator) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Controllers.SimpleCommandGenerate..ctor"); }
+        public SimpleCommandGenerate(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Sync.Contexts.CommandGenerateContext commandGenerateContext, global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator viewGenerator) { }
         public global::Assets.Core.Sync.TargetSystem.Commands.EmotionCommand GetEmotionCommand() => throw new global::System.NotImplementedException("RVA 0x54dd634");
         public global::Assets.Core.Sync.TargetSystem.Commands.UrinationCommand GetLootGroupUrinationCommand() => throw new global::System.NotImplementedException("RVA 0x54dd9f0");
         public global::Assets.Core.Sync.TargetSystem.Commands.VomitCommand GetVomitCommand() => throw new global::System.NotImplementedException("RVA 0x54de224");

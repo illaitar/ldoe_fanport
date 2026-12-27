@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Dialogs.BirthdayWindow
         public void CallFirstStageAnimationEnded() => throw new global::System.NotImplementedException("RVA 0x5298f10");
         public void CallRerollAnimationEnded() => throw new global::System.NotImplementedException("RVA 0x52986c0");
         public void CallRefreshedItemsHalfAnimated(global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogCard card) => throw new global::System.NotImplementedException("RVA 0x5298530");
-        public BirthdayDialogModelView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogModelView..ctor"); }
+        public BirthdayDialogModelView() { }
     }
 }

@@ -47,6 +47,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Posters
         public override void SetImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x51b0bfc");
         public void UpdateTakeButtonState(bool isActive) => throw new global::System.NotImplementedException("RVA 0x51afa08");
         public void UpdateRestartButtonState(bool isActive) => throw new global::System.NotImplementedException("RVA 0x51afa24");
-        public PostersPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Posters.PostersPanelContainer..ctor"); }
+        public PostersPanelContainer() { }
     }
 }

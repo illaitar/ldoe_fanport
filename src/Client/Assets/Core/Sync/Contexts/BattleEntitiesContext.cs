@@ -45,6 +45,6 @@ namespace Assets.Core.Sync.Contexts
         {
             get => throw new global::System.NotImplementedException("RVA 0x57639d4");
         }
-        public BattleEntitiesContext(global::System.Collections.Generic.List<global::UnityEngine.Material> characterTextures, global::UnityEngine.Canvas mainCanvas, global::UnityEngine.Canvas hudCanvas, global::Assets.Core.Game.Battle.CameraSystem.CameraSystemController cameraSystem, global::Assets.Core.Sync.Controllers.Ui.UiInterfaceManager uiInterfaceManager, global::Assets.Core.Game.Battle.Location.Generation.SyncLocationController syncLocationController, global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, global::LdoeClient.Senders.Battle.LeaveMessageSender leaveMessageSender) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Contexts.BattleEntitiesContext..ctor"); }
+        public BattleEntitiesContext(global::System.Collections.Generic.List<global::UnityEngine.Material> characterTextures, global::UnityEngine.Canvas mainCanvas, global::UnityEngine.Canvas hudCanvas, global::Assets.Core.Game.Battle.CameraSystem.CameraSystemController cameraSystem, global::Assets.Core.Sync.Controllers.Ui.UiInterfaceManager uiInterfaceManager, global::Assets.Core.Game.Battle.Location.Generation.SyncLocationController syncLocationController, global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, global::LdoeClient.Senders.Battle.LeaveMessageSender leaveMessageSender) { }
     }
 }

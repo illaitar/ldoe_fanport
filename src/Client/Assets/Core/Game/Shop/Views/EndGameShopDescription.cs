@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Shop.Views
         public global::System.Collections.Generic.HashSet<string> WeaponStatsToDraw { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward OpenDialogReward { get; }
         public global::System.Collections.Generic.Dictionary<string, string> RewardsImages { get; }
-        public EndGameShopDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.EndGameShopDescription..ctor"); }
+        public EndGameShopDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

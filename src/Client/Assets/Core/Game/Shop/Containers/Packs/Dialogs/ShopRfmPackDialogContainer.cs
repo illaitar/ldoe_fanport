@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         public override void ShowSoldState() => throw new global::System.NotImplementedException("RVA 0x49ebc88");
         public override void UpdateVipPoints(int pointsAmount) => throw new global::System.NotImplementedException("RVA 0x49ebcd4");
         private void CheckVipPanelActive(int pointsAmount = 0) => throw new global::System.NotImplementedException("RVA 0x49ebc24");
-        public ShopRfmPackDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopRfmPackDialogContainer..ctor"); }
+        public ShopRfmPackDialogContainer() { }
     }
 }

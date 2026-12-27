@@ -19,7 +19,7 @@ namespace Assets.Core.Game.Dialogs.Challenges
         protected override global::UnityEngine.GameObject GetRoot() => throw new global::System.NotImplementedException("RVA 0x527a8b4");
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x527a8cc");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x527a964");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x527b148");
+        private void Update() { }
         private void UpdateRating() => throw new global::System.NotImplementedException("RVA 0x527ad9c");
         private void UpdatePlayerItem() => throw new global::System.NotImplementedException("RVA 0x527af1c");
         private void OnProcessUpdate() => throw new global::System.NotImplementedException("RVA 0x527b4c4");
@@ -31,6 +31,6 @@ namespace Assets.Core.Game.Dialogs.Challenges
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x527b5a0");
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x527b51c");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x527b688");
-        public ChallengesDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Challenges.ChallengesDialog..ctor"); }
+        public ChallengesDialog() { }
     }
 }

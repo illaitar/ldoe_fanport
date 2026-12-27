@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle.SelfWorkbenches
         private readonly bool _enableTrigger;
         private readonly global::LdoeClient.Models.Battle.Business.IBusinessMinimapModel _businessMinimapModel;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent _targetTriggersComponent;
-        public UnlockedWorkbenchSlotController(global::Assets.Core.Sync.Views.Battle.WorkbenchSlotView view, bool enableTrigger, global::LdoeClient.Models.Battle.Business.IBusinessMinimapModel businessMinimapModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.UnlockedWorkbenchSlotController..ctor"); }
+        public UnlockedWorkbenchSlotController(global::Assets.Core.Sync.Views.Battle.WorkbenchSlotView view, bool enableTrigger, global::LdoeClient.Models.Battle.Business.IBusinessMinimapModel businessMinimapModel) { }
         private void UpdateMinimapIconHighlight() => throw new global::System.NotImplementedException("RVA 0x56f3984");
         private void OnMinimapIconHighlightChange(global::LdoeClient.Models.Battle.Business.BusinessMinimapIconType type, string id) => throw new global::System.NotImplementedException("RVA 0x56f3a50");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56f3a94");

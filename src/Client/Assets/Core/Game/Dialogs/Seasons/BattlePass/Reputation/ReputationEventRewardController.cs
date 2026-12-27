@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         public void Init(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x4e852f4");
         public void Fill(global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ReputationEventRewardViewDescription viewDescription, bool isPremiumUnlocked) => throw new global::System.NotImplementedException("RVA 0x4e85798");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e886ec");
-        public ReputationEventRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ReputationEventRewardController..ctor"); }
+        public ReputationEventRewardController() { }
     }
 }

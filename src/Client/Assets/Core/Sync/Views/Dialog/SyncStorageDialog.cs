@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Dialog
         private void UpdateClanStorageButton() => throw new global::System.NotImplementedException("RVA 0x54594e4");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5459a0c");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5459dd4");
-        public SyncStorageDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncStorageDialog..ctor"); }
+        public SyncStorageDialog() { }
     }
 }

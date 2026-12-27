@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Shop.Constructor
         private global::TMPro.CustomText _catRankText;
         public void SetVisible(bool visible) => throw new global::System.NotImplementedException("RVA 0x49f1a64");
         public void SetRank(int rank, string catRank) => throw new global::System.NotImplementedException("RVA 0x49f1a8c");
-        public ShopItemRankView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.ShopItemRankView..ctor"); }
+        public ShopItemRankView() { }
     }
 }

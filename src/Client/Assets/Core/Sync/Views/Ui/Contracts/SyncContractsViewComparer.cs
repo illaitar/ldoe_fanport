@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.Views.Ui.Contracts
     public class SyncContractsViewComparer : global::System.Collections.Generic.IComparer<global::Assets.Core.Sync.Views.Ui.Contracts.SyncContractView>
     {
         public int Compare(global::Assets.Core.Sync.Views.Ui.Contracts.SyncContractView first, global::Assets.Core.Sync.Views.Ui.Contracts.SyncContractView second) => throw new global::System.NotImplementedException("RVA 0x5417a0c");
-        public SyncContractsViewComparer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Contracts.SyncContractsViewComparer..ctor"); }
+        public SyncContractsViewComparer() { }
     }
 }

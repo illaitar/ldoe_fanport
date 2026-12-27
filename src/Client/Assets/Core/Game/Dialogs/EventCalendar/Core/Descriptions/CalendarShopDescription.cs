@@ -26,7 +26,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount CloseShopTs { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement CloseShopRequirement { get; }
         public string CloseShopNotifyId { get; }
-        public CalendarShopDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.CalendarShopDescription..ctor"); }
+        public CalendarShopDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public double CalcLeftToCloseTs(global::Assets.Core.Models.Entity.IEntity entity) => throw new global::System.NotImplementedException("RVA 0x51e0130");
         public global::System.Collections.Generic.IList<global::System.ValueTuple<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward, int>> GetBestRewards(global::Assets.Core.Models.Entity.IEntity entity) => throw new global::System.NotImplementedException("RVA 0x51e0348");
         public global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.CalendarShopPreviewDescription> GetActualPreview(global::Assets.Core.Models.Entity.IEntity entity) => throw new global::System.NotImplementedException("RVA 0x51e07c0");

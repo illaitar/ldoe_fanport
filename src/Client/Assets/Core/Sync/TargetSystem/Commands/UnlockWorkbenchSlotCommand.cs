@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54f4434");
         }
-        public UnlockWorkbenchSlotCommand(global::Assets.Core.Sync.TargetSystem.Views.SlotWorkbenchTargetTriggerView view, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController dialogs) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.UnlockWorkbenchSlotCommand..ctor"); }
+        public UnlockWorkbenchSlotCommand(global::Assets.Core.Sync.TargetSystem.Views.SlotWorkbenchTargetTriggerView view, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController dialogs) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54f4390");
     }
 }

@@ -22,6 +22,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x49db040");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49db048");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x49db0fc");
-        public ShopSpecialPackDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopSpecialPackDialogController..ctor"); }
+        public ShopSpecialPackDialogController() { }
     }
 }

@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         private void OnInfoButtonClick() => throw new global::System.NotImplementedException("RVA 0x519569c");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x5193ee8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51956d4");
-        public MercenaryRentalItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.MercenaryRentalItemController..ctor"); }
+        public MercenaryRentalItemController() { }
     }
 }

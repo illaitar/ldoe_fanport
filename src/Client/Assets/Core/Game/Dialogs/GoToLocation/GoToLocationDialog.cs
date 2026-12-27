@@ -151,7 +151,10 @@ namespace Assets.Core.Game.Dialogs.GoToLocation
             TouchController.OnSwipe -= OnSwipe;
             _currentLocationState.Closed -= CloseDialog;
             _container.EnergyController.Detach();
-            _mapPointSelection.Selected -= OnMapPointSelected;
+            if (_mapPointSelection != null)
+            {
+                _mapPointSelection.Selected -= OnMapPointSelected;
+            }
         }
 
         // PORTED_RVA: 0x50051e4
@@ -276,22 +279,25 @@ namespace Assets.Core.Game.Dialogs.GoToLocation
         // PORTED_RVA: 0x5005ce4
         protected override void OnHide()
         {
+            base.OnHide();
             Detach();
-            _container.SetBackgroundRaycast(false);
-            _currentLocationState.Deactivate();
-            _currentLocationState = new EmptyGoToState();
             _syncPriceButtonController?.Deactivate();
             _syncPriceButtonController = null;
-            base.OnHide();
+            _bossViewController?.Deactivate();
+            _encounterViewController?.Deactivate();
+            Manager.ModelView.TooltipModelView.HideTooltip();
+            _currentLocationState.Deactivate();
+            _container.SetBackgroundRaycast(false);
         }
 
         // PORTED_RVA: 0x5005de8
         protected override void OnHidden()
         {
             base.OnHidden();
-            HideLocationEffects();
             _bossViewController?.OnHidden();
             _encounterViewController?.OnHidden();
+            Manager.ModelView.TooltipModelView.HideTooltip();
+            HideLocationEffects();
         }
 
         // PORTED_RVA: 0x5005e40
@@ -304,14 +310,15 @@ namespace Assets.Core.Game.Dialogs.GoToLocation
         protected override void OnDispose()
         {
             base.OnDispose();
+            Detach();
+            _syncPriceButtonController?.Deactivate();
+            _bossViewController?.Deactivate();
+            _encounterViewController?.Deactivate();
+            _currentLocationState.Deactivate();
             _locationRewardsController.Deactivate();
             _container.EnergyController.Dispose();
             _container.FuelBarController.Dispose();
             _container.CurrencyController.Dispose();
-            _currentLocationState.Deactivate();
-            _bossViewController?.Deactivate();
-            _encounterViewController?.Deactivate();
-            _syncPriceButtonController?.Deactivate();
         }
 
         // PORTED_RVA: 0x5005f8c

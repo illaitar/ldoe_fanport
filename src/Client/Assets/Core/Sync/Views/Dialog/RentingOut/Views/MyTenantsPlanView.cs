@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.Views.Dialog.RentingOut.Views
         public void SetRentingEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x5464d98");
         public void SetRenting(int renting, int capacity) => throw new global::System.NotImplementedException("RVA 0x5464db4");
         public void SetPlaceholderActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x5464eb8");
-        public MyTenantsPlanView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.RentingOut.Views.MyTenantsPlanView..ctor"); }
+        public MyTenantsPlanView() { }
     }
 }

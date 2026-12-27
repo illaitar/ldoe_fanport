@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Views.Inventories.Storage
         public event global::System.Action Click;
         public void SetInteractable(bool isInteractable) => throw new global::System.NotImplementedException("RVA 0x5433ed8");
         void global::UnityEngine.EventSystems.IPointerClickHandler.OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5433efc");
-        public StorageRentButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.Storage.StorageRentButtonView..ctor"); }
+        public StorageRentButtonView() { }
     }
 }

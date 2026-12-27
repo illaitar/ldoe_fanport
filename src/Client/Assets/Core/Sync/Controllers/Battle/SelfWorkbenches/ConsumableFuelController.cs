@@ -8,8 +8,8 @@ namespace Assets.Core.Sync.Controllers.Battle.SelfWorkbenches
         private readonly global::LdoeClient.Models.Battle.Entities.Components.ConsumableFuelProcessModel _model;
         private readonly global::LdoeClient.Models.Inventories.ISlotModel _slotModel;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.ConsumableFuelViewComponent _view;
-        public ConsumableFuelController(global::LdoeClient.Models.Battle.Entities.Components.ConsumableFuelProcessModel model, global::LdoeClient.Models.Inventories.ISlotModel slotModel, global::Assets.Core.Sync.Views.Battle.Entities.Components.ConsumableFuelViewComponent view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.ConsumableFuelController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x56f0eb0");
+        public ConsumableFuelController(global::LdoeClient.Models.Battle.Entities.Components.ConsumableFuelProcessModel model, global::LdoeClient.Models.Inventories.ISlotModel slotModel, global::Assets.Core.Sync.Views.Battle.Entities.Components.ConsumableFuelViewComponent view) { }
+        private void Update() { }
         private void OnChanged() => throw new global::System.NotImplementedException("RVA 0x56f0fec");
         private void OnItemDescriptionChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, global::Models.Model.InventoryItem.IInventoryItemDescription olditem, global::Models.Model.InventoryItem.IInventoryItemDescription newitem) => throw new global::System.NotImplementedException("RVA 0x56f0ff0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56f0ff4");

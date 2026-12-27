@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.Store.Controllers
         private void SetElementalModifier() => throw new global::System.NotImplementedException("RVA 0x4e246b4");
         public override void UpdateStatus() => throw new global::System.NotImplementedException("RVA 0x4e2485c");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4e24990");
-        public InboxItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.Controllers.InboxItemController..ctor"); }
+        public InboxItemController() { }
     }
 }

@@ -8,6 +8,6 @@ namespace Assets.Assets.Core.Sync.Utils
         public global::System.Collections.Generic.IDictionary<string, global::Models.Model.ClusterDescription.IClusterDescription> Fill(global::System.Collections.Generic.IDictionary<string, global::Models.Model.ClusterDescription.IClusterDescription> clusters) => throw new global::System.NotImplementedException("RVA 0x53d5a38");
         private static global::System.Collections.Generic.IDictionary<string, global::Models.Model.ClusterDescription.IClusterDescription> FillClusters(global::System.Collections.Generic.IDictionary<string, global::Models.Model.ClusterDescription.IClusterDescription> clusters) => throw new global::System.NotImplementedException("RVA 0x53d6144");
         private static global::Models.Model.ClusterDescription.IClusterDescription CreateDefaultHosts(string key) => throw new global::System.NotImplementedException("RVA 0x53d6428");
-        public ProductionDefaultClustersFiller() { throw new global::System.NotImplementedException("RVA Assets.Assets.Core.Sync.Utils.ProductionDefaultClustersFiller..ctor"); }
+        public ProductionDefaultClustersFiller() { }
     }
 }

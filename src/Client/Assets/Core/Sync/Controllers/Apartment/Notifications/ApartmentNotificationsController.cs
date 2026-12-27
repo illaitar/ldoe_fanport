@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Apartment.Notifications
         private global::LdoeClient.Models.Apartment.IApartmentVisitorsModel _visitorsModel;
         private global::Assets.Core.Models.Sync.Notifications.SideNotificationModel _sideNotification;
         private int _visitorsBefore;
-        public ApartmentNotificationsController(global::Assets.Core.Manager.GameManager gameManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.Notifications.ApartmentNotificationsController..ctor"); }
+        public ApartmentNotificationsController(global::Assets.Core.Manager.GameManager gameManager) { }
         private void OnNewLikesReceived() => throw new global::System.NotImplementedException("RVA 0x57631e8");
         private void OnVisitorsCountChanged() => throw new global::System.NotImplementedException("RVA 0x576329c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5763440");

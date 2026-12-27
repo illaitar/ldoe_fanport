@@ -74,6 +74,6 @@ namespace Assets.Core.Game.Shop.Constructor
         private global::UnityEngine.UI.LayoutElement EnsureLayoutElement() => throw new global::System.NotImplementedException("RVA 0x49f57f8");
         private global::UnityEngine.UI.VerticalLayoutGroup EnsureVerticalLayoutGroup() => throw new global::System.NotImplementedException("RVA 0x49f53c4");
         private void UpdateDynamicBackground(float additionalOffset = 0f) => throw new global::System.NotImplementedException("RVA 0x49f503c");
-        public UIShopPackContainerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopPackContainerView..ctor"); }
+        public UIShopPackContainerView() { }
     }
 }

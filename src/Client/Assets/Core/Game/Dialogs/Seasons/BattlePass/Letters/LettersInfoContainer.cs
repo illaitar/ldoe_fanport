@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters
         public global::TMPro.CustomText InfoCaption;
         public global::TMPro.CustomText InfoDescription;
         public global::UnityEngine.GameObject InfoIcon;
-        public LettersInfoContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.LettersInfoContainer..ctor"); }
+        public LettersInfoContainer() { }
     }
 }

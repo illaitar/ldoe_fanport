@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::LdoeClient.Models.Battle.ITimeEffectsModel _timeEffects;
         private readonly global::Models.Model.TimeEffect.ITimeEffectDescription _effectDescription;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.MeshIlluminationComponent _illuminationComponent;
-        public MinerEnrageController(global::LdoeClient.Models.Battle.ITimeEffectsModel timeEffects, global::Models.Model.TimeEffect.ITimeEffectDescription effectDescription, global::Assets.Core.Sync.Views.Battle.Entities.Components.MeshIlluminationComponent illuminationComponent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.MinerEnrageController..ctor"); }
+        public MinerEnrageController(global::LdoeClient.Models.Battle.ITimeEffectsModel timeEffects, global::Models.Model.TimeEffect.ITimeEffectDescription effectDescription, global::Assets.Core.Sync.Views.Battle.Entities.Components.MeshIlluminationComponent illuminationComponent) { }
         private void CheckEnrage() => throw new global::System.NotImplementedException("RVA 0x5748350");
         private void OnTimeEffectRemoved(global::Models.Model.TimeEffect.ITimeEffect timeEffect) => throw new global::System.NotImplementedException("RVA 0x5748420");
         private void OnTimeEffectAdded(global::Models.Model.TimeEffect.ITimeEffect timeEffect) => throw new global::System.NotImplementedException("RVA 0x57485cc");

@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Business
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogs;
         private readonly global::System.Action _onClose;
         private int _nextGrade;
-        public BusinessGradeCompleteController(global::LdoeClient.Models.Battle.Business.IBusinessModel business, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs, global::System.Action onClose) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Business.BusinessGradeCompleteController..ctor"); }
+        public BusinessGradeCompleteController(global::LdoeClient.Models.Battle.Business.IBusinessModel business, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs, global::System.Action onClose) { }
         private void UpdateGrade() => throw new global::System.NotImplementedException("RVA 0x568bdd0");
         private void OnClose(bool obj) => throw new global::System.NotImplementedException("RVA 0x568be7c");
         private void OnGradeCountChanged(int oldValue, int newValue) => throw new global::System.NotImplementedException("RVA 0x568bf48");

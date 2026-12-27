@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Dialogs.Challenges
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x527a478");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x527a6bc");
         private static void ResetStatics() => throw new global::System.NotImplementedException("RVA 0x527a6c0");
-        public ChallengesButtonController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Challenges.ChallengesButtonController..ctor"); }
+        public ChallengesButtonController() { }
     }
 }

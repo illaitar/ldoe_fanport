@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.C
     {
         public override void SetView(global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.IFullHeightScrollItemPreviewContainer container, global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.IPetFullHeightGachaItemViewInfo<global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.IFullHeightScrollItemPreviewContainer> viewInfo, global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x498a7d8");
         private static string GetPetRankText(global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.IPetFullHeightGachaItemViewInfo<global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.IFullHeightScrollItemPreviewContainer> viewInfo, global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x498a8e4");
-        public PetPreviewScrollItemViewInfoContainerSetter() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.ContainerSetters.PetPreviewScrollItemViewInfoContainerSetter..ctor"); }
+        public PetPreviewScrollItemViewInfoContainerSetter() { }
     }
 }

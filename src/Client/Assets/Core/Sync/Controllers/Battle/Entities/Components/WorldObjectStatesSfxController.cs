@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
     {
         private readonly global::Framework.Legacy.Ecs.Collection.IModels<global::Models.Model.State.IState> _states;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.SfxsComponent _sfxComponent;
-        public WorldObjectStatesSfxController(global::Framework.Legacy.Ecs.Collection.IModels<global::Models.Model.State.IState> states, global::Assets.Core.Sync.Views.Battle.Entities.Components.SfxsComponent sfxComponent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.WorldObjectStatesSfxController..ctor"); }
+        public WorldObjectStatesSfxController(global::Framework.Legacy.Ecs.Collection.IModels<global::Models.Model.State.IState> states, global::Assets.Core.Sync.Views.Battle.Entities.Components.SfxsComponent sfxComponent) { }
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x574c74c");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x574cb18");
         private void StateOnValueChanged(global::Models.Model.State.IState state, bool oldValue, bool newValue) => throw new global::System.NotImplementedException("RVA 0x574cee8");

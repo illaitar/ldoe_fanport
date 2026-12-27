@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon
     {
         private readonly bool _isInMetroLocation;
         public ShowerMiniMapIconController(global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent miniMapIconView, global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription viewDescriptions, bool isInMetroLocation) : base((global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent)default, (global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon.ShowerMiniMapIconController..ctor"); }
-        public override void Reset() => throw new global::System.NotImplementedException("RVA 0x57532d4");
+        public override void Reset() { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x57532d8");
     }
 }

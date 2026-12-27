@@ -22,6 +22,6 @@ namespace Assets.Core.Game.Shop.Constructor
         public void SetSmallStickerTerm(string text) => throw new global::System.NotImplementedException("RVA 0x49efb18");
         public void SetBigStickerTerm(string text) => throw new global::System.NotImplementedException("RVA 0x49efb78");
         public void SetItemIcon(global::UnityEngine.Sprite icon) => throw new global::System.NotImplementedException("RVA 0x49efbc4");
-        public UIShopStickerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopStickerView..ctor"); }
+        public UIShopStickerView() { }
     }
 }

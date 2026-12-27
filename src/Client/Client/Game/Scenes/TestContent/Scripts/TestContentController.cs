@@ -27,9 +27,9 @@ namespace Client.Game.Scenes.TestContent.Scripts
         public void SpawnWeatherVFX(global::UnityEngine.GameObject newWeatherGameObject) => throw new global::System.NotImplementedException("RVA 0x4fed5b0");
         public void DespawnCurrentWeatherVFX() => throw new global::System.NotImplementedException("RVA 0x4fed608");
         public void UpdateSceneCameraPosition() => throw new global::System.NotImplementedException("RVA 0x4fed694");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x4fed834");
-        private void OnDisable() => throw new global::System.NotImplementedException("RVA 0x4fed928");
+        private void Update() { }
+        private void OnDisable() { }
         private void UpdateLight() => throw new global::System.NotImplementedException("RVA 0x4fed838");
-        public TestContentController() { throw new global::System.NotImplementedException("RVA Client.Game.Scenes.TestContent.Scripts.TestContentController..ctor"); }
+        public TestContentController() { }
     }
 }

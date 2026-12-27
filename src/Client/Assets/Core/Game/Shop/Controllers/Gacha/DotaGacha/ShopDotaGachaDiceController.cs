@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4991260");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4991500");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x499152c");
-        public ShopDotaGachaDiceController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha.ShopDotaGachaDiceController..ctor"); }
+        public ShopDotaGachaDiceController() { }
     }
 }

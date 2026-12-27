@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.Social.Settings
         public void SetName(string tagName, long tagIndex) => throw new global::System.NotImplementedException("RVA 0x541ba88");
         public void AddListener() => throw new global::System.NotImplementedException("RVA 0x541bb4c");
         public void RemoveListener() => throw new global::System.NotImplementedException("RVA 0x541bbd8");
-        public BlackListUserView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Settings.BlackListUserView..ctor"); }
+        public BlackListUserView() { }
     }
 }

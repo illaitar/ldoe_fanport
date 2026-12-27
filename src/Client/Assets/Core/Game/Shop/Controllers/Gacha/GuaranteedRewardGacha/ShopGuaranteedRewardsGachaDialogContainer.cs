@@ -41,6 +41,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.GuaranteedRewardGacha
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.CurrencyView.CurrencyViewContainer> CurrenciesContainers;
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.TradeBuyButtonContainer TradeBuyButtonContainer;
-        public ShopGuaranteedRewardsGachaDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.GuaranteedRewardGacha.ShopGuaranteedRewardsGachaDialogContainer..ctor"); }
+        public ShopGuaranteedRewardsGachaDialogContainer() { }
     }
 }

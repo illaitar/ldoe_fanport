@@ -7,7 +7,10 @@ namespace Assets.Core.Game.Shop.Constructor
     {
         private const string SyncCheckKey = "is_sync";
         private static global::Assets.Core.Manager.GameManager _gameManager;
-        public static void SetManager(global::Assets.Core.Manager.GameManager gameManager) => throw new global::System.NotImplementedException("RVA 0x49ecaec");
+        public static void SetManager(global::Assets.Core.Manager.GameManager gameManager)
+        {
+            _gameManager = gameManager;
+        }
         public static global::System.ValueTuple<global::UnityEngine.GameObject, global::Assets.Core.Game.Battle.Character.CharacterContainer, global::Assets.Core.Game.Dialogs.OverlayDialogs.SkinPreview.Providers.IGenerationDataProvider, global::Assets.Core.Game.Battle.Character.CharacterGenerationController> GeneratePreviewCharacter(global::UnityEngine.Transform container) => throw new global::System.NotImplementedException("RVA 0x49ecb44");
         public static global::Assets.Core.Game.Battle.Character.CharacterGenerationData SetCharacterSkin(global::Assets.Core.Game.Battle.Character.CharacterGenerationController characterGeneration, global::Assets.Core.Models.Characters.Skins.CharacterSkin currentSkin, global::Assets.Core.Game.Battle.Character.CharacterContainer container, global::Assets.Core.Game.Dialogs.OverlayDialogs.SkinPreview.Providers.IGenerationDataProvider data, global::UnityEngine.SkinnedMeshRenderer renderer, bool backpackOnly = false) => throw new global::System.NotImplementedException("RVA 0x49ed790");
         public static void ReleaseCharacterSkin(global::Assets.Core.Game.Battle.Character.CharacterGenerationController characterGeneration, global::Assets.Core.Game.Battle.Character.CharacterGenerationData generationData) => throw new global::System.NotImplementedException("RVA 0x49ef048");
@@ -17,6 +20,9 @@ namespace Assets.Core.Game.Shop.Constructor
         private static global::Assets.Core.Game.Battle.Character.CharacterGenerationData GetLegsGenerationData(global::Assets.Core.Models.Characters.Skins.Descriptions.View.ICharacterSkinViewDescription skinView, global::Assets.Core.Game.Dialogs.OverlayDialogs.SkinPreview.Providers.IGenerationDataProvider data) => throw new global::System.NotImplementedException("RVA 0x49ee71c");
         private static global::Assets.Core.Game.Battle.Character.CharacterGenerationData GetSuitGenerationData(global::Assets.Core.Models.Characters.Skins.Descriptions.View.ICharacterSkinViewDescription skinView, global::Assets.Core.Game.Dialogs.OverlayDialogs.SkinPreview.Providers.IGenerationDataProvider data) => throw new global::System.NotImplementedException("RVA 0x49eeaf4");
         private static global::System.ValueTuple<bool, global::UnityEngine.GameObject> CreateCustomPreviewObject(global::Assets.Core.Models.Characters.Skins.Descriptions.View.ICharacterSkinViewDescription skinView, global::UnityEngine.Transform parentTransform) => throw new global::System.NotImplementedException("RVA 0x49ee1e4");
-        private static void ResetStatics() => throw new global::System.NotImplementedException("RVA 0x49ef0f4");
+        private static void ResetStatics()
+        {
+            _gameManager = null;
+        }
     }
 }

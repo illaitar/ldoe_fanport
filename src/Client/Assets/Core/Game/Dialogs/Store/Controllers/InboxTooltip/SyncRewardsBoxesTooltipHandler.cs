@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Dialogs.Store.Controllers.InboxTooltip
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::UnityEngine.RectTransform _tooltipTransform;
         private readonly string _boxesDescriptionId;
-        public SyncRewardsBoxesTooltipHandler(global::Assets.Core.Manager.GameManager manager, global::UnityEngine.RectTransform tooltipTransform, global::Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.SyncRewardsBoxesControllerDataProvider dataProvider) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.Controllers.InboxTooltip.SyncRewardsBoxesTooltipHandler..ctor"); }
+        public SyncRewardsBoxesTooltipHandler(global::Assets.Core.Manager.GameManager manager, global::UnityEngine.RectTransform tooltipTransform, global::Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.SyncRewardsBoxesControllerDataProvider dataProvider) { }
         public void ShowTooltip() => throw new global::System.NotImplementedException("RVA 0x4e27f04");
         public void HideTooltip() => throw new global::System.NotImplementedException("RVA 0x4e28020");
     }

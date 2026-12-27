@@ -8,6 +8,6 @@ namespace Core.Sync.Views.Chat
         [global::UnityEngine.SerializeField]
         private global::TMPro.CustomText _label;
         public void SetLabelTerm(string text) => throw new global::System.NotImplementedException("RVA 0x570478c");
-        public ChatLabelView() { throw new global::System.NotImplementedException("RVA Core.Sync.Views.Chat.ChatLabelView..ctor"); }
+        public ChatLabelView() { }
     }
 }

@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Dialog.Business
         public void SetPlayerPopularity(int popularity) => throw new global::System.NotImplementedException("RVA 0x547ff88");
         public void SetClanPopularity(long popularity) => throw new global::System.NotImplementedException("RVA 0x547ffc8");
         public void SetSpeech(string text) => throw new global::System.NotImplementedException("RVA 0x5480008");
-        public BusinessStatsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Business.BusinessStatsView..ctor"); }
+        public BusinessStatsView() { }
     }
 }

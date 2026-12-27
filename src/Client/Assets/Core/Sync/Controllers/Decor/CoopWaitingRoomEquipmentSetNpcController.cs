@@ -5,6 +5,6 @@ namespace Assets.Core.Sync.Controllers.Decor
 {
     public class CoopWaitingRoomEquipmentSetNpcController : global::Assets.Core.Sync.Controllers.Decor.SyncDecorNpcController
     {
-        public CoopWaitingRoomEquipmentSetNpcController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.CoopWaitingRoomEquipmentSetNpcController..ctor"); }
+        public CoopWaitingRoomEquipmentSetNpcController() { }
     }
 }

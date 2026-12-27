@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public string TutorialAnalyticsAction { get; }
         public string PlaceDescriptionTerm { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward ShowDialogReward { get; }
-        public CoopLeaderboardDialogDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopLeaderboardDialogDescription..ctor"); }
+        public CoopLeaderboardDialogDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

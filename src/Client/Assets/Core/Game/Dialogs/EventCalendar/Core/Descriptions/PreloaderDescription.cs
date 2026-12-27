@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions
     public sealed class PreloaderDescription : global::Assets.Core.Models.Description.Description
     {
         public global::System.Collections.Generic.IList<string> SpritesToAnimate { get; }
-        public PreloaderDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.PreloaderDescription..ctor"); }
+        public PreloaderDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

@@ -27,8 +27,8 @@ namespace Assets.Core.Sync.Controllers.Social.Clan
         {
             get => throw new global::System.NotImplementedException("RVA 0x55c27b8");
         }
-        public SocialClanController(global::LdoeClient.Models.Tournaments.TournamentMemberCollectionController tournaments, global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext, global::Assets.Core.Sync.Views.Social.Clan.SocialClanViewContainer viewContainer, global::Assets.Core.Sync.Views.Social.SocialDialogDescription socialDialogDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.SocialClanController..ctor"); }
-        public void Reset() => throw new global::System.NotImplementedException("RVA 0x55c1fd8");
+        public SocialClanController(global::LdoeClient.Models.Tournaments.TournamentMemberCollectionController tournaments, global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext, global::Assets.Core.Sync.Views.Social.Clan.SocialClanViewContainer viewContainer, global::Assets.Core.Sync.Views.Social.SocialDialogDescription socialDialogDescription) { }
+        public void Reset() { }
         private void SetCurrent(global::LdoeClient.Controllers.IController controller) => throw new global::System.NotImplementedException("RVA 0x55c1ff4");
         private void ShowLockPanel(string header, string description) => throw new global::System.NotImplementedException("RVA 0x55c212c");
         private void ShowClanLockPanel(string caption) => throw new global::System.NotImplementedException("RVA 0x55c2154");

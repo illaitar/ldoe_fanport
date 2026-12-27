@@ -10,7 +10,7 @@ namespace Client.Models.Sync.SpentSyncResources
         {
             get => throw new global::System.NotImplementedException("RVA 0x4a2a228");
         }
-        public SyncResourcesEventActions(global::Assets.Core.Models.Description.Descriptions<global::Client.Models.Sync.SpentSyncResources.SyncResourceEventActionDescription> descriptions, global::Assets.Core.Models.Entity.EntityContext context) { throw new global::System.NotImplementedException("RVA Client.Models.Sync.SpentSyncResources.SyncResourcesEventActions..ctor"); }
+        public SyncResourcesEventActions(global::Assets.Core.Models.Description.Descriptions<global::Client.Models.Sync.SpentSyncResources.SyncResourceEventActionDescription> descriptions, global::Assets.Core.Models.Entity.EntityContext context) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4a2a498");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x4a2a638");
     }

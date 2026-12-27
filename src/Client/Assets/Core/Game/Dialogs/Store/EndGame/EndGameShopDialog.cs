@@ -44,6 +44,6 @@ namespace Assets.Core.Game.Dialogs.Store.EndGame
         protected override global::UnityEngine.GameObject GetRoot() => throw new global::System.NotImplementedException("RVA 0x4e1a7bc");
         private void StopHidingAnimation() => throw new global::System.NotImplementedException("RVA 0x4e1a7d4");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4e1a818");
-        public EndGameShopDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.EndGame.EndGameShopDialog..ctor"); }
+        public EndGameShopDialog() { }
     }
 }

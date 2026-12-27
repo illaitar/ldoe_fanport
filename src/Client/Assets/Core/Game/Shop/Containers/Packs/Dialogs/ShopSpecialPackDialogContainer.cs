@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         public global::TMPro.CustomText PriceAmount;
         [global::UnityEngine.SpaceAttribute]
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackDialogItemController> Items;
-        public ShopSpecialPackDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopSpecialPackDialogContainer..ctor"); }
+        public ShopSpecialPackDialogContainer() { }
     }
 }

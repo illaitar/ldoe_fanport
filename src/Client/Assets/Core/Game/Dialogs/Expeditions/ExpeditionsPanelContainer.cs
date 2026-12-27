@@ -90,6 +90,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void SetRewardsAmount(int amount, bool buttonTimeReady) => throw new global::System.NotImplementedException("RVA 0x518e8ec");
         public void SetInteractableLeftPanel(bool isInteractable) => throw new global::System.NotImplementedException("RVA 0x518f008");
         public void SetInteractableRightPanel(bool isInteractable) => throw new global::System.NotImplementedException("RVA 0x518f050");
-        public ExpeditionsPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ExpeditionsPanelContainer..ctor"); }
+        public ExpeditionsPanelContainer() { }
     }
 }

@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket
         private void OnRewardReceived(global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description.BlackMarketTabDescription tabDescription, string rewardId) => throw new global::System.NotImplementedException("RVA 0x4e9162c");
         private void RemoveListeners() => throw new global::System.NotImplementedException("RVA 0x4e91648");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e91784");
-        public BlackMarketItemInfoController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketItemInfoController..ctor"); }
+        public BlackMarketItemInfoController() { }
     }
 }

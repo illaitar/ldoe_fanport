@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         public global::Assets.Core.Game.UI.State.StateGroup UpdateContractsButtonState;
         public global::Assets.Core.Game.Dialogs.Craft.Controllers.LabelNotifyController Notify;
         public global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractCardContainer[] Cards;
-        public MidSeasonContractsPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractsPanelContainer..ctor"); }
+        public MidSeasonContractsPanelContainer() { }
     }
 }

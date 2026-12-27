@@ -29,7 +29,7 @@ namespace Assets.Core.Sync.Views
             get => throw new global::System.NotImplementedException("RVA 0x540a9b4");
         }
         public void Init(global::Assets.Core.Manager.GameManager gameManager, global::UnityEngine.Transform locationTransform, global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription) => throw new global::System.NotImplementedException("RVA 0x53f6020");
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x5407b58");
+        public void Update() { }
         public void CreatePlayerView(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container, global::Assets.Core.Models.Sync.Appearance.SyncSkinSchemeViewDescription skinSchemeViewDescription, bool isLite) => throw new global::System.NotImplementedException("RVA 0x53f71cc");
         public global::Assets.Core.Sync.Views.Battle.Entities.UserCharacterView CreateUserView(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container, global::Assets.Core.Models.Sync.Appearance.SyncSkinSchemeViewDescription skinSchemeViewDescription, global::Assets.Core.Game.Battle.Equipment.WeaponGenerationController weaponGeneration, bool isLite) => throw new global::System.NotImplementedException("RVA 0x5407f48");
         private T CreateHumanView<T>(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container, string prefab, string prefix) where T : global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView => throw new global::System.NotImplementedException("RVA 0x65b0d00");
@@ -70,6 +70,6 @@ namespace Assets.Core.Sync.Views
         public global::Assets.Core.Sync.Views.Battle.Entities.BuilderEntityView CreateDraftView(global::Models.Model.FurnitureDescription.IFurnitureDescription description) => throw new global::System.NotImplementedException("RVA 0x540a730");
         public global::System.Collections.Generic.IEnumerator<global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer> GetEnumerator() => throw new global::System.NotImplementedException("RVA 0x540a8f4");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x5404b84");
-        public BattleEntitiesViewGenerator() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.BattleEntitiesViewGenerator..ctor"); }
+        public BattleEntitiesViewGenerator() { }
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Squad
         private readonly global::LdoeClient.Models.Squad.ISquadScreenModel _squadScreenModel;
         private readonly global::Assets.Core.Sync.Controllers.Ui.Squad.SquadLocationPageController _squadLocationPageController;
         private readonly global::Assets.Core.Sync.Controllers.Ui.Squad.SquadTeamPageController _squadTeamPageController;
-        public SquadController(global::Assets.Core.Sync.Views.Ui.Squad.SquadView squadView, global::Assets.Core.Sync.Controllers.Ui.Squad.SquadControllerContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Squad.SquadController..ctor"); }
+        public SquadController(global::Assets.Core.Sync.Views.Ui.Squad.SquadView squadView, global::Assets.Core.Sync.Controllers.Ui.Squad.SquadControllerContext context) { }
         private void UpdateScreenPage() => throw new global::System.NotImplementedException("RVA 0x5549f4c");
         private void OnPageChanged() => throw new global::System.NotImplementedException("RVA 0x554a058");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x554a05c");

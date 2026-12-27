@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.Modules
         public global::Assets.Core.Game.UI.State.StateGroup ModuleState;
         public global::UnityEngine.UI.Image Icon;
         public global::UnityEngine.RectTransform Rect;
-        public BattlerTransportModuleItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.Modules.BattlerTransportModuleItemContainer..ctor"); }
+        public BattlerTransportModuleItemContainer() { }
     }
 }

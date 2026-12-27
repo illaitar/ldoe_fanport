@@ -9,6 +9,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         public bool IsInited { get; private set; }
         public virtual void Attach() => throw new global::System.NotImplementedException("RVA 0x54b9994");
         public virtual void Detach() => throw new global::System.NotImplementedException("RVA 0x54b99a0");
-        protected BaseBodyComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.BaseBodyComponent..ctor"); }
+        protected BaseBodyComponent() { }
     }
 }

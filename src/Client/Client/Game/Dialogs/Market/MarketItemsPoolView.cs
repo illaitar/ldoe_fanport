@@ -17,6 +17,6 @@ namespace Client.Game.Dialogs.Market
         }
         public void SetAvailable(bool isAvailable) => throw new global::System.NotImplementedException("RVA 0x512c93c");
         public void SetLevel(int level, string labelText) => throw new global::System.NotImplementedException("RVA 0x512c9e0");
-        public MarketItemsPoolView() { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.MarketItemsPoolView..ctor"); }
+        public MarketItemsPoolView() { }
     }
 }

@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         {
             get => throw new global::System.NotImplementedException("RVA 0x55fe210");
         }
-        public SelectedSlotModel(global::Assets.Core.Sync.Controllers.Inventories.ISelectedInventoriesModel selectedInventoriesModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.SelectedSlotModel..ctor"); }
+        public SelectedSlotModel(global::Assets.Core.Sync.Controllers.Inventories.ISelectedInventoriesModel selectedInventoriesModel) { }
         private void OnSelected(global::LdoeClient.Utils.Selection<global::LdoeClient.Models.Inventories.InventorySlotValue> self, global::LdoeClient.Models.Inventories.InventorySlotValue oldItem, global::LdoeClient.Models.Inventories.InventorySlotValue newItem) => throw new global::System.NotImplementedException("RVA 0x5606c30");
         private void OnItemDescriptionChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, global::Models.Model.InventoryItem.IInventoryItemDescription oldItem, global::Models.Model.InventoryItem.IInventoryItemDescription newItem) => throw new global::System.NotImplementedException("RVA 0x560728c");
         public void SafeSelect(global::LdoeClient.Models.Inventories.InventorySlotValue value) => throw new global::System.NotImplementedException("RVA 0x55fffcc");

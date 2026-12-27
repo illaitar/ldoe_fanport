@@ -26,6 +26,6 @@ namespace Assets.Core.Sync.Views.Social.Friends
         private void CallManageClicked(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x541e450");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x541e498");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x541e530");
-        public SocialFriendView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Friends.SocialFriendView..ctor"); }
+        public SocialFriendView() { }
     }
 }

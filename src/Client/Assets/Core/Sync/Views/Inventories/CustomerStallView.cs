@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Inventories
         {
             get => throw new global::System.NotImplementedException("RVA 0x542f04c");
         }
-        public CustomerStallView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.CustomerStallView..ctor"); }
+        public CustomerStallView() { }
     }
 }

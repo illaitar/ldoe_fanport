@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Controllers.Sections
         [global::UnityEngine.SerializeField]
         private global::Assets.Core.Game.Shop.Container.Sections.ShopHeaderSectionContainer _container;
         public void SetHeaderText(string text) => throw new global::System.NotImplementedException("RVA 0x494e2bc");
-        public ShopHeaderSectionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Sections.ShopHeaderSectionController..ctor"); }
+        public ShopHeaderSectionController() { }
     }
 }

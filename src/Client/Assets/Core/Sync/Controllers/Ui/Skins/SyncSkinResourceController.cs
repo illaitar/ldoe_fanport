@@ -8,8 +8,8 @@ namespace Assets.Core.Sync.Controllers.Ui.Skins
         private readonly global::Assets.Core.Sync.Views.Ui.Skins.SyncSkinInfoView _view;
         private readonly global::LdoeClient.Models.Fields.IResourceField _resourceField;
         private readonly global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription _viewDescription;
-        public SyncSkinResourceController(global::Assets.Core.Sync.Views.Ui.Skins.SyncSkinInfoView view, global::LdoeClient.Models.Fields.IResourceField resourceField, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Skins.SyncSkinResourceController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x555d9f8");
+        public SyncSkinResourceController(global::Assets.Core.Sync.Views.Ui.Skins.SyncSkinInfoView view, global::LdoeClient.Models.Fields.IResourceField resourceField, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription viewDescription) { }
+        private void Update() { }
         private void OnValueChanged(string entityId, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x555dac0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x555dac4");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x555dbbc");

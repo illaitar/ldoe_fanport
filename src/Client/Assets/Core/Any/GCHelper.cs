@@ -17,17 +17,17 @@ namespace Assets.Core.Any
         {
             for (int i = 0; i < 1; i++)
             {
-                yield return _endOfFrameWaiter;
+                yield return Application.isBatchMode ? null : _endOfFrameWaiter;
                 MeasureResourceUnloadStep("GC.Collect", () => GC.Collect());
                 if (SystemInfo.systemMemorySize < 2000)
                 {
                     MeasureResourceUnloadStep("GC.Collect.LowMemory.1", () => GC.Collect());
                     MeasureResourceUnloadStep("GC.Collect.LowMemory.2", () => GC.Collect());
                     MeasureResourceUnloadStep("GC.Collect.LowMemory.3", () => GC.Collect());
-                    yield return _endOfFrameWaiter;
+                    yield return Application.isBatchMode ? null : _endOfFrameWaiter;
                     MeasureResourceUnloadStep("GC.Collect.Forced.LowMemory.1", () => GC.Collect(2, GCCollectionMode.Forced));
                     MeasureResourceUnloadStep("GC.Collect.Forced.LowMemory.2", () => GC.Collect(2, GCCollectionMode.Forced));
-                    yield return _endOfFrameWaiter;
+                    yield return Application.isBatchMode ? null : _endOfFrameWaiter;
                 }
             }
         }
@@ -37,7 +37,7 @@ namespace Assets.Core.Any
         {
             if (waitForEndOfFrame)
             {
-                yield return _endOfFrameWaiter;
+                yield return Application.isBatchMode ? null : _endOfFrameWaiter;
             }
 
             string stepName = string.IsNullOrEmpty(reason) ? "Resources.UnloadUnusedAssets" : "Resources.UnloadUnusedAssets." + reason;
@@ -53,13 +53,13 @@ namespace Assets.Core.Any
         {
             if (waitForEndOfFrame)
             {
-                yield return _endOfFrameWaiter;
+                yield return Application.isBatchMode ? null : _endOfFrameWaiter;
             }
 
             CollectGenerationImmediate(generation, reason);
             if (waitAfterCollect)
             {
-                yield return _endOfFrameWaiter;
+                yield return Application.isBatchMode ? null : _endOfFrameWaiter;
             }
         }
 

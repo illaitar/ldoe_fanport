@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.QuickTournament
         private readonly global::LdoeClient.Models.QuickRatings.IQuickRatingModel _quickRating;
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncQuickTournamentViewDescription> _viewDescriptions;
         private readonly global::Assets.Core.Manager.LoadManager _loadManager;
-        public QuickRatingDescriptionController(global::Assets.Core.Sync.Views.QuickRatings.QuickRatingsDescriptionView view, global::LdoeClient.Models.QuickRatings.IQuickRatingModel quickRating, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncQuickTournamentViewDescription> viewDescriptions, global::Assets.Core.Manager.LoadManager loadManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.QuickTournament.QuickRatingDescriptionController..ctor"); }
+        public QuickRatingDescriptionController(global::Assets.Core.Sync.Views.QuickRatings.QuickRatingsDescriptionView view, global::LdoeClient.Models.QuickRatings.IQuickRatingModel quickRating, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncQuickTournamentViewDescription> viewDescriptions, global::Assets.Core.Manager.LoadManager loadManager) { }
         private void UpdateTask() => throw new global::System.NotImplementedException("RVA 0x55eac30");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55eae68");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55eae6c");

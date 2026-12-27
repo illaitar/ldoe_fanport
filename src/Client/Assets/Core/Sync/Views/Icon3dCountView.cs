@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views
         public void Init(global::Assets.Core.Manager.GameManager gameManager) => throw new global::System.NotImplementedException("RVA 0x540bc68");
         public void SetItem(string itemId) => throw new global::System.NotImplementedException("RVA 0x540bc80");
         public override void SetIcon(global::UnityEngine.Sprite item) => throw new global::System.NotImplementedException("RVA 0x540bcc8");
-        public Icon3dCountView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Icon3dCountView..ctor"); }
+        public Icon3dCountView() { }
     }
 }

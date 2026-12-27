@@ -49,6 +49,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest
         private void OnModelChanged(global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items.IEventCalendarItemModel obj) => throw new global::System.NotImplementedException("RVA 0x51b4c88");
         private void UpdateButtonsInteractable() => throw new global::System.NotImplementedException("RVA 0x51b4c8c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51b4d10");
-        public FloatingChestEventBottomPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest.FloatingChestEventBottomPanelController..ctor"); }
+        public FloatingChestEventBottomPanelController() { }
     }
 }

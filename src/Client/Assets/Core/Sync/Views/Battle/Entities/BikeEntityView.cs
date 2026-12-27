@@ -25,6 +25,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
         }
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x54b7278");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x54b72d8");
-        public BikeEntityView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.BikeEntityView..ctor"); }
+        public BikeEntityView() { }
     }
 }

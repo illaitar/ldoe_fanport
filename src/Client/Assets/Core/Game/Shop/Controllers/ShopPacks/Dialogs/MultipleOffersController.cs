@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Containers.Packs.ShopPackBannerPointContainer> _pointContainers;
         private readonly global::Assets.Core.Game.Shop.Containers.Packs.ShopPackBannerPointContainer _pointerPrefab;
         private global::System.Collections.Generic.List<string> _offers;
-        public MultipleOffersController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopRfmMultipleOffersContainer container, global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<string> selection) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffersController..ctor"); }
+        public MultipleOffersController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopRfmMultipleOffersContainer container, global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<string> selection) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x49c7418");
         private void UpdatePointers() => throw new global::System.NotImplementedException("RVA 0x49c78b8");
         private void UpdateCurrentPoint() => throw new global::System.NotImplementedException("RVA 0x49c7ac4");

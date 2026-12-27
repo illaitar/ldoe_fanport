@@ -140,7 +140,7 @@ namespace Assets.Core.Game.Battle.Location
             {
                 StuckSfx.Play(true);
             }
-            _manager.SoundManager.PlaySound("sounds/other/open_bunker_alpha_stuck", Container.Transform);
+            _manager.SoundManager.PlaySound("sounds_other_open_bunker_alpha_stuck", Container.Transform);
         }
 
         // PORTED_RVA: 0x4ab93e4
@@ -148,7 +148,7 @@ namespace Assets.Core.Game.Battle.Location
         {
             Animator.SetTrigger(_animatorOpenState);
             OpenSfx.Play(true);
-            _manager.SoundManager.PlaySound("sounds/other/open_bunker_alpha", Container.Transform);
+            _manager.SoundManager.PlaySound("sounds_other_open_bunker_alpha", Container.Transform);
         }
 
         // PORTED_RVA: 0x4ab8bf8

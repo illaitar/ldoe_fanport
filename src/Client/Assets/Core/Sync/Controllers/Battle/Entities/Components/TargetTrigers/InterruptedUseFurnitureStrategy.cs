@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers
     {
         private readonly global::LdoeClient.Models.Battle.Entities.Components.ISlotFurnitureComponentModel _slotFurniture;
         private readonly global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel _player;
-        public InterruptedUseFurnitureStrategy(global::LdoeClient.Models.Battle.Entities.Components.ISlotFurnitureComponentModel slotFurniture, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers.InterruptedUseFurnitureStrategy..ctor"); }
+        public InterruptedUseFurnitureStrategy(global::LdoeClient.Models.Battle.Entities.Components.ISlotFurnitureComponentModel slotFurniture, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player) { }
         public bool CheckUseFurniture() => throw new global::System.NotImplementedException("RVA 0x574e4f4");
     }
 }

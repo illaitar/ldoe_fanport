@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
     {
         public string ItemId { get; private set; }
         public string RewardDescriptionId { get; private set; }
-        public ShopPackExternalItemViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopPackExternalItemViewDescription..ctor"); }
+        public ShopPackExternalItemViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

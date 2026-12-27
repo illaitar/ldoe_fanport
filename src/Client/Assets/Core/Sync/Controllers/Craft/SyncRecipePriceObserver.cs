@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Craft
         private readonly global::Models.Model.CraftRecipeDescription.ICraftRecipeDescription _recipeDescription;
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Sync.Controllers.Craft.SyncInventoryItemObserver> _observers;
         public event global::System.Action Changed;
-        public SyncRecipePriceObserver(global::LdoeClient.Models.Inventories.IInventoryModel inventory, global::Models.Model.CraftRecipeDescription.ICraftRecipeDescription recipeDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Craft.SyncRecipePriceObserver..ctor"); }
+        public SyncRecipePriceObserver(global::LdoeClient.Models.Inventories.IInventoryModel inventory, global::Models.Model.CraftRecipeDescription.ICraftRecipeDescription recipeDescription) { }
         public bool Check() => throw new global::System.NotImplementedException("RVA 0x568786c");
         private void OnObserverChanged() => throw new global::System.NotImplementedException("RVA 0x5687c3c");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x5687c58");

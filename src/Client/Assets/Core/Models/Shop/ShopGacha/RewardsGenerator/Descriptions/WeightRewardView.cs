@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions
     {
         public global::Assets.Core.Game.Shop.RewardView.IRewardView RewardView { get; }
         public int Weight { get; }
-        public WeightRewardView(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions.WeightRewardView..ctor"); }
+        public WeightRewardView(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

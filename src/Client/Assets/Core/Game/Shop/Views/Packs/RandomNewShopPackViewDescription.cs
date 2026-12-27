@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
         public int Index { get; private set; }
         public string CategoryId { get; private set; }
         public string PackId { get; private set; }
-        public RandomNewShopPackViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.RandomNewShopPackViewDescription..ctor"); }
+        public RandomNewShopPackViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

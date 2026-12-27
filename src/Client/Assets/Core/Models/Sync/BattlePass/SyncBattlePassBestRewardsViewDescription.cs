@@ -6,6 +6,6 @@ namespace Assets.Core.Models.Sync.BattlePass
     public class SyncBattlePassBestRewardsViewDescription
     {
         public global::Assets.Core.Sync.Utils.ReadOnlyList.IReadOnlyList<global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassBestRewardViewDescription> Rewards { get; }
-        public SyncBattlePassBestRewardsViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.BattlePass.SyncBattlePassBestRewardsViewDescription..ctor"); }
+        public SyncBattlePassBestRewardsViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

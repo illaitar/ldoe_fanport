@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Controllers
         {
             get => throw new global::System.NotImplementedException("RVA 0x552ebc0");
         }
-        public SyncPlayerUidProvider(global::Client.Auth.Session.IGameSessionSource gameSessionManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.SyncPlayerUidProvider..ctor"); }
+        public SyncPlayerUidProvider(global::Client.Auth.Session.IGameSessionSource gameSessionManager) { }
     }
 }

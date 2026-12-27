@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Challenges
         public global::TMPro.CustomText Progress;
         public global::TMPro.CustomText Reward;
         public global::Assets.Core.Game.UI.State.StateCustomText State;
-        public ChallengesItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Challenges.ChallengesItemContainer..ctor"); }
+        public ChallengesItemContainer() { }
     }
 }

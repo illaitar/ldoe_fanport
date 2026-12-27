@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         public void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ChestEventItemViewDescription> selection) => throw new global::System.NotImplementedException("RVA 0x4e82674");
         private void OnSelected(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ChestEventItemViewDescription> self, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ChestEventItemViewDescription oldItem, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ChestEventItemViewDescription newItem) => throw new global::System.NotImplementedException("RVA 0x4e827e0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e82c38");
-        public ChestEventItemInfoController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ChestEventItemInfoController..ctor"); }
+        public ChestEventItemInfoController() { }
     }
 }

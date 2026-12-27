@@ -9,6 +9,6 @@ namespace Assets.Core.Sync.Controllers.Locations
         public global::Assets.Core.Models.Sync.SyncLocationViewDescription LocationViewDescription { get; }
         public global::Assets.Core.Game.Battle.Character.CharacterGenerationController CharacterGenerationController { get; }
         public global::Assets.Core.Game.Battle.Location.Generation.LocationTerrain.LocationContainer LocationContainer { get; }
-        public SyncDecorContext(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription, global::Assets.Core.Game.Battle.Character.CharacterGenerationController characterGenerationController, global::Assets.Core.Game.Battle.Location.Generation.LocationTerrain.LocationContainer locationContainer) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Locations.SyncDecorContext..ctor"); }
+        public SyncDecorContext(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription, global::Assets.Core.Game.Battle.Character.CharacterGenerationController characterGenerationController, global::Assets.Core.Game.Battle.Location.Generation.LocationTerrain.LocationContainer locationContainer) { }
     }
 }

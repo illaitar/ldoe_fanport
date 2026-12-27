@@ -5,6 +5,6 @@ namespace Assets.Core.Sync.Views.Battle.Ui
 {
     public class ApartmentLeaveButtonView : global::Assets.Core.Sync.Views.Ui.UiEnabledPointerObject
     {
-        public ApartmentLeaveButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.ApartmentLeaveButtonView..ctor"); }
+        public ApartmentLeaveButtonView() { }
     }
 }

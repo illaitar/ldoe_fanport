@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views.Chat
         }
         public override void Select(bool isSelected) => throw new global::System.NotImplementedException("RVA 0x54ae848");
         public override void Enable(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x54ae8a4");
-        public SideChatUiTabView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Chat.SideChatUiTabView..ctor"); }
+        public SideChatUiTabView() { }
     }
 }

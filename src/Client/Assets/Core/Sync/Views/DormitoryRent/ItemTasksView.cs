@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Views.DormitoryRent
         public global::Assets.Core.Sync.Views.DormitoryRent.ItemTaskView Get() => throw new global::System.NotImplementedException("RVA 0x54375bc");
         private void Release(global::Assets.Core.Sync.Views.DormitoryRent.ItemTaskView view) => throw new global::System.NotImplementedException("RVA 0x543754c");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x543761c");
-        public ItemTasksView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.DormitoryRent.ItemTasksView..ctor"); }
+        public ItemTasksView() { }
     }
 }

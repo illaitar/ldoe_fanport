@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers
     {
         private readonly global::LdoeClient.Senders.JoinDormitoryMessageSender _sender;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogs;
-        public JoinDormitoryResetController(global::LdoeClient.Senders.JoinDormitoryMessageSender sender, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.JoinDormitoryResetController..ctor"); }
+        public JoinDormitoryResetController(global::LdoeClient.Senders.JoinDormitoryMessageSender sender, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { }
         private void OnJoinFailed() => throw new global::System.NotImplementedException("RVA 0x5522958");
         private void OnDialogClose(bool confirmed) => throw new global::System.NotImplementedException("RVA 0x5522af4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5522b0c");

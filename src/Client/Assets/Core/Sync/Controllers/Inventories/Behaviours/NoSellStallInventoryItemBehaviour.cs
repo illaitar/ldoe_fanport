@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Controllers.Inventories.Behaviours
         public override void Use() => throw new global::System.NotImplementedException("RVA 0x563ce4c");
         public override bool Check() => throw new global::System.NotImplementedException("RVA 0x563ce50");
         public override string GetButtonLabel() => throw new global::System.NotImplementedException("RVA 0x563ce58");
-        public NoSellStallInventoryItemBehaviour() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Behaviours.NoSellStallInventoryItemBehaviour..ctor"); }
+        public NoSellStallInventoryItemBehaviour() { }
     }
 }

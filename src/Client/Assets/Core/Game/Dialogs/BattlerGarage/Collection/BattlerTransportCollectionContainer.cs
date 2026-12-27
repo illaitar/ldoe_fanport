@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.Collection
         public global::UnityEngine.UI.Button AutoFillButton;
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.Dialogs.Craft.Controllers.LabelNotifyController FailUpgradeNotify;
-        public BattlerTransportCollectionContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.Collection.BattlerTransportCollectionContainer..ctor"); }
+        public BattlerTransportCollectionContainer() { }
     }
 }

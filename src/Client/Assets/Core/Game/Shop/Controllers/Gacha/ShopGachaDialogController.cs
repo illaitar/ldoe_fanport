@@ -24,7 +24,7 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha
         {
             get => throw new global::System.NotImplementedException("RVA 0x496d604");
         }
-        public ShopGachaDialogController(global::Assets.Core.Manager.GameManager manager, string prefabPath, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, (string)default, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.ShopGachaDialogController..ctor"); }
+        public ShopGachaDialogController(global::Assets.Core.Manager.GameManager manager, string prefabPath, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, prefabPath, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x496d674");
         protected override global::UnityEngine.GameObject GetRoot() => throw new global::System.NotImplementedException("RVA 0x496d86c");
         private void ShopInboxItemAdded(global::Assets.Core.Models.Shop.ShopInbox.IShopInbox inbox, global::Assets.Core.Models.Shop.ShopInboxItem.IShopInboxItem item) => throw new global::System.NotImplementedException("RVA 0x496d884");

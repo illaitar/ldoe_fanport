@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop
     {
         public void Init(global::Assets.Core.Manager.GameManager gameManager) => throw new global::System.NotImplementedException("RVA 0x48849c4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x48849cc");
-        public ShopPackPrefabPoolItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.ShopPackPrefabPoolItemController..ctor"); }
+        public ShopPackPrefabPoolItemController() { }
     }
 }

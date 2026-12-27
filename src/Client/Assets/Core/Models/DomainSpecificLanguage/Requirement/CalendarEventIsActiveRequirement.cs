@@ -22,6 +22,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Requirement
         // PORTED_RVA: 0x47529a4
         protected override bool OnCheck(IEntity entity, IArguments arguments = null)
         {
+            if (entity.Context.References.CalendarDescription == null) return false;
             return entity.Context.References.CalendarDescription.Events[_event].ActiveRequirement.Check(entity, arguments);
         }
     }

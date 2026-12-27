@@ -21,7 +21,7 @@ namespace Assets.Core.Sync.Controllers.Craft
         {
             get => throw new global::System.NotImplementedException("RVA 0x5681d88");
         }
-        public SyncRecipeController(global::Assets.Core.Sync.Views.Craft.SyncRecipeView view, global::LdoeClient.Models.Inventories.IInventoryModel backpackInventory, global::LdoeClient.Models.Inventories.IInventoryModel equipInventory, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Craft.SyncRecipeController..ctor"); }
+        public SyncRecipeController(global::Assets.Core.Sync.Views.Craft.SyncRecipeView view, global::LdoeClient.Models.Inventories.IInventoryModel backpackInventory, global::LdoeClient.Models.Inventories.IInventoryModel equipInventory, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView) { }
         public void SetRecipe(global::Models.Model.CraftRecipeDescription.ICraftRecipeDescription recipeDescription, int businessGrade) => throw new global::System.NotImplementedException("RVA 0x5682384");
         private void OnPriceChanged() => throw new global::System.NotImplementedException("RVA 0x56857a4");
         private void UpdateCraftButton() => throw new global::System.NotImplementedException("RVA 0x56857a8");

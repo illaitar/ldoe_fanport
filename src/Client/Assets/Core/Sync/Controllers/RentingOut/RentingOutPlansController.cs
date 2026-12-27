@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.RentingOut
     public class RentingOutPlansController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Sync.Controllers.RentingOut.RentingOutPlanController> _planControllers;
-        public RentingOutPlansController(global::LdoeClient.Models.Battle.RentingOut.IRentingOutStorageModel outStorage, global::Assets.Core.Sync.Views.Dialog.RentingOut.Views.RentingOutStorageView view, global::LdoeClient.Models.IUserModel user, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController dialogs, global::LdoeClient.Senders.RentingOut.RentingOutStorageSender sender, global::Client.Models.References.References references) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.RentingOut.RentingOutPlansController..ctor"); }
+        public RentingOutPlansController(global::LdoeClient.Models.Battle.RentingOut.IRentingOutStorageModel outStorage, global::Assets.Core.Sync.Views.Dialog.RentingOut.Views.RentingOutStorageView view, global::LdoeClient.Models.IUserModel user, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController dialogs, global::LdoeClient.Senders.RentingOut.RentingOutStorageSender sender, global::Client.Models.References.References references) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55e8198");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55e82cc");
     }

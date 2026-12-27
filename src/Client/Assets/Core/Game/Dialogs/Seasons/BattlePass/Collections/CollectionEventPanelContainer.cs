@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Collections
         public global::UnityEngine.GameObject NotifyGo;
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Collections.CollectionEventItemController[] Items;
-        public CollectionEventPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Collections.CollectionEventPanelContainer..ctor"); }
+        public CollectionEventPanelContainer() { }
     }
 }

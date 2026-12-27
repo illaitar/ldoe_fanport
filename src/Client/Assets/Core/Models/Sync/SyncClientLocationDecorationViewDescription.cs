@@ -6,7 +6,7 @@ namespace Assets.Core.Models.Sync
     public class SyncClientLocationDecorationViewDescription : global::Assets.Core.Models.Description.Description
     {
         public string PrefabAddressables { get; }
-        public SyncClientLocationDecorationViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncClientLocationDecorationViewDescription..ctor"); }
+        public SyncClientLocationDecorationViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         private void DebugAddressables() => throw new global::System.NotImplementedException("RVA 0x5ba0098");
     }
 }

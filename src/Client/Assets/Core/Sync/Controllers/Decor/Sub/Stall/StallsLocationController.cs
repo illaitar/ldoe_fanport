@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.Stall
         private readonly global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Sync.Views.Market.SyncStallLocationView> _views;
         private readonly string _playerUid;
         private readonly global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel _player;
-        public StallsLocationController(global::LdoeClient.Models.Battle.Stalls.IStallsModel stallsModel, global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.Market.SyncStallLocationView> views, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player, string playerUid) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.Stall.StallsLocationController..ctor"); }
+        public StallsLocationController(global::LdoeClient.Models.Battle.Stalls.IStallsModel stallsModel, global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.Market.SyncStallLocationView> views, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player, string playerUid) { }
         private void Init() => throw new global::System.NotImplementedException("RVA 0x567201c");
         private void OnStallAdded(global::LdoeClient.Models.Battle.Stalls.IStallModel stall) => throw new global::System.NotImplementedException("RVA 0x56723c0");
         private void OnStallRemoved(global::LdoeClient.Models.Battle.Stalls.IStallModel stall) => throw new global::System.NotImplementedException("RVA 0x56726a8");

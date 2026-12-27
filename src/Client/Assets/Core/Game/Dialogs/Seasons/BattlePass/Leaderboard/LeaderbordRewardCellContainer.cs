@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard
         public global::UnityEngine.GameObject RootGo;
         public global::UnityEngine.UI.Image Image;
         public global::TMPro.CustomText Count;
-        public LeaderbordRewardCellContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.LeaderbordRewardCellContainer..ctor"); }
+        public LeaderbordRewardCellContainer() { }
     }
 }

@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         public override void UpdateWith(global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription packViewDescription, global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> rewardViewInfos) => throw new global::System.NotImplementedException("RVA 0x49c0ac8");
         private global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferContentType GetContentType(global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription packViewDescription, int rewardsCount) => throw new global::System.NotImplementedException("RVA 0x49c0be4");
         private global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferContentView GetContentView(global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferContentType contentType) => throw new global::System.NotImplementedException("RVA 0x49c0c24");
-        public ShopPackOfferSingleRewardContentView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferSingleRewardContentView..ctor"); }
+        public ShopPackOfferSingleRewardContentView() { }
     }
 }

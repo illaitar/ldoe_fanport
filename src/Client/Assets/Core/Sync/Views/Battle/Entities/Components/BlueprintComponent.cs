@@ -16,8 +16,8 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         private float _disableTimer;
         public void Show() => throw new global::System.NotImplementedException("RVA 0x54ba4fc");
         public void Hide(bool isInstance) => throw new global::System.NotImplementedException("RVA 0x54ba560");
-        public void LateUpdate() => throw new global::System.NotImplementedException("RVA 0x54ba5b8");
+        public void LateUpdate() { }
         public override void Detach() => throw new global::System.NotImplementedException("RVA 0x54ba60c");
-        public BlueprintComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.BlueprintComponent..ctor"); }
+        public BlueprintComponent() { }
     }
 }

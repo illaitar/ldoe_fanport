@@ -16,7 +16,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Ui
             get => throw new global::System.NotImplementedException("RVA 0x56b741c");
         }
         public bool IsEnable { get; private set; }
-        public SyncEmotionsController(global::Assets.Core.Sync.Views.Battle.Ui.SyncEmotionButtonsContainerView view, global::Framework.Legacy.Core.Collection.IReadOnlyCollection<global::Models.Model.Spell.ISpellDescription> spells, global::Assets.Core.Game.Battle.Gui.MainUI.Dpad.SyncDpadProducer dpadProducer, global::LdoeClient.Models.Battle.IHealthModel playersHealth, global::LdoeClient.Models.Builder.BuilderModel builderModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Ui.SyncEmotionsController..ctor"); }
+        public SyncEmotionsController(global::Assets.Core.Sync.Views.Battle.Ui.SyncEmotionButtonsContainerView view, global::Framework.Legacy.Core.Collection.IReadOnlyCollection<global::Models.Model.Spell.ISpellDescription> spells, global::Assets.Core.Game.Battle.Gui.MainUI.Dpad.SyncDpadProducer dpadProducer, global::LdoeClient.Models.Battle.IHealthModel playersHealth, global::LdoeClient.Models.Builder.BuilderModel builderModel) { }
         private void RunEmotion(string selection) => throw new global::System.NotImplementedException("RVA 0x56b72ac");
         private void OnPlayerDied(string entityId) => throw new global::System.NotImplementedException("RVA 0x56b73a4");
         private void OnPlayerMove(global::Models.Maths.Vector2D dpadDir, bool manual) => throw new global::System.NotImplementedException("RVA 0x56b73c0");

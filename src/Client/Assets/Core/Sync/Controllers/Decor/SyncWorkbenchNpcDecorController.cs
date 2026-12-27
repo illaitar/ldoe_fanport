@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x566c3f0");
         private void OnItemDescriptionChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, global::Models.Model.InventoryItem.IInventoryItemDescription item, global::Models.Model.InventoryItem.IInventoryItemDescription newItem) => throw new global::System.NotImplementedException("RVA 0x566c778");
         private void UpdateNotification() => throw new global::System.NotImplementedException("RVA 0x566bfec");
-        public SyncWorkbenchNpcDecorController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncWorkbenchNpcDecorController..ctor"); }
+        public SyncWorkbenchNpcDecorController() { }
     }
 }

@@ -7,6 +7,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
     {
         private static readonly int ItemFall;
         public void AnimateGacha() => throw new global::System.NotImplementedException("RVA 0x548b48c");
-        public InfiniteBattlePassRewardView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.InfiniteBattlePassRewardView..ctor"); }
+        public InfiniteBattlePassRewardView() { }
     }
 }

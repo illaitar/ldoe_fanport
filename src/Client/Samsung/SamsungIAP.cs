@@ -27,7 +27,7 @@ namespace Samsung
         {
             get => throw new global::System.NotImplementedException("RVA 0x5105d70");
         }
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x5105e44");
+        private void Awake() { }
         public void OnError(string msg) => throw new global::System.NotImplementedException("RVA 0x51062f8");
         public void SetOperationMode(global::Samsung.OperationMode mode) => throw new global::System.NotImplementedException("RVA 0x51061a8");
         public void GetProductsDetails(string itemIDs, global::System.Action<global::Samsung.ProductInfoList> listener) => throw new global::System.NotImplementedException("RVA 0x5106314");
@@ -38,6 +38,6 @@ namespace Samsung
         public void OnGetOwnedProducts(string resultJSON) => throw new global::System.NotImplementedException("RVA 0x5106928");
         public void OnConsumePurchasedItems(string resultJSON) => throw new global::System.NotImplementedException("RVA 0x51069f0");
         public void OnPayment(string resultJSON) => throw new global::System.NotImplementedException("RVA 0x5106ab8");
-        public SamsungIAP() { throw new global::System.NotImplementedException("RVA Samsung.SamsungIAP..ctor"); }
+        public SamsungIAP() { }
     }
 }

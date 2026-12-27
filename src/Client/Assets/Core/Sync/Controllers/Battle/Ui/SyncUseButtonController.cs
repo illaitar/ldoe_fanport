@@ -36,7 +36,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Ui
         {
             get => throw new global::System.NotImplementedException("RVA 0x56b96bc");
         }
-        public SyncUseButtonController(global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Sync.Views.Battle.Ui.SyncUseButtonView view, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player, global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, int serverTick) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Ui.SyncUseButtonController..ctor"); }
+        public SyncUseButtonController(global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Sync.Views.Battle.Ui.SyncUseButtonView view, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player, global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, int serverTick) { }
         private void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x56b7d30");
         private void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x56b7db0");
         private global::System.Collections.IEnumerator GatherResources() => throw new global::System.NotImplementedException("RVA 0x56b7f08");

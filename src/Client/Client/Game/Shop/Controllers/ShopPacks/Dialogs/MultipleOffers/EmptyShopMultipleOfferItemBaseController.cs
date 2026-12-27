@@ -14,12 +14,12 @@ namespace Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers
             get => throw new global::System.NotImplementedException("RVA 0x4ec078c");
         }
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x4ec0794");
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x4ec0798");
+        public void Update() { }
         public void Show() => throw new global::System.NotImplementedException("RVA 0x4ec079c");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x4ec07a0");
         public global::System.Collections.IEnumerator WaitForShow() => throw new global::System.NotImplementedException("RVA 0x4ec07a4");
         public global::System.Collections.IEnumerator WaitForHide() => throw new global::System.NotImplementedException("RVA 0x4ec0824");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x4ec08a4");
-        public EmptyShopMultipleOfferItemBaseController() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.EmptyShopMultipleOfferItemBaseController..ctor"); }
+        public EmptyShopMultipleOfferItemBaseController() { }
     }
 }

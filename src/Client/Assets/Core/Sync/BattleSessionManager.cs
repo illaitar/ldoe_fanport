@@ -27,7 +27,7 @@ namespace Assets.Core.Sync
         {
             get => throw new global::System.NotImplementedException("RVA 0x53f1794");
         }
-        public BattleSessionManager(global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Manager.BtlConnectManager.IBtlConnection btlConnection, global::Assets.Core.Sync.Controllers.SingleUserBridge singleUserBridge) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.BattleSessionManager..ctor"); }
+        public BattleSessionManager(global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Manager.BtlConnectManager.IBtlConnection btlConnection, global::Assets.Core.Sync.Controllers.SingleUserBridge singleUserBridge) { }
         public void Init() => throw new global::System.NotImplementedException("RVA 0x53f0980");
         private void UpdateForNextAction() => throw new global::System.NotImplementedException("RVA 0x53f142c");
         private void LogState(string header) => throw new global::System.NotImplementedException("RVA 0x53f17b4");

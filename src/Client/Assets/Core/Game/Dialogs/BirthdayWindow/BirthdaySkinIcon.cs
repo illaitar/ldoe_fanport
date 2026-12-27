@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Dialogs.BirthdayWindow
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdaySkinIconContainer _container;
         private global::Assets.Core.Models.Characters.Skins.CharacterSkin _skin;
-        public BirthdaySkinIcon(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdaySkinIconContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BirthdayWindow.BirthdaySkinIcon..ctor"); }
+        public BirthdaySkinIcon(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdaySkinIconContainer container) { }
         public void SetupSkin(global::Assets.Core.Models.Characters.Skins.CharacterSkin skin) => throw new global::System.NotImplementedException("RVA 0x52a7900");
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x52a7908");
         private void OnPointerUpped() => throw new global::System.NotImplementedException("RVA 0x52a7d38");

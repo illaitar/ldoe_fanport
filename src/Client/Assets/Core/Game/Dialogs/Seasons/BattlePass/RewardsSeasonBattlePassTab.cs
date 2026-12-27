@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
 {
     public class RewardsSeasonBattlePassTab : global::Assets.Core.Game.Dialogs.Seasons.BattlePass.SeasonBattlePassTab
     {
-        public RewardsSeasonBattlePassTab() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsSeasonBattlePassTab..ctor"); }
+        public RewardsSeasonBattlePassTab() { }
     }
 }

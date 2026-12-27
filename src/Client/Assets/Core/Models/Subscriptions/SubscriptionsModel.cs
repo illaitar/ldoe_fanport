@@ -30,7 +30,7 @@ namespace Assets.Core.Models.Subscriptions
         {
             get => throw new global::System.NotImplementedException("RVA 0x5bbe360");
         }
-        public SubscriptionsModel(global::Assets.Core.Models.Entity.EntityContext context, global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Subscriptions.SubscriptionsModel..ctor"); }
+        public SubscriptionsModel(global::Assets.Core.Models.Entity.EntityContext context, global::System.Collections.Generic.IDictionary<string, object> initNode) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x5bbeb88");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x5bbf0cc");
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x5bbed60");

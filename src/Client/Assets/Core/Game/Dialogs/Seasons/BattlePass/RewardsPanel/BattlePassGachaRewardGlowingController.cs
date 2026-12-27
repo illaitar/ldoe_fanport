@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
     {
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4e50ae8");
         protected override void StartRewardGlow() => throw new global::System.NotImplementedException("RVA 0x4e50b04");
-        public BattlePassGachaRewardGlowingController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassGachaRewardGlowingController..ctor"); }
+        public BattlePassGachaRewardGlowingController() { }
     }
 }

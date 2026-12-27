@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
     public class PointNotifyManager
     {
         private readonly global::Assets.Core.Manager.GameManager _gameManager;
-        public PointNotifyManager(global::Assets.Core.Manager.GameManager gameManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.PointNotifyManager..ctor"); }
+        public PointNotifyManager(global::Assets.Core.Manager.GameManager gameManager) { }
         public void ShowNotify(string text, global::UnityEngine.Vector3 position) => throw new global::System.NotImplementedException("RVA 0x5606334");
         public void ShowCurrencyChange(global::Assets.Core.Sync.Controllers.Inventories.Sign sign, long amount, string resourceId, global::UnityEngine.Vector3 position) => throw new global::System.NotImplementedException("RVA 0x55f4a54");
     }

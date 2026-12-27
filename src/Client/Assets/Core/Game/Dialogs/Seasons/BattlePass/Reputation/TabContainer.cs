@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         public global::UnityEngine.Color InactiveChestColor;
         public global::System.Collections.Generic.List<global::UnityEngine.UI.Image> ShiningList;
         public global::UnityEngine.Animation ShiningAnimation;
-        public TabContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.TabContainer..ctor"); }
+        public TabContainer() { }
     }
 }

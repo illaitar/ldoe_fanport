@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.SuperGame.Descriptions
         public string BonusStackId { get; }
         public int BonusStackCount { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; }
-        public SuperGameRewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.SuperGame.Descriptions.SuperGameRewardViewDescription..ctor"); }
+        public SuperGameRewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

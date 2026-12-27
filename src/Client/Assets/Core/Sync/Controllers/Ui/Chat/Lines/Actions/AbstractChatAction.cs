@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Controllers.Ui.Chat.Lines.Actions
         }
         public abstract bool Active { get; }
         public abstract bool Enable { get; }
-        protected AbstractChatAction(string id) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Chat.Lines.Actions.AbstractChatAction..ctor"); }
+        protected AbstractChatAction(string id) { }
     }
 }

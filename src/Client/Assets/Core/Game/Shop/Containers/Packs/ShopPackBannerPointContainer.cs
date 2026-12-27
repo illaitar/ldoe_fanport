@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
     public class ShopPackBannerPointContainer : global::UnityEngine.MonoBehaviour
     {
         public global::Assets.Core.Game.UI.GraphicStateControl StateControl;
-        public ShopPackBannerPointContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopPackBannerPointContainer..ctor"); }
+        public ShopPackBannerPointContainer() { }
     }
 }

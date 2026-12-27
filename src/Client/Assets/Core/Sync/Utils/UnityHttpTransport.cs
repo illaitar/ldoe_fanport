@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Utils
         private readonly global::UnityEngine.MonoBehaviour _monoBehaviour;
         private readonly string _url;
         private readonly int _timeout;
-        public UnityHttpTransport(global::UnityEngine.MonoBehaviour monoBehaviour, string url, int timeout) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.UnityHttpTransport..ctor"); }
+        public UnityHttpTransport(global::UnityEngine.MonoBehaviour monoBehaviour, string url, int timeout) { }
         public override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::Framework.Legacy.Core.Either.IEither<string, global::System.ValueTuple<int, byte[]>>> Send(global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> arguments) => throw new global::System.NotImplementedException("RVA 0x54d6608");
         private global::System.Collections.IEnumerator GetResult(global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> arguments, global::Framework.Legacy.Core.Awaiter.IDeferred<global::Framework.Legacy.Core.Either.IEither<string, global::System.ValueTuple<int, byte[]>>> deferred) => throw new global::System.NotImplementedException("RVA 0x54d66ac");
         private string GetQueryParams(global::System.Collections.Generic.IEnumerable<global::System.Collections.Generic.KeyValuePair<string, string>> arguments) => throw new global::System.NotImplementedException("RVA 0x54d6770");

@@ -58,6 +58,6 @@ namespace Assets.Core.Sync.Views.Craft
         public void ShowNotify(string text) => throw new global::System.NotImplementedException("RVA 0x54ad44c");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x54ad464");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x54ad4f4");
-        public SyncRecipeView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Craft.SyncRecipeView..ctor"); }
+        public SyncRecipeView() { }
     }
 }

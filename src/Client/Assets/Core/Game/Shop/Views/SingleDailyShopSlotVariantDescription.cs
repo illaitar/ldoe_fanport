@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Shop.Views
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount Weight { get; }
         public global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription PaymentDescription { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; }
-        public SingleDailyShopSlotVariantDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.SingleDailyShopSlotVariantDescription..ctor"); }
+        public SingleDailyShopSlotVariantDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

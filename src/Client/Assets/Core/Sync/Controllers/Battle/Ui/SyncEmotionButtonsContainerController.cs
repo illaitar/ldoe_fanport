@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Ui
         private string _selection;
         private bool _isActive;
         public event global::System.Action<string> ChoiceConfirmed;
-        public SyncEmotionButtonsContainerController(global::Assets.Core.Sync.Views.Battle.Ui.SyncEmotionButtonsContainerView view, global::LdoeClient.Models.Builder.BuilderModel builderModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Ui.SyncEmotionButtonsContainerController..ctor"); }
+        public SyncEmotionButtonsContainerController(global::Assets.Core.Sync.Views.Battle.Ui.SyncEmotionButtonsContainerView view, global::LdoeClient.Models.Builder.BuilderModel builderModel) { }
         private void ShowChildren() => throw new global::System.NotImplementedException("RVA 0x56b6774");
         private void HideChildren() => throw new global::System.NotImplementedException("RVA 0x56b68c4");
         private void OnSelected(string selection) => throw new global::System.NotImplementedException("RVA 0x56b6a14");

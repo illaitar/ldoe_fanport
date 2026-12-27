@@ -8,7 +8,7 @@ namespace Client.Models.Coop.Tournaments
         public global::System.Collections.Generic.Dictionary<int, global::System.Collections.Generic.List<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward>> RewardsForPlaces { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Labels.ILabel Title { get; }
         public string Art { get; }
-        public TournamentDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Models.Coop.Tournaments.TournamentDescription..ctor"); }
+        public TournamentDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         private void ValidateRequirementElseRewardsOnlyAtTopLevel() => throw new global::System.NotImplementedException("RVA 0x4d7a9b0");
         private static void AssertHasNoRequirementElseRewards(global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward reward) => throw new global::System.NotImplementedException("RVA 0x4d7ac7c");
     }

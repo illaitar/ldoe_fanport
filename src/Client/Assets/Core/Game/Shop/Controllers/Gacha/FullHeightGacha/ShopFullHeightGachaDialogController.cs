@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha
         {
             get => throw new global::System.NotImplementedException("RVA 0x498073c");
         }
-        public ShopFullHeightGachaDialogController(global::Assets.Core.Manager.GameManager manager, string prefabKey, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, (string)default, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.ShopFullHeightGachaDialogController..ctor"); }
+        public ShopFullHeightGachaDialogController(global::Assets.Core.Manager.GameManager manager, string prefabKey, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, prefabKey, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x49809d0");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x4980b18");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x498140c");

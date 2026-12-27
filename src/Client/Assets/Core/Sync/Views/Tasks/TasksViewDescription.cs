@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.Views.Tasks
     public class TasksViewDescription : global::Assets.Core.Models.Description.Description
     {
         public string TaskDescription { get; }
-        public TasksViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Tasks.TasksViewDescription..ctor"); }
+        public TasksViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

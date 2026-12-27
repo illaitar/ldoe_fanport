@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.TargetSystem.Views
         {
             get => throw new global::System.NotImplementedException("RVA 0x54d83e8");
         }
-        public BubbleTargetTriggerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Views.BubbleTargetTriggerView..ctor"); }
+        public BubbleTargetTriggerView() { }
     }
 }

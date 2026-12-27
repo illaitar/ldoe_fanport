@@ -17,7 +17,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestMapViewDescription MapData { get; }
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestInventoriesViewDescription InventoriesData { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward BestReward { get; }
-        public FloatingChestPanelViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestPanelViewDescription..ctor"); }
+        public FloatingChestPanelViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
         private global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement BuildRequirement(global::System.Collections.Generic.IDictionary<string, object> requirementNode) => throw new global::System.NotImplementedException("RVA 0x4e7a77c");
     }
 }

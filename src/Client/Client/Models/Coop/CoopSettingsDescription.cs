@@ -9,6 +9,6 @@ namespace Client.Models.Coop
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward WaitingRoomLocationLoadReward { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement GiftActiveRequirement { get; }
         public string GiftReceivedNotifyTerm { get; }
-        public CoopSettingsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Models.Coop.CoopSettingsDescription..ctor"); }
+        public CoopSettingsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

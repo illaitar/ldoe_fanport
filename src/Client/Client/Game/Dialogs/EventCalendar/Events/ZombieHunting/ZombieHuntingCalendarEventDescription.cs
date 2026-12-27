@@ -21,6 +21,6 @@ namespace Client.Game.Dialogs.EventCalendar.Events.ZombieHunting
         public string PremiumPackId { get; }
         public string ClaimRewardTitleTerm { get; private set; }
         public string ClaimRewardTipTerm { get; private set; }
-        public ZombieHuntingCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.EventCalendar.Events.ZombieHunting.ZombieHuntingCalendarEventDescription..ctor"); }
+        public ZombieHuntingCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

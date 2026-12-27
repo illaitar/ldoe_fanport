@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         [global::UnityEngine.SpaceAttribute]
         public global::TMPro.CustomText ChestCostText;
         public global::UnityEngine.UI.Image ChestCurrency;
-        public ChestEventItemInfoContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ChestEventItemInfoContainer..ctor"); }
+        public ChestEventItemInfoContainer() { }
     }
 }

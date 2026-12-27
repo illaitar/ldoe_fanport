@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Dialogs.Challenges
         private global::Assets.Core.Manager.GameManager _manager;
         public void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Challenges.SingleChallengePlace place, int memberIndex) => throw new global::System.NotImplementedException("RVA 0x527b158");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x527b878");
-        public ChallengesDialogItem() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Challenges.ChallengesDialogItem..ctor"); }
+        public ChallengesDialogItem() { }
     }
 }

@@ -20,7 +20,12 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.Buttons.Settings
         public void Init(GameManager manager)
         {
             _manager = manager;
-            IUdpHost udpHost = _manager.RequestManager.BtlConnection.UdpHost;
+            IUdpHost udpHost = _manager?.RequestManager?.BtlConnection?.UdpHost;
+            if (udpHost == null || udpHost.UdpUserWrapper == null || udpHost.UdpBattleWrapper == null)
+            {
+                _root.SetSafeActive(false);
+                return;
+            }
             udpHost.UdpUserWrapper.Disconnected += OnChange;
             udpHost.UdpUserWrapper.Authorized += OnChange;
             udpHost.UdpUserWrapper.Closed += OnClosed;
@@ -58,14 +63,17 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.Buttons.Settings
         // PORTED_RVA: 0x4d13824
         public override void Dispose()
         {
-            IUdpHost udpHost = _manager.RequestManager.BtlConnection.UdpHost;
-            udpHost.UdpUserWrapper.Disconnected -= OnChange;
-            udpHost.UdpUserWrapper.Authorized -= OnChange;
-            udpHost.UdpUserWrapper.Closed -= OnClosed;
-            udpHost.UdpBattleWrapper.Disconnected -= OnChange;
-            udpHost.UdpBattleWrapper.Authorized -= OnChange;
-            udpHost.UdpBattleWrapper.Closed -= OnClosed;
-            _text.Release();
+            IUdpHost udpHost = _manager?.RequestManager?.BtlConnection?.UdpHost;
+            if (udpHost != null && udpHost.UdpUserWrapper != null && udpHost.UdpBattleWrapper != null)
+            {
+                udpHost.UdpUserWrapper.Disconnected -= OnChange;
+                udpHost.UdpUserWrapper.Authorized -= OnChange;
+                udpHost.UdpUserWrapper.Closed -= OnClosed;
+                udpHost.UdpBattleWrapper.Disconnected -= OnChange;
+                udpHost.UdpBattleWrapper.Authorized -= OnChange;
+                udpHost.UdpBattleWrapper.Closed -= OnClosed;
+            }
+            _text?.Release();
         }
 
         // PORTED_RVA: 0x4d13ee0

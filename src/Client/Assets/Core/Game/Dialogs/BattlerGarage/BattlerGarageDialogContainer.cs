@@ -31,6 +31,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage
         public global::UnityEngine.UI.Button FullStatCloseButton;
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.UI.State.StateGroup MessageLabelState;
-        public BattlerGarageDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.BattlerGarageDialogContainer..ctor"); }
+        public BattlerGarageDialogContainer() { }
     }
 }

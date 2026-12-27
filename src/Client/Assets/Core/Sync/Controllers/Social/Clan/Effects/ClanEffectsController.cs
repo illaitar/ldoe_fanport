@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Effects
         private readonly global::Assets.Core.Sync.Contexts.SocialClanControllerContext _context;
         private readonly global::Assets.Core.Sync.Controllers.Social.Clan.Info.MembersBoostController _membersBoostController;
         private readonly global::Assets.Core.Sync.Controllers.Social.Clan.Effects.ClanBuffsController _buffsController;
-        public ClanEffectsController(global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext, global::Assets.Core.Sync.Views.Social.Clan.Effects.ClanEffectsView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Effects.ClanEffectsController..ctor"); }
+        public ClanEffectsController(global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext, global::Assets.Core.Sync.Views.Social.Clan.Effects.ClanEffectsView view) { }
         private void MembersBoostControllerOnBuyBonusClick() => throw new global::System.NotImplementedException("RVA 0x55db2f8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55db498");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55db544");

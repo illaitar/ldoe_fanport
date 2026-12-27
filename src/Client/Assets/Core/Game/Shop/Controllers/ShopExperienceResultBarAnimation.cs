@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Shop.Controllers
         private global::System.Collections.IEnumerator BarAnimationRoutine() => throw new global::System.NotImplementedException("RVA 0x492e728");
         private float GetSpeed(float pos, float targetPercent, bool isWithFullFilling = false) => throw new global::System.NotImplementedException("RVA 0x492e7bc");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x492e818");
-        public ShopExperienceResultBarAnimation() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopExperienceResultBarAnimation..ctor"); }
+        public ShopExperienceResultBarAnimation() { }
     }
 }

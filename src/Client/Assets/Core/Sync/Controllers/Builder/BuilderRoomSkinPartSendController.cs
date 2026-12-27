@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Builder
         private readonly global::LdoeClient.Models.Builder.IBuilderRoomSkinPredictionModel _roomModel;
         private readonly global::LdoeClient.Models.Builder.IBuilderRoomSkinPartPredictionModel _skinPartModel;
         private readonly global::LdoeClient.Senders.Builder.BuilderRoomSkin.IBuilderRoomSkinPartSender _sender;
-        public BuilderRoomSkinPartSendController(global::LdoeClient.Models.Builder.IBuilderRoomSkinPredictionModel roomModel, global::LdoeClient.Models.Builder.IBuilderRoomSkinPartPredictionModel skinPartModel, global::LdoeClient.Senders.Builder.BuilderRoomSkin.IBuilderRoomSkinPartSender sender) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.BuilderRoomSkinPartSendController..ctor"); }
+        public BuilderRoomSkinPartSendController(global::LdoeClient.Models.Builder.IBuilderRoomSkinPredictionModel roomModel, global::LdoeClient.Models.Builder.IBuilderRoomSkinPartPredictionModel skinPartModel, global::LdoeClient.Senders.Builder.BuilderRoomSkin.IBuilderRoomSkinPartSender sender) { }
         private void OnSkinPredict() => throw new global::System.NotImplementedException("RVA 0x569d214");
         private void OnSendFail() => throw new global::System.NotImplementedException("RVA 0x569d3b4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x569d458");

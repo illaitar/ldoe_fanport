@@ -29,7 +29,7 @@ namespace Assets.Core.Game.Shop.Views.Gacha
         public string RewardsProbabilityStateId { get; }
         public global::System.Collections.Generic.IDictionary<string, float> RarityToRewardsProbabilityAssociation { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Views.Gacha.OpenCountDescription> OpenCountDescriptions { get; }
-        public ShopDotaGachaViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Gacha.ShopDotaGachaViewDescription..ctor"); }
+        public ShopDotaGachaViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public virtual global::System.ValueTuple<global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo>, global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo>> GetViewRewardsInfo(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x48a879c");
     }
 }

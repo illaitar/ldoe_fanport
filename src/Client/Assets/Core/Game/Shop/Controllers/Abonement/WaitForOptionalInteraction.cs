@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Shop.Controllers.Abonement
         {
             get => throw new global::System.NotImplementedException("RVA 0x49af2c8");
         }
-        public WaitForOptionalInteraction(global::UnityEngine.UI.Button agreeButton, global::UnityEngine.UI.Button declineButton) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Abonement.WaitForOptionalInteraction..ctor"); }
+        public WaitForOptionalInteraction(global::UnityEngine.UI.Button agreeButton, global::UnityEngine.UI.Button declineButton) { }
         private void OnAgreed() => throw new global::System.NotImplementedException("RVA 0x49af2d8");
         private void OnDeclined() => throw new global::System.NotImplementedException("RVA 0x49af3f4");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x49af2f8");

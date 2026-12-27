@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon
     public class ChestMiniMapIconController : global::Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon.BaseMiniMapIconController
     {
         public ChestMiniMapIconController(global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent miniMapIconView, global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription viewDescriptions) : base((global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent)default, (global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon.ChestMiniMapIconController..ctor"); }
-        public override void Reset() => throw new global::System.NotImplementedException("RVA 0x5751a50");
+        public override void Reset() { }
         public void SetMesh(string minimap) => throw new global::System.NotImplementedException("RVA 0x5751a54");
         public void SetMeshRotation(float rotation) => throw new global::System.NotImplementedException("RVA 0x5751a8c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5751aa4");

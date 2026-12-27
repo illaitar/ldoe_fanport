@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::TMPro.CustomText NotEnoughClanRatingText { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::TMPro.CustomText RegistrationClosedText { get; private set; }
-        public CoopLeaderboardClansRatingPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopLeaderboardClansRatingPanelContainer..ctor"); }
+        public CoopLeaderboardClansRatingPanelContainer() { }
     }
 }

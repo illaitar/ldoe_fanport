@@ -31,6 +31,6 @@ namespace Assets.Core.Game.Dialogs.DeliveryContracts
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x51f3abc");
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x51f4adc");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51f4b6c");
-        public DeliveryContractCargoSlotController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractCargoSlotController..ctor"); }
+        public DeliveryContractCargoSlotController() { }
     }
 }

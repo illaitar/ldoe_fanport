@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Dialog.Recipes
         public void SetNotification(string caption, string graphicId) => throw new global::System.NotImplementedException("RVA 0x5468220");
         public abstract void Init(global::Assets.Core.Manager.GameManager gameManager);
         protected abstract void SetGraphic(string graphicId);
-        protected NotifyStrategyView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Recipes.NotifyStrategyView..ctor"); }
+        protected NotifyStrategyView() { }
     }
 }

@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Shop.Views.Abonement
     public class BattlePassNewRewardViewDescription : global::Assets.Core.Models.Identified.Identified
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; }
-        public BattlePassNewRewardViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Abonement.BattlePassNewRewardViewDescription..ctor"); }
+        public BattlePassNewRewardViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

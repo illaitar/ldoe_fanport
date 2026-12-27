@@ -268,7 +268,7 @@ namespace Assets.Core.Game.Dialogs
         // PORTED_RVA: 0x4d230e4
         protected void CloseDialog()
         {
-            Manager.SoundManager.PlaySound("sounds/interface/main_click");
+            Manager.SoundManager.PlaySound("sounds_interface_main_click");
             DialogsController.HideDialog();
         }
 

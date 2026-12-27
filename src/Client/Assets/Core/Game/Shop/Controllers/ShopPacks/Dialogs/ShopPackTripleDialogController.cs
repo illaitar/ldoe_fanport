@@ -23,6 +23,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         private void SelectLastPanel() => throw new global::System.NotImplementedException("RVA 0x49d7358");
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x49d74b0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49d7774");
-        public ShopPackTripleDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackTripleDialogController..ctor"); }
+        public ShopPackTripleDialogController() { }
     }
 }

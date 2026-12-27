@@ -11,7 +11,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description
         public string ResourceId { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount CurrentDay { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement RewardCollectedRequirement { get; }
-        public LeaderboardDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.LeaderboardDescription..ctor"); }
+        public LeaderboardDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
         public float GetStagePercent(int points, int stage, int maxDayPoints) => throw new global::System.NotImplementedException("RVA 0x4e68a80");
         public int GetPlayerPoints(global::Assets.Core.Models.Users.Player player) => throw new global::System.NotImplementedException("RVA 0x4e688cc");
         public int GetCurrentDay(global::Assets.Core.Models.Users.Player player) => throw new global::System.NotImplementedException("RVA 0x4e68804");

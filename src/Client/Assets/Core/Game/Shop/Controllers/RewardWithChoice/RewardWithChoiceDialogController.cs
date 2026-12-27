@@ -56,6 +56,6 @@ namespace Assets.Core.Game.Shop.Controllers.RewardWithChoice
         protected override void OnHidden() => throw new global::System.NotImplementedException("RVA 0x4957d94");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4957dbc");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x49580a4");
-        public RewardWithChoiceDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.RewardWithChoice.RewardWithChoiceDialogController..ctor"); }
+        public RewardWithChoiceDialogController() { }
     }
 }

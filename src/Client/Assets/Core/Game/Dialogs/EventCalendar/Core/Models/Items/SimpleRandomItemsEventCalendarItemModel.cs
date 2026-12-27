@@ -10,7 +10,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items
         {
             get => throw new global::System.NotImplementedException("RVA 0x51dc9b0");
         }
-        public SimpleRandomItemsEventCalendarItemModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription description, global::System.Collections.Generic.IDictionary<string, object> initNode) : base((global::Assets.Core.Models.Entity.EntityContext)default, (global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items.SimpleRandomItemsEventCalendarItemModel..ctor"); }
+        public SimpleRandomItemsEventCalendarItemModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription description, global::System.Collections.Generic.IDictionary<string, object> initNode) : base((global::Assets.Core.Models.Entity.EntityContext)default, (global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription)default, initNode) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x51dcae8");
         private void UpdateRandom() => throw new global::System.NotImplementedException("RVA 0x51dcb08");
     }

@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.SuperGame
         [global::UnityEngine.SpaceAttribute]
         public global::TMPro.CustomText Count;
         public void Setup(global::Assets.Core.Game.Dialogs.SuperGame.Descriptions.SuperGameDialogViewDescription superGameView, global::Assets.Core.Game.Dialogs.SuperGame.Descriptions.SuperGameRewardViewDescription rewardView) => throw new global::System.NotImplementedException("RVA 0x4ddc8b4");
-        public SuperGameRewardDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.SuperGame.SuperGameRewardDialog..ctor"); }
+        public SuperGameRewardDialog() { }
     }
 }

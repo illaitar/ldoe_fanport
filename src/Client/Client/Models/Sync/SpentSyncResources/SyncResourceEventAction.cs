@@ -8,7 +8,7 @@ namespace Client.Models.Sync.SpentSyncResources
         private readonly global::Client.Models.Sync.SpentSyncResources.SyncResourceEventActionDescription _description;
         private readonly global::Assets.Core.Models.Entity.EntityContext _context;
         private global::Framework.Legacy.Ecs.Resource.IResource _resource;
-        public SyncResourceEventAction(global::Client.Models.Sync.SpentSyncResources.SyncResourceEventActionDescription description, global::Assets.Core.Models.Entity.EntityContext context) { throw new global::System.NotImplementedException("RVA Client.Models.Sync.SpentSyncResources.SyncResourceEventAction..ctor"); }
+        public SyncResourceEventAction(global::Client.Models.Sync.SpentSyncResources.SyncResourceEventActionDescription description, global::Assets.Core.Models.Entity.EntityContext context) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4a28a28");
         private void OnAmountChanged(global::Framework.Legacy.Ecs.Resource.IResource resource, long oldAmount, long newAmount) => throw new global::System.NotImplementedException("RVA 0x4a28cac");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x4a28ed8");

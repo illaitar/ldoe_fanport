@@ -30,6 +30,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         public global::Assets.Core.Game.UI.State.StateGroup EndEventState;
         public global::TMPro.CustomText LastTsToGetRewardTimer;
         public global::System.Collections.Generic.List<global::UnityEngine.UI.Image> MidSeasonPanelSelections;
-        public MidSeasonDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonDialogContainer..ctor"); }
+        public MidSeasonDialogContainer() { }
     }
 }

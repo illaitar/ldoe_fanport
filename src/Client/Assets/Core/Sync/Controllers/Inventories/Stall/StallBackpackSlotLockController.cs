@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
     public class StallBackpackSlotLockController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::LdoeClient.Models.Inventories.ISlotModel _slot;
-        public StallBackpackSlotLockController(global::LdoeClient.Models.Inventories.ISlotModel slot) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.StallBackpackSlotLockController..ctor"); }
+        public StallBackpackSlotLockController(global::LdoeClient.Models.Inventories.ISlotModel slot) { }
         private void UpdateSlot() => throw new global::System.NotImplementedException("RVA 0x56214b4");
         private void OnItemChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, global::Models.Model.InventoryItem.IInventoryItemDescription olditem, global::Models.Model.InventoryItem.IInventoryItemDescription newitem) => throw new global::System.NotImplementedException("RVA 0x5621730");
         private void OnDurabilityChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, int oldvalue, int newvalue) => throw new global::System.NotImplementedException("RVA 0x5621734");

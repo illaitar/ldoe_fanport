@@ -23,6 +23,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         private void OnContractsUpdated() => throw new global::System.NotImplementedException("RVA 0x52bea9c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52beaa8");
         protected virtual void OnDispose() => throw new global::System.NotImplementedException("RVA 0x52beb74");
-        public MercenaryContractItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.MercenaryContractItemController..ctor"); }
+        public MercenaryContractItemController() { }
     }
 }

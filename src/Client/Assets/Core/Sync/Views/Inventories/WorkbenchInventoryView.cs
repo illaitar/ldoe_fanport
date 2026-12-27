@@ -33,6 +33,6 @@ namespace Assets.Core.Sync.Views.Inventories
         private void CreateDict() => throw new global::System.NotImplementedException("RVA 0x54321fc");
         public global::Assets.Core.Sync.Views.Inventories.SlotView GetFuelSlot(string workbenchType) => throw new global::System.NotImplementedException("RVA 0x54323bc");
         public global::Assets.Core.Sync.Views.Inventories.FuelProgressView GetFuelProgress(string workbenchType) => throw new global::System.NotImplementedException("RVA 0x5432428");
-        public WorkbenchInventoryView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.WorkbenchInventoryView..ctor"); }
+        public WorkbenchInventoryView() { }
     }
 }

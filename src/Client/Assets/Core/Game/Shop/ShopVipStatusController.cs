@@ -14,7 +14,7 @@ namespace Assets.Core.Game.Shop
         private int _levelIndex;
         private readonly global::Assets.Core.Models.Resources.IExperienceResource _vipExperienceResource;
         private double _superVipExpiringTs;
-        public ShopVipStatusController(global::Assets.Core.Game.Shop.Views.ShopVipViewDescription vipDescription, global::Assets.Core.Game.Shop.Container.VIPShopStatusContainer container, global::Assets.Core.Models.Entity.EntityContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.ShopVipStatusController..ctor"); }
+        public ShopVipStatusController(global::Assets.Core.Game.Shop.Views.ShopVipViewDescription vipDescription, global::Assets.Core.Game.Shop.Container.VIPShopStatusContainer container, global::Assets.Core.Models.Entity.EntityContext context) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x488895c");
         private void OnVipLevelChanged(global::Assets.Core.Models.Resources.IResource resource, int oldValue, int newValue) => throw new global::System.NotImplementedException("RVA 0x4888b6c");
         private void UpdateVipStatus() => throw new global::System.NotImplementedException("RVA 0x4888b38");

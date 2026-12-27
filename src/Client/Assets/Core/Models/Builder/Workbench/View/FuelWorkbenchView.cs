@@ -13,7 +13,7 @@ namespace Assets.Core.Models.Builder.Workbench.View
         public FuelWorkbenchView(string id, IDictionary<string, object> descrNode)
             : base(id, descrNode)
         {
-            UseSound = descrNode.GetString("use_sound", "sounds/other/fire");
+            UseSound = descrNode.GetString("use_sound", "sounds_other_fire");
         }
     }
 }

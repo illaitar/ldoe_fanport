@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Containers
         public void SetActive(bool active) => throw new global::System.NotImplementedException("RVA 0x51eb7b8");
         public void SetEventLockState(int state) => throw new global::System.NotImplementedException("RVA 0x51eb7c4");
         public void SetEventLockText(string text) => throw new global::System.NotImplementedException("RVA 0x51eb7e0");
-        protected EventCalendarPanelContainerBase() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Containers.EventCalendarPanelContainerBase..ctor"); }
+        protected EventCalendarPanelContainerBase() { }
     }
 }

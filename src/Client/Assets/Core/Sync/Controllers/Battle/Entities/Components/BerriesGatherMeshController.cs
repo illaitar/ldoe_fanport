@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
     public class BerriesGatherMeshController : global::LdoeClient.Controllers.IController
     {
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.BerriesGatherComponent _meshComponent;
-        public BerriesGatherMeshController(global::Assets.Core.Sync.Views.Battle.Entities.Components.BerriesGatherComponent meshComponent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.BerriesGatherMeshController..ctor"); }
+        public BerriesGatherMeshController(global::Assets.Core.Sync.Views.Battle.Entities.Components.BerriesGatherComponent meshComponent) { }
         public void Gather() => throw new global::System.NotImplementedException("RVA 0x57438f8");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x5736bf0");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5736c64");

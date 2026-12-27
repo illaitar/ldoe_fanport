@@ -20,7 +20,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Drag
         {
             get => throw new global::System.NotImplementedException("RVA 0x85dc334");
         }
-        public DragModel(global::Assets.Core.Sync.Controllers.Inventories.Drag.StartDragModel<T> startDrag, global::Assets.Core.Sync.Controllers.Inventories.Drag.InterruptDragItemModel<T> interruptDragItemModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Drag.DragModel`1..ctor"); }
+        public DragModel(global::Assets.Core.Sync.Controllers.Inventories.Drag.StartDragModel<T> startDrag, global::Assets.Core.Sync.Controllers.Inventories.Drag.InterruptDragItemModel<T> interruptDragItemModel) { }
         private void OnDragStarted(T item, global::UnityEngine.EventSystems.PointerEventData pointer) => throw new global::System.NotImplementedException("RVA 0x85dc178");
         public void Drag(global::UnityEngine.EventSystems.PointerEventData pointer) => throw new global::System.NotImplementedException("RVA 0x85dc220");
         public void EndDrag(global::UnityEngine.EventSystems.PointerEventData pointer) => throw new global::System.NotImplementedException("RVA 0x85dc260");

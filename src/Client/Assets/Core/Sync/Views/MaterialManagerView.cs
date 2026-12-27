@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Views
         {
             get => throw new global::System.NotImplementedException("RVA 0x540bfb4");
         }
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x540bf4c");
-        public MaterialManagerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.MaterialManagerView..ctor"); }
+        private void Awake() { }
+        public MaterialManagerView() { }
     }
 }

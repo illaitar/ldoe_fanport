@@ -18,7 +18,7 @@ namespace Assets.Core.Sync.Views.Dialog.Model
         {
             get => throw new global::System.NotImplementedException("RVA 0x54744b8");
         }
-        public ConfirmCostInteractionModel(global::LdoeClient.Models.Fields.IResourceField costResource, long costAmount, string contentId, string description = "") { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Model.ConfirmCostInteractionModel..ctor"); }
+        public ConfirmCostInteractionModel(global::LdoeClient.Models.Fields.IResourceField costResource, long costAmount, string contentId, string description = "") { }
         public void ConfirmClick() => throw new global::System.NotImplementedException("RVA 0x54743bc");
         public void SetWaiting(bool isWaiting) => throw new global::System.NotImplementedException("RVA 0x54743d8");
         public void Close() => throw new global::System.NotImplementedException("RVA 0x5474410");

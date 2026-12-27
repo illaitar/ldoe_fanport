@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.GlobalMap
     {
         private readonly global::Assets.Core.Sync.Views.GlobalMap.SyncFakeMapPointView _view;
         public event global::System.Action<string, string> Clicked;
-        public SyncFakeMapPointController(global::Assets.Core.Sync.Views.GlobalMap.SyncFakeMapPointView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.GlobalMap.SyncFakeMapPointController..ctor"); }
+        public SyncFakeMapPointController(global::Assets.Core.Sync.Views.GlobalMap.SyncFakeMapPointView view) { }
         private void OnClicked(string id, string req) => throw new global::System.NotImplementedException("RVA 0x56504f8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5650514");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56505b4");

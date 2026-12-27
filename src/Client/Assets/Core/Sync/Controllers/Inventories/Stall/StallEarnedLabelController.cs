@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
         private readonly global::LdoeClient.Models.Battle.Stalls.IStallItemsModel _stallItems;
         private readonly global::System.Collections.Generic.IEnumerable<global::LdoeClient.Models.Battle.Stalls.IStallItemModel> _soldItems;
         private readonly global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription _traderResourceDescription;
-        public StallEarnedLabelController(global::Assets.Core.Sync.Views.Inventories.TraderStallView view, global::LdoeClient.Models.Battle.Stalls.IStallItemsModel stallItems, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription traderResourceDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.StallEarnedLabelController..ctor"); }
+        public StallEarnedLabelController(global::Assets.Core.Sync.Views.Inventories.TraderStallView view, global::LdoeClient.Models.Battle.Stalls.IStallItemsModel stallItems, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription traderResourceDescription) { }
         private void UpdateLabel() => throw new global::System.NotImplementedException("RVA 0x562451c");
         private void OnItemAdded(global::LdoeClient.Models.Battle.Stalls.IStallItemModel stallItem) => throw new global::System.NotImplementedException("RVA 0x5624764");
         private void AddStallItemListeners(global::LdoeClient.Models.Battle.Stalls.IStallItemModel stallItem) => throw new global::System.NotImplementedException("RVA 0x5624768");

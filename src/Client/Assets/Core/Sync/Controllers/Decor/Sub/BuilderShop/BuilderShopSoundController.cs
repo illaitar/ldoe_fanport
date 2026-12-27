@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.BuilderShop
     {
         private readonly global::LdoeClient.Models.BuilderShop.IBuilderShopModel _model;
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
-        public BuilderShopSoundController(global::LdoeClient.Models.BuilderShop.IBuilderShopModel model, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.BuilderShop.BuilderShopSoundController..ctor"); }
+        public BuilderShopSoundController(global::LdoeClient.Models.BuilderShop.IBuilderShopModel model, global::Assets.Core.Manager.ISoundManager soundManager) { }
         private void OnTsChanged(long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x5674ae8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5674ba8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5674c98");

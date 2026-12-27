@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.I
         {
             get => throw new global::System.NotImplementedException("RVA 0x49896e0");
         }
-        public PetPreviewFullHeightGachaItemViewInfo(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo, global::Assets.Core.Game.Shop.Views.Gacha.ShopFullHeightDotaGachaViewDescription gachaViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.ItemViewInfos.PetPreviewFullHeightGachaItemViewInfo..ctor"); }
+        public PetPreviewFullHeightGachaItemViewInfo(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo, global::Assets.Core.Game.Shop.Views.Gacha.ShopFullHeightDotaGachaViewDescription gachaViewDescription) { this = default; }
         public void SetView(global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.IFullHeightScrollItemPreviewContainer container, global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x4989740");
         public void SetTooltip(global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.IFullHeightScrollItemPreviewContainer container, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView) => throw new global::System.NotImplementedException("RVA 0x49897dc");
         public string GetNameTerm() => throw new global::System.NotImplementedException("RVA 0x4989888");

@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers
         private readonly global::Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.SeasonPanelBattlePassController _seasonPanelController;
         private readonly global::Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.AnnounceNextSeasonPanelController _announceNextController;
         private global::LdoeClient.Controllers.Controller _controller;
-        public MainPanelsBattlePassController(global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.AnnouncePanelBattlePassView announceView, global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.SeasonPanelBattlePassView seasonView) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.MainPanelsBattlePassController..ctor"); }
+        public MainPanelsBattlePassController(global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.AnnouncePanelBattlePassView announceView, global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.SeasonPanelBattlePassView seasonView) { }
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x549c17c");
         private global::LdoeClient.Controllers.Controller GetActiveController() => throw new global::System.NotImplementedException("RVA 0x549c1d8");
         private bool CanParticipate() => throw new global::System.NotImplementedException("RVA 0x549c2d8");

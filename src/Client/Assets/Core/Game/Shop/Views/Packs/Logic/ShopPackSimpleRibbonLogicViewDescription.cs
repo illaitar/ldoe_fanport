@@ -7,8 +7,8 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
     {
         public int RibbonState { get; }
         public string RibbonText { get; }
-        public ShopPackSimpleRibbonLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackSimpleRibbonLogicViewDescription..ctor"); }
-        public ShopPackSimpleRibbonLogicViewDescription(string id, int state, string textId) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackSimpleRibbonLogicViewDescription..ctor"); }
-        public ShopPackSimpleRibbonLogicViewDescription(string id, int state, string textId, string logicType) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackSimpleRibbonLogicViewDescription..ctor"); }
+        public ShopPackSimpleRibbonLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
+        public ShopPackSimpleRibbonLogicViewDescription(string id, int state, string textId) : base(id, (global::System.Collections.Generic.IDictionary<string, object>)default) { }
+        public ShopPackSimpleRibbonLogicViewDescription(string id, int state, string textId, string logicType) : base(id, (global::System.Collections.Generic.IDictionary<string, object>)default) { }
     }
 }

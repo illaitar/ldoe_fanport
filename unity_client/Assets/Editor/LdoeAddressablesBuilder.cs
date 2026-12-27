@@ -129,6 +129,17 @@ public static class LdoeAddressablesBuilder
             }
 
             string guid = AssetDatabase.AssetPathToGUID(assetPath);
+            if (string.IsNullOrEmpty(guid) &&
+                (assetPath.EndsWith(".uxml", StringComparison.OrdinalIgnoreCase) ||
+                 assetPath.EndsWith(".uss", StringComparison.OrdinalIgnoreCase)))
+            {
+                string altPath = Path.ChangeExtension(assetPath, ".asset");
+                guid = AssetDatabase.AssetPathToGUID(altPath);
+                if (!string.IsNullOrEmpty(guid))
+                {
+                    assetPath = altPath;
+                }
+            }
             if (string.IsNullOrEmpty(guid))
             {
                 missing++;
@@ -183,7 +194,13 @@ public static class LdoeAddressablesBuilder
         }
         if (assetPath.IndexOf("/Locations/", StringComparison.OrdinalIgnoreCase) >= 0)
         {
-            return "LdoeLocations";
+            string sub = ExtractSubfolderAfter(assetPath, "/Locations/");
+            return string.IsNullOrEmpty(sub) ? "LdoeLocations" : "LdoeLocations_" + sub;
+        }
+        if (assetPath.IndexOf("/Content/", StringComparison.OrdinalIgnoreCase) >= 0)
+        {
+            string sub = ExtractSubfolderAfter(assetPath, "/Content/");
+            return string.IsNullOrEmpty(sub) ? "LdoeContent" : "LdoeContent_" + sub;
         }
         if (assetPath.IndexOf("/Ui/", StringComparison.OrdinalIgnoreCase) >= 0 ||
             assetPath.IndexOf("/Atlases/", StringComparison.OrdinalIgnoreCase) >= 0)
@@ -208,6 +225,22 @@ public static class LdoeAddressablesBuilder
             return "LdoeCore";
         }
         return "LdoeContent";
+    }
+
+    private static string ExtractSubfolderAfter(string assetPath, string marker)
+    {
+        int idx = assetPath.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
+        if (idx < 0)
+        {
+            return null;
+        }
+        int start = idx + marker.Length;
+        int slash = assetPath.IndexOf('/', start);
+        if (slash <= start)
+        {
+            return null;
+        }
+        return assetPath.Substring(start, slash - start);
     }
 
     private static int RegisterRippedAtlasSprites(
@@ -282,7 +315,7 @@ public static class LdoeAddressablesBuilder
             ("Start", "Assets/Scenes/Start.unity"),
             ("KefirLogo", "Assets/Scenes/KefirLogo.unity"),
             ("Battle", "Assets/Scenes/Battle.unity"),
-            ("GlobalMap", "Assets/Scenes/GlobalMap.unity"),
+            ("scene_GlobalMap", "Assets/Scenes/GlobalMap.unity"),
             ("BunkerLobby", "Assets/Scenes/BunkerLobby.unity"),
             ("BunkerLevel0", "Assets/Scenes/BunkerLevel0.unity"),
             ("BunkerLevel1", "Assets/Scenes/BunkerLevel1.unity"),
@@ -365,6 +398,9 @@ public static class LdoeAddressablesBuilder
         SetupAddressables();
         BuildAddressablesContent();
 
+        PlayerSettings.productName = "Last Day on Earth";
+        EditorUserBuildSettings.SetPlatformSettings("OSXUniversal", "Architecture", "ARM64");
+
         string outPath = Path.GetFullPath(Path.Combine(Application.dataPath, "..", BuildOutputPath));
         Directory.CreateDirectory(Path.GetDirectoryName(outPath));
 
@@ -373,7 +409,7 @@ public static class LdoeAddressablesBuilder
             scenes = new[] { "Assets/Scenes/Start.unity" },
             locationPathName = outPath,
             target = BuildTarget.StandaloneOSX,
-            options = BuildOptions.Development
+            options = BuildOptions.None
         };
 
         BuildReport report = BuildPipeline.BuildPlayer(options);

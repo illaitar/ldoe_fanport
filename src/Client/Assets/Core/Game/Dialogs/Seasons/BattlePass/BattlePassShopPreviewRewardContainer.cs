@@ -45,6 +45,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         public void DrawPreview(global::Assets.Core.Manager.GameManager manager, string type, string previewId, bool alreadyHave) => throw new global::System.NotImplementedException("RVA 0x4e3b9fc");
         public void Animate(bool immediate) => throw new global::System.NotImplementedException("RVA 0x4e3bc14");
         public void SetHighlight(bool isHighlight) => throw new global::System.NotImplementedException("RVA 0x4e3bc5c");
-        public BattlePassShopPreviewRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopPreviewRewardContainer..ctor"); }
+        public BattlePassShopPreviewRewardContainer() { }
     }
 }

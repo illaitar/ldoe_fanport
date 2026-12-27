@@ -15,7 +15,7 @@ namespace Assets.Core.Sync.Views.Wardrobe
         {
             get => throw new global::System.NotImplementedException("RVA 0x540e73c");
         }
-        public SyncSkinsGroupViewData(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Wardrobe.SyncSkinsGroupViewData..ctor"); }
+        public SyncSkinsGroupViewData(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
         public int GetBodyPart(string id) => throw new global::System.NotImplementedException("RVA 0x540e68c");
     }
 }

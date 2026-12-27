@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine
         [global::UnityEngine.SpaceAttribute]
         public global::System.Collections.Generic.List<global::UnityEngine.UI.Image> ShiningList;
         public global::UnityEngine.Animation ShiningAnimation;
-        public VaccineGlobalEventContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccineGlobalEventContainer..ctor"); }
+        public VaccineGlobalEventContainer() { }
     }
 }

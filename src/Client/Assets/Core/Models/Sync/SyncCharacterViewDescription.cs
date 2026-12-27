@@ -145,7 +145,7 @@ namespace Assets.Core.Models.Sync
         {
             get => throw new global::System.NotImplementedException("RVA 0x5b9ffe8");
         }
-        public SyncCharacterViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncCharacterViewDescription..ctor"); }
+        public SyncCharacterViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public bool HasDamageSounds(bool isMan = true) => throw new global::System.NotImplementedException("RVA 0x5b9fab4");
         public bool HasDeathSound() => throw new global::System.NotImplementedException("RVA 0x5b9fbac");
         public bool HasIdleSound() => throw new global::System.NotImplementedException("RVA 0x5b9fc00");

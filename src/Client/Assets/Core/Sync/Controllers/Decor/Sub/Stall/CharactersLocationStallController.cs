@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.Stall
     {
         private readonly global::Assets.Core.Sync.Controllers.Decor.Sub.Stall.StallSignboardController _signboardController;
         private readonly global::Assets.Core.Sync.Controllers.Decor.Sub.Stall.CharactersStallTriggerController _triggerController;
-        public CharactersLocationStallController(global::Assets.Core.Sync.Views.Market.SyncStallLocationView view, global::LdoeClient.Models.Battle.Stalls.IStallModel stallModel, string playerUid, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.Stall.CharactersLocationStallController..ctor"); }
+        public CharactersLocationStallController(global::Assets.Core.Sync.Views.Market.SyncStallLocationView view, global::LdoeClient.Models.Battle.Stalls.IStallModel stallModel, string playerUid, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x566ddec");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x566de24");
     }

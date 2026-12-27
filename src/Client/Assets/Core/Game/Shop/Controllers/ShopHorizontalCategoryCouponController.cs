@@ -23,6 +23,6 @@ namespace Assets.Core.Game.Shop.Controllers
         public void OnShow() => throw new global::System.NotImplementedException("RVA 0x493049c");
         public void OnHide() => throw new global::System.NotImplementedException("RVA 0x4930874");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4931698");
-        public ShopHorizontalCategoryCouponController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopHorizontalCategoryCouponController..ctor"); }
+        public ShopHorizontalCategoryCouponController() { }
     }
 }

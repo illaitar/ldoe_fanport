@@ -9,6 +9,6 @@ namespace Assets.Core.Sync.Models
         public event global::System.Action<global::Assets.Core.Sync.Views.Combine.ICombineComponent> Removed;
         public void Add(global::Assets.Core.Sync.Views.Combine.ICombineComponent combineComponent) => throw new global::System.NotImplementedException("RVA 0x54ff71c");
         public void Remove(global::Assets.Core.Sync.Views.Combine.ICombineComponent combineComponent) => throw new global::System.NotImplementedException("RVA 0x54ff738");
-        public SyncCommonCombineModel() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Models.SyncCommonCombineModel..ctor"); }
+        public SyncCommonCombineModel() { }
     }
 }

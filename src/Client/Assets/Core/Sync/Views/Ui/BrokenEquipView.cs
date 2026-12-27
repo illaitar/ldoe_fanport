@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Ui
         public void ShowBroken(string partId) => throw new global::System.NotImplementedException("RVA 0x540e9f8");
         public void ShowNormal(string partId) => throw new global::System.NotImplementedException("RVA 0x540ed0c");
         private void CheckActive() => throw new global::System.NotImplementedException("RVA 0x540ecb4");
-        public BrokenEquipView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.BrokenEquipView..ctor"); }
+        public BrokenEquipView() { }
     }
 }

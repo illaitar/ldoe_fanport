@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Store.Controllers
         private global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> GetRewardInfos() => throw new global::System.NotImplementedException("RVA 0x4e2590c");
         private void OnFail(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x4e26490");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4e264f0");
-        public SyncCumulativePackInboxItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.Controllers.SyncCumulativePackInboxItemController..ctor"); }
+        public SyncCumulativePackInboxItemController() { }
     }
 }

@@ -32,11 +32,11 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         public void RotateTo(global::UnityEngine.Vector3 targetPosition) => throw new global::System.NotImplementedException("RVA 0x54bf8d8");
         public void SetAnimateRotation(float angle) => throw new global::System.NotImplementedException("RVA 0x54bfa04");
         private void SetRotation(global::UnityEngine.Quaternion quaternion) => throw new global::System.NotImplementedException("RVA 0x54b751c");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x54bfa58");
+        private void Update() { }
         public void SetGlobalPosition(global::UnityEngine.Vector3 vector) => throw new global::System.NotImplementedException("RVA 0x54bfb0c");
         private void CallPositionChanged(float x, float y) => throw new global::System.NotImplementedException("RVA 0x54bf8bc");
         public override void Attach() => throw new global::System.NotImplementedException("RVA 0x54bfb6c");
         public override void Detach() => throw new global::System.NotImplementedException("RVA 0x54bfba0");
-        public TransformComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.TransformComponent..ctor"); }
+        public TransformComponent() { }
     }
 }

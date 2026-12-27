@@ -21,7 +21,7 @@ namespace Assets.Core.Sync.Views.Builder.UI
         private global::Assets.Core.Sync.Models.AvailableBuilderItemInfo[] _items;
         private string _selectedItemId;
         public event global::System.Action<string> ItemClicked;
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x54af638");
+        private void Awake() { }
         public void Init(global::Assets.Core.Manager.GameManager gameManager) => throw new global::System.NotImplementedException("RVA 0x54af7ec");
         public void SetItems(global::Assets.Core.Sync.Models.AvailableBuilderItemInfo[] items) => throw new global::System.NotImplementedException("RVA 0x54af87c");
         public void SetState(global::Assets.Core.Sync.Models.BuilderItemsState state) => throw new global::System.NotImplementedException("RVA 0x54af884");
@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views.Builder.UI
         private global::UnityEngine.GameObject OnItemAdd(int itemIndex) => throw new global::System.NotImplementedException("RVA 0x54afb0c");
         private void OnItemRemove(int itemIndex, global::UnityEngine.GameObject itemGameObject) => throw new global::System.NotImplementedException("RVA 0x54afcc4");
         private void OnItemClick(int itemIndex, global::UnityEngine.GameObject itemGameObject) => throw new global::System.NotImplementedException("RVA 0x54afd74");
-        public BuilderItemListView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Builder.UI.BuilderItemListView..ctor"); }
+        public BuilderItemListView() { }
     }
 }

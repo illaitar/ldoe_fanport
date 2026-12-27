@@ -30,6 +30,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         public void SetLockedText(string text) => throw new global::System.NotImplementedException("RVA 0x5412c00");
         public void SetNew(bool isNew) => throw new global::System.NotImplementedException("RVA 0x5412c18");
         void global::UnityEngine.EventSystems.IPointerClickHandler.OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5412c24");
-        public SquadLocationCollapsedView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadLocationCollapsedView..ctor"); }
+        public SquadLocationCollapsedView() { }
     }
 }

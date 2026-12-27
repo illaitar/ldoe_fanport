@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Models
         private class OrderedSimpleViewComparer : global::System.Collections.Generic.IComparer<global::Assets.Core.Sync.Views.OrderedSimpleView>
         {
             public int Compare(global::Assets.Core.Sync.Views.OrderedSimpleView x, global::Assets.Core.Sync.Views.OrderedSimpleView y) => throw new global::System.NotImplementedException("RVA 0x54a2964");
-            public OrderedSimpleViewComparer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Models.ReorderSimpleViewModel.OrderedSimpleViewComparer..ctor"); }
+            public OrderedSimpleViewComparer() { }
         }
 
         protected override global::System.Collections.Generic.IComparer<global::Assets.Core.Sync.Views.OrderedSimpleView> Comparer { get; }

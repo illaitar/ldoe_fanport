@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Utils.ReadOnlyList
         {
             get => throw new global::System.NotImplementedException("RVA 0x79cfd70");
         }
-        public ReadOnlyList(global::System.Collections.Generic.IList<T> list) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.ReadOnlyList.ReadOnlyList`1..ctor"); }
+        public ReadOnlyList(global::System.Collections.Generic.IList<T> list) { }
         public int IndexOf(T item) => throw new global::System.NotImplementedException("RVA 0x79cfba0");
         public global::System.Collections.Generic.IEnumerator<T> GetEnumerator() => throw new global::System.NotImplementedException("RVA 0x79cfc48");
         global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => throw new global::System.NotImplementedException("RVA 0x79cfcd4");

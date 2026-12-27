@@ -10,7 +10,7 @@ namespace Assets.Core.Game.Dialogs.DeliveryContracts.States
         protected readonly global::Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractsViewModel _viewModel;
         protected readonly global::Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractsDialogContainer _container;
         protected readonly global::Assets.Core.Game.Dialogs.DeliveryContracts.Descriptions.DeliveryViewDescription _viewDescription;
-        protected DeliveryContractsDialogStateBase(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractsDialogContainer container, global::Assets.Core.Game.Dialogs.DeliveryContracts.Descriptions.DeliveryViewDescription viewDescription, global::Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractsViewModel viewModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.DeliveryContracts.States.DeliveryContractsDialogStateBase..ctor"); }
+        protected DeliveryContractsDialogStateBase(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractsDialogContainer container, global::Assets.Core.Game.Dialogs.DeliveryContracts.Descriptions.DeliveryViewDescription viewDescription, global::Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractsViewModel viewModel) { }
         public void Init() => throw new global::System.NotImplementedException("RVA 0x51fe3bc");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x51ff044");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x51ff00c");

@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Dialog.StorageRent.Views
         }
         public void SetCaption(string caption) => throw new global::System.NotImplementedException("RVA 0x54622ec");
         public void SetDescription(string description) => throw new global::System.NotImplementedException("RVA 0x5462304");
-        public StorageRentPlanView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.StorageRent.Views.StorageRentPlanView..ctor"); }
+        public StorageRentPlanView() { }
     }
 }

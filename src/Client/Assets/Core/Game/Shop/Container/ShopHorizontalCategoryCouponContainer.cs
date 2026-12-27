@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Container
         public global::UnityEngine.UI.Image Icon;
         public global::UnityEngine.GameObject TimerGO;
         public global::TMPro.CustomText Timer;
-        public ShopHorizontalCategoryCouponContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Container.ShopHorizontalCategoryCouponContainer..ctor"); }
+        public ShopHorizontalCategoryCouponContainer() { }
     }
 }

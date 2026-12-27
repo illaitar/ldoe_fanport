@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.EventLetter
         public string Button2Label { get; }
         public string Button1RewardId { get; }
         public string Button2RewardId { get; }
-        public EventLetterPageViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventLetter.EventLetterPageViewDescription..ctor"); }
+        public EventLetterPageViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.TargetSystem.Views
         private global::UnityEngine.Transform _target;
         public void Attach(global::UnityEngine.Transform target, float targetMarkSize) => throw new global::System.NotImplementedException("RVA 0x54d9c38");
         public void Dettach() => throw new global::System.NotImplementedException("RVA 0x54d9cac");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x54d9cd8");
-        public TargetMarkView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Views.TargetMarkView..ctor"); }
+        private void Update() { }
+        public TargetMarkView() { }
     }
 }

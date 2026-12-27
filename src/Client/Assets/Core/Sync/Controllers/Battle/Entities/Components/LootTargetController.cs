@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent _targetTriggers;
         private readonly global::UnityEngine.Mesh _miniMapIconMesh;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.Components.LootInventoryEmptiedController _serverInventoryController;
-        public LootTargetController(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container, global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView view, global::UnityEngine.Mesh miniMapIconMesh) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.LootTargetController..ctor"); }
+        public LootTargetController(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container, global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView view, global::UnityEngine.Mesh miniMapIconMesh) { }
         private void EnableLoot() => throw new global::System.NotImplementedException("RVA 0x574805c");
         private void DisableLoot() => throw new global::System.NotImplementedException("RVA 0x57481d4");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x5731570");

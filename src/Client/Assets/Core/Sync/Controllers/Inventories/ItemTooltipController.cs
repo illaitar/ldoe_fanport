@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::Assets.Core.Sync.Controllers.Inventories.IItemClickableView _view;
         private readonly global::Models.Model.InventoryItem.IInventoryItemDescription _item;
         private bool _isPointerDown;
-        public ItemTooltipController(global::Assets.Core.Sync.Controllers.Inventories.IItemClickableView view, global::Models.Model.InventoryItem.IInventoryItemDescription item, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.ItemTooltipController..ctor"); }
+        public ItemTooltipController(global::Assets.Core.Sync.Controllers.Inventories.IItemClickableView view, global::Models.Model.InventoryItem.IInventoryItemDescription item, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip) { }
         private void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5605a9c");
         private void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5605ac4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5605c58");

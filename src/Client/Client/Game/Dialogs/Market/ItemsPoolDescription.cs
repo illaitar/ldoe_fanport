@@ -9,6 +9,6 @@ namespace Client.Game.Dialogs.Market
         public int VipLevel { get; }
         public global::System.Collections.Generic.List<global::Client.Game.Dialogs.Market.ItemDescription> Items { get; }
         public string LockedCaption { get; }
-        public ItemsPoolDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.ItemsPoolDescription..ctor"); }
+        public ItemsPoolDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

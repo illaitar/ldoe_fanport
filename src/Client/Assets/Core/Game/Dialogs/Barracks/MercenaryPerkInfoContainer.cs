@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         public global::TMPro.CustomText DescriptionTerm;
         public global::Assets.Core.Game.UI.State.StateGameObject CooldownActiveState;
         public global::TMPro.CustomText CooldownText;
-        public MercenaryPerkInfoContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.MercenaryPerkInfoContainer..ctor"); }
+        public MercenaryPerkInfoContainer() { }
     }
 }

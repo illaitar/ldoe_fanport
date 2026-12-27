@@ -22,6 +22,10 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward.CommonStackReward.Inv
         public IEnumerable<CommonInventoriesContext> GetInventories(IEntity entity)
         {
             Player player = entity.Context.Player;
+            if (player?.ShopInbox?.Items == null)
+            {
+                yield break;
+            }
             yield return CommonInventoriesContext.BuildInboxItemsContext(player.ShopInbox.Items, player);
         }
     }

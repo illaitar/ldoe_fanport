@@ -47,6 +47,6 @@ namespace Assets.Core.Sync.TargetSystem.Views
         public override void SetActive(bool active) => throw new global::System.NotImplementedException("RVA 0x54d9ee8");
         public void CallRemoved() => throw new global::System.NotImplementedException("RVA 0x54d9f34");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x54d9fc8");
-        public TargetTriggerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Views.TargetTriggerView..ctor"); }
+        public TargetTriggerView() { }
     }
 }

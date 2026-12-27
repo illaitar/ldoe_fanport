@@ -16,7 +16,7 @@ namespace Core.Sync.Controllers.Ui.Chat
         {
             get => throw new global::System.NotImplementedException("RVA 0x570826c");
         }
-        public ChatFriendController(global::LdoeClient.Models.Friends.IFriendModel friendModel, global::Core.Sync.Views.Chat.ChatFriendView chatFriendView) { throw new global::System.NotImplementedException("RVA Core.Sync.Controllers.Ui.Chat.ChatFriendController..ctor"); }
+        public ChatFriendController(global::LdoeClient.Models.Friends.IFriendModel friendModel, global::Core.Sync.Views.Chat.ChatFriendView chatFriendView) { }
         private void OnSelected() => throw new global::System.NotImplementedException("RVA 0x5708230");
         public void UpdateMessageCount(int count) => throw new global::System.NotImplementedException("RVA 0x5708250");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5708274");

@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Social
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement LeaderboardButtonVisibleRequirement { get; }
         public string CoopKeysGiftPackId { get; }
         public string CoopClanTournamentPointsIcon { get; }
-        public SocialDialogDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.SocialDialogDescription..ctor"); }
+        public SocialDialogDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

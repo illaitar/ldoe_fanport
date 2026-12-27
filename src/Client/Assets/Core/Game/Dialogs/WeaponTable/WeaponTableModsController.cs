@@ -120,7 +120,7 @@ namespace Assets.Core.Game.Dialogs.WeaponTable
         // PORTED_RVA: 0x4dba7a4
         private async void ApplyToInventory()
         {
-            _manager.SoundManager.PlaySound(_weaponView.IsSteelarm ? "sounds/interface/modify_melee_upgrade" : "sounds/interface/weapon_modify_upgrade");
+            _manager.SoundManager.PlaySound(_weaponView.IsSteelarm ? "sounds_interface_modify_melee_upgrade" : "sounds_interface_weapon_modify_upgrade");
             WeaponInventoryStack[] allStacks = _manager.Player.Character.Inventories.Stacks
                 .Concat(_manager.Player.Character.Equip.Stacks)
                 .OfType<WeaponInventoryStack>()
@@ -165,7 +165,7 @@ namespace Assets.Core.Game.Dialogs.WeaponTable
         // PORTED_RVA: 0x4dbaa10
         private async void ApplyPresetClickHandler()
         {
-            _manager.SoundManager.PlaySound(_weaponView.IsSteelarm ? "sounds/interface/modify_melee_upgrade" : "sounds/interface/weapon_modify_upgrade");
+            _manager.SoundManager.PlaySound(_weaponView.IsSteelarm ? "sounds_interface_modify_melee_upgrade" : "sounds_interface_weapon_modify_upgrade");
             _container.Notify.ShowNotify(ModeCheckResult.PresetApply);
             _tempStack = ApplyPreset(_tempStack);
             await TryToApplyModes(_stack, _tempStack);
@@ -219,7 +219,7 @@ namespace Assets.Core.Game.Dialogs.WeaponTable
         // PORTED_RVA: 0x4dbb020
         private async void OnApplyButtonClick()
         {
-            _manager.SoundManager.PlaySound(_weaponView.IsSteelarm ? "sounds/interface/modify_melee_upgrade" : "sounds/interface/weapon_modify_upgrade");
+            _manager.SoundManager.PlaySound(_weaponView.IsSteelarm ? "sounds_interface_modify_melee_upgrade" : "sounds_interface_weapon_modify_upgrade");
             await TryToApplyModes(_stack, _tempStack);
         }
 
@@ -447,7 +447,7 @@ namespace Assets.Core.Game.Dialogs.WeaponTable
         // PORTED_RVA: 0x4dbcc88
         private void OnSelectMode(TableModeItemController modeItem)
         {
-            _manager.SoundManager.PlaySound(_weaponView.IsSteelarm ? "sounds/interface/modify_melee" : "sounds/interface/weapon_modify");
+            _manager.SoundManager.PlaySound(_weaponView.IsSteelarm ? "sounds_interface_modify_melee" : "sounds_interface_weapon_modify");
             WeaponSlot currentSlot = _tempStack.GetSlot(_currentSlot.slotId);
             ModeCheckResult status = GetAvailableStatus(currentSlot, modeItem);
             if (status == ModeCheckResult.Available)

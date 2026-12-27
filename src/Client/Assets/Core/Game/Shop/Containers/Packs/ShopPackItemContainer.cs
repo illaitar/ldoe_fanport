@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
         public void SetElementalModifierActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x49e8508");
         public void SetElementalModifierSpriteItem(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x49e85a4");
         public void SetElementalModifierDescription(string description) => throw new global::System.NotImplementedException("RVA 0x49e863c");
-        public ShopPackItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopPackItemContainer..ctor"); }
+        public ShopPackItemContainer() { }
     }
 }

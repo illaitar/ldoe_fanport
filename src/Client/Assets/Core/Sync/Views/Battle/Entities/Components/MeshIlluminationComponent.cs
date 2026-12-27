@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         }
         public void DrillTempUp(float drillTemperature) => throw new global::System.NotImplementedException("RVA 0x54bca04");
         public void OnRage(float rageTemperature) => throw new global::System.NotImplementedException("RVA 0x54bcaf0");
-        public MeshIlluminationComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.MeshIlluminationComponent..ctor"); }
+        public MeshIlluminationComponent() { }
     }
 }

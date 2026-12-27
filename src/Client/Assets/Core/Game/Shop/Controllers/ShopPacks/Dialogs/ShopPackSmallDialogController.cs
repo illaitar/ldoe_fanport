@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
     {
         protected override void InitContent() => throw new global::System.NotImplementedException("RVA 0x49d5e78");
         private bool TrySetupPoolPackTexts(global::Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackSmallDialogContainer container) => throw new global::System.NotImplementedException("RVA 0x49d6054");
-        public ShopPackSmallDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackSmallDialogController..ctor"); }
+        public ShopPackSmallDialogController() { }
     }
 }

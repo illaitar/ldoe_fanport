@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::LdoeClient.Models.Builder.BuilderModel _builderModel;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.BaseBuilderComponent _view;
         private readonly global::Assets.Core.Game.Dialogs.SystemNotificationDialog _systemNotificationDialog;
-        public BuilderComponentController(global::LdoeClient.Models.Battle.Entities.IFurnitureEntityModel model, global::LdoeClient.Models.Builder.BuilderModel builderModel, global::Assets.Core.Sync.Views.Battle.Entities.Components.BaseBuilderComponent view, global::Assets.Core.Game.Dialogs.SystemNotificationDialog systemNotificationDialog) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.BuilderComponentController..ctor"); }
+        public BuilderComponentController(global::LdoeClient.Models.Battle.Entities.IFurnitureEntityModel model, global::LdoeClient.Models.Builder.BuilderModel builderModel, global::Assets.Core.Sync.Views.Battle.Entities.Components.BaseBuilderComponent view, global::Assets.Core.Game.Dialogs.SystemNotificationDialog systemNotificationDialog) { }
         private void OnSelected() => throw new global::System.NotImplementedException("RVA 0x5743d18");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5744180");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5744210");

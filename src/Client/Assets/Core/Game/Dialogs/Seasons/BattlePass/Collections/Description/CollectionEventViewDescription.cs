@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Collections.Description
         public string RequirementId { get; }
         public string ReceivedRequirementId { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Collections.Description.CollectionEventItemViewDescription> Items { get; }
-        public CollectionEventViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Collections.Description.CollectionEventViewDescription..ctor"); }
+        public CollectionEventViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

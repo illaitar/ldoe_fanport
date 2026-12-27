@@ -29,6 +29,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e567a0");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e5687c");
         public void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e568b8");
-        public BattlePassBestRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel.BattlePassBestRewardController..ctor"); }
+        public BattlePassBestRewardController() { }
     }
 }

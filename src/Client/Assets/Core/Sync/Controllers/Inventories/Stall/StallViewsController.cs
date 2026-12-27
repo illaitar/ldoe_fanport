@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
     {
         private readonly global::Assets.Core.Sync.Controllers.Inventories.Stall.IStallViewsView _view;
         private readonly global::LdoeClient.Models.Battle.Stalls.IStallViewsModel _model;
-        public StallViewsController(global::Assets.Core.Sync.Controllers.Inventories.Stall.IStallViewsView view, global::LdoeClient.Models.Battle.Stalls.IStallViewsModel model) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.StallViewsController..ctor"); }
+        public StallViewsController(global::Assets.Core.Sync.Controllers.Inventories.Stall.IStallViewsView view, global::LdoeClient.Models.Battle.Stalls.IStallViewsModel model) { }
         private void UpdateViews() => throw new global::System.NotImplementedException("RVA 0x56278c0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56279e0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5627ad8");

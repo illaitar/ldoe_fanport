@@ -16,7 +16,7 @@ namespace Assets.Core.Game.Shop.Controllers
         {
             get => throw new global::System.NotImplementedException("RVA 0x492b4dc");
         }
-        public InboxNameSearchFilter(global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxNameSearchFilter..ctor"); }
+        public InboxNameSearchFilter(global::Assets.Core.Manager.GameManager manager) { }
         public void SetSearchText(string text) => throw new global::System.NotImplementedException("RVA 0x4929b88");
         public void Filter(global::System.Collections.Generic.ICollection<global::Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.IInboxItemControllerDataProvider> collection, string tabTag) => throw new global::System.NotImplementedException("RVA 0x4929428");
     }

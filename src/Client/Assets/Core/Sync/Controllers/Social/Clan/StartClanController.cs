@@ -17,7 +17,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan
         {
             get => throw new global::System.NotImplementedException("RVA 0x55c3644");
         }
-        public StartClanController(global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext, global::Assets.Core.Sync.Views.Dialog.Social.Clan.StartClanView view, global::Assets.Core.Sync.Views.Social.Clan.ClanTimerView timerView) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.StartClanController..ctor"); }
+        public StartClanController(global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext, global::Assets.Core.Sync.Views.Dialog.Social.Clan.StartClanView view, global::Assets.Core.Sync.Views.Social.Clan.ClanTimerView timerView) { }
         private void OnJoinClicked() => throw new global::System.NotImplementedException("RVA 0x55c3310");
         private void OnCreateClicked() => throw new global::System.NotImplementedException("RVA 0x55c33f4");
         private void CheckTimer() => throw new global::System.NotImplementedException("RVA 0x55c34d8");

@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
         public global::TMPro.CustomText DailyRewardsCaption { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Game.Shop.RewardInfo.RewardCell BuyRewardCell { get; private set; }
-        public SubscriptionItemRewardsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.SubscriptionItemRewardsContainer..ctor"); }
+        public SubscriptionItemRewardsContainer() { }
     }
 }

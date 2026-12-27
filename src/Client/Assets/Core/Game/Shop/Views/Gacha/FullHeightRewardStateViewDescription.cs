@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Shop.Views.Gacha
         public string RareAnimationSound { get; }
         public string SuperRareAnimationSound { get; }
         public string SuperUltraRareAnimationSound { get; }
-        public FullHeightRewardStateViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Gacha.FullHeightRewardStateViewDescription..ctor"); }
+        public FullHeightRewardStateViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public string GetAnimationSound(int rarity) => throw new global::System.NotImplementedException("RVA 0x48a79ec");
     }
 }

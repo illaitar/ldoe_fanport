@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
         public global::TMPro.CustomText LastChanceTimer { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::UnityEngine.UI.Button Button { get; private set; }
-        public SubscriptionButtonContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.SubscriptionButtonContainer..ctor"); }
+        public SubscriptionButtonContainer() { }
     }
 }

@@ -21,7 +21,7 @@ namespace Assets.Core.Sync.Controllers.Builder
         {
             get => throw new global::System.NotImplementedException("RVA 0x56a255c");
         }
-        public SyncCameraController(global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::LdoeClient.Utils.ICameraModel cameraModel, global::Assets.Core.Manager.ModelViews.CameraModelView cameraModelView, global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, global::Assets.Core.Game.Battle.CameraSystem.CameraSystemController cameraSystemController, global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription, global::Assets.Core.Models.Sync.Apartment.CameraLocationSize cameraLocationSize) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.SyncCameraController..ctor"); }
+        public SyncCameraController(global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::LdoeClient.Utils.ICameraModel cameraModel, global::Assets.Core.Manager.ModelViews.CameraModelView cameraModelView, global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, global::Assets.Core.Game.Battle.CameraSystem.CameraSystemController cameraSystemController, global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription, global::Assets.Core.Models.Sync.Apartment.CameraLocationSize cameraLocationSize) { }
         private void PrepareGrid() => throw new global::System.NotImplementedException("RVA 0x56a1418");
         private void OnModeChanged(bool isEnable) => throw new global::System.NotImplementedException("RVA 0x56a15f4");
         public void MonoUpdate() => throw new global::System.NotImplementedException("RVA 0x56a226c");

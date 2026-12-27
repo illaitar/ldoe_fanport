@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Controllers.Social.Settings
         private readonly global::System.Collections.Generic.Dictionary<global::LdoeClient.Models.Chat.MessageValue.TagValues.TagValue, global::Assets.Core.Sync.Controllers.Social.Settings.BlackListUserController> _controllers;
         private string _tagName;
         private long _tagIndex;
-        public BlackListController(global::LdoeClient.Models.Chat.IBlackListModel model, global::LdoeClient.Models.IUserModel userModel, global::Assets.Core.Sync.Views.Social.Settings.BlackListView view, global::Assets.Core.Manager.ObjectsCacheManager cacheManager, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogsController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Settings.BlackListController..ctor"); }
+        public BlackListController(global::LdoeClient.Models.Chat.IBlackListModel model, global::LdoeClient.Models.IUserModel userModel, global::Assets.Core.Sync.Views.Social.Settings.BlackListView view, global::Assets.Core.Manager.ObjectsCacheManager cacheManager, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogsController) { }
         private void OnAdded(global::LdoeClient.Models.Chat.MessageValue.TagValues.TagValue value) => throw new global::System.NotImplementedException("RVA 0x558d284");
         private void OnRemoved(global::LdoeClient.Models.Chat.MessageValue.TagValues.TagValue value) => throw new global::System.NotImplementedException("RVA 0x558d468");
         private void Create(global::LdoeClient.Models.Chat.MessageValue.TagValues.TagValue value) => throw new global::System.NotImplementedException("RVA 0x558d350");

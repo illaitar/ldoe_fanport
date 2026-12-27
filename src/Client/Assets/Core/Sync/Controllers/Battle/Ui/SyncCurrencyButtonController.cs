@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Ui
         private readonly global::Assets.Core.Sync.TargetSystem.Views.ISyncCurrencyButtonView _syncCurrencyButtonView;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogs;
         private readonly global::LdoeClient.Models.Battle.IBattleModel _battleModel;
-        public SyncCurrencyButtonController(global::Assets.Core.Models.Sync.ISyncCurrencyHighlightModel syncCurrencyHighlightModel, global::Assets.Core.Sync.TargetSystem.Views.ISyncCurrencyButtonView syncCurrencyButtonView, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogsController, global::LdoeClient.Models.Battle.IBattleModel battleModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Ui.SyncCurrencyButtonController..ctor"); }
+        public SyncCurrencyButtonController(global::Assets.Core.Models.Sync.ISyncCurrencyHighlightModel syncCurrencyHighlightModel, global::Assets.Core.Sync.TargetSystem.Views.ISyncCurrencyButtonView syncCurrencyButtonView, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogsController, global::LdoeClient.Models.Battle.IBattleModel battleModel) { }
         private void OnButtonClick() => throw new global::System.NotImplementedException("RVA 0x56b5518");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56b5604");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56b5868");

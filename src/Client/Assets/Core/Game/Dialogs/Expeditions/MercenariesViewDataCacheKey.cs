@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
     {
         public string CharacterId { get; set; }
         public string WeaponId { get; set; }
-        public MercenariesViewDataCacheKey(string characterId, string weaponId) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.MercenariesViewDataCacheKey..ctor"); }
+        public MercenariesViewDataCacheKey(string characterId, string weaponId) { this = default; }
     }
 }

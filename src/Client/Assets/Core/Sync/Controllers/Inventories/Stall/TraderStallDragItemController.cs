@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
     {
         private readonly global::Assets.Core.Sync.Controllers.Inventories.Drag.DragAndDropModel<global::LdoeClient.Models.Inventories.InventorySlotValue, string> _dragAndDropModel;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogs;
-        public TraderStallDragItemController(global::Assets.Core.Sync.Controllers.Inventories.Drag.DragAndDropModel<global::LdoeClient.Models.Inventories.InventorySlotValue, string> dragAndDropModel, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.TraderStallDragItemController..ctor"); }
+        public TraderStallDragItemController(global::Assets.Core.Sync.Controllers.Inventories.Drag.DragAndDropModel<global::LdoeClient.Models.Inventories.InventorySlotValue, string> dragAndDropModel, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { }
         private void OnDroppedInStall(global::LdoeClient.Models.Inventories.InventorySlotValue fromSlot, string toSlot) => throw new global::System.NotImplementedException("RVA 0x5628fc0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5629074");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x562913c");

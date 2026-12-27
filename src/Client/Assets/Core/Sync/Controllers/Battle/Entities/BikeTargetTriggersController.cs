@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent _targetTriggers;
         private readonly global::LdoeClient.Models.Fields.StringField _owner;
         private readonly string _playerId;
-        public BikeTargetTriggersController(global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent targetTriggers, global::LdoeClient.Models.Fields.StringField owner, string playerId) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.BikeTargetTriggersController..ctor"); }
+        public BikeTargetTriggersController(global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent targetTriggers, global::LdoeClient.Models.Fields.StringField owner, string playerId) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x57276fc");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5727798");
     }

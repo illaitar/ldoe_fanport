@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         public global::TMPro.CustomText Description;
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ReputationEventRewardController[] Rewards;
-        public ReputationEventNpcInfoContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ReputationEventNpcInfoContainer..ctor"); }
+        public ReputationEventNpcInfoContainer() { }
     }
 }

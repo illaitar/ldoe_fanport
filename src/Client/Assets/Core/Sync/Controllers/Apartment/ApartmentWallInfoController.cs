@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Apartment
         private readonly global::Models.Model.Long.ILong _popularityModel;
         private readonly global::Assets.Core.Sync.Views.Apartment.ApartmentView _view;
         private readonly global::LdoeClient.Models.IUserModel _userModel;
-        public ApartmentWallInfoController(global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel, global::Models.Model.Long.ILong popularityModel, global::Assets.Core.Sync.Views.Apartment.ApartmentView view, global::LdoeClient.Models.IUserModel userModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.ApartmentWallInfoController..ctor"); }
+        public ApartmentWallInfoController(global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel, global::Models.Model.Long.ILong popularityModel, global::Assets.Core.Sync.Views.Apartment.ApartmentView view, global::LdoeClient.Models.IUserModel userModel) { }
         private void UpdatePopularity() => throw new global::System.NotImplementedException("RVA 0x57626d8");
         private void SetName() => throw new global::System.NotImplementedException("RVA 0x5762794");
         private void OnValueChanged(global::Models.Model.Long.ILong model, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x5762bc0");

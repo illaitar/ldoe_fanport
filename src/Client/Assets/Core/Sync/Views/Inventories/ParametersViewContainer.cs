@@ -34,6 +34,6 @@ namespace Assets.Core.Sync.Views.Inventories
         public void SetGearScoreVisible(bool isVisible) => throw new global::System.NotImplementedException("RVA 0x543029c");
         private void ChangeIntParameter(global::Client.UI.Common.ResourceView.StatLabelComponent label, bool anim, int parameter, ref int currentParameter) => throw new global::System.NotImplementedException("RVA 0x5430078");
         private void ChangeDoubleParameter(global::Client.UI.Common.ResourceView.StatLabelComponent label, bool anim, float parameter, ref float currentParameter) => throw new global::System.NotImplementedException("RVA 0x5430120");
-        public ParametersViewContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.ParametersViewContainer..ctor"); }
+        public ParametersViewContainer() { }
     }
 }

@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.PackLogic
     {
         public ShopPackHeaderLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackHeaderLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackHeaderLogicContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackHeaderLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackHeaderLogicContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackHeaderLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4912448");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x4912500");
+        public override void Update() { }
     }
 }

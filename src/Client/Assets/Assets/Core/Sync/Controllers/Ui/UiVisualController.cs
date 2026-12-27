@@ -12,7 +12,7 @@ namespace Assets.Assets.Core.Sync.Controllers.Ui
         {
             get => throw new global::System.NotImplementedException("RVA 0x53e06fc");
         }
-        public UiVisualController(global::Assets.Core.Sync.Controllers.Ui.SyncUiController syncUiController) { throw new global::System.NotImplementedException("RVA Assets.Assets.Core.Sync.Controllers.Ui.UiVisualController..ctor"); }
+        public UiVisualController(global::Assets.Core.Sync.Controllers.Ui.SyncUiController syncUiController) { }
         private void SetUiVisible(bool enable) => throw new global::System.NotImplementedException("RVA 0x53e062c");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x53e0714");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x53e07a4");

@@ -17,7 +17,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.TakeDamage
         {
             get => throw new global::System.NotImplementedException("RVA 0x575066c");
         }
-        public CharacterDamageComponent(global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView view, global::Assets.Core.Models.Sync.SyncCharacterViewDescription viewDescription, bool isMan, global::Assets.Core.Sync.SyncQualityOptions qualityOptions, bool isPlayer) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.TakeDamage.CharacterDamageComponent..ctor"); }
+        public CharacterDamageComponent(global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView view, global::Assets.Core.Models.Sync.SyncCharacterViewDescription viewDescription, bool isMan, global::Assets.Core.Sync.SyncQualityOptions qualityOptions, bool isPlayer) { }
         public void TakeDamage(global::UnityEngine.Vector3 sourcePosition, string weapon, int hitState, bool useTargetBlood, bool useTargetChips, bool fromPlayer) => throw new global::System.NotImplementedException("RVA 0x57502e0");
         private void StartHitReaction(global::UnityEngine.Vector3 sourcePosition) => throw new global::System.NotImplementedException("RVA 0x57503d4");
         private void PlaySfx(global::UnityEngine.Vector3 sourcePosition, bool useTargetBlood) => throw new global::System.NotImplementedException("RVA 0x575043c");

@@ -9,6 +9,6 @@ namespace Assets.Core.Sync.Views.Dialog.Business
         private global::TMPro.CustomText _fromCountLabel;
         public void SetFromCount(int fromCount, bool isShort = false) => throw new global::System.NotImplementedException("RVA 0x5480150");
         public override void SetColor(global::UnityEngine.Color color) => throw new global::System.NotImplementedException("RVA 0x5480224");
-        public FromItemCountView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Business.FromItemCountView..ctor"); }
+        public FromItemCountView() { }
     }
 }

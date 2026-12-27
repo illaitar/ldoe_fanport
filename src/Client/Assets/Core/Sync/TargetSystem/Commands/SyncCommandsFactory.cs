@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
     {
         private readonly global::Assets.Core.Sync.Contexts.CommandGenerateContext _context;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.PlayerCharacterView _playerView;
-        public SyncCommandsFactory(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, global::Assets.Core.Sync.Views.Battle.Entities.PlayerCharacterView playerView) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.SyncCommandsFactory..ctor"); }
+        public SyncCommandsFactory(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, global::Assets.Core.Sync.Views.Battle.Entities.PlayerCharacterView playerView) { }
         public global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand Build(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view) => throw new global::System.NotImplementedException("RVA 0x54ea8f8");
         private global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand CreateOpenCoopStartDialogCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view) => throw new global::System.NotImplementedException("RVA 0x54f14fc");
         private global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand CreateLeaveToSyncMapCommand(global::Assets.Core.Sync.TargetSystem.Views.UseTargetTriggerView view) => throw new global::System.NotImplementedException("RVA 0x54ec9c0");

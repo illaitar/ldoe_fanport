@@ -36,6 +36,6 @@ namespace Assets.Core.Sync.Views.Ui.Skins
         public void SetSelection(bool value) => throw new global::System.NotImplementedException("RVA 0x5415690");
         public void SetCurrent(bool value) => throw new global::System.NotImplementedException("RVA 0x541569c");
         public void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54156a8");
-        public SyncSkinCellView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Skins.SyncSkinCellView..ctor"); }
+        public SyncSkinCellView() { }
     }
 }

@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         {
             get => throw new global::System.NotImplementedException("RVA 0x54be60c");
         }
-        public TargetFinderViewValue() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.TargetFinderViewValue..ctor"); }
+        public TargetFinderViewValue() { }
     }
 }

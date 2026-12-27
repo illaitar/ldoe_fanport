@@ -38,7 +38,7 @@ namespace Assets.Core.Models.Shop.Model
         {
             get => throw new global::System.NotImplementedException("RVA 0x5c00b6c");
         }
-        public ResetShopPackModelBase(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase shopPackDescription, global::Assets.Core.Game.Shop.Views.Packs.LimitTsShopPackDescription limitPurchaseDescription, global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.ResetShopPackModelBase..ctor"); }
+        public ResetShopPackModelBase(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase shopPackDescription, global::Assets.Core.Game.Shop.Views.Packs.LimitTsShopPackDescription limitPurchaseDescription, global::System.Collections.Generic.IDictionary<string, object> initNode) { }
         public void SetPurchaseQuantity(int quantity) => throw new global::System.NotImplementedException("RVA 0x5c00b90");
         public virtual void AddPurchaseQuantity(int amount) => throw new global::System.NotImplementedException("RVA 0x5c00884");
         public virtual void ResetModel() => throw new global::System.NotImplementedException("RVA 0x5c00894");

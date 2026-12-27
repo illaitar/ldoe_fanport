@@ -10,8 +10,8 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
         public bool HideLimitValue { get; private set; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement LimitVisibilityRequirement { get; }
         public global::System.Nullable<global::Assets.Core.Models.Shop.Model.Enums.PackType> LimitType { get; private set; }
-        public ShopPackModelLimitedLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackModelLimitedLogicViewDescription..ctor"); }
-        public ShopPackModelLimitedLogicViewDescription(string id, global::System.Nullable<global::Assets.Core.Models.Shop.Model.Enums.PackType> limitType, bool avoidSoldState) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackModelLimitedLogicViewDescription..ctor"); }
-        public ShopPackModelLimitedLogicViewDescription(string id, string type, global::System.Nullable<global::Assets.Core.Models.Shop.Model.Enums.PackType> limitType, bool avoidSoldState) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackModelLimitedLogicViewDescription..ctor"); }
+        public ShopPackModelLimitedLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
+        public ShopPackModelLimitedLogicViewDescription(string id, global::System.Nullable<global::Assets.Core.Models.Shop.Model.Enums.PackType> limitType, bool avoidSoldState) : base(id, (global::System.Collections.Generic.IDictionary<string, object>)default) { }
+        public ShopPackModelLimitedLogicViewDescription(string id, string type, global::System.Nullable<global::Assets.Core.Models.Shop.Model.Enums.PackType> limitType, bool avoidSoldState) : base(id, (global::System.Collections.Generic.IDictionary<string, object>)default) { }
     }
 }

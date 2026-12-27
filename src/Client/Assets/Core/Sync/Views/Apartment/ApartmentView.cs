@@ -39,6 +39,6 @@ namespace Assets.Core.Sync.Views.Apartment
         public void SetBuilderGridEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x54c69d8");
         public void SetLikes(int count) => throw new global::System.NotImplementedException("RVA 0x54c69e4");
         public void SetEnableLikes(bool value) => throw new global::System.NotImplementedException("RVA 0x54c6a68");
-        public ApartmentView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Apartment.ApartmentView..ctor"); }
+        public ApartmentView() { }
     }
 }

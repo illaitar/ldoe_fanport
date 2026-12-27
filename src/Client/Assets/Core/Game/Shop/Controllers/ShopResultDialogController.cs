@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Shop.Controllers
         protected override void OnHidden() => throw new global::System.NotImplementedException("RVA 0x4937844");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x4937878");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x49378ac");
-        public ShopResultDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopResultDialogController..ctor"); }
+        public ShopResultDialogController() { }
     }
 }

@@ -30,7 +30,7 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States
         // PORTED_RVA: 0x500f17c
         protected virtual void OnRequirementButtonClick()
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
         }
 
         // PORTED_RVA: 0x500f2a0

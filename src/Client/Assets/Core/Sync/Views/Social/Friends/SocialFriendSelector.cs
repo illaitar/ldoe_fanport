@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.Views.Social.Friends
     public class SocialFriendSelector
     {
         public readonly global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Sync.Controllers.Social.Friends.SocialFriendController> CurrentSelected;
-        public SocialFriendSelector() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Friends.SocialFriendSelector..ctor"); }
+        public SocialFriendSelector() { }
     }
 }

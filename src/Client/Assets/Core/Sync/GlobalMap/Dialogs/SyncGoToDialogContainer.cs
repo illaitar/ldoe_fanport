@@ -129,6 +129,6 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs
         {
             get => throw new global::System.NotImplementedException("RVA 0x5512d08");
         }
-        public SyncGoToDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.SyncGoToDialogContainer..ctor"); }
+        public SyncGoToDialogContainer() { }
     }
 }

@@ -25,7 +25,14 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition
         // PORTED_RVA: 0x46c48f8
         public static void ReleaseNode(IBehaviourNodeCondition node)
         {
-            Pool[node.GetType()].Enqueue(node);
+            Type type = node.GetType();
+            if (!Pool.TryGetValue(type, out Queue<IBehaviourNodeCondition> queue))
+            {
+                queue = new Queue<IBehaviourNodeCondition>();
+                Pool.Add(type, queue);
+            }
+
+            queue.Enqueue(node);
         }
 
         // PORTED_RVA: 0x46c49b0

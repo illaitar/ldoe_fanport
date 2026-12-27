@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
         private readonly global::Assets.Core.Manager.ModelViews.DialogModelView _dialogsModel;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
         private readonly string _stallPrefabKey;
-        public SyncStallSkinButtonController(global::Assets.Core.Sync.Views.Ui.UiPointerObject buttonView, global::Assets.Core.Manager.ModelViews.DialogModelView dialogsModel, global::Assets.Core.Manager.SoundManager soundManager, string stallPrefabKey) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.SyncStallSkinButtonController..ctor"); }
+        public SyncStallSkinButtonController(global::Assets.Core.Sync.Views.Ui.UiPointerObject buttonView, global::Assets.Core.Manager.ModelViews.DialogModelView dialogsModel, global::Assets.Core.Manager.SoundManager soundManager, string stallPrefabKey) { }
         private void OnClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5627c40");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5627da8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5627e50");

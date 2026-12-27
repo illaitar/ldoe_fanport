@@ -28,7 +28,7 @@ namespace Assets.Core.Game.Dialogs.ChopperMods
         // PORTED_RVA: 0x5278564
         public TransportSoundDescription(IDictionary<string, object> descrNode)
         {
-            NitroSound = descrNode.GetString("nitro_sound", "sounds/chopper/nitro");
+            NitroSound = descrNode.GetString("nitro_sound", "sounds_chopper_nitro");
             TransportCollisionHitSound = descrNode.GetString("collision_hit_sound", "");
             TransportIdleSound = descrNode.GetString("idle_sound", "");
             TransportRideSound = descrNode.GetString("ride_sound", "");

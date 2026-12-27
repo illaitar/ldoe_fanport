@@ -25,6 +25,6 @@ namespace Assets.Core.Models.Sync
         {
             get => throw new global::System.NotImplementedException("RVA 0x5ba6320");
         }
-        public SyncSelfItemsCollectionViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncSelfItemsCollectionViewDescription..ctor"); }
+        public SyncSelfItemsCollectionViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

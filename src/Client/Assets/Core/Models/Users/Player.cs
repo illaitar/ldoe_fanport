@@ -576,7 +576,14 @@ namespace Assets.Core.Models.Users
             NewMercenaries = new Mercenaries(this);
             Drone = new PlayerDroneModel(this);
             BattlerModelController = new BattlerModelController(this);
-            TrophyRoad = new TrophyRoadModel(Context, initNode.TryGetNode("trophy_road"));
+            try
+            {
+                TrophyRoad = new TrophyRoadModel(Context, initNode.TryGetNode("trophy_road"));
+            }
+            catch (NotImplementedException)
+            {
+                TrophyRoad = null;
+            }
             CompletedClanTournamentsModel = new CompletedClanTournamentsModel(this);
             FillNecessaryTempModels();
         }
@@ -637,7 +644,8 @@ namespace Assets.Core.Models.Users
             GlobalMapMovement = AddProperty("global_map", new GlobalMapMovement(this, _initNode.TryGetNode("global_map")));
             PlayerBuilderModel = AddProperty("builder", new PlayerBuilderModel(_initNode.TryGetNode("builder")));
             PlayerTraderModels = AddProperty("traders", new PlayerTraderModels(References, this, _initNode.TryGetNode("traders")));
-            // DISABLED_SCOPE: ShopInbox, ShopModel, ShopDotaGachas, ShopCumulativeBoxes excluded
+            ShopInbox = AddProperty("shop_inbox", new ShopInbox(Context, _initNode.TryGetNode("shop_inbox"), References.ShopInboxItemsDescription));
+            // DISABLED_SCOPE: ShopModel, ShopDotaGachas, ShopCumulativeBoxes excluded
             PlayerHealerModel = AddProperty("healer", new PlayerHealerModel(References.Healers["0"], RandomModels["healer_random"], _tsNow, _initNode.TryGetNode("healer")));
             PlayerInventories = AddProperty("player_inventories", new PlayerInventoriesModel(this, References, _initNode.TryGetNode("player_inventories")));
             Perks = AddProperty("perks", new global::Assets.Core.Models.PlayerPerks.PlayerPerks(this, References.PlayerPerks, _initNode.TryGetNode("perks"), RandomModels[References.PlayerPerks.PerkRandomId]));
@@ -779,9 +787,12 @@ namespace Assets.Core.Models.Users
                 calendarEventsSystem.Add(EventCalendar);
                 engine.Add(calendarEventsSystem);
             }
-            CommonRateSystem<IUpdated> playerShopsSystem = new CommonRateSystem<IUpdated>("player_shops", 1f);
-            playerShopsSystem.Add(PlayerShops);
-            engine.Add(playerShopsSystem);
+            if (PlayerShops != null)
+            {
+                CommonRateSystem<IUpdated> playerShopsSystem = new CommonRateSystem<IUpdated>("player_shops", 1f);
+                playerShopsSystem.Add(PlayerShops);
+                engine.Add(playerShopsSystem);
+            }
             if (SubscriptionsModel != null)
             {
                 CommonRateSystem<IUpdated> subscriptionsSystem = new CommonRateSystem<IUpdated>("subscriptions", 1f);

@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs.Tasks.Slums
         private readonly global::LdoeClient.Models.Battle.ITickModel _tickModel;
         private readonly global::LdoeClient.Models.ISlumsModel _slumsModel;
         private readonly global::Assets.Core.Sync.Views.Tasks.TaskTimerView _view;
-        public SlumsTasksTimerController(global::Framework.Legacy.Core.Now.INow now, global::LdoeClient.Models.Battle.ITickModel tickModel, global::LdoeClient.Models.ISlumsModel slumsModel, global::Assets.Core.Sync.Views.Tasks.TaskTimerView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.Tasks.Slums.SlumsTasksTimerController..ctor"); }
+        public SlumsTasksTimerController(global::Framework.Legacy.Core.Now.INow now, global::LdoeClient.Models.Battle.ITickModel tickModel, global::LdoeClient.Models.ISlumsModel slumsModel, global::Assets.Core.Sync.Views.Tasks.TaskTimerView view) { }
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x5516560");
         private void OnTasksChanged() => throw new global::System.NotImplementedException("RVA 0x5516808");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5516940");

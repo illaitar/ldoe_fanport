@@ -112,7 +112,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Spells
         public string PostCastSound { get; }
         public float SelectLocationThreshold { get; }
         public float SmoothSpeed { get; }
-        public SyncSpellViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Spells.SyncSpellViewDescription..ctor"); }
+        public SyncSpellViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public bool RandomStartSound(out string sound) => throw new global::System.NotImplementedException("RVA 0x56c0964");
         public bool RandomHitSound(out string sound) => throw new global::System.NotImplementedException("RVA 0x56c0a2c");
         public bool RandomOutSound(out string sound) => throw new global::System.NotImplementedException("RVA 0x56c0a6c");

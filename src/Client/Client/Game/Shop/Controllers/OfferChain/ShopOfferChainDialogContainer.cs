@@ -18,6 +18,6 @@ namespace Client.Game.Shop.Controllers.OfferChain
         [global::UnityEngine.HeaderAttribute("Items")]
         public global::UnityEngine.Transform ItemContainer;
         public global::Client.Game.Shop.Controllers.OfferChain.ShopOfferChainItemCellView CellViewPrefab;
-        public ShopOfferChainDialogContainer() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.OfferChain.ShopOfferChainDialogContainer..ctor"); }
+        public ShopOfferChainDialogContainer() { }
     }
 }

@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.GlobalMap.UI
     {
         private readonly global::Assets.Core.Sync.Controllers.Ui.Chat.SideChatContainerController _chatContainerController;
         private readonly global::LdoeClient.Utils.BroadcastMessageModel _broadcast;
-        public SyncOpenSideChatController(global::Assets.Core.Sync.Controllers.Ui.Chat.SideChatContainerController chatContainerController, global::LdoeClient.Utils.BroadcastMessageModel broadcast) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.UI.SyncOpenSideChatController..ctor"); }
+        public SyncOpenSideChatController(global::Assets.Core.Sync.Controllers.Ui.Chat.SideChatContainerController chatContainerController, global::LdoeClient.Utils.BroadcastMessageModel broadcast) { }
         private void OnMessageReceived(global::LdoeClient.Utils.BroadcastChannel channel, byte message) => throw new global::System.NotImplementedException("RVA 0x550c2b8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x550c338");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x550c3c8");

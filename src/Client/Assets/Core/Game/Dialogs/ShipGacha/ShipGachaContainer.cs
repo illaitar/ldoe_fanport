@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.ShipGacha
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.GachaOnLocation.ShopDotaGachaRewardItemController> Items;
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Game.UI.State.StateElementBase RewardsProbabilityStateElement { get; private set; }
-        public ShipGachaContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.ShipGacha.ShipGachaContainer..ctor"); }
+        public ShipGachaContainer() { }
     }
 }

@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.GlobalMap
         }
         public void ShowEnterButton() => throw new global::System.NotImplementedException("RVA 0x5435b78");
         public void HideEnterButton() => throw new global::System.NotImplementedException("RVA 0x5435b88");
-        public PlayerMarkerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.GlobalMap.PlayerMarkerView..ctor"); }
+        public PlayerMarkerView() { }
     }
 }

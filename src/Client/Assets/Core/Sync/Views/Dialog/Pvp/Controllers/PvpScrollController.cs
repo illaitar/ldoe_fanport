@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Controllers
         private readonly global::LdoeClient.Models.Pvp.Rewards.IPvpLevelModel _level;
         private readonly global::LdoeClient.Models.Pvp.Rewards.IPvpRewardsModel _rewards;
         private readonly global::UnityEngine.UI.ScrollRect _scroll;
-        public PvpScrollController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpRewardPanelView view, global::LdoeClient.Models.Pvp.Rewards.IPvpRewardsModel rewards) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpScrollController..ctor"); }
+        public PvpScrollController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpRewardPanelView view, global::LdoeClient.Models.Pvp.Rewards.IPvpRewardsModel rewards) { }
         private void SetScrollPosition() => throw new global::System.NotImplementedException("RVA 0x5472be8");
         private float CalculateOffset() => throw new global::System.NotImplementedException("RVA 0x5472ccc");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5472e74");

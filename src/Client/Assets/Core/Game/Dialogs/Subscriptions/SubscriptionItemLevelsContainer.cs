@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
         [field: global::UnityEngine.SerializeField]
         public global::UnityEngine.UI.Button LevelAdvantagesButton { get; private set; }
         public void ToggleLevelAdvantages(bool expanded) => throw new global::System.NotImplementedException("RVA 0x4de2a38");
-        public SubscriptionItemLevelsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.SubscriptionItemLevelsContainer..ctor"); }
+        public SubscriptionItemLevelsContainer() { }
     }
 }

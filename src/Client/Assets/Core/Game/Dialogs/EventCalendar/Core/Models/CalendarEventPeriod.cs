@@ -17,7 +17,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Models
         {
             get => throw new global::System.NotImplementedException("RVA 0x51d6c74");
         }
-        internal CalendarEventPeriod(global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items.IEventCalendarItemModel eventModel, long index, double startTs, double endTs) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Models.CalendarEventPeriod..ctor"); }
+        internal CalendarEventPeriod(global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items.IEventCalendarItemModel eventModel, long index, double startTs, double endTs) { }
         public global::Assets.Core.Game.Dialogs.EventCalendar.Core.EventState GetEventState(double nowTs) => throw new global::System.NotImplementedException("RVA 0x51d6ccc");
         public bool HasSameRange(global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.CalendarEventPeriod other) => throw new global::System.NotImplementedException("RVA 0x51d6cf4");
         private static global::System.DateTime ToLocalTime(double ts) => throw new global::System.NotImplementedException("RVA 0x51d6bc4");

@@ -25,7 +25,7 @@ namespace Assets.Core.Sync.Controllers.FollowStatus
         {
             get => throw new global::System.NotImplementedException("RVA 0x56574dc");
         }
-        protected BaseStatusResourceController(global::UnityEngine.Transform transform, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Assets.Core.Any.SpeechHud.SpeechController speechController, global::LdoeClient.Models.Fields.LimitedResourceField resourceField, global::Assets.Core.Sync.Views.Ui.SyncStatusItemContainer view, string criticalStr, string damageStr) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.FollowStatus.BaseStatusResourceController..ctor"); }
+        protected BaseStatusResourceController(global::UnityEngine.Transform transform, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Assets.Core.Any.SpeechHud.SpeechController speechController, global::LdoeClient.Models.Fields.LimitedResourceField resourceField, global::Assets.Core.Sync.Views.Ui.SyncStatusItemContainer view, string criticalStr, string damageStr) { }
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x5657308");
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x5657414");
         private void CriticalSpeech() => throw new global::System.NotImplementedException("RVA 0x565739c");

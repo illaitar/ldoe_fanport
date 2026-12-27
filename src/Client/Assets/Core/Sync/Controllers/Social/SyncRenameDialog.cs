@@ -54,6 +54,6 @@ namespace Assets.Core.Sync.Controllers.Social
         private void Cancel() => throw new global::System.NotImplementedException("RVA 0x558c354");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x558c370");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x558c420");
-        public SyncRenameDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.SyncRenameDialog..ctor"); }
+        public SyncRenameDialog() { }
     }
 }

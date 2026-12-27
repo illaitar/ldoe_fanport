@@ -29,6 +29,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
         public void SetExpiredState() => throw new global::System.NotImplementedException("RVA 0x49e5d64");
         public override void HideAllLogicsObjects() => throw new global::System.NotImplementedException("RVA 0x49e5db0");
         public void UpdateOverheadAmountLabel() => throw new global::System.NotImplementedException("RVA 0x49e5e10");
-        public ShopPackCumulativeContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopPackCumulativeContainer..ctor"); }
+        public ShopPackCumulativeContainer() { }
     }
 }

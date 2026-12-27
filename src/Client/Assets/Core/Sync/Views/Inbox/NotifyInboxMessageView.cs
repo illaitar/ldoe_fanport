@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Inbox
         public void DiscardScroll() => throw new global::System.NotImplementedException("RVA 0x5434d40");
         public void SetBody(string body) => throw new global::System.NotImplementedException("RVA 0x5434d5c");
         public void SetSender(string sender) => throw new global::System.NotImplementedException("RVA 0x5434d74");
-        public NotifyInboxMessageView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inbox.NotifyInboxMessageView..ctor"); }
+        public NotifyInboxMessageView() { }
     }
 }

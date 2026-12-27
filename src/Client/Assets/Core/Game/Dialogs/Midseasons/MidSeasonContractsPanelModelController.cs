@@ -11,7 +11,7 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         private readonly global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractsPanelDescription _description;
         private readonly global::Assets.Core.Models.Users.PlayerStorageModel _model;
         private readonly global::Assets.Core.Manager.GameManager _manager;
-        public MidSeasonContractsPanelModelController(global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractsPanelDescription description, global::Assets.Core.Models.Users.PlayerStorageModel model, global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractsPanelModelController..ctor"); }
+        public MidSeasonContractsPanelModelController(global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractsPanelDescription description, global::Assets.Core.Models.Users.PlayerStorageModel model, global::Assets.Core.Manager.GameManager manager) { }
         public global::System.Collections.Generic.IList<string> GenerateNewContracts() => throw new global::System.NotImplementedException("RVA 0x4fb5aa0");
         private static global::System.Collections.Generic.IList<string> GetShowContracts(global::System.Collections.Generic.IList<string> activeContracts, global::System.Collections.Generic.IDictionary<int, string> uncollectedContracts) => throw new global::System.NotImplementedException("RVA 0x4fba4e8");
         public global::System.Collections.Generic.IList<string> GetCurrentShowContracts() => throw new global::System.NotImplementedException("RVA 0x4fb4eec");

@@ -22,7 +22,7 @@ namespace Assets.Core.Game.Shop.Constructor
         private void DestroyStaticTexture() => throw new global::System.NotImplementedException("RVA 0x49f7684");
         private void SetGameLayerRecursive(global::UnityEngine.GameObject go, int layer) => throw new global::System.NotImplementedException("RVA 0x49f7cf8");
         private global::UnityEngine.Texture2D RenderFrameToTexture(global::UnityEngine.Camera rCamera) => throw new global::System.NotImplementedException("RVA 0x49f7da4");
-        private void OnDestroy() => throw new global::System.NotImplementedException("RVA 0x49f7ee0");
-        public UIShopRenderPartView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopRenderPartView..ctor"); }
+        private void OnDestroy() { }
+        public UIShopRenderPartView() { }
     }
 }

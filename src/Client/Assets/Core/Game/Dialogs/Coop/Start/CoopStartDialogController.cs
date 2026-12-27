@@ -39,6 +39,6 @@ namespace Assets.Core.Game.Dialogs.Coop.Start
         private global::Assets.Core.Sync.Contexts.SocialClanControllerContext GetClanContext() => throw new global::System.NotImplementedException("RVA 0x526afb0");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x526c5b0");
         protected override global::UnityEngine.GameObject GetRoot() => throw new global::System.NotImplementedException("RVA 0x526c5b8");
-        public CoopStartDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogController..ctor"); }
+        public CoopStartDialogController() { }
     }
 }

@@ -50,6 +50,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions.LastChance
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x4dec224");
         protected override void OnBackgroundButtonClick() => throw new global::System.NotImplementedException("RVA 0x4dec2b8");
         protected override void OnConfirmButtonClick() => throw new global::System.NotImplementedException("RVA 0x4dec2bc");
-        public SubscriptionLastChanceDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.LastChance.SubscriptionLastChanceDialogController..ctor"); }
+        public SubscriptionLastChanceDialogController() { }
     }
 }

@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopSelectItemsPackDialog
         [global::UnityEngine.SpaceAttribute]
         public global::UnityEngine.GameObject ItemsIntoInboxGO;
         public global::Assets.Core.Any.Tween.AlphaAnimation ItemsIntoInboxAnimation;
-        public ShopSelectItemsPackDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopSelectItemsPackDialog.ShopSelectItemsPackDialogContainer..ctor"); }
+        public ShopSelectItemsPackDialogContainer() { }
     }
 }

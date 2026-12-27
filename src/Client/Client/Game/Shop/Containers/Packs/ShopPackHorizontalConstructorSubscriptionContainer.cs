@@ -19,6 +19,6 @@ namespace Client.Game.Shop.Containers.Packs
         public global::TMPro.CustomText LastChanceTimer { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::UnityEngine.GameObject LastChanceTimerGO { get; private set; }
-        public ShopPackHorizontalConstructorSubscriptionContainer() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Containers.Packs.ShopPackHorizontalConstructorSubscriptionContainer..ctor"); }
+        public ShopPackHorizontalConstructorSubscriptionContainer() { }
     }
 }

@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.TargetSystem.ChooseCommands
     public class ClosestChooseCommand : global::Assets.Core.Sync.TargetSystem.ChooseCommands.IChooseCommand
     {
         private readonly global::UnityEngine.Transform _playerTransform;
-        public ClosestChooseCommand(global::UnityEngine.Transform playerTransform) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.ChooseCommands.ClosestChooseCommand..ctor"); }
+        public ClosestChooseCommand(global::UnityEngine.Transform playerTransform) { }
         public global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand Get(global::System.Collections.Generic.IEnumerable<global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand> list) => throw new global::System.NotImplementedException("RVA 0x54f5ce8");
     }
 }

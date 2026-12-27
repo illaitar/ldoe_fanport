@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel
         public string IconId { get; }
         public global::UnityEngine.Color IconColor { get; }
         public bool IsClaimConfirmedByServer { get; }
-        public BossItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.BossItemDescription..ctor"); }
-        public BossItemDescription(global::Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.BossItemDescription source, global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward reward) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.BossItemDescription..ctor"); }
+        public BossItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
+        public BossItemDescription(global::Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.BossItemDescription source, global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward reward) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { }
     }
 }

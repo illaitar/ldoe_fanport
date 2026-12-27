@@ -33,6 +33,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x5453eb8");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x54544a0");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x54548b8");
-        public SyncEnterMetroDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncEnterMetroDialog..ctor"); }
+        public SyncEnterMetroDialog() { }
     }
 }

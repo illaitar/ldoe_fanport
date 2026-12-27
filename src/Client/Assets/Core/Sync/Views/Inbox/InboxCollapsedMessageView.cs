@@ -28,6 +28,6 @@ namespace Assets.Core.Sync.Views.Inbox
         public void SetIcon(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x5434c94");
         public void SetSelected(bool selected) => throw new global::System.NotImplementedException("RVA 0x5434cac");
         void global::UnityEngine.EventSystems.IPointerClickHandler.OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5434cc8");
-        public InboxCollapsedMessageView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inbox.InboxCollapsedMessageView..ctor"); }
+        public InboxCollapsedMessageView() { }
     }
 }

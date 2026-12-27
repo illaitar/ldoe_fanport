@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Containers
         public void SetNotificationNewVisible(bool value) => throw new global::System.NotImplementedException("RVA 0x51e6570");
         public void SetNotificationPointVisible(bool value) => throw new global::System.NotImplementedException("RVA 0x51e657c");
         public void SetHighlightId(string id) => throw new global::System.NotImplementedException("RVA 0x51e6588");
-        public EventCalendarMenuButtonContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Containers.EventCalendarMenuButtonContainer..ctor"); }
+        public EventCalendarMenuButtonContainer() { }
     }
 }

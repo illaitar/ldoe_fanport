@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Containers
         public global::TMPro.CustomText LevelLabel;
         public global::Assets.Core.Game.UI.State.StateGroup TabState;
         public global::UnityEngine.UI.Image TabIcon;
-        public GenesisTabContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Containers.GenesisTabContainer..ctor"); }
+        public GenesisTabContainer() { }
     }
 }

@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Containers
     public class GenesisSpecialRewardCellsContainer : global::UnityEngine.MonoBehaviour
     {
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.GenesisReputation.Controllers.GenesisSpecialRewardCellController> RewardsControllers;
-        public GenesisSpecialRewardCellsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Containers.GenesisSpecialRewardCellsContainer..ctor"); }
+        public GenesisSpecialRewardCellsContainer() { }
     }
 }

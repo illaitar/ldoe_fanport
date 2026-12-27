@@ -28,6 +28,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         private void UpdateStats(global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryDescription mercenaryDescription, global::Client.Models.References.References references) => throw new global::System.NotImplementedException("RVA 0x52bd040");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x52b88cc");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x52ba438");
-        public MercenaryFullStatController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.MercenaryFullStatController..ctor"); }
+        public MercenaryFullStatController() { }
     }
 }

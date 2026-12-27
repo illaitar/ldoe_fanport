@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.ArenaDialog.Descriptions
     {
         public string StartSound { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.ArenaDialog.Descriptions.ArenaItemViewDescription> Items { get; }
-        public ArenaViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.ArenaDialog.Descriptions.ArenaViewDescription..ctor"); }
+        public ArenaViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

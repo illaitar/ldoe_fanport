@@ -14,10 +14,10 @@ namespace Assets.Core.Manager.GpgsAchievements
             public string Name => "Google Play Games";
 
             // PORTED_RVA: 0x588ecec
-            public bool IsAvailable => true;
+            public bool IsAvailable => UnityEngine.Application.platform == UnityEngine.RuntimePlatform.Android && PlayGamesPlatform.Instance != null;
 
             // PORTED_RVA: 0x588ecf4
-            public bool IsAuthenticated => PlayGamesPlatform.Instance.IsAuthenticated();
+            public bool IsAuthenticated => PlayGamesPlatform.Instance != null && PlayGamesPlatform.Instance.IsAuthenticated();
 
             // PORTED_RVA: 0x588eca4
             public PlayGamesGpgsAchievementsClient()

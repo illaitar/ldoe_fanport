@@ -9,7 +9,7 @@ namespace Assets.Core.Game.Dialogs.Coop
         protected readonly T _container;
         private readonly global::Models.Entities.PartyRoom.PartyMembersModel _syncPartyModel;
         private readonly global::System.Collections.Generic.List<global::Client.UI.Common.Rewards.CoopRewards.ICoopRewardInfoController> _rewardsControllers;
-        protected CoopMapCardControllerBase(global::Assets.Core.Manager.GameManager manager, T container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopMapCardControllerBase`1..ctor"); }
+        protected CoopMapCardControllerBase(global::Assets.Core.Manager.GameManager manager, T container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x82b2d54");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x82b2d58");
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x82b2d70");

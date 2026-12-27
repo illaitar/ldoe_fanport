@@ -5,6 +5,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
 {
     public class UserCharacterView : global::Assets.Core.Sync.Views.Battle.Entities.BaseHumanCharacterView
     {
-        public UserCharacterView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.UserCharacterView..ctor"); }
+        public UserCharacterView() { }
     }
 }

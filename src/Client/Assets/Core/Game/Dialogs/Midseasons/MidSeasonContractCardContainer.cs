@@ -23,6 +23,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         public global::I2.Loc.Localize DescriptionText;
         [global::UnityEngine.SpaceAttribute]
         public global::UnityEngine.Animation Animation;
-        public MidSeasonContractCardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractCardContainer..ctor"); }
+        public MidSeasonContractCardContainer() { }
     }
 }

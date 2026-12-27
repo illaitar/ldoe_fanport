@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity
         public event global::Assets.Core.Sync.Controllers.Battle.Entities.EntityControllerEventHandler Removed;
         public event global::Assets.Core.Sync.Controllers.Battle.Entities.EntityControllerEventHandler Recreated;
         public event global::System.Action ServerRemoved;
-        public EntityRemoveController(global::LdoeClient.Models.Battle.Entities.IBattleEntityModel model, global::Assets.Core.Sync.Views.Battle.Entities.BaseEntityView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity.EntityRemoveController..ctor"); }
+        public EntityRemoveController(global::LdoeClient.Models.Battle.Entities.IBattleEntityModel model, global::Assets.Core.Sync.Views.Battle.Entities.BaseEntityView view) { }
         public virtual void SimulatedRemove() => throw new global::System.NotImplementedException("RVA 0x5751144");
         public void ServerRemove(bool isBattleEndClear) => throw new global::System.NotImplementedException("RVA 0x575115c");
         protected virtual void OnServerRemove(bool isBattleEndClear) => throw new global::System.NotImplementedException("RVA 0x5751194");

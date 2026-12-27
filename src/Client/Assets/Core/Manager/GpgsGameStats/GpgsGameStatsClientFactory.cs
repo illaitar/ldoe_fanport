@@ -9,15 +9,20 @@ namespace Assets.Core.Manager.GpgsGameStats
             public string Name => "Google Play Games";
 
             // PORTED_RVA: 0x5868c44
-            public bool IsAvailable => true;
+            public bool IsAvailable => global::UnityEngine.Application.platform == global::UnityEngine.RuntimePlatform.Android && global::GooglePlayGames.PlayGamesPlatform.Instance != null;
 
             // PORTED_RVA: 0x5868c4c
-            public bool IsAuthenticated => global::GooglePlayGames.PlayGamesPlatform.Instance.IsAuthenticated();
+            public bool IsAuthenticated => global::GooglePlayGames.PlayGamesPlatform.Instance != null && global::GooglePlayGames.PlayGamesPlatform.Instance.IsAuthenticated();
 
             // PORTED_RVA: 0x5868c6c
             // PORTED_RVA: 0x58691c0
             public void Authenticate(global::System.Action<bool> callback)
             {
+                if (global::GooglePlayGames.PlayGamesPlatform.Instance == null)
+                {
+                    callback?.Invoke(false);
+                    return;
+                }
                 global::GooglePlayGames.PlayGamesPlatform.Instance.Authenticate(status =>
                 {
                     callback?.Invoke(status == global::GooglePlayGames.BasicApi.SignInStatus.Success);

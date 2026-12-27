@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.RentingOut.Notifications
         private readonly global::LdoeClient.Models.Battle.RentingOut.IRentingOutPlanModel _plan;
         private readonly global::Assets.Core.Models.Sync.Notifications.SideNotificationModel _notification;
         private readonly global::Assets.Core.Models.Sync.SyncStorageRentalPlanViewDescription _viewDescription;
-        public RentingOutPlanNotificationController(global::LdoeClient.Models.Battle.RentingOut.IRentingOutPlanModel plan, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel notification, global::Assets.Core.Models.Sync.SyncStorageRentalPlanViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.RentingOut.Notifications.RentingOutPlanNotificationController..ctor"); }
+        public RentingOutPlanNotificationController(global::LdoeClient.Models.Battle.RentingOut.IRentingOutPlanModel plan, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel notification, global::Assets.Core.Models.Sync.SyncStorageRentalPlanViewDescription viewDescription) { }
         private void OnTenantAdded(global::LdoeClient.Models.Battle.RentingOut.IStorageTenantModel tenant) => throw new global::System.NotImplementedException("RVA 0x55e8c08");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55e8e58");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55e8fc4");

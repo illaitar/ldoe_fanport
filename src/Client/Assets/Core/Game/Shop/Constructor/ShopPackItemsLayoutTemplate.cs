@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Shop.Constructor
             get => throw new global::System.NotImplementedException("RVA 0x49f118c");
         }
         public bool TryGetRule(int itemCount, out global::Assets.Core.Game.Shop.Constructor.ShopPackTemplateCountRule rule) => throw new global::System.NotImplementedException("RVA 0x49f119c");
-        public ShopPackItemsLayoutTemplate() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.ShopPackItemsLayoutTemplate..ctor"); }
+        public ShopPackItemsLayoutTemplate() { }
     }
 }

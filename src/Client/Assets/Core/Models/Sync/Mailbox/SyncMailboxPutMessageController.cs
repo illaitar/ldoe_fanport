@@ -18,7 +18,7 @@ namespace Assets.Core.Models.Sync.Mailbox
         private global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward _marketSeasonLetter;
         private global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward _currencyLetter;
         private global::Assets.Core.Models.BoolFlags.BoolFlag _currencyLetterReceived;
-        public SyncMailboxPutMessageController(global::Assets.Core.Manager.GameManager gameManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.SyncMailboxPutMessageController..ctor"); }
+        public SyncMailboxPutMessageController(global::Assets.Core.Manager.GameManager gameManager) { }
         private void Init(global::LdoeClient.Controllers.ISyncModels syncModels, global::Assets.Core.Models.Users.Player player) => throw new global::System.NotImplementedException("RVA 0x5baf090");
         private void GrantDeportedReward() => throw new global::System.NotImplementedException("RVA 0x5baf6ac");
         private void GrantBackToCityReward() => throw new global::System.NotImplementedException("RVA 0x5baf75c");

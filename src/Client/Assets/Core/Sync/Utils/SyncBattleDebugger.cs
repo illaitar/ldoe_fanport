@@ -94,6 +94,6 @@ namespace Assets.Core.Sync.Utils
         public void DebugHidePlayerReplicationScope() => throw new global::System.NotImplementedException("RVA 0x54d3ad8");
         public void DebugShowRoofTriangles() => throw new global::System.NotImplementedException("RVA 0x54d3af0");
         public void DebugHideRoofTriangles() => throw new global::System.NotImplementedException("RVA 0x54d3e70");
-        public SyncBattleDebugger() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.SyncBattleDebugger..ctor"); }
+        public SyncBattleDebugger() { }
     }
 }

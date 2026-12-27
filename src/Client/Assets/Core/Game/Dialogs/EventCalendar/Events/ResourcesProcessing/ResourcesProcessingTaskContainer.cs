@@ -27,6 +27,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.ResourcesProcessing
         public void SetDescription(string text) => throw new global::System.NotImplementedException("RVA 0x51aa4c4");
         public void SetProgress(float currentAmount, float requiredAmount) => throw new global::System.NotImplementedException("RVA 0x51aa4dc");
         public void SetTaskState(int state) => throw new global::System.NotImplementedException("RVA 0x51aa5dc");
-        public ResourcesProcessingTaskContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.ResourcesProcessing.ResourcesProcessingTaskContainer..ctor"); }
+        public ResourcesProcessingTaskContainer() { }
     }
 }

@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
         [global::UnityEngine.SpaceAttribute]
         public global::UnityEngine.UI.Button BuyButton;
         public global::TMPro.CustomText PriceAmount;
-        public ShopPackCoinDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopPackCoinDialogContainer..ctor"); }
+        public ShopPackCoinDialogContainer() { }
     }
 }

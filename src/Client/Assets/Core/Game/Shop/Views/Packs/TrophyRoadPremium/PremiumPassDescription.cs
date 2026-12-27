@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Shop.Views.Packs.TrophyRoadPremium
         public global::Assets.Core.Game.Shop.Views.Packs.TrophyRoadPremium.PremiumSpecialBonusDescription SpecialBonus { get; }
         public global::System.Collections.Generic.IList<global::Assets.Core.Game.Shop.Views.Packs.TrophyRoadPremium.PremiumBonusDescription> Bonuses { get; }
         public global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription> Logics { get; }
-        public PremiumPassDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.TrophyRoadPremium.PremiumPassDescription..ctor"); }
+        public PremiumPassDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
         private static global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription> GetLogics(global::System.Collections.Generic.IDictionary<string, object> rawLogicsNode) => throw new global::System.NotImplementedException("RVA 0x489e894");
         private static global::Assets.Core.Game.Shop.Views.Packs.TrophyRoadPremium.PremiumSpecialBonusDescription GetSpecialBonus(global::System.Collections.Generic.IDictionary<string, object> rawSpecialBonus) => throw new global::System.NotImplementedException("RVA 0x489e7cc");
     }

@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Info
         private global::TMPro.CustomText _daysMessageText;
         public void SetClanDescription(string text) => throw new global::System.NotImplementedException("RVA 0x5426f0c");
         public void SetDayMessage(string text) => throw new global::System.NotImplementedException("RVA 0x5426f24");
-        public ClanInfoView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Info.ClanInfoView..ctor"); }
+        public ClanInfoView() { }
     }
 }

@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions
         public double ActiveSec { get; }
         public int Count { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward ResetReward { get; }
-        public CalendarSeriesDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.CalendarSeriesDescription..ctor"); }
+        public CalendarSeriesDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Controllers.Inbox
         {
             get => throw new global::System.NotImplementedException("RVA 0x5648304");
         }
-        public RewardInboxMessageWrapper(string title, string sender, string text, global::System.Collections.Generic.List<global::System.ValueTuple<global::Models.Model.InventoryItem.IInventoryItemDescription, int>> items) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inbox.RewardInboxMessageWrapper..ctor"); }
+        public RewardInboxMessageWrapper(string title, string sender, string text, global::System.Collections.Generic.List<global::System.ValueTuple<global::Models.Model.InventoryItem.IInventoryItemDescription, int>> items) { }
     }
 }

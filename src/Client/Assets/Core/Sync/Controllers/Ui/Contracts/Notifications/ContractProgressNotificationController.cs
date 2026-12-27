@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Contracts.Notifications
         private readonly string _amountKey;
         private int _lastAmount;
         private bool _inProgress;
-        public ContractProgressNotificationController(global::LdoeClient.Models.Contracts.IContractModel contract, global::Assets.Core.Models.Sync.SyncContractViewDescription viewDescription, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel notification, global::System.Collections.Generic.List<float> steps) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Contracts.Notifications.ContractProgressNotificationController..ctor"); }
+        public ContractProgressNotificationController(global::LdoeClient.Models.Contracts.IContractModel contract, global::Assets.Core.Models.Sync.SyncContractViewDescription viewDescription, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel notification, global::System.Collections.Generic.List<float> steps) { }
         private void OnProgressChanged() => throw new global::System.NotImplementedException("RVA 0x556bc44");
         private void UpdateAmount() => throw new global::System.NotImplementedException("RVA 0x556c2d4");
         private void UpdateProgressState() => throw new global::System.NotImplementedException("RVA 0x556c3c8");

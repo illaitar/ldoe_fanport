@@ -6,6 +6,6 @@ namespace Samsung
     [global::System.Serializable]
     public class OnPaymentEvent : global::UnityEngine.Events.UnityEvent<global::Samsung.PurchasedInfo>
     {
-        public OnPaymentEvent() { throw new global::System.NotImplementedException("RVA Samsung.OnPaymentEvent..ctor"); }
+        public OnPaymentEvent() { }
     }
 }

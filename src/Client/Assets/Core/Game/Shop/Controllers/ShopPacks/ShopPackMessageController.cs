@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         protected override void InitContent() => throw new global::System.NotImplementedException("RVA 0x49bf8dc");
         protected override void BuildPayment() => throw new global::System.NotImplementedException("RVA 0x49bf990");
         protected override void BuildRewardInfo() => throw new global::System.NotImplementedException("RVA 0x49bf994");
-        public ShopPackMessageController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackMessageController..ctor"); }
+        public ShopPackMessageController() { }
     }
 }

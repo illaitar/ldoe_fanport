@@ -11,7 +11,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.ChineseNewYear
         public string AvailableItemText { get; }
         public string ClaimedItemText { get; }
         public global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.EventCalendar.Events.ChineseNewYear.ChineseNewYearItemDescription> Items { get; }
-        public ChineseNewYearCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.ChineseNewYear.ChineseNewYearCalendarEventDescription..ctor"); }
+        public ChineseNewYearCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public override int GetRewardsAmountForClaim(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x51bd390");
         private int GetItemsForClaimAmount(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x51bd394");
     }

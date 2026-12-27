@@ -36,6 +36,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.DailyLoginEventPanel
         public void SetState(bool isActive, bool isClaimed) => throw new global::System.NotImplementedException("RVA 0x51bc15c");
         public void PlayShiningAnimation() => throw new global::System.NotImplementedException("RVA 0x51bc190");
         public void StopShiningAnimation() => throw new global::System.NotImplementedException("RVA 0x51bc20c");
-        public DailyRewardItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.DailyLoginEventPanel.DailyRewardItemContainer..ctor"); }
+        public DailyRewardItemContainer() { }
     }
 }

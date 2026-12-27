@@ -22,7 +22,7 @@ namespace Assets.Core.Models.Shop.ShopGacha
         {
             get => throw new global::System.NotImplementedException("RVA 0x5bd6d34");
         }
-        public ShopDotaGacha(global::System.Collections.Generic.IDictionary<string, object> initNode, global::Assets.Core.Models.Shop.ShopGacha.ShopDotaGachaDescription description) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.ShopDotaGacha..ctor"); }
+        public ShopDotaGacha(global::System.Collections.Generic.IDictionary<string, object> initNode, global::Assets.Core.Models.Shop.ShopGacha.ShopDotaGachaDescription description) { }
         public void AwardGachaRewards(global::Assets.Core.Models.Entity.IEntity player, int count = 1) => throw new global::System.NotImplementedException("RVA 0x5bd7adc");
         public void DropStepsHistory() => throw new global::System.NotImplementedException("RVA 0x5bd8408");
         public global::System.Collections.Generic.List<int> AlreadyGotMainRewardIndexes() => throw new global::System.NotImplementedException("RVA 0x5bd8490");

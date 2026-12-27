@@ -12,7 +12,7 @@ namespace Assets.Core.Models.Shop.Model
         {
             get => throw new global::System.NotImplementedException("RVA 0x5c0724c");
         }
-        public ShopSaleScheduler(global::Assets.Core.Models.Entity.EntityContext context, global::System.Collections.Generic.IReadOnlyDictionary<string, global::Assets.Core.Game.Shop.Views.Packs.IShopSaleDescription> sales) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.ShopSaleScheduler..ctor"); }
+        public ShopSaleScheduler(global::Assets.Core.Models.Entity.EntityContext context, global::System.Collections.Generic.IReadOnlyDictionary<string, global::Assets.Core.Game.Shop.Views.Packs.IShopSaleDescription> sales) { }
         public bool Refresh() => throw new global::System.NotImplementedException("RVA 0x5c03c58");
         public bool IsActive(string saleId) => throw new global::System.NotImplementedException("RVA 0x5c03384");
         public global::Assets.Core.Game.Shop.Views.Packs.IShopSaleDescription Get(string saleId) => throw new global::System.NotImplementedException("RVA 0x5c033dc");

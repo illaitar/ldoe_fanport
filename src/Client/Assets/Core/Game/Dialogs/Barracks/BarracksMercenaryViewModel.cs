@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
     {
         public readonly global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryDescription> MercenarySelection;
         public global::Assets.Core.Game.Dialogs.Barracks.BarracksMercenaryViewDescription ViewDescription { get; }
-        public BarracksMercenaryViewModel(global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.BarracksMercenaryViewModel..ctor"); }
+        public BarracksMercenaryViewModel(global::Assets.Core.Manager.GameManager manager) { }
     }
 }

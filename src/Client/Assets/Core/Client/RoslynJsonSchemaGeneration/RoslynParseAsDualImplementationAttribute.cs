@@ -6,6 +6,6 @@ namespace Assets.Core.Client.RoslynJsonSchemaGeneration
     [global::System.AttributeUsageAttribute((global::System.AttributeTargets)(4))]
     public class RoslynParseAsDualImplementationAttribute : global::System.Attribute
     {
-        public RoslynParseAsDualImplementationAttribute(string[] additionalKeys, string[] inPlaceOf) { throw new global::System.NotImplementedException("RVA Assets.Core.Client.RoslynJsonSchemaGeneration.RoslynParseAsDualImplementationAttribute..ctor"); }
+        public RoslynParseAsDualImplementationAttribute(string[] additionalKeys, string[] inPlaceOf) { }
     }
 }

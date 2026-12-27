@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5455b2c");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5455b48");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x5455b64");
-        public SyncQuickTournamentDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncQuickTournamentDialog..ctor"); }
+        public SyncQuickTournamentDialog() { }
     }
 }

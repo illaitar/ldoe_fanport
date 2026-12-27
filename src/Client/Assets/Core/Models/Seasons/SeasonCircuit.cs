@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Seasons
     {
         public string PremiumShopPackId { get; }
         public string SkipLevelShopPackId { get; }
-        public SeasonCircuit(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Seasons.SeasonCircuit..ctor"); }
+        public SeasonCircuit(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

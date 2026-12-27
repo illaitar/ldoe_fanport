@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.Views.Inventories
         {
             get => throw new global::System.NotImplementedException("RVA 0x54324c4");
         }
-        public FuelWorkbenchComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.FuelWorkbenchComponent..ctor"); }
+        public FuelWorkbenchComponent() { }
     }
 }

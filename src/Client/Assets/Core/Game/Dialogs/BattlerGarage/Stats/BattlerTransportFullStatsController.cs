@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.Stats
         private void UpdateView(global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryTransportDescription transportDescription) => throw new global::System.NotImplementedException("RVA 0x52af710");
         private void Clear() => throw new global::System.NotImplementedException("RVA 0x52afbfc");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52aff1c");
-        public BattlerTransportFullStatsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.Stats.BattlerTransportFullStatsController..ctor"); }
+        public BattlerTransportFullStatsController() { }
     }
 }

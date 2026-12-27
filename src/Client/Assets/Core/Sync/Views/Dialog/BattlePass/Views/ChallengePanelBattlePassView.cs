@@ -5,6 +5,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
 {
     public class ChallengePanelBattlePassView : global::Assets.Core.Sync.Views.SimpleView
     {
-        public ChallengePanelBattlePassView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.ChallengePanelBattlePassView..ctor"); }
+        public ChallengePanelBattlePassView() { }
     }
 }

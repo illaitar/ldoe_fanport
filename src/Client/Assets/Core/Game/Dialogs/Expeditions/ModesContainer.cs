@@ -77,6 +77,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void SetExpeditionTimer(bool active, double time) => throw new global::System.NotImplementedException("RVA 0x51981e8");
         public void PlayAppearAnimations() => throw new global::System.NotImplementedException("RVA 0x5198298");
         public void InstantlySetFullAlpha() => throw new global::System.NotImplementedException("RVA 0x51983d4");
-        public ModesContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ModesContainer..ctor"); }
+        public ModesContainer() { }
     }
 }

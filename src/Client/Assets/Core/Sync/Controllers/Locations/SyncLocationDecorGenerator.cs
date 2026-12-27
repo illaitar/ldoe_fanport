@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Locations
     {
         private readonly global::Assets.Core.Sync.Controllers.Locations.SyncDecorContext _decorContext;
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Sync.Controllers.Decor.SyncDecorController> _decors;
-        public SyncLocationDecorGenerator(global::Assets.Core.Sync.Controllers.Locations.SyncDecorContext decorContext) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Locations.SyncLocationDecorGenerator..ctor"); }
+        public SyncLocationDecorGenerator(global::Assets.Core.Sync.Controllers.Locations.SyncDecorContext decorContext) { }
         private void Generate() => throw new global::System.NotImplementedException("RVA 0x55fa634");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x55faa78");
     }

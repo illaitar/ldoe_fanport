@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
         private global::TMPro.CustomText _comingSoonLabel;
         public void SetHeader(string text) => throw new global::System.NotImplementedException("RVA 0x548b450");
         public void SetComingSoon(bool isComingSoon) => throw new global::System.NotImplementedException("RVA 0x548b468");
-        public HeaderBattlePassView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.HeaderBattlePassView..ctor"); }
+        public HeaderBattlePassView() { }
     }
 }

@@ -22,6 +22,6 @@ namespace Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers
         public void UpdatePrices(string firstPrice, string secondPrice) => throw new global::System.NotImplementedException("RVA 0x4ec1d94");
         public void UpdateBuyButtonInteractable(bool firstButtonEnable, bool secondButtonEnable) => throw new global::System.NotImplementedException("RVA 0x4ec1de4");
         public void UpdateHeader(int state, string label) => throw new global::System.NotImplementedException("RVA 0x4ec1e38");
-        public ShopMultipleOfferDoubleContainer() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.ShopMultipleOfferDoubleContainer..ctor"); }
+        public ShopMultipleOfferDoubleContainer() { }
     }
 }

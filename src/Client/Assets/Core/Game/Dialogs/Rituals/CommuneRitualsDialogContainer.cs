@@ -62,6 +62,6 @@ namespace Assets.Core.Game.Dialogs.Rituals
         {
             get => throw new global::System.NotImplementedException("RVA 0x4ea24d8");
         }
-        public CommuneRitualsDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Rituals.CommuneRitualsDialogContainer..ctor"); }
+        public CommuneRitualsDialogContainer() { }
     }
 }

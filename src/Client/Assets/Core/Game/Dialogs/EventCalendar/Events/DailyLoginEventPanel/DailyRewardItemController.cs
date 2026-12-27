@@ -29,6 +29,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.DailyLoginEventPanel
         private void RedrawRewardCell() => throw new global::System.NotImplementedException("RVA 0x51bc318");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x51baf18");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51bc9bc");
-        public DailyRewardItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.DailyLoginEventPanel.DailyRewardItemController..ctor"); }
+        public DailyRewardItemController() { }
     }
 }

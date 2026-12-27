@@ -9,6 +9,6 @@ namespace Core.Sync.ViewDescriptions
         public string Id;
         public global::UnityEngine.Color Color;
         public global::System.Collections.Generic.List<global::Assets.Core.Models.Sync.Notifications.NotifyChannel> Channels;
-        public NotificationColor() { throw new global::System.NotImplementedException("RVA Core.Sync.ViewDescriptions.NotificationColor..ctor"); }
+        public NotificationColor() { }
     }
 }

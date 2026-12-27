@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Controllers.Ui
         private readonly global::Framework.Legacy.Core.Callbacks.ICallbacks _callbacks;
         private readonly global::System.Action _closeDialog;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
-        public ConfirmTextInputButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView buttonView, global::Assets.Core.Sync.Views.Dialog.ValidationModel validationModel, global::Assets.Core.Sync.Utils.TmpInputFieldSync inputText, global::System.Action<string, global::Framework.Legacy.Core.Callbacks.ICallbacks> onConfirm, global::System.Action closeDialog, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.ConfirmTextInputButtonController..ctor"); }
+        public ConfirmTextInputButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView buttonView, global::Assets.Core.Sync.Views.Dialog.ValidationModel validationModel, global::Assets.Core.Sync.Utils.TmpInputFieldSync inputText, global::System.Action<string, global::Framework.Legacy.Core.Callbacks.ICallbacks> onConfirm, global::System.Action closeDialog, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void UpdateInteractable() => throw new global::System.NotImplementedException("RVA 0x5538320");
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x5538348");
         private void OnAck(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x55383d8");

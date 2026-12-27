@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Apartment
     {
         private readonly global::LdoeClient.Models.IHomeModel _homeModel;
         private readonly global::I2.Loc.Localize _hubLabel;
-        public ApartmentPermissionsHubStateController(global::LdoeClient.Models.IHomeModel homeModel, global::I2.Loc.Localize hubLabel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.ApartmentPermissionsHubStateController..ctor"); }
+        public ApartmentPermissionsHubStateController(global::LdoeClient.Models.IHomeModel homeModel, global::I2.Loc.Localize hubLabel) { }
         private void UpdateLabel() => throw new global::System.NotImplementedException("RVA 0x575fda4");
         private void OnChanged(global::LdoeClient.Models.HomeState arg1, global::LdoeClient.Models.HomeState arg2) => throw new global::System.NotImplementedException("RVA 0x575fe90");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x575fe94");

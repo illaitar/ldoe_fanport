@@ -29,7 +29,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Chat
         {
             get => throw new global::System.NotImplementedException("RVA 0x556e220");
         }
-        public MiniChatContainerController(global::Assets.Core.Manager.GameManager gameManager, global::Core.Sync.Views.Chat.MiniChatView view, global::Core.Sync.ViewDescriptions.ChatColorsViewDescription colors, global::Assets.Core.Game.Battle.BattleController battleController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Chat.MiniChatContainerController..ctor"); }
+        public MiniChatContainerController(global::Assets.Core.Manager.GameManager gameManager, global::Core.Sync.Views.Chat.MiniChatView view, global::Core.Sync.ViewDescriptions.ChatColorsViewDescription colors, global::Assets.Core.Game.Battle.BattleController battleController) { }
         private void OnInputClicked(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x556e9bc");
         private void OnMaximiseClicked(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x556eaf4");
         public void OpenMiniChat(string input) => throw new global::System.NotImplementedException("RVA 0x556ea14");

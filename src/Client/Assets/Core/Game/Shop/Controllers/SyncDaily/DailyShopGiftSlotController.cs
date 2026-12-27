@@ -14,10 +14,10 @@ namespace Assets.Core.Game.Shop.Controllers.SyncDaily
         private bool _isAvailable;
         private bool _isActive;
         private long _endTs;
-        public DailyShopGiftSlotController(global::LdoeClient.Models.Battle.Business.IBusinessModel businessModel, global::Assets.Core.Game.Shop.Views.SyncDaily.DailyShopGiftSlotView view, global::LdoeClient.Models.DailyGift.IDailyGiftModel giftModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Framework.Legacy.Core.Now.INow now, global::Assets.Core.Manager.ModelViews.DialogModelView dialogsModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.SyncDaily.DailyShopGiftSlotController..ctor"); }
+        public DailyShopGiftSlotController(global::LdoeClient.Models.Battle.Business.IBusinessModel businessModel, global::Assets.Core.Game.Shop.Views.SyncDaily.DailyShopGiftSlotView view, global::LdoeClient.Models.DailyGift.IDailyGiftModel giftModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Framework.Legacy.Core.Now.INow now, global::Assets.Core.Manager.ModelViews.DialogModelView dialogsModel) { }
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x494381c");
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x4943898");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x49438a8");
+        private void Update() { }
         private void UpdateTime() => throw new global::System.NotImplementedException("RVA 0x4943a1c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x4943af0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x4943f8c");

@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.DailyGift
         private void OnButtonClicked() => throw new global::System.NotImplementedException("RVA 0x54aab38");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x54aab54");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x54aabe4");
-        public SyncDailyGiftGetButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.DailyGift.SyncDailyGiftGetButtonView..ctor"); }
+        public SyncDailyGiftGetButtonView() { }
     }
 }

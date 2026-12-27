@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x5513020");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x5513030");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x551304c");
-        protected SyncModalDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.SyncModalDialogController..ctor"); }
+        protected SyncModalDialogController() { }
     }
 }

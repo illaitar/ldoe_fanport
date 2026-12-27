@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Views.Ui
         public global::UnityEngine.UI.Image Part;
         public global::UnityEngine.Sprite Normal;
         public global::UnityEngine.Sprite Broken;
-        public BrokenPart() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.BrokenPart..ctor"); }
+        public BrokenPart() { }
     }
 }

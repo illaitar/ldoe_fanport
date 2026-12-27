@@ -32,6 +32,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Info
         public void SetBonusText(double multiplicator, int bonusMembers, int max) => throw new global::System.NotImplementedException("RVA 0x542930c");
         public void UpdateBoosts(int index, bool buyEnabled) => throw new global::System.NotImplementedException("RVA 0x5429450");
         private void CallButtonClicked() => throw new global::System.NotImplementedException("RVA 0x542962c");
-        public MembersBoostView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Info.MembersBoostView..ctor"); }
+        public MembersBoostView() { }
     }
 }

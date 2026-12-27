@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         public void SetFraction(global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryFractionDescription description) => throw new global::System.NotImplementedException("RVA 0x52b91e4");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x52b9010");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x52ba460");
-        public MercenaryFractionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.MercenaryFractionController..ctor"); }
+        public MercenaryFractionController() { }
     }
 }

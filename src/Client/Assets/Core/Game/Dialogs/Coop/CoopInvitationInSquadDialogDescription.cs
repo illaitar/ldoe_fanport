@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Coop
     {
         public string InvitationTerm { get; }
         public string CurrencyResource { get; }
-        public CoopInvitationInSquadDialogDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopInvitationInSquadDialogDescription..ctor"); }
+        public CoopInvitationInSquadDialogDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.C
 {
     public class MercenaryPreviewScrollItemViewInfoContainerSetter : global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.ContainerSetters.PreviewScrollItemViewInfoContainerSetter<global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.IFullHeightGachaItemViewInfo<global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.IFullHeightScrollItemPreviewContainer>>
     {
-        public MercenaryPreviewScrollItemViewInfoContainerSetter() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.ContainerSetters.MercenaryPreviewScrollItemViewInfoContainerSetter..ctor"); }
+        public MercenaryPreviewScrollItemViewInfoContainerSetter() { }
     }
 }

@@ -9,6 +9,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         private global::UnityEngine.GameObject _meshObject;
         public override void Gather(bool showAnimation = true) => throw new global::System.NotImplementedException("RVA 0x54ba4a4");
         public override void Attach() => throw new global::System.NotImplementedException("RVA 0x54ba4b4");
-        public BerriesGatherComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.BerriesGatherComponent..ctor"); }
+        public BerriesGatherComponent() { }
     }
 }

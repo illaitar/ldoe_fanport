@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation
         public void UpdateView() => throw new global::System.NotImplementedException("RVA 0x4e6a550");
         public void SetFraction(global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationFractionViewDescription fractionViewDescription) => throw new global::System.NotImplementedException("RVA 0x4e6aed4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e6b528");
-        public InvestigationNotesController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationNotesController..ctor"); }
+        public InvestigationNotesController() { }
     }
 }

@@ -227,6 +227,15 @@ namespace Assets.Core.Game.Battle
                 return;
             }
 
+            var locHandle = global::UnityEngine.AddressableAssets.Addressables.LoadResourceLocationsAsync(shaderVariantsCollectionAddress, typeof(ShaderVariantCollection));
+            var locations = locHandle.WaitForCompletion();
+            bool exists = locations != null && locations.Count > 0;
+            global::UnityEngine.AddressableAssets.Addressables.Release(locHandle);
+            if (!exists)
+            {
+                return;
+            }
+
             ShaderVariantCollection collection = shaderLoader.Get<ShaderVariantCollection>(shaderVariantsCollectionAddress);
             if (collection != null)
             {
@@ -265,7 +274,13 @@ namespace Assets.Core.Game.Battle
                 }
 
                 string[] keywords = desc.Keywords ?? Array.Empty<string>();
-                collection.Add(new ShaderVariantCollection.ShaderVariant(shader, (PassType)desc.PassType, keywords));
+                try
+                {
+                    collection.Add(new ShaderVariantCollection.ShaderVariant(shader, (PassType)desc.PassType, keywords));
+                }
+                catch (ArgumentException)
+                {
+                }
             }
 
             collection.WarmUp();
@@ -759,8 +774,14 @@ namespace Assets.Core.Game.Battle
             _engine.Add(_eventModelSystems);
 
             CommonRateSystem<IUpdated> shopModelsSystem = new CommonRateSystem<IUpdated>("shop_models", 1f);
-            shopModelsSystem.Add(_manager.Player.ShopModel);
-            shopModelsSystem.Add(_manager.Player.RfmOffer);
+            if (_manager.Player.ShopModel != null)
+            {
+                shopModelsSystem.Add(_manager.Player.ShopModel);
+            }
+            if (_manager.Player.RfmOffer != null)
+            {
+                shopModelsSystem.Add(_manager.Player.RfmOffer);
+            }
             _engine.Add(shopModelsSystem);
         }
 
@@ -1565,9 +1586,9 @@ namespace Assets.Core.Game.Battle
             _syncQueueNotifyController?.Deactivate();
             _syncQueueNotifyController = null;
 
-            _stallSkinsNotifyController.Deactivate();
-            _furnitureNotificationController.Deactivate();
-            _roomSkinGroupNotifyController.Deactivate();
+            _stallSkinsNotifyController?.Deactivate();
+            _furnitureNotificationController?.Deactivate();
+            _roomSkinGroupNotifyController?.Deactivate();
 
             _uiHighlightTipsSystem.Dispose();
             _structureHighlightTipsSystem.Dispose();

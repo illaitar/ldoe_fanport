@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         public global::TMPro.CustomText Amount;
         public global::Assets.Core.Game.UI.State.StateGameObject ElementalAttackModifierEnabledState;
         public global::UnityEngine.UI.Image ElementalAttackModifierIcon;
-        public FloatingChestCellContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestCellContainer..ctor"); }
+        public FloatingChestCellContainer() { }
     }
 }

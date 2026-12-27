@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Info
         private readonly global::Assets.Core.Models.Actions.IActionDescription _action;
         private readonly double _multiplicator;
         public event global::System.Action BuyBonusClick;
-        public MembersBoostController(global::Assets.Core.Sync.Views.Social.Clan.Info.MembersBoostView view, global::Assets.Core.Models.Users.Player player, global::Assets.Core.Models.Actions.IActionDescription action, double multiplicator, global::LdoeClient.Models.Clan.IClanMembersModel clanMembersModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Info.MembersBoostController..ctor"); }
+        public MembersBoostController(global::Assets.Core.Sync.Views.Social.Clan.Info.MembersBoostView view, global::Assets.Core.Models.Users.Player player, global::Assets.Core.Models.Actions.IActionDescription action, double multiplicator, global::LdoeClient.Models.Clan.IClanMembersModel clanMembersModel) { }
         private void BuyButtonClick() => throw new global::System.NotImplementedException("RVA 0x55d929c");
         private void UpdateBoostsCount() => throw new global::System.NotImplementedException("RVA 0x55d92b8");
         private void OnExpBonusCountChanged(int oldvalue, int newvalue) => throw new global::System.NotImplementedException("RVA 0x55d95f8");

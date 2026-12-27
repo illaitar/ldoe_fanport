@@ -26,6 +26,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         private void CheckCountedByCategoryPackStatus() => throw new global::System.NotImplementedException("RVA 0x49b2950");
         private void UpdateOverheadAmountLabel() => throw new global::System.NotImplementedException("RVA 0x49b2a3c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49b2b80");
-        public ShopPackConstructionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackConstructionController..ctor"); }
+        public ShopPackConstructionController() { }
     }
 }

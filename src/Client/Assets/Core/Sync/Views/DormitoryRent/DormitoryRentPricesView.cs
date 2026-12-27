@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.DormitoryRent
         {
             get => throw new global::System.NotImplementedException("RVA 0x543718c");
         }
-        public DormitoryRentPricesView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.DormitoryRent.DormitoryRentPricesView..ctor"); }
+        public DormitoryRentPricesView() { }
     }
 }

@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Views.Abonement
         public string Icon { get; }
         public string Addressable { get; }
         public int SortOrder { get; }
-        public SpecialRewardCounterViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Abonement.SpecialRewardCounterViewDescription..ctor"); }
+        public SpecialRewardCounterViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description
         public string AdditionalStackString { get; }
         public string CurrencyTerm { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ChestEventStackViewDescription> Stacks { get; }
-        public ChestEventItemViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ChestEventItemViewDescription..ctor"); }
+        public ChestEventItemViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

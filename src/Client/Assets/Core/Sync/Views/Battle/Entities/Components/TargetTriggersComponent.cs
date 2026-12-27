@@ -9,8 +9,8 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         [global::UnityEngine.SerializeField]
         private global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggerViewValue> _list;
         private readonly global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggerViewValue> _values;
-        public void OnBeforeSerialize() => throw new global::System.NotImplementedException("RVA 0x54be8f4");
-        public void OnAfterDeserialize() => throw new global::System.NotImplementedException("RVA 0x54be8f8");
+        public void OnBeforeSerialize() { }
+        public void OnAfterDeserialize() { }
         public void Enable(string id) => throw new global::System.NotImplementedException("RVA 0x54bea58");
         public void Disable(string id) => throw new global::System.NotImplementedException("RVA 0x54beafc");
         private void DisableTrigger(global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggerViewValue value) => throw new global::System.NotImplementedException("RVA 0x54beb1c");
@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         public void CallRemoved() => throw new global::System.NotImplementedException("RVA 0x54b7724");
         public override void Attach() => throw new global::System.NotImplementedException("RVA 0x54bed3c");
         public override void Detach() => throw new global::System.NotImplementedException("RVA 0x54bed70");
-        public TargetTriggersComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent..ctor"); }
+        public TargetTriggersComponent() { }
     }
 }

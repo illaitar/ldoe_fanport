@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.BoostPopularity
         private readonly global::UnityEngine.ParticleSystem _particleSystem;
         private readonly global::UnityEngine.GameObject _gameObject;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
-        public BoostFireworkController(global::LdoeClient.Models.PopularityClanBoost.IPopularityClanBoostModel boostModel, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::UnityEngine.ParticleSystem particleSystem, global::UnityEngine.GameObject gameObject, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.BoostPopularity.BoostFireworkController..ctor"); }
+        public BoostFireworkController(global::LdoeClient.Models.PopularityClanBoost.IPopularityClanBoostModel boostModel, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::UnityEngine.ParticleSystem particleSystem, global::UnityEngine.GameObject gameObject, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x56757b8");
         private void OnTsChanged() => throw new global::System.NotImplementedException("RVA 0x56759a4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56759a8");

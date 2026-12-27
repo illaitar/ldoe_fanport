@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         private void OnSecondRateTick() => throw new global::System.NotImplementedException("RVA 0x5186e38");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x5187004");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51870b4");
-        public ExpeditionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ExpeditionController..ctor"); }
+        public ExpeditionController() { }
     }
 }

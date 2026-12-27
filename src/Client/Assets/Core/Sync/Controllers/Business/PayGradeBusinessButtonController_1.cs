@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Business
         protected readonly global::UnityEngine.UI.Button _button;
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
         private readonly global::Framework.Legacy.Core.Callbacks.ICallbacks _callbacks;
-        protected PayGradeBusinessButtonController(T price, global::UnityEngine.UI.Button button, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Business.PayGradeBusinessButtonController`1..ctor"); }
+        protected PayGradeBusinessButtonController(T price, global::UnityEngine.UI.Button button, global::Assets.Core.Manager.ISoundManager soundManager) { }
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x76f2f70");
         protected abstract void Pay(T price, global::Framework.Legacy.Core.Callbacks.ICallbacks callbacks);
         protected abstract void UpdateInteractable();

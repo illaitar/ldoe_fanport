@@ -21,6 +21,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         private void OnAuthorized() => throw new global::System.NotImplementedException("RVA 0x566a9a8");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x566a9b0");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x566abf8");
-        public SyncTimerMetroController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncTimerMetroController..ctor"); }
+        public SyncTimerMetroController() { }
     }
 }

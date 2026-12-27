@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Views.Dialog.BuilderShop
     {
         private readonly global::Assets.Core.Sync.Models.IBuilderShopTimeProgressModel _model;
         private readonly global::Assets.Core.Sync.Views.Dialog.BuilderShop.SyncBuilderShopProgressView _view;
-        public SyncBuilderShopProgressController(global::Assets.Core.Sync.Models.IBuilderShopTimeProgressModel model, global::Assets.Core.Sync.Views.Dialog.BuilderShop.SyncBuilderShopProgressView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BuilderShop.SyncBuilderShopProgressController..ctor"); }
+        public SyncBuilderShopProgressController(global::Assets.Core.Sync.Models.IBuilderShopTimeProgressModel model, global::Assets.Core.Sync.Views.Dialog.BuilderShop.SyncBuilderShopProgressView view) { }
         private void OnTicked() => throw new global::System.NotImplementedException("RVA 0x5482f44");
         private void OnEnded() => throw new global::System.NotImplementedException("RVA 0x5483064");
         private void OnFinished() => throw new global::System.NotImplementedException("RVA 0x54830a8");

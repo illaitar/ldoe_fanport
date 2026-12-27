@@ -45,6 +45,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x52ada78");
         private void OnBuyButtonClicked() => throw new global::System.NotImplementedException("RVA 0x52ada80");
         public void OnCancel(global::UnityEngine.EventSystems.BaseEventData eventData) => throw new global::System.NotImplementedException("RVA 0x52adc2c");
-        public BattlerGarageDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.BattlerGarageDialog..ctor"); }
+        public BattlerGarageDialog() { }
     }
 }

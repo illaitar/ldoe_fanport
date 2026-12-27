@@ -28,6 +28,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x5454ff4");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5455378");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5455698");
-        public SyncMailboxDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncMailboxDialog..ctor"); }
+        public SyncMailboxDialog() { }
     }
 }

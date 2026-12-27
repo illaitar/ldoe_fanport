@@ -6,6 +6,6 @@ namespace Core.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleBuyDialogBehavior
     public class ShopMultipleBuySimpleDialogBehavior : global::Core.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleBuyDialogBehaviors.ShopMultipleBuyDialogBehavior
     {
         public override void OnShow() => throw new global::System.NotImplementedException("RVA 0x5c174a4");
-        public ShopMultipleBuySimpleDialogBehavior() { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleBuyDialogBehaviors.ShopMultipleBuySimpleDialogBehavior..ctor"); }
+        public ShopMultipleBuySimpleDialogBehavior() { }
     }
 }

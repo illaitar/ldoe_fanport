@@ -21,7 +21,7 @@ namespace Assets.Core.Game.Shop.Controllers.ShopSelectItemsPackDialog
         {
             get => throw new global::System.NotImplementedException("RVA 0x4949870");
         }
-        public ShopSelectItemsPackDialogController(global::Assets.Core.Manager.GameManager manager, string prefabKey, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, (string)default, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopSelectItemsPackDialog.ShopSelectItemsPackDialogController..ctor"); }
+        public ShopSelectItemsPackDialogController(global::Assets.Core.Manager.GameManager manager, string prefabKey, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, prefabKey, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4949afc");
         private void AttachButtonsEvents() => throw new global::System.NotImplementedException("RVA 0x4949bdc");
         private void DetachButtonsEvents() => throw new global::System.NotImplementedException("RVA 0x4949cd4");

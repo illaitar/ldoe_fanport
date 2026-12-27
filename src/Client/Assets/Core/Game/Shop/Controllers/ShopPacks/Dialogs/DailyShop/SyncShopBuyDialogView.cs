@@ -47,6 +47,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop
         public void ShowRibbon(int state, string text) => throw new global::System.NotImplementedException("RVA 0x49e0d20");
         public void HideRibbon() => throw new global::System.NotImplementedException("RVA 0x49e0c40");
         public void SetLock(bool value, string text = default) => throw new global::System.NotImplementedException("RVA 0x49e0b88");
-        public SyncShopBuyDialogView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.SyncShopBuyDialogView..ctor"); }
+        public SyncShopBuyDialogView() { }
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::Assets.Core.Sync.Controllers.Inventories.ISelectedInventoriesModel _selectedInventoriesModel;
         private readonly global::Assets.Core.Sync.Controllers.Inventories.InventoriesItemManager _itemManager;
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
-        public FastMoveController(global::Assets.Core.Sync.Controllers.Inventories.ISelectedInventoriesModel selectedInventoriesModel, global::Assets.Core.Sync.Controllers.Inventories.InventoriesItemManager itemManager, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.FastMoveController..ctor"); }
+        public FastMoveController(global::Assets.Core.Sync.Controllers.Inventories.ISelectedInventoriesModel selectedInventoriesModel, global::Assets.Core.Sync.Controllers.Inventories.InventoriesItemManager itemManager, global::Assets.Core.Manager.ISoundManager soundManager) { }
         private void OnFastMoved(global::LdoeClient.Models.Inventories.InventorySlotValue slotValueFrom, global::LdoeClient.Models.Inventories.InventorySlotValue slotValueTo) => throw new global::System.NotImplementedException("RVA 0x5600770");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5600874");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5600964");

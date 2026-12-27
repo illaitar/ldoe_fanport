@@ -32,6 +32,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
         }
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x54b6ee8");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x54b6fd8");
-        public BaseHumanCharacterView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.BaseHumanCharacterView..ctor"); }
+        public BaseHumanCharacterView() { }
     }
 }

@@ -11,8 +11,8 @@ namespace Assets.Core.Sync.Controllers.Business
         private readonly global::Assets.Core.Sync.Controllers.Inventories.ItemPerkController _itemPerkController;
         private readonly global::Assets.Core.Sync.Controllers.Business.ItemPayGradeBusinessButtonController _buttonController;
         private readonly global::Assets.Core.Sync.Views.Dialog.Business.BusinessTaskView _view;
-        public ItemBusinessTaskController(global::LdoeClient.Models.Battle.Business.IBusinessUpgradeItemPrice price, global::Assets.Core.Sync.Views.Dialog.Business.BusinessTaskView view, global::Client.Models.References.References references, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Assets.Core.Manager.LoadManager loadManager, global::LdoeClient.Models.Inventories.IInventoryModel backpack, global::LdoeClient.Senders.Business.PayGradeBusinessSender sender, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Business.ItemBusinessTaskController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x568f1e8");
+        public ItemBusinessTaskController(global::LdoeClient.Models.Battle.Business.IBusinessUpgradeItemPrice price, global::Assets.Core.Sync.Views.Dialog.Business.BusinessTaskView view, global::Client.Models.References.References references, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Assets.Core.Manager.LoadManager loadManager, global::LdoeClient.Models.Inventories.IInventoryModel backpack, global::LdoeClient.Senders.Business.PayGradeBusinessSender sender, global::Assets.Core.Manager.ISoundManager soundManager) { }
+        private void Update() { }
         private void OnBackpackChanged() => throw new global::System.NotImplementedException("RVA 0x568f550");
         private void OnPayed() => throw new global::System.NotImplementedException("RVA 0x568f554");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x568f558");

@@ -91,7 +91,7 @@ namespace Assets.Core.Game.Start
         protected override void OnUpdate()
         {
             base.OnUpdate();
-            if (enabled && !_overlayMode && (DateTime.UtcNow - _startTime).TotalSeconds >= _showLoadStepDelay)
+            if (InitedController && !_overlayMode && (DateTime.UtcNow - _startTime).TotalSeconds >= _showLoadStepDelay)
             {
                 LoadingScreenRoot.SetActive(Container.LoadStepLabel, true);
                 Container.SetLoadStepText(Manager.CurrentLoadStepId);

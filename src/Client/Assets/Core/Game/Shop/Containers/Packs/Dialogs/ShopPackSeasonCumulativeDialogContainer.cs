@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         public global::TMPro.CustomText RewardsCount;
         public global::UnityEngine.UI.Image PackImage;
         public override void UpdateVipPoints(int pointsAmount) => throw new global::System.NotImplementedException("RVA 0x49eadf4");
-        public ShopPackSeasonCumulativeDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackSeasonCumulativeDialogContainer..ctor"); }
+        public ShopPackSeasonCumulativeDialogContainer() { }
     }
 }

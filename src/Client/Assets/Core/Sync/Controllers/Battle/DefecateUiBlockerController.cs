@@ -23,8 +23,8 @@ namespace Assets.Core.Sync.Controllers.Battle
         {
             get => throw new global::System.NotImplementedException("RVA 0x56a81a8");
         }
-        public DefecateUiBlockerController(global::LdoeClient.Models.Battle.ITimeEffectsModel timeEffectsModel, global::Models.Model.TimeEffect.ITimeEffectDescription urineMaxDescription, global::Models.Model.TimeEffect.ITimeEffectDescription overdoseDescription, global::Assets.Core.Sync.Controllers.Ui.UiInterfaceManager uiInterfaceManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.DefecateUiBlockerController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x56a8170");
+        public DefecateUiBlockerController(global::LdoeClient.Models.Battle.ITimeEffectsModel timeEffectsModel, global::Models.Model.TimeEffect.ITimeEffectDescription urineMaxDescription, global::Models.Model.TimeEffect.ITimeEffectDescription overdoseDescription, global::Assets.Core.Sync.Controllers.Ui.UiInterfaceManager uiInterfaceManager) { }
+        private void Update() { }
         private void LockUi(global::Assets.Core.Sync.Controllers.Ui.UiEnableType type) => throw new global::System.NotImplementedException("RVA 0x56a8300");
         private void UnlockUi() => throw new global::System.NotImplementedException("RVA 0x56a836c");
         private void OnAdded(global::Models.Model.TimeEffect.ITimeEffect timeEffect) => throw new global::System.NotImplementedException("RVA 0x56a83a8");

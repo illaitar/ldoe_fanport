@@ -92,7 +92,7 @@ namespace Assets.Core.Models.RegionalEncounters
         private IStagesProviderDescription CreateStagesProvider(IDictionary<string, object> descrNode, string key)
         {
             IDictionary<string, object> node = descrNode.GetNode(key);
-            return BuildTypedDescription<IStagesProviderDescription>(key, node, this);
+            return global::Assets.Core.Factory.FactoryManager.Factory.Build<IStagesProviderDescription>(node.GetString("type", string.Empty), key, node, this);
         }
 
         // PORTED_RVA: 0x5e028cc

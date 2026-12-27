@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
     public class OpenCoopEquipmentRentDialogCommand : global::Assets.Core.Sync.TargetSystem.Commands.TargetSystemCommand
     {
         private readonly global::Assets.Core.Manager.ModelViews.GameManagerModelView _modelView;
-        public OpenCoopEquipmentRentDialogCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.OpenCoopEquipmentRentDialogCommand..ctor"); }
+        public OpenCoopEquipmentRentDialogCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54e5090");
     }
 }

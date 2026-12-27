@@ -85,7 +85,7 @@ namespace Assets.Core.Game.Dialogs.Craft.Controllers
         // PORTED_RVA: 0x521a934
         private async void OnButtonClick()
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (_recipe == null)
             {
                 return;

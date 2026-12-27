@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.Sink
     public class UnityWarningSink : global::Framework.Legacy.Utility.Sink.Sink
     {
         public override void Write(global::Framework.Legacy.Utility.ServiceLocator.IServiceLocator services, string message) => throw new global::System.NotImplementedException("RVA 0x54f77a4");
-        public UnityWarningSink() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Sink.UnityWarningSink..ctor"); }
+        public UnityWarningSink() { }
     }
 }

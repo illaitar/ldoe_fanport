@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Views.Apartment
         [global::UnityEngine.SerializeField]
         private global::System.Collections.Generic.List<global::UnityEngine.GameObject> _disable;
         public void SetEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x54c6e08");
-        public BuilderWallSchemeView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Apartment.BuilderWallSchemeView..ctor"); }
+        public BuilderWallSchemeView() { }
     }
 }

@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.SuperGame
         public global::Assets.Core.Game.Dialogs.SuperGame.SuperGameReward[] Rewards;
         [global::UnityEngine.SpaceAttribute]
         public global::UnityEngine.RectTransform ListRewardsRect;
-        public SuperGameDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.SuperGame.SuperGameDialogContainer..ctor"); }
+        public SuperGameDialogContainer() { }
     }
 }

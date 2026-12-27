@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Controllers.Battle.ClientDebugger
         private void DrawMiniMapCircle() => throw new global::System.NotImplementedException("RVA 0x575b728");
         private global::System.ValueTuple<float, float> GetGridPosition(int cellSize, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player) => throw new global::System.NotImplementedException("RVA 0x575bd14");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x575bfa8");
-        public PlayerReplicationScopeIndicator() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.ClientDebugger.PlayerReplicationScopeIndicator..ctor"); }
+        public PlayerReplicationScopeIndicator() { }
     }
 }

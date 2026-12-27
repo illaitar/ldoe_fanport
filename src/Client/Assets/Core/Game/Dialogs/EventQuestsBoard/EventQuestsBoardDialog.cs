@@ -22,6 +22,6 @@ namespace Assets.Core.Game.Dialogs.EventQuestsBoard
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x519b584");
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x519b4c8");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x519b61c");
-        public EventQuestsBoardDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventQuestsBoard.EventQuestsBoardDialog..ctor"); }
+        public EventQuestsBoardDialog() { }
     }
 }

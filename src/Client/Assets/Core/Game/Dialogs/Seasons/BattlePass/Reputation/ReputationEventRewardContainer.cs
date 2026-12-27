@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         public global::UnityEngine.Color InactiveColor;
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ReputationEventRewardStackController[] RewardStacks;
-        public ReputationEventRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ReputationEventRewardContainer..ctor"); }
+        public ReputationEventRewardContainer() { }
     }
 }

@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs.AutoPassLocation
         private readonly global::System.Action _closeModalDialog;
         private readonly global::Assets.Core.Game.Dialogs.SystemNotificationDialog _notificationDialog;
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
-        public AutoPassConfirmButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView buttonView, global::LdoeClient.Senders.AutoPassLocationSender autoPassSender, global::System.Action closeModalDialog, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.AutoPassLocation.AutoPassConfirmButtonController..ctor"); }
+        public AutoPassConfirmButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView buttonView, global::LdoeClient.Senders.AutoPassLocationSender autoPassSender, global::System.Action closeModalDialog, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog, global::Assets.Core.Manager.ISoundManager soundManager) { }
         private void OnConfirmClicked() => throw new global::System.NotImplementedException("RVA 0x5518e78");
         private void OnAck(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x5518f70");
         private void OnFail(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x5518fc4");

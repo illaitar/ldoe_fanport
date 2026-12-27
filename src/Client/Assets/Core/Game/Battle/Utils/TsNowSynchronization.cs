@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Battle.Utils
         // PORTED_RVA: 0x4a4eb64
         public static void SyncTsNow(GameManager manager)
         {
-            manager.RequestManager.BtlConnection.UdpHost.SendMessage(new PingMessage(), new NoCallbacks());
+            manager?.RequestManager?.BtlConnection?.UdpHost?.SendMessage(new PingMessage(), new NoCallbacks());
         }
 
         // PORTED_RVA: 0x4a4ece8

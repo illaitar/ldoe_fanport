@@ -68,7 +68,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
                 return;
             }
 
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             _inventoryViewModel.CurrentSelected.Item = _inventoryViewModel.CurrentSelected.Item == _inventoryCell ? null : _inventoryCell;
         }
 

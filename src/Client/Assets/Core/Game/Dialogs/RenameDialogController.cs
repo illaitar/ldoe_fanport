@@ -58,7 +58,7 @@ namespace Assets.Core.Game.Dialogs
         // PORTED_RVA: 0x4d2f3d4
         private void OnCloseClick()
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             base.OnBackgroundButtonClick();
         }
 

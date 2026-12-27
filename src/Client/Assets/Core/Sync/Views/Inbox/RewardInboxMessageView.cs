@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Views.Inbox
         public void SetTitle(string title) => throw new global::System.NotImplementedException("RVA 0x5434d94");
         public void SetSender(string sender) => throw new global::System.NotImplementedException("RVA 0x5434dac");
         public void SetBody(string body) => throw new global::System.NotImplementedException("RVA 0x5434dc4");
-        public RewardInboxMessageView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inbox.RewardInboxMessageView..ctor"); }
+        public RewardInboxMessageView() { }
     }
 }

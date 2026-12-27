@@ -6,6 +6,6 @@ namespace Core.Sync.ViewDescriptions
     [global::UnityEngine.CreateAssetMenuAttribute(fileName = "ClanJoinTypesViewDescription", menuName = "ScriptableObjects/ClanJoinTypesViewDescription")]
     public class ClanJoinTypesViewDescription : global::Core.Sync.ViewDescriptions.ViewDescriptionsCollection<global::Core.Sync.ViewDescriptions.ClanJoinTypeViewDescription>
     {
-        public ClanJoinTypesViewDescription() { throw new global::System.NotImplementedException("RVA Core.Sync.ViewDescriptions.ClanJoinTypesViewDescription..ctor"); }
+        public ClanJoinTypesViewDescription() { }
     }
 }

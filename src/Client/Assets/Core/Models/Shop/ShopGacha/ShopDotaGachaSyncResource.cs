@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Shop.ShopGacha
     {
         public string Resource { get; }
         public int Amount { get; }
-        public ShopDotaGachaSyncResource(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.ShopDotaGachaSyncResource..ctor"); }
+        public ShopDotaGachaSyncResource(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

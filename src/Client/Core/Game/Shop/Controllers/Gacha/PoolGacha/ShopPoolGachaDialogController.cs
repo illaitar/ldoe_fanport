@@ -14,7 +14,7 @@ namespace Core.Game.Shop.Controllers.Gacha.PoolGacha
         {
             get => throw new global::System.NotImplementedException("RVA 0x5c18c40");
         }
-        public ShopPoolGachaDialogController(global::Assets.Core.Manager.GameManager manager, string prefabPath, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, (string)default, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.Gacha.PoolGacha.ShopPoolGachaDialogController..ctor"); }
+        public ShopPoolGachaDialogController(global::Assets.Core.Manager.GameManager manager, string prefabPath, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, prefabPath, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x5c18e2c");
         protected override global::UnityEngine.GameObject GetRoot() => throw new global::System.NotImplementedException("RVA 0x5c19004");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x5c1901c");

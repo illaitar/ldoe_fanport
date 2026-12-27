@@ -163,6 +163,6 @@ namespace Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers
         public override void SetPrice(string price, string oldPrice = default, string icon = default) => throw new global::System.NotImplementedException("RVA 0x4ec1c10");
         public override void SetLock(bool isLocked, string lockText) => throw new global::System.NotImplementedException("RVA 0x4ec1c14");
         public override void UpdateVipPoints(int pointsAmount) => throw new global::System.NotImplementedException("RVA 0x4ec1c88");
-        public ShopMultipleBuyOfferStandardItemContainer() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.ShopMultipleBuyOfferStandardItemContainer..ctor"); }
+        public ShopMultipleBuyOfferStandardItemContainer() { }
     }
 }

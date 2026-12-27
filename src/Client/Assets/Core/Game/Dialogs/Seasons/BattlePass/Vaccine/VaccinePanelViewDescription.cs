@@ -20,7 +20,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccinePersonalEventViewDescription> PersonalEvents { get; }
         public string FreeClaimedRewardsResourceId { get; }
         public string PremiumClaimedRewardsResourceId { get; }
-        public VaccinePanelViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccinePanelViewDescription..ctor"); }
+        public VaccinePanelViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
         private static global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement BuildRequirement(global::System.Collections.Generic.IDictionary<string, object> requirementNode) => throw new global::System.NotImplementedException("RVA 0x4e43d98");
     }
 }

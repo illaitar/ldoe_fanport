@@ -21,7 +21,7 @@ namespace Assets.Core.Game.Shop.Payment
         {
             get => throw new global::System.NotImplementedException("RVA 0x76f374c");
         }
-        protected Payment(global::Assets.Core.Manager.GameManager manager, TPaymentDescription paymentDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Payment.Payment`1..ctor"); }
+        protected Payment(global::Assets.Core.Manager.GameManager manager, TPaymentDescription paymentDescription) { }
         protected void CallComplete() => throw new global::System.NotImplementedException("RVA 0x76f392c");
         protected void CallComplete(string actionId) => throw new global::System.NotImplementedException("RVA 0x76f392c");
         protected void CallFail() => throw new global::System.NotImplementedException("RVA 0x76f3a10");

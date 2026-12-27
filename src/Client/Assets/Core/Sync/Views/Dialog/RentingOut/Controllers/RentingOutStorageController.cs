@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Views.Dialog.RentingOut.Controllers
         private readonly global::Assets.Core.Sync.Controllers.RentingOut.RentingOutPlansController _plansController;
         private readonly global::Assets.Core.Sync.Controllers.RentingOut.RentingOutIncomeController _incomeController;
         private readonly global::Assets.Core.Sync.Controllers.RentingOut.RentingOutClaimIncomeButtonController _claimIncomeButtonController;
-        public RentingOutStorageController(global::LdoeClient.Models.Battle.RentingOut.IRentingOutStorageModel rentingOutStorage, global::Assets.Core.Sync.Views.Dialog.RentingOut.Views.RentingOutStorageView view, global::Assets.Core.Sync.Views.Dialog.RentingOut.RentingOutContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.RentingOut.Controllers.RentingOutStorageController..ctor"); }
+        public RentingOutStorageController(global::LdoeClient.Models.Battle.RentingOut.IRentingOutStorageModel rentingOutStorage, global::Assets.Core.Sync.Views.Dialog.RentingOut.Views.RentingOutStorageView view, global::Assets.Core.Sync.Views.Dialog.RentingOut.RentingOutContext context) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5467eb4");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5467f18");
     }

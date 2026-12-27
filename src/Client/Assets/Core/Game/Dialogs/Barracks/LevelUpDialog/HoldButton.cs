@@ -26,12 +26,12 @@ namespace Assets.Core.Game.Dialogs.Barracks.LevelUpDialog
             get => throw new global::System.NotImplementedException("RVA 0x52c3f84");
             set => throw new global::System.NotImplementedException("RVA 0x52c3f8c");
         }
-        private void LateUpdate() => throw new global::System.NotImplementedException("RVA 0x52c3f9c");
+        private void LateUpdate() { }
         public override void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x52c4054");
         public override void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x52c4074");
         private void Click() => throw new global::System.NotImplementedException("RVA 0x52c409c");
         private void Clear() => throw new global::System.NotImplementedException("RVA 0x52c40f4");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x52c4100");
-        public HoldButton() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.HoldButton..ctor"); }
+        public HoldButton() { }
     }
 }

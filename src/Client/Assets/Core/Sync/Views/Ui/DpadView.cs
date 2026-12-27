@@ -37,6 +37,6 @@ namespace Assets.Core.Sync.Views.Ui
         public void ResetPosition() => throw new global::System.NotImplementedException("RVA 0x540f648");
         public void Swipe(global::UnityEngine.Vector2 joystickPosition, global::UnityEngine.Vector2 strtPos) => throw new global::System.NotImplementedException("RVA 0x540f6bc");
         private void CallStop() => throw new global::System.NotImplementedException("RVA 0x540f718");
-        public DpadView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.DpadView..ctor"); }
+        public DpadView() { }
     }
 }

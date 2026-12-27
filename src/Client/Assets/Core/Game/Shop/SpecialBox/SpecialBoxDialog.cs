@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.SpecialBox
         public global::Assets.Core.Game.UI.State.StateGroup CellsQuantityStateGroup;
         public void Setup(global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> rewardsInfo, string title, string iconSprite, string descriptionLocalize = default) => throw new global::System.NotImplementedException("RVA 0x48b2e84");
         private void SetRewardsQuantityMode(int rewardsCount) => throw new global::System.NotImplementedException("RVA 0x48b3034");
-        public SpecialBoxDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.SpecialBox.SpecialBoxDialog..ctor"); }
+        public SpecialBoxDialog() { }
     }
 }

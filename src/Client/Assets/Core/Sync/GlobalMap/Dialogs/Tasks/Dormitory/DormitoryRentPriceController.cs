@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs.Tasks.Dormitory
     {
         private readonly global::Assets.Core.Sync.Views.DormitoryRent.DormitoryRentPriceView _view;
         public event global::System.Action<int> Clicked;
-        public DormitoryRentPriceController(global::Assets.Core.Sync.Views.DormitoryRent.DormitoryRentPriceView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.Tasks.Dormitory.DormitoryRentPriceController..ctor"); }
+        public DormitoryRentPriceController(global::Assets.Core.Sync.Views.DormitoryRent.DormitoryRentPriceView view) { }
         public void SetSelected(bool value) => throw new global::System.NotImplementedException("RVA 0x551828c");
         private void OnClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x55182a8");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x55182d8");

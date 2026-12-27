@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation
         public void StartShining() => throw new global::System.NotImplementedException("RVA 0x4e6e05c");
         private void StopShining() => throw new global::System.NotImplementedException("RVA 0x4e6f05c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e6f6d0");
-        public InvestigationFractionTabController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationFractionTabController..ctor"); }
+        public InvestigationFractionTabController() { }
     }
 }

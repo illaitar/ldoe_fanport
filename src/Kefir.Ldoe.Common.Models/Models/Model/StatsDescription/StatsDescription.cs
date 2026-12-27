@@ -70,11 +70,11 @@ namespace Models.Model.StatsDescription
             _damageBoost = reader.TryGetNode("damage_boost").AsShort(0);
             _healModifier = reader.TryGetNode("heal_modifier").AsShort(0);
             _hasSpells = reader.Contains("base_spell") || reader.Contains("first_additional_spell") || reader.Contains("second_additional_spell") || reader.Contains("third_additional_spell");
-            _baseSpell = reader.TryGetNode("base_spell").AsItem<ISpellDescription>("spells");
-            _firstAdditionalSpell = reader.TryGetNode("first_additional_spell").AsItem<ISpellDescription>("spells");
-            _secondAdditionalSpell = reader.TryGetNode("second_additional_spell").AsItem<ISpellDescription>("spells");
-            _thirdAdditionalSpell = reader.TryGetNode("third_additional_spell").AsItem<ISpellDescription>("spells");
-            _spellFilterDescription = reader.TryGetNode("spell_filter").AsItem<ISpellFilterDescription>("spell_filters");
+            _baseSpell = reader.TryGetNode("base_spell").TryAsItem<ISpellDescription>("spells");
+            _firstAdditionalSpell = reader.TryGetNode("first_additional_spell").TryAsItem<ISpellDescription>("spells");
+            _secondAdditionalSpell = reader.TryGetNode("second_additional_spell").TryAsItem<ISpellDescription>("spells");
+            _thirdAdditionalSpell = reader.TryGetNode("third_additional_spell").TryAsItem<ISpellDescription>("spells");
+            _spellFilterDescription = reader.TryGetNode("spell_filter").TryAsItem<ISpellFilterDescription>("spell_filters");
             _speedDecreaseResistance = reader.TryGetNode("speed_decrease_resistance").AsShort(0);
             _disableDirectionalDamageBlocker = reader.TryGetNode("disable_directional_damage_blocker").AsShort(0);
         }

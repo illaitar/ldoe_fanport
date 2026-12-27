@@ -39,8 +39,8 @@ namespace Assets.Core.Game.Shop.Constructor
         private global::System.ValueTuple<bool, global::UnityEngine.Transform> FindChildWithName(string childName, global::UnityEngine.Transform transform) => throw new global::System.NotImplementedException("RVA 0x49f2664");
         public void Attach(global::System.Action action) => throw new global::System.NotImplementedException("RVA 0x49f279c");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x49f2848");
-        private void OnEnable() => throw new global::System.NotImplementedException("RVA 0x49f28b8");
+        private void OnEnable() { }
         private void Init(bool ignoreInitCache = false) => throw new global::System.NotImplementedException("RVA 0x49f1db8");
-        public UIShopConstructorDataConfig() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopConstructorDataConfig..ctor"); }
+        public UIShopConstructorDataConfig() { }
     }
 }

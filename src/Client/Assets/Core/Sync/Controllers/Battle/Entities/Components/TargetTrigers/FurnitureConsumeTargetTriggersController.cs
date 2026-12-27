@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers
         private readonly global::LdoeClient.Models.Fields.LimitedResourceField _resource;
         private readonly string _triggerId;
         private readonly global::Models.Model.SpellCustomScripts.ConsumeFurnitureSpellCustomScriptDescription _scriptDescription;
-        public FurnitureConsumeTargetTriggersController(global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent triggers, global::Models.Model.Spell.ISpellDescription spellDescription, global::LdoeClient.Models.Fields.LimitedResourceField resource, string triggerId) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers.FurnitureConsumeTargetTriggersController..ctor"); }
+        public FurnitureConsumeTargetTriggersController(global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent triggers, global::Models.Model.Spell.ISpellDescription spellDescription, global::LdoeClient.Models.Fields.LimitedResourceField resource, string triggerId) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x574dd14");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x574de24");
         private void UpdateTrigger() => throw new global::System.NotImplementedException("RVA 0x574ddc0");

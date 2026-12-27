@@ -13,7 +13,7 @@ namespace Core.Sync.Controllers.Ui.Chat
         private readonly global::UnityEngine.GameObject _button;
         private readonly global::I2.Loc.Localize _goToLocalize;
         public event global::System.Action<global::LdoeClient.Models.Friends.IFriendModel> Selected;
-        public ChatFriendsListController(global::LdoeClient.Models.Friends.IFriendsModel model, global::LdoeClient.Models.Chat.IChatsModel chatsModel, global::Core.Sync.Views.Chat.ChatFriendsListView view, global::Core.Sync.Views.Chat.ChatLabelView label, global::UnityEngine.GameObject button, global::I2.Loc.Localize goToLocalize) { throw new global::System.NotImplementedException("RVA Core.Sync.Controllers.Ui.Chat.ChatFriendsListController..ctor"); }
+        public ChatFriendsListController(global::LdoeClient.Models.Friends.IFriendsModel model, global::LdoeClient.Models.Chat.IChatsModel chatsModel, global::Core.Sync.Views.Chat.ChatFriendsListView view, global::Core.Sync.Views.Chat.ChatLabelView label, global::UnityEngine.GameObject button, global::I2.Loc.Localize goToLocalize) { }
         private void OnSelected(global::LdoeClient.Models.Friends.IFriendModel friend) => throw new global::System.NotImplementedException("RVA 0x5708864");
         private void Show() => throw new global::System.NotImplementedException("RVA 0x5708880");
         private void ShowFriend(global::LdoeClient.Models.Friends.IFriendModel friendModel) => throw new global::System.NotImplementedException("RVA 0x5708cec");

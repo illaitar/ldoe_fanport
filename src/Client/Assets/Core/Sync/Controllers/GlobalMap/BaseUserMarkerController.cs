@@ -15,7 +15,7 @@ namespace Assets.Core.Sync.Controllers.GlobalMap
         private global::Assets.Core.Sync.Views.GlobalMap.TagNamesMarkerView _tagName;
         public event global::System.Action<global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel> Started;
         public event global::System.Action<global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel> Stopped;
-        protected BaseUserMarkerController(global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel roadModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Assets.Core.Sync.Views.GlobalMap.MarkerView view, global::Assets.Core.Sync.Views.GlobalMap.SyncMapPointsView mapPointsView, global::Assets.Core.Sync.Controllers.GlobalMap.MarkerPlaceResolveController placeResolveController, global::Assets.Core.Manager.IObjectsCacheManager cacheManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.GlobalMap.BaseUserMarkerController..ctor"); }
+        protected BaseUserMarkerController(global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel roadModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Assets.Core.Sync.Views.GlobalMap.MarkerView view, global::Assets.Core.Sync.Views.GlobalMap.SyncMapPointsView mapPointsView, global::Assets.Core.Sync.Controllers.GlobalMap.MarkerPlaceResolveController placeResolveController, global::Assets.Core.Manager.IObjectsCacheManager cacheManager) { }
         private void UpdateTransition() => throw new global::System.NotImplementedException("RVA 0x5649798");
         private void Clear() => throw new global::System.NotImplementedException("RVA 0x56499d0");
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x5649a08");

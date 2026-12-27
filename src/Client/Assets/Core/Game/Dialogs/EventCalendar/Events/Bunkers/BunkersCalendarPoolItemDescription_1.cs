@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; }
         public global::System.Collections.Generic.IList<T> Items { get; }
-        protected BunkersCalendarPoolItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode, global::System.Collections.Generic.IList<T> items) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.BunkersCalendarPoolItemDescription`1..ctor"); }
+        protected BunkersCalendarPoolItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode, global::System.Collections.Generic.IList<T> items) : base(id, descrNode) { }
     }
 }

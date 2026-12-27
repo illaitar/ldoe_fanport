@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine
         private void UpdateRewards() => throw new global::System.NotImplementedException("RVA 0x4e45b08");
         private void UpdateEventStatus(bool unlocked) => throw new global::System.NotImplementedException("RVA 0x4e459e0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e45e60");
-        public VaccinePersonalEventController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccinePersonalEventController..ctor"); }
+        public VaccinePersonalEventController() { }
     }
 }

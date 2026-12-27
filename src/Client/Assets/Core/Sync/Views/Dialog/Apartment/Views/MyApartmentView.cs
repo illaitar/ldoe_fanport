@@ -23,6 +23,6 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Views
         {
             get => throw new global::System.NotImplementedException("RVA 0x54a1a08");
         }
-        public MyApartmentView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentView..ctor"); }
+        public MyApartmentView() { }
     }
 }

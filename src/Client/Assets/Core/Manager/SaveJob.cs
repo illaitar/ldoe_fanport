@@ -127,6 +127,11 @@ namespace Assets.Core.Manager
                     WriteBase64ToFile(sBase64Chars, base64Len, _savePath);
                 }
             }
+            catch (Exception ex)
+            {
+                _error = ex.ToString();
+                UnityEngine.Debug.LogException(ex);
+            }
             finally
             {
                 if (sb != null)

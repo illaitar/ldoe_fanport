@@ -26,6 +26,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers
         public void SetRewardAmount(string amount) => throw new global::System.NotImplementedException("RVA 0x51c3228");
         public void SetState(int state) => throw new global::System.NotImplementedException("RVA 0x51c31f0");
         public void SetProgress(double amount) => throw new global::System.NotImplementedException("RVA 0x51c320c");
-        public BunkersEventQuestContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.BunkersEventQuestContainer..ctor"); }
+        public BunkersEventQuestContainer() { }
     }
 }

@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation
         public override void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationNoteViewDescription> noteSelection) => throw new global::System.NotImplementedException("RVA 0x4e6c1d8");
         public override void UpdateView() => throw new global::System.NotImplementedException("RVA 0x4e6c2a8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e6c3e0");
-        public InvestigationNoteNpcItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationNoteNpcItemController..ctor"); }
+        public InvestigationNoteNpcItemController() { }
     }
 }

@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Controllers.Inventories.Drag
         protected void CallInterrupted() => throw new global::System.NotImplementedException("RVA 0x6de20d4");
         protected abstract void Attach(T item);
         protected abstract void Detach(T item);
-        protected InterruptDragItemModel() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Drag.InterruptDragItemModel`1..ctor"); }
+        protected InterruptDragItemModel() { }
     }
 }

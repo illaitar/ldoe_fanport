@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.Views.Craft
         public void SetNeedAmount(int amount) => throw new global::System.NotImplementedException("RVA 0x54acd50");
         public void ShowDefaultCurrentText() => throw new global::System.NotImplementedException("RVA 0x54acdd8");
         public void ShowRedCurrentText() => throw new global::System.NotImplementedException("RVA 0x54ace10");
-        public SyncRecipePriceItemView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Craft.SyncRecipePriceItemView..ctor"); }
+        public SyncRecipePriceItemView() { }
     }
 }

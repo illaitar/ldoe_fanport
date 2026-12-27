@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         public void SetState(bool isPremium) => throw new global::System.NotImplementedException("RVA 0x4e4ee90");
         public void ReenableGlowAnimator() => throw new global::System.NotImplementedException("RVA 0x4e4ee68");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e51048");
-        public BattlePassLineGachaItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassLineGachaItemController..ctor"); }
+        public BattlePassLineGachaItemController() { }
     }
 }

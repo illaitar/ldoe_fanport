@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Views.Dialog.BuilderShop
         private readonly float _xOffsetFactor;
         private readonly float _yOffsetFactor;
         private readonly float _xOffsetFromCenter;
-        public SyncBuilderShopBuyPositionController(global::UnityEngine.Transform rootTransform, global::UnityEngine.Vector3 slotPosition, global::Assets.Core.Game.UI.State.StateGroup stateGroup, global::UnityEngine.Canvas canvas, global::UnityEngine.Camera camera) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BuilderShop.SyncBuilderShopBuyPositionController..ctor"); }
+        public SyncBuilderShopBuyPositionController(global::UnityEngine.Transform rootTransform, global::UnityEngine.Vector3 slotPosition, global::Assets.Core.Game.UI.State.StateGroup stateGroup, global::UnityEngine.Canvas canvas, global::UnityEngine.Camera camera) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5482cf4");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5482cf8");
     }

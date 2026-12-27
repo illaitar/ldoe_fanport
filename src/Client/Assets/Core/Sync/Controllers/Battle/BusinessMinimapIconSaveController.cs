@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle
     {
         private readonly global::LdoeClient.Models.Battle.Business.IBusinessMinimapModel _businessMinimapModel;
         private readonly global::Assets.Core.Models.Sync.IBusinessMinimapIconSaveModel _businessMinimapIconSaveModel;
-        public BusinessMinimapIconSaveController(global::LdoeClient.Models.Battle.Business.IBusinessMinimapModel businessMinimapModel, global::Assets.Core.Models.Sync.IBusinessMinimapIconSaveModel businessMinimapIconSaveModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.BusinessMinimapIconSaveController..ctor"); }
+        public BusinessMinimapIconSaveController(global::LdoeClient.Models.Battle.Business.IBusinessMinimapModel businessMinimapModel, global::Assets.Core.Models.Sync.IBusinessMinimapIconSaveModel businessMinimapIconSaveModel) { }
         private void OnIconHighlightChange(global::LdoeClient.Models.Battle.Business.BusinessMinimapIconType type, string id) => throw new global::System.NotImplementedException("RVA 0x56a7648");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56a7768");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56a79c8");

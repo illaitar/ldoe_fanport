@@ -21,6 +21,6 @@ namespace Assets.Core.Sync.Views.Ui
         public void SetOpenData(bool isUnlocked, long openTs, long nowTs, global::LdoeClient.Models.IClientTagModel tagModel) => throw new global::System.NotImplementedException("RVA 0x5411a04");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x5411c84");
         public void SetTimeLeft(long left) => throw new global::System.NotImplementedException("RVA 0x5411c98");
-        public PvpBoxView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.PvpBoxView..ctor"); }
+        public PvpBoxView() { }
     }
 }

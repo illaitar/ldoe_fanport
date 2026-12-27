@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Shop.Views
         public global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription PaymentDescription { get; }
         public global::System.Collections.Generic.List<global::Client.UI.Common.RewardCustomStats.RewardCustomStatViewDescription> Stats { get; }
         public string BuyItemNotification { get; }
-        public EndGameShopItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.EndGameShopItemDescription..ctor"); }
+        public EndGameShopItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

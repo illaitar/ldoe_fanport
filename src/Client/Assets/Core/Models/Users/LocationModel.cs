@@ -325,7 +325,7 @@ namespace Assets.Core.Models.Users
             LifecycleId = initNode.GetString("lifecycle_id", Guid.NewGuid().ToString());
 
             _triggers = new DebugDictionary<string, bool>();
-            IDictionary<string, object> triggersNode = initNode.GetNode("triggers");
+            IDictionary<string, object> triggersNode = initNode.TryGetNode("triggers");
             foreach (string key in triggersNode.Keys)
             {
                 _triggers.Add(key, triggersNode.GetBool(key, false));

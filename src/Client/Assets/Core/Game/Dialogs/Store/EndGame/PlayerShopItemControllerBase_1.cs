@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Dialogs.Store.EndGame
         protected abstract void OnDraw();
         protected abstract void OnRedraw();
         protected abstract void OnButtonClicked();
-        protected PlayerShopItemControllerBase(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Users.EndGameShopItem model, TContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.EndGame.PlayerShopItemControllerBase`1..ctor"); }
+        protected PlayerShopItemControllerBase(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Users.EndGameShopItem model, TContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x76f9b98");
         private void InitPayment(global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription paymentDescription) => throw new global::System.NotImplementedException("RVA 0x76f9cc8");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x76f9e94");

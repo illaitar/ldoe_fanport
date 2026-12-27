@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         public int AnimationMultiplicator;
         public int Eps;
         public float Speed(float time) => throw new global::System.NotImplementedException("RVA 0x49d1f68");
-        public ShopPackMysteryBoxAnimationConfig() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackMysteryBoxAnimationConfig..ctor"); }
+        public ShopPackMysteryBoxAnimationConfig() { }
     }
 }

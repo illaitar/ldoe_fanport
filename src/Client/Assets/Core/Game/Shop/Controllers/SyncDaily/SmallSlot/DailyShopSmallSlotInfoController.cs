@@ -9,8 +9,8 @@ namespace Assets.Core.Game.Shop.Controllers.SyncDaily.SmallSlot
         private readonly global::Assets.Core.Game.Shop.Views.SyncDaily.DailyShopSmallSlotView _view;
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription> _itemViewDescriptions;
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinGroupViewDescription> _skinGroupViewDescriptions;
-        public DailyShopSmallSlotInfoController(global::Assets.Core.Game.Shop.Controllers.SyncDaily.SyncDailyShopSlotInfo.ISyncDailyShopSlotInfo slotInfo, global::Assets.Core.Game.Shop.Views.SyncDaily.DailyShopSmallSlotView view, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription> itemViewDescriptions, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinGroupViewDescription> skinGroupViewDescriptions) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.SyncDaily.SmallSlot.DailyShopSmallSlotInfoController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x4945cc8");
+        public DailyShopSmallSlotInfoController(global::Assets.Core.Game.Shop.Controllers.SyncDaily.SyncDailyShopSlotInfo.ISyncDailyShopSlotInfo slotInfo, global::Assets.Core.Game.Shop.Views.SyncDaily.DailyShopSmallSlotView view, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription> itemViewDescriptions, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinGroupViewDescription> skinGroupViewDescriptions) { }
+        private void Update() { }
         private void SetSold() => throw new global::System.NotImplementedException("RVA 0x4945f04");
         private void SetOwned() => throw new global::System.NotImplementedException("RVA 0x4945f20");
         private void SetDefault() => throw new global::System.NotImplementedException("RVA 0x4945f4c");

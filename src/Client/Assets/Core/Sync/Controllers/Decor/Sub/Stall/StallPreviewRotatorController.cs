@@ -25,13 +25,13 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.Stall
         private bool _init;
         public void Init() => throw new global::System.NotImplementedException("RVA 0x56700dc");
         public void SetDefaultRotation() => throw new global::System.NotImplementedException("RVA 0x56700e8");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x567013c");
+        private void Update() { }
         private void Rotate() => throw new global::System.NotImplementedException("RVA 0x56701a4");
         private void RotateToDefault() => throw new global::System.NotImplementedException("RVA 0x56703b8");
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x56704e8");
         public void OnDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x56704fc");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x567051c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5670534");
-        public StallPreviewRotatorController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.Stall.StallPreviewRotatorController..ctor"); }
+        public StallPreviewRotatorController() { }
     }
 }

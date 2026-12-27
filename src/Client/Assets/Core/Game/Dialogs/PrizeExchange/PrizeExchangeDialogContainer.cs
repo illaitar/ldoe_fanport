@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Dialogs.PrizeExchange
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.PrizeExchange.PrizeExchangeRewardController> Prizes;
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.Dialogs.Craft.Controllers.LabelNotifyController LabelNotifyController;
-        public PrizeExchangeDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.PrizeExchange.PrizeExchangeDialogContainer..ctor"); }
+        public PrizeExchangeDialogContainer() { }
     }
 }

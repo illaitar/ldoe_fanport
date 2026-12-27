@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Dialog.Inventory
         protected override global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter CreateNowGetter() => throw new global::System.NotImplementedException("RVA 0x547dfb0");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x547d330");
         protected override void OnHideDispose() => throw new global::System.NotImplementedException("RVA 0x547dcd4");
-        protected SyncUserInventoryDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Inventory.SyncUserInventoryDialog..ctor"); }
+        protected SyncUserInventoryDialog() { }
     }
 }

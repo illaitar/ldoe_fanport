@@ -11,7 +11,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         public ShopPackChangePriceLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackChangePriceLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackPriceTsContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackChangePriceLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackPriceTsContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackChangePriceLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4910070");
         public override void OtherLogicChanged() => throw new global::System.NotImplementedException("RVA 0x49104cc");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x4910588");
+        public override void Update() { }
         private void OnPaymentChanged() => throw new global::System.NotImplementedException("RVA 0x491058c");
         private void OnPriceReady(global::Assets.Core.Game.Shop.Payment.IPayment payment) => throw new global::System.NotImplementedException("RVA 0x4910648");
         private void DrawPrice() => throw new global::System.NotImplementedException("RVA 0x49101fc");

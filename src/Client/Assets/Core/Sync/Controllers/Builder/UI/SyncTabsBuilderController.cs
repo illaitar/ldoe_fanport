@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Controllers.Builder.UI
         private readonly global::Assets.Core.Sync.Views.Builder.UI.BuilderView _builderView;
         private readonly global::Assets.Core.Sync.Controllers.Ui.UiSelectTabsController _uiCategoryTabsController;
         private global::LdoeClient.Controllers.IController _groupsBuilderController;
-        public SyncTabsBuilderController(global::LdoeClient.Models.Builder.BuilderModel builderModel, global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiInputModel, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::Assets.Core.Sync.Views.Builder.UI.BuilderView builderView) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.UI.SyncTabsBuilderController..ctor"); }
+        public SyncTabsBuilderController(global::LdoeClient.Models.Builder.BuilderModel builderModel, global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiInputModel, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::Assets.Core.Sync.Views.Builder.UI.BuilderView builderView) { }
         private void OnCategoryChanged(global::LdoeClient.Utils.Selection<global::Assets.Core.Sync.Views.Ui.IUiSelectView> self, global::Assets.Core.Sync.Views.Ui.IUiSelectView olditem, global::Assets.Core.Sync.Views.Ui.IUiSelectView newitem) => throw new global::System.NotImplementedException("RVA 0x56a4688");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56a4b2c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56a4c14");

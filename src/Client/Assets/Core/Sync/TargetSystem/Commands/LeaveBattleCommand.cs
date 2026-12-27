@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         private readonly global::Assets.Core.Manager.ModelViews.GameManagerModelView _modelView;
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView _view;
-        public LeaveBattleCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, global::Assets.Core.Manager.GameManager manager) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.LeaveBattleCommand..ctor"); }
+        public LeaveBattleCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, global::Assets.Core.Manager.GameManager manager) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54e38bc");
         private void TrySendMissionCompleteAnalytics() => throw new global::System.NotImplementedException("RVA 0x54e3964");
     }

@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Inbox
         private readonly global::Assets.Core.Sync.Controllers.Inbox.MailboxCollapsedLetterWrapper _collapsedLetterWrapper;
         private readonly global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel _letter;
         private readonly global::LdoeClient.Models.Mailbox.IMailboxModel _mailbox;
-        public InboxMessageCollapsedController(global::Assets.Core.Sync.Views.Inbox.InboxCollapsedMessageView view, global::Assets.Core.Sync.Controllers.Inbox.MailboxCollapsedLetterWrapper collapsedLetterWrapper, global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel letter, global::LdoeClient.Models.Mailbox.IMailboxModel mailbox) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inbox.InboxMessageCollapsedController..ctor"); }
+        public InboxMessageCollapsedController(global::Assets.Core.Sync.Views.Inbox.InboxCollapsedMessageView view, global::Assets.Core.Sync.Controllers.Inbox.MailboxCollapsedLetterWrapper collapsedLetterWrapper, global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel letter, global::LdoeClient.Models.Mailbox.IMailboxModel mailbox) { }
         private void OnChecked(global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel letter) => throw new global::System.NotImplementedException("RVA 0x5645590");
         private void OnMessageSelected(global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel letter) => throw new global::System.NotImplementedException("RVA 0x56455ac");
         private void OnPointerClick() => throw new global::System.NotImplementedException("RVA 0x56455d4");

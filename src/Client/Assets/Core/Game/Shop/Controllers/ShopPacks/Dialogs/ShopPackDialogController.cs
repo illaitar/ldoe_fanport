@@ -44,7 +44,7 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         private global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription> GetDialogLogics() => throw new global::System.NotImplementedException("RVA 0x49cc954");
         private void StateChanged(global::Assets.Core.Game.Shop.PackLogic.IShopPackLogic logic) => throw new global::System.NotImplementedException("RVA 0x49cdb8c");
         protected virtual void OnStateChanged() => throw new global::System.NotImplementedException("RVA 0x49cdb9c");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x49cdcac");
+        private void Update() { }
         protected virtual void OnUpdate() => throw new global::System.NotImplementedException("RVA 0x49cdce8");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x49cdcec");
         protected override void OnHidden() => throw new global::System.NotImplementedException("RVA 0x49cab54");
@@ -54,6 +54,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         private void DisposeLogicSupervisor() => throw new global::System.NotImplementedException("RVA 0x49cdda0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49cb534");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x49ce160");
-        public ShopPackDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackDialogController..ctor"); }
+        public ShopPackDialogController() { }
     }
 }

@@ -16,7 +16,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Requests
         private int _freePlaces;
         private int _startSize;
         private bool _isActive;
-        public ClanAcceptRequestsController(global::LdoeClient.Models.Clan.IClanMembersModel clanMembersModel, global::LdoeClient.Models.Clan.IClanModel clanModel, global::LdoeClient.Senders.Clan.ClanSender clanSender, global::Core.Sync.ViewDescriptions.StatusRequestColorsViewDescription colors) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Requests.ClanAcceptRequestsController..ctor"); }
+        public ClanAcceptRequestsController(global::LdoeClient.Models.Clan.IClanMembersModel clanMembersModel, global::LdoeClient.Models.Clan.IClanModel clanModel, global::LdoeClient.Senders.Clan.ClanSender clanSender, global::Core.Sync.ViewDescriptions.StatusRequestColorsViewDescription colors) { }
         public override void SendRequests(global::System.Collections.Generic.List<global::Assets.Core.Sync.Controllers.Social.Clan.Requests.ClanRequestLineController> requests) => throw new global::System.NotImplementedException("RVA 0x55cbeb8");
         private void SendNextApprove() => throw new global::System.NotImplementedException("RVA 0x55cc4c4");
         private void OnAck(string id) => throw new global::System.NotImplementedException("RVA 0x55cc6b8");

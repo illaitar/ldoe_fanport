@@ -21,6 +21,6 @@ namespace Assets.Core.Sync.Controllers.Business
         private int _grade;
         public void Setup(int grade) => throw new global::System.NotImplementedException("RVA 0x5690bf4");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x5690bfc");
-        public SyncBusinessRewardDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Business.SyncBusinessRewardDialog..ctor"); }
+        public SyncBusinessRewardDialog() { }
     }
 }

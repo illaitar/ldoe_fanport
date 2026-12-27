@@ -7,7 +7,7 @@ namespace Assets.Core.Models.Sync
     {
         private readonly global::System.Collections.Generic.IDictionary<string, global::Assets.Core.Models.Avatar.View.DeathAnimationView> _views;
         private readonly global::System.Collections.Generic.IDictionary<global::System.Tuple<string, string>, int> _variantsCount;
-        public SyncDeathAnimationViews(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncDeathAnimationViews..ctor"); }
+        public SyncDeathAnimationViews(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
         private string BuildKey(string weapon, object actionIndex, object index) => throw new global::System.NotImplementedException("RVA 0x5ba1974");
         public global::Assets.Core.Models.Avatar.View.DeathAnimationView GetAnimationView(string weaponId, int actionIndex) => throw new global::System.NotImplementedException("RVA 0x5ba1a3c");
     }

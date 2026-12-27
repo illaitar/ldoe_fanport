@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Contracts
         private readonly global::Assets.Core.Sync.Views.Quests.TaskView _view;
         private readonly global::Assets.Core.Models.Sync.SyncContractViewDescription _syncContractViewDescription;
         private readonly global::LdoeClient.Models.Contracts.IContractModel _contractModel;
-        public SyncSelectedContractController(global::Assets.Core.Sync.Views.Quests.TaskView view, global::Assets.Core.Models.Sync.SyncContractViewDescription syncContractViewDescription, global::LdoeClient.Models.Contracts.IContractModel contractModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Contracts.SyncSelectedContractController..ctor"); }
+        public SyncSelectedContractController(global::Assets.Core.Sync.Views.Quests.TaskView view, global::Assets.Core.Models.Sync.SyncContractViewDescription syncContractViewDescription, global::LdoeClient.Models.Contracts.IContractModel contractModel) { }
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x5569960");
         private void OnProgressChanged() => throw new global::System.NotImplementedException("RVA 0x5569c90");
         private void UpdateProgress() => throw new global::System.NotImplementedException("RVA 0x5569b60");

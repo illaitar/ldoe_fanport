@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.Inventories
         private void OnClick(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x542f27c");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x542f2a0");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x542f330");
-        public EditStallButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.EditStallButtonView..ctor"); }
+        public EditStallButtonView() { }
     }
 }

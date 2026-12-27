@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Ui.QuickRatings
         private readonly global::LdoeClient.Models.QuickRatings.IQuickRatingStartModel _quickRatingStartModel;
         private readonly global::LdoeClient.Models.QuickRatings.IQuickRatingModel _quickRatingModel;
         private readonly global::Framework.Legacy.Core.Now.INow _now;
-        public SyncQuickRatingButtonMessageController(global::Assets.Core.Sync.Views.Ui.QuickRatings.SyncQuickRatingButtonView view, global::LdoeClient.Models.QuickRatings.IQuickRatingStartModel quickRatingStartModel, global::LdoeClient.Models.QuickRatings.IQuickRatingModel quickRatingModel, global::Framework.Legacy.Core.Now.INow now) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.QuickRatings.SyncQuickRatingButtonMessageController..ctor"); }
+        public SyncQuickRatingButtonMessageController(global::Assets.Core.Sync.Views.Ui.QuickRatings.SyncQuickRatingButtonView view, global::LdoeClient.Models.QuickRatings.IQuickRatingStartModel quickRatingStartModel, global::LdoeClient.Models.QuickRatings.IQuickRatingModel quickRatingModel, global::Framework.Legacy.Core.Now.INow now) { }
         protected void UpdateMessage() => throw new global::System.NotImplementedException("RVA 0x556204c");
         private void OnMessageClick() => throw new global::System.NotImplementedException("RVA 0x5564b50");
         private void OnInviteMessageView() => throw new global::System.NotImplementedException("RVA 0x5564cc0");

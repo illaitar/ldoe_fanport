@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         private void OnTransportCollectionChanged() => throw new global::System.NotImplementedException("RVA 0x52c1844");
         private void InitScroll(global::Assets.Core.Manager.GameManager manager, global::System.Collections.ICollection collection) => throw new global::System.NotImplementedException("RVA 0x52c16b8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52c189c");
-        public BattlerTransportListPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.BattlerTransportListPanelController..ctor"); }
+        public BattlerTransportListPanelController() { }
     }
 }

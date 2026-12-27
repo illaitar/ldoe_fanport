@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Views
         private global::UnityEngine.Vector2 _countDefaultPosition;
         protected override void OnSetCount(int count, bool isShowOne) => throw new global::System.NotImplementedException("RVA 0x540cc20");
         public void SetMods(string mods) => throw new global::System.NotImplementedException("RVA 0x540cc40");
-        public SingleItemCountView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.SingleItemCountView..ctor"); }
+        public SingleItemCountView() { }
     }
 }

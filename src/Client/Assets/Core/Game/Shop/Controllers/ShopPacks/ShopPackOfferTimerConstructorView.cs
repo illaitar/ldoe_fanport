@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         public void SetTime(double time) => throw new global::System.NotImplementedException("RVA 0x49c186c");
         public void SetExpiredState() => throw new global::System.NotImplementedException("RVA 0x49c194c");
         public void HideAllLogicsObjects() => throw new global::System.NotImplementedException("RVA 0x49c1738");
-        public ShopPackOfferTimerConstructorView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferTimerConstructorView..ctor"); }
+        public ShopPackOfferTimerConstructorView() { }
     }
 }

@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
 {
     public class InfinityBarracksMercenariesScrollView : global::OneP.InfinityScrollView.InfinityScrollView<global::Assets.Core.Game.Dialogs.Barracks.BarracksMercenariesScrollItemController>
     {
-        public InfinityBarracksMercenariesScrollView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.InfinityBarracksMercenariesScrollView..ctor"); }
+        public InfinityBarracksMercenariesScrollView() { }
     }
 }

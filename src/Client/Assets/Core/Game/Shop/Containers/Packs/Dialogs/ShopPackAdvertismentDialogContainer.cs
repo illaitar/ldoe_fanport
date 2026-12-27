@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         public override void SetLockTime(double restSeconds) => throw new global::System.NotImplementedException("RVA 0x49e9da4");
         public void InvokeCheckCountedByCategoryPackStatus() => throw new global::System.NotImplementedException("RVA 0x49e9e28");
         public override void UpdateVipPoints(int pointsAmount) => throw new global::System.NotImplementedException("RVA 0x49e9e2c");
-        public ShopPackAdvertismentDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackAdvertismentDialogContainer..ctor"); }
+        public ShopPackAdvertismentDialogContainer() { }
     }
 }

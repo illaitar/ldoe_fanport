@@ -38,6 +38,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         private int GetNotificationAmount() => throw new global::System.NotImplementedException("RVA 0x4e88310");
         private int GetRewardsCount() => throw new global::System.NotImplementedException("RVA 0x4e87434");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e88420");
-        public ReputationEventPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ReputationEventPanelController..ctor"); }
+        public ReputationEventPanelController() { }
     }
 }

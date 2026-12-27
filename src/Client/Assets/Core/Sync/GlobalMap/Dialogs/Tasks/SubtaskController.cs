@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs.Tasks
     {
         private readonly global::Assets.Core.Sync.Views.Tasks.SubtaskView _view;
         private readonly global::Assets.Core.Sync.Controllers.Inventories.ItemCountController _itemCountController;
-        public SubtaskController(global::Assets.Core.Sync.Views.Tasks.SubtaskView view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView, global::Models.Model.DescriptionCounter.IDescriptionCounter<global::Models.Model.InventoryItem.IInventoryItemDescription> task, global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription itemViewDescription, global::Assets.Core.Manager.LoadManager loadManager, global::LdoeClient.Models.Inventories.IInventoryModel backpack) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.Tasks.SubtaskController..ctor"); }
+        public SubtaskController(global::Assets.Core.Sync.Views.Tasks.SubtaskView view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView, global::Models.Model.DescriptionCounter.IDescriptionCounter<global::Models.Model.InventoryItem.IInventoryItemDescription> task, global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription itemViewDescription, global::Assets.Core.Manager.LoadManager loadManager, global::LdoeClient.Models.Inventories.IInventoryModel backpack) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5513404");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5513440");
     }

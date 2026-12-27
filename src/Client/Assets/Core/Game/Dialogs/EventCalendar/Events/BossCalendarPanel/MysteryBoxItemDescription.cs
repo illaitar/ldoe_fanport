@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel
         public global::Assets.Core.Models.DomainSpecificLanguage.Labels.ILabel MysteryBoxId { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Price.IPrice MysteryBoxPriceView { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward ResetReward { get; }
-        public MysteryBoxItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.MysteryBoxItemDescription..ctor"); }
+        public MysteryBoxItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

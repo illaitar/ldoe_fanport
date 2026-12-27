@@ -22,6 +22,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha
         private void ShowRewardReport(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo) => throw new global::System.NotImplementedException("RVA 0x496c638");
         private void AnimateHideCells() => throw new global::System.NotImplementedException("RVA 0x496c53c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x496c778");
-        public ShopDotaGachaReportCellsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.ShopDotaGachaReportCellsController..ctor"); }
+        public ShopDotaGachaReportCellsController() { }
     }
 }

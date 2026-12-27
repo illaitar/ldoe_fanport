@@ -11,7 +11,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         private readonly global::Assets.Core.Models.InventoryModels.IInventories _storageInventory;
         private readonly global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopPreviewRewardController> _previewsControllers;
         private bool _isUpdating;
-        public BattlePassShopPreviewsController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.CalendarShopDescription description, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopPreviewsController..ctor"); }
+        public BattlePassShopPreviewsController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.CalendarShopDescription description, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4e3c2f0");
         private void OnStorageChanged(global::Assets.Core.Models.InventoryModels.IInventories inventories) => throw new global::System.NotImplementedException("RVA 0x4e3c5bc");
         private global::System.Collections.Generic.ICollection<string> GetItemIds() => throw new global::System.NotImplementedException("RVA 0x4e3c664");

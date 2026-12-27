@@ -16,7 +16,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54e8050");
         }
-        public OpenShowerDialogCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::Assets.Core.Sync.Views.Battle.Entities.BaseEntityView playerView, global::Assets.Core.Any.SpeechHud.SpeechController speechController, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, string targetId, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.OpenShowerDialogCommand..ctor"); }
+        public OpenShowerDialogCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::Assets.Core.Sync.Views.Battle.Entities.BaseEntityView playerView, global::Assets.Core.Any.SpeechHud.SpeechController speechController, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, string targetId, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player) : base(targetId, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54e7e78");
     }
 }

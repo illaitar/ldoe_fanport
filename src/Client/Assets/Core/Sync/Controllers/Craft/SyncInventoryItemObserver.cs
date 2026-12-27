@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Craft
         private readonly global::Models.Model.InventoryItem.IInventoryItemDescription _itemDescription;
         private readonly global::System.Collections.Generic.IList<global::LdoeClient.Models.Inventories.ISlotModel> _slots;
         public event global::System.Action Changed;
-        public SyncInventoryItemObserver(global::LdoeClient.Models.Inventories.IInventoryModel inventory, global::Models.Model.InventoryItem.IInventoryItemDescription itemDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Craft.SyncInventoryItemObserver..ctor"); }
+        public SyncInventoryItemObserver(global::LdoeClient.Models.Inventories.IInventoryModel inventory, global::Models.Model.InventoryItem.IInventoryItemDescription itemDescription) { }
         private void OnAmountChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, int newValue, int i) => throw new global::System.NotImplementedException("RVA 0x568463c");
         private void OnItemDescriptionChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, global::Models.Model.InventoryItem.IInventoryItemDescription item, global::Models.Model.InventoryItem.IInventoryItemDescription newItem) => throw new global::System.NotImplementedException("RVA 0x5684674");
         private void CallChanged() => throw new global::System.NotImplementedException("RVA 0x5684658");

@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.ReceivedItems
         private readonly global::Assets.Core.Manager.ModelViews.TooltipModelView _tooltip;
         private readonly global::Assets.Core.Models.InventoryModels.InventoryStack.View.InventoryStackView _stackView;
         private bool _isPointerDown;
-        public SingleStackCountController(global::Assets.Core.Sync.Views.ItemCountView view, int count, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.InventoryModels.InventoryStack.View.InventoryStackView stackView) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.ReceivedItems.SingleStackCountController..ctor"); }
+        public SingleStackCountController(global::Assets.Core.Sync.Views.ItemCountView view, int count, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.InventoryModels.InventoryStack.View.InventoryStackView stackView) { }
         private void OnDown(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x549f360");
         private void OnUp(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x549f430");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x549f458");

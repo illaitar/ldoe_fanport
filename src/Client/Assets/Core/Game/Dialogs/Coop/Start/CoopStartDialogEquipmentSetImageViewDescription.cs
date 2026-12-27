@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Coop.Start
     {
         public string Male { get; }
         public string Female { get; }
-        public CoopStartDialogEquipmentSetImageViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogEquipmentSetImageViewDescription..ctor"); }
+        public CoopStartDialogEquipmentSetImageViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

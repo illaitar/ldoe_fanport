@@ -46,6 +46,6 @@ namespace Assets.Core.Game.Dialogs.DeliveryContracts
         public global::Assets.Core.Game.Dialogs.Craft.Controllers.LabelNotifyController Notify;
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractPossibleRewardController[] PossibleRewards;
-        public DeliveryContractItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractItemContainer..ctor"); }
+        public DeliveryContractItemContainer() { }
     }
 }

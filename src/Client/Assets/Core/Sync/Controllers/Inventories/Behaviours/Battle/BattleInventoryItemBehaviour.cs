@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Behaviours.Battle
     {
         protected readonly global::LdoeClient.Models.Battle.IHealthModel _playerHealthModel;
         private readonly string _useLabel;
-        protected BattleInventoryItemBehaviour(global::LdoeClient.Models.Battle.IHealthModel healthModel, string useLabel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Behaviours.Battle.BattleInventoryItemBehaviour..ctor"); }
+        protected BattleInventoryItemBehaviour(global::LdoeClient.Models.Battle.IHealthModel healthModel, string useLabel) { }
         public override string GetButtonLabel() => throw new global::System.NotImplementedException("RVA 0x563f170");
         private void OnHealthChanged(string entityId, long oldAmount, long newAmount) => throw new global::System.NotImplementedException("RVA 0x563f178");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x563f194");

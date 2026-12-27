@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters
     public class LettersLettersContainer : global::UnityEngine.MonoBehaviour
     {
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.LettersWeekController> Weeks;
-        public LettersLettersContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.LettersLettersContainer..ctor"); }
+        public LettersLettersContainer() { }
     }
 }

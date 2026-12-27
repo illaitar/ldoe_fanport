@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         protected abstract void Deactivate();
         protected virtual void OnDispose() => throw new global::System.NotImplementedException("RVA 0x5662bcc");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x5662b98");
-        protected SyncDecorController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncDecorController..ctor"); }
+        protected SyncDecorController() { }
     }
 }

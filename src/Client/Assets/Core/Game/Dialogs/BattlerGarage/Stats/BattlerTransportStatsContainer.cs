@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.Stats
     public class BattlerTransportStatsContainer : global::UnityEngine.MonoBehaviour
     {
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Barracks.MercenaryStatItemView> Stats;
-        public BattlerTransportStatsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.Stats.BattlerTransportStatsContainer..ctor"); }
+        public BattlerTransportStatsContainer() { }
     }
 }

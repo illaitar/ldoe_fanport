@@ -7,8 +7,8 @@ namespace Assets.Core.Sync.Controllers.Ui.Squad
     {
         private readonly global::Assets.Core.Sync.Views.Ui.Squad.SquadLocationMapView _mapView;
         private readonly global::LdoeClient.Models.Squad.ISquadModel _squad;
-        public SquadLocationPlayerController(global::Assets.Core.Sync.Views.Ui.Squad.SquadLocationMapView mapView, global::LdoeClient.Models.Squad.ISquadModel squad) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Squad.SquadLocationPlayerController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5553730");
+        public SquadLocationPlayerController(global::Assets.Core.Sync.Views.Ui.Squad.SquadLocationMapView mapView, global::LdoeClient.Models.Squad.ISquadModel squad) { }
+        private void Update() { }
         private void OnLocationChanged() => throw new global::System.NotImplementedException("RVA 0x5553734");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5553738");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5553828");

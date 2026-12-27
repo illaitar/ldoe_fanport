@@ -67,6 +67,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         private void OnUnlockClick() => throw new global::System.NotImplementedException("RVA 0x4e405dc");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e4075c");
         public void OnCircuitSwitch(string tabId) => throw new global::System.NotImplementedException("RVA 0x4e3f948");
-        public SeasonDialogBottomPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.SeasonDialogBottomPanelController..ctor"); }
+        public SeasonDialogBottomPanelController() { }
     }
 }

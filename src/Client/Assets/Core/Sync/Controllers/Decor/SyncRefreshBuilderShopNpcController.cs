@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         private void OnTsChanged(long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x5667d6c");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5667d70");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5668320");
-        public SyncRefreshBuilderShopNpcController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncRefreshBuilderShopNpcController..ctor"); }
+        public SyncRefreshBuilderShopNpcController() { }
     }
 }

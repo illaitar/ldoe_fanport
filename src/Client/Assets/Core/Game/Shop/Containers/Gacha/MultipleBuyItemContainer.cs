@@ -55,6 +55,6 @@ namespace Assets.Core.Game.Shop.Containers.Gacha
         public void HideAllLogicsObjects() => throw new global::System.NotImplementedException("RVA 0x49ec044");
         public void SetNewItemAmounts(global::System.ValueTuple<int, int> firstPaymentValues, global::System.ValueTuple<int, int> secondPaymentValues, global::System.ValueTuple<int, int> thirdPaymentValues) => throw new global::System.NotImplementedException("RVA 0x49ec064");
         public void SetOldItemState(int firstPaymentOldValue, int secondPaymentOldValue, int thirdPaymentOldValue) => throw new global::System.NotImplementedException("RVA 0x49ec0f0");
-        public MultipleBuyItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Gacha.MultipleBuyItemContainer..ctor"); }
+        public MultipleBuyItemContainer() { }
     }
 }

@@ -8,6 +8,6 @@ namespace Assets.Core.Models.Shop.ShopAbonement
         public int LevelIndex { get; set; }
         public bool IsPremium { get; set; }
         public global::Framework.Legacy.Core.Either.IEither<global::Models.Unit.Unit, global::Assets.Core.Models.Shop.ShopAbonement.ShopAbonementServerResourceLevelDescription> ShopAbonementServerResourceLevelDescription { get; set; }
-        public AbonementLevelReward() { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopAbonement.AbonementLevelReward..ctor"); }
+        public AbonementLevelReward() { }
     }
 }

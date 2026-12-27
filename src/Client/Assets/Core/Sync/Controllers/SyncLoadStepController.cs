@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers
         private readonly global::Assets.Core.Sync.Controllers.Battle.MissingStallsTrackingController _missingStallsTrackingController;
         private readonly global::Assets.Core.Sync.Controllers.SideNotifications.NotificationReceiverController _notificationReceiverController;
         private readonly global::Assets.Core.Sync.Controllers.Ui.Contracts.Notifications.ContractNotificationsController _contractNotificationsController;
-        public SyncLoadStepController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Manager.IGameManagerContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.SyncLoadStepController..ctor"); }
+        public SyncLoadStepController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Manager.IGameManagerContext context) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x552ead8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x552eb4c");
     }

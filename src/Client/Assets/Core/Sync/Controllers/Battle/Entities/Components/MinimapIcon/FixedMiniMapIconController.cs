@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon
     public class FixedMiniMapIconController : global::Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon.BaseMiniMapIconController
     {
         public FixedMiniMapIconController(global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent miniMapIconView, global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription viewDescriptions) : base((global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent)default, (global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon.FixedMiniMapIconController..ctor"); }
-        public override void Reset() => throw new global::System.NotImplementedException("RVA 0x5752538");
+        public override void Reset() { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x57519ac");
     }
 }

@@ -21,6 +21,6 @@ namespace Assets.Core.Sync.Views.QuickRatings
         public void SetPoints(int current, int next) => throw new global::System.NotImplementedException("RVA 0x542a738");
         public void SetStage(int stage, int maxStage) => throw new global::System.NotImplementedException("RVA 0x542a7f0");
         public void SetProgress(float amount) => throw new global::System.NotImplementedException("RVA 0x542a94c");
-        public QuickRatingsProgressView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.QuickRatings.QuickRatingsProgressView..ctor"); }
+        public QuickRatingsProgressView() { }
     }
 }

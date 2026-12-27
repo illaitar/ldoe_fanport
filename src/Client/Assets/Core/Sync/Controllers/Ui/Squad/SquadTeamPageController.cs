@@ -24,7 +24,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Squad
         private readonly global::Assets.Core.Sync.GlobalMap.UI.FillEnergyExecutor _fillEnergyExecutor;
         private readonly global::LdoeClient.Models.AutoPass.IAutoPassSelectedLocationModel _autoPassSelectedLocationModel;
         private readonly global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription _resourceViewDescription;
-        public SquadTeamPageController(global::Assets.Core.Sync.Views.Ui.Squad.SquadTeamPageView squadTeamPageView, global::Assets.Core.Sync.Controllers.Ui.Squad.SquadControllerContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Squad.SquadTeamPageController..ctor"); }
+        public SquadTeamPageController(global::Assets.Core.Sync.Views.Ui.Squad.SquadTeamPageView squadTeamPageView, global::Assets.Core.Sync.Controllers.Ui.Squad.SquadControllerContext context) { }
         private void OnBackButtonClick() => throw new global::System.NotImplementedException("RVA 0x55567c8");
         private void OnStartButtonClick() => throw new global::System.NotImplementedException("RVA 0x5556904");
         private void ShowBuyEnergyDialog() => throw new global::System.NotImplementedException("RVA 0x5556d3c");

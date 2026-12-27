@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Sync.BattlePass
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward FreeReward { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward PremiumReward { get; }
-        public SyncBattlePassLevelDescription(global::System.Collections.Generic.IDictionary<string, object> levelNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.BattlePass.SyncBattlePassLevelDescription..ctor"); }
+        public SyncBattlePassLevelDescription(global::System.Collections.Generic.IDictionary<string, object> levelNode) { }
     }
 }

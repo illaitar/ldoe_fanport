@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Views.Dialog.BuilderShop
     {
         private readonly global::Assets.Core.Sync.Models.IBuilderShopTimeProgressModel _progressModel;
         private readonly global::TMPro.CustomText _timerText;
-        public SyncBuilderShopTimerController(global::Assets.Core.Sync.Models.IBuilderShopTimeProgressModel progressModel, global::TMPro.CustomText timerText) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BuilderShop.SyncBuilderShopTimerController..ctor"); }
+        public SyncBuilderShopTimerController(global::Assets.Core.Sync.Models.IBuilderShopTimeProgressModel progressModel, global::TMPro.CustomText timerText) { }
         private void OnTicked() => throw new global::System.NotImplementedException("RVA 0x54853b0");
         private void OnEnded() => throw new global::System.NotImplementedException("RVA 0x54855a4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5485750");

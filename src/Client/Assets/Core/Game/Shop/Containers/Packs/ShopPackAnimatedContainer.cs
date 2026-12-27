@@ -47,6 +47,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
         public void HideProfit() => throw new global::System.NotImplementedException("RVA 0x49e5870");
         public void DrawRank(string rank) => throw new global::System.NotImplementedException("RVA 0x49e58f8");
         public void SetCustomLock(bool isActive, int lockState, string lockText) => throw new global::System.NotImplementedException("RVA 0x49e5960");
-        public ShopPackAnimatedContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopPackAnimatedContainer..ctor"); }
+        public ShopPackAnimatedContainer() { }
     }
 }

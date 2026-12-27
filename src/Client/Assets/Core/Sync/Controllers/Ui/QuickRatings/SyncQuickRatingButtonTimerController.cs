@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Ui.QuickRatings
         private readonly global::LdoeClient.Models.QuickRatings.IQuickRatingModel _ratingModel;
         private readonly global::LdoeClient.Models.Battle.ITickModel _tickModel;
         private readonly global::Assets.Core.Sync.Utils.TsUpdater _tsUpdater;
-        public SyncQuickRatingButtonTimerController(global::Assets.Core.Sync.Views.Ui.QuickRatings.SyncQuickRatingButtonView view, global::LdoeClient.Models.QuickRatings.IQuickRatingStartModel quickRatingStartModel, global::LdoeClient.Models.QuickRatings.IQuickRatingModel ratingModel, global::LdoeClient.Models.Battle.ITickModel tickModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.QuickRatings.SyncQuickRatingButtonTimerController..ctor"); }
+        public SyncQuickRatingButtonTimerController(global::Assets.Core.Sync.Views.Ui.QuickRatings.SyncQuickRatingButtonView view, global::LdoeClient.Models.QuickRatings.IQuickRatingStartModel quickRatingStartModel, global::LdoeClient.Models.QuickRatings.IQuickRatingModel ratingModel, global::LdoeClient.Models.Battle.ITickModel tickModel) { }
         private void UpdateTimer(long ts) => throw new global::System.NotImplementedException("RVA 0x5564dd8");
         private void Tick() => throw new global::System.NotImplementedException("RVA 0x5564e5c");
         private void UpdateVisibility() => throw new global::System.NotImplementedException("RVA 0x5564f18");

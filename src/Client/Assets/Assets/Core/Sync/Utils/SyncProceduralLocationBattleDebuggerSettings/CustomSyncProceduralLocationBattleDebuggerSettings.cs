@@ -27,13 +27,13 @@ namespace Assets.Assets.Core.Sync.Utils.SyncProceduralLocationBattleDebuggerSett
             public TResult Get<TResult>(string key) where TResult : T => throw new global::System.NotImplementedException("RVA 0x62b4360");
             public bool TryGetItem<TResult>(string key, out TResult value) where TResult : class => throw new global::System.NotImplementedException("RVA 0x62b43c8");
             public bool TryGetValue(int index, out T value) => throw new global::System.NotImplementedException("RVA 0x74709dc");
-            public MockReadOnlyCollection() { throw new global::System.NotImplementedException("RVA Assets.Assets.Core.Sync.Utils.SyncProceduralLocationBattleDebuggerSettings.CustomSyncProceduralLocationBattleDebuggerSettings.MockReadOnlyCollection`1..ctor"); }
+            public MockReadOnlyCollection() { }
         }
 
         private class MockGridObstacleDescription : global::Framework.Legacy.Core.Identified.Identified, global::Models.Model.GridObstacleDescription.IGridObstacleDescription, global::Framework.Legacy.Core.Identified.IIdentified
         {
             public global::System.Collections.Generic.IEnumerable<global::Models.Model.GridObstacleCellDescription.IGridObstacleCellDescription> Cells { get; set; }
-            public MockGridObstacleDescription() : base((string)default) { throw new global::System.NotImplementedException("RVA Assets.Assets.Core.Sync.Utils.SyncProceduralLocationBattleDebuggerSettings.CustomSyncProceduralLocationBattleDebuggerSettings.MockGridObstacleDescription..ctor"); }
+            public MockGridObstacleDescription() : base((string)default) { }
         }
 
         public int GenerationSteps { get; set; }
@@ -112,6 +112,6 @@ namespace Assets.Assets.Core.Sync.Utils.SyncProceduralLocationBattleDebuggerSett
         private global::Assets.Assets.Core.Sync.Utils.SyncProceduralLocationBattleDebuggerSettings.CustomSyncProceduralLocationBattleDebuggerSettings.MockReadOnlyCollection<global::Models.Model.ProceduralLocationStaticObstacle.IProceduralLocationStaticObstacleDescription> BuildSmallStaticObstacles() => throw new global::System.NotImplementedException("RVA 0x53d7690");
         private global::Assets.Assets.Core.Sync.Utils.SyncProceduralLocationBattleDebuggerSettings.CustomSyncProceduralLocationBattleDebuggerSettings.MockReadOnlyCollection<global::Models.Model.ProceduralLocationStaticObstacle.IProceduralLocationStaticObstacleDescription> BuildMediumStaticObstacles() => throw new global::System.NotImplementedException("RVA 0x53d7d94");
         private global::Assets.Assets.Core.Sync.Utils.SyncProceduralLocationBattleDebuggerSettings.CustomSyncProceduralLocationBattleDebuggerSettings.MockReadOnlyCollection<global::Models.Model.ProceduralLocationStaticObstacle.IProceduralLocationStaticObstacleDescription> BuildLargeStaticObstacles() => throw new global::System.NotImplementedException("RVA 0x53da514");
-        public CustomSyncProceduralLocationBattleDebuggerSettings() { throw new global::System.NotImplementedException("RVA Assets.Assets.Core.Sync.Utils.SyncProceduralLocationBattleDebuggerSettings.CustomSyncProceduralLocationBattleDebuggerSettings..ctor"); }
+        public CustomSyncProceduralLocationBattleDebuggerSettings() { }
     }
 }

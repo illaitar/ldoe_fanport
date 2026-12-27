@@ -13,9 +13,9 @@ namespace Assets.Core.Sync.Controllers.GlobalMap
         private readonly global::Assets.Core.Manager.LocationsManager _locationsManager;
         private readonly global::Assets.Core.Manager.LoadingScreensManager _loadManager;
         private readonly global::Assets.Core.Models.Users.Player _player;
-        public SyncCheckerController(global::LdoeClient.Models.ISyncCheckerModel model, global::Assets.Core.Models.Users.Player player, global::Assets.Core.Game.Dialogs.DialogsController dialogsController, global::Assets.Core.Manager.ModelViews.DialogModelView dialogsModel, global::Assets.Core.Manager.GameSceneManager gameSceneManager, global::Assets.Core.Manager.LocationsManager locationsManager, global::Assets.Core.Manager.LoadingScreensManager loadManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.GlobalMap.SyncCheckerController..ctor"); }
+        public SyncCheckerController(global::LdoeClient.Models.ISyncCheckerModel model, global::Assets.Core.Models.Users.Player player, global::Assets.Core.Game.Dialogs.DialogsController dialogsController, global::Assets.Core.Manager.ModelViews.DialogModelView dialogsModel, global::Assets.Core.Manager.GameSceneManager gameSceneManager, global::Assets.Core.Manager.LocationsManager locationsManager, global::Assets.Core.Manager.LoadingScreensManager loadManager) { }
         private void OnSyncVersionChanged(bool isSyncVersionAllow) => throw new global::System.NotImplementedException("RVA 0x564fd10");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x564fd14");
+        private void Update() { }
         private void ShowDownDialog() => throw new global::System.NotImplementedException("RVA 0x564fde0");
         private void OnConfirm(bool value) => throw new global::System.NotImplementedException("RVA 0x564ff98");
         private void DeactivateSync() => throw new global::System.NotImplementedException("RVA 0x564fff4");

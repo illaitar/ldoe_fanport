@@ -6,6 +6,6 @@ namespace Assets.Core.Models.Shop.ShopAbonement
     public class ShopQuestCompleteRewardDescription : global::Assets.Core.Models.Description.Description
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward Reward { get; private set; }
-        public ShopQuestCompleteRewardDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopAbonement.ShopQuestCompleteRewardDescription..ctor"); }
+        public ShopQuestCompleteRewardDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

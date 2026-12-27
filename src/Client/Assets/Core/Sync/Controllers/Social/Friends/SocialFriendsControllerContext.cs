@@ -96,6 +96,6 @@ namespace Assets.Core.Sync.Controllers.Social.Friends
         {
             get => throw new global::System.NotImplementedException("RVA 0x55b8cd0");
         }
-        public SocialFriendsControllerContext(global::Assets.Core.Sync.Controllers.SyncGameManager syncGameManager, global::Assets.Core.Manager.SoundManager soundManager, global::Assets.Core.Manager.ObjectsCacheManager cacheManager, global::Client.Models.References.References references, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController dialogs, global::Assets.Core.Models.Users.Player player, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, global::Assets.Core.Manager.ModalDialogsManager dialogsManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Friends.SocialFriendsControllerContext..ctor"); }
+        public SocialFriendsControllerContext(global::Assets.Core.Sync.Controllers.SyncGameManager syncGameManager, global::Assets.Core.Manager.SoundManager soundManager, global::Assets.Core.Manager.ObjectsCacheManager cacheManager, global::Client.Models.References.References references, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController dialogs, global::Assets.Core.Models.Users.Player player, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, global::Assets.Core.Manager.ModalDialogsManager dialogsManager) { }
     }
 }

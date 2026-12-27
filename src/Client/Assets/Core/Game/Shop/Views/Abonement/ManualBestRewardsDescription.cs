@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views.Abonement
     {
         public string Type { get; }
         public global::System.Collections.Generic.IReadOnlyList<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward> Rewards { get; }
-        public ManualBestRewardsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Abonement.ManualBestRewardsDescription..ctor"); }
+        public ManualBestRewardsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

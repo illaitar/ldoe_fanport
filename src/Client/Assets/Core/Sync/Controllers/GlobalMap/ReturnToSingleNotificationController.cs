@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.GlobalMap
     {
         private readonly global::Assets.Core.Models.BoolFlags.BoolFlag _flagDialogShown;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogs;
-        public ReturnToSingleNotificationController(global::Assets.Core.Models.Users.Player player, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.GlobalMap.ReturnToSingleNotificationController..ctor"); }
+        public ReturnToSingleNotificationController(global::Assets.Core.Models.Users.Player player, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { }
         private void OnConfirm(bool result) => throw new global::System.NotImplementedException("RVA 0x564f794");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x564f7b8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x564f8a8");

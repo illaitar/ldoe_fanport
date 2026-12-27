@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::UnityEngine.Transform _rootTransform;
         private readonly global::UnityEngine.Canvas _mainCanvas;
         private readonly global::Assets.Core.Sync.Views.Inventories.DragItemView _view;
-        public DragItemController(global::Assets.Core.Sync.Controllers.Inventories.Drag.DragModel<TSource> drag, global::System.Func<TSource, string> getItemIdFunc, global::Assets.Core.Manager.LoadManager loadManager, global::Client.Models.References.References references, global::Assets.Core.Manager.ISoundManager soundManager, global::UnityEngine.Transform rootTransform, global::UnityEngine.Canvas mainCanvas, global::Assets.Core.Sync.Views.Inventories.DragItemView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.DragItemController`1..ctor"); }
+        public DragItemController(global::Assets.Core.Sync.Controllers.Inventories.Drag.DragModel<TSource> drag, global::System.Func<TSource, string> getItemIdFunc, global::Assets.Core.Manager.LoadManager loadManager, global::Client.Models.References.References references, global::Assets.Core.Manager.ISoundManager soundManager, global::UnityEngine.Transform rootTransform, global::UnityEngine.Canvas mainCanvas, global::Assets.Core.Sync.Views.Inventories.DragItemView view) { }
         private void OnStarted(TSource value) => throw new global::System.NotImplementedException("RVA 0x85db204");
         private void Start(string itemId) => throw new global::System.NotImplementedException("RVA 0x85db238");
         private void OnDragged(global::UnityEngine.Vector2 position) => throw new global::System.NotImplementedException("RVA 0x85db378");

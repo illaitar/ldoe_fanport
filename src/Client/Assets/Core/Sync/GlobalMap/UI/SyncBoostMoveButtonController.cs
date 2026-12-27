@@ -42,7 +42,7 @@ namespace Assets.Core.Sync.GlobalMap.UI
         private void OnBoostFail(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x5509dbc");
         private void UpdateActive() => throw new global::System.NotImplementedException("RVA 0x55093a0");
         private void UpdatePosition() => throw new global::System.NotImplementedException("RVA 0x5509fd4");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x550a1c4");
+        private void Update() { }
         private void OnApplicationPause(bool pause) => throw new global::System.NotImplementedException("RVA 0x550a1c8");
         private void UpdatePrice() => throw new global::System.NotImplementedException("RVA 0x550a13c");
         private void SetPrice(string costStr) => throw new global::System.NotImplementedException("RVA 0x550a1dc");
@@ -51,6 +51,6 @@ namespace Assets.Core.Sync.GlobalMap.UI
         private void OnTransportChanged(global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel arg1, global::Models.Model.MapTransport.IMapTransportDescription arg2, global::Models.Model.MapTransport.IMapTransportDescription arg3) => throw new global::System.NotImplementedException("RVA 0x550a234");
         private void LocationTopsModelUpdated() => throw new global::System.NotImplementedException("RVA 0x550a238");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x55083dc");
-        public SyncBoostMoveButtonController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.UI.SyncBoostMoveButtonController..ctor"); }
+        public SyncBoostMoveButtonController() { }
     }
 }

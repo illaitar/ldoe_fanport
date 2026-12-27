@@ -27,7 +27,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Requests
         {
             get => throw new global::System.NotImplementedException("RVA 0x55ceaf8");
         }
-        public ClanRequestLineController(global::Assets.Core.Manager.ISoundManager soundManager, global::Framework.Legacy.Core.Now.INow setNow, global::Models.Model.ClanRequest.IClanRequest request, global::Assets.Core.Sync.Views.Social.Clan.Requests.ClanRequestLineView view, string battleTag) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Requests.ClanRequestLineController..ctor"); }
+        public ClanRequestLineController(global::Assets.Core.Manager.ISoundManager soundManager, global::Framework.Legacy.Core.Now.INow setNow, global::Models.Model.ClanRequest.IClanRequest request, global::Assets.Core.Sync.Views.Social.Clan.Requests.ClanRequestLineView view, string battleTag) { }
         public void SetStatus(string text, global::UnityEngine.Color color, bool isNeedWait = false) => throw new global::System.NotImplementedException("RVA 0x55cc880");
         private void StartWaiting() => throw new global::System.NotImplementedException("RVA 0x55ce8a8");
         private void StopWaiting() => throw new global::System.NotImplementedException("RVA 0x55ce868");

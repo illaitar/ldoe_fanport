@@ -200,7 +200,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.EquipmentSet
         // PORTED_RVA: 0x50e8088
         private void OnUndressClicked()
         {
-            Manager.SoundManager.PlaySound("sounds/other/take_loot");
+            Manager.SoundManager.PlaySound("sounds_other_take_loot");
             var character = Manager.Player.Character;
             int totalToMove = 0;
             int failedToMove = 0;
@@ -252,7 +252,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.EquipmentSet
         // PORTED_RVA: 0x50e8b54
         private void OnDressClicked()
         {
-            Manager.SoundManager.PlaySound("sounds/other/take_loot");
+            Manager.SoundManager.PlaySound("sounds_other_take_loot");
             var character = Manager.Player.Character;
             int totalToSwap = 0;
             int failedToSwap = 0;
@@ -456,7 +456,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.EquipmentSet
                 }
                 else
                 {
-                    GameObject prefab = Manager.LoadManager.GetLoader(LoaderType.Other).Get<GameObject>("prefab/SingleInventoryCell");
+                    GameObject prefab = Manager.LoadManager.GetLoader(LoaderType.Other).Get<GameObject>("prefab_SingleInventoryCell");
                     GameObject instance = Instantiate(prefab, _container.CellsInitRoot);
                     cellController = instance.GetComponent<InventoryCellController>();
                     _container.Cells.Add(cellController);

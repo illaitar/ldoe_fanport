@@ -12,6 +12,10 @@ namespace Assets.Core.Manager.InitAnalyticsEventParameterDescriptions
         // PORTED_RVA: 0x58c0e58
         public global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<string, object>> GetAsync(global::Assets.Core.Manager.GameManager manager)
         {
+            if (manager?.Player?.ShopModel == null)
+            {
+                return global::Framework.Legacy.Core.Awaiter.CompletedAwaiter.Of(new global::System.ValueTuple<string, object>(Id, string.Empty));
+            }
             using (global::UnityEngine.Pool.CollectionPool<global::System.Collections.Generic.List<global::Assets.Core.Models.Shop.Model.IShopPackModel>, global::Assets.Core.Models.Shop.Model.IShopPackModel>.Get(out global::System.Collections.Generic.List<global::Assets.Core.Models.Shop.Model.IShopPackModel> packs))
             using (global::UnityEngine.Pool.CollectionPool<global::System.Collections.Generic.List<string>, string>.Get(out global::System.Collections.Generic.List<string> pairIds))
             {

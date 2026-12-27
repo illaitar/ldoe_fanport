@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers
         private readonly global::LdoeClient.Models.Fields.LimitedResourceField _resource;
         private readonly string _triggerId;
         private readonly global::Models.Model.SpellCustomScripts.UrinationFurnitureSpellCustomScriptDescription _scriptDescription;
-        public UrinationFurnitureTargetTriggersController(global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent triggers, global::Models.Model.Spell.ISpellDescription spellDescription, global::LdoeClient.Models.Fields.LimitedResourceField resource, string triggerId) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers.UrinationFurnitureTargetTriggersController..ctor"); }
+        public UrinationFurnitureTargetTriggersController(global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent triggers, global::Models.Model.Spell.ISpellDescription spellDescription, global::LdoeClient.Models.Fields.LimitedResourceField resource, string triggerId) { }
         private void UpdateTrigger() => throw new global::System.NotImplementedException("RVA 0x574f65c");
         private void OnResourceChanged(string entityId, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x574f6d4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x574f6d8");

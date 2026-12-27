@@ -9,6 +9,6 @@ namespace Client.Game.Shop.Containers.Packs
         public global::Assets.Core.Game.UI.State.StateGroup FirstAppearState { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public string AdditionalTextTerm { get; private set; }
-        public ShopPackHorizontalConstructorOfferChainContainer() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Containers.Packs.ShopPackHorizontalConstructorOfferChainContainer..ctor"); }
+        public ShopPackHorizontalConstructorOfferChainContainer() { }
     }
 }

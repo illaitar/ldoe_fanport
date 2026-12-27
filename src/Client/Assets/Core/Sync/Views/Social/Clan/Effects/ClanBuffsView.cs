@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Effects
         public void AddMember(string id, global::Assets.Core.Sync.Views.Social.Clan.Effects.ClanBuffView view) => throw new global::System.NotImplementedException("RVA 0x54298f4");
         public void RemoveMember(string id) => throw new global::System.NotImplementedException("RVA 0x5429980");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x5429a10");
-        public ClanBuffsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Effects.ClanBuffsView..ctor"); }
+        public ClanBuffsView() { }
     }
 }

@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         private const string _closeClip = "Close";
         public void SetOpenState() => throw new global::System.NotImplementedException("RVA 0x54bd580");
         public void SetCloseState() => throw new global::System.NotImplementedException("RVA 0x54bd5d4");
-        public PvpChestAnimationComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.PvpChestAnimationComponent..ctor"); }
+        public PvpChestAnimationComponent() { }
     }
 }

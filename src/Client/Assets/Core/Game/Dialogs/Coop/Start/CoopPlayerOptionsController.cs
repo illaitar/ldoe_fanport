@@ -10,7 +10,7 @@ namespace Assets.Core.Game.Dialogs.Coop.Start
         private readonly global::Core.Sync.Controllers.Ui.UiSelectController _uiSelectController;
         private readonly global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Sync.Controllers.Social.CoopParty.Actions.IPartyMemberAction> _actions;
         private readonly global::Assets.Core.Sync.Contexts.SocialClanControllerContext _clanContext;
-        public CoopPlayerOptionsController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.Start.CoopPlayerOptionsContainer container, global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanClanContext, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogViewDescription dialogViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.Start.CoopPlayerOptionsController..ctor"); }
+        public CoopPlayerOptionsController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.Start.CoopPlayerOptionsContainer container, global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanClanContext, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogViewDescription dialogViewDescription) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x5264f98");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x52650b8");
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x5264fc4");

@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers
         private readonly global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassBestRewardViewDescription _rewardViewDescription;
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::LdoeClient.Controllers.Controller _tooltipController;
-        public BattlePassAllBestRewardsItemController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.BattlePassAllBestRewardsItemView view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassBestRewardViewDescription rewardViewDescription, global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.BattlePassAllBestRewardsItemController..ctor"); }
+        public BattlePassAllBestRewardsItemController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.BattlePassAllBestRewardsItemView view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassBestRewardViewDescription rewardViewDescription, global::Assets.Core.Manager.GameManager manager) { }
         private global::LdoeClient.Controllers.Controller GetTooltipController() => throw new global::System.NotImplementedException("RVA 0x5490458");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x54911a4");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x54911bc");

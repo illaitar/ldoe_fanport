@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views
     {
         public bool RewardsCanRepeat { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Views.SingleDailyShopSlotVariantDescription> SlotVariants { get; }
-        public SingleDailyShopSlotDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.SingleDailyShopSlotDescription..ctor"); }
+        public SingleDailyShopSlotDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Models.Shop.ShopGacha
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; }
         public global::Assets.Core.Game.Shop.Views.Packs.ShowRewards.IShopPackShowRewardViewDescription ShowRewardViewDescription { get; }
         public int RewardIndexResourceValue { get; }
-        public ShopSelectItemPackRewardDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.ShopSelectItemPackRewardDescription..ctor"); }
+        public ShopSelectItemPackRewardDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
         private global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement BuildRequirement(global::System.Collections.Generic.IDictionary<string, object> requirementNode) => throw new global::System.NotImplementedException("RVA 0x5bdbd60");
     }
 }

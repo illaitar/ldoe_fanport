@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.Stall
         private readonly global::LdoeClient.Models.Battle.Stalls.IStallModel _stall;
         private readonly string _playersUid;
         private readonly global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel _player;
-        public CharactersStallTriggerController(global::Assets.Core.Sync.TargetSystem.Views.StallTargetTriggerView trigger, global::LdoeClient.Models.Battle.Stalls.IStallModel stall, string playersUid, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.Stall.CharactersStallTriggerController..ctor"); }
+        public CharactersStallTriggerController(global::Assets.Core.Sync.TargetSystem.Views.StallTargetTriggerView trigger, global::LdoeClient.Models.Battle.Stalls.IStallModel stall, string playersUid, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player) { }
         private void UpdateTrigger() => throw new global::System.NotImplementedException("RVA 0x566e93c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x566ea88");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x566ea8c");

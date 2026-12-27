@@ -30,6 +30,6 @@ namespace Assets.Core.Game.Dialogs.GachaOnLocation
         private void ShowCounter() => throw new global::System.NotImplementedException("RVA 0x4dab5e0");
         private void SetElementalModifier(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo singleRewardInfo) => throw new global::System.NotImplementedException("RVA 0x4dab7a8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4dac0f0");
-        public ShopDotaGachaRewardItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GachaOnLocation.ShopDotaGachaRewardItemController..ctor"); }
+        public ShopDotaGachaRewardItemController() { }
     }
 }

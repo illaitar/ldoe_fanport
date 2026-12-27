@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Models
         public readonly string Id;
         public readonly string AddressableId;
         public readonly int Amount;
-        public AvailableBuilderItemInfo(string id, string addressableId, int amount) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Models.AvailableBuilderItemInfo..ctor"); }
+        public AvailableBuilderItemInfo(string id, string addressableId, int amount) { this = default; }
     }
 }

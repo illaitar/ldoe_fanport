@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         public void SetParent() => throw new global::System.NotImplementedException("RVA 0x54bbf94");
         public void UnsetParent() => throw new global::System.NotImplementedException("RVA 0x54bbff4");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x54bc010");
-        public FurnitureChildrenComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.FurnitureChildrenComponent..ctor"); }
+        public FurnitureChildrenComponent() { }
     }
 }

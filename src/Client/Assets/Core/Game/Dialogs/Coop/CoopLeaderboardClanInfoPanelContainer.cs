@@ -32,6 +32,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public void SetTournamentCompletedState(bool isTournamentCompleted) => throw new global::System.NotImplementedException("RVA 0x523e84c");
         public void SetTimerState(bool isTournamentRunning) => throw new global::System.NotImplementedException("RVA 0x523e86c");
         public void SetClanPlace(int clanPlace, string placeDescriptionTerm) => throw new global::System.NotImplementedException("RVA 0x523e890");
-        public CoopLeaderboardClanInfoPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopLeaderboardClanInfoPanelContainer..ctor"); }
+        public CoopLeaderboardClanInfoPanelContainer() { }
     }
 }

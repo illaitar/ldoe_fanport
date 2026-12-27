@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void UpdateClaimedState(bool value, bool completed) => throw new global::System.NotImplementedException("RVA 0x5188090");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x5187c70");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51886f4");
-        public ExpeditionMissionPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ExpeditionMissionPanelController..ctor"); }
+        public ExpeditionMissionPanelController() { }
     }
 }

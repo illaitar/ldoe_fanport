@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Dialogs.Coop
         {
             get => throw new global::System.NotImplementedException("RVA 0x5233e20");
         }
-        public CoopJoinPartyButtonController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.CoopJoinPartyButtonContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopJoinPartyButtonController..ctor"); }
+        public CoopJoinPartyButtonController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.CoopJoinPartyButtonContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x5234154");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x5234738");
         private void OnButtonClicked() => throw new global::System.NotImplementedException("RVA 0x52348d4");

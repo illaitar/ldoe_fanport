@@ -12,10 +12,10 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::System.Func<float> _getOffsetAction;
         private readonly global::System.Collections.Generic.List<string> _points;
         private readonly float _duration;
-        public ChatModeController(global::LdoeClient.Models.Fields.IBoolField chatMode, global::LdoeClient.Models.Battle.IInvisibleModel invisibleModel, global::Assets.Core.Any.SpeechHud.SpeechController speechController, global::UnityEngine.Transform transform, global::System.Func<float> getOffsetAction) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.ChatModeController..ctor"); }
+        public ChatModeController(global::LdoeClient.Models.Fields.IBoolField chatMode, global::LdoeClient.Models.Battle.IInvisibleModel invisibleModel, global::Assets.Core.Any.SpeechHud.SpeechController speechController, global::UnityEngine.Transform transform, global::System.Func<float> getOffsetAction) { }
         private void OnValueChanged(string entityId, bool oldValue, bool newValue) => throw new global::System.NotImplementedException("RVA 0x5744d9c");
         private void OnVisibleChanged() => throw new global::System.NotImplementedException("RVA 0x5744fa4");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5744da0");
+        private void Update() { }
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x5739544");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5739864");
     }

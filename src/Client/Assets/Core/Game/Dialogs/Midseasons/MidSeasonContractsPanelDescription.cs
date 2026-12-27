@@ -19,7 +19,7 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         public string RefreshButtonRestrictionTerm { get; }
         public global::System.Collections.Generic.IDictionary<string, global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractWeatherDescription> WeatherDescriptions { get; }
         public global::System.Collections.Generic.IDictionary<string, global::Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractCardDescription> ContractsDescription { get; }
-        public MidSeasonContractsPanelDescription(global::Assets.Core.Manager.GameManager manager, string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractsPanelDescription..ctor"); }
+        public MidSeasonContractsPanelDescription(global::Assets.Core.Manager.GameManager manager, string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public global::System.Collections.Generic.IEnumerable<string> GetNewRandomContracts(global::System.Collections.Generic.ICollection<string> contractsFilter, global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments = default) => throw new global::System.NotImplementedException("RVA 0x4fb8fb8");
         private string GetRandomContract(string difficulty, global::System.Collections.Generic.ICollection<string> filter, global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments = default) => throw new global::System.NotImplementedException("RVA 0x4fb90b8");
     }

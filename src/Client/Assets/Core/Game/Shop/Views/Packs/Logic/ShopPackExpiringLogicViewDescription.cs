@@ -6,7 +6,7 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
     public class ShopPackExpiringLogicViewDescription : global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount Amount { get; private set; }
-        public ShopPackExpiringLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackExpiringLogicViewDescription..ctor"); }
-        public ShopPackExpiringLogicViewDescription(string id, string type, global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount tsEnd) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackExpiringLogicViewDescription..ctor"); }
+        public ShopPackExpiringLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
+        public ShopPackExpiringLogicViewDescription(string id, string type, global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount tsEnd) : base(id, (global::System.Collections.Generic.IDictionary<string, object>)default) { }
     }
 }

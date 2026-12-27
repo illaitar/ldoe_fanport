@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         public void Show() => throw new global::System.NotImplementedException("RVA 0x54bfc1c");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x54bfc50");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x54bfc84");
-        public UrinePixelateComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.UrinePixelateComponent..ctor"); }
+        public UrinePixelateComponent() { }
     }
 }

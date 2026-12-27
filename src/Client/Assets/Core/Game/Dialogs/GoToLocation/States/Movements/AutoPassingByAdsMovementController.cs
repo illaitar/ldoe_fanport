@@ -99,7 +99,7 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
             {
                 return;
             }
-            Manager.SoundManager.PlaySound("sounds/interface/main_click");
+            Manager.SoundManager.PlaySound("sounds_interface_main_click");
             await AwardByAds();
             if (InitedController)
             {

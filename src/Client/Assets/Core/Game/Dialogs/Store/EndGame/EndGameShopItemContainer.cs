@@ -29,6 +29,6 @@ namespace Assets.Core.Game.Dialogs.Store.EndGame
         public global::TMPro.CustomText Limit { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Any.Tween.TweenAnimation ShowAnimation { get; private set; }
-        public EndGameShopItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.EndGame.EndGameShopItemContainer..ctor"); }
+        public EndGameShopItemContainer() { }
     }
 }

@@ -25,7 +25,7 @@ namespace Assets.Core.Game.Dialogs.DeliveryContracts
         public global::System.Collections.Generic.List<string> Events { get; private set; }
         public global::System.Collections.Generic.List<global::System.ValueTuple<int, string, int>> RewardItems { get; }
         public global::Assets.Core.Game.Dialogs.DeliveryContracts.Descriptions.DeliveryViewDescription ViewDescription { get; }
-        public DeliveryContractsViewModel(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.DeliveryContracts.Descriptions.DeliveryViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.DeliveryContracts.DeliveryContractsViewModel..ctor"); }
+        public DeliveryContractsViewModel(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.DeliveryContracts.Descriptions.DeliveryViewDescription viewDescription) { }
         private void SaveRewardItems() => throw new global::System.NotImplementedException("RVA 0x51ffb48");
         private void ClearRewardItems() => throw new global::System.NotImplementedException("RVA 0x51fff38");
         private static global::System.Collections.Generic.List<bool> EmptySlots() => throw new global::System.NotImplementedException("RVA 0x51ff824");

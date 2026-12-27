@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inbox.Messages
         private readonly global::Assets.Core.Sync.Views.Inbox.RewardInboxMessageView _view;
         private readonly global::Assets.Core.Sync.Controllers.Inbox.RewardInboxMessageWrapper _wrapper;
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Sync.Controllers.Inbox.Messages.MessageRewardItemController> _itemControllers;
-        public RewardInboxMessageController(global::Assets.Core.Sync.Views.Inbox.RewardInboxMessageView view, global::Assets.Core.Sync.Controllers.Inbox.RewardInboxMessageWrapper wrapper, global::Assets.Core.Manager.GameManager gameManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inbox.Messages.RewardInboxMessageController..ctor"); }
+        public RewardInboxMessageController(global::Assets.Core.Sync.Views.Inbox.RewardInboxMessageView view, global::Assets.Core.Sync.Controllers.Inbox.RewardInboxMessageWrapper wrapper, global::Assets.Core.Manager.GameManager gameManager) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56490f8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5649268");
     }

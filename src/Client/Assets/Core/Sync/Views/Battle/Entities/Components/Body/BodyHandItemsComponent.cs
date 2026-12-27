@@ -72,6 +72,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components.Body
         public int GetAttackAnimation() => throw new global::System.NotImplementedException("RVA 0x54c1fcc");
         public int GetGatherAnimation() => throw new global::System.NotImplementedException("RVA 0x54c21a4");
         public T CurrentItem<T>() where T : global::Assets.Core.Sync.Controllers.Weapons.SyncHandItemController => throw new global::System.NotImplementedException("RVA 0x65bd488");
-        public BodyHandItemsComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.Body.BodyHandItemsComponent..ctor"); }
+        public BodyHandItemsComponent() { }
     }
 }

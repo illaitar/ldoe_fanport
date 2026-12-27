@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected void OpenChestInventoryDialog(global::LdoeClient.Models.Battle.Entities.IBattleEntityModel targetBattleModel, global::LdoeClient.Models.Inventories.IInventoryModel inventory, string inventoryHeaderTerm) => throw new global::System.NotImplementedException("RVA 0x5459344");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5459d1c");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5459ef0");
-        protected SyncTwoButtonsDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncTwoButtonsDialog..ctor"); }
+        protected SyncTwoButtonsDialog() { }
     }
 }

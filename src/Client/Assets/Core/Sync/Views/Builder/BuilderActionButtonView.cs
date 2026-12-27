@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Builder
         }
         public void Loading() => throw new global::System.NotImplementedException("RVA 0x54aeb18");
         public void Default() => throw new global::System.NotImplementedException("RVA 0x54aeba8");
-        public BuilderActionButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Builder.BuilderActionButtonView..ctor"); }
+        public BuilderActionButtonView() { }
     }
 }

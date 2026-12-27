@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.GlobalMap.UI
     public class SyncLayoutWaitingButtonView : global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView
     {
         protected override void SetObjectActive(global::UnityEngine.GameObject go, bool value) => throw new global::System.NotImplementedException("RVA 0x550c224");
-        public SyncLayoutWaitingButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.UI.SyncLayoutWaitingButtonView..ctor"); }
+        public SyncLayoutWaitingButtonView() { }
     }
 }

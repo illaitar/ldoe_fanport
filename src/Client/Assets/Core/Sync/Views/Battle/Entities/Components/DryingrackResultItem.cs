@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         {
             get => throw new global::System.NotImplementedException("RVA 0x54bbedc");
         }
-        public DryingrackResultItem() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.DryingrackResultItem..ctor"); }
+        public DryingrackResultItem() { }
     }
 }

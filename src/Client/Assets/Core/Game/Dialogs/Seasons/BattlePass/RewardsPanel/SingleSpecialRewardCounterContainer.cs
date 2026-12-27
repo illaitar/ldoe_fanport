@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         public global::UnityEngine.GameObject Root;
         public global::UnityEngine.UI.Image Icon;
         public global::TMPro.CustomText CountText;
-        public SingleSpecialRewardCounterContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.SingleSpecialRewardCounterContainer..ctor"); }
+        public SingleSpecialRewardCounterContainer() { }
     }
 }

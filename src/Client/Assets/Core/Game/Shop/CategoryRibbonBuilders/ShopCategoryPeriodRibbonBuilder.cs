@@ -18,7 +18,7 @@ namespace Assets.Core.Game.Shop.CategoryRibbonBuilders
         }
         public ShopCategoryPeriodRibbonBuilder(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.CategoryRibbonBuilders.ShopCategoryPeriodRibbonBuilderViewDescription viewDescription, global::Assets.Core.Game.Shop.Container.ShopCategoryContainer container) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.CategoryRibbonBuilders.ShopCategoryPeriodRibbonBuilderViewDescription)default, (global::Assets.Core.Game.Shop.Container.ShopCategoryContainer)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.CategoryRibbonBuilders.ShopCategoryPeriodRibbonBuilder..ctor"); }
         protected override void OnBuilding() => throw new global::System.NotImplementedException("RVA 0x49f808c");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x49f8428");
+        public override void Update() { }
         private void Stop() => throw new global::System.NotImplementedException("RVA 0x49f8614");
         private void DrawInPeriodRibbon() => throw new global::System.NotImplementedException("RVA 0x49f82dc");
         private void DrawOutPeriodRibbon() => throw new global::System.NotImplementedException("RVA 0x49f8384");

@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Views.Dialog.RentingOut.Controllers
         private readonly global::Framework.Legacy.Core.Now.INow _now;
         private readonly global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription _incomeResource;
         private global::UnityEngine.Coroutine _coroutine;
-        public MyTenantController(global::Assets.Core.Sync.Views.Dialog.RentingOut.Views.MyTenantView view, global::LdoeClient.Models.Battle.RentingOut.IStorageTenantModel tenant, global::Framework.Legacy.Core.Now.INow now, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription incomeResource) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.RentingOut.Controllers.MyTenantController..ctor"); }
+        public MyTenantController(global::Assets.Core.Sync.Views.Dialog.RentingOut.Views.MyTenantView view, global::LdoeClient.Models.Battle.RentingOut.IStorageTenantModel tenant, global::Framework.Legacy.Core.Now.INow now, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription incomeResource) { }
         private void UpdateTimeLeft() => throw new global::System.NotImplementedException("RVA 0x5464fac");
         private global::System.Collections.IEnumerator Timer() => throw new global::System.NotImplementedException("RVA 0x5465138");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x54651cc");

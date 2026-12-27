@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Models
         {
             get => throw new global::System.NotImplementedException("RVA 0x548ebe4");
         }
-        public SyncBattlePassRewardsModel(global::LdoeClient.Models.BattlePass.IBattlePassModel battlePass, global::Client.Models.References.References references, global::System.Collections.Generic.List<global::Assets.Core.Models.Sync.BattlePass.SingleLevelRewardsBattlePassModel> singleLevels) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Models.SyncBattlePassRewardsModel..ctor"); }
+        public SyncBattlePassRewardsModel(global::LdoeClient.Models.BattlePass.IBattlePassModel battlePass, global::Client.Models.References.References references, global::System.Collections.Generic.List<global::Assets.Core.Models.Sync.BattlePass.SingleLevelRewardsBattlePassModel> singleLevels) { }
         private void FillLevels() => throw new global::System.NotImplementedException("RVA 0x548e440");
         public global::Assets.Core.Sync.Views.Dialog.BattlePass.Models.SyncBattlePassLevelRewardsModel GetLevel(int level) => throw new global::System.NotImplementedException("RVA 0x548eb8c");
     }

@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
         private void OnClick(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x548a978");
         public void AddListeners() => throw new global::System.NotImplementedException("RVA 0x548a994");
         public void RemoveListeners() => throw new global::System.NotImplementedException("RVA 0x548aa24");
-        public BattlePassNextBestRewardView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.BattlePassNextBestRewardView..ctor"); }
+        public BattlePassNextBestRewardView() { }
     }
 }

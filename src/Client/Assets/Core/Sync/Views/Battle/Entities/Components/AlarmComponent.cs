@@ -26,6 +26,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         private void StopSignalisation() => throw new global::System.NotImplementedException("RVA 0x54b96a4");
         public void SetSoundManager(global::Assets.Core.Manager.ISoundManager soundManager) => throw new global::System.NotImplementedException("RVA 0x54b96e8");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x54b96f0");
-        public AlarmComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.AlarmComponent..ctor"); }
+        public AlarmComponent() { }
     }
 }

@@ -7,7 +7,7 @@ namespace Assets.Core.Models.Sync.Mailbox.Strings
     {
         private string Format { get; }
         private string Amount { get; }
-        public DateTimeStringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.Strings.DateTimeStringProvider..ctor"); }
+        public DateTimeStringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
         public override string GetString(global::Assets.Core.Models.Entity.EntityContext context) => throw new global::System.NotImplementedException("RVA 0x5bb1a54");
     }
 }

@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Controllers.Battle.Spells.NowGetter
         {
             get => throw new global::System.NotImplementedException("RVA 0x56e81a0");
         }
-        public SimulationNowGetter(global::LdoeClient.Controllers.Time.TimeController timeController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.SimulationNowGetter..ctor"); }
+        public SimulationNowGetter(global::LdoeClient.Controllers.Time.TimeController timeController) { }
     }
 }

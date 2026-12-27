@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Search
         private void OnLanguageChanged(int languageNum) => throw new global::System.NotImplementedException("RVA 0x5421a3c");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x5421a58");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x5421c84");
-        public ClanSearchFilterView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Search.ClanSearchFilterView..ctor"); }
+        public ClanSearchFilterView() { }
     }
 }

@@ -11,6 +11,6 @@ namespace Core.Sync.Views.Ui
         private global::UnityEngine.CanvasGroup _canvasGroup;
         public override void Select(bool isSelected) => throw new global::System.NotImplementedException("RVA 0x5702b70");
         public override void Enable(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x5702bcc");
-        public UiRadioButtonView() { throw new global::System.NotImplementedException("RVA Core.Sync.Views.Ui.UiRadioButtonView..ctor"); }
+        public UiRadioButtonView() { }
     }
 }

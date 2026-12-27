@@ -37,6 +37,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions.LastChance
         public global::Assets.Core.Game.UI.State.StateElementBase PriceStateControl { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::TMPro.CustomText Profit { get; private set; }
-        public SubscriptionLastChanceDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.LastChance.SubscriptionLastChanceDialogContainer..ctor"); }
+        public SubscriptionLastChanceDialogContainer() { }
     }
 }

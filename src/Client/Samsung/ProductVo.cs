@@ -30,6 +30,6 @@ namespace Samsung
         public string mTieredSubscriptionCount;
         public string mShowStartDate;
         public string mShowEndDate;
-        public ProductVo() { throw new global::System.NotImplementedException("RVA Samsung.ProductVo..ctor"); }
+        public ProductVo() { }
     }
 }

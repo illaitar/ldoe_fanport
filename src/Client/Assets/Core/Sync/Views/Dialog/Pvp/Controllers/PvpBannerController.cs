@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Controllers
         private readonly global::Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpEnterButtonController _enterButtonController;
         private readonly global::Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpAbandonButtonController _abandonButtonController;
         private readonly global::Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpCloseDialogButtonController _closeDialogButtonController;
-        public PvpBannerController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpBannerView view, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext context, global::LdoeClient.Models.Pvp.IPvpEnterModel pvpEnterModel, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpBannerController..ctor"); }
+        public PvpBannerController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpBannerView view, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext context, global::LdoeClient.Models.Pvp.IPvpEnterModel pvpEnterModel, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x546cf88");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x546d010");
     }

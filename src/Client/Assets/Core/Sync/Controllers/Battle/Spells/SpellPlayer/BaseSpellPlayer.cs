@@ -20,13 +20,13 @@ namespace Assets.Core.Sync.Controllers.Battle.Spells.SpellPlayer
         private bool _isInited;
         private bool _isStarted;
         private bool _isAcked;
-        protected BaseSpellPlayer(long id, global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext spellContext, global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView view, global::Models.Model.Spell.ISpellDescription spellDescription, global::Assets.Core.Sync.Controllers.Battle.Spells.SyncSpellViewDescription spellViewDescription, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter, global::Assets.Core.Sync.Controllers.Battle.Entities.ISyncEntityController targetController, bool fromPlayer) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Spells.SpellPlayer.BaseSpellPlayer..ctor"); }
+        protected BaseSpellPlayer(long id, global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext spellContext, global::Assets.Core.Sync.Views.Battle.Entities.SyncCharacterView view, global::Models.Model.Spell.ISpellDescription spellDescription, global::Assets.Core.Sync.Controllers.Battle.Spells.SyncSpellViewDescription spellViewDescription, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter, global::Assets.Core.Sync.Controllers.Battle.Entities.ISyncEntityController targetController, bool fromPlayer) { }
         private void InitAnimationViewDescription() => throw new global::System.NotImplementedException("RVA 0x56c0cf0");
         protected abstract void FillComponents(long startTs);
         protected void AddComponent(global::Assets.Core.Sync.Controllers.Battle.Spells.SpellPlayer.BaseSpellStage stage) => throw new global::System.NotImplementedException("RVA 0x56c0d80");
         private void PlayNext(long currentTs, bool isFirst = false) => throw new global::System.NotImplementedException("RVA 0x56c0ed4");
         private void OnComponentCompleted() => throw new global::System.NotImplementedException("RVA 0x56c1000");
-        public virtual void Update() => throw new global::System.NotImplementedException("RVA 0x56c11c0");
+        public virtual void Update() { }
         public void Start(long ts) => throw new global::System.NotImplementedException("RVA 0x56c12ec");
         protected virtual void OnStart(long ts) => throw new global::System.NotImplementedException("RVA 0x56c130c");
         public void AckByServer(long ts) => throw new global::System.NotImplementedException("RVA 0x56c1378");

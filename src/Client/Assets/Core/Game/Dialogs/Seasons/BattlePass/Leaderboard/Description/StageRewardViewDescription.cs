@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description
     {
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.RewardViewDescription PremiumReward { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.RewardViewDescription> FreeRewards { get; }
-        public StageRewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.StageRewardViewDescription..ctor"); }
+        public StageRewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

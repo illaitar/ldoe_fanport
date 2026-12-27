@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers
         public void SetActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x51c1d58");
         public void SetText(string term) => throw new global::System.NotImplementedException("RVA 0x51c1d64");
         public void SetIcon(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x51c1d7c");
-        public BunkersEventModificationContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.BunkersEventModificationContainer..ctor"); }
+        public BunkersEventModificationContainer() { }
     }
 }

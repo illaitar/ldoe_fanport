@@ -30,6 +30,6 @@ namespace Assets.Core.Sync.GlobalMap
         {
             get => throw new global::System.NotImplementedException("RVA 0x54ff774");
         }
-        public SyncGlobalMapContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.SyncGlobalMapContainer..ctor"); }
+        public SyncGlobalMapContainer() { }
     }
 }

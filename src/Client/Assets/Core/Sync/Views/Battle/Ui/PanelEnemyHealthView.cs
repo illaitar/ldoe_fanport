@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.Views.Battle.Ui
             get => throw new global::System.NotImplementedException("RVA 0x54b3408");
         }
         public virtual void SetActive(bool active) => throw new global::System.NotImplementedException("RVA 0x54b331c");
-        public PanelEnemyHealthView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.PanelEnemyHealthView..ctor"); }
+        public PanelEnemyHealthView() { }
     }
 }

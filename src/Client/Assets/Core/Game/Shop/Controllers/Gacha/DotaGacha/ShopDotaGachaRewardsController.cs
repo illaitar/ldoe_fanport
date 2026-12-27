@@ -48,6 +48,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha
         private global::System.Collections.IEnumerator ResetRefreshAnimation() => throw new global::System.NotImplementedException("RVA 0x499568c");
         private int GetRarityAnimationState(int rewardIndex) => throw new global::System.NotImplementedException("RVA 0x4995720");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4995930");
-        public ShopDotaGachaRewardsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha.ShopDotaGachaRewardsController..ctor"); }
+        public ShopDotaGachaRewardsController() { }
     }
 }

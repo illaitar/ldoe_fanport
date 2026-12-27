@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Utils
         private readonly global::Assets.Core.Manager.LoadingScreensManager _loadManager;
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncBattleViewDescription> _battles;
         private readonly global::LdoeClient.Models.Battle.IFindBattleModel _findBattleModel;
-        public OpenLoadScreen(global::Assets.Core.Manager.GameManager gameManager, global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Manager.LoadingScreensManager loadManager, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncBattleViewDescription> battles) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.OpenLoadScreen..ctor"); }
+        public OpenLoadScreen(global::Assets.Core.Manager.GameManager gameManager, global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Manager.LoadingScreensManager loadManager, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncBattleViewDescription> battles) { }
         public void Open() => throw new global::System.NotImplementedException("RVA 0x54caac8");
     }
 }

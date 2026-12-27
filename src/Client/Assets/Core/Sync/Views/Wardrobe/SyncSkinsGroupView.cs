@@ -57,6 +57,6 @@ namespace Assets.Core.Sync.Views.Wardrobe
         private void OnSaveClicked() => throw new global::System.NotImplementedException("RVA 0x540e528");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x540e544");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x540e5d4");
-        public SyncSkinsGroupView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Wardrobe.SyncSkinsGroupView..ctor"); }
+        public SyncSkinsGroupView() { }
     }
 }

@@ -47,6 +47,6 @@ namespace Assets.Core.Sync.Views.Ui.Skins
         public void SetMoney(long value, string icon) => throw new global::System.NotImplementedException("RVA 0x5415708");
         public void SetRarity(bool isRare) => throw new global::System.NotImplementedException("RVA 0x5415814");
         public void SetPopularity(bool isEnabled, long value) => throw new global::System.NotImplementedException("RVA 0x541593c");
-        public SyncSkinInfoView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Skins.SyncSkinInfoView..ctor"); }
+        public SyncSkinInfoView() { }
     }
 }

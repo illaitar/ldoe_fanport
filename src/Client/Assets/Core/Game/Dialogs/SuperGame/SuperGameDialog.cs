@@ -30,6 +30,6 @@ namespace Assets.Core.Game.Dialogs.SuperGame
         private void OnClose(bool result) => throw new global::System.NotImplementedException("RVA 0x4ddc5b4");
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x4ddc160");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4ddc70c");
-        public SuperGameDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.SuperGame.SuperGameDialog..ctor"); }
+        public SuperGameDialog() { }
     }
 }

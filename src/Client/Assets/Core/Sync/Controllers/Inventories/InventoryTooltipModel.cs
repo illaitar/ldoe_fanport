@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private global::LdoeClient.Models.Inventories.InventorySlotValue _tooltipSlotValue;
         public event global::Assets.Core.Sync.Controllers.Inventories.ShowTooltipEventHandler Shown;
         public event global::Assets.Core.Sync.Controllers.Inventories.HideTooltipEventHandler Hidden;
-        public InventoryTooltipModel(global::Assets.Core.Sync.Controllers.Inventories.Drag.DragModel<global::LdoeClient.Models.Inventories.InventorySlotValue> dragModel, global::Assets.Core.Sync.Controllers.Inventories.ISelectedInventoriesModel selectedInventoriesModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.InventoryTooltipModel..ctor"); }
+        public InventoryTooltipModel(global::Assets.Core.Sync.Controllers.Inventories.Drag.DragModel<global::LdoeClient.Models.Inventories.InventorySlotValue> dragModel, global::Assets.Core.Sync.Controllers.Inventories.ISelectedInventoriesModel selectedInventoriesModel) { }
         private void CheckAndHideTooltip(global::LdoeClient.Models.Inventories.InventorySlotValue inventoryValue) => throw new global::System.NotImplementedException("RVA 0x56048f0");
         private void OnDragStarted(global::LdoeClient.Models.Inventories.InventorySlotValue value) => throw new global::System.NotImplementedException("RVA 0x5604998");
         public void SlotUp(global::LdoeClient.Models.Inventories.InventorySlotValue inventoryValue) => throw new global::System.NotImplementedException("RVA 0x55fcd08");

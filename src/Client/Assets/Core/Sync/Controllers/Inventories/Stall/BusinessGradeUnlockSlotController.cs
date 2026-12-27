@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
         private readonly string _requiredGradeTemplate;
         private readonly global::LdoeClient.Models.Battle.Stalls.IStallSlotsModel _slots;
         private readonly global::LdoeClient.Models.Battle.Business.IBusinessModel _business;
-        public BusinessGradeUnlockSlotController(global::Assets.Core.Sync.Views.Inventories.TraderStallView view, global::LdoeClient.Models.Battle.Stalls.IStallSlotsModel slots, global::LdoeClient.Models.Battle.Business.IBusinessModel business) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.BusinessGradeUnlockSlotController..ctor"); }
+        public BusinessGradeUnlockSlotController(global::Assets.Core.Sync.Views.Inventories.TraderStallView view, global::LdoeClient.Models.Battle.Stalls.IStallSlotsModel slots, global::LdoeClient.Models.Battle.Business.IBusinessModel business) { }
         private void UpdateTip() => throw new global::System.NotImplementedException("RVA 0x5619954");
         private void OnGradeCountChanged(int oldValue, int newValue) => throw new global::System.NotImplementedException("RVA 0x5619dd0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5619dd4");

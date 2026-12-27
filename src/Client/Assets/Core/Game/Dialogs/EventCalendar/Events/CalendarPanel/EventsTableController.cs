@@ -9,7 +9,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel
         {
             public readonly global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel.EventItemController> Items;
             public readonly global::System.Collections.Generic.List<global::UnityEngine.GameObject> Roots;
-            public EventRows() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel.EventsTableController.EventRows..ctor"); }
+            public EventRows() { }
         }
 
         [global::UnityEngine.SerializeField]
@@ -34,7 +34,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel
         public void RefreshStates() => throw new global::System.NotImplementedException("RVA 0x51d2198");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x51d22cc");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51d22e4");
-        private void OnDestroy() => throw new global::System.NotImplementedException("RVA 0x51d22fc");
-        public EventsTableController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel.EventsTableController..ctor"); }
+        private void OnDestroy() { }
+        public EventsTableController() { }
     }
 }

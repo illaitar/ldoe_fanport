@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         private void OnMultiplyBuyClick() => throw new global::System.NotImplementedException("RVA 0x49d17a8");
         private void OnMultipleBuyComplete(string actionId) => throw new global::System.NotImplementedException("RVA 0x49d1b74");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49d1d24");
-        public ShopPackGachaDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackGachaDialogController..ctor"); }
+        public ShopPackGachaDialogController() { }
     }
 }

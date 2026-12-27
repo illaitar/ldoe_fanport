@@ -55,7 +55,7 @@ namespace Assets.Core.Game.Dialogs.PlayerPerks
 			Enabled(false);
 			Container.ResetAnimation();
 			yield return new WaitForSeconds(delay);
-			_manager.SoundManager.PlaySound("sounds/interface/perk_plate");
+			_manager.SoundManager.PlaySound("sounds_interface_perk_plate");
 			Container.PlayAnimation();
 			DrawPerk();
 			while (Container.Animation.isPlaying)
@@ -135,7 +135,7 @@ namespace Assets.Core.Game.Dialogs.PlayerPerks
 		private void OnButtonClick()
 		{
 			_selection.Item = _perkId;
-			_manager.SoundManager.PlaySound("sounds/interface/main_click");
+			_manager.SoundManager.PlaySound("sounds_interface_main_click");
 		}
 
 		// PORTED_RVA: 0x4edb260

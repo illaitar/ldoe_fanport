@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Shop.Views.Abonement
     public class InfiniteGachaBestRewardsDescription : global::Assets.Core.Game.Shop.Views.Abonement.IHeaderBestRewardsDescription
     {
         public string Type { get; }
-        public InfiniteGachaBestRewardsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Abonement.InfiniteGachaBestRewardsDescription..ctor"); }
+        public InfiniteGachaBestRewardsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

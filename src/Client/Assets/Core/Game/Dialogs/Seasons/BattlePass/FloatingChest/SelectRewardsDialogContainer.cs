@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.SelectRewardCellController[] Cells;
         public global::Assets.Core.Game.UI.State.StateGameObject ResourceState;
         public global::TMPro.CustomText ResourceAmount;
-        public SelectRewardsDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.SelectRewardsDialogContainer..ctor"); }
+        public SelectRewardsDialogContainer() { }
     }
 }

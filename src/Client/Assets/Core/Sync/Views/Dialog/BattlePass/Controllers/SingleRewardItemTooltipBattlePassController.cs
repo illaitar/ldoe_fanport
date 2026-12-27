@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers
         private readonly global::Assets.Core.Sync.Views.SingleItemCountView _itemCountView;
         private readonly global::Assets.Core.Manager.ModelViews.TooltipModelView _tooltip;
         private readonly global::Assets.Core.Models.Sync.BattlePass.SingleBattlePassRewardModel _reward;
-        public SingleRewardItemTooltipBattlePassController(global::Assets.Core.Sync.Views.SingleItemCountView itemCountView, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Assets.Core.Models.Sync.BattlePass.SingleBattlePassRewardModel reward) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.SingleRewardItemTooltipBattlePassController..ctor"); }
+        public SingleRewardItemTooltipBattlePassController(global::Assets.Core.Sync.Views.SingleItemCountView itemCountView, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Assets.Core.Models.Sync.BattlePass.SingleBattlePassRewardModel reward) { }
         private void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x549e768");
         private void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x549e888");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x549e8a0");

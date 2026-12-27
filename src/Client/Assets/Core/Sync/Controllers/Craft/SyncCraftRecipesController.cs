@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Craft
     public class SyncCraftRecipesController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::LdoeClient.Models.Craft.ICraftRecipesModel _craftRecipesModel;
-        public SyncCraftRecipesController(global::LdoeClient.Models.Craft.ICraftRecipesModel craftRecipesModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Craft.SyncCraftRecipesController..ctor"); }
+        public SyncCraftRecipesController(global::LdoeClient.Models.Craft.ICraftRecipesModel craftRecipesModel) { }
         private void SaveViewedRecipes() => throw new global::System.NotImplementedException("RVA 0x5683a28");
         private void LoadViewedRecipes() => throw new global::System.NotImplementedException("RVA 0x5683ef8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5684260");

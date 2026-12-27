@@ -42,6 +42,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components.Body
         public void PlaySoundStep(int moveMode, bool isCrouch, bool isHideInBush) => throw new global::System.NotImplementedException("RVA 0x54c09c8");
         private string GetStepSound(bool isCrouch, bool isHideInBush) => throw new global::System.NotImplementedException("RVA 0x54c0acc");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x54c0b80");
-        public BodyAnimationComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.Body.BodyAnimationComponent..ctor"); }
+        public BodyAnimationComponent() { }
     }
 }

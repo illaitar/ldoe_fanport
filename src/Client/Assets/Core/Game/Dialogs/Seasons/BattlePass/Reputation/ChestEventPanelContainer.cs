@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         public global::Assets.Core.Any.Tween.ColorAnimation BuyNotificationAnimation;
         public global::TMPro.CustomText BuyNotificationText;
         public global::Assets.Core.Any.Tween.ColorAnimation BuyNotificationTextAnimation;
-        public ChestEventPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ChestEventPanelContainer..ctor"); }
+        public ChestEventPanelContainer() { }
     }
 }

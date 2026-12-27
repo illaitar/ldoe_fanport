@@ -27,6 +27,6 @@ namespace Assets.Core.Models.Sync.BattlePass
         {
             get => throw new global::System.NotImplementedException("RVA 0x5bb93b4");
         }
-        public SyncBattlePassViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.BattlePass.SyncBattlePassViewDescription..ctor"); }
+        public SyncBattlePassViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

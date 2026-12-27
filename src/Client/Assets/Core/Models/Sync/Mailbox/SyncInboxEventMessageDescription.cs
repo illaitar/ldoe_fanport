@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Sync.Mailbox
     {
         public string Message { get; }
         public long Ts { get; }
-        public SyncInboxEventMessageDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.SyncInboxEventMessageDescription..ctor"); }
+        public SyncInboxEventMessageDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.ShipGacha
         private void DrawAttempts() => throw new global::System.NotImplementedException("RVA 0x4e2b810");
         private void RemoveListeners() => throw new global::System.NotImplementedException("RVA 0x4e2baf8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e2bbec");
-        public ShipGachaRemainingAttemptsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.ShipGacha.ShipGachaRemainingAttemptsController..ctor"); }
+        public ShipGachaRemainingAttemptsController() { }
     }
 }

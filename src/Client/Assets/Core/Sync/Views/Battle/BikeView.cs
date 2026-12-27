@@ -21,7 +21,7 @@ namespace Assets.Core.Sync.Views.Battle
         private global::UnityEngine.Material _normalMaterial;
         private readonly global::System.Collections.Generic.List<global::System.ValueTuple<global::UnityEngine.Renderer, global::UnityEngine.Material>> _normalChildRenderers;
         private global::UnityEngine.GameObject _childGameObject;
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x54b03a4");
+        private void Awake() { }
         public void Init() => throw new global::System.NotImplementedException("RVA 0x54b03a8");
         public void SetEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x54b0440");
         public void Set(global::Assets.Core.Game.Battle.Transport.Motorcycle.TransportGenerationBikeAsset viewAsset, global::UnityEngine.Texture2D paintTexture, global::UnityEngine.GameObject childPrefab) => throw new global::System.NotImplementedException("RVA 0x54b045c");
@@ -31,6 +31,6 @@ namespace Assets.Core.Sync.Views.Battle
         public void SetScale(float scale) => throw new global::System.NotImplementedException("RVA 0x54b0c20");
         public void SetRotation(global::UnityEngine.Vector3 rotation) => throw new global::System.NotImplementedException("RVA 0x54b0ca0");
         public void SetPosition(global::UnityEngine.Vector3 vector) => throw new global::System.NotImplementedException("RVA 0x54b0ce8");
-        public BikeView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.BikeView..ctor"); }
+        public BikeView() { }
     }
 }

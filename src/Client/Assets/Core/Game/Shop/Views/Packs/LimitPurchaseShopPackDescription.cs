@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount PurchaseAmount { get; private set; }
         public bool AffectSaleLimit { get; private set; }
-        public LimitPurchaseShopPackDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.LimitPurchaseShopPackDescription..ctor"); }
+        public LimitPurchaseShopPackDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
     }
 }

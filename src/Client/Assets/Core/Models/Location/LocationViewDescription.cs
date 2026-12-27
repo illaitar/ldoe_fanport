@@ -382,7 +382,7 @@ namespace Assets.Core.Models.Location
             Dictionary<string, List<Vector4>> result = new Dictionary<string, List<Vector4>>();
             foreach (string key in rawData.Keys)
             {
-                result.Add(key, GetVector4List(rawData.GetObjectList(key)));
+                result.Add(key, GetVector4List(rawData.GetObjectList(key), 0f));
             }
             return result;
         }

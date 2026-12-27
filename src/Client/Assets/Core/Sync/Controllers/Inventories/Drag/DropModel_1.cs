@@ -7,6 +7,6 @@ namespace Assets.Core.Sync.Controllers.Inventories.Drag
     {
         public event global::System.Action<T, global::UnityEngine.EventSystems.PointerEventData> Dropped;
         public void Drop(T destination, global::UnityEngine.EventSystems.PointerEventData pointer) => throw new global::System.NotImplementedException("RVA 0x85dd5b0");
-        public DropModel() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Drag.DropModel`1..ctor"); }
+        public DropModel() { }
     }
 }

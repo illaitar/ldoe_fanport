@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Dialog.Social
         {
             get => throw new global::System.NotImplementedException("RVA 0x545deac");
         }
-        public SocialButtonContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Social.SocialButtonContainer..ctor"); }
+        public SocialButtonContainer() { }
     }
 }

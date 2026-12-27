@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Shop.Controllers.Sections
         private void OnShopRebuildRequested() => throw new global::System.NotImplementedException("RVA 0x495035c");
         protected override void SetEquipmentController(string poolId) => throw new global::System.NotImplementedException("RVA 0x49503cc");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4950470");
-        public ShopWeapon3DModelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Sections.ShopWeapon3DModelController..ctor"); }
+        public ShopWeapon3DModelController() { }
     }
 }

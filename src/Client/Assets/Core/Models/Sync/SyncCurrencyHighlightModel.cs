@@ -23,7 +23,7 @@ namespace Assets.Core.Models.Sync
         {
             get => throw new global::System.NotImplementedException("RVA 0x5ba0fd4");
         }
-        public SyncCurrencyHighlightModel(int state) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncCurrencyHighlightModel..ctor"); }
+        public SyncCurrencyHighlightModel(int state) { }
         public void Serialize(global::Assets.Core.Any.ISerializeWriter writer) => throw new global::System.NotImplementedException("RVA 0x5ba0cec");
         public void SetHighlighted() => throw new global::System.NotImplementedException("RVA 0x5ba0d98");
         public void SetViewed() => throw new global::System.NotImplementedException("RVA 0x5ba0ea4");

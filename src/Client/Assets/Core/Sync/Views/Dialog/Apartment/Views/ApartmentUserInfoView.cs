@@ -26,6 +26,6 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Views
         public void SetOnline(bool isOnline) => throw new global::System.NotImplementedException("RVA 0x54a11e0");
         public void SetName(string playerName) => throw new global::System.NotImplementedException("RVA 0x54a1204");
         public void SetPopularity(int popularity) => throw new global::System.NotImplementedException("RVA 0x54a1284");
-        public ApartmentUserInfoView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Views.ApartmentUserInfoView..ctor"); }
+        public ApartmentUserInfoView() { }
     }
 }

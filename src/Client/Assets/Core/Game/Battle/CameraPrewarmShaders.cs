@@ -279,9 +279,15 @@ namespace Assets.Core.Game.Battle
             string key = GetShaderVariantKey(shader, passType, keywords);
             if (_warmedShaderVariants.Add(key))
             {
-                ShaderVariantCollection.ShaderVariant variant = new ShaderVariantCollection.ShaderVariant(shader, passType, keywords);
-                runtimeShaderVariantsCollection.Add(variant);
-                hasVariants = true;
+                try
+                {
+                    ShaderVariantCollection.ShaderVariant variant = new ShaderVariantCollection.ShaderVariant(shader, passType, keywords);
+                    runtimeShaderVariantsCollection.Add(variant);
+                    hasVariants = true;
+                }
+                catch (ArgumentException)
+                {
+                }
             }
         }
 

@@ -8,6 +8,6 @@ namespace Assets.Core.Models.Shop.Model
         public string SaleId { get; }
         public double EndTs { get; }
         public global::System.Collections.Generic.IReadOnlyList<global::Assets.Core.Models.Shop.Model.SaleItemState> Items { get; }
-        public ActiveSaleState(string saleId, double endTs, global::System.Collections.Generic.IReadOnlyList<global::Assets.Core.Models.Shop.Model.SaleItemState> items) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.ActiveSaleState..ctor"); }
+        public ActiveSaleState(string saleId, double endTs, global::System.Collections.Generic.IReadOnlyList<global::Assets.Core.Models.Shop.Model.SaleItemState> items) { }
     }
 }

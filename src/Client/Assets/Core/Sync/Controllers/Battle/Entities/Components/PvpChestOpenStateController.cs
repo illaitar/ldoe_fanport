@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.PvpChestAnimationComponent _animationComponent;
         private readonly global::LdoeClient.Models.Battle.IChestStateModel _chestState;
         private bool _isOpened;
-        public PvpChestOpenStateController(global::Assets.Core.Sync.Views.Battle.Entities.Components.PvpChestAnimationComponent animationComponent, global::LdoeClient.Models.Battle.IChestStateModel chestState) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.PvpChestOpenStateController..ctor"); }
+        public PvpChestOpenStateController(global::Assets.Core.Sync.Views.Battle.Entities.Components.PvpChestAnimationComponent animationComponent, global::LdoeClient.Models.Battle.IChestStateModel chestState) { }
         private void UpdateOpenState() => throw new global::System.NotImplementedException("RVA 0x57494f0");
         private void OnStateChanged(global::LdoeClient.Models.Battle.IChestStateModel chestState, global::LdoeClient.Models.Battle.ChestState oldState, global::LdoeClient.Models.Battle.ChestState newState) => throw new global::System.NotImplementedException("RVA 0x57495d8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x57495dc");

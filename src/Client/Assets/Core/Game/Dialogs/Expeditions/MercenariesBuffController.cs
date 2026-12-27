@@ -23,6 +23,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x519066c");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x5190874");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x519088c");
-        public MercenariesBuffController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.MercenariesBuffController..ctor"); }
+        public MercenariesBuffController() { }
     }
 }

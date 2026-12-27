@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.Description
         public string Name { get; }
         public string Description { get; }
         public string UnlockRequirementId { get; }
-        public LetterViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.Description.LetterViewDescription..ctor"); }
+        public LetterViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
         public bool IsUnlocked(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x4e63c94");
     }
 }

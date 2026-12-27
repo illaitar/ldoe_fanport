@@ -15,7 +15,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Search
         private bool _isInputSelected;
         public event global::System.Action<string> SearchStarted;
         public event global::System.Action<string> LanguageChanged;
-        public SearchFilterController(global::Assets.Core.Sync.Contexts.SocialClanControllerContext context, global::Assets.Core.Sync.Views.Social.Clan.Search.ClanSearchFilterView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Search.SearchFilterController..ctor"); }
+        public SearchFilterController(global::Assets.Core.Sync.Contexts.SocialClanControllerContext context, global::Assets.Core.Sync.Views.Social.Clan.Search.ClanSearchFilterView view) { }
         private void SetupLanguages(global::Framework.Legacy.Core.Collection.IReadOnlyCollection<global::Models.Model.ClanLanguage.IClanLanguageDescription> clanLanguages, global::Core.Sync.ViewDescriptions.ClanLanguagesViewDescription languagesViewDescription) => throw new global::System.NotImplementedException("RVA 0x55ca884");
         private void OnSelected() => throw new global::System.NotImplementedException("RVA 0x55cae70");
         private void OnDeselected() => throw new global::System.NotImplementedException("RVA 0x55caec0");

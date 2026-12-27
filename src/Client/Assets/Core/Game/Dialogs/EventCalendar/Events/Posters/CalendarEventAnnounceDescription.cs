@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Posters
         public string BottomTipTerm { get; }
         public string BottomTipSprite { get; }
         public int BottomTipState { get; }
-        public CalendarEventAnnounceDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Posters.CalendarEventAnnounceDescription..ctor"); }
+        public CalendarEventAnnounceDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

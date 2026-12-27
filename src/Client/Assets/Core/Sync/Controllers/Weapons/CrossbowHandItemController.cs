@@ -22,6 +22,6 @@ namespace Assets.Core.Sync.Controllers.Weapons
         public void SetActiveArrow(bool value) => throw new global::System.NotImplementedException("RVA 0x5530ce4");
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x5530d00");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x5530d88");
-        public CrossbowHandItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Weapons.CrossbowHandItemController..ctor"); }
+        public CrossbowHandItemController() { }
     }
 }

@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Info
         private global::UnityEngine.UI.Image _icon;
         public void SetRoundColor(global::UnityEngine.Color color) => throw new global::System.NotImplementedException("RVA 0x5428f1c");
         public void SetIconColor(global::UnityEngine.Color color) => throw new global::System.NotImplementedException("RVA 0x5428fd8");
-        public MemberBoostView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Info.MemberBoostView..ctor"); }
+        public MemberBoostView() { }
     }
 }

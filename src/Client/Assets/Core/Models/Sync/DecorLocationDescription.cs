@@ -9,7 +9,7 @@ namespace Assets.Core.Models.Sync
         public global::UnityEngine.Vector3 Rotation { get; }
         public global::UnityEngine.Vector3 Scale { get; }
         public string PrefabAddressables { get; }
-        public DecorLocationDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.DecorLocationDescription..ctor"); }
+        public DecorLocationDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
         private void DebugAddressables() => throw new global::System.NotImplementedException("RVA 0x5b9e9a0");
     }
 }

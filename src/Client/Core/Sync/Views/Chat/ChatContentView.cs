@@ -20,6 +20,6 @@ namespace Core.Sync.Views.Chat
         private void Clear() => throw new global::System.NotImplementedException("RVA 0x5703198");
         public void Show() => throw new global::System.NotImplementedException("RVA 0x5703310");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x5703320");
-        public ChatContentView() { throw new global::System.NotImplementedException("RVA Core.Sync.Views.Chat.ChatContentView..ctor"); }
+        public ChatContentView() { }
     }
 }

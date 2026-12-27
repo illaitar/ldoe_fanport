@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Social
     {
         private readonly global::LdoeClient.Models.IOnlineTaggedModel _member;
         private readonly global::Assets.Core.Models.Sync.Notifications.SideNotificationModel _sideNotification;
-        public MemberOnlineNotificationController(global::LdoeClient.Models.IOnlineTaggedModel member, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel sideNotification, global::Assets.Core.Models.Sync.Notifications.NotifyChannel channel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.MemberOnlineNotificationController..ctor"); }
+        public MemberOnlineNotificationController(global::LdoeClient.Models.IOnlineTaggedModel member, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel sideNotification, global::Assets.Core.Models.Sync.Notifications.NotifyChannel channel) { }
         private void OnlineChanged() => throw new global::System.NotImplementedException("RVA 0x558ad58");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x558ad5c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x558ae4c");

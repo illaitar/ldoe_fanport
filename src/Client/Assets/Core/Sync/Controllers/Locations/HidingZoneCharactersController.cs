@@ -9,8 +9,8 @@ namespace Assets.Core.Sync.Controllers.Locations
         private readonly global::LdoeClient.Models.HidingZoneGridModel.IHidingZoneGridModel _model;
         private readonly global::LdoeClient.Models.Battle.ITickModel _tickModel;
         private readonly global::LdoeClient.Models.Battle.SyncLocationModel.ISyncLocationModel _syncLocationModel;
-        public HidingZoneCharactersController(global::Assets.Core.Sync.Views.Battle.HidingZoneViewManager view, global::LdoeClient.Models.HidingZoneGridModel.IHidingZoneGridModel model, global::LdoeClient.Models.Battle.ITickModel tickModel, global::LdoeClient.Models.Battle.SyncLocationModel.ISyncLocationModel syncLocationModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Locations.HidingZoneCharactersController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x55f74a8");
+        public HidingZoneCharactersController(global::Assets.Core.Sync.Views.Battle.HidingZoneViewManager view, global::LdoeClient.Models.HidingZoneGridModel.IHidingZoneGridModel model, global::LdoeClient.Models.Battle.ITickModel tickModel, global::LdoeClient.Models.Battle.SyncLocationModel.ISyncLocationModel syncLocationModel) { }
+        private void Update() { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55f7564");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55f76e0");
     }

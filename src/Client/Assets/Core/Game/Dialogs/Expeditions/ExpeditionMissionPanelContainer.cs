@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void SetState(int state) => throw new global::System.NotImplementedException("RVA 0x51883fc");
         public void SetLevel(int level) => throw new global::System.NotImplementedException("RVA 0x5188418");
         public void SetProgressLine(float progress) => throw new global::System.NotImplementedException("RVA 0x51884b4");
-        public ExpeditionMissionPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ExpeditionMissionPanelContainer..ctor"); }
+        public ExpeditionMissionPanelContainer() { }
     }
 }

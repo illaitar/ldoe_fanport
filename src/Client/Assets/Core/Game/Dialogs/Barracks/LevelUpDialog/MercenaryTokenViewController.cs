@@ -26,6 +26,6 @@ namespace Assets.Core.Game.Dialogs.Barracks.LevelUpDialog
         private void OnApplyButtonClickHandler() => throw new global::System.NotImplementedException("RVA 0x52c95e0");
         private void OnBuyResourceClickHandler() => throw new global::System.NotImplementedException("RVA 0x52c9688");
         private void SaveCurrentStats() => throw new global::System.NotImplementedException("RVA 0x52c97e4");
-        public MercenaryTokenViewController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.MercenaryTokenViewController..ctor"); }
+        public MercenaryTokenViewController() { }
     }
 }

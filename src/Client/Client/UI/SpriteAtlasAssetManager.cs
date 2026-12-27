@@ -62,24 +62,42 @@ namespace Client.UI
 
         private async IAwaiter<Unit> LoadAtlasSprites(string addressableLabel, bool immediate = false)
         {
-            IList<SpriteAtlas> atlases = null;
+            bool hasSpriteAtlas = false;
             try
             {
-                atlases = immediate
-                    ? _bundleLoader.GetAtlas<SpriteAtlas>(addressableLabel)
-                    : await _bundleLoader.GetAtlasAsync<SpriteAtlas>(addressableLabel);
+                var locHandle = UnityEngine.AddressableAssets.Addressables.LoadResourceLocationsAsync(addressableLabel, typeof(SpriteAtlas));
+                locHandle.WaitForCompletion();
+                hasSpriteAtlas = locHandle.Status == UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationStatus.Succeeded
+                    && locHandle.Result != null
+                    && locHandle.Result.Count > 0;
+                UnityEngine.AddressableAssets.Addressables.Release(locHandle);
             }
             catch (System.Exception)
             {
-                atlases = null;
+                hasSpriteAtlas = false;
             }
-            if (atlases != null && atlases.Count > 0)
+
+            if (hasSpriteAtlas)
             {
-                foreach (SpriteAtlas atlas in atlases)
+                IList<SpriteAtlas> atlases = null;
+                try
                 {
-                    AddAtlas(addressableLabel, atlas);
+                    atlases = immediate
+                        ? _bundleLoader.GetAtlas<SpriteAtlas>(addressableLabel)
+                        : await _bundleLoader.GetAtlasAsync<SpriteAtlas>(addressableLabel);
                 }
-                return Unit.unit;
+                catch (System.Exception)
+                {
+                    atlases = null;
+                }
+                if (atlases != null && atlases.Count > 0)
+                {
+                    foreach (SpriteAtlas atlas in atlases)
+                    {
+                        AddAtlas(addressableLabel, atlas);
+                    }
+                    return Unit.unit;
+                }
             }
             try
             {
@@ -88,6 +106,10 @@ namespace Client.UI
                     : await _bundleLoader.GetAtlasAsync<Sprite>(addressableLabel);
                 if (directSprites != null)
                 {
+                    if (!_loadedSpriteSheets.ContainsKey(addressableLabel))
+                    {
+                        _loadedSpriteSheets[addressableLabel] = new List<SpriteAtlas>();
+                    }
                     for (int i = 0; i < directSprites.Count; i++)
                     {
                         Sprite sprite = directSprites[i];

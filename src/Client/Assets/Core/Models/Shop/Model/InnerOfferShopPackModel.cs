@@ -6,7 +6,7 @@ namespace Assets.Core.Models.Shop.Model
     public class InnerOfferShopPackModel : global::Assets.Core.Models.Shop.Model.StandardShopPackModel
     {
         public bool IsActive { get; private set; }
-        public InnerOfferShopPackModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase description, global::System.Collections.Generic.IDictionary<string, object> initNode) : base((global::Assets.Core.Models.Entity.EntityContext)default, (global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.InnerOfferShopPackModel..ctor"); }
+        public InnerOfferShopPackModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase description, global::System.Collections.Generic.IDictionary<string, object> initNode) : base((global::Assets.Core.Models.Entity.EntityContext)default, (global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase)default, initNode) { }
         protected override void OnInit(global::System.Collections.Generic.IDictionary<string, object> initNode) => throw new global::System.NotImplementedException("RVA 0x5bf6a2c");
         public void SetActiveState(bool value) => throw new global::System.NotImplementedException("RVA 0x5bf6aa4");
     }

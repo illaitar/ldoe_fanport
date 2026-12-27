@@ -7,8 +7,8 @@ namespace Assets.Core.Sync.Models
     {
         private readonly global::System.Collections.Generic.List<global::System.Func<T>> _itemProviders;
         private int _i;
-        public RandomItemGenerator(global::System.Collections.Generic.List<global::System.Func<T>> itemProviders) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Models.RandomItemGenerator`1..ctor"); }
-        public RandomItemGenerator(params global::System.Func<T>[] itemProviders) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Models.RandomItemGenerator`1..ctor"); }
+        public RandomItemGenerator(global::System.Collections.Generic.List<global::System.Func<T>> itemProviders) { }
+        public RandomItemGenerator(params global::System.Func<T>[] itemProviders) { }
         public T Next() => throw new global::System.NotImplementedException("RVA 0x7806e20");
     }
 }

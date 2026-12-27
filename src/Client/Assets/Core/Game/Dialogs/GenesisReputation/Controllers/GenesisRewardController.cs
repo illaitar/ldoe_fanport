@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Controllers
         private void ShowTooltip() => throw new global::System.NotImplementedException("RVA 0x5174f84");
         private void HideTooltip() => throw new global::System.NotImplementedException("RVA 0x51750a4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51750cc");
-        public GenesisRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Controllers.GenesisRewardController..ctor"); }
+        public GenesisRewardController() { }
     }
 }

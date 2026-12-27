@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Utils
         public readonly bool IsCompleted;
         public readonly bool IsInterrupted;
         public readonly global::Models.Model.SpellTarget.ISpellTarget SpellTarget;
-        public CastData(long ts, global::Models.Model.Spell.ISpellDescription spellDescription, bool isCompleted, bool isInterrupted, global::Models.Model.SpellTarget.ISpellTarget spellTarget) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.CastData..ctor"); }
+        public CastData(long ts, global::Models.Model.Spell.ISpellDescription spellDescription, bool isCompleted, bool isInterrupted, global::Models.Model.SpellTarget.ISpellTarget spellTarget) { this = default; }
     }
 }

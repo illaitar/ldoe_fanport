@@ -5,7 +5,7 @@ namespace Assets.Core.Sync.Views.Dialog.BuilderShop
 {
     public class SyncBuilderShopBuyInfoController : global::LdoeClient.Controllers.Controller
     {
-        public SyncBuilderShopBuyInfoController(global::LdoeClient.Models.BuilderShop.BuilderShopSlotModel slotModel, global::TMPro.CustomText name, global::TMPro.CustomText description, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Furniture.SyncFurnitureViewDescription> furnitureViewDescriptions, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.RoomSkins.SyncRoomSkinGroupViewDescription> roomSkinGroupViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BuilderShop.SyncBuilderShopBuyInfoController..ctor"); }
+        public SyncBuilderShopBuyInfoController(global::LdoeClient.Models.BuilderShop.BuilderShopSlotModel slotModel, global::TMPro.CustomText name, global::TMPro.CustomText description, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Furniture.SyncFurnitureViewDescription> furnitureViewDescriptions, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.RoomSkins.SyncRoomSkinGroupViewDescription> roomSkinGroupViewDescription) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5482cec");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5482cf0");
     }

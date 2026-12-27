@@ -28,7 +28,7 @@ namespace Assets.Core.Game.Shop
         {
             get => throw new global::System.NotImplementedException("RVA 0x487ed20");
         }
-        public ShopDialogController(global::Assets.Core.Manager.GameManager manager, string prefabPath, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, (string)default, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.ShopDialogController..ctor"); }
+        public ShopDialogController(global::Assets.Core.Manager.GameManager manager, string prefabPath, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, prefabPath, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { }
         private void CreateCategoriesControllers() => throw new global::System.NotImplementedException("RVA 0x487f258");
         protected virtual global::Assets.Core.Game.Shop.Controllers.ShopCategoryController CreateCategoryController(global::Assets.Core.Game.Shop.Views.ShopCategoryViewDescription description) => throw new global::System.NotImplementedException("RVA 0x487f500");
         private bool CategoryIsActive(global::Assets.Core.Game.Shop.Views.ShopCategoryViewDescription description) => throw new global::System.NotImplementedException("RVA 0x487f3f4");

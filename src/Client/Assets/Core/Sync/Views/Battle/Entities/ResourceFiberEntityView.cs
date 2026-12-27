@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
         }
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x54b81cc");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x54b820c");
-        public ResourceFiberEntityView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.ResourceFiberEntityView..ctor"); }
+        public ResourceFiberEntityView() { }
     }
 }

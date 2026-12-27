@@ -17,10 +17,10 @@ namespace Assets.Core.Sync.Views.Battle.Entities
         }
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x54b7e28");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x54b7e60");
-        public void FixedUpdate() => throw new global::System.NotImplementedException("RVA 0x54b7e98");
+        public void FixedUpdate() { }
         public void ExpandZone(global::System.Func<global::UnityEngine.Vector2> zoneSizeCalculator) => throw new global::System.NotImplementedException("RVA 0x54b7f50");
         public void CollapseZone() => throw new global::System.NotImplementedException("RVA 0x54b8010");
         private global::UnityEngine.Vector2 GetCurrentZoneSize() => throw new global::System.NotImplementedException("RVA 0x54b7f30");
-        public PoisonZoneEntityView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.PoisonZoneEntityView..ctor"); }
+        public PoisonZoneEntityView() { }
     }
 }

@@ -26,6 +26,6 @@ namespace Assets.Core.Sync.Views.Social.Notifications.Settings
         private void OnSliderChanged(float value) => throw new global::System.NotImplementedException("RVA 0x541c984");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x541c9c0");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x541ca64");
-        public SliderSettingView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Notifications.Settings.SliderSettingView..ctor"); }
+        public SliderSettingView() { }
     }
 }

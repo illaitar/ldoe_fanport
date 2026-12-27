@@ -15,7 +15,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement SeasonNotEndRequirement { get; }
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestMapViewDescription MapData { get; }
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestInventoriesViewDescription InventoriesData { get; }
-        public FloatingChestCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest.FloatingChestCalendarEventDescription..ctor"); }
+        public FloatingChestCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public override int GetRewardsAmountForClaim(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x51b122c");
     }
 }

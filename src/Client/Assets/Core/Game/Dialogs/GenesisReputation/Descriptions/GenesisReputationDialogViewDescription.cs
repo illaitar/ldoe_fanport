@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Descriptions
         public string DialogLabel { get; }
         public int NpcBubbleState { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.GenesisReputation.Descriptions.GenesisTabDescription> GenesisTabDescriptions { get; }
-        public GenesisReputationDialogViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Descriptions.GenesisReputationDialogViewDescription..ctor"); }
+        public GenesisReputationDialogViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

@@ -283,7 +283,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         // PORTED_RVA: 0x501e018
         protected override void OnDispose()
         {
-            if (InitedController)
+            if (IsShow)
             {
                 InnerDispose();
             }

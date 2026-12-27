@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation
         [global::UnityEngine.SpaceAttribute]
         public global::UnityEngine.UI.Image AvatarImage;
         public global::TMPro.CustomText NpcName;
-        public InvestigationNoteNpcItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationNoteNpcItemContainer..ctor"); }
+        public InvestigationNoteNpcItemContainer() { }
     }
 }

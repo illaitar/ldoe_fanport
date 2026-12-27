@@ -12,9 +12,9 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers
         {
             get => throw new global::System.NotImplementedException("RVA 0x574d634");
         }
-        public CharacterTargetTriggersController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::LdoeClient.Models.Battle.IClientWorldEntities simulatedEntities, global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent targetTriggers) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers.CharacterTargetTriggersController..ctor"); }
+        public CharacterTargetTriggersController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::LdoeClient.Models.Battle.IClientWorldEntities simulatedEntities, global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent targetTriggers) { }
         public void ServerRemove(bool isBattleEndClear) => throw new global::System.NotImplementedException("RVA 0x574d458");
-        protected void Update() => throw new global::System.NotImplementedException("RVA 0x574d4c0");
+        protected void Update() { }
         private void SetEnableAttack(bool value) => throw new global::System.NotImplementedException("RVA 0x574d5b0");
         private void OnDied(string id) => throw new global::System.NotImplementedException("RVA 0x574d62c");
         private void OnEventFirstUpdate() => throw new global::System.NotImplementedException("RVA 0x574d630");

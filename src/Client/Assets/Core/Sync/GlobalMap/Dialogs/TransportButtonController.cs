@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs
         private readonly global::LdoeClient.Models.GlobalMap.ISelectedMapPointModel _selectedMapPoint;
         private bool _isLoading;
         public event global::System.Action<global::LdoeClient.Models.MapTransportModel> Clicked;
-        public TransportButtonController(global::TMPro.CustomText timeLabel, global::TMPro.CustomText priceLabel, global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView view, global::LdoeClient.Models.MapTransportModel transportModel, global::LdoeClient.Models.GlobalMap.IGlobalMapUserModel mapUserModel, global::LdoeClient.Models.GlobalMap.ISelectedMapPointModel selectedMapPoint) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.TransportButtonController..ctor"); }
+        public TransportButtonController(global::TMPro.CustomText timeLabel, global::TMPro.CustomText priceLabel, global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView view, global::LdoeClient.Models.MapTransportModel transportModel, global::LdoeClient.Models.GlobalMap.IGlobalMapUserModel mapUserModel, global::LdoeClient.Models.GlobalMap.ISelectedMapPointModel selectedMapPoint) { }
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x55130e8");
         public void SetInteractable(bool value) => throw new global::System.NotImplementedException("RVA 0x550ece4");
         public void SetLoadingState() => throw new global::System.NotImplementedException("RVA 0x550ecd4");

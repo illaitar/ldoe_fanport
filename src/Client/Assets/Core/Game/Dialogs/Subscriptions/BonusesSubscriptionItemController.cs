@@ -11,7 +11,7 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
         private readonly global::Assets.Core.Game.Dialogs.Subscriptions.BonusesSubscriptionItemContainer _container;
         private readonly global::Assets.Core.Game.Dialogs.Subscriptions.SubscriptionItemBuyButtonsController _buyButtonsController;
         private readonly global::Assets.Core.Game.Dialogs.Subscriptions.SubscriptionsViewsDescription _subscriptionViewDescription;
-        public BonusesSubscriptionItemController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Subscriptions.BonusesClientSubscriptionItem model, global::Assets.Core.Game.Dialogs.Subscriptions.BonusesSubscriptionItemContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.BonusesSubscriptionItemController..ctor"); }
+        public BonusesSubscriptionItemController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Subscriptions.BonusesClientSubscriptionItem model, global::Assets.Core.Game.Dialogs.Subscriptions.BonusesSubscriptionItemContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4dde4ac");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x4dde724");
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x4dde5f4");

@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         public void SetState(int state) => throw new global::System.NotImplementedException("RVA 0x54bac54");
         public void Hit() => throw new global::System.NotImplementedException("RVA 0x54bacb0");
         public void SetDoorMinimapIconVisible(bool value) => throw new global::System.NotImplementedException("RVA 0x54bad04");
-        public BossDoorComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.BossDoorComponent..ctor"); }
+        public BossDoorComponent() { }
     }
 }

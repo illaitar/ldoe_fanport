@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         public global::UnityEngine.CanvasGroup NextBoxLabelCanvasGroup;
         public global::Assets.Core.Any.Tween.AlphaAnimation NextBoxLabelAnimation;
         public global::TMPro.CustomText NextBoxTimeLabel;
-        public ShopPackMysteryBoxDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackMysteryBoxDialogContainer..ctor"); }
+        public ShopPackMysteryBoxDialogContainer() { }
     }
 }

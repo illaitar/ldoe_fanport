@@ -13,6 +13,6 @@ namespace Assets.Core.Models.Sync.BattlePass
         public string Skin { get; }
         public string Gacha { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward Reward { get; }
-        public SyncBattlePassBestRewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.BattlePass.SyncBattlePassBestRewardViewDescription..ctor"); }
+        public SyncBattlePassBestRewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

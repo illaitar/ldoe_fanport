@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Views.Dialog.Recipes
         public override global::Assets.Core.Sync.Views.Dialog.Recipes.NotifyStrategy Strategy { get; }
         public override void Init(global::Assets.Core.Manager.GameManager gameManager) => throw new global::System.NotImplementedException("RVA 0x5468298");
         protected override void SetGraphic(string graphicId) => throw new global::System.NotImplementedException("RVA 0x54682b0");
-        public RenderTextureNotifyView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Recipes.RenderTextureNotifyView..ctor"); }
+        public RenderTextureNotifyView() { }
     }
 }

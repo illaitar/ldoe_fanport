@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers
         public global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.BunkersCalendarModificationsPoolItemDescription> Modifications { get; }
         public global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.BunkersCalendarQuestsPoolItemDescription> Quests { get; }
         public global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.ShopButtonDescription> ShopButtonDescriptions { get; }
-        public BunkersCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.BunkersCalendarEventDescription..ctor"); }
+        public BunkersCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

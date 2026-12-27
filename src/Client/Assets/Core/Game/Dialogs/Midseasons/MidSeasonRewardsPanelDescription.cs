@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         public global::Assets.Core.Game.Shop.Views.Packs.ShopPackStandardViewDescription ShopPackStandardViewDescription { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement PremiumButtonActiveRequirement { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward PremiumClickReward { get; }
-        public MidSeasonRewardsPanelDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonRewardsPanelDescription..ctor"); }
+        public MidSeasonRewardsPanelDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

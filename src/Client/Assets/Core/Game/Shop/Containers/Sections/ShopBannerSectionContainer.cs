@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Shop.Containers.Sections
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.Shop.Other.BannerSlider BannerSlider;
         public global::UnityEngine.RectTransform[] Slots;
-        public ShopBannerSectionContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Sections.ShopBannerSectionContainer..ctor"); }
+        public ShopBannerSectionContainer() { }
     }
 }

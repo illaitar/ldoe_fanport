@@ -15,7 +15,7 @@ namespace Assets.Core.Sync.Views.Customization
         {
             get => throw new global::System.NotImplementedException("RVA 0x54ac9b0");
         }
-        public SyncCustomizationViewData(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Customization.SyncCustomizationViewData..ctor"); }
+        public SyncCustomizationViewData(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
         public global::Assets.Core.Sync.Views.Customization.SyncCustomizationItemViewData GetItem(string id) => throw new global::System.NotImplementedException("RVA 0x54ac900");
     }
 }

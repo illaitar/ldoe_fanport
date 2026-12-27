@@ -17,7 +17,7 @@ namespace Assets.Core.Sync.Controllers.DailyGift
         private bool _isReward;
         private int _rewardIndex;
         public event global::System.Action AnimationCompleted;
-        public SyncDailyGiftCellController(global::Assets.Core.Sync.Views.DailyGift.SyncDailyGiftCellView view, int index, global::Assets.Core.Models.Sync.DailyGift.SyncDailyGiftViewDescription viewDescription, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.DailyGift.SyncDailyGiftCellController..ctor"); }
+        public SyncDailyGiftCellController(global::Assets.Core.Sync.Views.DailyGift.SyncDailyGiftCellView view, int index, global::Assets.Core.Models.Sync.DailyGift.SyncDailyGiftViewDescription viewDescription, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView) { }
         public void SetItem(global::Models.Model.DescriptionCounter.IDescriptionCounter<global::Models.Model.InventoryItem.IInventoryItemDescription> item, bool isReward, int rewardIndex) => throw new global::System.NotImplementedException("RVA 0x567839c");
         public void ShowAnimation() => throw new global::System.NotImplementedException("RVA 0x5678768");
         private void OnAnimationStarted() => throw new global::System.NotImplementedException("RVA 0x5678924");

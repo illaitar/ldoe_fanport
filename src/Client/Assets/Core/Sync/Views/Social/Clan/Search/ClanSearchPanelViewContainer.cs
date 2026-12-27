@@ -47,6 +47,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Search
         {
             get => throw new global::System.NotImplementedException("RVA 0x54224c4");
         }
-        public ClanSearchPanelViewContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Search.ClanSearchPanelViewContainer..ctor"); }
+        public ClanSearchPanelViewContainer() { }
     }
 }

@@ -16,7 +16,7 @@ namespace Assets.Core.Models.Coop
             get => throw new global::System.NotImplementedException("RVA 0x5e2ca80");
         }
         public global::Assets.Core.Models.Coop.CoopKillsPointsController KillPointsController { get; }
-        public CoopController(global::Assets.Core.Models.Users.Player player) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Coop.CoopController..ctor"); }
+        public CoopController(global::Assets.Core.Models.Users.Player player) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x5e2dcfc");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x5e2e758");
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x5e2dedc");

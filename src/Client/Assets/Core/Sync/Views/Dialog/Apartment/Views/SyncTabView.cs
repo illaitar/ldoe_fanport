@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Views
         }
         public void SetTabSelected(bool isSelected) => throw new global::System.NotImplementedException("RVA 0x54a2138");
         void global::UnityEngine.EventSystems.IPointerDownHandler.OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54a2164");
-        public SyncTabView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Views.SyncTabView..ctor"); }
+        public SyncTabView() { }
     }
 }

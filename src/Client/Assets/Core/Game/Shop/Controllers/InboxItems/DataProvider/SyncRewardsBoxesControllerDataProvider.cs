@@ -38,7 +38,7 @@ namespace Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider
         {
             get => throw new global::System.NotImplementedException("RVA 0x496b840");
         }
-        public SyncRewardsBoxesControllerDataProvider(global::LdoeClient.Models.RewardsBoxes.IRewardsBoxModel model, global::Assets.Core.Models.Sync.SyncRewardsBoxesViewDescription viewDescription, global::System.Collections.Generic.HashSet<object> newSyncItems) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.SyncRewardsBoxesControllerDataProvider..ctor"); }
+        public SyncRewardsBoxesControllerDataProvider(global::LdoeClient.Models.RewardsBoxes.IRewardsBoxModel model, global::Assets.Core.Models.Sync.SyncRewardsBoxesViewDescription viewDescription, global::System.Collections.Generic.HashSet<object> newSyncItems) { }
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x496b028");
         private void OnAmountChanged(int oldValue, int newValue) => throw new global::System.NotImplementedException("RVA 0x496b1cc");
         private void OnExpiringTsChanged(long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x496b3b4");

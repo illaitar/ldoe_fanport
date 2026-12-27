@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Shop.Controllers.Abonement
         public void SetStates(int freeState, int premiumState) => throw new global::System.NotImplementedException("RVA 0x49ae8d8");
         private void InitRewardControllers(global::System.Collections.Generic.IReadOnlyList<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> rewardsInfo, global::System.Collections.Generic.IReadOnlyList<global::Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.SeasonBattlePassPackDialogItemController> rewardItemControllers, global::System.Collections.Generic.IReadOnlyList<global::UnityEngine.UI.Image> specialBorders) => throw new global::System.NotImplementedException("RVA 0x49ae4c8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49ae9f0");
-        public SeasonBattlePassRewardsItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Abonement.SeasonBattlePassRewardsItemController..ctor"); }
+        public SeasonBattlePassRewardsItemController() { }
     }
 }

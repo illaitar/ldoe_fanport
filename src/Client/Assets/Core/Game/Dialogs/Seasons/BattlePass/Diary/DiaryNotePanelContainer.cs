@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Diary
         public global::UnityEngine.Color FoundColor;
         public global::UnityEngine.Color NotFoundColor;
         public global::UnityEngine.UI.Button SelectButton;
-        public DiaryNotePanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Diary.DiaryNotePanelContainer..ctor"); }
+        public DiaryNotePanelContainer() { }
     }
 }

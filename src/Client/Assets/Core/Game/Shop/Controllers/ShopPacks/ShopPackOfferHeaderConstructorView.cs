@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         private global::TMPro.CustomText _descriptionLabel;
         public void SetHeaderText(string headerText) => throw new global::System.NotImplementedException("RVA 0x49c2ff0");
         public void SetDescriptionText(string headerText) => throw new global::System.NotImplementedException("RVA 0x49c3008");
-        public ShopPackOfferHeaderConstructorView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferHeaderConstructorView..ctor"); }
+        public ShopPackOfferHeaderConstructorView() { }
     }
 }

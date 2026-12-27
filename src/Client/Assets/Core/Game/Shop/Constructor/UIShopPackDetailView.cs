@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Constructor
         public void UpdateView(global::Assets.Core.Game.Shop.Constructor.ShopHeaderData headerData, global::Assets.Core.Game.Shop.Constructor.ShopLotData lotData, global::Assets.Core.Manager.GameManager gameManager, global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Constructor.ConstructorItemData> items, global::Assets.Core.Game.Shop.Constructor.UIShopConstructorDataConfig config = default) => throw new global::System.NotImplementedException("RVA 0x49f0834");
         private void FillContainerWithData(global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Constructor.ConstructorItemData> items, global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Constructor.UIShopItemCellSubviewsConfig subviewsConfig) => throw new global::System.NotImplementedException("RVA 0x49f08dc");
         private global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Constructor.ConstructorItemData> SortData(global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Constructor.ConstructorItemData> items, global::Assets.Core.Game.Shop.Constructor.UIShopPackContainerView view) => throw new global::System.NotImplementedException("RVA 0x49f0dc8");
-        public UIShopPackDetailView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopPackDetailView..ctor"); }
+        public UIShopPackDetailView() { }
     }
 }

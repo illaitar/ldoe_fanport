@@ -23,6 +23,6 @@ namespace Assets.Core.Sync.Views.QuickRatings
         {
             get => throw new global::System.NotImplementedException("RVA 0x542a728");
         }
-        public QuickRatingsParticipantsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.QuickRatings.QuickRatingsParticipantsView..ctor"); }
+        public QuickRatingsParticipantsView() { }
     }
 }

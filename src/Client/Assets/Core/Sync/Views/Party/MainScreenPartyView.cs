@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Party
         }
         public void AddMember(global::Assets.Core.Sync.Views.Party.MainScreenPartyMemberView view) => throw new global::System.NotImplementedException("RVA 0x542d10c");
         public void RemoveMember() => throw new global::System.NotImplementedException("RVA 0x542d174");
-        public MainScreenPartyView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Party.MainScreenPartyView..ctor"); }
+        public MainScreenPartyView() { }
     }
 }

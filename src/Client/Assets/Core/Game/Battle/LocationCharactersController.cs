@@ -148,8 +148,8 @@ namespace Assets.Core.Game.Battle
         {
             while (true)
             {
-                yield return _waitForEndOfFrame;
-                yield return _waitForEndOfFrame;
+                yield return Application.isBatchMode ? null : _waitForEndOfFrame;
+                yield return Application.isBatchMode ? null : _waitForEndOfFrame;
 
                 if (_charactersQueue.Count > 0)
                 {

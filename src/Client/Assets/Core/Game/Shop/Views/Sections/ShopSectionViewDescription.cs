@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views.Sections
     {
         public string PrefabAddressable { get; }
         public int MaxPacksSize { get; }
-        protected ShopSectionViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Sections.ShopSectionViewDescription..ctor"); }
+        protected ShopSectionViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

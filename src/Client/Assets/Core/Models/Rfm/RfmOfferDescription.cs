@@ -21,7 +21,7 @@ namespace Assets.Core.Models.Rfm
         public bool DynamicUpdate { get; }
         public int Order { get; }
         public global::System.Nullable<bool> ActivateNotInsideLocation { get; }
-        public RfmOfferDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Rfm.RfmOfferDescription..ctor"); }
+        public RfmOfferDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public T GetPackDescription<T>() where T : global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase => throw new global::System.NotImplementedException("RVA 0x681fad8");
     }
 }

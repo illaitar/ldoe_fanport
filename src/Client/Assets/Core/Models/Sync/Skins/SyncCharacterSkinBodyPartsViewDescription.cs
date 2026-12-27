@@ -12,7 +12,7 @@ namespace Assets.Core.Models.Sync.Skins
         }
         public global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinBodyPartViewDescription Default { get; }
         public string Id { get; }
-        public SyncCharacterSkinBodyPartsViewDescription(string id, global::System.Collections.Generic.IList<global::System.Collections.Generic.IDictionary<string, object>> descrNodeList) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Skins.SyncCharacterSkinBodyPartsViewDescription..ctor"); }
+        public SyncCharacterSkinBodyPartsViewDescription(string id, global::System.Collections.Generic.IList<global::System.Collections.Generic.IDictionary<string, object>> descrNodeList) { }
         public bool Contains(int replaceablePart) => throw new global::System.NotImplementedException("RVA 0x5ba7614");
     }
 }

@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Shop.Controllers
         private void OnAutoTokensChanged(global::Framework.Legacy.Ecs.Resource.IResource resource, long oldvalue, long newvalue) => throw new global::System.NotImplementedException("RVA 0x493743c");
         private void OnSyncAutoTokensChanged(global::Framework.Legacy.Ecs.Resource.IResource resource, long oldvalue, long newvalue) => throw new global::System.NotImplementedException("RVA 0x493747c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49374bc");
-        public ShopResourcesDisplayController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopResourcesDisplayController..ctor"); }
+        public ShopResourcesDisplayController() { }
     }
 }

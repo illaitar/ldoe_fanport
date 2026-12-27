@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Search
         private global::I2.Loc.Localize _text;
         private global::Assets.Core.Sync.Views.Social.Clan.Search.ClanCardInfoState _currentState;
         public void SetState(global::Assets.Core.Sync.Views.Social.Clan.Search.ClanCardInfoState state) => throw new global::System.NotImplementedException("RVA 0x5420164");
-        public ClanCardInfoStateView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Search.ClanCardInfoStateView..ctor"); }
+        public ClanCardInfoStateView() { }
     }
 }

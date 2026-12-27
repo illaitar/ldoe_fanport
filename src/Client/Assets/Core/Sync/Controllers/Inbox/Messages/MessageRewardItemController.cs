@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inbox.Messages
         private readonly global::Assets.Core.Sync.Views.ItemCountView _countView;
         private readonly global::Assets.Core.Manager.ModelViews.TooltipModelView _tooltip;
         private readonly global::Models.Model.InventoryItem.IInventoryItemDescription _item;
-        public MessageRewardItemController(global::Assets.Core.Sync.Views.ItemCountView countView, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Models.Model.InventoryItem.IInventoryItemDescription item, int count, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inbox.Messages.MessageRewardItemController..ctor"); }
+        public MessageRewardItemController(global::Assets.Core.Sync.Views.ItemCountView countView, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Models.Model.InventoryItem.IInventoryItemDescription item, int count, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager) { }
         private void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5648980");
         private void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5648a2c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5648a44");

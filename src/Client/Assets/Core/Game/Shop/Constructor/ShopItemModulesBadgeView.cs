@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Constructor
         private global::TMPro.CustomText _text;
         public void SetVisible(bool visible) => throw new global::System.NotImplementedException("RVA 0x49f1984");
         public void SetModulesText(string text) => throw new global::System.NotImplementedException("RVA 0x49f19ac");
-        public ShopItemModulesBadgeView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.ShopItemModulesBadgeView..ctor"); }
+        public ShopItemModulesBadgeView() { }
     }
 }

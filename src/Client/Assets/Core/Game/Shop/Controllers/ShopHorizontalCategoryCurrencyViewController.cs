@@ -10,7 +10,7 @@ namespace Assets.Core.Game.Shop.Controllers
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::System.Collections.Generic.IList<global::Common.ReactCore.IController> _currenciesControllers;
         private global::Assets.Core.Game.Shop.Container.HorizontalShopCategorySectionContainer _horizontalCategorySectionContainer;
-        public ShopHorizontalCategoryCurrencyViewController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.ShopCategoryViewDescription description, global::UnityEngine.RectTransform sectionsContent) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopHorizontalCategoryCurrencyViewController..ctor"); }
+        public ShopHorizontalCategoryCurrencyViewController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.ShopCategoryViewDescription description, global::UnityEngine.RectTransform sectionsContent) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4931758");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x4931b60");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x4931f14");

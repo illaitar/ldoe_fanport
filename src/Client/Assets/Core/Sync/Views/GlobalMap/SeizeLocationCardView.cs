@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.GlobalMap
         public void Setup(string mapPointId, global::UnityEngine.Sprite locationImage, string locationName, string owner, global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Sync.Views.GlobalMap.SeizeLocationCardView> selection) => throw new global::System.NotImplementedException("RVA 0x5435dc0");
         public void SetHighlight(bool value) => throw new global::System.NotImplementedException("RVA 0x5435e38");
         void global::UnityEngine.EventSystems.IPointerClickHandler.OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5435e44");
-        public SeizeLocationCardView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.GlobalMap.SeizeLocationCardView..ctor"); }
+        public SeizeLocationCardView() { }
     }
 }

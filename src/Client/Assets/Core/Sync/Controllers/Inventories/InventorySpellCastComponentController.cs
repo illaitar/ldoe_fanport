@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::LdoeClient.Models.Inventories.IInventoryModel _inventory;
         private readonly global::Assets.Core.Sync.Controllers.Inventories.GetSlotMethod _getSlot;
         private readonly global::Assets.Core.Sync.Controllers.Inventories.InventorySpellCastController _spellCastController;
-        public InventorySpellCastComponentController(global::Assets.Core.Sync.Controllers.Inventories.InventorySpellCastController spellCastController, global::LdoeClient.Models.Inventories.IInventoryModel inventory, global::Assets.Core.Sync.Controllers.Inventories.GetSlotMethod getSlot) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.InventorySpellCastComponentController..ctor"); }
+        public InventorySpellCastComponentController(global::Assets.Core.Sync.Controllers.Inventories.InventorySpellCastController spellCastController, global::LdoeClient.Models.Inventories.IInventoryModel inventory, global::Assets.Core.Sync.Controllers.Inventories.GetSlotMethod getSlot) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56030e8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56035ac");
     }

@@ -31,9 +31,9 @@ namespace Assets.Core.Sync.Controllers.Battle.Ui
         public void Init(global::Assets.Core.Manager.GameManager manager, global::UnityEngine.Canvas canvas, global::UnityEngine.Camera targetCamera) => throw new global::System.NotImplementedException("RVA 0x56b79ac");
         public void Show(global::UnityEngine.Transform target, double duration, double startValue = 0d) => throw new global::System.NotImplementedException("RVA 0x56b79f0");
         private void UpdatePosition(global::UnityEngine.Transform target) => throw new global::System.NotImplementedException("RVA 0x56b7a5c");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x56b7b10");
+        private void Update() { }
         public override void Prepare() => throw new global::System.NotImplementedException("RVA 0x56b7ba0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x56b7be8");
-        public SyncProgressBarController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Ui.SyncProgressBarController..ctor"); }
+        public SyncProgressBarController() { }
     }
 }

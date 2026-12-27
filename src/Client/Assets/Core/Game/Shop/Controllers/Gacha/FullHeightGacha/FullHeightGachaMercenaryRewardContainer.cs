@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha
         public void SetMercenaryTokenImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x497e760");
         public void SetContractState(global::Assets.Core.Game.SyncRewardInfo.MercenaryRewardType rewardTypeState) => throw new global::System.NotImplementedException("RVA 0x497e778");
         public void SetRewardTypeState(global::Assets.Core.Game.SyncRewardInfo.MercenaryRewardType state) => throw new global::System.NotImplementedException("RVA 0x497e79c");
-        public FullHeightGachaMercenaryRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.FullHeightGachaMercenaryRewardContainer..ctor"); }
+        public FullHeightGachaMercenaryRewardContainer() { }
     }
 }

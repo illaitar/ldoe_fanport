@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.SuperGame
         public global::TMPro.CustomText DescriptionText;
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x4dd980c");
         private string GetTextWithParameters(string text, global::System.Collections.Generic.IList<object> parameters) => throw new global::System.NotImplementedException("RVA 0x4dd9aa8");
-        public RewardStackNotifyDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.SuperGame.RewardStackNotifyDialog..ctor"); }
+        public RewardStackNotifyDialog() { }
     }
 }

@@ -20,6 +20,6 @@ namespace Client.Game.Dialogs.Market
         public global::Assets.Core.Game.Dialogs.Craft.Controllers.LabelNotifyController FullInventoryNotify;
         [global::UnityEngine.SpaceAttribute]
         public global::Client.Game.Dialogs.Market.MarketItemsPoolView[] ItemsPoolView;
-        public MarketDialogContainer() { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.MarketDialogContainer..ctor"); }
+        public MarketDialogContainer() { }
     }
 }

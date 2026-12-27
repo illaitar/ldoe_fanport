@@ -9,6 +9,6 @@ namespace Client.Game.Shop.Controllers.Sections
         private global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackConstructionController _controller;
         public override void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.ShopDialogController shopController, global::Assets.Core.Game.Shop.SectionsBuilder.ShopPackViewInfo packViewInfo) => throw new global::System.NotImplementedException("RVA 0x4fe7b3c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4fe7b90");
-        public ShopConstructorSectionController() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.Sections.ShopConstructorSectionController..ctor"); }
+        public ShopConstructorSectionController() { }
     }
 }

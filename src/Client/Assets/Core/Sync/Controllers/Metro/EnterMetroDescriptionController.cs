@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Metro
         private readonly global::Assets.Core.Sync.Views.Metro.EnterMetroDescriptionView _view;
         private readonly global::Assets.Core.Models.Content.ContentView _enterMetroContentView;
         private readonly global::Assets.Core.Manager.LoadManager _loadManager;
-        public EnterMetroDescriptionController(global::Assets.Core.Sync.Views.Metro.EnterMetroDescriptionView view, global::Assets.Core.Models.Content.ContentView enterMetroContentView, global::Assets.Core.Manager.LoadManager loadManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Metro.EnterMetroDescriptionController..ctor"); }
+        public EnterMetroDescriptionController(global::Assets.Core.Sync.Views.Metro.EnterMetroDescriptionView view, global::Assets.Core.Models.Content.ContentView enterMetroContentView, global::Assets.Core.Manager.LoadManager loadManager) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55f2fbc");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55f30dc");
     }

@@ -51,6 +51,6 @@ namespace Assets.Core.Game.Dialogs.Coop.Start
         public global::UnityEngine.GameObject ChatLayoutGO { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::Client.UI.Common.ClickHoldController.GuiClickController CurrencyResourceGuiClickController { get; private set; }
-        public CoopStartDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogContainer..ctor"); }
+        public CoopStartDialogContainer() { }
     }
 }

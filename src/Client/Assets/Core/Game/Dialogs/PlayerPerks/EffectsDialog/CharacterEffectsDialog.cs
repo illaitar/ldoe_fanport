@@ -67,7 +67,7 @@ namespace Assets.Core.Game.Dialogs.PlayerPerks.EffectsDialog
 		// PORTED_RVA: 0x4ee05bc
 		private void OnCloseClick()
 		{
-			Manager.SoundManager.PlaySound("sounds/interface/main_click");
+			Manager.SoundManager.PlaySound("sounds_interface_main_click");
 			if (!string.IsNullOrEmpty(_parentDialogId))
 			{
 				Manager.ModelView.DialogsModel.ShowDialogAsync(new DialogParams(_parentDialogId));

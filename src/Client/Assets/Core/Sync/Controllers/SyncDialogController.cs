@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers
         private readonly global::LdoeClient.Models.Battle.IHealthModel _healthModel;
         private readonly global::Assets.Core.Manager.DialogsManager _dialogsManager;
         private readonly global::Assets.Core.Manager.ModalDialogsManager _modalDialogsManager;
-        public SyncDialogController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::Assets.Core.Manager.DialogsManager dialogsManager, global::Assets.Core.Manager.ModalDialogsManager modalDialogsManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.SyncDialogController..ctor"); }
+        public SyncDialogController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::Assets.Core.Manager.DialogsManager dialogsManager, global::Assets.Core.Manager.ModalDialogsManager modalDialogsManager) { }
         private void OnDied(string reason) => throw new global::System.NotImplementedException("RVA 0x55232a0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55232c4");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55233b8");

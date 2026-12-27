@@ -7,7 +7,7 @@ namespace Client.Game.Dialogs.Market
     {
         public override global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward BuyReward { get; }
         public double Price { get; }
-        public LocalItemDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.LocalItemDescription..ctor"); }
+        public LocalItemDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
         public override double GetPrice(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x512989c");
     }
 }

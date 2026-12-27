@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall.Notifications
         private readonly global::Assets.Core.Models.Sync.Notifications.SideNotificationModel _notification;
         private readonly string _purchaseText;
         private readonly global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription _costResource;
-        public StallItemNotificationController(global::LdoeClient.Models.Battle.Stalls.IStallItemModel stallItem, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel notification, string purchaseText, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription costResource) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.Notifications.StallItemNotificationController..ctor"); }
+        public StallItemNotificationController(global::LdoeClient.Models.Battle.Stalls.IStallItemModel stallItem, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel notification, string purchaseText, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription costResource) { }
         private void NotifySold() => throw new global::System.NotImplementedException("RVA 0x562d2b4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x562d4b0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x562d5a4");

@@ -5,7 +5,7 @@ namespace Assets.Core.Game.Shop.Views
 {
     public class HorizontalShopViewDescription : global::Assets.Core.Game.Shop.Views.ShopViewDescription
     {
-        public HorizontalShopViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.HorizontalShopViewDescription..ctor"); }
+        public HorizontalShopViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public override global::Assets.Core.Game.Dialogs.Preinitialized.IPreinitializedDialogController CreateShopDialogController(global::Assets.Core.Manager.GameManager manager, global::UnityEngine.RectTransform canvasTransform) => throw new global::System.NotImplementedException("RVA 0x488cd4c");
     }
 }

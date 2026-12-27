@@ -18,6 +18,6 @@ namespace Assets.Core.Models.Shop.ShopDefferedSet
         public string SyncResource { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Labels.ILabel RewardsClaimedTermLabel { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Labels.ILabel LastRewardClaimedTermLabel { get; }
-        public ShopDefferedSetDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopDefferedSet.ShopDefferedSetDescription..ctor"); }
+        public ShopDefferedSetDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

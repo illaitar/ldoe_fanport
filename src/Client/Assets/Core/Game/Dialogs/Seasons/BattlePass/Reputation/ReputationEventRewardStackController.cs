@@ -22,6 +22,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         public void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e888d0");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e889c4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e88a0c");
-        public ReputationEventRewardStackController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ReputationEventRewardStackController..ctor"); }
+        public ReputationEventRewardStackController() { }
     }
 }

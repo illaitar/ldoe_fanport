@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Store.Containers
         public global::UnityEngine.Transform ItemsContainer;
         [global::UnityEngine.SpaceAttribute]
         public global::UnityEngine.GameObject EmptyGo;
-        public InboxContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.Containers.InboxContainer..ctor"); }
+        public InboxContainer() { }
     }
 }

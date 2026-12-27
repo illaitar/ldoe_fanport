@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.ClientDebugger
     {
         private readonly global::LdoeClient.Senders.Inventory.BaseInventoryUnsetMessageSender _unsetMessageSender;
         private readonly global::LdoeClient.Models.Inventories.IInventoryModel _backpack;
-        public InventoryDebugger(global::LdoeClient.Senders.Inventory.BaseInventoryUnsetMessageSender unsetMessageSender, global::LdoeClient.Models.Inventories.IInventoryModel backpack) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.ClientDebugger.InventoryDebugger..ctor"); }
+        public InventoryDebugger(global::LdoeClient.Senders.Inventory.BaseInventoryUnsetMessageSender unsetMessageSender, global::LdoeClient.Models.Inventories.IInventoryModel backpack) { }
         public void ClearBackpack() => throw new global::System.NotImplementedException("RVA 0x57596d0");
     }
 }

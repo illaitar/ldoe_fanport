@@ -9,10 +9,10 @@ namespace Assets.Core.Sync.Views.Ui
         private global::UnityEngine.UI.RawImage _rawImage;
         private global::Assets.Core.Manager.GameManager _gameManager;
         private global::UnityEngine.RenderTexture _renderTexture;
-        private void OnDestroy() => throw new global::System.NotImplementedException("RVA 0x540f8bc");
+        private void OnDestroy() { }
         public void Init(global::Assets.Core.Manager.GameManager gameManager) => throw new global::System.NotImplementedException("RVA 0x540f9b0");
         private void ReleaseTexture() => throw new global::System.NotImplementedException("RVA 0x540f8c0");
         public void SetObject(string id) => throw new global::System.NotImplementedException("RVA 0x540f9b8");
-        public Image3d() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Image3d..ctor"); }
+        public Image3d() { }
     }
 }

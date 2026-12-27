@@ -9,6 +9,6 @@ namespace Assets.Core.Models.Shop.Model
         public global::Assets.Core.Game.Shop.Payment.IPayment BasePayment { get; }
         public string ProfitOverride { get; }
         public global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription SalePaymentDescription { get; }
-        public SaleItemState(global::Assets.Core.Game.Shop.Payment.IPayment salePayment, global::Assets.Core.Game.Shop.Payment.IPayment basePayment, string profitOverride, global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription salePaymentDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.SaleItemState..ctor"); }
+        public SaleItemState(global::Assets.Core.Game.Shop.Payment.IPayment salePayment, global::Assets.Core.Game.Shop.Payment.IPayment basePayment, string profitOverride, global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription salePaymentDescription) { }
     }
 }

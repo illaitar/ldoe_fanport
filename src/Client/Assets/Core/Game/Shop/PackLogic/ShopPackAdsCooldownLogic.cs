@@ -15,7 +15,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         }
         public ShopPackAdsCooldownLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackAdsCooldownLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackAdsCooldownContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackAdsCooldownLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackAdsCooldownContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackAdsCooldownLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x490f0b4");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x490f1f4");
+        public override void Update() { }
         protected override void OnComplete() => throw new global::System.NotImplementedException("RVA 0x490f328");
     }
 }

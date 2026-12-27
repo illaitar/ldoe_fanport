@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Skins
         private readonly global::LdoeClient.Models.Skins.IRoomSkinModel _model;
         private readonly global::Assets.Core.Models.Sync.RoomSkins.SyncRoomSkinGroupViewDescription _description;
         private readonly global::Assets.Core.Sync.Controllers.Skins.SyncQueueNotifyController _queueNotifyController;
-        public SyncRoomSkinNotifyController(global::LdoeClient.Models.Skins.IRoomSkinModel model, global::Assets.Core.Models.Sync.RoomSkins.SyncRoomSkinGroupViewDescription description, global::Assets.Core.Sync.Controllers.Skins.SyncQueueNotifyController queueNotifyController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Skins.SyncRoomSkinNotifyController..ctor"); }
+        public SyncRoomSkinNotifyController(global::LdoeClient.Models.Skins.IRoomSkinModel model, global::Assets.Core.Models.Sync.RoomSkins.SyncRoomSkinGroupViewDescription description, global::Assets.Core.Sync.Controllers.Skins.SyncQueueNotifyController queueNotifyController) { }
         private void OnSkinUnlock() => throw new global::System.NotImplementedException("RVA 0x55dff24");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55e0074");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55e0164");

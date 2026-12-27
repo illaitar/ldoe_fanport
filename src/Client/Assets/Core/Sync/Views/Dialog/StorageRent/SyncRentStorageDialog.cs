@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Dialog.StorageRent
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x5461018");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x54620dc");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x54621dc");
-        public SyncRentStorageDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.StorageRent.SyncRentStorageDialog..ctor"); }
+        public SyncRentStorageDialog() { }
     }
 }

@@ -48,6 +48,6 @@ namespace Assets.Core.Sync.Controllers.Weapons
         protected virtual void Detach() => throw new global::System.NotImplementedException("RVA 0x5530dbc");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x5531d24");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5531e88");
-        public SyncHandItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Weapons.SyncHandItemController..ctor"); }
+        public SyncHandItemController() { }
     }
 }

@@ -22,6 +22,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Controllers
         private int GetTabLevel(global::Assets.Core.Game.Dialogs.GenesisReputation.Controllers.GenesisTabController tabController) => throw new global::System.NotImplementedException("RVA 0x5175f84");
         private void OnTabPressed(global::Assets.Core.Game.Dialogs.GenesisReputation.Descriptions.GenesisTabDescription tabDescription) => throw new global::System.NotImplementedException("RVA 0x5176230");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x517631c");
-        public GenesisTabsPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Controllers.GenesisTabsPanelController..ctor"); }
+        public GenesisTabsPanelController() { }
     }
 }

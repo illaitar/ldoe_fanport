@@ -29,6 +29,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Diary
         public void RemoveNewUlocked() => throw new global::System.NotImplementedException("RVA 0x4e7e830");
         public void Draw() => throw new global::System.NotImplementedException("RVA 0x4e7e864");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e7e95c");
-        public DiaryNotePanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Diary.DiaryNotePanelController..ctor"); }
+        public DiaryNotePanelController() { }
     }
 }

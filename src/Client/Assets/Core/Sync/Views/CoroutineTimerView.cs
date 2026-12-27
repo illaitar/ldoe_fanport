@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views
         private global::System.Collections.IEnumerator RunTimer(float delay, global::System.Action onElapsed) => throw new global::System.NotImplementedException("RVA 0x540b1bc");
         private global::System.Collections.IEnumerator RunTimer(float delay, global::System.Action update, global::System.Action onElapsed) => throw new global::System.NotImplementedException("RVA 0x540b1bc");
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x540b080");
-        public CoroutineTimerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.CoroutineTimerView..ctor"); }
+        public CoroutineTimerView() { }
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Ui
         private readonly global::System.Action _clickAction;
         private readonly global::Assets.Core.Sync.Views.Ui.UiPointerObject _uiPointerObject;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
-        public UiClickController(global::System.Action clickAction, global::Assets.Core.Sync.Views.Ui.UiPointerObject uiPointerObject, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.UiClickController..ctor"); }
+        public UiClickController(global::System.Action clickAction, global::Assets.Core.Sync.Views.Ui.UiPointerObject uiPointerObject, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void OnClick(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5548488");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55484f4");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5548584");

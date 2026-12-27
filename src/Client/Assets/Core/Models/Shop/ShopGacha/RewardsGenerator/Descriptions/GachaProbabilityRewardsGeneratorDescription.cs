@@ -8,6 +8,6 @@ namespace Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions
         public string Random { get; private set; }
         public global::System.Collections.Generic.List<global::Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions.GachaProbabilityRewardDescription> ProbabilityRewards { get; private set; }
         public bool IsExclusion { get; private set; }
-        public GachaProbabilityRewardsGeneratorDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions.GachaProbabilityRewardsGeneratorDescription..ctor"); }
+        public GachaProbabilityRewardsGeneratorDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
     }
 }

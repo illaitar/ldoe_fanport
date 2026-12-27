@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub
         private readonly global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView _target;
         private readonly global::Framework.Legacy.Core.Now.INow _now;
         private global::Assets.Core.Game.Battle.Character.Npc.SlumsTaskGiverNpcSpeechController _npcSpeechController;
-        public SlumsNotifyController(global::Assets.Core.Sync.SyncController syncController, global::System.Collections.Generic.List<string> phrases, float bubbleTextCooldown, float bubbleTextDuration, global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView target, global::Framework.Legacy.Core.Now.INow now) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.SlumsNotifyController..ctor"); }
+        public SlumsNotifyController(global::Assets.Core.Sync.SyncController syncController, global::System.Collections.Generic.List<string> phrases, float bubbleTextCooldown, float bubbleTextDuration, global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView target, global::Framework.Legacy.Core.Now.INow now) { }
         private void OnSyncControllerInited() => throw new global::System.NotImplementedException("RVA 0x566d994");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x566db04");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x566db94");

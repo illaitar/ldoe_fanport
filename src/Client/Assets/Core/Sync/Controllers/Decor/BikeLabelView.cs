@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         [global::UnityEngine.SerializeField]
         private global::TMPro.TextMeshPro _text;
         public void SetText(string text) => throw new global::System.NotImplementedException("RVA 0x565c184");
-        public BikeLabelView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.BikeLabelView..ctor"); }
+        public BikeLabelView() { }
     }
 }

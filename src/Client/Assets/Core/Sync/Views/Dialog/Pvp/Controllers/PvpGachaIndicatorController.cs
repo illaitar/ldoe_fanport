@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Controllers
     {
         private readonly global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.GachaIndicatorView _view;
         private readonly global::LdoeClient.Models.Pvp.Rewards.IPvpRewardsModel _pvpRewards;
-        public PvpGachaIndicatorController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.GachaIndicatorView view, global::LdoeClient.Models.Pvp.Rewards.IPvpRewardsModel pvpRewards) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpGachaIndicatorController..ctor"); }
+        public PvpGachaIndicatorController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.GachaIndicatorView view, global::LdoeClient.Models.Pvp.Rewards.IPvpRewardsModel pvpRewards) { }
         private void UpdateAmount() => throw new global::System.NotImplementedException("RVA 0x546f0bc");
         private void OnReceivedRewardsChanged() => throw new global::System.NotImplementedException("RVA 0x546f1ac");
         private void OnProgressChanged() => throw new global::System.NotImplementedException("RVA 0x546f1b0");

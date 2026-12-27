@@ -5,7 +5,7 @@ namespace Assets.Core.Models.Shop.ShopRedirect
 {
     public class ShopPackRedirectDescription : global::Assets.Core.Models.Shop.ShopRedirect.ShopRedirectDescription
     {
-        public ShopPackRedirectDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopRedirect.ShopPackRedirectDescription..ctor"); }
+        public ShopPackRedirectDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
         public override global::System.Collections.Generic.Dictionary<string, object> GetShopDialogParams() => throw new global::System.NotImplementedException("RVA 0x5bc95b4");
     }
 }

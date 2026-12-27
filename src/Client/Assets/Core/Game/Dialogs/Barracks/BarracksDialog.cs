@@ -53,6 +53,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x52b6094");
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x52b9dfc");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x52ba218");
-        public BarracksDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.BarracksDialog..ctor"); }
+        public BarracksDialog() { }
     }
 }

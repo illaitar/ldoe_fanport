@@ -19,7 +19,7 @@ namespace Assets.Core.Sync.Controllers.Customization
         {
             get => throw new global::System.NotImplementedException("RVA 0x567caec");
         }
-        public SyncAppearanceItemController(global::LdoeClient.Models.Battle.IAppearanceModel appearanceModel, global::Assets.Core.Sync.Views.Customization.SyncCustomizationItemPanelView view, global::Assets.Core.Sync.Views.Customization.SyncCustomizationItemViewData viewData) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Customization.SyncAppearanceItemController..ctor"); }
+        public SyncAppearanceItemController(global::LdoeClient.Models.Battle.IAppearanceModel appearanceModel, global::Assets.Core.Sync.Views.Customization.SyncCustomizationItemPanelView view, global::Assets.Core.Sync.Views.Customization.SyncCustomizationItemViewData viewData) { }
         public void SetScheme(global::Models.Model.SkinScheme.ISkinSchemeDescription schemeDescription) => throw new global::System.NotImplementedException("RVA 0x567c2a8");
         private int GetSelectedSkinIndex() => throw new global::System.NotImplementedException("RVA 0x567f3e4");
         private bool IsEqualLists(global::Assets.Core.Sync.Utils.ReadOnlyList.IReadOnlyList<string> list1, global::Assets.Core.Sync.Utils.ReadOnlyList.IReadOnlyList<string> list2) => throw new global::System.NotImplementedException("RVA 0x567f170");

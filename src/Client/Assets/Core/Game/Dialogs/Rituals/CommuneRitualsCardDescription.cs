@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Rituals
         public global::System.Collections.Generic.IDictionary<string, global::Assets.Core.Game.Dialogs.Rituals.CommuneRitualDescription> RitualsDescriptions { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement PredefinedRitualRequirement { get; }
         public string PredefinedRitualId { get; }
-        public CommuneRitualsCardDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Rituals.CommuneRitualsCardDescription..ctor"); }
+        public CommuneRitualsCardDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

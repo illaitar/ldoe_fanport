@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
     public class StallPriceSliderController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::Assets.Assets.Core.Sync.Views.Ui.UiSliderView _view;
-        public StallPriceSliderController(global::Assets.Assets.Core.Sync.Views.Ui.UiSliderView view, global::Models.Model.InventoryItem.IInventoryItemDescription item) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.StallPriceSliderController..ctor"); }
+        public StallPriceSliderController(global::Assets.Assets.Core.Sync.Views.Ui.UiSliderView view, global::Models.Model.InventoryItem.IInventoryItemDescription item) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5625be4");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5625bfc");
     }

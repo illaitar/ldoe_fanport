@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation
         public global::Assets.Core.Game.UI.GraphicStateControl PointState;
         public global::UnityEngine.UI.Button Button;
         public global::UnityEngine.GameObject SelectionAnimation;
-        public InvestigationNoteItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationNoteItemContainer..ctor"); }
+        public InvestigationNoteItemContainer() { }
     }
 }

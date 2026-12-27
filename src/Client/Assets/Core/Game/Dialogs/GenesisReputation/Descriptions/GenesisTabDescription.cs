@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Descriptions
         public global::System.Collections.Generic.IList<global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement> TakeRewardsRequirements { get; }
         public global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.GenesisReputation.Descriptions.SpecialRewardDescription> SpecialRewardDescriptions { get; }
         public bool HasLimitedLevels { get; }
-        public GenesisTabDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Descriptions.GenesisTabDescription..ctor"); }
+        public GenesisTabDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

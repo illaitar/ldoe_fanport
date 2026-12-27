@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Social.Settings
     {
         private readonly global::Assets.Core.Models.BoolFlags.BoolFlag _flag;
         private readonly global::Assets.Core.Sync.Views.Social.Settings.ToggleView _view;
-        public BoolFlagToggleController(global::Assets.Core.Models.BoolFlags.BoolFlag flag, global::Assets.Core.Sync.Views.Social.Settings.ToggleView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Settings.BoolFlagToggleController..ctor"); }
+        public BoolFlagToggleController(global::Assets.Core.Models.BoolFlags.BoolFlag flag, global::Assets.Core.Sync.Views.Social.Settings.ToggleView view) { }
         private void Init() => throw new global::System.NotImplementedException("RVA 0x55aa1a8");
         private void OnChanged(bool isOn) => throw new global::System.NotImplementedException("RVA 0x55aa1d0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55aa204");

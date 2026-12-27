@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Equip
         private readonly global::LdoeClient.Models.Fields.LimitedResourceField _hungerResource;
         private readonly global::LdoeClient.Models.Fields.LimitedResourceField _thirstResource;
         private readonly global::LdoeClient.Models.Fields.LimitedResourceField _urineLevelResource;
-        public SyncInventoryStatusController(global::Assets.Core.Sync.Views.Inventories.SyncInventoryStatusViewContainer view, global::LdoeClient.Models.Fields.LimitedResourceField hungerResource, global::LdoeClient.Models.Fields.LimitedResourceField thirstResource, global::LdoeClient.Models.Fields.LimitedResourceField urineLevelResource) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Equip.SyncInventoryStatusController..ctor"); }
+        public SyncInventoryStatusController(global::Assets.Core.Sync.Views.Inventories.SyncInventoryStatusViewContainer view, global::LdoeClient.Models.Fields.LimitedResourceField hungerResource, global::LdoeClient.Models.Fields.LimitedResourceField thirstResource, global::LdoeClient.Models.Fields.LimitedResourceField urineLevelResource) { }
         private void UpdateHunger(bool isIncrease) => throw new global::System.NotImplementedException("RVA 0x5631fc4");
         private void UpdateThirst(bool isIncrease) => throw new global::System.NotImplementedException("RVA 0x5632010");
         private void UpdateUrineLevel() => throw new global::System.NotImplementedException("RVA 0x563205c");

@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54e8a70");
         }
-        public OpenStallDialogCommand(global::Assets.Core.Sync.TargetSystem.Views.StallTargetTriggerView view, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerEntityModel, global::LdoeClient.Models.Battle.Stalls.IStallModel stallModel) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.OpenStallDialogCommand..ctor"); }
+        public OpenStallDialogCommand(global::Assets.Core.Sync.TargetSystem.Views.StallTargetTriggerView view, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerEntityModel, global::LdoeClient.Models.Battle.Stalls.IStallModel stallModel) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54e8734");
     }
 }

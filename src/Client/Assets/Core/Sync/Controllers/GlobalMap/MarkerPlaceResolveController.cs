@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.GlobalMap
         private readonly global::UnityEngine.Canvas _canvas;
         private readonly global::UnityEngine.Camera _camera;
         private readonly global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Sync.Controllers.GlobalMap.MarkerPlaceController> _placeControllers;
-        public MarkerPlaceResolveController(global::Assets.Core.Sync.Views.GlobalMap.SyncMapPointsView views, global::LdoeClient.Models.GlobalMap.IMapPointsModel mapPointsModel, global::Assets.Core.Manager.ObjectsCacheManager cacheManager, global::UnityEngine.Canvas canvas, global::UnityEngine.Camera camera) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.GlobalMap.MarkerPlaceResolveController..ctor"); }
+        public MarkerPlaceResolveController(global::Assets.Core.Sync.Views.GlobalMap.SyncMapPointsView views, global::LdoeClient.Models.GlobalMap.IMapPointsModel mapPointsModel, global::Assets.Core.Manager.ObjectsCacheManager cacheManager, global::UnityEngine.Canvas canvas, global::UnityEngine.Camera camera) { }
         public void AttachMarker(string pointId, global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel roadModel) => throw new global::System.NotImplementedException("RVA 0x564acec");
         public void DetachMarker(string pointId, global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel roadModel) => throw new global::System.NotImplementedException("RVA 0x564a2c0");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x564dd60");

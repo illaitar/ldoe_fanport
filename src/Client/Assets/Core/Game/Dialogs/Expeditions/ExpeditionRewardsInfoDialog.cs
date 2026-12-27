@@ -30,6 +30,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x518b938");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x518b948");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x518baa0");
-        public ExpeditionRewardsInfoDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ExpeditionRewardsInfoDialog..ctor"); }
+        public ExpeditionRewardsInfoDialog() { }
     }
 }

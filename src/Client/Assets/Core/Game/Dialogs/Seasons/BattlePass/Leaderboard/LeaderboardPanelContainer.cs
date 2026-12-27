@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.RatingSubPanelContainer RatingContainer;
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.RewardsSubPanelContainer RewardsContainer;
         public global::UnityEngine.GameObject NotifyGo;
-        public LeaderboardPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.LeaderboardPanelContainer..ctor"); }
+        public LeaderboardPanelContainer() { }
     }
 }

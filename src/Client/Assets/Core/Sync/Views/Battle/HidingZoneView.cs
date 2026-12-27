@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Battle
         {
             get => throw new global::System.NotImplementedException("RVA 0x54b2f44");
         }
-        public HidingZoneView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.HidingZoneView..ctor"); }
+        public HidingZoneView() { }
     }
 }

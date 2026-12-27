@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Controllers
         private void DrawRewardState() => throw new global::System.NotImplementedException("RVA 0x5175274");
         private void DrawRewardImage() => throw new global::System.NotImplementedException("RVA 0x517534c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51753a4");
-        public GenesisSpecialRewardCellController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Controllers.GenesisSpecialRewardCellController..ctor"); }
+        public GenesisSpecialRewardCellController() { }
     }
 }

@@ -23,6 +23,6 @@ namespace Assets.Core.Sync.Views.Dialog.RentingOut.Views
         {
             get => throw new global::System.NotImplementedException("RVA 0x5464f28");
         }
-        public RentingOutView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.RentingOut.Views.RentingOutView..ctor"); }
+        public RentingOutView() { }
     }
 }

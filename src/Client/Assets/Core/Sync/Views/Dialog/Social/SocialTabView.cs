@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Dialog.Social
         public void ShowNotify(bool value) => throw new global::System.NotImplementedException("RVA 0x545df28");
         public void SetNotify(string str) => throw new global::System.NotImplementedException("RVA 0x545df34");
         public override void Enable(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x545df88");
-        public SocialTabView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Social.SocialTabView..ctor"); }
+        public SocialTabView() { }
     }
 }

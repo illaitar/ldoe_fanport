@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public string Name { get; }
         public string Icon { get; }
         public global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Dialogs.Coop.CoopEquipmentSetDescription> SetsDescriptions { get; }
-        public CoopEquipmentCategoryDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopEquipmentCategoryDescription..ctor"); }
+        public CoopEquipmentCategoryDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

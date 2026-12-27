@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Squad
         private readonly global::LdoeClient.Models.Squad.ISquadModel _squad;
         private readonly global::LdoeClient.Models.Squad.ISquadLocationModel _location;
         private readonly global::Assets.Core.Models.Sync.SyncSquadLocationViewDescription _viewDescription;
-        public SquadLocationPointController(global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Sync.Views.Ui.Squad.SquadLocationPointView view, global::Assets.Core.Sync.Views.Ui.Squad.SquadLocationCollapsedView collapsedView, global::LdoeClient.Models.Squad.ISquadModel squad, global::LdoeClient.Models.Squad.ISquadLocationModel location, global::Assets.Core.Models.Sync.SyncSquadLocationViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Squad.SquadLocationPointController..ctor"); }
+        public SquadLocationPointController(global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Sync.Views.Ui.Squad.SquadLocationPointView view, global::Assets.Core.Sync.Views.Ui.Squad.SquadLocationCollapsedView collapsedView, global::LdoeClient.Models.Squad.ISquadModel squad, global::LdoeClient.Models.Squad.ISquadLocationModel location, global::Assets.Core.Models.Sync.SyncSquadLocationViewDescription viewDescription) { }
         private void OnLocationChanged() => throw new global::System.NotImplementedException("RVA 0x555391c");
         private void OnLocationPointButtonClick() => throw new global::System.NotImplementedException("RVA 0x5553ba8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5553cfc");

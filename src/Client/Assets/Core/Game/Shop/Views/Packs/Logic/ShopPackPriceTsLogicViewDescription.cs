@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
         public float InPeriodMultiplier { get; private set; }
         public float OutPeriodMultiplier { get; private set; }
         public bool UseInPeriodPaymentOnStop { get; private set; }
-        public ShopPackPriceTsLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackPriceTsLogicViewDescription..ctor"); }
+        public ShopPackPriceTsLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.GlobalMap
         public void Init(global::Assets.Core.Manager.IObjectsCacheManager cacheManager) => throw new global::System.NotImplementedException("RVA 0x5437090");
         public void SetName(string playerName) => throw new global::System.NotImplementedException("RVA 0x5437098");
         public void SetInBattle(bool inBattle) => throw new global::System.NotImplementedException("RVA 0x5437118");
-        public TagNamesMarkerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.GlobalMap.TagNamesMarkerView..ctor"); }
+        public TagNamesMarkerView() { }
     }
 }

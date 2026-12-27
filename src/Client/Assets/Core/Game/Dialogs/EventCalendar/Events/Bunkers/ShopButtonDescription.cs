@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers
         public string ButtonLabel { get; }
         public string ButtonIcon { get; }
         public global::System.Collections.Generic.IDictionary<string, object> DialogParams { get; }
-        public ShopButtonDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Bunkers.ShopButtonDescription..ctor"); }
+        public ShopButtonDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

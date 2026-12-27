@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.TargetSystem.Controllers
     {
         private readonly global::Assets.Core.Sync.TargetSystem.Controllers.CommandsController _commandsController;
         private readonly global::Assets.Core.Sync.TargetSystem.Controllers.SimpleCommandGenerate _simpleCommandGenerate;
-        public ToggleCommandsController(global::Assets.Core.Sync.TargetSystem.Controllers.CommandsController commandsController, global::Assets.Core.Sync.TargetSystem.Controllers.SimpleCommandGenerate simpleCommandGenerate) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Controllers.ToggleCommandsController..ctor"); }
+        public ToggleCommandsController(global::Assets.Core.Sync.TargetSystem.Controllers.CommandsController commandsController, global::Assets.Core.Sync.TargetSystem.Controllers.SimpleCommandGenerate simpleCommandGenerate) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x54df1e4");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x54df250");
     }

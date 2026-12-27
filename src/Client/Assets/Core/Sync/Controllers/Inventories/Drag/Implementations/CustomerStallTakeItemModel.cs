@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Drag.Implementations
     public class CustomerStallTakeItemModel : global::Assets.Core.Sync.Controllers.Inventories.Drag.ITakeItemModel<global::LdoeClient.Models.Battle.Stalls.IStallItemModel>
     {
         private readonly global::LdoeClient.Models.Fields.IResourceField _costResource;
-        public CustomerStallTakeItemModel(global::LdoeClient.Models.Fields.IResourceField costResource) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Drag.Implementations.CustomerStallTakeItemModel..ctor"); }
+        public CustomerStallTakeItemModel(global::LdoeClient.Models.Fields.IResourceField costResource) { }
         public bool CheckTake(global::LdoeClient.Models.Battle.Stalls.IStallItemModel source) => throw new global::System.NotImplementedException("RVA 0x5635424");
     }
 }

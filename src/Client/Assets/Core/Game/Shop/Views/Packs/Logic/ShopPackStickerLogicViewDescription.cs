@@ -9,7 +9,7 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
         public string BigText { get; }
         public string ItemIcon { get; }
         public int StickerState { get; }
-        public ShopPackStickerLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackStickerLogicViewDescription..ctor"); }
-        public ShopPackStickerLogicViewDescription(string id, int stickerState, string smallText, string bigText) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackStickerLogicViewDescription..ctor"); }
+        public ShopPackStickerLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
+        public ShopPackStickerLogicViewDescription(string id, int stickerState, string smallText, string bigText) : base(id, (global::System.Collections.Generic.IDictionary<string, object>)default) { }
     }
 }

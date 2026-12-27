@@ -26,10 +26,10 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
             get => throw new global::System.NotImplementedException("RVA 0x54c0064");
         }
         public override void Gather(bool showAnimation = true) => throw new global::System.NotImplementedException("RVA 0x54bfd8c");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x54bfec0");
+        private void Update() { }
         private void SetDissolve(float dissolve) => throw new global::System.NotImplementedException("RVA 0x54bffb4");
         private void StopDissolve() => throw new global::System.NotImplementedException("RVA 0x54c003c");
         public override void Attach() => throw new global::System.NotImplementedException("RVA 0x54c00d4");
-        public WoodCutComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.WoodCutComponent..ctor"); }
+        public WoodCutComponent() { }
     }
 }

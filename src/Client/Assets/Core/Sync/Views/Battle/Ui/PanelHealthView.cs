@@ -8,9 +8,9 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         [global::UnityEngine.SerializeField]
         private global::TMPro.CustomText _characterNameLabel;
         private global::UnityEngine.GameObject _cachedGameObject;
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x54b3434");
+        private void Awake() { }
         public void SetActive(bool value) => throw new global::System.NotImplementedException("RVA 0x54b3458");
         public void SetName(string nameString) => throw new global::System.NotImplementedException("RVA 0x54b3474");
-        public PanelHealthView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.PanelHealthView..ctor"); }
+        public PanelHealthView() { }
     }
 }

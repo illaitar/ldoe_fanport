@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog.Contai
         {
             get => throw new global::System.NotImplementedException("RVA 0x4fc4bf0");
         }
-        public MidSeasonPackDoubleDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog.Containers.MidSeasonPackDoubleDialogContainer..ctor"); }
+        public MidSeasonPackDoubleDialogContainer() { }
     }
 }

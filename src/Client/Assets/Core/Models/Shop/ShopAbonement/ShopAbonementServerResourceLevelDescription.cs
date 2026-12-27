@@ -9,6 +9,6 @@ namespace Assets.Core.Models.Shop.ShopAbonement
         public int Amount { get; }
         public string ResourceId { get; }
         public string ServerResourcePairId { get; }
-        public ShopAbonementServerResourceLevelDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopAbonement.ShopAbonementServerResourceLevelDescription..ctor"); }
+        public ShopAbonementServerResourceLevelDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

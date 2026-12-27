@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons.CellsControllers
         protected override bool IsCallClicked() => throw new global::System.NotImplementedException("RVA 0x4fc54c0");
         public void SetInteractable(bool isAvailable) => throw new global::System.NotImplementedException("RVA 0x4fc54c8");
         protected override void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x4fc54d0");
-        public InteractableCellRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.CellsControllers.InteractableCellRewardController..ctor"); }
+        public InteractableCellRewardController() { }
     }
 }

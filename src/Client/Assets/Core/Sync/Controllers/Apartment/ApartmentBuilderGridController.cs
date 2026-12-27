@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Apartment
     {
         private readonly global::LdoeClient.Models.Builder.IBuilderModel _builderModel;
         private readonly global::Assets.Core.Sync.Views.Apartment.ApartmentView _view;
-        public ApartmentBuilderGridController(global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::Assets.Core.Sync.Views.Apartment.ApartmentView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.ApartmentBuilderGridController..ctor"); }
+        public ApartmentBuilderGridController(global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::Assets.Core.Sync.Views.Apartment.ApartmentView view) { }
         private void OnBuilderModeChanged(bool isEnable) => throw new global::System.NotImplementedException("RVA 0x575cd0c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x575cd28");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x575ce18");

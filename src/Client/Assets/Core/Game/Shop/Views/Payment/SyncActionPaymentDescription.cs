@@ -6,7 +6,7 @@ namespace Assets.Core.Game.Shop.Views.Payment
     public class SyncActionPaymentDescription : global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription
     {
         public string PlaceAnalytics { get; private set; }
-        public SyncActionPaymentDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Payment.SyncActionPaymentDescription..ctor"); }
+        public SyncActionPaymentDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
         public global::Assets.Core.Models.DomainSpecificLanguage.Price.SyncPrices.ISyncPriceAction PriceAction(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x4893f90");
     }
 }

@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Controllers.Social.CoopParty.Actions
         {
             get => throw new global::System.NotImplementedException("RVA 0x55ba304");
         }
-        protected AbstractPartyMemberAction(global::Assets.Core.Manager.GameManager manager, global::Models.Model.Tag.ITagDescription tagDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.CoopParty.Actions.AbstractPartyMemberAction..ctor"); }
+        protected AbstractPartyMemberAction(global::Assets.Core.Manager.GameManager manager, global::Models.Model.Tag.ITagDescription tagDescription) { }
         protected bool IsPlayer() => throw new global::System.NotImplementedException("RVA 0x55ba420");
         public void SetPartyMember(global::Models.Entities.PartyRoom.PartyMemberModel member) => throw new global::System.NotImplementedException("RVA 0x55ba68c");
         public abstract void Do();

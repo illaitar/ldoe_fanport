@@ -10,12 +10,12 @@ namespace Assets.Core.Game.Dialogs.BirthdayWindow
             public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; }
             public string PanelRewardId { get; }
             public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount Weight { get; }
-            public RandomRewardItem(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogRandomSelector.RandomRewardItem..ctor"); }
+            public RandomRewardItem(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
         }
 
         private readonly global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogRandomSelector.RandomRewardItem> _items;
         private readonly string _randomId;
-        public BirthdayDialogRandomSelector(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogRandomSelector..ctor"); }
+        public BirthdayDialogRandomSelector(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
         public string CalculateRandomRewardId(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments = default) => throw new global::System.NotImplementedException("RVA 0x52a2a48");
     }
 }

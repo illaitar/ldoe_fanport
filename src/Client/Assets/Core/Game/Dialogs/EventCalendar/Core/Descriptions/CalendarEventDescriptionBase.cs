@@ -55,7 +55,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions
         public string TutorialAnalyticsAction { get; }
         public bool ShowInPriorityUiBlock { get; }
         public string ButtonIcon { get; }
-        protected CalendarEventDescriptionBase(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.CalendarEventDescriptionBase..ctor"); }
+        protected CalendarEventDescriptionBase(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public double CalcLeftTime(global::Assets.Core.Models.Entity.IEntity entity) => throw new global::System.NotImplementedException("RVA 0x51df678");
         public double CalcLeftTimeBeforeStart(global::Assets.Core.Models.Entity.IEntity entity) => throw new global::System.NotImplementedException("RVA 0x51df898");
         public virtual int GetRewardsAmountForClaim(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x51dfab8");

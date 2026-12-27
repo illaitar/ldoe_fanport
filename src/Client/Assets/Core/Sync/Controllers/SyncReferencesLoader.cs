@@ -17,7 +17,7 @@ namespace Assets.Core.Sync.Controllers
         {
             get => throw new global::System.NotImplementedException("RVA 0x552ef90");
         }
-        public SyncReferencesLoader(global::Framework.Legacy.Core.Factories.IRegisterFactories factories, global::Assets.Core.Manager.RequestManager requestManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.SyncReferencesLoader..ctor"); }
+        public SyncReferencesLoader(global::Framework.Legacy.Core.Factories.IRegisterFactories factories, global::Assets.Core.Manager.RequestManager requestManager) { }
         public static void ClearCachedReferences() => throw new global::System.NotImplementedException("RVA 0x552eca4");
         public global::Framework.Legacy.Core.Awaiter.IAwaiter<global::Framework.Legacy.Core.Either.IEither<string, global::System.ValueTuple<global::Framework.Legacy.Core.References.IReferences, int>>> Load(global::System.Collections.Generic.List<string> remoteReferenceUrls, string configChecksum, float timeOut) => throw new global::System.NotImplementedException("RVA 0x552ed4c");
         public static void ResetCache() => throw new global::System.NotImplementedException("RVA 0x552ee68");

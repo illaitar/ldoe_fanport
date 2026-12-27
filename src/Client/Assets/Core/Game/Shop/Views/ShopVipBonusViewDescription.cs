@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views
     {
         public string Caption { get; }
         public int ColorState { get; }
-        public ShopVipBonusViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.ShopVipBonusViewDescription..ctor"); }
+        public ShopVipBonusViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

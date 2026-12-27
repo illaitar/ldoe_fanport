@@ -46,6 +46,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha
             get => throw new global::System.NotImplementedException("RVA 0x497e598");
         }
         public void UpdateOpenButtonsAvailabilityState(int amount) => throw new global::System.NotImplementedException("RVA 0x497d158");
-        public FullHeightGachaButtonsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.FullHeightGachaButtonsContainer..ctor"); }
+        public FullHeightGachaButtonsContainer() { }
     }
 }

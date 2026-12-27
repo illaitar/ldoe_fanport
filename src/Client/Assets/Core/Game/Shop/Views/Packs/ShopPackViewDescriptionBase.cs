@@ -47,7 +47,7 @@ namespace Assets.Core.Game.Shop.Views.Packs
         {
             get => throw new global::System.NotImplementedException("RVA 0x489bd1c");
         }
-        public ShopPackViewDescriptionBase(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase..ctor"); }
+        public ShopPackViewDescriptionBase(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public bool HasTag(string tag) => throw new global::System.NotImplementedException("RVA 0x489cab8");
         public void SetupTrueBuildRequirement() => throw new global::System.NotImplementedException("RVA 0x489cb10");
         public void SetupTrueBuildRequirementOnly() => throw new global::System.NotImplementedException("RVA 0x489cbec");

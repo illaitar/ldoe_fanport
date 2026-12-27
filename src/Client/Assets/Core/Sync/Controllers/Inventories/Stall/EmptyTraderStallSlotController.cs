@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
         private readonly global::Assets.Core.Sync.Views.Inventories.StallSlotView _view;
         private readonly global::Assets.Core.Sync.Controllers.Inventories.Drag.DropModel<string> _dropModel;
         private readonly global::LdoeClient.Models.Battle.Stalls.IStallSlotsModel _stallSlotsModel;
-        public EmptyTraderStallSlotController(string slotId, global::Assets.Core.Sync.Views.Inventories.StallSlotView view, global::Assets.Core.Sync.Controllers.Inventories.Drag.DropModel<string> dropModel, global::LdoeClient.Models.Battle.Stalls.IStallSlotsModel stallSlotsModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.EmptyTraderStallSlotController..ctor"); }
+        public EmptyTraderStallSlotController(string slotId, global::Assets.Core.Sync.Views.Inventories.StallSlotView view, global::Assets.Core.Sync.Controllers.Inventories.Drag.DropModel<string> dropModel, global::LdoeClient.Models.Battle.Stalls.IStallSlotsModel stallSlotsModel) { }
         private void OnDropped(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x561fc38");
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x561fd30");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x561fdf8");

@@ -158,7 +158,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         // PORTED_RVA: 0x507ebe4
         private void OnAnimate(TweenAnimation tweenAnimation)
         {
-            Manager.SoundManager.PlaySound("sounds/other/access_garanted");
+            Manager.SoundManager.PlaySound("sounds_other_access_garanted");
             ActiveState(true);
         }
 

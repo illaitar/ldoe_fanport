@@ -7,6 +7,6 @@ namespace Client.Game.Dialogs.HelpshiftProvider.HelpshiftInstallers
     {
         public bool TryInstall() => throw new global::System.NotImplementedException("RVA 0x524df68");
         private static bool IsCorrectDeviceVersion() => throw new global::System.NotImplementedException("RVA 0x524dfec");
-        public IOSHelpshiftInstaller() { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.HelpshiftProvider.HelpshiftInstallers.IOSHelpshiftInstaller..ctor"); }
+        public IOSHelpshiftInstaller() { }
     }
 }

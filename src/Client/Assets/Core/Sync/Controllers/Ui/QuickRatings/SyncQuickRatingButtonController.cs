@@ -15,7 +15,7 @@ namespace Assets.Core.Sync.Controllers.Ui.QuickRatings
         private readonly global::Assets.Core.Sync.Controllers.Ui.QuickRatings.SyncQuickRatingButtonTopController _topController;
         private readonly global::Assets.Core.Sync.Controllers.Ui.QuickRatings.SyncQuickRatingButtonTimerController _timerController;
         private readonly global::Assets.Core.Sync.Controllers.Ui.QuickRatings.SyncQuickRatingButtonMessageController _messageController;
-        public SyncQuickRatingButtonController(global::Assets.Core.Sync.Views.Ui.QuickRatings.SyncQuickRatingButtonView view, global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Manager.ISoundManager soundManager, global::Framework.Legacy.Core.Now.INow now, global::Assets.Core.Manager.ModelViews.DialogModelView dialogs, bool isGlobalMap) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.QuickRatings.SyncQuickRatingButtonController..ctor"); }
+        public SyncQuickRatingButtonController(global::Assets.Core.Sync.Views.Ui.QuickRatings.SyncQuickRatingButtonView view, global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Manager.ISoundManager soundManager, global::Framework.Legacy.Core.Now.INow now, global::Assets.Core.Manager.ModelViews.DialogModelView dialogs, bool isGlobalMap) { }
         private void OnButtonClick() => throw new global::System.NotImplementedException("RVA 0x5563b38");
         private void OnTournamentFinish() => throw new global::System.NotImplementedException("RVA 0x5563f94");
         private void OnTournamentStart() => throw new global::System.NotImplementedException("RVA 0x5564054");

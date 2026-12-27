@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e84c28");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e84d90");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e84dbc");
-        public ChestEventResourceController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ChestEventResourceController..ctor"); }
+        public ChestEventResourceController() { }
     }
 }

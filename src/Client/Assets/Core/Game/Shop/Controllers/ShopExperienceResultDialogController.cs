@@ -32,6 +32,6 @@ namespace Assets.Core.Game.Shop.Controllers
         private void Deactivate() => throw new global::System.NotImplementedException("RVA 0x492f248");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x492f570");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x492f58c");
-        public ShopExperienceResultDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopExperienceResultDialogController..ctor"); }
+        public ShopExperienceResultDialogController() { }
     }
 }

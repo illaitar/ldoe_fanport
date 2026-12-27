@@ -17,7 +17,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers
         private float _targetFill;
         private global::UnityEngine.Coroutine _coroutine;
         private bool _isAutoScrolling;
-        public ExperienceAnimationBattlePassController(global::LdoeClient.Models.BattlePass.IBattlePassLevelModel levelModel, global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.RewardsPanelBattlePassView view, global::Models.Model.BattlePass.IBattlePassDescription description) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.ExperienceAnimationBattlePassController..ctor"); }
+        public ExperienceAnimationBattlePassController(global::LdoeClient.Models.BattlePass.IBattlePassLevelModel levelModel, global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.RewardsPanelBattlePassView view, global::Models.Model.BattlePass.IBattlePassDescription description) { }
         private void SetExperience(int currentLevel, float currentFill) => throw new global::System.NotImplementedException("RVA 0x5494770");
         private void SetScrollPosition(int currentLevel, float currentFill) => throw new global::System.NotImplementedException("RVA 0x549492c");
         private void UpdateExperience() => throw new global::System.NotImplementedException("RVA 0x5494a70");

@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Search
         {
             get => throw new global::System.NotImplementedException("RVA 0x55cb994");
         }
-        public SearchResultLineClanController(global::Assets.Core.Sync.Selectors.ClanItemValueSelector clanItemValueSelector, global::Assets.Core.Sync.Views.Social.Clan.Search.SearchClanView view, global::Core.Sync.ViewDescriptions.ClanJoinTypesViewDescription descriptions, global::LdoeClient.Senders.Clan.ClanSender clanSender) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Search.SearchResultLineClanController..ctor"); }
+        public SearchResultLineClanController(global::Assets.Core.Sync.Selectors.ClanItemValueSelector clanItemValueSelector, global::Assets.Core.Sync.Views.Social.Clan.Search.SearchClanView view, global::Core.Sync.ViewDescriptions.ClanJoinTypesViewDescription descriptions, global::LdoeClient.Senders.Clan.ClanSender clanSender) { }
         public void SetClanItemValue(global::LdoeClient.Models.Clan.ClanItemValue value) => throw new global::System.NotImplementedException("RVA 0x55cb674");
         public void Show() => throw new global::System.NotImplementedException("RVA 0x55cb7d0");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x55cb884");

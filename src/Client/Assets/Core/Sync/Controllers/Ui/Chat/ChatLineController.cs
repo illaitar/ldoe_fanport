@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Chat
     {
         protected readonly global::LdoeClient.Models.Chat.MessageValue.IMessageValue _message;
         public event global::System.Action<global::LdoeClient.Models.Chat.MessageValue.IMessageValue> ChannelSwitched;
-        protected ChatLineController(global::LdoeClient.Models.Chat.MessageValue.IMessageValue message) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Chat.ChatLineController..ctor"); }
+        protected ChatLineController(global::LdoeClient.Models.Chat.MessageValue.IMessageValue message) { }
         protected void OnChannelSwitched(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x556d6b0");
     }
 }

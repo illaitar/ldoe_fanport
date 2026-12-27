@@ -57,6 +57,6 @@ namespace Assets.Core.Game.Shop.Controllers.Abonement
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x49a7e10");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x49a7e14");
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x49a79d4");
-        public BattlePassChooseOneDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Abonement.BattlePassChooseOneDialogController..ctor"); }
+        public BattlePassChooseOneDialogController() { }
     }
 }

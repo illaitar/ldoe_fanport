@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
     {
         public global::UnityEngine.GameObject Root;
         public readonly global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.SingleSpecialRewardCounterContainer> InstantiatedCounters;
-        public SpecialRewardCountersPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.SpecialRewardCountersPanelContainer..ctor"); }
+        public SpecialRewardCountersPanelContainer() { }
     }
 }

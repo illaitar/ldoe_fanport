@@ -30,7 +30,7 @@ namespace Assets.Core.Game.Scenes
                 }
             }
 
-            unloadSceneIds.Add(prevScene.View.MainScene.Name);
+            unloadSceneIds.Add(prevScene.View.Id);
             return unloadSceneIds;
         }
     }

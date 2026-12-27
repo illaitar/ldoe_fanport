@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.Challenges
         public void SetupTasks(string task, string points) => throw new global::System.NotImplementedException("RVA 0x5279f38");
         private void OnSecondsRateTick() => throw new global::System.NotImplementedException("RVA 0x527b9d8");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x527bb18");
-        public TournamentStartDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Challenges.TournamentStartDialog..ctor"); }
+        public TournamentStartDialog() { }
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle.TargetSelectFilters
         private readonly global::Models.Maths.Vector2D _lineDirection;
         private readonly float _range;
         private readonly float _width;
-        public InsideLineFilter(global::Models.Maths.Vector2D lineDirection, float range, float width) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.TargetSelectFilters.InsideLineFilter`1..ctor"); }
+        public InsideLineFilter(global::Models.Maths.Vector2D lineDirection, float range, float width) { }
         protected override bool CheckTarget(T item, global::Models.Maths.Vector2D sourcePosition, global::Models.Maths.Vector2D targetPosition) => throw new global::System.NotImplementedException("RVA 0x6cf7968");
     }
 }

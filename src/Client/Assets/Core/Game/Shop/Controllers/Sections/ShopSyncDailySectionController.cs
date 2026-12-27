@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Shop.Controllers.Sections
         private void Activate() => throw new global::System.NotImplementedException("RVA 0x494ff2c");
         private void Deactivate() => throw new global::System.NotImplementedException("RVA 0x4950064");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4950198");
-        public ShopSyncDailySectionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Sections.ShopSyncDailySectionController..ctor"); }
+        public ShopSyncDailySectionController() { }
     }
 }

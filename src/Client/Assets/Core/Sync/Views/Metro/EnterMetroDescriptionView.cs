@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Metro
         public void SetHeader(string header) => throw new global::System.NotImplementedException("RVA 0x542d204");
         public void SetDescription(string description) => throw new global::System.NotImplementedException("RVA 0x542d21c");
         public void SetSplashImage(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x542d234");
-        public EnterMetroDescriptionView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Metro.EnterMetroDescriptionView..ctor"); }
+        public EnterMetroDescriptionView() { }
     }
 }

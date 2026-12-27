@@ -17,12 +17,12 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         protected abstract void StartRewardGlow();
         public void Init(global::Assets.Core.Game.Shop.Views.Abonement.SeasonLineAbonementViewDescription viewDescription, string rewardId) => throw new global::System.NotImplementedException("RVA 0x4e50f70");
         protected abstract void OnInit();
-        private void OnEnable() => throw new global::System.NotImplementedException("RVA 0x4e51964");
+        private void OnEnable() { }
         protected void SetGlowAnimationEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x4e50b34");
-        private void OnDisable() => throw new global::System.NotImplementedException("RVA 0x4e51970");
+        private void OnDisable() { }
         private void StopTransportSkinGlow() => throw new global::System.NotImplementedException("RVA 0x4e51974");
         public void ReenableAnimator() => throw new global::System.NotImplementedException("RVA 0x4e5103c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e519a0");
-        protected BattlePassRewardGlowingControllerBase() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassRewardGlowingControllerBase..ctor"); }
+        protected BattlePassRewardGlowingControllerBase() { }
     }
 }

@@ -7,8 +7,8 @@ namespace Assets.Core.Sync.Views.Preview
     {
         [global::UnityEngine.SerializeField]
         private global::UnityEngine.Camera _camera;
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x542b014");
+        private void Awake() { }
         public void Render(global::UnityEngine.RenderTexture targetTexture, global::System.Action drawCallback) => throw new global::System.NotImplementedException("RVA 0x542b060");
-        public PreviewCamera() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Preview.PreviewCamera..ctor"); }
+        public PreviewCamera() { }
     }
 }

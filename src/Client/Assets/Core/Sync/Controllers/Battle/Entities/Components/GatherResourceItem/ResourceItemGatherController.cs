@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.GatherResource
     {
         private readonly global::LdoeClient.Models.Battle.Entities.ResourceItemEntityModel _model;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity.ResourceRemoveController _removeController;
-        protected ResourceItemGatherController(global::LdoeClient.Models.Battle.Entities.ResourceItemEntityModel model, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity.ResourceRemoveController removeController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.GatherResourceItem.ResourceItemGatherController..ctor"); }
+        protected ResourceItemGatherController(global::LdoeClient.Models.Battle.Entities.ResourceItemEntityModel model, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity.ResourceRemoveController removeController) { }
         protected abstract void OnDied(string id);
         public void PredictedGather() => throw new global::System.NotImplementedException("RVA 0x5755d44");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x5755dd4");

@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views.Packs.TrophyRoadPremium
     {
         public global::Assets.Core.Game.Shop.Views.Packs.TrophyRoadPremium.PremiumModelPreviewDescription ModelPreview { get; }
         public global::Assets.Core.Game.Shop.Views.Packs.TrophyRoadPremium.PremiumBonusDescription Bonus { get; }
-        public PremiumSkinBonusDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.TrophyRoadPremium.PremiumSkinBonusDescription..ctor"); }
+        public PremiumSkinBonusDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

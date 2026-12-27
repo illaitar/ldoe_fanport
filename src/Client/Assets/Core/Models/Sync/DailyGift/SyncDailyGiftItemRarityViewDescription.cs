@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Sync.DailyGift
     {
         public int FrameState { get; }
         public int AnimationState { get; }
-        public SyncDailyGiftItemRarityViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.DailyGift.SyncDailyGiftItemRarityViewDescription..ctor"); }
+        public SyncDailyGiftItemRarityViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

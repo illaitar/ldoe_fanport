@@ -9,8 +9,8 @@ namespace Assets.Core.Sync.Views.Ui
         private readonly global::UnityEngine.UI.Button _button;
         private readonly global::System.Action _closeAction;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
-        public CloseButtonController(global::Assets.Core.Sync.Views.Ui.UiPointerObject button, global::System.Action closeAction, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.CloseButtonController..ctor"); }
-        public CloseButtonController(global::UnityEngine.UI.Button button, global::System.Action closeAction, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.CloseButtonController..ctor"); }
+        public CloseButtonController(global::Assets.Core.Sync.Views.Ui.UiPointerObject button, global::System.Action closeAction, global::Assets.Core.Manager.SoundManager soundManager) { }
+        public CloseButtonController(global::UnityEngine.UI.Button button, global::System.Action closeAction, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void OnClick(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x540efc0");
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x540efc0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x540f02c");

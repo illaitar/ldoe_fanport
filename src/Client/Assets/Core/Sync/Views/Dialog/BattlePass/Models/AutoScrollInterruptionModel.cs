@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Models
     {
         private readonly global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.RewardsPanelBattlePassView _view;
         public event global::System.Action Interrupted;
-        public AutoScrollInterruptionModel(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.RewardsPanelBattlePassView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Models.AutoScrollInterruptionModel..ctor"); }
+        public AutoScrollInterruptionModel(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.RewardsPanelBattlePassView view) { }
         private void CallInterrupted() => throw new global::System.NotImplementedException("RVA 0x548c7f0");
         private void OnDown(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x548c80c");
         public void AddListeners() => throw new global::System.NotImplementedException("RVA 0x548c828");

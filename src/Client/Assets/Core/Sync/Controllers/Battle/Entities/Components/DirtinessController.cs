@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly string _fxName;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.SfxsComponent _sfxComponent;
         private bool _isStinky;
-        public DirtinessController(global::LdoeClient.Models.Fields.LimitedResourceField resourceField, global::Assets.Core.Sync.Views.Battle.Entities.Components.SfxsComponent sfxComponent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.DirtinessController..ctor"); }
+        public DirtinessController(global::LdoeClient.Models.Fields.LimitedResourceField resourceField, global::Assets.Core.Sync.Views.Battle.Entities.Components.SfxsComponent sfxComponent) { }
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x574582c");
         private void OnValueChanged(string entityId, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x574589c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x57458ac");

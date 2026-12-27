@@ -74,7 +74,7 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
         // PORTED_RVA: 0x5016be4
         private void MoveClick()
         {
-            Manager.SoundManager.PlaySound("sounds/interface/main_click");
+            Manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (!Movement.CheckMoveToPoint(LocationDescription))
             {
                 return;

@@ -17,7 +17,7 @@ namespace Assets.Core.Game.Shop.Controllers.Sections
         {
             get => throw new global::System.NotImplementedException("RVA 0x7a9a920");
         }
-        protected SingleDailyShopItemControllerBase(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Users.SingleDailyShopSlot model, T container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Sections.SingleDailyShopItemControllerBase`1..ctor"); }
+        protected SingleDailyShopItemControllerBase(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Users.SingleDailyShopSlot model, T container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x7a9adf8");
         private void OnRefreshed() => throw new global::System.NotImplementedException("RVA 0x7a9af1c");
         private void InitPayment(global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription paymentDescription) => throw new global::System.NotImplementedException("RVA 0x7a9b040");

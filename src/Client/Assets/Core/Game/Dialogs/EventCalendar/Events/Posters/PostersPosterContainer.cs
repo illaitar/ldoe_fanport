@@ -31,6 +31,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Posters
         public void SetImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x51b0c38");
         public void SetText(string text) => throw new global::System.NotImplementedException("RVA 0x51b0c50");
         public void SetState(bool isMax) => throw new global::System.NotImplementedException("RVA 0x51b0c68");
-        public PostersPosterContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Posters.PostersPosterContainer..ctor"); }
+        public PostersPosterContainer() { }
     }
 }

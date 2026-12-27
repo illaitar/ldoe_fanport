@@ -48,6 +48,6 @@ namespace Assets.Core.Game.Dialogs.EventLetter
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x519e1a4");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x519e1a8");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x519e1c4");
-        public EventLetterDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventLetter.EventLetterDialog..ctor"); }
+        public EventLetterDialog() { }
     }
 }

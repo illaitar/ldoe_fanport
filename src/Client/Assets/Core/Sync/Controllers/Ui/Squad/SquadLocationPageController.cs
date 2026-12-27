@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Squad
         private class SquadLocationsComparer : global::System.Collections.Generic.Comparer<global::LdoeClient.Models.Squad.ISquadLocationModel>
         {
             public override int Compare(global::LdoeClient.Models.Squad.ISquadLocationModel x, global::LdoeClient.Models.Squad.ISquadLocationModel y) => throw new global::System.NotImplementedException("RVA 0x55533f4");
-            public SquadLocationsComparer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Squad.SquadLocationPageController.SquadLocationsComparer..ctor"); }
+            public SquadLocationsComparer() { }
         }
 
         private readonly global::Assets.Core.Sync.Views.Ui.Squad.SquadLocationPageView _view;
@@ -25,7 +25,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Squad
         private readonly global::Assets.Core.Manager.ModelViews.TooltipModelView _tooltip;
         private readonly global::LdoeClient.Models.Squad.ISquadLocationsModel _squadLocations;
         private readonly global::Assets.Core.Sync.Controllers.Ui.Squad.SquadLocationPageController.SquadLocationsComparer _locationsComparer;
-        public SquadLocationPageController(global::Assets.Core.Sync.Views.Ui.Squad.SquadLocationPageView squadLocationPageView, global::Assets.Core.Sync.Controllers.Ui.Squad.SquadControllerContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Squad.SquadLocationPageController..ctor"); }
+        public SquadLocationPageController(global::Assets.Core.Sync.Views.Ui.Squad.SquadLocationPageView squadLocationPageView, global::Assets.Core.Sync.Controllers.Ui.Squad.SquadControllerContext context) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55522f0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5553254");
     }

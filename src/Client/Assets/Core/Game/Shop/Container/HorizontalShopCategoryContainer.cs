@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Shop.Container
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.UI.State.StateGroup NotifyStateGroup;
         public global::Assets.Core.Game.Shop.Container.NotifyContainer[] NotifyContainers;
-        public HorizontalShopCategoryContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Container.HorizontalShopCategoryContainer..ctor"); }
+        public HorizontalShopCategoryContainer() { }
     }
 }

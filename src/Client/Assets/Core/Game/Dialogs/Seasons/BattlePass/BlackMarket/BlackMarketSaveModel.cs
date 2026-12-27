@@ -10,7 +10,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket
         {
             get => throw new global::System.NotImplementedException("RVA 0x4e93b34");
         }
-        public BlackMarketSaveModel(global::Assets.Core.Models.Users.PlayerStorageModel storageModel, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description.BlackMarketViewDescription viewDescription, global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Arguments.Arguments arguments) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketSaveModel..ctor"); }
+        public BlackMarketSaveModel(global::Assets.Core.Models.Users.PlayerStorageModel storageModel, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description.BlackMarketViewDescription viewDescription, global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Arguments.Arguments arguments) { }
         public void ReadSave() => throw new global::System.NotImplementedException("RVA 0x4e93994");
         public void ResetSave() => throw new global::System.NotImplementedException("RVA 0x4e9371c");
         public void WriteSave() => throw new global::System.NotImplementedException("RVA 0x4e93858");

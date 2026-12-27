@@ -51,6 +51,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
         public void HideProfit() => throw new global::System.NotImplementedException("RVA 0x49e9938");
         public override void HideAllLogicsObjects() => throw new global::System.NotImplementedException("RVA 0x49e99c0");
         public void SetCustomLock(bool isActive, int lockState, string lockText) => throw new global::System.NotImplementedException("RVA 0x49e9a3c");
-        public ShopPackStandardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopPackStandardContainer..ctor"); }
+        public ShopPackStandardContainer() { }
     }
 }

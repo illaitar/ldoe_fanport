@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Utils
         {
             get => throw new global::System.NotImplementedException("RVA 0x54d3f08");
         }
-        public SyncEventCompleteAmountWrapper(global::Assets.Core.Manager.IGameManagerContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.SyncEventCompleteAmountWrapper..ctor"); }
+        public SyncEventCompleteAmountWrapper(global::Assets.Core.Manager.IGameManagerContext context) { }
     }
 }

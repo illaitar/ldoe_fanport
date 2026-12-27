@@ -52,7 +52,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         protected override void OnShow()
         {
             base.OnShow();
-            _manager.SoundManager.PlaySound("sounds/interface/blueprint_study");
+            _manager.SoundManager.PlaySound("sounds_interface_blueprint_study");
         }
 
         // PORTED_RVA: 0x502d858

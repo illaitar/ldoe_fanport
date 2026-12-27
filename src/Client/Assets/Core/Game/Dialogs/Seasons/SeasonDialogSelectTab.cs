@@ -22,6 +22,6 @@ namespace Assets.Core.Game.Dialogs.Seasons
         public override void Enable(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x4e3040c");
         public override void SetNotification(bool isEnabled, int state, string count) => throw new global::System.NotImplementedException("RVA 0x4e3042c");
         public override void SetAnimation(bool isActive) => throw new global::System.NotImplementedException("RVA 0x4e3048c");
-        public SeasonDialogSelectTab() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.SeasonDialogSelectTab..ctor"); }
+        public SeasonDialogSelectTab() { }
     }
 }

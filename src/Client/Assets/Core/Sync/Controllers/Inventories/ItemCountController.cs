@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::Assets.Core.Manager.ModelViews.TooltipModelView _tooltip;
         private readonly global::Models.Model.InventoryItem.IInventoryItemDescription _item;
         private bool _isPointerDown;
-        public ItemCountController(global::Assets.Core.Sync.Views.ItemCountView countView, global::Models.Model.InventoryItem.IInventoryItemDescription item, int count, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription viewDescription, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, bool isShowOne = false) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.ItemCountController..ctor"); }
+        public ItemCountController(global::Assets.Core.Sync.Views.ItemCountView countView, global::Models.Model.InventoryItem.IInventoryItemDescription item, int count, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription viewDescription, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, bool isShowOne = false) { }
         private void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x56055f8");
         private void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5605620");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56056e4");

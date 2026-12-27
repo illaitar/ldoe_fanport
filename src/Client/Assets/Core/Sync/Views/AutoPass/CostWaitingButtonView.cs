@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.AutoPass
         public void SetImageColor(global::UnityEngine.Color color) => throw new global::System.NotImplementedException("RVA 0x54c606c");
         public void SetCost(int cost) => throw new global::System.NotImplementedException("RVA 0x54c60b8");
         public void SetCost(int cost, string currency) => throw new global::System.NotImplementedException("RVA 0x54c60b8");
-        public CostWaitingButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.AutoPass.CostWaitingButtonView..ctor"); }
+        public CostWaitingButtonView() { }
     }
 }

@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Shop.Views.CategoryRibbonBuilders
     public abstract class ShopCategoryRibbonBuilderViewDescription : global::Assets.Core.Models.Description.TypedDescription
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; private set; }
-        protected ShopCategoryRibbonBuilderViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.CategoryRibbonBuilders.ShopCategoryRibbonBuilderViewDescription..ctor"); }
+        protected ShopCategoryRibbonBuilderViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

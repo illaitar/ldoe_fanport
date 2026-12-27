@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Controllers
         public void Init(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x5171390");
         public void VisualizeDescription(global::Assets.Core.Game.Dialogs.GenesisReputation.Descriptions.GenesisTabDescription description) => throw new global::System.NotImplementedException("RVA 0x51724c0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51753d4");
-        public GenesisSpecialRewardCellsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Controllers.GenesisSpecialRewardCellsController..ctor"); }
+        public GenesisSpecialRewardCellsController() { }
     }
 }

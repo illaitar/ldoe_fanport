@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
         public void SetLevel(string level) => throw new global::System.NotImplementedException("RVA 0x548b5d0");
         public void SetProgress(float fillAmount) => throw new global::System.NotImplementedException("RVA 0x548b5e8");
         public void SetExperience(string experience) => throw new global::System.NotImplementedException("RVA 0x548b600");
-        public LevelBattlePassView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.LevelBattlePassView..ctor"); }
+        public LevelBattlePassView() { }
     }
 }

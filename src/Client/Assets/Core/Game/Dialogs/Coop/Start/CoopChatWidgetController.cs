@@ -9,7 +9,7 @@ namespace Assets.Core.Game.Dialogs.Coop.Start
         private readonly global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogContainer _container;
         private readonly global::LdoeClient.Models.Chat.IChatsModel _chatsModel;
         private readonly global::LdoeClient.Models.Chat.IChatModel _allChatModel;
-        public CoopChatWidgetController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.Start.CoopChatWidgetController..ctor"); }
+        public CoopChatWidgetController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x52468c0");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x52468c4");
         private void OnChatUpdated() => throw new global::System.NotImplementedException("RVA 0x5246b10");

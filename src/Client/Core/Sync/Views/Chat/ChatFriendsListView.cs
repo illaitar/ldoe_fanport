@@ -16,6 +16,6 @@ namespace Core.Sync.Views.Chat
         public void ForceRebuildContentLayout() => throw new global::System.NotImplementedException("RVA 0x5703a60");
         public void RemoveView(global::LdoeClient.Models.Friends.IFriendModel friendModel) => throw new global::System.NotImplementedException("RVA 0x5703abc");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x5703bac");
-        public ChatFriendsListView() { throw new global::System.NotImplementedException("RVA Core.Sync.Views.Chat.ChatFriendsListView..ctor"); }
+        public ChatFriendsListView() { }
     }
 }

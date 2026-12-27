@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         public void SetRibbon(int ribbonState, string ribbonText) => throw new global::System.NotImplementedException("RVA 0x49c177c");
         public void HideRibbon() => throw new global::System.NotImplementedException("RVA 0x49c17ec");
         public void HideAllLogicsObjects() => throw new global::System.NotImplementedException("RVA 0x49c1718");
-        public ShopPackOfferRibbonConstructorView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferRibbonConstructorView..ctor"); }
+        public ShopPackOfferRibbonConstructorView() { }
     }
 }

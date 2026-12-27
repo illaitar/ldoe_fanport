@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Views.QuickRatings
         [global::UnityEngine.SerializeField]
         private global::UnityEngine.GameObject _arrow;
         public override void SetActive(bool active) => throw new global::System.NotImplementedException("RVA 0x5429c70");
-        public QuickRatingPlayerArrowView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.QuickRatings.QuickRatingPlayerArrowView..ctor"); }
+        public QuickRatingPlayerArrowView() { }
     }
 }

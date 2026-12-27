@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers
         private readonly global::UnityEngine.UI.Button _button;
         private readonly global::Assets.Core.Sync.Views.Dialog.BattlePass.Models.RewardsPaginationModel<global::LdoeClient.Models.BattlePass.IBattlePassRewardModel> _pagination;
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
-        public FurtherButtonBattlePassController(global::UnityEngine.UI.Button button, global::Assets.Core.Sync.Views.Dialog.BattlePass.Models.RewardsPaginationModel<global::LdoeClient.Models.BattlePass.IBattlePassRewardModel> pagination, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.FurtherButtonBattlePassController..ctor"); }
+        public FurtherButtonBattlePassController(global::UnityEngine.UI.Button button, global::Assets.Core.Sync.Views.Dialog.BattlePass.Models.RewardsPaginationModel<global::LdoeClient.Models.BattlePass.IBattlePassRewardModel> pagination, global::Assets.Core.Manager.ISoundManager soundManager) { }
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x54969c4");
         private void UpdateInteractable() => throw new global::System.NotImplementedException("RVA 0x5496abc");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5496b24");

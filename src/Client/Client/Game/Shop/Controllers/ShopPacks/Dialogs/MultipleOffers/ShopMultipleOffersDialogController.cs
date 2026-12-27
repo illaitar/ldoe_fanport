@@ -53,6 +53,6 @@ namespace Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers
         private bool StopAnimation() => throw new global::System.NotImplementedException("RVA 0x4fde6e8");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4fdf86c");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x4fdf894");
-        public ShopMultipleOffersDialogController() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.ShopMultipleOffersDialogController..ctor"); }
+        public ShopMultipleOffersDialogController() { }
     }
 }

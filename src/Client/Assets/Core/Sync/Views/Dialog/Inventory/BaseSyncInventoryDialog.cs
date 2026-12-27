@@ -38,6 +38,6 @@ namespace Assets.Core.Sync.Views.Dialog.Inventory
         protected abstract void OnHideDispose();
         private void HideDispose() => throw new global::System.NotImplementedException("RVA 0x5475054");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x5475244");
-        protected BaseSyncInventoryDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Inventory.BaseSyncInventoryDialog..ctor"); }
+        protected BaseSyncInventoryDialog() { }
     }
 }

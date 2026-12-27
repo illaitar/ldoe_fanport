@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers
         private readonly global::Assets.Core.Manager.ModelViews.DialogModelView _dialogs;
         private readonly string _dialogId;
         private readonly global::Assets.Core.Manager.ModelViews.TooltipModelView _tooltip;
-        public BattlePassAllBestRewardsPanelController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.BattlePassAllBestRewardsPanelView view, global::Assets.Core.Manager.ModelViews.DialogModelView dialogs, string dialogId, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.BattlePassAllBestRewardsPanelController..ctor"); }
+        public BattlePassAllBestRewardsPanelController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.BattlePassAllBestRewardsPanelView view, global::Assets.Core.Manager.ModelViews.DialogModelView dialogs, string dialogId, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip) { }
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x5491248");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x54912f8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5491390");

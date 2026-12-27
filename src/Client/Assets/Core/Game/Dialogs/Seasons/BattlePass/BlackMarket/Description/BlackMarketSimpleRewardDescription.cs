@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount WeightAmount { get; }
         public string BuyItemActionId { get; }
-        public BlackMarketSimpleRewardDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description.BlackMarketSimpleRewardDescription..ctor"); }
+        public BlackMarketSimpleRewardDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
     {
         public abstract global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferContentType ContentType { get; }
         public abstract void UpdateWith(global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription packViewDescription, global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> rewardViewInfos);
-        protected ShopPackOfferContentView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferContentView..ctor"); }
+        protected ShopPackOfferContentView() { }
     }
 }

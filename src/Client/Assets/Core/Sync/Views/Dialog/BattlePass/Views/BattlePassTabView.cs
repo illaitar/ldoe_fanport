@@ -22,6 +22,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x548ac94");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x548acbc");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x548ad4c");
-        public BattlePassTabView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.BattlePassTabView..ctor"); }
+        public BattlePassTabView() { }
     }
 }

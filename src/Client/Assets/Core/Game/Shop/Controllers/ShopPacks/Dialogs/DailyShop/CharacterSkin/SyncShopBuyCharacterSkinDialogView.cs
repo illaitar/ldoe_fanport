@@ -27,6 +27,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.Characte
             get => throw new global::System.NotImplementedException("RVA 0x49e394c");
         }
         public void SetRootActive(bool value) => throw new global::System.NotImplementedException("RVA 0x49e3398");
-        public SyncShopBuyCharacterSkinDialogView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.CharacterSkin.SyncShopBuyCharacterSkinDialogView..ctor"); }
+        public SyncShopBuyCharacterSkinDialogView() { }
     }
 }

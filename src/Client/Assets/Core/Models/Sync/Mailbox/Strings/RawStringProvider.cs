@@ -6,7 +6,7 @@ namespace Assets.Core.Models.Sync.Mailbox.Strings
     public class RawStringProvider : global::Assets.Core.Models.Sync.Mailbox.Strings.StringProvider
     {
         private readonly string _result;
-        public RawStringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.Strings.RawStringProvider..ctor"); }
+        public RawStringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
         public override string GetString(global::Assets.Core.Models.Entity.EntityContext context) => throw new global::System.NotImplementedException("RVA 0x5bb1d18");
     }
 }

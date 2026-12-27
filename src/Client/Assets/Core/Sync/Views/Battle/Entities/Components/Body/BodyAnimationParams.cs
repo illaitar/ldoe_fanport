@@ -135,6 +135,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components.Body
         {
             get => throw new global::System.NotImplementedException("RVA 0x54c0c8c");
         }
-        public BodyAnimationParams() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.Body.BodyAnimationParams..ctor"); }
+        public BodyAnimationParams() { }
     }
 }

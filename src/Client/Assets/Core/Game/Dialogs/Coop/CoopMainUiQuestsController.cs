@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Dialogs.Coop
         private global::Assets.Core.Game.Dialogs.Coop.CoopQuestItemContainer _questItemPrefab;
         private global::Assets.Core.Game.Dialogs.Coop.CoopTaskItemContainer _taskItemPrefab;
         private bool _showPanel;
-        public CoopMainUiQuestsController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.CoopMainUiQuestsContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopMainUiQuestsController..ctor"); }
+        public CoopMainUiQuestsController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.CoopMainUiQuestsContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x5245770");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x5245c24");
         private void UpdateQuests() => throw new global::System.NotImplementedException("RVA 0x5245978");

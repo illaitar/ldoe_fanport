@@ -157,7 +157,7 @@ namespace Assets.Core.Game.Dialogs.Radio.RadioStates
         // PORTED_RVA: 0x4ed2800
         protected void PlaySound()
         {
-            _sound = _manager.SoundManager.PlaySound("sounds/other/radio_contact");
+            _sound = _manager.SoundManager.PlaySound("sounds_other_radio_contact");
         }
 
         // PORTED_RVA: 0x4ed5090

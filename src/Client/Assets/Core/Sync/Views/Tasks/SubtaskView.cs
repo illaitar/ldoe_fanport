@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.Tasks
             get => throw new global::System.NotImplementedException("RVA 0x5417c88");
         }
         public void SetProgress(int value, int maxValue) => throw new global::System.NotImplementedException("RVA 0x5417a50");
-        public SubtaskView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Tasks.SubtaskView..ctor"); }
+        public SubtaskView() { }
     }
 }

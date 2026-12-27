@@ -19,7 +19,7 @@ namespace Assets.Core.Game.Shop.SectionsBuilder
         {
             get => throw new global::System.NotImplementedException("RVA 0x48b5328");
         }
-        public ShopSectionsBuilder(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.ShopDialogController shopController, global::Assets.Core.Game.Shop.Views.ShopCategoryViewDescription shopCategoryViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.SectionsBuilder.ShopSectionsBuilder..ctor"); }
+        public ShopSectionsBuilder(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.ShopDialogController shopController, global::Assets.Core.Game.Shop.Views.ShopCategoryViewDescription shopCategoryViewDescription) { }
         private bool ResizePacksInSections(global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.SectionsBuilder.SectionLayoutInfo> sectionsInfo, string[] removedPacks = default) => throw new global::System.NotImplementedException("RVA 0x48b53f4");
         public void Build(global::UnityEngine.RectTransform sectionsTransform) => throw new global::System.NotImplementedException("RVA 0x48b5634");
         public bool HaveNewPacks() => throw new global::System.NotImplementedException("RVA 0x48b65b8");

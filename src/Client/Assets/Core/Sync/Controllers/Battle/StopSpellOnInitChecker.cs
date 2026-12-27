@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle
         private readonly global::System.Collections.Generic.List<string> _reconnectSpells;
         private readonly global::Assets.Core.Sync.Controllers.SyncGameManager _syncGameManager;
         private readonly global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel _playerModel;
-        public StopSpellOnInitChecker(global::Assets.Core.Sync.Controllers.SyncGameManager syncGameManager, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.StopSpellOnInitChecker..ctor"); }
+        public StopSpellOnInitChecker(global::Assets.Core.Sync.Controllers.SyncGameManager syncGameManager, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerModel) { }
         public void CheckOnInit() => throw new global::System.NotImplementedException("RVA 0x56ab540");
         public void CheckOnReconnect() => throw new global::System.NotImplementedException("RVA 0x56abb9c");
         private void Check(global::System.Collections.Generic.List<string> list) => throw new global::System.NotImplementedException("RVA 0x56ab548");

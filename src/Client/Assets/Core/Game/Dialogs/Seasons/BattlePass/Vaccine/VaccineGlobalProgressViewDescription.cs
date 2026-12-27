@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount ThirdStepAmount { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount AllProgressAmount { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccineGlobalEventViewDescription> VaccineEvents { get; }
-        public VaccineGlobalProgressViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccineGlobalProgressViewDescription..ctor"); }
+        public VaccineGlobalProgressViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
         private global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount BuildAmount(params object[] param) => throw new global::System.NotImplementedException("RVA 0x4e42350");
     }
 }

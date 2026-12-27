@@ -38,6 +38,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x4e4a284");
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x4e4ad8c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e4ae94");
-        public BattlePassLineNextRewardButtonController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassLineNextRewardButtonController..ctor"); }
+        public BattlePassLineNextRewardButtonController() { }
     }
 }

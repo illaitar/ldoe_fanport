@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Ui
         private readonly global::LdoeClient.Models.IUserModel _userModel;
         private readonly global::LdoeClient.Models.Battle.IHealthModel _health;
         private readonly global::Assets.Core.Models.Resources.IExperienceResource _experience;
-        public UserInventoryPlayerBarController(global::Assets.Core.Sync.Views.Inventories.InventoryCharacterBarView view, global::LdoeClient.Models.IUserModel userModel, global::Assets.Core.Models.Resources.IExperienceResource experience) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Ui.UserInventoryPlayerBarController..ctor"); }
+        public UserInventoryPlayerBarController(global::Assets.Core.Sync.Views.Inventories.InventoryCharacterBarView view, global::LdoeClient.Models.IUserModel userModel, global::Assets.Core.Models.Resources.IExperienceResource experience) { }
         private void OnAmountChanged(string entityId, long oldAmount, long newAmount) => throw new global::System.NotImplementedException("RVA 0x56ba00c");
         private void SetName() => throw new global::System.NotImplementedException("RVA 0x56ba150");
         private void ClientTagModelOnTagChanged(string oldbattletag, string newbattletag) => throw new global::System.NotImplementedException("RVA 0x56ba324");

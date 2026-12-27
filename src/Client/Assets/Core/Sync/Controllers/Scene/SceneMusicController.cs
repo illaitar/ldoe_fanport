@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Scene
         private readonly string _sceneMusic;
         private readonly global::Assets.Core.Sync.Models.MusicPreserverModel _musicPreserver;
         private readonly float _fadeTime;
-        public SceneMusicController(global::Assets.Core.Manager.ISoundManager soundManager, string sceneMusic, global::Assets.Core.Sync.Models.MusicPreserverModel musicPreserver, float fadeTime) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Scene.SceneMusicController..ctor"); }
+        public SceneMusicController(global::Assets.Core.Manager.ISoundManager soundManager, string sceneMusic, global::Assets.Core.Sync.Models.MusicPreserverModel musicPreserver, float fadeTime) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55e4724");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55e48d0");
     }

@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         private readonly global::Assets.Core.Models.Arguments.Arguments _args;
         public ShopPackCouponLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackCouponLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackCouponLogicContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackCouponLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackCouponLogicContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackCouponLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4911358");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x4911420");
+        public override void Update() { }
         private void UpdateCoupon() => throw new global::System.NotImplementedException("RVA 0x491135c");
         private bool IsCouponNeedToShow() => throw new global::System.NotImplementedException("RVA 0x4911424");
     }

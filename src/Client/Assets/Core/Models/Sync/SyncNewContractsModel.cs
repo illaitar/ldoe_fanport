@@ -10,7 +10,7 @@ namespace Assets.Core.Models.Sync
         {
             get => throw new global::System.NotImplementedException("RVA 0x5ba515c");
         }
-        public SyncNewContractsModel(global::System.Collections.Generic.Dictionary<string, long> dict) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncNewContractsModel..ctor"); }
+        public SyncNewContractsModel(global::System.Collections.Generic.Dictionary<string, long> dict) { }
         public void Serialize(global::Assets.Core.Any.ISerializeWriter writer) => throw new global::System.NotImplementedException("RVA 0x5ba49f0");
         public void MarkAllViewed(global::LdoeClient.Models.Contracts.IContractsModel contractsModel) => throw new global::System.NotImplementedException("RVA 0x5ba4a9c");
         public bool IsNew(global::LdoeClient.Models.Contracts.IContractModel contractModel) => throw new global::System.NotImplementedException("RVA 0x5ba5004");

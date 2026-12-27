@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description
         public string ReceivedRequirementId { get; }
         public string PremiumReceivedRequirementId { get; }
         public global::System.Collections.Generic.List<global::System.ValueTuple<string, string>> Stacks { get; }
-        public ReputationEventRewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ReputationEventRewardViewDescription..ctor"); }
+        public ReputationEventRewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

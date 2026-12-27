@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.Stall
     {
         private readonly global::TMPro.TextMeshPro _signboardLabel;
         private readonly global::LdoeClient.Models.Battle.Stalls.IStallModel _stallModel;
-        public StallSignboardController(global::TMPro.TextMeshPro signboardLabel, global::LdoeClient.Models.Battle.Stalls.IStallModel stallModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.Stall.StallSignboardController..ctor"); }
+        public StallSignboardController(global::TMPro.TextMeshPro signboardLabel, global::LdoeClient.Models.Battle.Stalls.IStallModel stallModel) { }
         private void UpdateSignboard() => throw new global::System.NotImplementedException("RVA 0x567055c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x567084c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56709d4");

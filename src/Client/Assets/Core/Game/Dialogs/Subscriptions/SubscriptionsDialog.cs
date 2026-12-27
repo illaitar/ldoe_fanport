@@ -34,6 +34,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x4de7e80");
         protected override global::UnityEngine.GameObject GetRoot() => throw new global::System.NotImplementedException("RVA 0x4de7e88");
         public void OnCancel(global::UnityEngine.EventSystems.BaseEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4de7ea0");
-        public SubscriptionsDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.SubscriptionsDialog..ctor"); }
+        public SubscriptionsDialog() { }
     }
 }

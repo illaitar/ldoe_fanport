@@ -9,6 +9,6 @@ namespace Assets.Core.Sync.Views.Social.Notifications.Settings
         private global::TMPro.CustomText _label;
         public void Init(global::Assets.Core.Manager.IObjectsCacheManager manager) => throw new global::System.NotImplementedException("RVA 0x541c6bc");
         public void SetText(string text) => throw new global::System.NotImplementedException("RVA 0x541c6c4");
-        public LabelSettingView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Notifications.Settings.LabelSettingView..ctor"); }
+        public LabelSettingView() { }
     }
 }

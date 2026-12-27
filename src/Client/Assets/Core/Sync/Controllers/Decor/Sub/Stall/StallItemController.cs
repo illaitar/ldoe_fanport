@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.Stall
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription> _inventoryItemViewDescriptions;
         private readonly global::Assets.Core.Manager.IObjectsCacheManager _cacheManager;
         private global::Assets.Core.Sync.Views.Market.SyncMarketItemView _view;
-        public StallItemController(global::LdoeClient.Models.Battle.Stalls.IStallItemModel stallItem, global::Assets.Core.Sync.Models.ISyncCommonCombineModel combineModel, global::Assets.Core.Manager.IObjectsCacheManager cacheManager, global::UnityEngine.Transform parent, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription> inventoryItemViewDescriptions) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.Stall.StallItemController..ctor"); }
+        public StallItemController(global::LdoeClient.Models.Battle.Stalls.IStallItemModel stallItem, global::Assets.Core.Sync.Models.ISyncCommonCombineModel combineModel, global::Assets.Core.Manager.IObjectsCacheManager cacheManager, global::UnityEngine.Transform parent, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription> inventoryItemViewDescriptions) { }
         private void CreateView() => throw new global::System.NotImplementedException("RVA 0x566ec0c");
         private void DisposeView() => throw new global::System.NotImplementedException("RVA 0x566ee40");
         private void UpdateView() => throw new global::System.NotImplementedException("RVA 0x566ef64");

@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         public global::Assets.Core.Game.UI.State.StateGroup RarityState;
         public global::I2.Loc.Localize Description;
         public void SetActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x4faecd4");
-        public MidSeasonBestRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonBestRewardContainer..ctor"); }
+        public MidSeasonBestRewardContainer() { }
     }
 }

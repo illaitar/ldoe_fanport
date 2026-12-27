@@ -6,8 +6,8 @@ namespace Assets.Core.Game.Shop.Views.Payment
     public class ExternalPaymentDescription : global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription
     {
         private readonly string _id;
-        public ExternalPaymentDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Payment.ExternalPaymentDescription..ctor"); }
-        public ExternalPaymentDescription(string id) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Payment.ExternalPaymentDescription..ctor"); }
+        public ExternalPaymentDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
+        public ExternalPaymentDescription(string id) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { }
         public override global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription GetActualPaymentDescription(global::Assets.Core.Models.Users.Player player) => throw new global::System.NotImplementedException("RVA 0x4893800");
         public void SetupTrueRequirement() => throw new global::System.NotImplementedException("RVA 0x4893888");
     }

@@ -15,7 +15,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description
         public global::UnityEngine.Color CompleteCaptionColor { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationNoteViewDescription> Notes { get; }
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationNoteNpcViewDescription NpcNote { get; }
-        public InvestigationFractionViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationFractionViewDescription..ctor"); }
+        public InvestigationFractionViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
         public void AwardPlayer(global::Assets.Core.Manager.GameManager manager, bool isPremiumUnlocked) => throw new global::System.NotImplementedException("RVA 0x4e6e554");
         public int GetRewardsCount(global::Assets.Core.Manager.GameManager manager, bool isPremiumUnlocked) => throw new global::System.NotImplementedException("RVA 0x4e6ebe0");
         private bool CanPremiumAward(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationNoteViewDescription note) => throw new global::System.NotImplementedException("RVA 0x4e70b08");

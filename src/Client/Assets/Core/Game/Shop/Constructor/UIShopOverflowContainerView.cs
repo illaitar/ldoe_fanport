@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Constructor
         [global::UnityEngine.SerializeField]
         private global::TMPro.CustomText _overflowText;
         public void SetOverflow(bool isOverflow, int count) => throw new global::System.NotImplementedException("RVA 0x49f4d04");
-        public UIShopOverflowContainerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopOverflowContainerView..ctor"); }
+        public UIShopOverflowContainerView() { }
     }
 }

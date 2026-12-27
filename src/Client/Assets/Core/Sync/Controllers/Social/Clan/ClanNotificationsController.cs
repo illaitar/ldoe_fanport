@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan
         private readonly global::System.Collections.Generic.Dictionary<global::LdoeClient.Models.Clan.IClanMemberModel, global::LdoeClient.Controllers.Controller> _onlineControllers;
         private global::LdoeClient.Models.Clan.IClanMembersModel _clanMembersModel;
         private global::Assets.Core.Models.Sync.Notifications.SideNotificationModel _sideNotification;
-        public ClanNotificationsController(global::Assets.Core.Manager.GameManager gameManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.ClanNotificationsController..ctor"); }
+        public ClanNotificationsController(global::Assets.Core.Manager.GameManager gameManager) { }
         private void OnClanMemberAdded(global::LdoeClient.Models.Clan.IClanMemberModel member) => throw new global::System.NotImplementedException("RVA 0x55bdc80");
         private void OnClanMemberRemoved(global::LdoeClient.Models.Clan.IClanMemberModel member) => throw new global::System.NotImplementedException("RVA 0x55bdfa0");
         private void AddOnlineController(global::LdoeClient.Models.Clan.IClanMemberModel member) => throw new global::System.NotImplementedException("RVA 0x55bdef0");

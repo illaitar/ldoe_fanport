@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.QuickTournament
         private readonly string _caption;
         private readonly string _description;
         private bool _isPointerDown;
-        public QuickTournamentTierTooltipController(global::Assets.Core.Sync.Views.Ui.UiPointerObject view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, string caption, string description) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.QuickTournament.QuickTournamentTierTooltipController..ctor"); }
+        public QuickTournamentTierTooltipController(global::Assets.Core.Sync.Views.Ui.UiPointerObject view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, string caption, string description) { }
         private void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x55ef2f4");
         private void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x55ef31c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55ef434");

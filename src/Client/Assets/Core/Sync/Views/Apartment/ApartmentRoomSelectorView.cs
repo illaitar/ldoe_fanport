@@ -7,6 +7,6 @@ namespace Assets.Core.Sync.Views.Apartment
     {
         public event global::System.Action Tapped;
         public void Tap() => throw new global::System.NotImplementedException("RVA 0x54c66e4");
-        public ApartmentRoomSelectorView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Apartment.ApartmentRoomSelectorView..ctor"); }
+        public ApartmentRoomSelectorView() { }
     }
 }

@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Constructor
         public void SetActiveState(bool isActive) => throw new global::System.NotImplementedException("RVA 0x49efa18");
         public void SetType(int typeState) => throw new global::System.NotImplementedException("RVA 0x49efa3c");
         public void SetText(string text) => throw new global::System.NotImplementedException("RVA 0x49efa58");
-        public UIShopProfitView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopProfitView..ctor"); }
+        public UIShopProfitView() { }
     }
 }

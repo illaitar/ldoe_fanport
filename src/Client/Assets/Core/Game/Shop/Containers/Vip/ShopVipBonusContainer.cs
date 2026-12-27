@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Containers.Vip
     {
         public global::Assets.Core.Game.UI.State.StateCustomTextColor TextColorState;
         public global::I2.Loc.Localize BonusLocalize;
-        public ShopVipBonusContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Vip.ShopVipBonusContainer..ctor"); }
+        public ShopVipBonusContainer() { }
     }
 }

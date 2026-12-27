@@ -60,6 +60,6 @@ namespace Assets.Core.Game.Dialogs.Rituals
         public void SetLockedDescriptionText(string lockedDescription) => throw new global::System.NotImplementedException("RVA 0x4e9e634");
         public void SetRewards(global::System.ValueTuple<global::UnityEngine.Sprite, string> firstReward) => throw new global::System.NotImplementedException("RVA 0x4e9e6ac");
         public void SetRewards(global::System.ValueTuple<global::UnityEngine.Sprite, string> firstReward, global::System.ValueTuple<global::UnityEngine.Sprite, string> secondReward) => throw new global::System.NotImplementedException("RVA 0x4e9e6ac");
-        public CommuneRitualsCardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Rituals.CommuneRitualsCardContainer..ctor"); }
+        public CommuneRitualsCardContainer() { }
     }
 }

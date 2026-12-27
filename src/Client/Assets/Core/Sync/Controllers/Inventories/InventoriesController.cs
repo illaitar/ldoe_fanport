@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::Assets.Core.Sync.Controllers.Inventories.DragItemController<global::LdoeClient.Models.Inventories.InventorySlotValue> _dragItemController;
         private readonly global::Assets.Core.Sync.Controllers.Inventories.DragController _dragController;
         private readonly global::Assets.Core.Sync.Controllers.Inventories.InventoryTooltipController _inventoryTooltipController;
-        public InventoriesController(global::Assets.Core.Sync.Controllers.Inventories.InventoriesContext context, global::Assets.Core.Sync.Views.Inventories.SyncInventoryDialogContainer container, global::UnityEngine.Canvas mainCanvas, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.InventoriesController..ctor"); }
+        public InventoriesController(global::Assets.Core.Sync.Controllers.Inventories.InventoriesContext context, global::Assets.Core.Sync.Views.Inventories.SyncInventoryDialogContainer container, global::UnityEngine.Canvas mainCanvas, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56026e8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5602734");
     }

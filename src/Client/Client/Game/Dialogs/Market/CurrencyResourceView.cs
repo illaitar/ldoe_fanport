@@ -19,7 +19,7 @@ namespace Client.Game.Dialogs.Market
         }
         public void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Resources.Description.ResourceProviders.IResourceProviderDescription resourceProvider) => throw new global::System.NotImplementedException("RVA 0x512563c");
         public void InitSync(global::Assets.Core.Manager.GameManager manager, string syncResourceId) => throw new global::System.NotImplementedException("RVA 0x5125948");
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x5125c84");
+        public void Update() { }
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x5125d48");
         private void Draw(double value) => throw new global::System.NotImplementedException("RVA 0x5125c9c");
         private void Rebind() => throw new global::System.NotImplementedException("RVA 0x5126004");
@@ -28,6 +28,6 @@ namespace Client.Game.Dialogs.Market
         private void OnResourceChanged(global::Assets.Core.Models.Resources.IResource resource, double oldValue, double newValue) => throw new global::System.NotImplementedException("RVA 0x51260f0");
         private void OnSyncResourceChanged(global::Framework.Legacy.Ecs.Resource.IResource resource, long oldAmount, long newAmount) => throw new global::System.NotImplementedException("RVA 0x51260e8");
         private void OnResourceChanged() => throw new global::System.NotImplementedException("RVA 0x51260f0");
-        public CurrencyResourceView() { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.CurrencyResourceView..ctor"); }
+        public CurrencyResourceView() { }
     }
 }

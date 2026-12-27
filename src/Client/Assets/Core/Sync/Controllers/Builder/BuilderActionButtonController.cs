@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Builder
     {
         private readonly global::Assets.Core.Sync.Views.Builder.BuilderActionButtonView _view;
         private readonly global::System.Action<global::UnityEngine.EventSystems.PointerEventData> _callback;
-        public BuilderActionButtonController(global::Assets.Core.Sync.Views.Builder.BuilderActionButtonView view, global::System.Action<global::UnityEngine.EventSystems.PointerEventData> callback) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.BuilderActionButtonController..ctor"); }
+        public BuilderActionButtonController(global::Assets.Core.Sync.Views.Builder.BuilderActionButtonView view, global::System.Action<global::UnityEngine.EventSystems.PointerEventData> callback) { }
         public void SetActive(bool active) => throw new global::System.NotImplementedException("RVA 0x5692cdc");
         protected void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5692cfc");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5692d1c");

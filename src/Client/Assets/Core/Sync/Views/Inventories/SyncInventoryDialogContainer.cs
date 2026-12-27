@@ -70,6 +70,6 @@ namespace Assets.Core.Sync.Views.Inventories
         {
             get => throw new global::System.NotImplementedException("RVA 0x5431d70");
         }
-        public SyncInventoryDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.SyncInventoryDialogContainer..ctor"); }
+        public SyncInventoryDialogContainer() { }
     }
 }

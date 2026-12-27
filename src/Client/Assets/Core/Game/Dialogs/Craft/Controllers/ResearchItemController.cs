@@ -211,7 +211,7 @@ namespace Assets.Core.Game.Dialogs.Craft.Controllers
         // PORTED_RVA: 0x5220f6c
         private void OnClick()
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             _craftViewModel.RecipeSelection.Item = _recipeDescription;
         }
 

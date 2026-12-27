@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Storage
         private readonly global::Assets.Core.Sync.Controllers.Inventories.InventoriesContext _context;
         private readonly global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel _player;
         private global::Assets.Core.Sync.Controllers.Inventories.Storage.StorageInventoryController _storageSelectedInventoryController;
-        public StorageInventoriesController(global::LdoeClient.Models.Battle.Entities.Storage.IStorageModel model, global::Assets.Core.Sync.Views.Inventories.Storage.StorageInventoryView view, global::Assets.Core.Sync.Controllers.Inventories.InventoriesContext context, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Storage.StorageInventoriesController..ctor"); }
+        public StorageInventoriesController(global::LdoeClient.Models.Battle.Entities.Storage.IStorageModel model, global::Assets.Core.Sync.Views.Inventories.Storage.StorageInventoryView view, global::Assets.Core.Sync.Controllers.Inventories.InventoriesContext context, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player) { }
         private global::Assets.Core.Sync.Controllers.Inventories.Storage.StorageInventoryController CreateInventoryController() => throw new global::System.NotImplementedException("RVA 0x5614934");
         private void OnSelectedChanged(global::LdoeClient.Models.Battle.Entities.Storage.IStorageInventoryModel inventory) => throw new global::System.NotImplementedException("RVA 0x5614cd4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5614dd4");

@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Apartment
         private readonly global::LdoeClient.Models.Battle.IEntitiesModel _entitiesModel;
         private readonly global::Assets.Core.Sync.Views.Apartment.ApartmentView _view;
         private global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel _player;
-        public ApartmentLikePosterTargetController(global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel, global::Assets.Core.Sync.Views.Apartment.ApartmentView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.ApartmentLikePosterTargetController..ctor"); }
+        public ApartmentLikePosterTargetController(global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel, global::Assets.Core.Sync.Views.Apartment.ApartmentView view) { }
         private void OnValueChanged(string entityId, bool oldValue, bool newValue) => throw new global::System.NotImplementedException("RVA 0x575e460");
         private void UpdateTargetTrigger() => throw new global::System.NotImplementedException("RVA 0x575e464");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x575e62c");

@@ -38,6 +38,6 @@ namespace Assets.Core.Game.Dialogs.SuperGame
         public void SetOpen(global::Assets.Core.Game.Dialogs.SuperGame.GameCoinType type) => throw new global::System.NotImplementedException("RVA 0x4dd72bc");
         private global::System.Collections.IEnumerator PlayDropSound() => throw new global::System.NotImplementedException("RVA 0x4dd7490");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4dd7524");
-        public GameCoin() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.SuperGame.GameCoin..ctor"); }
+        public GameCoin() { }
     }
 }

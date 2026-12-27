@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel
             get => throw new global::System.NotImplementedException("RVA 0x51cdba8");
         }
         public void SetPriceButtonView(int amount, global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x51cdbb0");
-        public PriceWithFreeStateButtonContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.PriceWithFreeStateButtonContainer..ctor"); }
+        public PriceWithFreeStateButtonContainer() { }
     }
 }

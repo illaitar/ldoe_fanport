@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Container
         public void SetCount(double count) => throw new global::System.NotImplementedException("RVA 0x49f92b4");
         public void SetActiveIcon(bool isActive) => throw new global::System.NotImplementedException("RVA 0x49f9350");
         public void SetIcon(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x49f93e0");
-        public NotifyContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Container.NotifyContainer..ctor"); }
+        public NotifyContainer() { }
     }
 }

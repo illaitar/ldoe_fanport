@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Search
         public void Init(global::Assets.Core.Manager.ObjectsCacheManager cacheManager) => throw new global::System.NotImplementedException("RVA 0x5420b58");
         public void SetName(string friendName, long index) => throw new global::System.NotImplementedException("RVA 0x5420b60");
         public void SetRank(string term) => throw new global::System.NotImplementedException("RVA 0x5420c00");
-        public ClanMemberShortView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Search.ClanMemberShortView..ctor"); }
+        public ClanMemberShortView() { }
     }
 }

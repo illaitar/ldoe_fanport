@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Apartment
         private readonly global::LdoeClient.Models.Apartment.Permissions.IApartmentPermissionInputModel _input;
         private readonly global::LdoeClient.Senders.Apartment.ApartmentPermissionSender _sender;
         private readonly global::Framework.Legacy.Core.Callbacks.ICallbacks _callbacks;
-        public ApartmentPermissionSendController(global::LdoeClient.Models.Apartment.Permissions.IApartmentPermissionSendModel permissionSend, global::LdoeClient.Models.Apartment.Permissions.IApartmentPermissionInputModel input, global::LdoeClient.Senders.Apartment.ApartmentPermissionSender sender) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.ApartmentPermissionSendController..ctor"); }
+        public ApartmentPermissionSendController(global::LdoeClient.Models.Apartment.Permissions.IApartmentPermissionSendModel permissionSend, global::LdoeClient.Models.Apartment.Permissions.IApartmentPermissionInputModel input, global::LdoeClient.Senders.Apartment.ApartmentPermissionSender sender) { }
         private void OnEventNeedSend() => throw new global::System.NotImplementedException("RVA 0x575f830");
         private void CheckNeedSend() => throw new global::System.NotImplementedException("RVA 0x575f8f4");
         private void Send() => throw new global::System.NotImplementedException("RVA 0x575f834");

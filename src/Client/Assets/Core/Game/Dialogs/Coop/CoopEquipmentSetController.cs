@@ -21,7 +21,7 @@ namespace Assets.Core.Game.Dialogs.Coop
         private readonly global::Framework.Legacy.Ecs.Resource.IResource _currencyResource;
         private global::Assets.Core.Game.Battle.Character.CharacterGenerationData _generationData;
         public event global::System.Action<bool> SwitchEquipStateChanged;
-        public CoopEquipmentSetController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.CoopEquipmentRentDialogViewDescription dialogViewDescription, global::Models.Model.ClanCoop.ClanCoopSetDescription setDescription, global::Assets.Core.Game.Dialogs.Coop.CoopEquipmentSetDescription dialogSetDescription, global::Assets.Core.Game.Dialogs.Coop.CoopEquipmentSetContainer container, global::Models.Rewards.EntityContext syncEntityContext) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopEquipmentSetController..ctor"); }
+        public CoopEquipmentSetController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.CoopEquipmentRentDialogViewDescription dialogViewDescription, global::Models.Model.ClanCoop.ClanCoopSetDescription setDescription, global::Assets.Core.Game.Dialogs.Coop.CoopEquipmentSetDescription dialogSetDescription, global::Assets.Core.Game.Dialogs.Coop.CoopEquipmentSetContainer container, global::Models.Rewards.EntityContext syncEntityContext) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x5229428");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x522aa64");
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x522a7e0");

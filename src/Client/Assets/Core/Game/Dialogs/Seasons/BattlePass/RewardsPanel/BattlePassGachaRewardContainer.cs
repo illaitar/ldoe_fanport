@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassLineGachaItemController RewardItem;
         public int RewardItemWidth;
         public int RewardPadding;
-        public BattlePassGachaRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassGachaRewardContainer..ctor"); }
+        public BattlePassGachaRewardContainer() { }
     }
 }

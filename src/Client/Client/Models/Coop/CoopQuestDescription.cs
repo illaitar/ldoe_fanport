@@ -7,6 +7,6 @@ namespace Client.Models.Coop
     {
         public string Title { get; }
         public global::System.Collections.Generic.List<string> Tasks { get; }
-        public CoopQuestDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Models.Coop.CoopQuestDescription..ctor"); }
+        public CoopQuestDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

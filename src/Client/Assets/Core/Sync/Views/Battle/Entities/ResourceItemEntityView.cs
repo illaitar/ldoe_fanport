@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
         }
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x54b8264");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x54b8290");
-        public ResourceItemEntityView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.ResourceItemEntityView..ctor"); }
+        public ResourceItemEntityView() { }
     }
 }

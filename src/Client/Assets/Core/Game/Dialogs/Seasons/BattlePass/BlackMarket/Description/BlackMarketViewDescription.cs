@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description
         public string ShopDialogId { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement ResetRequirement { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward ResetReward { get; }
-        public BlackMarketViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description.BlackMarketViewDescription..ctor"); }
+        public BlackMarketViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

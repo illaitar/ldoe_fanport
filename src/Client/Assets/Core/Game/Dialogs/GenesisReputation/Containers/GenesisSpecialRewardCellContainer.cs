@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Containers
         public global::Assets.Core.Game.Dialogs.GenesisReputation.Controllers.GenesisRewardController RewardController;
         public global::Assets.Core.Game.UI.State.StateGroup RewardState;
         public global::TMPro.CustomText LevelLabel;
-        public GenesisSpecialRewardCellContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Containers.GenesisSpecialRewardCellContainer..ctor"); }
+        public GenesisSpecialRewardCellContainer() { }
     }
 }

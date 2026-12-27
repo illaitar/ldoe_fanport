@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views.Packs.ShowRewards
     {
         public string ResourceId { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount Amount { get; }
-        public SyncResourceDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShowRewards.SyncResourceDescription..ctor"); }
+        public SyncResourceDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

@@ -9,7 +9,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         private global::Assets.Core.Models.Shop.Model.IPurchasedShopPackModel _purchasedShopPackModel;
         public ShopPackModelLimitedLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackModelLimitedLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackLimitedContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackModelLimitedLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackLimitedContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackModelLimitedLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x49149dc");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x49151c8");
+        public override void Update() { }
         private void OnModelChanged(object sender, global::System.EventArgs e) => throw new global::System.NotImplementedException("RVA 0x49151cc");
         private bool IsRelevant() => throw new global::System.NotImplementedException("RVA 0x4914b0c");
         private void DrawLimit() => throw new global::System.NotImplementedException("RVA 0x4914c74");

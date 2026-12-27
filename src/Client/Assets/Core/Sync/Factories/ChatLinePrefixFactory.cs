@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.Factories
     public class ChatLinePrefixFactory : global::Assets.Core.Sync.Factories.IChatLinePrefixFactory
     {
         public string Create(string id) => throw new global::System.NotImplementedException("RVA 0x551da8c");
-        public ChatLinePrefixFactory() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Factories.ChatLinePrefixFactory..ctor"); }
+        public ChatLinePrefixFactory() { }
     }
 }

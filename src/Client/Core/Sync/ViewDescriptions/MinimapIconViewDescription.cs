@@ -8,6 +8,6 @@ namespace Core.Sync.ViewDescriptions
     {
         public string Id;
         public global::UnityEngine.Mesh Mesh;
-        public MinimapIconViewDescription() { throw new global::System.NotImplementedException("RVA Core.Sync.ViewDescriptions.MinimapIconViewDescription..ctor"); }
+        public MinimapIconViewDescription() { }
     }
 }

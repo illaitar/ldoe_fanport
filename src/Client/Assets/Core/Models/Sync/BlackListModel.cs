@@ -22,7 +22,7 @@ namespace Assets.Core.Models.Sync
         {
             get => throw new global::System.NotImplementedException("RVA 0x5b9e1a8");
         }
-        public BlackListModel(global::Models.Model.Tag.ITagDescription tagDescription, global::System.Collections.Generic.IList<string> list) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.BlackListModel..ctor"); }
+        public BlackListModel(global::Models.Model.Tag.ITagDescription tagDescription, global::System.Collections.Generic.IList<string> list) { }
         public bool Add(string tagName, long tagIndex) => throw new global::System.NotImplementedException("RVA 0x5b9db94");
         public bool Add(global::LdoeClient.Models.Chat.MessageValue.TagValues.TagValue tagValue) => throw new global::System.NotImplementedException("RVA 0x5b9db94");
         public void Remove(string battleTag) => throw new global::System.NotImplementedException("RVA 0x5b9de9c");

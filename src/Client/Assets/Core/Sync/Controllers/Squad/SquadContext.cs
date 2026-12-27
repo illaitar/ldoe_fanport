@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Controllers.Squad
         {
             get => throw new global::System.NotImplementedException("RVA 0x5589294");
         }
-        public SquadContext(global::LdoeClient.Models.Battle.IWorldBattleCharactersModel characters, global::LdoeClient.Models.Battle.IEntitiesModel entities, global::Assets.Core.Manager.IObjectsCacheManager cacheManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Squad.SquadContext..ctor"); }
+        public SquadContext(global::LdoeClient.Models.Battle.IWorldBattleCharactersModel characters, global::LdoeClient.Models.Battle.IEntitiesModel entities, global::Assets.Core.Manager.IObjectsCacheManager cacheManager) { }
     }
 }

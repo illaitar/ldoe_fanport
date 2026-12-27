@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.Views.Ui
     public class UiSelector
     {
         public readonly global::LdoeClient.Utils.Selection<global::Assets.Core.Sync.Views.Ui.IUiSelectView> CurrentSelected;
-        public UiSelector() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.UiSelector..ctor"); }
+        public UiSelector() { }
     }
 }

@@ -16,7 +16,7 @@ namespace Assets.Core.Game.Dialogs.SuperGame
         private float _shadowDistance;
         private float _sunLightIntensity;
         private readonly bool _normalScreen;
-        public SuperGameSetup(global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.SuperGame.SuperGameSetup..ctor"); }
+        public SuperGameSetup(global::Assets.Core.Manager.GameManager manager) { }
         public void Init() => throw new global::System.NotImplementedException("RVA 0x4ddb924");
         private void SetupSuperGame() => throw new global::System.NotImplementedException("RVA 0x4ddcc90");
         private void ResetSuperGame() => throw new global::System.NotImplementedException("RVA 0x4ddcddc");

@@ -9,8 +9,8 @@ namespace Assets.Core.Sync.Controllers.GlobalMap
         private readonly global::UnityEngine.Vector3 _first;
         private readonly global::UnityEngine.Vector3 _second;
         private readonly global::UnityEngine.Vector3 _end;
-        public CubicSpline(global::UnityEngine.Vector3 start, global::UnityEngine.Vector3 end) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.GlobalMap.CubicSpline..ctor"); }
-        public CubicSpline(global::UnityEngine.Vector3 start, global::UnityEngine.Vector3 firstPivot, global::UnityEngine.Vector3 secondPivot, global::UnityEngine.Vector3 end) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.GlobalMap.CubicSpline..ctor"); }
+        public CubicSpline(global::UnityEngine.Vector3 start, global::UnityEngine.Vector3 end) { }
+        public CubicSpline(global::UnityEngine.Vector3 start, global::UnityEngine.Vector3 firstPivot, global::UnityEngine.Vector3 secondPivot, global::UnityEngine.Vector3 end) { }
         public global::System.Collections.Generic.List<global::UnityEngine.Vector3> GetPoints() => throw new global::System.NotImplementedException("RVA 0x564b8cc");
         public global::UnityEngine.Vector3 GetPoint(float normalizedPosition) => throw new global::System.NotImplementedException("RVA 0x5649c1c");
     }

@@ -32,6 +32,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         public override global::System.ValueTuple<bool, int, string> GetNotificationState(global::Assets.Core.Models.Shop.ShopAbonement.Circuit circuit) => throw new global::System.NotImplementedException("RVA 0x4e3b82c");
         public override bool GetAnimationState() => throw new global::System.NotImplementedException("RVA 0x4e3b8a4");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4e3b968");
-        public BattlePassShopPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopPanelController..ctor"); }
+        public BattlePassShopPanelController() { }
     }
 }

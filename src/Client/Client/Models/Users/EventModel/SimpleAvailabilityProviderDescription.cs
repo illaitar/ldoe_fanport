@@ -44,7 +44,7 @@ namespace Client.Models.Users.EventModel
             : base(string.Empty, descrNode)
         {
             GlobalTimer = descrNode.ContainsKey("global_timer")
-                ? BuildTypedDescription<IGlobalTimerDescription>(descrNode.GetNode("global_timer"))
+                ? BuildTypedDescription<IGlobalTimerDescription>(string.Empty, descrNode.GetNode("global_timer"))
                 : null;
             TutorCompletionRequired = descrNode.GetBool("tutor_completion_required", false);
             TutorQuest = descrNode.GetString("tutor_quest", "tutor_ch_3_quest_3");

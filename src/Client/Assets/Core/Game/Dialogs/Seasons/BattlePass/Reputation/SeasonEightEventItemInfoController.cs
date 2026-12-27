@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         private void UpdateView(global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.SeasonEightEventItemViewDescription newItem) => throw new global::System.NotImplementedException("RVA 0x4e88f50");
         public void UpdateView() => throw new global::System.NotImplementedException("RVA 0x4e88f50");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e88f9c");
-        public SeasonEightEventItemInfoController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.SeasonEightEventItemInfoController..ctor"); }
+        public SeasonEightEventItemInfoController() { }
     }
 }

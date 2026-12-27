@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Dialogs.Seasons
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e2d08c");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e2d208");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e2d234");
-        public AnnounceRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.AnnounceRewardController..ctor"); }
+        public AnnounceRewardController() { }
     }
 }

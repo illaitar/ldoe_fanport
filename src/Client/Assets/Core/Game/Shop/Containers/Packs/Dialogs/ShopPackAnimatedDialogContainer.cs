@@ -47,6 +47,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         public void SetProfit(string profit) => throw new global::System.NotImplementedException("RVA 0x49ea39c");
         public void HideProfit() => throw new global::System.NotImplementedException("RVA 0x49ea3a0");
         public void DrawRank(string rank) => throw new global::System.NotImplementedException("RVA 0x49ea3a4");
-        public ShopPackAnimatedDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackAnimatedDialogContainer..ctor"); }
+        public ShopPackAnimatedDialogContainer() { }
     }
 }

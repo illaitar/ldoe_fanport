@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Views.Inventories.Storage
         private void OnEventPointerClick(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5433c3c");
         public void AddListeners() => throw new global::System.NotImplementedException("RVA 0x5433c58");
         public void RemoveListeners() => throw new global::System.NotImplementedException("RVA 0x5433ce8");
-        public StorageNotificationView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.Storage.StorageNotificationView..ctor"); }
+        public StorageNotificationView() { }
     }
 }

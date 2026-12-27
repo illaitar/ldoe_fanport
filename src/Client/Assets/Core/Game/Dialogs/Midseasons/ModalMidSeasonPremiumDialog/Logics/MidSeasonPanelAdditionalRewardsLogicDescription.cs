@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog.Logics
     {
         public global::System.Collections.Generic.List<string> RewardsSpriteIds { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount> RewardsAmounts { get; }
-        public MidSeasonPanelAdditionalRewardsLogicDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog.Logics.MidSeasonPanelAdditionalRewardsLogicDescription..ctor"); }
+        public MidSeasonPanelAdditionalRewardsLogicDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

@@ -35,6 +35,6 @@ namespace Assets.Core.Sync.Views.Inventories
         {
             get => throw new global::System.NotImplementedException("RVA 0x542e0c0");
         }
-        public ChestButtonsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.ChestButtonsView..ctor"); }
+        public ChestButtonsView() { }
     }
 }

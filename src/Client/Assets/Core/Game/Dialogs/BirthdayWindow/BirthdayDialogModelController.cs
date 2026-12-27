@@ -17,7 +17,7 @@ namespace Assets.Core.Game.Dialogs.BirthdayWindow
         private global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogCard _lastOpenedCard;
         private bool _needToReset;
         private bool _rerollButtonClicked;
-        public BirthdayDialogModelController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Users.PlayerStorageModel storageModel, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogDescription description, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogModelView modelView, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogModelController..ctor"); }
+        public BirthdayDialogModelController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Users.PlayerStorageModel storageModel, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogDescription description, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogModelView modelView, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x52a0ce4");
         private void DrawFromSavedPositions() => throw new global::System.NotImplementedException("RVA 0x52a186c");
         private void OnCellClicked(global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogCard card) => throw new global::System.NotImplementedException("RVA 0x52a1eec");

@@ -12,7 +12,7 @@ namespace Client.Models.Sync.SpentSyncResources
         {
             get => throw new global::System.NotImplementedException("RVA 0x4a28fe4");
         }
-        public SyncResourceEventActionDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Models.Sync.SpentSyncResources.SyncResourceEventActionDescription..ctor"); }
+        public SyncResourceEventActionDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public global::Common.ReactCore.IController BuildResourceEventHandler(global::Assets.Core.Models.Entity.EntityContext context) => throw new global::System.NotImplementedException("RVA 0x4a296e4");
     }
 }

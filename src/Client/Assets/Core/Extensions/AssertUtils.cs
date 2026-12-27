@@ -25,14 +25,14 @@ namespace Assets.Core.Extensions
         public static TResult AssertIsTrue<TResult>(this global::System.Nullable<TResult> value, string message) where TResult : struct
         {
             _ = global::Assets.Core.Any.Platform.CurrentBuild;
-            return value.Value;
+            return value.GetValueOrDefault();
         }
 
         // PORTED_RVA: 0x64f6884
         public static TResult AssertIsTrue<TResult, TParam>(this global::System.Nullable<TResult> value, string message, TParam param) where TResult : struct
         {
             _ = global::Assets.Core.Any.Platform.CurrentBuild;
-            return value.Value;
+            return value.GetValueOrDefault();
         }
     }
 }

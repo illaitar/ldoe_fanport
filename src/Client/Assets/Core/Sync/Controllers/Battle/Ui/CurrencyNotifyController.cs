@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Ui
         private readonly global::Assets.Core.Sync.Utils.IHudManager _hudManager;
         private readonly global::UnityEngine.Transform _transform;
         private readonly global::UnityEngine.Transform _alternativeTransform;
-        public CurrencyNotifyController(global::LdoeClient.Models.Fields.IResourceField resource, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription viewDescription, global::Assets.Core.Sync.Controllers.FollowStatus.SyncStatusController statusController, global::Assets.Core.Sync.Utils.IHudManager hudManager, global::UnityEngine.Transform transform, global::UnityEngine.Transform alternativeTransform) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Ui.CurrencyNotifyController..ctor"); }
+        public CurrencyNotifyController(global::LdoeClient.Models.Fields.IResourceField resource, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription viewDescription, global::Assets.Core.Sync.Controllers.FollowStatus.SyncStatusController statusController, global::Assets.Core.Sync.Utils.IHudManager hudManager, global::UnityEngine.Transform transform, global::UnityEngine.Transform alternativeTransform) { }
         private void OnValueChanged(string entityId, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x56b3fd8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56b4208");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56b42f8");

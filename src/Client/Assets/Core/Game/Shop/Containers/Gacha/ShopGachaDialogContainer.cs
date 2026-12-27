@@ -22,6 +22,6 @@ namespace Assets.Core.Game.Shop.Containers.Gacha
         public global::I2.Loc.Localize GachaTitle;
         public global::I2.Loc.Localize GachaLocilizeName;
         public global::TMPro.CustomText GachasAmount;
-        public ShopGachaDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Gacha.ShopGachaDialogContainer..ctor"); }
+        public ShopGachaDialogContainer() { }
     }
 }

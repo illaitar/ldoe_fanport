@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Ui
         private readonly global::Assets.Assets.Core.Sync.Views.Ui.LocationLootView _locationLootView;
         private readonly global::LdoeClient.Models.Battle.IBattleModel _battleModel;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogs;
-        public SyncLocationLootController(global::Assets.Assets.Core.Sync.Views.Ui.LocationLootView locationLootView, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.SyncLocationLootController..ctor"); }
+        public SyncLocationLootController(global::Assets.Assets.Core.Sync.Views.Ui.LocationLootView locationLootView, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { }
         private float GetBonus(int partySize) => throw new global::System.NotImplementedException("RVA 0x553c530");
         private void CheckPartyBonus() => throw new global::System.NotImplementedException("RVA 0x553c830");
         private void LocationLootViewOnEventPointerClick() => throw new global::System.NotImplementedException("RVA 0x553c860");

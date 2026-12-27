@@ -7,6 +7,6 @@ namespace Assets.Core.Sync.Views.Social.Friends
     {
         public override void Select(bool isSelected) => throw new global::System.NotImplementedException("RVA 0x541dd70");
         public override void Enable(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x541dd74");
-        public FriendActionView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Friends.FriendActionView..ctor"); }
+        public FriendActionView() { }
     }
 }

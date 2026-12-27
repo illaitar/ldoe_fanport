@@ -6,7 +6,7 @@ namespace Assets.Core.Models.Sync.Mailbox.Strings
     public class TermStringProvider : global::Assets.Core.Models.Sync.Mailbox.Strings.StringProvider
     {
         private string _term;
-        public TermStringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.Strings.TermStringProvider..ctor"); }
+        public TermStringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
         public override string GetString(global::Assets.Core.Models.Entity.EntityContext context) => throw new global::System.NotImplementedException("RVA 0x5bb2d84");
     }
 }

@@ -280,8 +280,8 @@ namespace LocalPackages.Producer.Tasks
 
             viewConfig["ambient_sounds"] = new List<object>
             {
-                "sounds/abient_night",
-                "sounds/abient_night"
+                "sounds_abient_night",
+                "sounds_abient_night"
             };
         }
 

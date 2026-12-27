@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         private const int DisableState = 0;
         private const int ActiveState = 1;
         public void UpdateView(bool hasModules, string modulesText) => throw new global::System.NotImplementedException("RVA 0x49bf880");
-        public ShopPackItemModuleCountView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackItemModuleCountView..ctor"); }
+        public ShopPackItemModuleCountView() { }
     }
 }

@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Views.MysteryBoxes
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount Weight { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward Reward { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement AvailabilityRequirement { get; }
-        public InfinityShopMysteryVariantDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.MysteryBoxes.InfinityShopMysteryVariantDescription..ctor"); }
+        public InfinityShopMysteryVariantDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

@@ -29,6 +29,6 @@ namespace Assets.Core.Game.Dialogs.EventQuestsBoard
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x51996d4");
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x519a7cc");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x519a9c8");
-        public EventQuestsBoardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventQuestsBoard.EventQuestsBoardController..ctor"); }
+        public EventQuestsBoardController() { }
     }
 }

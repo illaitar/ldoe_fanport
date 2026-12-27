@@ -134,7 +134,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.Buttons.SeasonButton
         // PORTED_RVA: 0x4d161f4
         protected override void StateDeactivated()
         {
-            Manager.SoundManager.PlaySound("sounds/interface/main_click");
+            Manager.SoundManager.PlaySound("sounds_interface_main_click");
             var param = new Dictionary<string, object>
             {
                 { "start_tab", "battlepass" }

@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Controllers.Customization
         {
             get => throw new global::System.NotImplementedException("RVA 0x567ac18");
         }
-        public SyncCustomizationContext(global::Assets.Core.Manager.GameManager manager, global::LdoeClient.Senders.ChangeAppearanceMessageSender changeAppearanceMessageSender) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Customization.SyncCustomizationContext..ctor"); }
+        public SyncCustomizationContext(global::Assets.Core.Manager.GameManager manager, global::LdoeClient.Senders.ChangeAppearanceMessageSender changeAppearanceMessageSender) { }
     }
 }

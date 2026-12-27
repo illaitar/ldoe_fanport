@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs.Tasks.Dormitory
         private readonly global::TMPro.CustomText _description;
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
         private readonly string[] _priceDescriptions;
-        public DormitoryRentPricesController(global::LdoeClient.Utils.Selection<int> selection, global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.DormitoryRent.DormitoryRentPriceView> views, global::TMPro.CustomText description, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.Tasks.Dormitory.DormitoryRentPricesController..ctor"); }
+        public DormitoryRentPricesController(global::LdoeClient.Utils.Selection<int> selection, global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.DormitoryRent.DormitoryRentPriceView> views, global::TMPro.CustomText description, global::Assets.Core.Manager.ISoundManager soundManager) { }
         private void SetPriceSelected(int index, bool value) => throw new global::System.NotImplementedException("RVA 0x551840c");
         private void OnSelected(global::LdoeClient.Utils.Selection<int> self, int oldItem, int newItem) => throw new global::System.NotImplementedException("RVA 0x551849c");
         private void OnClicked(int index) => throw new global::System.NotImplementedException("RVA 0x5518584");

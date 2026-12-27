@@ -6,7 +6,7 @@ namespace Assets.Core.Game.Shop.PackDialogOpeners
     public abstract class ShopPackDialogOpener : global::Assets.Core.Game.Shop.PackDialogOpeners.IShopPackDialogOpener
     {
         protected readonly global::Assets.Core.Manager.GameManager _manager;
-        protected ShopPackDialogOpener(global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackDialogOpeners.ShopPackDialogOpener..ctor"); }
+        protected ShopPackDialogOpener(global::Assets.Core.Manager.GameManager manager) { }
         public abstract void OpenDialog(global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription packViewDescription, global::System.Collections.Generic.IDictionary<string, object> param = default);
     }
 }

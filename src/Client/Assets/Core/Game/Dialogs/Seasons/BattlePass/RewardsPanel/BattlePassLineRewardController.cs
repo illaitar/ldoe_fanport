@@ -29,6 +29,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         public int GetItemPosition(int itemPosition) => throw new global::System.NotImplementedException("RVA 0x4e4acac");
         public void SetStates(bool freeClaimed, bool premiumClaimed, bool isPremium, int freeRewardsClaimedAtLevel, int premiumRewardsClaimedAtLevel) => throw new global::System.NotImplementedException("RVA 0x4e4c220");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e50744");
-        public BattlePassLineRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassLineRewardController..ctor"); }
+        public BattlePassLineRewardController() { }
     }
 }

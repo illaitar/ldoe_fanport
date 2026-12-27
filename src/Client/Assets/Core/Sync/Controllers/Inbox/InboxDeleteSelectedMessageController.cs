@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inbox
         private readonly global::UnityEngine.UI.Button _deleteButton;
         private readonly global::LdoeClient.Models.Mailbox.IMailboxModel _mailbox;
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
-        public InboxDeleteSelectedMessageController(global::UnityEngine.UI.Button deleteButton, global::LdoeClient.Models.Mailbox.IMailboxModel mailbox, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inbox.InboxDeleteSelectedMessageController..ctor"); }
+        public InboxDeleteSelectedMessageController(global::UnityEngine.UI.Button deleteButton, global::LdoeClient.Models.Mailbox.IMailboxModel mailbox, global::Assets.Core.Manager.ISoundManager soundManager) { }
         private void OnButtonClick() => throw new global::System.NotImplementedException("RVA 0x5644e18");
         private void OnMessageSelectedChanged(global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel message) => throw new global::System.NotImplementedException("RVA 0x5644fc8");
         private void OnMessageRemoved(global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel message) => throw new global::System.NotImplementedException("RVA 0x5644fe8");

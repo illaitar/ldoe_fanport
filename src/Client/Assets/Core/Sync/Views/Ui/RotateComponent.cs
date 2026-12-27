@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Views.Ui
             get => throw new global::System.NotImplementedException("RVA 0x5411f44");
             set => throw new global::System.NotImplementedException("RVA 0x5411f4c");
         }
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x5411e6c");
-        public RotateComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.RotateComponent..ctor"); }
+        public void Update() { }
+        public RotateComponent() { }
     }
 }

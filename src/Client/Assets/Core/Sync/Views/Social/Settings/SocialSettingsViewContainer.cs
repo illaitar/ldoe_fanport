@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views.Social.Settings
         {
             get => throw new global::System.NotImplementedException("RVA 0x541c070");
         }
-        public SocialSettingsViewContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Settings.SocialSettingsViewContainer..ctor"); }
+        public SocialSettingsViewContainer() { }
     }
 }

@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
     {
         private readonly global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer _container;
         public event global::System.Action InventoryEmptied;
-        public LootInventoryEmptiedController(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.LootInventoryEmptiedController..ctor"); }
+        public LootInventoryEmptiedController(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container) { }
         public bool IsEmpty() => throw new global::System.NotImplementedException("RVA 0x5747c84");
         private void OnInventoryEmptied() => throw new global::System.NotImplementedException("RVA 0x5747e38");
         private void OnServerRemoved(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container, bool instance) => throw new global::System.NotImplementedException("RVA 0x5748058");

@@ -25,7 +25,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         public string ClaimFloatingStorageDialogPlaceAnalytics { get; }
         public string ClaimFloatingStorageNotificationText { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement ClaimStorageButtonRequirement { get; }
-        public FloatingChestInventoriesViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestInventoriesViewDescription..ctor"); }
+        public FloatingChestInventoriesViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
         private global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount BuildAmount(params object[] param) => throw new global::System.NotImplementedException("RVA 0x4e798b4");
         private global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement BuildRequirement(global::System.Collections.Generic.IDictionary<string, object> requirementNode) => throw new global::System.NotImplementedException("RVA 0x4e79938");
     }

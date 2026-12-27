@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.Challenges
         public global::Assets.Core.Game.Dialogs.Challenges.ChallengesDialogItemReward[] Rewards;
         public void Setup(int place) => throw new global::System.NotImplementedException("RVA 0x5279bb0");
         protected override void OnHidden() => throw new global::System.NotImplementedException("RVA 0x527b994");
-        public TournamentRewardsDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Challenges.TournamentRewardsDialog..ctor"); }
+        public TournamentRewardsDialog() { }
     }
 }

@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.ShipEventPanel
         public string ButtonTerm { get; private set; }
         public string ButtonUnavailableTipTerm { get; private set; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement ButtonTipRequirement { get; private set; }
-        public OpenOverlayDialogDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.ShipEventPanel.OpenOverlayDialogDescription..ctor"); }
+        public OpenOverlayDialogDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

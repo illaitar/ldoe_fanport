@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.Views.AutoPass
         public void SetRarity(global::Assets.Core.Game.Dialogs.GoToLocation.AutoPassingCellType rarity) => throw new global::System.NotImplementedException("RVA 0x54c5830");
         public void SetReadyToAnimate(bool ready) => throw new global::System.NotImplementedException("RVA 0x54c5838");
         public void PlayAnimation() => throw new global::System.NotImplementedException("RVA 0x54c5840");
-        public AutoPassItemRewardView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.AutoPass.AutoPassItemRewardView..ctor"); }
+        public AutoPassItemRewardView() { }
     }
 }

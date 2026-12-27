@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
         [global::UnityEngine.SerializeField]
         private global::UnityEngine.UI.Image _icon;
         public void SetBonus(global::System.Nullable<global::System.ValueTuple<string, global::UnityEngine.Sprite>> info) => throw new global::System.NotImplementedException("RVA 0x4dde144");
-        public SubscriptionItemBonusContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.SubscriptionItemBonusContainer..ctor"); }
+        public SubscriptionItemBonusContainer() { }
     }
 }

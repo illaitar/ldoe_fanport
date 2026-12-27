@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x52bee4c");
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x52bee78");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x52befe8");
-        public MercenaryRarityContractItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.MercenaryRarityContractItemController..ctor"); }
+        public MercenaryRarityContractItemController() { }
     }
 }

@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Controllers
         public void Show() => throw new global::System.NotImplementedException("RVA 0x51e2a48");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x51e2a58");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51e2a68");
-        public CalendarLockController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Controllers.CalendarLockController..ctor"); }
+        public CalendarLockController() { }
     }
 }

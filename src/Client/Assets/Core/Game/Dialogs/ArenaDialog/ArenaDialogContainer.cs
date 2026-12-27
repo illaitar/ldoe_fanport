@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.ArenaDialog
         public global::Assets.Core.Game.Shop.RewardInfo.RewardCell[] RewardCells;
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.Dialogs.ArenaDialog.ArenaDialogItemController[] Items;
-        public ArenaDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.ArenaDialog.ArenaDialogContainer..ctor"); }
+        public ArenaDialogContainer() { }
     }
 }

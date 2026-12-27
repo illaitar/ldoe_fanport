@@ -32,6 +32,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Collections
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x4e81264");
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x4e8162c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e822dc");
-        public CollectionEventPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Collections.CollectionEventPanelController..ctor"); }
+        public CollectionEventPanelController() { }
     }
 }

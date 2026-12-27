@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers
         private class SubscriptionComparer : global::System.Collections.Generic.IComparer<global::Assets.Core.Sync.Views.Dialog.StorageRent.OrderedSubscriptionView>
         {
             public int Compare(global::Assets.Core.Sync.Views.Dialog.StorageRent.OrderedSubscriptionView x, global::Assets.Core.Sync.Views.Dialog.StorageRent.OrderedSubscriptionView y) => throw new global::System.NotImplementedException("RVA 0x5522e5c");
-            public SubscriptionComparer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.StorageSubscriptionReorderModel.SubscriptionComparer..ctor"); }
+            public SubscriptionComparer() { }
         }
 
         protected override global::System.Collections.Generic.IComparer<global::Assets.Core.Sync.Views.Dialog.StorageRent.OrderedSubscriptionView> Comparer { get; }

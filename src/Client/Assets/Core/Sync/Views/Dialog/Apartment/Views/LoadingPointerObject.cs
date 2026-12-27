@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Views
         private void OnEventPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54a1480");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x54a149c");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x54a1538");
-        public LoadingPointerObject() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Views.LoadingPointerObject..ctor"); }
+        public LoadingPointerObject() { }
     }
 }

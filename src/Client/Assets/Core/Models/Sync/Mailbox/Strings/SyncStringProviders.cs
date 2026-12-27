@@ -10,6 +10,6 @@ namespace Assets.Core.Models.Sync.Mailbox.Strings
         {
             get => throw new global::System.NotImplementedException("RVA 0x5bb2c3c");
         }
-        public SyncStringProviders(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.Strings.SyncStringProviders..ctor"); }
+        public SyncStringProviders(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

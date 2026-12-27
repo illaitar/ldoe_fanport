@@ -12,6 +12,6 @@ namespace Assets.Core.Models.Sync.Mailbox.Templates
         public global::Assets.Core.Models.Sync.Mailbox.Templates.StringTemplates.IStringTemplate Sender { get; }
         public global::System.Collections.Generic.List<string> StringProviderArguments { get; }
         public global::System.Collections.Generic.List<string> MessageArguments { get; }
-        protected SyncMailboxLetterTemplate(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.Templates.SyncMailboxLetterTemplate..ctor"); }
+        protected SyncMailboxLetterTemplate(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

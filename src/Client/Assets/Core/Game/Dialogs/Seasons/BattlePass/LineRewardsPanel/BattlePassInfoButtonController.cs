@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel
         public event global::System.Action PointerUpped;
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e56bb0");
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e56bcc");
-        public BattlePassInfoButtonController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel.BattlePassInfoButtonController..ctor"); }
+        public BattlePassInfoButtonController() { }
     }
 }

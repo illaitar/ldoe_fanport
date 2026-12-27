@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inbox
         private class MailboxLetterComparer : global::System.Collections.Generic.IComparer<global::System.ValueTuple<global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel, global::Assets.Core.Sync.Controllers.Inbox.MailboxCollapsedLetterWrapper>>
         {
             public int Compare(global::System.ValueTuple<global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel, global::Assets.Core.Sync.Controllers.Inbox.MailboxCollapsedLetterWrapper> x, global::System.ValueTuple<global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel, global::Assets.Core.Sync.Controllers.Inbox.MailboxCollapsedLetterWrapper> y) => throw new global::System.NotImplementedException("RVA 0x5647818");
-            public MailboxLetterComparer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inbox.InboxMessageListController.MailboxLetterComparer..ctor"); }
+            public MailboxLetterComparer() { }
         }
 
         private readonly global::System.Collections.Generic.Dictionary<global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel, global::Assets.Core.Sync.Controllers.Inbox.InboxMessageCollapsedController> _letters;
@@ -17,7 +17,7 @@ namespace Assets.Core.Sync.Controllers.Inbox
         private readonly global::LdoeClient.Models.Mailbox.IMailboxModel _mailbox;
         private readonly global::Assets.Core.Sync.Controllers.Inbox.LetterWrapperFactory _factory;
         private readonly global::Assets.Core.Sync.Controllers.Inbox.InboxMessageListController.MailboxLetterComparer _letterComparer;
-        public InboxMessageListController(global::Assets.Core.Sync.Views.Inbox.InboxCollapsedMessagesView view, global::Assets.Core.Manager.IObjectsCacheManager cacheManager, global::LdoeClient.Models.Mailbox.IMailboxModel mailbox, global::Assets.Core.Sync.Controllers.Inbox.LetterWrapperFactory factory) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inbox.InboxMessageListController..ctor"); }
+        public InboxMessageListController(global::Assets.Core.Sync.Views.Inbox.InboxCollapsedMessagesView view, global::Assets.Core.Manager.IObjectsCacheManager cacheManager, global::LdoeClient.Models.Mailbox.IMailboxModel mailbox, global::Assets.Core.Sync.Controllers.Inbox.LetterWrapperFactory factory) { }
         private void OnMessageAdded(global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel letter) => throw new global::System.NotImplementedException("RVA 0x5646790");
         private void OnMessageRemoved(global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel letter) => throw new global::System.NotImplementedException("RVA 0x5646f2c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5646fc8");

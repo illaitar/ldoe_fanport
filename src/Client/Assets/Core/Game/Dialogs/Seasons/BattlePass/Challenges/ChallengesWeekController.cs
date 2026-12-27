@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Challenges
         private void ButtonClick() => throw new global::System.NotImplementedException("RVA 0x4e8f93c");
         public void SetVisible(bool visible) => throw new global::System.NotImplementedException("RVA 0x4e8f314");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e8f88c");
-        public ChallengesWeekController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Challenges.ChallengesWeekController..ctor"); }
+        public ChallengesWeekController() { }
     }
 }

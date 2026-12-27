@@ -86,6 +86,6 @@ namespace Assets.Core.Game.Dialogs.BirthdayWindow
         {
             get => throw new global::System.NotImplementedException("RVA 0x52a54f8");
         }
-        public BirthdayDialogUpgradeSkinWindowContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogUpgradeSkinWindowContainer..ctor"); }
+        public BirthdayDialogUpgradeSkinWindowContainer() { }
     }
 }

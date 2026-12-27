@@ -33,6 +33,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x5242498");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x5242524");
         protected override global::UnityEngine.GameObject GetRoot() => throw new global::System.NotImplementedException("RVA 0x524252c");
-        public CoopLeaderboardDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopLeaderboardDialogController..ctor"); }
+        public CoopLeaderboardDialogController() { }
     }
 }

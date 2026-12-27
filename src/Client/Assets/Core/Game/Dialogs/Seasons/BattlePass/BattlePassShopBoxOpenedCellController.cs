@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         public void UpdateSelection(global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopBoxOpenedCellController currentSelection) => throw new global::System.NotImplementedException("RVA 0x4e395d0");
         private void OnItemClicked(global::Assets.Core.Game.Dialogs.OverlayDialogs.RitualDialog.BaseInteractiveDialogItem arg1, string arg2) => throw new global::System.NotImplementedException("RVA 0x4e39d04");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e39db4");
-        public BattlePassShopBoxOpenedCellController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassShopBoxOpenedCellController..ctor"); }
+        public BattlePassShopBoxOpenedCellController() { }
     }
 }

@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.PrizeExchange.Description
         public string ActionId { get; }
         public string Price { get; }
         public global::UnityEngine.Color LabelColor { get; }
-        public PrizeExchangeItemViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.PrizeExchange.Description.PrizeExchangeItemViewDescription..ctor"); }
+        public PrizeExchangeItemViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

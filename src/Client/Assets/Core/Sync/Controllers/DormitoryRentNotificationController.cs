@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers
         private readonly global::LdoeClient.Models.Dormitory.IDormitoryNotificationModel _dormitoryNotificationModel;
         private readonly global::Assets.Core.Models.Sync.Notifications.SideNotificationModel _notificationModel;
         private readonly string _notification;
-        public DormitoryRentNotificationController(global::LdoeClient.Models.Dormitory.IDormitoryNotificationModel dormitoryNotificationModel, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel notificationModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.DormitoryRentNotificationController..ctor"); }
+        public DormitoryRentNotificationController(global::LdoeClient.Models.Dormitory.IDormitoryNotificationModel dormitoryNotificationModel, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel notificationModel) { }
         private void OnShowNotification(long timeLeft) => throw new global::System.NotImplementedException("RVA 0x551ff04");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5520078");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5520168");

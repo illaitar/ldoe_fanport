@@ -26,6 +26,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Amount
         // PORTED_RVA: 0x47e8d00
         protected override double OnGenerate(IEntity entity, IArguments arguments = null)
         {
+            if (entity.Context.Player.SubscriptionsModel == null) return 0.0;
             return entity.Context.Player.SubscriptionsModel.Subscriptions[SubscriptionItemId].ExpireTs * 0.001;
         }
     }

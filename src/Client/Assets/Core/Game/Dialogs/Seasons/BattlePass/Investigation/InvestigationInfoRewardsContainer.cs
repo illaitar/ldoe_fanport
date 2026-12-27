@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation
         public global::UnityEngine.GameObject RewardsContainer;
         public global::UnityEngine.GameObject RewardsLabel;
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationInfoRewardItemController> Rewards;
-        public InvestigationInfoRewardsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationInfoRewardsContainer..ctor"); }
+        public InvestigationInfoRewardsContainer() { }
     }
 }

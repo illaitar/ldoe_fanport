@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs.Tasks.Dormitory
         private readonly global::LdoeClient.Models.Battle.ITickModel _tickModel;
         private readonly global::LdoeClient.Models.Dormitory.IDormitoryModel _dormitoryModel;
         private readonly global::Assets.Core.Sync.Views.Tasks.TaskTimerView _view;
-        public DormitoryTasksTimerController(global::Framework.Legacy.Core.Now.INow now, global::LdoeClient.Models.Battle.ITickModel tickModel, global::LdoeClient.Models.Dormitory.IDormitoryModel dormitoryModel, global::Assets.Core.Sync.Views.Tasks.TaskTimerView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.Tasks.Dormitory.DormitoryTasksTimerController..ctor"); }
+        public DormitoryTasksTimerController(global::Framework.Legacy.Core.Now.INow now, global::LdoeClient.Models.Battle.ITickModel tickModel, global::LdoeClient.Models.Dormitory.IDormitoryModel dormitoryModel, global::Assets.Core.Sync.Views.Tasks.TaskTimerView view) { }
         private void UpdateTime() => throw new global::System.NotImplementedException("RVA 0x5518708");
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x55188cc");
         private void OnTsChanged() => throw new global::System.NotImplementedException("RVA 0x55188d0");

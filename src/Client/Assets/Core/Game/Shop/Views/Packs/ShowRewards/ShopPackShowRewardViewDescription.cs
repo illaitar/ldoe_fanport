@@ -5,7 +5,7 @@ namespace Assets.Core.Game.Shop.Views.Packs.ShowRewards
 {
     public abstract class ShopPackShowRewardViewDescription : global::Assets.Core.Models.Description.TypedDescription, global::Assets.Core.Game.Shop.Views.Packs.ShowRewards.IShopPackShowRewardViewDescription, global::Assets.Core.Models.Description.ITypedDescription, global::Assets.Core.Models.Description.IDescription, global::Assets.Core.Models.Identified.IIdentified, global::Core.Models.Typed.ITyped
     {
-        protected ShopPackShowRewardViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShowRewards.ShopPackShowRewardViewDescription..ctor"); }
+        protected ShopPackShowRewardViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         protected abstract global::System.Collections.Generic.IList<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> RewardsToShow(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Arguments.IArguments arguments);
         public global::Assets.Core.Game.Shop.RewardInfo.CompositeRewardInfo GetRewardInfo(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x48a03fc");
     }

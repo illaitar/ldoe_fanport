@@ -27,11 +27,11 @@ namespace Client.Game.Shop.Controllers.OfferChain
         [global::UnityEngine.SerializeField]
         private global::TMPro.CustomText _vipPointsAmount;
         private event global::System.EventHandler BuyButtonClickEvent;
-        private void Start() => throw new global::System.NotImplementedException("RVA 0x4feb3d0");
+        private void Start() { }
         private void OnButtonClick() => throw new global::System.NotImplementedException("RVA 0x4feb4b4");
         public void AttachButtonHandler(global::System.EventHandler handler) => throw new global::System.NotImplementedException("RVA 0x4fe99f0");
         public void ClearButtonsHandlers() => throw new global::System.NotImplementedException("RVA 0x4fe99e4");
-        private void OnDestroy() => throw new global::System.NotImplementedException("RVA 0x4feb534");
+        private void OnDestroy() { }
         public void SetBottomPanelState(bool isFree, bool isActive, bool isBought, bool isExpired) => throw new global::System.NotImplementedException("RVA 0x4fe9b18");
         public void SetLastReward(bool isLastReward) => throw new global::System.NotImplementedException("RVA 0x4fea754");
         public void SetPrice(string priceValue) => throw new global::System.NotImplementedException("RVA 0x4fe99cc");
@@ -41,6 +41,6 @@ namespace Client.Game.Shop.Controllers.OfferChain
         public void UpdateVipPoints(int pointsAmount) => throw new global::System.NotImplementedException("RVA 0x4feb540");
         private void CheckVipPanelActive(int pointsAmount = 0) => throw new global::System.NotImplementedException("RVA 0x4feb598");
         public void HideAllLogicsObjects() => throw new global::System.NotImplementedException("RVA 0x4feb5ac");
-        public ShopOfferChainItemCellView() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.OfferChain.ShopOfferChainItemCellView..ctor"); }
+        public ShopOfferChainItemCellView() { }
     }
 }

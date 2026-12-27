@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Chat
         private readonly global::Assets.Core.Sync.Controllers.Ui.Chat.ChatsController _chatsController;
         private readonly global::Assets.Core.Models.DomainSpecificLanguage.Requirement.RequirementObserver.IRequirementObserver _observer;
         private bool _isChatActivated;
-        public RequirementClientChatController(global::Assets.Core.Models.Entity.EntityContext entityContext, global::Assets.Core.Models.Users.LocationModel locationModel, global::Assets.Core.Sync.Controllers.Ui.Chat.ChatsController chatsController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Chat.RequirementClientChatController..ctor"); }
+        public RequirementClientChatController(global::Assets.Core.Models.Entity.EntityContext entityContext, global::Assets.Core.Models.Users.LocationModel locationModel, global::Assets.Core.Sync.Controllers.Ui.Chat.ChatsController chatsController) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x5571bec");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x5571f1c");
         private void OnDialogsChanged() => throw new global::System.NotImplementedException("RVA 0x55720f4");

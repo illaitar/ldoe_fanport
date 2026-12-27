@@ -9,7 +9,7 @@ namespace Assets.Core.Models.Sync.BattlePass
         public bool UseGlowAnimation { get; }
         public bool IsBestReward { get; }
         public global::Assets.Core.Models.Sync.BattlePass.SeasonRewardRibbon RibbonColor { get; }
-        public SyncBattlePassRewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> rewardNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.BattlePass.SyncBattlePassRewardViewDescription..ctor"); }
+        public SyncBattlePassRewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> rewardNode) { }
         private global::Assets.Core.Models.Sync.BattlePass.SeasonRewardType GetRewardType(string value) => throw new global::System.NotImplementedException("RVA 0x5bb863c");
         private global::Assets.Core.Models.Sync.BattlePass.SeasonRewardRibbon GetRibbon(string value) => throw new global::System.NotImplementedException("RVA 0x5bb87a4");
     }

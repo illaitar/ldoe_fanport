@@ -10,8 +10,8 @@ namespace Assets.Core.Sync.Controllers.Inventories.Storage
         private readonly global::Assets.Core.Sync.Controllers.Inventories.InventoriesContext _context;
         private readonly global::LdoeClient.Callbacks.SimpleCallbacks _refuseCallbacks;
         private global::LdoeClient.Models.Battle.Entities.Storage.IStorageInventoryModel _currentModel;
-        public StorageDeleteRentController(global::LdoeClient.Models.Battle.Entities.Storage.IStorageModel model, global::Assets.Core.Sync.Views.Inventories.Storage.StorageDeleteRentView view, global::Assets.Core.Sync.Controllers.Inventories.InventoriesContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Storage.StorageDeleteRentController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5612bc4");
+        public StorageDeleteRentController(global::LdoeClient.Models.Battle.Entities.Storage.IStorageModel model, global::Assets.Core.Sync.Views.Inventories.Storage.StorageDeleteRentView view, global::Assets.Core.Sync.Controllers.Inventories.InventoriesContext context) { }
+        private void Update() { }
         private void OnLockedSlotsChanged() => throw new global::System.NotImplementedException("RVA 0x5613400");
         private void OnExpirationTsChanged(long arg1, long arg2) => throw new global::System.NotImplementedException("RVA 0x5613404");
         private void UpdateInventoryCount() => throw new global::System.NotImplementedException("RVA 0x5613040");

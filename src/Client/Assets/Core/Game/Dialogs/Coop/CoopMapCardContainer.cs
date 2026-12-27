@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         [field: global::UnityEngine.SerializeField]
         public global::UnityEngine.UI.Button SelectButton { get; private set; }
         public void UpdateSelectState(bool isCurrentSelected) => throw new global::System.NotImplementedException("RVA 0x52373b8");
-        public CoopMapCardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopMapCardContainer..ctor"); }
+        public CoopMapCardContainer() { }
     }
 }

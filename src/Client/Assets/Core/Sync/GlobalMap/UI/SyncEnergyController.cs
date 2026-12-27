@@ -21,13 +21,13 @@ namespace Assets.Core.Sync.GlobalMap.UI
             get => throw new global::System.NotImplementedException("RVA 0x550ba9c");
         }
         public void Init(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x550b40c");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x550b824");
+        private void Update() { }
         private void UpdateEnergy() => throw new global::System.NotImplementedException("RVA 0x550b65c");
         private void OnEnergyChanged(string entityid, long oldvalue, long newvalue) => throw new global::System.NotImplementedException("RVA 0x550bae4");
         private void CheckUpdate() => throw new global::System.NotImplementedException("RVA 0x550b63c");
         private void UpdateTimerEnabled() => throw new global::System.NotImplementedException("RVA 0x550b7dc");
         private string FormatedTime(long time) => throw new global::System.NotImplementedException("RVA 0x550b990");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x550bb10");
-        public SyncEnergyController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.UI.SyncEnergyController..ctor"); }
+        public SyncEnergyController() { }
     }
 }

@@ -18,7 +18,7 @@ namespace Assets.Core.Sync.Controllers.Ui
         {
             get => throw new global::System.NotImplementedException("RVA 0x5544214");
         }
-        public SyncStealthButtonController(global::Assets.Core.Sync.Views.Battle.Ui.SyncStealthButtonView view, global::Assets.Core.Game.Battle.InputModule.InputController inputController, global::LdoeClient.Controllers.SyncUnreliableUdpInputGenerator.IBattleSyncUnreliableUdpInputGenerator inputGenerator, global::LdoeClient.Models.Battle.IStealthStateModel stealthStateModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.SyncStealthButtonController..ctor"); }
+        public SyncStealthButtonController(global::Assets.Core.Sync.Views.Battle.Ui.SyncStealthButtonView view, global::Assets.Core.Game.Battle.InputModule.InputController inputController, global::LdoeClient.Controllers.SyncUnreliableUdpInputGenerator.IBattleSyncUnreliableUdpInputGenerator inputGenerator, global::LdoeClient.Models.Battle.IStealthStateModel stealthStateModel) { }
         private void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5543de8");
         private void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5544028");
         public void Enable() => throw new global::System.NotImplementedException("RVA 0x55440f4");

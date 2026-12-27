@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Shop.Controllers.CumulativePacks
         private void DrawAbonementStagesPoints(global::System.Collections.Generic.List<int> stages, string stageTerm) => throw new global::System.NotImplementedException("RVA 0x49a3874");
         private void FillCumulativeBoxProgressBar(int availableRewardsCount) => throw new global::System.NotImplementedException("RVA 0x49a3cac");
         private float CalculateCumulativeBoxProgressBarFillAmount(double currentResourceAmount) => throw new global::System.NotImplementedException("RVA 0x49a3e64");
-        public ShopPackSeasonCumulativeDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.CumulativePacks.ShopPackSeasonCumulativeDialogController..ctor"); }
+        public ShopPackSeasonCumulativeDialogController() { }
     }
 }

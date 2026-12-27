@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Ui
     {
         protected readonly global::System.Collections.Generic.List<T> _views;
         protected abstract global::System.Collections.Generic.IComparer<T> Comparer { get; }
-        protected LayoutReorderModel(global::System.Collections.Generic.List<T> views) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.LayoutReorderModel`1..ctor"); }
+        protected LayoutReorderModel(global::System.Collections.Generic.List<T> views) { }
         public void Reorder() => throw new global::System.NotImplementedException("RVA 0x6f11580");
     }
 }

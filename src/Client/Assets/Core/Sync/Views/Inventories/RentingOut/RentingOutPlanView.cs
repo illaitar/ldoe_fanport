@@ -32,6 +32,6 @@ namespace Assets.Core.Sync.Views.Inventories.RentingOut
         public void SetPurchasePrice(string price) => throw new global::System.NotImplementedException("RVA 0x5434484");
         public void SetRentedAmount(int rented, int total) => throw new global::System.NotImplementedException("RVA 0x543449c");
         public void SetImageVisible(bool isVisible) => throw new global::System.NotImplementedException("RVA 0x54345a0");
-        public RentingOutPlanView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.RentingOut.RentingOutPlanView..ctor"); }
+        public RentingOutPlanView() { }
     }
 }

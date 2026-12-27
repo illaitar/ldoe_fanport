@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views.Social.Notifications.Settings
         protected void SetTextLabelColor(global::UnityEngine.Color color) => throw new global::System.NotImplementedException("RVA 0x541c684");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x541ccf8");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x541cd9c");
-        public ToggleSettingView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Notifications.Settings.ToggleSettingView..ctor"); }
+        public ToggleSettingView() { }
     }
 }

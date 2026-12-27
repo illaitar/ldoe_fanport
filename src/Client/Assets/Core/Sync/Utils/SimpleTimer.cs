@@ -16,9 +16,9 @@ namespace Assets.Core.Sync.Utils
         {
             get => throw new global::System.NotImplementedException("RVA 0x54cd42c");
         }
-        public SimpleTimer(long duration, long tickRate) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.SimpleTimer..ctor"); }
+        public SimpleTimer(long duration, long tickRate) { }
         public void Update(long diff) => throw new global::System.NotImplementedException("RVA 0x54cd358");
-        public void Start() => throw new global::System.NotImplementedException("RVA 0x54cd420");
+        public void Start() { }
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x54cd3f8");
         private void CallTick() => throw new global::System.NotImplementedException("RVA 0x54cd3dc");
         private void CallComplete() => throw new global::System.NotImplementedException("RVA 0x54cd404");

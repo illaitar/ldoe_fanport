@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Labels.ILabel OverlayDialogTitle { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Labels.ILabel OverlayDialogDescription { get; }
-        public SoonPlugCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.SoonPlugCalendarEventDescription..ctor"); }
+        public SoonPlugCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

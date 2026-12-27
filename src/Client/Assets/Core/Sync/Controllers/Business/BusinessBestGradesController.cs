@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Business
         private readonly global::Assets.Core.Sync.Views.Dialog.Business.BestBusinessGradesView _bestGradesView;
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncBusinessGradeViewDescription> _businessGradeViewDescriptions;
         private readonly global::Assets.Core.Manager.LoadManager _loadManager;
-        public BusinessBestGradesController(global::LdoeClient.Models.Battle.Business.IBusinessModel business, global::System.Collections.Generic.IEnumerable<int> businessGradesIndexes, global::Assets.Core.Sync.Views.Dialog.Business.BestBusinessGradesView bestBusinessGradesView, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncBusinessGradeViewDescription> businessGradeViewDescriptions, global::Assets.Core.Manager.LoadManager loadManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Business.BusinessBestGradesController..ctor"); }
+        public BusinessBestGradesController(global::LdoeClient.Models.Battle.Business.IBusinessModel business, global::System.Collections.Generic.IEnumerable<int> businessGradesIndexes, global::Assets.Core.Sync.Views.Dialog.Business.BestBusinessGradesView bestBusinessGradesView, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncBusinessGradeViewDescription> businessGradeViewDescriptions, global::Assets.Core.Manager.LoadManager loadManager) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x568b798");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x568bd6c");
     }

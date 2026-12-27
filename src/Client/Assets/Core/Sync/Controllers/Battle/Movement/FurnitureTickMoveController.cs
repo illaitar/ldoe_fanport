@@ -16,8 +16,8 @@ namespace Assets.Core.Sync.Controllers.Battle.Movement
         {
             get => throw new global::System.NotImplementedException("RVA 0x56f8280");
         }
-        public FurnitureTickMoveController(global::Assets.Core.Sync.Views.Battle.Entities.Components.TransformComponent transformComponent, global::LdoeClient.Models.Battle.Entities.IFurnitureEntityModel furnitureEntityModel, global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator viewGenerator) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Movement.FurnitureTickMoveController..ctor"); }
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x56f8154");
+        public FurnitureTickMoveController(global::Assets.Core.Sync.Views.Battle.Entities.Components.TransformComponent transformComponent, global::LdoeClient.Models.Battle.Entities.IFurnitureEntityModel furnitureEntityModel, global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator viewGenerator) { }
+        public void Update() { }
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x56f8158");
         public void UpdateRotation() => throw new global::System.NotImplementedException("RVA 0x56f815c");
         public void Enable() => throw new global::System.NotImplementedException("RVA 0x56f8160");

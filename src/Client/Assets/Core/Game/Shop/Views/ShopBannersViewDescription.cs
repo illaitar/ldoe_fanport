@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Views
         private const string SectionId = "banner";
         public global::Assets.Core.Game.Shop.Views.Sections.ShopSectionViewDescription Section { get; }
         public global::System.Collections.Generic.List<string> PacksId { get; }
-        public ShopBannersViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.ShopBannersViewDescription..ctor"); }
+        public ShopBannersViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

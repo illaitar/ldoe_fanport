@@ -16,7 +16,7 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
         public float PriceMultiplier { get; }
         public string Profit { get; }
         public global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription PaymentDescription { get; }
-        protected SubscriptionItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.SubscriptionItemDescription..ctor"); }
+        protected SubscriptionItemDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public abstract global::Assets.Core.Models.Subscriptions.IClientSubscriptionItem CreateSubscriptionItem(global::Assets.Core.Models.Entity.EntityContext context, global::Models.Model.Subscription.ISubscriptionItem syncClientSubscriptionModel, global::System.Collections.Generic.IDictionary<string, object> initNode);
     }
 }

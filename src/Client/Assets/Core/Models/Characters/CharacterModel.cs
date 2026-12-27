@@ -367,13 +367,13 @@ namespace Assets.Core.Models.Characters
             Stats = AddProperty(
                 "stats",
                 new ResourceCollection(
-                    context.References.ResourceDescriptions.Select(resourceDescription =>
+                    context.References.Stats.Select(resourceDescription =>
                         resourceDescription.Value.BuildResource(this, statsNode))));
 
             foreach (IResourceDescription resourceDescription in AvatarDescription.StatDescriptions.Values)
             {
                 IResource statResource = resourceDescription.BuildResource(this, statsNode);
-                Stats.Add(resourceDescription.Id, statResource);
+                Stats[resourceDescription.Id] = statResource;
             }
 
             Effects = AddProperty("effects", new Effects.Effects(this, context.References.Effects, initNode.TryGetNode("effects")));

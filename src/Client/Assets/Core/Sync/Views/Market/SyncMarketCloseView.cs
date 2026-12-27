@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Market
         private global::UnityEngine.GameObject _closedObject;
         public void Open() => throw new global::System.NotImplementedException("RVA 0x542d264");
         public void Close() => throw new global::System.NotImplementedException("RVA 0x542d290");
-        public SyncMarketCloseView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Market.SyncMarketCloseView..ctor"); }
+        public SyncMarketCloseView() { }
     }
 }

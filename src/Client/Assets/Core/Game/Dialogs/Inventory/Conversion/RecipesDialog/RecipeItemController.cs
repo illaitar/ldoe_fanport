@@ -330,7 +330,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.Conversion.RecipesDialog
 
             if (_manager.SoundManager != null)
             {
-                _manager.SoundManager.PlaySound("sounds/interface/dialog_window");
+                _manager.SoundManager.PlaySound("sounds_interface_dialog_window");
             }
         }
 
@@ -355,7 +355,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.Conversion.RecipesDialog
 
             if (_manager.SoundManager != null)
             {
-                _manager.SoundManager.PlaySound("sounds/interface/main_click");
+                _manager.SoundManager.PlaySound("sounds_interface_main_click");
             }
 
             _onFavoriteToggle?.Invoke(_recipe.Id);

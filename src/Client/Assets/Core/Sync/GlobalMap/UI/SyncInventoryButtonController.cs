@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.GlobalMap.UI
         private void OnInventoryHide(string dialogId) => throw new global::System.NotImplementedException("RVA 0x550c05c");
         protected override void OnUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x550c1e8");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x550c218");
-        public SyncInventoryButtonController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.UI.SyncInventoryButtonController..ctor"); }
+        public SyncInventoryButtonController() { }
     }
 }

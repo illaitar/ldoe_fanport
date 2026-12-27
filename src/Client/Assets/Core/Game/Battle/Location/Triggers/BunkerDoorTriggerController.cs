@@ -61,7 +61,7 @@ namespace Assets.Core.Game.Battle.Location.Triggers
         // PORTED_RVA: 0x4ac0288
         public virtual void PlaySoundOpen()
         {
-            Manager.SoundManager.PlaySound("sounds/other/metall_door_hydraulic");
+            Manager.SoundManager.PlaySound("sounds_other_metall_door_hydraulic");
         }
 
         // PORTED_RVA: 0x4ac02e4

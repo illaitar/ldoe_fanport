@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Spells.CastHelper
     {
         protected readonly long _endTs;
         public event global::System.Action Completed;
-        protected BaseCastHelperStage(long endTs) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Spells.CastHelper.BaseCastHelperStage..ctor"); }
+        protected BaseCastHelperStage(long endTs) { }
         public void Update(long newTs) => throw new global::System.NotImplementedException("RVA 0x56e8da8");
         public abstract void Whole();
         public abstract void Start(long startTs);

@@ -15,6 +15,6 @@ namespace Assets.Core.Models.Sync
         public global::System.Collections.Generic.List<string> Items { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward CoopClanReward { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward CoopPersonalReward { get; }
-        public SyncSquadLocationViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncSquadLocationViewDescription..ctor"); }
+        public SyncSquadLocationViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

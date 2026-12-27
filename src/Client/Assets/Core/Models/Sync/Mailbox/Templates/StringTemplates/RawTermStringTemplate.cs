@@ -10,7 +10,7 @@ namespace Assets.Core.Models.Sync.Mailbox.Templates.StringTemplates
         {
             get => throw new global::System.NotImplementedException("RVA 0x5bb1208");
         }
-        public RawTermStringTemplate(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.Templates.StringTemplates.RawTermStringTemplate..ctor"); }
+        public RawTermStringTemplate(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
         private string Evaluate(global::System.Text.RegularExpressions.Match match) => throw new global::System.NotImplementedException("RVA 0x5bb1164");
     }
 }

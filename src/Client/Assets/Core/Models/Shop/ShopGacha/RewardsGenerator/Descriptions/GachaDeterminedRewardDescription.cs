@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions
     {
         public int TryNumber { get; private set; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward Reward { get; private set; }
-        public GachaDeterminedRewardDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions.GachaDeterminedRewardDescription..ctor"); }
+        public GachaDeterminedRewardDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

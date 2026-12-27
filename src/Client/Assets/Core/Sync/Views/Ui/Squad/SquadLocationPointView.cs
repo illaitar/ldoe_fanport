@@ -37,7 +37,7 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         {
             get => throw new global::System.NotImplementedException("RVA 0x5413a74");
         }
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x5413528");
+        private void Awake() { }
         public void SetSelected(bool isSelected, bool isInstantly) => throw new global::System.NotImplementedException("RVA 0x54135ec");
         private global::System.Collections.IEnumerator AnimateFade(global::UnityEngine.Color from, global::UnityEngine.Color to, bool instant) => throw new global::System.NotImplementedException("RVA 0x5413880");
         private void StopAnimation() => throw new global::System.NotImplementedException("RVA 0x5413824");
@@ -45,6 +45,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         public void DrawLine() => throw new global::System.NotImplementedException("RVA 0x5413990");
         public void SetLocked(bool isLocked) => throw new global::System.NotImplementedException("RVA 0x54139a8");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x5413a48");
-        public SquadLocationPointView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadLocationPointView..ctor"); }
+        public SquadLocationPointView() { }
     }
 }

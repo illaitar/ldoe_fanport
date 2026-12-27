@@ -16,7 +16,7 @@ namespace Assets.Core.Models.Shop.ShopInboxItem.ExpiringTs
         public InboxItemAdditiveExpiringTsDescription(IDictionary<string, object> descrNode)
             : base(descrNode)
         {
-            _addition = BuildTypedDescription<IAmount>(descrNode.GetNode("addition"));
+            _addition = BuildTypedDescription<IAmount>(descrNode.GetValue("addition", 0));
         }
 
         // PORTED_RVA: 0x5bd33c4

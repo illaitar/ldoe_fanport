@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.QuickRatings
             get => throw new global::System.NotImplementedException("RVA 0x542ad9c");
         }
         public virtual void SetPlacement(int placement) => throw new global::System.NotImplementedException("RVA 0x542ad94");
-        protected RatingPlacementView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.QuickRatings.RatingPlacementView..ctor"); }
+        protected RatingPlacementView() { }
     }
 }

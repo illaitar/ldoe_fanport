@@ -18,7 +18,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel
         private bool _isInteractable;
         public event global::System.Action SucceedClick;
         public event global::System.Action PriceResourceChanged;
-        public PriceButtonController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.IPriceButtonContainer container, global::System.ValueTuple<string, bool> priceInfo, bool isAvailable = true) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.PriceButtonController..ctor"); }
+        public PriceButtonController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.IPriceButtonContainer container, global::System.ValueTuple<string, bool> priceInfo, bool isAvailable = true) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x51cd3a8");
         private global::Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.IPriceButtonBehaviour BuildBehaviour(global::System.ValueTuple<string, bool> priceInfo) => throw new global::System.NotImplementedException("RVA 0x51ccf04");
         private void OnResourceAmountChanged(double _1, double _2) => throw new global::System.NotImplementedException("RVA 0x51cd6c0");

@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Business
         private readonly global::Assets.Core.Game.Dialogs.SystemNotificationDialog _systemNotification;
         private readonly global::LdoeClient.Models.Battle.Business.IBusinessModel _model;
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
-        public CompleteBusinessGradeButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView button, global::LdoeClient.Senders.Business.FinishGradeBusinessSender sender, global::Assets.Core.Game.Dialogs.SystemNotificationDialog systemNotification, global::LdoeClient.Models.Battle.Business.IBusinessModel model, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Business.CompleteBusinessGradeButtonController..ctor"); }
+        public CompleteBusinessGradeButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView button, global::LdoeClient.Senders.Business.FinishGradeBusinessSender sender, global::Assets.Core.Game.Dialogs.SystemNotificationDialog systemNotification, global::LdoeClient.Models.Battle.Business.IBusinessModel model, global::Assets.Core.Manager.ISoundManager soundManager) { }
         private void UpdateAvailable() => throw new global::System.NotImplementedException("RVA 0x568e680");
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x568e888");
         private void OnAck(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x568e970");

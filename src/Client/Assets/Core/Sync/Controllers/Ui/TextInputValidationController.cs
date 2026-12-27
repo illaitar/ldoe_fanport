@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Ui
     {
         private readonly global::Assets.Core.Sync.Utils.TmpInputFieldSync _inputView;
         private readonly global::Assets.Core.Sync.Views.Dialog.ValidationModel _validationModel;
-        public TextInputValidationController(global::Assets.Core.Sync.Utils.TmpInputFieldSync inputView, global::Assets.Core.Sync.Views.Dialog.ValidationModel validationModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.TextInputValidationController..ctor"); }
+        public TextInputValidationController(global::Assets.Core.Sync.Utils.TmpInputFieldSync inputView, global::Assets.Core.Sync.Views.Dialog.ValidationModel validationModel) { }
         private void UpdateValidation() => throw new global::System.NotImplementedException("RVA 0x5545f2c");
         private void OnInputChanged(string input) => throw new global::System.NotImplementedException("RVA 0x5545f54");
         private void OnSubmit(string input) => throw new global::System.NotImplementedException("RVA 0x5545f58");

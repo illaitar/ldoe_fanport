@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop
         private readonly global::LdoeClient.Models.CumulativePack.ICumulativePackModel _model;
         private readonly global::LdoeClient.Senders.CumulativePacks.GetCumulativePackMessageSender _sender;
         private bool _requesting;
-        public SyncCumulativePackController(global::LdoeClient.Models.CumulativePack.ICumulativePackModel model, global::LdoeClient.Senders.CumulativePacks.GetCumulativePackMessageSender sender) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.SyncCumulativePackController..ctor"); }
+        public SyncCumulativePackController(global::LdoeClient.Models.CumulativePack.ICumulativePackModel model, global::LdoeClient.Senders.CumulativePacks.GetCumulativePackMessageSender sender) { }
         private void CheckAndSendMessage() => throw new global::System.NotImplementedException("RVA 0x488931c");
         private void OnRequestComplete(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x488967c");
         private void OnPacksLimitChanged(global::Framework.Legacy.Ecs.Resource.IResource resource, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x4889684");

@@ -20,6 +20,6 @@ namespace Core.Game.Shop.Controllers.Abonement
         private void TryToClaimNextLevel() => throw new global::System.NotImplementedException("RVA 0x5c1e560");
         private void OnRewardComplete(global::Core.Game.Shop.Controllers.Abonement.AbonementRewardExecutorBase executor, bool result) => throw new global::System.NotImplementedException("RVA 0x5c1e5a0");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x5c1e77c");
-        public AbonementCommandsQueueController() { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.Abonement.AbonementCommandsQueueController..ctor"); }
+        public AbonementCommandsQueueController() { }
     }
 }

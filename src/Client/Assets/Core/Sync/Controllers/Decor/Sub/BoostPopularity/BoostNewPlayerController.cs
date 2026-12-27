@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.BoostPopularity
         private readonly global::UnityEngine.GameObject _gameObject;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
         private readonly global::LdoeClient.Models.PopularityClanBoost.IPopularityClanBoostModel _boostModel;
-        public BoostNewPlayerController(global::LdoeClient.Models.Battle.IClientWorldEntities entities, global::LdoeClient.Models.Battle.IBattleModel _battleModel, global::UnityEngine.ParticleSystem particleSystem, global::UnityEngine.GameObject gameObject, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.BoostPopularity.BoostNewPlayerController..ctor"); }
+        public BoostNewPlayerController(global::LdoeClient.Models.Battle.IClientWorldEntities entities, global::LdoeClient.Models.Battle.IBattleModel _battleModel, global::UnityEngine.ParticleSystem particleSystem, global::UnityEngine.GameObject gameObject, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void OnAdded(global::LdoeClient.Models.Battle.Updater.IUpdater<global::Framework.Legacy.Ecs.Entity.IEntity> updater, bool isFirstUpdate) => throw new global::System.NotImplementedException("RVA 0x5675e40");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56761d0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56762d4");

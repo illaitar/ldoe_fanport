@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         public void SetActive(bool value) => throw new global::System.NotImplementedException("RVA 0x54bc9a4");
         public override void Attach() => throw new global::System.NotImplementedException("RVA 0x54bc9b0");
         public override void Detach() => throw new global::System.NotImplementedException("RVA 0x54bc9d8");
-        public LatherBathComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.LatherBathComponent..ctor"); }
+        public LatherBathComponent() { }
     }
 }

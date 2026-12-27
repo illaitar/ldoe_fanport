@@ -18,7 +18,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Models
         {
             get => throw new global::System.NotImplementedException("RVA 0x7a70138");
         }
-        public RewardsPaginationModel(global::System.Collections.Generic.List<T> claimedRewards, int pageSize) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Models.RewardsPaginationModel`1..ctor"); }
+        public RewardsPaginationModel(global::System.Collections.Generic.List<T> claimedRewards, int pageSize) { }
         public void NextPage() => throw new global::System.NotImplementedException("RVA 0x7a70094");
         public void RequestNextPage() => throw new global::System.NotImplementedException("RVA 0x7a700bc");
         public global::System.Collections.Generic.List<T> GetCurrentPage() => throw new global::System.NotImplementedException("RVA 0x7a700d8");

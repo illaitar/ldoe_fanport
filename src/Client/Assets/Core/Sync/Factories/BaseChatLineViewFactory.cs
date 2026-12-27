@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Factories
         private readonly global::Core.Sync.ViewDescriptions.ClanRanksViewDescription _ranksViewDescription;
         private readonly global::Core.Sync.ViewDescriptions.ChatColorsViewDescription _colors;
         private readonly global::Assets.Core.Sync.Factories.ChatLinePrefixFactory _chatLinePrefixFactory;
-        protected BaseChatLineViewFactory(global::Assets.Core.Manager.GameManager gameManager, global::Core.Sync.ViewDescriptions.ClanRanksViewDescription ranksViewDescription, global::Core.Sync.ViewDescriptions.ChatColorsViewDescription colors) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Factories.BaseChatLineViewFactory..ctor"); }
+        protected BaseChatLineViewFactory(global::Assets.Core.Manager.GameManager gameManager, global::Core.Sync.ViewDescriptions.ClanRanksViewDescription ranksViewDescription, global::Core.Sync.ViewDescriptions.ChatColorsViewDescription colors) { }
         protected abstract global::Assets.Core.Sync.Views.Chat.IChatLineView GenerateLine();
         public global::Assets.Core.Sync.Views.Chat.IChatLineView GetLineView(global::LdoeClient.Models.Chat.MessageValue.IMessageValue message, global::LdoeClient.Models.Chat.IChatModel chat, bool isFull) => throw new global::System.NotImplementedException("RVA 0x551c790");
         private string GetHead(global::LdoeClient.Models.Chat.MessageValue.IMessageValue message, global::LdoeClient.Models.Chat.IChatModel chat, bool isFull) => throw new global::System.NotImplementedException("RVA 0x551de8c");

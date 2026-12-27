@@ -383,6 +383,6 @@ namespace Assets.Core.Sync.Controllers.Ui
         public void Notify(string text, global::Assets.Core.Any.NotifyHud.NotifyHudType type, bool islLimited = false) => throw new global::System.NotImplementedException("RVA 0x5545ae0");
         public void SetUiVisible(bool active) => throw new global::System.NotImplementedException("RVA 0x5545ae4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5545b54");
-        public SyncUiController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.SyncUiController..ctor"); }
+        public SyncUiController() { }
     }
 }

@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         protected abstract void OnLevelCompleted();
         protected abstract void OnLevelIncomplete();
         public void SetProgressBarValue(float levelValue) => throw new global::System.NotImplementedException("RVA 0x4e48b9c");
-        protected BattlePassRewardAnimationBase() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassRewardAnimationBase..ctor"); }
+        protected BattlePassRewardAnimationBase() { }
     }
 }

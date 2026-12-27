@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Storage
         private readonly global::Assets.Core.Sync.Views.Inventories.Storage.StorageRentButtonView _button;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogs;
         private readonly global::LdoeClient.Models.Battle.Entities.Storage.IStorageModel _storage;
-        public StorageRentButtonController(global::Assets.Core.Sync.Views.Inventories.Storage.StorageRentButtonView button, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs, global::LdoeClient.Models.Battle.Entities.Storage.IStorageModel storage) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Storage.StorageRentButtonController..ctor"); }
+        public StorageRentButtonController(global::Assets.Core.Sync.Views.Inventories.Storage.StorageRentButtonView button, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs, global::LdoeClient.Models.Battle.Entities.Storage.IStorageModel storage) { }
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x56172b8");
         private void OnPlanActivated(global::LdoeClient.Models.Battle.Entities.Storage.IStorageInventoryModel storageInventory) => throw new global::System.NotImplementedException("RVA 0x56172bc");
         private void OnPlanDeactivated(global::LdoeClient.Models.Battle.Entities.Storage.IStorageInventoryModel storageInventory) => throw new global::System.NotImplementedException("RVA 0x561737c");

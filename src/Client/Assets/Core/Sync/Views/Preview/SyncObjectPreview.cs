@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Preview
         protected virtual void ReleaseObjects() => throw new global::System.NotImplementedException("RVA 0x542c398");
         private void BeginDraw() => throw new global::System.NotImplementedException("RVA 0x542c39c");
         public void Render(global::Assets.Core.Manager.GameManager gameManager, global::UnityEngine.RenderTexture texture) => throw new global::System.NotImplementedException("RVA 0x542c3d8");
-        protected SyncObjectPreview() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Preview.SyncObjectPreview..ctor"); }
+        protected SyncObjectPreview() { }
     }
 }

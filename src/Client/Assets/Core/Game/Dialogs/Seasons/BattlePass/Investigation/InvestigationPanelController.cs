@@ -43,6 +43,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation
         private int GetNotificationRewardsAmount() => throw new global::System.NotImplementedException("RVA 0x4e6ed80");
         private int GetNotificationFractionAmout() => throw new global::System.NotImplementedException("RVA 0x4e6ee6c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e6ef20");
-        public InvestigationPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationPanelController..ctor"); }
+        public InvestigationPanelController() { }
     }
 }

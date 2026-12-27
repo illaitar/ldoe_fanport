@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.EventQuestsBoard
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.Dialogs.EventQuestsBoard.EventQuestsSelectionController QuestsSelection;
         public global::Assets.Core.Game.Dialogs.EventQuestsBoard.EventQuestsBoardController QuestsBoard;
-        public EventQuestsBoardDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventQuestsBoard.EventQuestsBoardDialogContainer..ctor"); }
+        public EventQuestsBoardDialogContainer() { }
     }
 }

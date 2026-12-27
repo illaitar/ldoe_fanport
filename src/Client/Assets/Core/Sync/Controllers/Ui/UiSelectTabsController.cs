@@ -5,7 +5,7 @@ namespace Assets.Core.Sync.Controllers.Ui
 {
     public class UiSelectTabsController : global::Core.Sync.Controllers.Ui.UiSelectController
     {
-        public UiSelectTabsController(global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Scripts.Views.UI.UiGroupSelectView groupSelect, string clickSound = default) : base((global::Assets.Core.Manager.ISoundManager)default, (global::Assets.Scripts.Views.UI.UiGroupSelectView)default, (string)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.UiSelectTabsController..ctor"); }
+        public UiSelectTabsController(global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Scripts.Views.UI.UiGroupSelectView groupSelect, string clickSound = default) : base((global::Assets.Core.Manager.ISoundManager)default, (global::Assets.Scripts.Views.UI.UiGroupSelectView)default, clickSound) { }
         public void SelectFirstAllowable() => throw new global::System.NotImplementedException("RVA 0x554861c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5548998");
     }

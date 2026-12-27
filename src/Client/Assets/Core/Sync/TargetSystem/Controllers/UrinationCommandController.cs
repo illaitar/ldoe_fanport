@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.TargetSystem.Controllers
         private readonly global::LdoeClient.Models.Fields.LimitedResourceField _resourceField;
         private readonly global::Core.Sync.ViewDescriptions.SyncFollowStatViewDescription _statsViewDescription;
         private global::Assets.Core.Sync.TargetSystem.Commands.UrinationCommand _command;
-        public UrinationCommandController(global::Assets.Core.Sync.TargetSystem.Controllers.CommandsController commandsController, global::Assets.Core.Sync.TargetSystem.Controllers.SimpleCommandGenerate simpleCommandGenerate, global::LdoeClient.Models.Fields.LimitedResourceField resourceField, global::Core.Sync.ViewDescriptions.SyncFollowStatViewDescription statsViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Controllers.UrinationCommandController..ctor"); }
+        public UrinationCommandController(global::Assets.Core.Sync.TargetSystem.Controllers.CommandsController commandsController, global::Assets.Core.Sync.TargetSystem.Controllers.SimpleCommandGenerate simpleCommandGenerate, global::LdoeClient.Models.Fields.LimitedResourceField resourceField, global::Core.Sync.ViewDescriptions.SyncFollowStatViewDescription statsViewDescription) { }
         private void OnResourceValueChanged(string entityId, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x54df2e0");
         private void AddCommand() => throw new global::System.NotImplementedException("RVA 0x54df364");
         private void RemoveCommand() => throw new global::System.NotImplementedException("RVA 0x54df3a0");

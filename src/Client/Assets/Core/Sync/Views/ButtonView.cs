@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Views
         public void SetText(string text) => throw new global::System.NotImplementedException("RVA 0x540ab88");
         public void AddListener(global::UnityEngine.Events.UnityAction listener) => throw new global::System.NotImplementedException("RVA 0x540aba0");
         public void RemoveListener(global::UnityEngine.Events.UnityAction listener) => throw new global::System.NotImplementedException("RVA 0x540abc4");
-        public ButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.ButtonView..ctor"); }
+        public ButtonView() { }
     }
 }

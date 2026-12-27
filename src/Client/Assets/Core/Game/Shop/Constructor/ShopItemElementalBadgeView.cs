@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Constructor
         public void SetElementalModifierActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x49f1840");
         public void SetElementalModifierSpriteItem(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x49f18dc");
         public void SetElementalModifierDescription(string description) => throw new global::System.NotImplementedException("RVA 0x49f1974");
-        public ShopItemElementalBadgeView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.ShopItemElementalBadgeView..ctor"); }
+        public ShopItemElementalBadgeView() { }
     }
 }

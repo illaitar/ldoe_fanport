@@ -122,6 +122,6 @@ namespace Assets.Core.Game.Shop.Controllers.Abonement
         public void SetDialogState(int state) => throw new global::System.NotImplementedException("RVA 0x49a9064");
         public void SetPriceAmount(string amount) => throw new global::System.NotImplementedException("RVA 0x49a9128");
         public void SetVipAmount(string amount) => throw new global::System.NotImplementedException("RVA 0x49a9140");
-        public BattlePassFinalOfferDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Abonement.BattlePassFinalOfferDialogContainer..ctor"); }
+        public BattlePassFinalOfferDialogContainer() { }
     }
 }

@@ -5,6 +5,6 @@ namespace Assets.Core.Sync.Views.Inventories
 {
     public class TransportInventoryView : global::Assets.Core.Sync.Views.Inventories.SingleInventoryView
     {
-        public TransportInventoryView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.TransportInventoryView..ctor"); }
+        public TransportInventoryView() { }
     }
 }

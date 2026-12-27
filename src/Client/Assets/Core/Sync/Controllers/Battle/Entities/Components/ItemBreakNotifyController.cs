@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::LdoeClient.Models.Fields.ILongField _toolBreak;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter _nowGetter;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.Components.WeaponController _weaponController;
-        public ItemBreakNotifyController(global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, global::LdoeClient.Models.Fields.ILongField weaponBreak, global::LdoeClient.Models.Fields.ILongField toolBreak, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.WeaponController weaponController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.ItemBreakNotifyController..ctor"); }
+        public ItemBreakNotifyController(global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, global::LdoeClient.Models.Fields.ILongField weaponBreak, global::LdoeClient.Models.Fields.ILongField toolBreak, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.WeaponController weaponController) { }
         private void OnWeaponBroken(string entityId, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x57479d4");
         private void OnToolBroken(string entityId, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x5747b24");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x5735ce0");

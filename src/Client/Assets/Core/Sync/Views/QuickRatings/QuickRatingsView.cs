@@ -56,6 +56,6 @@ namespace Assets.Core.Sync.Views.QuickRatings
         public void SetTournamentName(string tournamentName) => throw new global::System.NotImplementedException("RVA 0x542ac2c");
         public void SetTournamentDescription(string tournamentDescription) => throw new global::System.NotImplementedException("RVA 0x542ac44");
         public void SetTier(string id) => throw new global::System.NotImplementedException("RVA 0x542ac5c");
-        public QuickRatingsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.QuickRatings.QuickRatingsView..ctor"); }
+        public QuickRatingsView() { }
     }
 }

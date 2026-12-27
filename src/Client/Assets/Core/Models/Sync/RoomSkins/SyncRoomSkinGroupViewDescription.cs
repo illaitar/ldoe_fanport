@@ -21,7 +21,7 @@ namespace Assets.Core.Models.Sync.RoomSkins
             get => throw new global::System.NotImplementedException("RVA 0x5bac478");
         }
         public string NotifyHeader { get; }
-        public SyncRoomSkinGroupViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.RoomSkins.SyncRoomSkinGroupViewDescription..ctor"); }
+        public SyncRoomSkinGroupViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public global::Assets.Core.Models.Sync.RoomSkins.SyncRoomSkinViewDescription GetSkin(string skinId) => throw new global::System.NotImplementedException("RVA 0x5bac27c");
         public global::System.Collections.Generic.IEnumerator<global::Assets.Core.Models.Sync.RoomSkins.SyncRoomSkinViewDescription> GetEnumerator() => throw new global::System.NotImplementedException("RVA 0x5bac360");
     }

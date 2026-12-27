@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Seasons
         public string Id;
         public global::Core.Sync.Views.Ui.UiSelectView Tab;
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BattlePassPanelControllerBase Panel;
-        public SeasonDialogSelectTabAssociation() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.SeasonDialogSelectTabAssociation..ctor"); }
+        public SeasonDialogSelectTabAssociation() { }
     }
 }

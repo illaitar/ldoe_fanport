@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
         }
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x54b8abc");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x54b8afc");
-        public WoodNodeEntityView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.WoodNodeEntityView..ctor"); }
+        public WoodNodeEntityView() { }
     }
 }

@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         private global::System.Collections.IEnumerator Animation() => throw new global::System.NotImplementedException("RVA 0x5414560");
         private global::System.Collections.IEnumerator AlphaAnimation(global::System.Collections.Generic.List<global::UnityEngine.UI.Image> images) => throw new global::System.NotImplementedException("RVA 0x54145f4");
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x54146a4");
-        public SquadPointsUnlockAnimation() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadPointsUnlockAnimation..ctor"); }
+        public SquadPointsUnlockAnimation() { }
     }
 }

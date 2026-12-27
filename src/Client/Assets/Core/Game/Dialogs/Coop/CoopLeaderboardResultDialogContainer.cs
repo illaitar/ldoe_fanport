@@ -32,6 +32,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public void SetRewardsLayoutState(int state) => throw new global::System.NotImplementedException("RVA 0x52368b0");
         public void SetButtonState(int state) => throw new global::System.NotImplementedException("RVA 0x5236894");
         public void SetNotifyState(int state) => throw new global::System.NotImplementedException("RVA 0x52369b4");
-        public CoopLeaderboardResultDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopLeaderboardResultDialogContainer..ctor"); }
+        public CoopLeaderboardResultDialogContainer() { }
     }
 }

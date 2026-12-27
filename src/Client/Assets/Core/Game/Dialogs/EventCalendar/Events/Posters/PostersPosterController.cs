@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Posters
         public void UpdateView() => throw new global::System.NotImplementedException("RVA 0x51b01f0");
         private void ShowTooltip(global::UnityEngine.EventSystems.PointerEventData eventData, bool pressed) => throw new global::System.NotImplementedException("RVA 0x51b0c90");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51b0e00");
-        public PostersPosterController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Posters.PostersPosterController..ctor"); }
+        public PostersPosterController() { }
     }
 }

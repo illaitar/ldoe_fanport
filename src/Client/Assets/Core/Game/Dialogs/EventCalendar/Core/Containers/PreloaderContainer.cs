@@ -22,6 +22,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Containers
         private void SetImageForIndex(global::UnityEngine.UI.Image image, int index) => throw new global::System.NotImplementedException("RVA 0x51eb858");
         private void StopAnimate() => throw new global::System.NotImplementedException("RVA 0x51eb808");
         private void ResetIndexIfMax() => throw new global::System.NotImplementedException("RVA 0x51eb948");
-        public PreloaderContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Containers.PreloaderContainer..ctor"); }
+        public PreloaderContainer() { }
     }
 }

@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Containers
         public global::Assets.Core.Game.UI.State.StateGroup LockTabState;
         public global::Assets.Core.Any.Tween.AlphaAnimation AnimationOfNotifyFullInventory;
         public global::Assets.Core.Game.UI.State.StateGroup NpcBubbleState;
-        public GenesisReputationDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Containers.GenesisReputationDialogContainer..ctor"); }
+        public GenesisReputationDialogContainer() { }
     }
 }

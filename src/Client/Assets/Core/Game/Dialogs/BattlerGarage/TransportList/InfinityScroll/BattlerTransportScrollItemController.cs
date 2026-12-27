@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.TransportList.InfinityScroll
         private bool IsAvailable() => throw new global::System.NotImplementedException("RVA 0x52af410");
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x52af4f4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52af530");
-        public BattlerTransportScrollItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.TransportList.InfinityScroll.BattlerTransportScrollItemController..ctor"); }
+        public BattlerTransportScrollItemController() { }
     }
 }

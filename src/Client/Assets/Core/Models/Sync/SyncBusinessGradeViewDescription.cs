@@ -10,6 +10,6 @@ namespace Assets.Core.Models.Sync
         public string RewardName { get; }
         public string RewardDescription { get; }
         public string Speech { get; }
-        public SyncBusinessGradeViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncBusinessGradeViewDescription..ctor"); }
+        public SyncBusinessGradeViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

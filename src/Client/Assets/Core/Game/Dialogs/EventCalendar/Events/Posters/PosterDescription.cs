@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Posters
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount MaxAmount { get; }
         public string TooltipName { get; }
         public string TooltipDescription { get; }
-        public PosterDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Posters.PosterDescription..ctor"); }
+        public PosterDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

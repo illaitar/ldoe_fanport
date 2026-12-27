@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Barracks.LevelUpDialog
         [global::UnityEngine.SerializeField]
         private global::TMPro.CustomText _header;
         public void SetHeader(string text) => throw new global::System.NotImplementedException("RVA 0x52c331c");
-        public MercenaryLevelUpPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.MercenaryLevelUpPanelContainer..ctor"); }
+        public MercenaryLevelUpPanelContainer() { }
     }
 }

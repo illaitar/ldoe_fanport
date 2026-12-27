@@ -64,6 +64,6 @@ namespace Assets.Core.Sync.Views.Social
         private void Deactivate() => throw new global::System.NotImplementedException("RVA 0x541a034");
         private void InnerDeactivate() => throw new global::System.NotImplementedException("RVA 0x541ad44");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x541b1a4");
-        public SocialDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.SocialDialogController..ctor"); }
+        public SocialDialogController() { }
     }
 }

@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x5457d18");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x54580e0");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x54580fc");
-        public SyncSquadLocationRewardsDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncSquadLocationRewardsDialog..ctor"); }
+        public SyncSquadLocationRewardsDialog() { }
     }
 }

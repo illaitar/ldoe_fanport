@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall.Notifications
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private global::LdoeClient.Models.INotificationModel _tradeNotificationModel;
         private global::Assets.Core.Models.Sync.Notifications.SideNotificationModel _sideNotification;
-        public StallTradeNotificationController(global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.Notifications.StallTradeNotificationController..ctor"); }
+        public StallTradeNotificationController(global::Assets.Core.Manager.GameManager manager) { }
         private void NotifyPurchase(int income) => throw new global::System.NotImplementedException("RVA 0x562e80c");
         private void NotifyLike() => throw new global::System.NotImplementedException("RVA 0x562e988");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x562ea3c");

@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Utils
         private readonly global::Assets.Core.Any.HpHud.UiHpHudManager _hudManager;
         private readonly global::UnityEngine.Canvas _mainCanvas;
         private readonly global::UnityEngine.Camera _mainCamera;
-        public SyncHudManager(global::Assets.Core.Manager.GameManager gameManager, global::UnityEngine.Canvas mainCanvas, global::UnityEngine.Camera mainCamera) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.SyncHudManager..ctor"); }
+        public SyncHudManager(global::Assets.Core.Manager.GameManager gameManager, global::UnityEngine.Canvas mainCanvas, global::UnityEngine.Camera mainCamera) { }
         public void ShowHpHud(string message, global::Assets.Core.Any.HpHud.HpHudType hudType, global::UnityEngine.Transform followTransform, global::Assets.Core.Any.HpHud.HpHudSettings settings, string sprite) => throw new global::System.NotImplementedException("RVA 0x54d4168");
         public void ShowHpHud(string message, global::Assets.Core.Any.HpHud.HpHudType hudType, global::UnityEngine.Transform followTransform, global::Assets.Core.Any.HpHud.HpHudSettings settings) => throw new global::System.NotImplementedException("RVA 0x54d4168");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x54d41a4");

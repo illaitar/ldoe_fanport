@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.SummaryState
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha.DataProvider.IShopDotaGachaControllerProvider _dataProvider;
         private readonly global::Assets.Core.Game.UI.State.StateElementBase _rewardsProbabilityStateElement;
-        public FullHeightGachaRewardsProbabilityStateController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha.DataProvider.IShopDotaGachaControllerProvider dataProvider, global::Assets.Core.Game.UI.State.StateElementBase rewardsProbabilityStateElement) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.SummaryState.FullHeightGachaRewardsProbabilityStateController..ctor"); }
+        public FullHeightGachaRewardsProbabilityStateController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha.DataProvider.IShopDotaGachaControllerProvider dataProvider, global::Assets.Core.Game.UI.State.StateElementBase rewardsProbabilityStateElement) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x498307c");
         private void UpdateRewardsProbabilityState() => throw new global::System.NotImplementedException("RVA 0x4983080");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x4983388");

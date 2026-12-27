@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x5452338");
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x5452320");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x5452340");
-        protected SyncDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncDialogController..ctor"); }
+        protected SyncDialogController() { }
     }
 }

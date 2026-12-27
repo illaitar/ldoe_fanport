@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Controllers.Inventories.Drag.Implementations
         private void OnPredictionChanged() => throw new global::System.NotImplementedException("RVA 0x5635e08");
         private void OnDurabilityChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, int oldvalue, int newvalue) => throw new global::System.NotImplementedException("RVA 0x5635e50");
         private void OnAmountChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, int oldvalue, int newvalue) => throw new global::System.NotImplementedException("RVA 0x5635e98");
-        public InventoryInterruptDragModel() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Drag.Implementations.InventoryInterruptDragModel..ctor"); }
+        public InventoryInterruptDragModel() { }
     }
 }

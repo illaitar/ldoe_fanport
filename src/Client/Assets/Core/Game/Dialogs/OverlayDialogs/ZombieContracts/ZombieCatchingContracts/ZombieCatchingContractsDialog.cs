@@ -177,7 +177,7 @@ namespace Assets.Core.Game.Dialogs.OverlayDialogs.ZombieContracts.ZombieCatching
             {
                 _commandModel.OnExecuted += OnActionExecuted;
                 _skipAction.Make("refresh_zombie_catching_contracts", _manager.Player);
-                _manager.SoundManager.PlaySound("sounds/slot/car_turn_coin");
+                _manager.SoundManager.PlaySound("sounds_slot_car_turn_coin");
             }
         }
 

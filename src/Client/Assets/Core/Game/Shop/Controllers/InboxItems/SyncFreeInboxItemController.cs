@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Shop.Controllers.InboxItems
         private void OnAck(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x495a610");
         private void OnFail(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x495a670");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x495a6d0");
-        public SyncFreeInboxItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxItems.SyncFreeInboxItemController..ctor"); }
+        public SyncFreeInboxItemController() { }
     }
 }

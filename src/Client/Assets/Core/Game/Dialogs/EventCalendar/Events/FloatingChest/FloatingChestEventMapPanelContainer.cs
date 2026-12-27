@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest
         public global::Assets.Core.Game.UI.State.StateGroup MapPanelState;
         public global::TMPro.CustomText ChestTimer;
         public global::I2.Loc.Localize LockedMessage;
-        public FloatingChestEventMapPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest.FloatingChestEventMapPanelContainer..ctor"); }
+        public FloatingChestEventMapPanelContainer() { }
     }
 }

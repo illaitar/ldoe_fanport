@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.RewardView
         public override global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferRewardType RewardType { get; }
         public void SetStatsToDraw(global::System.Collections.Generic.HashSet<string> statsToDraw, global::System.Collections.Generic.List<global::Client.UI.Common.RewardCustomStats.RewardCustomStatViewDescription> allStats) => throw new global::System.NotImplementedException("RVA 0x49c7150");
         public override void UpdateWith(global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription packViewDescription, global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> rewardViewInfos) => throw new global::System.NotImplementedException("RVA 0x49c7180");
-        private void OnDestroy() => throw new global::System.NotImplementedException("RVA 0x49c729c");
-        public ShopPackStatsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.RewardView.ShopPackStatsView..ctor"); }
+        private void OnDestroy() { }
+        public ShopPackStatsView() { }
     }
 }

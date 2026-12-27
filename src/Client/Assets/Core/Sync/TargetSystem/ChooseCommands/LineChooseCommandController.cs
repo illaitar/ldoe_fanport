@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.TargetSystem.ChooseCommands
         private readonly global::Assets.Core.Sync.TargetSystem.Controllers.CommandsController _commandsController;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Spells.SpellDpadInputController _dpadInputController;
         private readonly global::Assets.Core.Sync.TargetSystem.ChooseCommands.LineChooseCommand _lineChooseCommand;
-        public LineChooseCommandController(global::Assets.Core.Sync.TargetSystem.Controllers.CommandsController commandsController, global::Assets.Core.Sync.Controllers.Battle.Spells.SpellDpadInputController dpadInputController, global::Assets.Core.Sync.Controllers.Battle.Movement.ITickMoveController tickMoveController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.ChooseCommands.LineChooseCommandController..ctor"); }
+        public LineChooseCommandController(global::Assets.Core.Sync.TargetSystem.Controllers.CommandsController commandsController, global::Assets.Core.Sync.Controllers.Battle.Spells.SpellDpadInputController dpadInputController, global::Assets.Core.Sync.Controllers.Battle.Movement.ITickMoveController tickMoveController) { }
         public void Init(global::Assets.Core.Sync.Controllers.Battle.Spells.SyncSpellViewDescription spellViewDescription, global::Models.Maths.Vector2D point) => throw new global::System.NotImplementedException("RVA 0x54f6834");
         public void Dispose(global::Assets.Core.Sync.TargetSystem.ChooseCommands.IChooseCommand defaultChoose) => throw new global::System.NotImplementedException("RVA 0x54f68c4");
         private void OnPointChanged(global::Models.Maths.Vector2D value) => throw new global::System.NotImplementedException("RVA 0x54f691c");

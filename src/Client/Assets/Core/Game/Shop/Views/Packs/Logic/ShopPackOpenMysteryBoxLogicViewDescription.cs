@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement OpenRequirement { get; private set; }
         public string MysteryBoxId { get; private set; }
         public string CooldownResourceId { get; private set; }
-        public ShopPackOpenMysteryBoxLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackOpenMysteryBoxLogicViewDescription..ctor"); }
+        public ShopPackOpenMysteryBoxLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

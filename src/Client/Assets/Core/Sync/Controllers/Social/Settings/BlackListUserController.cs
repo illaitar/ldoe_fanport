@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Social.Settings
         private readonly global::LdoeClient.Models.Chat.MessageValue.TagValues.TagValue _tagModel;
         private readonly global::Assets.Core.Sync.Views.Social.Settings.BlackListUserView _view;
         private readonly global::LdoeClient.Models.Chat.IBlackListModel _model;
-        public BlackListUserController(global::LdoeClient.Models.Chat.MessageValue.TagValues.TagValue tagModel, global::Assets.Core.Sync.Views.Social.Settings.BlackListUserView view, global::LdoeClient.Models.Chat.IBlackListModel model) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Settings.BlackListUserController..ctor"); }
+        public BlackListUserController(global::LdoeClient.Models.Chat.MessageValue.TagValues.TagValue tagModel, global::Assets.Core.Sync.Views.Social.Settings.BlackListUserView view, global::LdoeClient.Models.Chat.IBlackListModel model) { }
         private void OnDeleted() => throw new global::System.NotImplementedException("RVA 0x55a9f2c");
         private void Init() => throw new global::System.NotImplementedException("RVA 0x55a9fe0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55aa008");

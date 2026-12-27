@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Scene
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
         private readonly global::Assets.Core.Models.Sync.SyncLocationViewDescription _locationViewDescription;
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Any.Sound.SoundPlayerControllerBase> _ambientSounds;
-        public AmbientSoundsController(global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription, global::System.Collections.Generic.List<global::Assets.Core.Any.Sound.SoundPlayerControllerBase> ambientSounds) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Scene.AmbientSoundsController..ctor"); }
+        public AmbientSoundsController(global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription, global::System.Collections.Generic.List<global::Assets.Core.Any.Sound.SoundPlayerControllerBase> ambientSounds) { }
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x55e3660");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55e3868");
     }

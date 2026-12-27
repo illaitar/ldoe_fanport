@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Shop.ShopAbonement
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement UseOfferClaimDialogRequirement { get; }
         public int VipPoints { get; }
-        public OfferClaimDialogDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopAbonement.OfferClaimDialogDescription..ctor"); }
+        public OfferClaimDialogDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

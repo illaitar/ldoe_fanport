@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Social.Invites
     {
         protected readonly global::LdoeClient.Models.IInvitesModel<T> _model;
         private readonly global::Assets.Core.Sync.Controllers.Social.Invites.InvitesQueueModel _invitesQueue;
-        protected BaseInvitesController(global::LdoeClient.Models.IInvitesModel<T> model, global::Assets.Core.Sync.Controllers.Social.Invites.InvitesQueueModel invitesQueue) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Invites.BaseInvitesController`1..ctor"); }
+        protected BaseInvitesController(global::LdoeClient.Models.IInvitesModel<T> model, global::Assets.Core.Sync.Controllers.Social.Invites.InvitesQueueModel invitesQueue) { }
         private void OnInviteAdded() => throw new global::System.NotImplementedException("RVA 0x7e6c108");
         private void ExtractInvites() => throw new global::System.NotImplementedException("RVA 0x7e6c118");
         private void AddInvite(T invite) => throw new global::System.NotImplementedException("RVA 0x7e6c4dc");

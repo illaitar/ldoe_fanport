@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x5668fc8");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x566917c");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56691a4");
-        public SyncSlumsTaskGiverNpcController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncSlumsTaskGiverNpcController..ctor"); }
+        public SyncSlumsTaskGiverNpcController() { }
     }
 }

@@ -539,7 +539,7 @@ namespace Client.Models.References
             ShopPoolGachasDescriptions = new Descriptions<global::Assets.Core.Models.Shop.ShopGacha.ShopPoolGachaDescription>();
             ShopSelectItemsPackDescriptions = new Descriptions<global::Assets.Core.Models.Shop.ShopGacha.ShopSelectItemsPackDescription>();
             RandomModelsDescription = CreateDescriptions<global::Assets.Core.Models.Randoms.RandomModelsDescription>(GetNode("randoms", true));
-            ShopInboxItemsDescription = null;
+            ShopInboxItemsDescription = new global::Assets.Core.Models.Shop.ShopInboxItem.ShopInboxItemsDescription("0", GetNode("inbox_items", true));
             ShopCumulativeBoxDescriptions = new Descriptions<global::Assets.Core.Models.Shop.ShopCumulativeBox.ShopCumulativeBoxDescription>();
             ShopDefferedSetDescriptions = new Descriptions<global::Assets.Core.Models.Shop.ShopDefferedSet.ShopDefferedSetDescription>();
             ShopAbonementsDescriptions = new Descriptions<global::Assets.Core.Models.Shop.ShopAbonement.IShopAbonementDescription>();
@@ -689,8 +689,8 @@ namespace Client.Models.References
             GraveDialogViewDescription = new global::Assets.Core.Game.Dialogs.Inventory.Halloween.GraveDialogViewDescription(ContentViews["grave_dialog"].ParamsNode);
             TutorialDescription = new global::Assets.Core.Game.Battle.Character.ExtensionCharacterControllers.Tutorial.TutorialDescription(ContentViews["tutorial"].ParamsNode);
             RarityTerms = new global::Assets.Core.Manager.RarityTermsDescription(ContentViews["rarity_terms"].ParamsNode);
-            SyncPrices = new Descriptions<global::Assets.Core.Models.DomainSpecificLanguage.Price.SyncPrices.ISyncPrice>();
-            SyncActions = new Descriptions<global::Assets.Core.Models.DomainSpecificLanguage.Price.SyncPrices.ISyncPriceAction>();
+            SyncPrices = CreateTypedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Price.SyncPrices.ISyncPrice>(GetNode("sync_prices", true));
+            SyncActions = CreateTypedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Price.SyncPrices.ISyncPriceAction>(GetNode("price_actions", true));
             SyncStringProviders = null;
             ServerResourcesMigrationDescriptions = CreateDescriptions<global::Assets.Core.Manager.GameLoader.GameLoadSteps.ServerResourcesMigration.ServerResourcesMigrationDescription>(GetNode("server_resources_migrations", true));
             FishingFacilities = CreateDescriptions<global::Assets.Core.Models.FishingFacilities.FishingFacilityDescription>(GetNode("fishing_facilities", true));
@@ -731,7 +731,14 @@ namespace Client.Models.References
             ActsAndBunkersDialogDescription = new global::Assets.Core.Game.Dialogs.ActsDialog.Descriptions.ActsAndBunkersDialogDescription(GetNode("acts_and_bunkers_dialog", true));
             NewMercenariesDescription = new global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenariesDescription(GetNode("new_mercenaries", true));
             DronesDescription = new global::Assets.Core.Game.Dialogs.Drones.DronesDescription(GetNode("drones", true));
-            TrophyRoad = new global::Assets.Core.Game.Dialogs.TrophyRoad.Descriptions.TrophyRoadDescription(GetNode("trophy_road", true), GetNode("trophy_road_chains", true), GetNode("trophy_road_chapters", true));
+            try
+            {
+                TrophyRoad = new global::Assets.Core.Game.Dialogs.TrophyRoad.Descriptions.TrophyRoadDescription(GetNode("trophy_road", true), GetNode("trophy_road_chains", true), GetNode("trophy_road_chapters", true));
+            }
+            catch (NotImplementedException)
+            {
+                TrophyRoad = null;
+            }
             Labels = CreateInjectedDescriptions<global::Assets.Core.Models.LabelContainer.ILabelContainer>(GetNode("labels", true));
             IDictionary<string, object> defaultGraphicsQualityNode = _repositories.ContainsKey("default_graphics_quality") ? GetNode("default_graphics_quality", true) : new Dictionary<string, object>();
             DefaultGraphicsQuality = new global::Assets.Core.Models.PcSettings.Descriptions.DefaultGraphicsQualitySettings(defaultGraphicsQualityNode);
@@ -835,7 +842,7 @@ namespace Client.Models.References
             {
                 IDictionary<string, object> node = descrNode.GetNode(key);
                 string type = node.GetString("type", "");
-                descriptions.Add(key, FactoryManager.Factory.Build<global::Client.Models.Users.EventModel.IAvailabilityProviderDescription>(type, key, node));
+                descriptions.Add(key, FactoryManager.Factory.Build<global::Client.Models.Users.EventModel.IAvailabilityProviderDescription>(type, node));
             }
             return descriptions;
         }

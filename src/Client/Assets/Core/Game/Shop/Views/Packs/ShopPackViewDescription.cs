@@ -54,7 +54,7 @@ namespace Assets.Core.Game.Shop.Views.Packs
         {
             get => throw new global::System.NotImplementedException("RVA 0x489b05c");
         }
-        protected ShopPackViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription..ctor"); }
+        protected ShopPackViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public virtual void FillResourcesToLoad(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Scenes.IResourcesContext resourcesContext) => throw new global::System.NotImplementedException("RVA 0x48992a4");
         private static void FillResourcesFromRewardInfo(global::Assets.Core.Game.Scenes.IResourcesContext resourcesContext, global::Assets.Core.Game.Shop.RewardInfo.IRewardInfo rewardInfo) => throw new global::System.NotImplementedException("RVA 0x489b0d8");
         public global::System.Collections.Generic.IEnumerable<global::Assets.Core.Game.Shop.RewardInfo.IRewardInfo> GetShowRewardInfos(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x489b448");

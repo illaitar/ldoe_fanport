@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         public void SetState(global::Assets.Core.Sync.Controllers.Battle.Ui.EmotionButtonState state) => throw new global::System.NotImplementedException("RVA 0x54b4050");
         public void Show() => throw new global::System.NotImplementedException("RVA 0x54b40ac");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x54b40bc");
-        public SyncEmotionButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.SyncEmotionButtonView..ctor"); }
+        public SyncEmotionButtonView() { }
     }
 }

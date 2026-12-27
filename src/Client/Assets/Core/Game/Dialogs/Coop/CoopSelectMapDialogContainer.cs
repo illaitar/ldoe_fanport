@@ -33,6 +33,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         [field: global::UnityEngine.SerializeField]
         [field: global::UnityEngine.SpaceAttribute]
         public global::Client.UI.Common.ClickHoldController.GuiClickController CurrencyResourceGuiClickController { get; private set; }
-        public CoopSelectMapDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopSelectMapDialogContainer..ctor"); }
+        public CoopSelectMapDialogContainer() { }
     }
 }

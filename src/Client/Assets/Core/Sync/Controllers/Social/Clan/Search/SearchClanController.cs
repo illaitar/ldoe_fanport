@@ -19,7 +19,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Search
         private readonly global::UnityEngine.YieldInstruction _wait1sec;
         private readonly global::Assets.Core.Sync.Controllers.Timers.PlayerGiveRequestTimerController _requestTimer;
         private global::UnityEngine.Coroutine _coroutine;
-        public SearchClanController(global::Assets.Core.Sync.Contexts.SocialClanControllerContext context, global::Assets.Core.Sync.Views.Social.Clan.Search.ClanSearchPanelViewContainer view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Search.SearchClanController..ctor"); }
+        public SearchClanController(global::Assets.Core.Sync.Contexts.SocialClanControllerContext context, global::Assets.Core.Sync.Views.Social.Clan.Search.ClanSearchPanelViewContainer view) { }
         private void OnClanSelected(global::LdoeClient.Utils.Selection<global::LdoeClient.Models.Clan.ClanItemValue> self, global::LdoeClient.Models.Clan.ClanItemValue olditem, global::LdoeClient.Models.Clan.ClanItemValue newitem) => throw new global::System.NotImplementedException("RVA 0x55c8e44");
         private void OnSearchByNameStart(string clanName) => throw new global::System.NotImplementedException("RVA 0x55c9034");
         private void OnSearchByNameComplete(string name, global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x55c9554");

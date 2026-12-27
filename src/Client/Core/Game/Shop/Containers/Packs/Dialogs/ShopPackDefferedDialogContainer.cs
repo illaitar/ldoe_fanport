@@ -30,6 +30,6 @@ namespace Core.Game.Shop.Containers.Packs.Dialogs
         public void SetLockTime(double restSeconds) => throw new global::System.NotImplementedException("RVA 0x5c20860");
         public override void HideAllLogicsObjects() => throw new global::System.NotImplementedException("RVA 0x5c208e4");
         public override void UpdateVipPoints(int pointsAmount) => throw new global::System.NotImplementedException("RVA 0x5c20950");
-        public ShopPackDefferedDialogContainer() { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Containers.Packs.Dialogs.ShopPackDefferedDialogContainer..ctor"); }
+        public ShopPackDefferedDialogContainer() { }
     }
 }

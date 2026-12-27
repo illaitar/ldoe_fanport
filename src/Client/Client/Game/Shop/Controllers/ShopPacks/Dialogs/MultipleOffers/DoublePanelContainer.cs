@@ -40,6 +40,6 @@ namespace Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers
         public void HideAllLogicsObjects() => throw new global::System.NotImplementedException("RVA 0x4ec0714");
         public void UpdateVipPoints(int pointsAmount) => throw new global::System.NotImplementedException("RVA 0x4ec0724");
         private void SetActiveProfit(bool isActive) => throw new global::System.NotImplementedException("RVA 0x4ec06f8");
-        public DoublePanelContainer() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.DoublePanelContainer..ctor"); }
+        public DoublePanelContainer() { }
     }
 }

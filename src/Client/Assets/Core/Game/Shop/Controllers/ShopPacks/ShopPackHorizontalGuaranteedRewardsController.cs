@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         protected override void InitContent() => throw new global::System.NotImplementedException("RVA 0x49be8e4");
         protected override void OnUpdateRewards() => throw new global::System.NotImplementedException("RVA 0x49beae4");
         private void DrawRewards(global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> rewardsInfo) => throw new global::System.NotImplementedException("RVA 0x49beb44");
-        public ShopPackHorizontalGuaranteedRewardsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackHorizontalGuaranteedRewardsController..ctor"); }
+        public ShopPackHorizontalGuaranteedRewardsController() { }
     }
 }

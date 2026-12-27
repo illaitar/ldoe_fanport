@@ -14,7 +14,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         protected abstract long GetPeriod();
         protected abstract long GetBegin();
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x490901c");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x49092b0");
+        public override void Update() { }
         protected override void OnComplete() => throw new global::System.NotImplementedException("RVA 0x490966c");
         protected void UpdateStatus() => throw new global::System.NotImplementedException("RVA 0x4909040");
         private double GetRestTimeOfPeriod() => throw new global::System.NotImplementedException("RVA 0x49094c4");

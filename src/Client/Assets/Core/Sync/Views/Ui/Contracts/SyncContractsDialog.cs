@@ -21,8 +21,8 @@ namespace Assets.Core.Sync.Views.Ui.Contracts
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x54174ec");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x54175b0");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x54177c0");
-        private void LateUpdate() => throw new global::System.NotImplementedException("RVA 0x54177d0");
+        private void LateUpdate() { }
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x5417908");
-        public SyncContractsDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Contracts.SyncContractsDialog..ctor"); }
+        public SyncContractsDialog() { }
     }
 }

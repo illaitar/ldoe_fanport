@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.GlobalMap
         [global::UnityEngine.SerializeField]
         private global::UnityEngine.LineRenderer _roadLineRenderer;
         public void SetRoad(global::System.Collections.Generic.List<global::UnityEngine.Vector3> points) => throw new global::System.NotImplementedException("RVA 0x5436e08");
-        public SyncRoadView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.GlobalMap.SyncRoadView..ctor"); }
+        public SyncRoadView() { }
     }
 }

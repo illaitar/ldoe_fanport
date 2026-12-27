@@ -6,6 +6,6 @@ namespace Assets.Core.Models.Sync.Mailbox.Templates.StringTemplates
     public class RawStringTemplate : global::Assets.Core.Models.Sync.Mailbox.Templates.StringTemplates.StringTemplate
     {
         public override string Template { get; }
-        public RawStringTemplate(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.Templates.StringTemplates.RawStringTemplate..ctor"); }
+        public RawStringTemplate(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

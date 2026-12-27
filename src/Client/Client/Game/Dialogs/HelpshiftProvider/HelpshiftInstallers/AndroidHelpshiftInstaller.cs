@@ -6,6 +6,6 @@ namespace Client.Game.Dialogs.HelpshiftProvider.HelpshiftInstallers
     public sealed class AndroidHelpshiftInstaller : global::Client.Game.Dialogs.HelpshiftProvider.HelpshiftInstallers.IHelpshiftInstaller
     {
         public bool TryInstall() => throw new global::System.NotImplementedException("RVA 0x524de00");
-        public AndroidHelpshiftInstaller() { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.HelpshiftProvider.HelpshiftInstallers.AndroidHelpshiftInstaller..ctor"); }
+        public AndroidHelpshiftInstaller() { }
     }
 }

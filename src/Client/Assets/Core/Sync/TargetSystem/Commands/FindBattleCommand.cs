@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54e30e8");
         }
-        public FindBattleCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView triggerView, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::LdoeClient.Models.Battle.FindBattleType battleType, global::Assets.Core.Manager.ISoundManager soundManager, string sound) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.FindBattleCommand..ctor"); }
+        public FindBattleCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView triggerView, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::LdoeClient.Models.Battle.FindBattleType battleType, global::Assets.Core.Manager.ISoundManager soundManager, string sound) : base(sound, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54e2fb4");
     }
 }

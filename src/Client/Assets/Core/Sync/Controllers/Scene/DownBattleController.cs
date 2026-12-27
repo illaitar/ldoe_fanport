@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Scene
         private readonly global::LdoeClient.Models.Battle.IBattleModel _battleModel;
         private readonly global::Assets.Core.Manager.ModelViews.DialogModelView _dialogsModel;
         private readonly global::LdoeClient.Models.Battle.IBattleSessionModel _battleSessionModel;
-        public DownBattleController(global::LdoeClient.Models.IUserModel userModel, global::Assets.Core.Game.Dialogs.DialogsController dialogsController, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::Assets.Core.Manager.ModelViews.DialogModelView dialogsModel, global::LdoeClient.Models.Battle.IBattleSessionModel battleSessionModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Scene.DownBattleController..ctor"); }
+        public DownBattleController(global::LdoeClient.Models.IUserModel userModel, global::Assets.Core.Game.Dialogs.DialogsController dialogsController, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::Assets.Core.Manager.ModelViews.DialogModelView dialogsModel, global::LdoeClient.Models.Battle.IBattleSessionModel battleSessionModel) { }
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x55e3a28");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55e3b1c");
         private void OnBattleClosed() => throw new global::System.NotImplementedException("RVA 0x55e3c90");

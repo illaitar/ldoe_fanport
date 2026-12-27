@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.TakeDamage
         {
             get => throw new global::System.NotImplementedException("RVA 0x57507e8");
         }
-        public InfectedChestDamageComponent(global::Assets.Core.Sync.Views.Battle.Entities.InfectedChestEntityView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.TakeDamage.InfectedChestDamageComponent..ctor"); }
+        public InfectedChestDamageComponent(global::Assets.Core.Sync.Views.Battle.Entities.InfectedChestEntityView view) { }
         public void TakeDamage(global::UnityEngine.Vector3 sourcePosition, string weapon, int hitState, bool useTargetBlood, bool useTargetChips, bool fromPlayer) => throw new global::System.NotImplementedException("RVA 0x57506c0");
     }
 }

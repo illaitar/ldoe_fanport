@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5454d38");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x5454d84");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x5454de4");
-        public SyncInputTextDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncInputTextDialog..ctor"); }
+        public SyncInputTextDialog() { }
     }
 }

@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Dialog.Social.Clan
         private global::UnityEngine.GameObject _content;
         public override void Select(bool isSelected) => throw new global::System.NotImplementedException("RVA 0x545df94");
         public override void Enable(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x545e000");
-        public ClanTabView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Social.Clan.ClanTabView..ctor"); }
+        public ClanTabView() { }
     }
 }

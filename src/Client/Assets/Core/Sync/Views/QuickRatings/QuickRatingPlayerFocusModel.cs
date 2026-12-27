@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Views.QuickRatings
         private readonly global::LdoeClient.Models.Battle.ITickModel _tick;
         private readonly global::UnityEngine.UI.ScrollRect _scrollRect;
         private global::UnityEngine.RectTransform _focusedTransform;
-        public QuickRatingPlayerFocusModel(global::UnityEngine.UI.ScrollRect scroll, global::UnityEngine.Canvas canvas, global::UnityEngine.RectTransform playerBondTransform, global::LdoeClient.Models.Battle.ITickModel tick) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.QuickRatings.QuickRatingPlayerFocusModel..ctor"); }
+        public QuickRatingPlayerFocusModel(global::UnityEngine.UI.ScrollRect scroll, global::UnityEngine.Canvas canvas, global::UnityEngine.RectTransform playerBondTransform, global::LdoeClient.Models.Battle.ITickModel tick) { }
         public void SetFocusedTransform(global::UnityEngine.RectTransform transform) => throw new global::System.NotImplementedException("RVA 0x5429d14");
         private void UpdateBondTransform() => throw new global::System.NotImplementedException("RVA 0x5429d30");
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x5429f54");

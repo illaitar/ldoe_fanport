@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         }
         public void SetMaterial(global::UnityEngine.Material material) => throw new global::System.NotImplementedException("RVA 0x54be33c");
         public void ResetMaterial() => throw new global::System.NotImplementedException("RVA 0x54b87b8");
-        public SkinMeshRendererComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.SkinMeshRendererComponent..ctor"); }
+        public SkinMeshRendererComponent() { }
     }
 }

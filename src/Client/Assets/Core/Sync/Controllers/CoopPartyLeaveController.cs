@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers
     {
         private readonly global::Models.Entities.IUserEntity _userEntity;
         private readonly global::LdoeClient.Models.Battle.IBattleModel _battleModel;
-        public CoopPartyLeaveController(global::Models.Entities.IUserEntity userEntity, global::LdoeClient.Models.Battle.IBattleModel battleModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.CoopPartyLeaveController..ctor"); }
+        public CoopPartyLeaveController(global::Models.Entities.IUserEntity userEntity, global::LdoeClient.Models.Battle.IBattleModel battleModel) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x551f35c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x551f468");
         private void PartyOnUpdated() => throw new global::System.NotImplementedException("RVA 0x551f574");

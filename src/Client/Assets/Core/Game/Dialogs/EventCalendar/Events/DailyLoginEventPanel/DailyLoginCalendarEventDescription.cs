@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.DailyLoginEventPanel
         public string RefreshButtonPriceActionId { get; }
         public string AnalyticsCategory { get; }
         public string AnalyticsAction { get; }
-        public DailyLoginCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.DailyLoginEventPanel.DailyLoginCalendarEventDescription..ctor"); }
+        public DailyLoginCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public override int GetRewardsAmountForClaim(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x51b97d8");
         private int GetItemsForClaimAmount(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x51b97dc");
     }

@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Controllers
         private readonly global::Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpTokensController _tokensController;
         private readonly global::Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpGetRewardsButtonController _getRewardsButtonController;
         private readonly global::Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpGachaIndicatorController _gachaIndicatorController;
-        public PvpRewardsController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpRewardsView view, global::LdoeClient.Models.Pvp.Rewards.IPvpRewardsModel rewards, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext pvpContext) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpRewardsController..ctor"); }
+        public PvpRewardsController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpRewardsView view, global::LdoeClient.Models.Pvp.Rewards.IPvpRewardsModel rewards, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext pvpContext) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5472ad8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5472b60");
     }

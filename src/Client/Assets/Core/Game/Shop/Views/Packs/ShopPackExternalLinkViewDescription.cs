@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
     public sealed class ShopPackExternalLinkViewDescription : global::Assets.Core.Game.Shop.Views.Packs.ShopPackWithPriceStatesViewDescription
     {
         public string Url { get; }
-        public ShopPackExternalLinkViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopPackExternalLinkViewDescription..ctor"); }
+        public ShopPackExternalLinkViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

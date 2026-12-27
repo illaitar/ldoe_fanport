@@ -10,7 +10,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         private global::Assets.Core.Models.Arguments.Arguments _arguments;
         public ShopPackLimitedLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLimitedLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackLimitedContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLimitedLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackLimitedContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackLimitedLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x49136b4");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x4913bc8");
+        public override void Update() { }
         private void OnResourceAmountChanged(global::Assets.Core.Models.Resources.IResource resource, double oldValue, double newValue) => throw new global::System.NotImplementedException("RVA 0x4913bcc");
         private void DrawLimit() => throw new global::System.NotImplementedException("RVA 0x49137ac");
         protected override void OnComplete() => throw new global::System.NotImplementedException("RVA 0x4913bd0");

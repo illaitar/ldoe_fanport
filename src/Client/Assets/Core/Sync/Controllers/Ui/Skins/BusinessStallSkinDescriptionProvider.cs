@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Controllers.Ui.Skins
         {
             get => throw new global::System.NotImplementedException("RVA 0x55587ec");
         }
-        public BusinessStallSkinDescriptionProvider(global::LdoeClient.Models.Battle.Business.IBusinessModel business, global::Assets.Core.Models.Sync.SyncStallSkinsViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Skins.BusinessStallSkinDescriptionProvider..ctor"); }
+        public BusinessStallSkinDescriptionProvider(global::LdoeClient.Models.Battle.Business.IBusinessModel business, global::Assets.Core.Models.Sync.SyncStallSkinsViewDescription viewDescription) { }
     }
 }

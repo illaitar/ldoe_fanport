@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Controllers
     {
         private readonly global::UnityEngine.GameObject _closeButtonGo;
         private readonly global::LdoeClient.Models.Battle.IFindBattleModel _findBattleModel;
-        public PvpCloseDialogButtonController(global::UnityEngine.GameObject closeButtonGo, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpCloseDialogButtonController..ctor"); }
+        public PvpCloseDialogButtonController(global::UnityEngine.GameObject closeButtonGo, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel) { }
         private void UpdateButton() => throw new global::System.NotImplementedException("RVA 0x546d098");
         private void OnBattleFound(global::LdoeClient.Models.Battle.FindBattleType obj) => throw new global::System.NotImplementedException("RVA 0x546d234");
         private void OnFindFailed(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x546d238");

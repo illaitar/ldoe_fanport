@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers
         private readonly global::LdoeClient.Models.Fields.IExpiringResourceField _lootFurniture;
         private readonly global::Models.Model.FurnitureDescription.IFurnitureDescription _furniture;
         private readonly bool _isOwner;
-        public FurnitureLootTargetTriggersController(global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent triggers, global::LdoeClient.Models.Fields.IBoolField isApartmentLooted, global::LdoeClient.Models.Fields.IExpiringResourceField lootFurniture, global::Models.Model.FurnitureDescription.IFurnitureDescription furniture, bool isOwner) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers.FurnitureLootTargetTriggersController..ctor"); }
+        public FurnitureLootTargetTriggersController(global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent triggers, global::LdoeClient.Models.Fields.IBoolField isApartmentLooted, global::LdoeClient.Models.Fields.IExpiringResourceField lootFurniture, global::Models.Model.FurnitureDescription.IFurnitureDescription furniture, bool isOwner) { }
         private void UpdateTrigger() => throw new global::System.NotImplementedException("RVA 0x574df54");
         private void OnApartmentLootedChanged(string entityId, bool oldValue, bool newValue) => throw new global::System.NotImplementedException("RVA 0x574e140");
         private void OnLootFurnitureChanged(string entityId, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x574e144");

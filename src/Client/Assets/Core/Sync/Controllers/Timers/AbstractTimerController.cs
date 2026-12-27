@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Timers
         private global::UnityEngine.YieldInstruction _waiter;
         public event global::System.Action Ended;
         public event global::System.Action Stopped;
-        protected AbstractTimerController(global::Framework.Legacy.Core.Now.INow now, global::UnityEngine.MonoBehaviour monoBehaviour) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Timers.AbstractTimerController..ctor"); }
+        protected AbstractTimerController(global::Framework.Legacy.Core.Now.INow now, global::UnityEngine.MonoBehaviour monoBehaviour) { }
         public void SetWaiter(global::UnityEngine.YieldInstruction waiter) => throw new global::System.NotImplementedException("RVA 0x55812dc");
         public void SetStartTs(long ts) => throw new global::System.NotImplementedException("RVA 0x55812e4");
         public void SetEndTs(long ts) => throw new global::System.NotImplementedException("RVA 0x55812ec");
@@ -21,7 +21,7 @@ namespace Assets.Core.Sync.Controllers.Timers
         protected abstract void Tick();
         private global::System.Collections.IEnumerator CoroutineUpdate() => throw new global::System.NotImplementedException("RVA 0x558134c");
         private void StopCoroutine() => throw new global::System.NotImplementedException("RVA 0x55813e0");
-        public void Start() => throw new global::System.NotImplementedException("RVA 0x5581420");
+        public void Start() { }
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x5581424");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5581450");
     }

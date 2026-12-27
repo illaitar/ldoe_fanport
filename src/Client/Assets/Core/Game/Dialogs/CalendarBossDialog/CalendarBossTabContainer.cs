@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Dialogs.CalendarBossDialog
         public void SetupView(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.CalendarBossDialog.Descriptions.CalendarBossTabDescription tabDescription) => throw new global::System.NotImplementedException("RVA 0x5296bc0");
         public void SelectTab(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.CalendarBossDialog.Descriptions.CalendarBossTabDescription tabDescription) => throw new global::System.NotImplementedException("RVA 0x5296ed8");
         public void DeselectTab(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.CalendarBossDialog.Descriptions.CalendarBossTabDescription tabDescription) => throw new global::System.NotImplementedException("RVA 0x5296fe8");
-        public CalendarBossTabContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.CalendarBossDialog.CalendarBossTabContainer..ctor"); }
+        public CalendarBossTabContainer() { }
     }
 }

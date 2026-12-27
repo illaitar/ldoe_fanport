@@ -17,6 +17,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Requirement
         // PORTED_RVA: 0x4779a0c
         protected override bool OnCheck(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments = default)
         {
+            if (entity.Context.Player.SubscriptionsModel == null) return true;
             return entity.Context.Player.SubscriptionsModel.Subscriptions[SubscriptionItemId].IsExpired;
         }
     }

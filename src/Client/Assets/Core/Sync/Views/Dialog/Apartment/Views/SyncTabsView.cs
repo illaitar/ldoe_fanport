@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Views
         private void OnTabClicked(string tabId) => throw new global::System.NotImplementedException("RVA 0x54a2458");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x54a2474");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x54a25fc");
-        public SyncTabsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Views.SyncTabsView..ctor"); }
+        public SyncTabsView() { }
     }
 }

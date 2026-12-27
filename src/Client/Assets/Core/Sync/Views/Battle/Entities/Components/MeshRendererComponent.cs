@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         {
             get => throw new global::System.NotImplementedException("RVA 0x54bcb74");
         }
-        public MeshRendererComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.MeshRendererComponent..ctor"); }
+        public MeshRendererComponent() { }
     }
 }

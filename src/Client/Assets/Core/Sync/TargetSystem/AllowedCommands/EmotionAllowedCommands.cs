@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.TargetSystem.AllowedCommands
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54f70f4");
         public override void SetChooseCommand(global::Assets.Core.Sync.TargetSystem.ChooseCommands.IChooseCommand chooseCommand) => throw new global::System.NotImplementedException("RVA 0x54f7210");
         protected override global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand FilterCommand() => throw new global::System.NotImplementedException("RVA 0x54f72bc");
-        public EmotionAllowedCommands() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.AllowedCommands.EmotionAllowedCommands..ctor"); }
+        public EmotionAllowedCommands() { }
     }
 }

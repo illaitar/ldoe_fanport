@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::Assets.Core.Models.Sync.SyncCharacterViewDescription _viewDescription;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity.EntityRemoveController _removeController;
-        public InfectedChestDeathController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::UnityEngine.Transform transform, global::Assets.Core.Models.Sync.SyncCharacterViewDescription viewDescription, global::Assets.Core.Manager.SoundManager soundManager, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity.EntityRemoveController removeController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.InfectedChestDeathController..ctor"); }
+        public InfectedChestDeathController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::UnityEngine.Transform transform, global::Assets.Core.Models.Sync.SyncCharacterViewDescription viewDescription, global::Assets.Core.Manager.SoundManager soundManager, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity.EntityRemoveController removeController) { }
         private void OnDied(string obj) => throw new global::System.NotImplementedException("RVA 0x5747268");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x572c4d0");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x572c6a8");

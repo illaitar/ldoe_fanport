@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Views
         public bool IsSuperVip { get; }
         public global::Assets.Core.Game.Shop.Vip.ShopVipPreviewDescription Preview { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Views.ShopVipBonusViewDescription> Bonuses { get; }
-        public ShopVipLevelViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.ShopVipLevelViewDescription..ctor"); }
+        public ShopVipLevelViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

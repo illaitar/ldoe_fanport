@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Views.QuickRatings
         private class PlacementsComparer : global::System.Collections.Generic.IComparer<global::Assets.Core.Sync.Views.QuickRatings.RatingPlacementView>
         {
             public int Compare(global::Assets.Core.Sync.Views.QuickRatings.RatingPlacementView x, global::Assets.Core.Sync.Views.QuickRatings.RatingPlacementView y) => throw new global::System.NotImplementedException("RVA 0x542ad70");
-            public PlacementsComparer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.QuickRatings.RatingPlacementReorderModel.PlacementsComparer..ctor"); }
+            public PlacementsComparer() { }
         }
 
         protected override global::System.Collections.Generic.IComparer<global::Assets.Core.Sync.Views.QuickRatings.RatingPlacementView> Comparer { get; }

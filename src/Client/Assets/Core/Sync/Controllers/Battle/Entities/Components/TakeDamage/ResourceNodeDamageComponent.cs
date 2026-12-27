@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.TakeDamage
         {
             get => throw new global::System.NotImplementedException("RVA 0x5750ae0");
         }
-        public ResourceNodeDamageComponent(global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Sync.Views.Battle.Entities.BaseResourceNodeEntityView view, global::Assets.Core.Models.Sync.SyncCharacterViewDescription characterViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.TakeDamage.ResourceNodeDamageComponent..ctor"); }
+        public ResourceNodeDamageComponent(global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Sync.Views.Battle.Entities.BaseResourceNodeEntityView view, global::Assets.Core.Models.Sync.SyncCharacterViewDescription characterViewDescription) { }
         public void TakeDamage(global::UnityEngine.Vector3 sourcePosition, string weapon, int hitState, bool useTargetBlood, bool useTargetChips, bool fromPlayer) => throw new global::System.NotImplementedException("RVA 0x575086c");
         private void PlaySfx(global::UnityEngine.Vector3 sourcePosition, bool useTargetBlood) => throw new global::System.NotImplementedException("RVA 0x5750888");
         private void PlayDamageSound() => throw new global::System.NotImplementedException("RVA 0x57509d8");

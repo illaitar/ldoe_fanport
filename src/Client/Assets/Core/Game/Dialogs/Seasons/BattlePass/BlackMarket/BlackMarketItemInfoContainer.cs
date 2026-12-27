@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket
         public global::UnityEngine.Animation MainRewardAnimation;
         public global::Assets.Core.Game.UI.State.StateGroup MainRewardStateGroup;
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketRewardsController BlackMarketRewardsController;
-        public BlackMarketItemInfoContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketItemInfoContainer..ctor"); }
+        public BlackMarketItemInfoContainer() { }
     }
 }

@@ -46,6 +46,6 @@ namespace Assets.Core.Sync.Views.Scenes
         {
             get => throw new global::System.NotImplementedException("RVA 0x5429c60");
         }
-        public SyncSceneView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Scenes.SyncSceneView..ctor"); }
+        public SyncSceneView() { }
     }
 }

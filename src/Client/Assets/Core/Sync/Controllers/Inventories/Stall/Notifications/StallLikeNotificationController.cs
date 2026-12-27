@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall.Notifications
         private long _oldLikesCount;
         private bool _onCooldown;
         private global::System.IDisposable _timer;
-        public StallLikeNotificationController(global::LdoeClient.Models.Battle.Stalls.IStallLikesModel stallLikes, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel sideNotification, global::Framework.Legacy.Ecs.Timers.ITimers timers) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.Notifications.StallLikeNotificationController..ctor"); }
+        public StallLikeNotificationController(global::LdoeClient.Models.Battle.Stalls.IStallLikesModel stallLikes, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel sideNotification, global::Framework.Legacy.Ecs.Timers.ITimers timers) { }
         private void OnLikesChanged() => throw new global::System.NotImplementedException("RVA 0x562d790");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x562da24");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x562db80");

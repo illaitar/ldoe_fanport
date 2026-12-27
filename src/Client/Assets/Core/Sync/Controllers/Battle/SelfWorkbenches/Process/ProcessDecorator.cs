@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process
     public abstract class ProcessDecorator : global::Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process.IProcess
     {
         private readonly global::Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process.IProcess _process;
-        protected ProcessDecorator(global::Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process.IProcess process) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process.ProcessDecorator..ctor"); }
+        protected ProcessDecorator(global::Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process.IProcess process) { }
         public virtual void StartProcess() => throw new global::System.NotImplementedException("RVA 0x56f553c");
         public virtual void StopProcess() => throw new global::System.NotImplementedException("RVA 0x56f55e4");
     }

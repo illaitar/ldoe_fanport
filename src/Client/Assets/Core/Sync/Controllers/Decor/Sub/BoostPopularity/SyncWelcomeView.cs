@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.BoostPopularity
         }
         public void Enable() => throw new global::System.NotImplementedException("RVA 0x5676798");
         public void Disable() => throw new global::System.NotImplementedException("RVA 0x5676848");
-        public SyncWelcomeView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.BoostPopularity.SyncWelcomeView..ctor"); }
+        public SyncWelcomeView() { }
     }
 }

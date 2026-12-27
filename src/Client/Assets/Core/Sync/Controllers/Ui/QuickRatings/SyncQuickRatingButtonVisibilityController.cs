@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Ui.QuickRatings
         private readonly global::LdoeClient.Models.Battle.IEntitiesModel _entitiesModel;
         private readonly global::LdoeClient.Models.Battle.IBattleModel _battleModel;
         private readonly global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel _playerEntityModel;
-        public SyncQuickRatingButtonVisibilityController(global::Assets.Core.Sync.Views.Ui.QuickRatings.SyncQuickRatingButtonView view, global::LdoeClient.Models.QuickRatings.IQuickRatingStartModel ratingStartModel, global::LdoeClient.Models.QuickRatings.IQuickRatingModel ratingModel, global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel, global::LdoeClient.Models.Battle.IBattleModel battleModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.QuickRatings.SyncQuickRatingButtonVisibilityController..ctor"); }
+        public SyncQuickRatingButtonVisibilityController(global::Assets.Core.Sync.Views.Ui.QuickRatings.SyncQuickRatingButtonView view, global::LdoeClient.Models.QuickRatings.IQuickRatingStartModel ratingStartModel, global::LdoeClient.Models.QuickRatings.IQuickRatingModel ratingModel, global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel, global::LdoeClient.Models.Battle.IBattleModel battleModel) { }
         private void UpdateVisibility() => throw new global::System.NotImplementedException("RVA 0x55667d0");
         private void OnQuickRatingQuestActiveChange(string entityId, bool oldValue, bool newValue) => throw new global::System.NotImplementedException("RVA 0x5566bf0");
         private void OnActiveChanged(string id, bool old, bool newVal) => throw new global::System.NotImplementedException("RVA 0x5566bf4");

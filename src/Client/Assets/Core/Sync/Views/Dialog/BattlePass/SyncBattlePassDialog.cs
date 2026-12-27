@@ -21,6 +21,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x54896f8");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x54899a8");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x54899e0");
-        public SyncBattlePassDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.SyncBattlePassDialog..ctor"); }
+        public SyncBattlePassDialog() { }
     }
 }

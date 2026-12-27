@@ -23,7 +23,7 @@ namespace Assets.Core.Game.Shop.Controllers.CumulativePacks.DataProvider
         {
             get => throw new global::System.NotImplementedException("RVA 0x49a4ec8");
         }
-        public SyncCumulativePackDialogDataProvider(global::LdoeClient.Models.CumulativePack.ICumulativePackModel packModel, global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.CumulativePacks.DataProvider.SyncCumulativePackDialogDataProvider..ctor"); }
+        public SyncCumulativePackDialogDataProvider(global::LdoeClient.Models.CumulativePack.ICumulativePackModel packModel, global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel) { }
         public int GetStageResourceAmount(int stageIndex) => throw new global::System.NotImplementedException("RVA 0x49a5054");
     }
 }

@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.Dialog.RentingOut.Views
         public void SetName(string tenantName) => throw new global::System.NotImplementedException("RVA 0x5464d30");
         public void SetTimeLeft(string timeLeft) => throw new global::System.NotImplementedException("RVA 0x5464d48");
         public void SetIncome(string income) => throw new global::System.NotImplementedException("RVA 0x5464d60");
-        public MyTenantView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.RentingOut.Views.MyTenantView..ctor"); }
+        public MyTenantView() { }
     }
 }

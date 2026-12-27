@@ -11,7 +11,7 @@ namespace Assets.Core.Game.Shop.PackLogic
             get => throw new global::System.NotImplementedException("RVA 0x49140dc");
         }
         public ShopPackModelExpiringLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackExpiringModelLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackExpiringContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackExpiringModelLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackExpiringContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackModelExpiringLogic..ctor"); }
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x49142fc");
+        public override void Update() { }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x49144c4");
         protected override void OnComplete() => throw new global::System.NotImplementedException("RVA 0x49145bc");
         private global::Assets.Core.Models.Shop.Model.ShopPackExpiringLogicModel GetExpiringLogicModel() => throw new global::System.NotImplementedException("RVA 0x491413c");

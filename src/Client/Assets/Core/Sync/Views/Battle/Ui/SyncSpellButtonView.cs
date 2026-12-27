@@ -42,6 +42,6 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         private global::System.Collections.IEnumerator NotifyCooldown() => throw new global::System.NotImplementedException("RVA 0x54b52c4");
         public void SetFillAmount(float value) => throw new global::System.NotImplementedException("RVA 0x54b542c");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x54b5444");
-        public SyncSpellButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.SyncSpellButtonView..ctor"); }
+        public SyncSpellButtonView() { }
     }
 }

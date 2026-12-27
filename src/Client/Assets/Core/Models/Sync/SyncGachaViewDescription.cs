@@ -31,6 +31,6 @@ namespace Assets.Core.Models.Sync
         public string RewardsProbabilityStateId { get; }
         public global::System.Collections.Generic.IDictionary<string, float> RarityToRewardsProbabilityAssociation { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Views.Gacha.OpenCountDescription> OpenCountDescriptions { get; }
-        public SyncGachaViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncGachaViewDescription..ctor"); }
+        public SyncGachaViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

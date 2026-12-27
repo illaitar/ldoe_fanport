@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation
     {
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationNoteItemController> Items;
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationNoteNpcItemController NpcNote;
-        public InvestigationNotesContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationNotesContainer..ctor"); }
+        public InvestigationNotesContainer() { }
     }
 }

@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         private global::TMPro.CustomText statValueLabel;
         public void UpdateMercenaryData(global::Assets.Core.Manager.GameManager gameManager, string caption, string amountAdditionalString, string icon, double value, float additionalMultiplier) => throw new global::System.NotImplementedException("RVA 0x52afd98");
         public void SetActive(bool value) => throw new global::System.NotImplementedException("RVA 0x52aff10");
-        public MercenaryStatItemView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.MercenaryStatItemView..ctor"); }
+        public MercenaryStatItemView() { }
     }
 }

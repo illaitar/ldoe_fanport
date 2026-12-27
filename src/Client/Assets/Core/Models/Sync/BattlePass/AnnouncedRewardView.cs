@@ -8,6 +8,6 @@ namespace Assets.Core.Models.Sync.BattlePass
         public string Type { get; }
         public string Value { get; }
         public int Count { get; }
-        public AnnouncedRewardView(global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.BattlePass.AnnouncedRewardView..ctor"); }
+        public AnnouncedRewardView(global::System.Collections.Generic.IDictionary<string, object> initNode) { this = default; }
     }
 }

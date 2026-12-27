@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Inbox
         private readonly global::Assets.Core.Models.Entity.EntityContext _entityContext;
         private readonly global::Assets.Core.Manager.LoadManager _loadManager;
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
-        public LetterWrapperFactory(global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Sync.Views.Inbox.InboxDetailedMessagesView views) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inbox.LetterWrapperFactory..ctor"); }
+        public LetterWrapperFactory(global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Sync.Views.Inbox.InboxDetailedMessagesView views) { }
         public global::Assets.Core.Sync.Controllers.Inbox.MailboxCollapsedLetterWrapper BuildCollapsed(global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel letter) => throw new global::System.NotImplementedException("RVA 0x5646954");
         public global::LdoeClient.Controllers.Controller Build(global::LdoeClient.Models.Mailbox.Letters.IMailboxLetterModel letter) => throw new global::System.NotImplementedException("RVA 0x5645f84");
         private global::LdoeClient.Controllers.Controller BuildNotify(global::LdoeClient.Models.Mailbox.Letters.INotifyMailboxLetterModel letter, global::Assets.Core.Models.Sync.Mailbox.Templates.NotifyLetterTemplate template) => throw new global::System.NotImplementedException("RVA 0x5647ce8");

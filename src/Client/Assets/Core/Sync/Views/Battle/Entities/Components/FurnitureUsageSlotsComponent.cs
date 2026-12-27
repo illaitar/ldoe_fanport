@@ -15,12 +15,12 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
             public global::UnityEngine.Vector3 LocalPosition(bool isMan) => throw new global::System.NotImplementedException("RVA 0x54bc094");
             public global::UnityEngine.Quaternion LocalRotation(bool isMan) => throw new global::System.NotImplementedException("RVA 0x54bc138");
             private global::UnityEngine.Transform GetTransform(bool isMan) => throw new global::System.NotImplementedException("RVA 0x54bc0b0");
-            public UsageSlot() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.FurnitureUsageSlotsComponent.UsageSlot..ctor"); }
+            public UsageSlot() { }
         }
 
         [global::UnityEngine.SerializeField]
         private global::Assets.Core.Sync.Views.Battle.Entities.Components.FurnitureUsageSlotsComponent.UsageSlot[] _usageSlots;
         public global::Assets.Core.Sync.Views.Battle.Entities.Components.FurnitureUsageSlotsComponent.UsageSlot GetSlot(int index) => throw new global::System.NotImplementedException("RVA 0x54bc05c");
-        public FurnitureUsageSlotsComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.FurnitureUsageSlotsComponent..ctor"); }
+        public FurnitureUsageSlotsComponent() { }
     }
 }

@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Equip
         protected readonly global::System.Collections.Generic.ICollection<global::LdoeClient.Models.Inventories.ISlotModel> _slots;
         private int _attack;
         private global::LdoeClient.Models.Inventories.IInventoryModel _inventoryModel;
-        protected BaseStatsController(global::Assets.Core.Sync.Views.Inventories.ParametersViewContainer view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Equip.BaseStatsController..ctor"); }
+        protected BaseStatsController(global::Assets.Core.Sync.Views.Inventories.ParametersViewContainer view) { }
         public virtual void SetInventory(global::LdoeClient.Models.Inventories.IInventoryModel inventoryModel) => throw new global::System.NotImplementedException("RVA 0x562eee8");
         private void OnPredictionChanged() => throw new global::System.NotImplementedException("RVA 0x562f5ac");
         private void OnItemDescriptionChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, global::Models.Model.InventoryItem.IInventoryItemDescription item, global::Models.Model.InventoryItem.IInventoryItemDescription newItem) => throw new global::System.NotImplementedException("RVA 0x562f5bc");

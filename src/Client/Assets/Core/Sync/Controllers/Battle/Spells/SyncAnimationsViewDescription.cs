@@ -20,7 +20,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Spells
         {
             get => throw new global::System.NotImplementedException("RVA 0x56c024c");
         }
-        public SyncAnimationsViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Spells.SyncAnimationsViewDescription..ctor"); }
+        public SyncAnimationsViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public int NextActionIndex(int current) => throw new global::System.NotImplementedException("RVA 0x56c0194");
         public int GetActionIndex(int index) => throw new global::System.NotImplementedException("RVA 0x56c01ec");
         public long GetStageDuration(string stage) => throw new global::System.NotImplementedException("RVA 0x56c0254");

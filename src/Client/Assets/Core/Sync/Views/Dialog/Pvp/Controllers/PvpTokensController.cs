@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Controllers
         private readonly global::Models.Model.InventoryItem.IInventoryItemDescription _token;
         private readonly global::LdoeClient.Models.Inventories.IInventoryModel _backpack;
         private readonly global::Assets.Core.Sync.Controllers.Inventories.ItemCountController _itemCountController;
-        public PvpTokensController(global::Assets.Core.Sync.Views.ItemCountView view, global::Models.Model.InventoryItem.IInventoryItemDescription token, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpTokensController..ctor"); }
+        public PvpTokensController(global::Assets.Core.Sync.Views.ItemCountView view, global::Models.Model.InventoryItem.IInventoryItemDescription token, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext context) { }
         private void OnBackpackChanged() => throw new global::System.NotImplementedException("RVA 0x5473b90");
         private void UpdateTokenAmount() => throw new global::System.NotImplementedException("RVA 0x5473b94");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5473c5c");

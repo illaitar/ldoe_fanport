@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Dialog.Recipes
         [global::UnityEngine.SerializeField]
         private global::UnityEngine.UI.Image _countBackground;
         protected override void OnSetCount(int count, bool isShowOne) => throw new global::System.NotImplementedException("RVA 0x5468268");
-        public RecipeItemCountView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Recipes.RecipeItemCountView..ctor"); }
+        public RecipeItemCountView() { }
     }
 }

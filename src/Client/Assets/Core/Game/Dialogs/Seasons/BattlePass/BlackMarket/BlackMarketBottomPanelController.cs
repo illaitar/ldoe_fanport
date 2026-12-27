@@ -27,6 +27,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket
         private void UpdateButtons() => throw new global::System.NotImplementedException("RVA 0x4e90158");
         private bool IsMainRewardAvailable() => throw new global::System.NotImplementedException("RVA 0x4e903fc");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e9081c");
-        public BlackMarketBottomPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketBottomPanelController..ctor"); }
+        public BlackMarketBottomPanelController() { }
     }
 }

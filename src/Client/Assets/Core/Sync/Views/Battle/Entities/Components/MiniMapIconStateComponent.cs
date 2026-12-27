@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         [global::UnityEngine.SerializeField]
         private global::UnityEngine.Mesh[] _iconMeshes;
         public void SetState(int index) => throw new global::System.NotImplementedException("RVA 0x54b3244");
-        public MiniMapIconStateComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconStateComponent..ctor"); }
+        public MiniMapIconStateComponent() { }
     }
 }

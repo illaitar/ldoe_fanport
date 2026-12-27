@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Chat
         protected readonly global::System.Collections.Generic.Dictionary<global::LdoeClient.Models.Chat.MessageValue.IMessageValue, global::Assets.Core.Sync.Controllers.Ui.Chat.ChatLineController> _controllers;
         private global::LdoeClient.Models.Chat.IChatModel _model;
         public event global::System.Action<global::LdoeClient.Models.Chat.MessageValue.IMessageValue> ChannelSwitched;
-        protected ChatController(global::Core.Sync.Views.Chat.ChatContentView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Chat.ChatController..ctor"); }
+        protected ChatController(global::Core.Sync.Views.Chat.ChatContentView view) { }
         public void SetChatModel(global::LdoeClient.Models.Chat.IChatModel model) => throw new global::System.NotImplementedException("RVA 0x556c9f8");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x556d26c");
         private void ClearControllers() => throw new global::System.NotImplementedException("RVA 0x556d060");

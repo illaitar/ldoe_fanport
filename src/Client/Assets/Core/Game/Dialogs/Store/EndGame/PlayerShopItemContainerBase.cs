@@ -26,6 +26,6 @@ namespace Assets.Core.Game.Dialogs.Store.EndGame
         public void UpdatePrice(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Payment.IPayment payment) => throw new global::System.NotImplementedException("RVA 0x4e216bc");
         public void UpdateSoldOrComingSoonStatus(bool value, bool comingSoonUnlocked) => throw new global::System.NotImplementedException("RVA 0x4e21918");
         private void UpdatePriceIcon(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Payment.IPayment payment) => throw new global::System.NotImplementedException("RVA 0x4e21794");
-        protected PlayerShopItemContainerBase() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.EndGame.PlayerShopItemContainerBase..ctor"); }
+        protected PlayerShopItemContainerBase() { }
     }
 }

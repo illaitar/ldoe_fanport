@@ -7,8 +7,8 @@ namespace Assets.Core.Sync.Controllers.Inventories.Workbench
     {
         private readonly global::LdoeClient.Models.Battle.Entities.IWorkbenchProcessModel _model;
         private readonly global::Assets.Core.Sync.Views.Inventories.WorkbenchProgressView _view;
-        public WorkbenchProgressController(global::LdoeClient.Models.Battle.Entities.IWorkbenchProcessModel model, global::Assets.Core.Sync.Views.Inventories.WorkbenchProgressView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Workbench.WorkbenchProgressController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x560f3fc");
+        public WorkbenchProgressController(global::LdoeClient.Models.Battle.Entities.IWorkbenchProcessModel model, global::Assets.Core.Sync.Views.Inventories.WorkbenchProgressView view) { }
+        private void Update() { }
         private void OnChanged() => throw new global::System.NotImplementedException("RVA 0x560f6d4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x560f6d8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x560f7d0");

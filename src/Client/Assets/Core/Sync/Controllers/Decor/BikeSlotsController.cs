@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Decor
     public class BikeSlotsController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::System.Collections.Generic.List<global::LdoeClient.Controllers.Controller> _controllers;
-        public BikeSlotsController(global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.BikePlaceView> places, global::LdoeClient.Models.Battle.Bikes.IBikesModel bikesModel, global::Assets.Core.Manager.LoadManager loadManager, global::Client.Models.References.References references, bool isMetro) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.BikeSlotsController..ctor"); }
+        public BikeSlotsController(global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.BikePlaceView> places, global::LdoeClient.Models.Battle.Bikes.IBikesModel bikesModel, global::Assets.Core.Manager.LoadManager loadManager, global::Client.Models.References.References references, bool isMetro) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x565ddc8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x565defc");
     }

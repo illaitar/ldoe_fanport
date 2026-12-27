@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54e37d4");
         }
-        public GatheringCommand(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, global::Models.Model.CharacterDescription.ICharacterDescription resourceDescription, global::Models.SpellCastChecker.ISpellCastChecker spellCastChecker, global::Models.Model.Spell.ISpellDescription spellDescription, global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, int resourceEntityId) : base((global::Assets.Core.Sync.Contexts.CommandGenerateContext)default, (string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.GatheringCommand..ctor"); }
+        public GatheringCommand(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, global::Models.Model.CharacterDescription.ICharacterDescription resourceDescription, global::Models.SpellCastChecker.ISpellCastChecker spellCastChecker, global::Models.Model.Spell.ISpellDescription spellDescription, global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, int resourceEntityId) : base((global::Assets.Core.Sync.Contexts.CommandGenerateContext)default, (string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
     }
 }

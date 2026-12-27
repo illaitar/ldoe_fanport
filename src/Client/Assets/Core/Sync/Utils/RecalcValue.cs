@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Utils
             get => throw new global::System.NotImplementedException("RVA 0x54ccfc0");
             set => throw new global::System.NotImplementedException("RVA 0x54ccfc8");
         }
-        public RecalcValue(long value, long amplitude) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.RecalcValue..ctor"); }
+        public RecalcValue(long value, long amplitude) { }
         public void MonoUpdate() => throw new global::System.NotImplementedException("RVA 0x54ccfd0");
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Skins
         private readonly global::LdoeClient.Models.StallSkins.IStallSkinModel _model;
         private readonly global::Assets.Core.Models.Sync.SyncStallSkinsViewDescription _viewDescription;
         private readonly global::Assets.Core.Sync.Controllers.Skins.SyncQueueNotifyController _notifyController;
-        public SyncStallSkinNotifyController(global::LdoeClient.Models.StallSkins.IStallSkinModel model, global::Assets.Core.Models.Sync.SyncStallSkinsViewDescription viewDescription, global::Assets.Core.Sync.Controllers.Skins.SyncQueueNotifyController notifyController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Skins.SyncStallSkinNotifyController..ctor"); }
+        public SyncStallSkinNotifyController(global::LdoeClient.Models.StallSkins.IStallSkinModel model, global::Assets.Core.Models.Sync.SyncStallSkinsViewDescription viewDescription, global::Assets.Core.Sync.Controllers.Skins.SyncQueueNotifyController notifyController) { }
         private void OnUnlockChanged(global::LdoeClient.Models.StallSkins.IStallSkinModel stallSkinModel) => throw new global::System.NotImplementedException("RVA 0x55e1b88");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55e1c0c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55e1cfc");

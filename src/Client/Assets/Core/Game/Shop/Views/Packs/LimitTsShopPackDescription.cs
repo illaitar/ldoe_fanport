@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
         public bool HasNoLimit { get; private set; }
         public bool ResetWithMain { get; private set; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement ResetRequirement { get; private set; }
-        public LimitTsShopPackDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.LimitTsShopPackDescription..ctor"); }
+        public LimitTsShopPackDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

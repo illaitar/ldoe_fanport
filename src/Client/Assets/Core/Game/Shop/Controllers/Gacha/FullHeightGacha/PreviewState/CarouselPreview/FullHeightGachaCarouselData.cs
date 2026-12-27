@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.C
         public global::Assets.Core.Game.Shop.Views.Gacha.ShopFullHeightDotaGachaViewDescription ViewDescription { get; }
         public global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo RewardInfo { get; }
         public global::Assets.Core.Manager.GameManager GameManager { get; }
-        public FullHeightGachaCarouselData(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo, global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Game.Shop.Views.Gacha.ShopFullHeightDotaGachaViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.CarouselPreview.FullHeightGachaCarouselData..ctor"); }
+        public FullHeightGachaCarouselData(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo, global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Game.Shop.Views.Gacha.ShopFullHeightDotaGachaViewDescription viewDescription) { }
     }
 }

@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Views
             get => throw new global::System.NotImplementedException("RVA 0x54a0f3c");
         }
         public void SetHeader(string header) => throw new global::System.NotImplementedException("RVA 0x54a0f24");
-        public ApartmentGroupHeaderView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Views.ApartmentGroupHeaderView..ctor"); }
+        public ApartmentGroupHeaderView() { }
     }
 }

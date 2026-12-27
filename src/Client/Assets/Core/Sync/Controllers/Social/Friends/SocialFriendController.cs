@@ -26,7 +26,7 @@ namespace Assets.Core.Sync.Controllers.Social.Friends
         {
             get => throw new global::System.NotImplementedException("RVA 0x55b5964");
         }
-        public SocialFriendController(global::Framework.Legacy.Core.Now.INow now, global::Assets.Core.Sync.Views.Social.Friends.SocialFriendView view, global::LdoeClient.Models.Friends.IFriendModel friendModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Friends.SocialFriendController..ctor"); }
+        public SocialFriendController(global::Framework.Legacy.Core.Now.INow now, global::Assets.Core.Sync.Views.Social.Friends.SocialFriendView view, global::LdoeClient.Models.Friends.IFriendModel friendModel) { }
         private void Enable(bool enabled) => throw new global::System.NotImplementedException("RVA 0x55b5500");
         private void OnSelectorChange(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Sync.Controllers.Social.Friends.SocialFriendController> self, global::Assets.Core.Sync.Controllers.Social.Friends.SocialFriendController olditem, global::Assets.Core.Sync.Controllers.Social.Friends.SocialFriendController newitem) => throw new global::System.NotImplementedException("RVA 0x55b5538");
         private void UpdateOnline() => throw new global::System.NotImplementedException("RVA 0x55b5554");

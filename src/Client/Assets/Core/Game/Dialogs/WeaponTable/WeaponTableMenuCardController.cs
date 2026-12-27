@@ -40,7 +40,7 @@ namespace Assets.Core.Game.Dialogs.WeaponTable
         {
             if (_isActive)
             {
-                _manager.SoundManager.PlaySound("sounds/interface/main_click");
+                _manager.SoundManager.PlaySound("sounds_interface_main_click");
                 _selection.Item = this;
             }
         }

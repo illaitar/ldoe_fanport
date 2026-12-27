@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Views.GlobalMap
         public void Init(global::UnityEngine.Canvas canvas, global::UnityEngine.Camera mainCamera) => throw new global::System.NotImplementedException("RVA 0x5435148");
         public void SetPosition(global::UnityEngine.Vector3 position) => throw new global::System.NotImplementedException("RVA 0x5435160");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x5435214");
-        public FollowSimpleView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.GlobalMap.FollowSimpleView..ctor"); }
+        public FollowSimpleView() { }
     }
 }

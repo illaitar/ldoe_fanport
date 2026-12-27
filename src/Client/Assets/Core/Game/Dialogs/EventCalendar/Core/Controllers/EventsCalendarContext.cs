@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Controllers
         public global::LdoeClient.Utils.Selection<bool> IsPanelShown { get; }
         public global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.CalendarEventPeriod SelectedPeriod { get; private set; }
         public void SelectEvent(global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items.IEventCalendarItemModel eventModel, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.CalendarEventPeriod period = default) => throw new global::System.NotImplementedException("RVA 0x51e6694");
-        public EventsCalendarContext() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Controllers.EventsCalendarContext..ctor"); }
+        public EventsCalendarContext() { }
     }
 }

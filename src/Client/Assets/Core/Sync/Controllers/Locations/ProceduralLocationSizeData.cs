@@ -26,6 +26,6 @@ namespace Assets.Core.Sync.Controllers.Locations
         {
             get => throw new global::System.NotImplementedException("RVA 0x55fa4e4");
         }
-        public ProceduralLocationSizeData(global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Locations.ProceduralLocationSizeData..ctor"); }
+        public ProceduralLocationSizeData(global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription) { }
     }
 }

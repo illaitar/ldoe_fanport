@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Contracts
         private readonly global::Assets.Core.Sync.Views.Ui.Contracts.SyncContractView _view;
         private readonly global::LdoeClient.Models.Contracts.IContractModel _contractModel;
         private readonly global::Assets.Core.Models.Sync.ISyncNewContractsModel _syncNewContractsModel;
-        public SyncContractIsNewController(global::Assets.Core.Sync.Views.Ui.Contracts.SyncContractView view, global::LdoeClient.Models.Contracts.IContractModel contractModel, global::Assets.Core.Models.Sync.ISyncNewContractsModel syncNewContractsModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Contracts.SyncContractIsNewController..ctor"); }
+        public SyncContractIsNewController(global::Assets.Core.Sync.Views.Ui.Contracts.SyncContractView view, global::LdoeClient.Models.Contracts.IContractModel contractModel, global::Assets.Core.Models.Sync.ISyncNewContractsModel syncNewContractsModel) { }
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x5568c8c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5568d4c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5568ed0");

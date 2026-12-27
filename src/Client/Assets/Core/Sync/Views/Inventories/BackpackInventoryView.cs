@@ -33,6 +33,6 @@ namespace Assets.Core.Sync.Views.Inventories
         public void ShowSlots() => throw new global::System.NotImplementedException("RVA 0x542d930");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x542da68");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x542dba0");
-        public BackpackInventoryView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.BackpackInventoryView..ctor"); }
+        public BackpackInventoryView() { }
     }
 }

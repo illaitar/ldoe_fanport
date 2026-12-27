@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         public float WaitForAimation;
         public void DrawSpecialReward(global::Assets.Core.Manager.GameManager manager, global::Client.Game.Dialogs.OverlayDialogs.ZombieHunting.ZombieHuntingSpecialRewardViewDescription viewDescription) => throw new global::System.NotImplementedException("RVA 0x4fc02b0");
         public void DrawRewards(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription viewDescription) => throw new global::System.NotImplementedException("RVA 0x4fc0424");
-        public MidSeasonRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonRewardContainer..ctor"); }
+        public MidSeasonRewardContainer() { }
     }
 }

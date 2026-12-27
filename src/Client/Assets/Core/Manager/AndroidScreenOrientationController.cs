@@ -28,6 +28,11 @@ namespace Assets.Core.Manager
             _orientation = Screen.orientation;
             _nextPolicyRefreshTime = Time.unscaledTime + PolicyRefreshInterval;
 
+            if (Application.platform != RuntimePlatform.Android)
+            {
+                return;
+            }
+
             try
             {
                 using (AndroidJavaClass unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))

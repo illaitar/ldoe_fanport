@@ -56,6 +56,6 @@ namespace Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers
         private void SetSaleState(int state) => throw new global::System.NotImplementedException("RVA 0x4fe0540");
         public void SetNewItemAmounts(global::System.ValueTuple<int, int> firstPaymentValues, global::System.ValueTuple<int, int> secondPaymentValues, global::System.ValueTuple<int, int> thirdPaymentValues) => throw new global::System.NotImplementedException("RVA 0x4fe057c");
         public void SetOldItemState(int firstPaymentOldValue, int secondPaymentOldValue, int thirdPaymentOldValue) => throw new global::System.NotImplementedException("RVA 0x4fe0608");
-        public ShopSeveralGoodsOfferCardContainer() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.ShopSeveralGoodsOfferCardContainer..ctor"); }
+        public ShopSeveralGoodsOfferCardContainer() { }
     }
 }

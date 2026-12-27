@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::Assets.Core.Game.Shop.Views.Abonement.ManualBestRewardsDescription _description;
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> _bestRewards;
-        public ManualBestRewardsProvider(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Abonement.SeasonLineAbonementViewDescription seasonLineAbonementViewDescription, global::Assets.Core.Models.Shop.ShopAbonement.ShopQuestsBoxDescription shopQuestsBoxDescription, int bestRewardsCount, global::Assets.Core.Game.Shop.Views.Abonement.ManualBestRewardsDescription description) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel.ManualBestRewardsProvider..ctor"); }
+        public ManualBestRewardsProvider(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Abonement.SeasonLineAbonementViewDescription seasonLineAbonementViewDescription, global::Assets.Core.Models.Shop.ShopAbonement.ShopQuestsBoxDescription shopQuestsBoxDescription, int bestRewardsCount, global::Assets.Core.Game.Shop.Views.Abonement.ManualBestRewardsDescription description) { }
         public global::System.Collections.Generic.IReadOnlyList<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> GetBestRewards(global::Assets.Core.Models.Shop.ShopAbonement.Circuit circuit) => throw new global::System.NotImplementedException("RVA 0x4e60fe0");
     }
 }

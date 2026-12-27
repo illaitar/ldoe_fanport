@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.RewardView
             get => throw new global::System.NotImplementedException("RVA 0x49c681c");
         }
         public override void UpdateWith(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription packViewDescription, global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> rewardViewInfos) => throw new global::System.NotImplementedException("RVA 0x49c6824");
-        public ShopPackOfferSimpleRewardView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.RewardView.ShopPackOfferSimpleRewardView..ctor"); }
+        public ShopPackOfferSimpleRewardView() { }
     }
 }

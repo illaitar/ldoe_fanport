@@ -25,6 +25,6 @@ namespace Core.Game.Shop.Controllers.Gacha.PoolGacha
         private void DetachPaymentRequirementObserver() => throw new global::System.NotImplementedException("RVA 0x5c184b4");
         private void OnRequirementIncompleted(global::Assets.Core.Models.DomainSpecificLanguage.Requirement.RequirementObserver.IRequirementObserver observer) => throw new global::System.NotImplementedException("RVA 0x5c18ae8");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x5c18b18");
-        public ShopPoolGachaButtonsController() { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.Gacha.PoolGacha.ShopPoolGachaButtonsController..ctor"); }
+        public ShopPoolGachaButtonsController() { }
     }
 }

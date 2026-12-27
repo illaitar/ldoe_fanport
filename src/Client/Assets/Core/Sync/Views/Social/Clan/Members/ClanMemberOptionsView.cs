@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Members
         private void CallBackgroundClicked(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5423e7c");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x5423ea0");
         public void Dettach() => throw new global::System.NotImplementedException("RVA 0x5423f2c");
-        public ClanMemberOptionsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Members.ClanMemberOptionsView..ctor"); }
+        public ClanMemberOptionsView() { }
     }
 }

@@ -9,7 +9,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Controllers
         protected readonly global::LdoeClient.Utils.Selection<bool> IsPanelShown;
         protected readonly global::Assets.Core.Game.Dialogs.EventCalendar.Core.Containers.EventCalendarMenuButtonContainer Container;
         private bool _inited;
-        protected EventCalendarMenuButtonControllerBase(global::LdoeClient.Utils.Selection<global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items.IEventCalendarItemModel> selection, global::LdoeClient.Utils.Selection<bool> isPanelShown, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Containers.EventCalendarMenuButtonContainer buttonContainer) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Controllers.EventCalendarMenuButtonControllerBase..ctor"); }
+        protected EventCalendarMenuButtonControllerBase(global::LdoeClient.Utils.Selection<global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items.IEventCalendarItemModel> selection, global::LdoeClient.Utils.Selection<bool> isPanelShown, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Containers.EventCalendarMenuButtonContainer buttonContainer) { }
         public void Init() => throw new global::System.NotImplementedException("RVA 0x51e5e00");
         public void SetSiblingIndex(int index) => throw new global::System.NotImplementedException("RVA 0x51e5e50");
         protected void SetSelected(bool selected) => throw new global::System.NotImplementedException("RVA 0x51e5ebc");

@@ -65,6 +65,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel
         public void SetBossText(string ritualsText) => throw new global::System.NotImplementedException("RVA 0x51c6714");
         public void SetBossAmount(string label) => throw new global::System.NotImplementedException("RVA 0x51c672c");
         public void SetBossImage(global::UnityEngine.Sprite spriteItem, global::UnityEngine.Color color) => throw new global::System.NotImplementedException("RVA 0x51c6744");
-        public BossEventContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.BossEventContainer..ctor"); }
+        public BossEventContainer() { }
     }
 }

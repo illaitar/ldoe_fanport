@@ -6,6 +6,6 @@ namespace Samsung
     [global::System.Serializable]
     public class OnConsumeEvent : global::UnityEngine.Events.UnityEvent<global::Samsung.ConsumedList>
     {
-        public OnConsumeEvent() { throw new global::System.NotImplementedException("RVA Samsung.OnConsumeEvent..ctor"); }
+        public OnConsumeEvent() { }
     }
 }

@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
     {
         public float Weight { get; private set; }
         public string SpecialPackId { get; private set; }
-        public ShopWeightSpecialPackViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopWeightSpecialPackViewDescription..ctor"); }
+        public ShopWeightSpecialPackViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers
     {
         private readonly global::LdoeClient.Models.ISyncCheckerModel _model;
         private readonly global::Assets.Core.Manager.ModalDialogsManager _view;
-        public SyncReferencesVersionController(global::LdoeClient.Models.ISyncCheckerModel model, global::Assets.Core.Manager.ModalDialogsManager view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.SyncReferencesVersionController..ctor"); }
+        public SyncReferencesVersionController(global::LdoeClient.Models.ISyncCheckerModel model, global::Assets.Core.Manager.ModalDialogsManager view) { }
         private void OnSyncReferencesVersionChanged(bool isSyncVersionAllow) => throw new global::System.NotImplementedException("RVA 0x55301e8");
         private void Check() => throw new global::System.NotImplementedException("RVA 0x55301ec");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55302b0");

@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Ui
         private global::UnityEngine.Sprite _damage;
         public void SetNormal() => throw new global::System.NotImplementedException("RVA 0x5411ff8");
         public void SetDamage() => throw new global::System.NotImplementedException("RVA 0x5412018");
-        public SyncStatusItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.SyncStatusItemContainer..ctor"); }
+        public SyncStatusItemContainer() { }
     }
 }

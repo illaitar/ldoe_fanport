@@ -27,6 +27,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x54568ac");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x54571ec");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5457274");
-        public SyncSlumsTaskDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncSlumsTaskDialog..ctor"); }
+        public SyncSlumsTaskDialog() { }
     }
 }

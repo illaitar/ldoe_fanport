@@ -39,7 +39,7 @@ namespace Assets.Core.Sync
         {
             get => throw new global::System.NotImplementedException("RVA 0x5407ac8");
         }
-        public SyncQualityOptions(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Battle.Location.SunLight.GraphicsQuality> qualitySelection) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.SyncQualityOptions..ctor"); }
+        public SyncQualityOptions(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Battle.Location.SunLight.GraphicsQuality> qualitySelection) { }
         private void OnQualityChanged(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Battle.Location.SunLight.GraphicsQuality> self, global::Assets.Core.Game.Battle.Location.SunLight.GraphicsQuality oldItem, global::Assets.Core.Game.Battle.Location.SunLight.GraphicsQuality newItem) => throw new global::System.NotImplementedException("RVA 0x5407acc");
         private void CallChanged() => throw new global::System.NotImplementedException("RVA 0x5407ae8");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x5406b98");

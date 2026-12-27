@@ -95,6 +95,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
         public void SetNewItemAmounts(global::System.ValueTuple<int, int> firstPaymentValues, global::System.ValueTuple<int, int> secondPaymentValues, global::System.ValueTuple<int, int> thirdPaymentValues) => throw new global::System.NotImplementedException("RVA 0x49e74bc");
         public void SetOldItemState(int firstPaymentOldValue, int secondPaymentOldValue, int thirdPaymentOldValue) => throw new global::System.NotImplementedException("RVA 0x49e74c0");
         public void DrawPersonalOffer(bool isPersonal) => throw new global::System.NotImplementedException("RVA 0x49e74c4");
-        public ShopPackHorizontalBigContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopPackHorizontalBigContainer..ctor"); }
+        public ShopPackHorizontalBigContainer() { }
     }
 }

@@ -1098,7 +1098,7 @@ namespace Assets.Core.Manager
         // PORTED_RVA: 0x5774d0c
         private void SendDTDCustomEvent(string category, DTDCustomEventParameters customEventParams)
         {
-            DTDAnalytics.CustomEvent(category, customEventParams);
+            // DISABLED_SCOPE: DevToDev remote analytics SDK skipped in standalone offline macOS build
         }
 
         // PORTED_RVA: 0x5774d1c
@@ -1249,7 +1249,10 @@ namespace Assets.Core.Manager
                     customEventParams.Add(key, boolValue);
                     break;
                 default:
-                    customEventParams.Add(key, value.ToString());
+                    if (value != null)
+                    {
+                        customEventParams.Add(key, value.ToString());
+                    }
                     break;
             }
         }

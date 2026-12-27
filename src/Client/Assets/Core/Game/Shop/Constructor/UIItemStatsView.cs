@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Shop.Constructor
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Constructor.UIItemStatCellView> _cells;
         public void PutCell(global::Assets.Core.Game.Shop.Constructor.ItemStatData itemStatData) => throw new global::System.NotImplementedException("RVA 0x49f06e0");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x49f0544");
-        public UIItemStatsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIItemStatsView..ctor"); }
+        public UIItemStatsView() { }
     }
 }

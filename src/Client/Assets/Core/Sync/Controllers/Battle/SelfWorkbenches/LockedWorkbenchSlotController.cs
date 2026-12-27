@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.SelfWorkbenches
     {
         private readonly global::Assets.Core.Sync.Views.Battle.WorkbenchSlotView _view;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent _targetTriggersComponent;
-        public LockedWorkbenchSlotController(global::Assets.Core.Sync.Views.Battle.WorkbenchSlotView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.LockedWorkbenchSlotController..ctor"); }
+        public LockedWorkbenchSlotController(global::Assets.Core.Sync.Views.Battle.WorkbenchSlotView view) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56f30b8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56f3130");
     }

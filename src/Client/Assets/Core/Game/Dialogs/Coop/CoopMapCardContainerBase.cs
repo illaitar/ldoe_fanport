@@ -27,6 +27,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::Client.UI.Common.Rewards.CoopRewards.CoopEquipmentItemContainer ClanReward { get; private set; }
         public void UpdateView(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Sync.SyncSquadLocationViewDescription squadLocationViewDescription, global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription) => throw new global::System.NotImplementedException("RVA 0x5237488");
         private void SetRadiation(global::Assets.Core.Models.Sync.SyncSquadLocationViewDescription squadLocationViewDescription) => throw new global::System.NotImplementedException("RVA 0x5237564");
-        protected CoopMapCardContainerBase() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopMapCardContainerBase..ctor"); }
+        protected CoopMapCardContainerBase() { }
     }
 }

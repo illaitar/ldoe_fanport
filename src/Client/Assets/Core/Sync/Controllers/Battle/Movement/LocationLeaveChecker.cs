@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Movement
     public class LocationLeaveChecker
     {
         private readonly global::Models.Maths.AARect2D _leavingBorders;
-        public LocationLeaveChecker(global::LdoeClient.Models.Battle.SyncLocationModel.ISyncLocationModel syncLocationModel, global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Movement.LocationLeaveChecker..ctor"); }
+        public LocationLeaveChecker(global::LdoeClient.Models.Battle.SyncLocationModel.ISyncLocationModel syncLocationModel, global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription) { }
         public bool CheckLeavePosition(float newx, float newy) => throw new global::System.NotImplementedException("RVA 0x56f87b4");
     }
 }

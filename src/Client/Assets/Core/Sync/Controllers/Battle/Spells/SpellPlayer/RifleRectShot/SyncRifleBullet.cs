@@ -12,10 +12,10 @@ namespace Assets.Core.Sync.Controllers.Battle.Spells.SpellPlayer.RifleRectShot
         private global::Assets.Core.Manager.ObjectsCacheManager _cacheManager;
         private bool _isUpdatePos;
         public void Init(global::Assets.Core.Manager.ObjectsCacheManager cacheManager, global::UnityEngine.Vector3 position, global::UnityEngine.Vector3 target) => throw new global::System.NotImplementedException("RVA 0x56d0f1c");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x56d1c00");
+        private void Update() { }
         private void EndFollow() => throw new global::System.NotImplementedException("RVA 0x56d1d24");
         public override void Prepare() => throw new global::System.NotImplementedException("RVA 0x56d1d5c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x56d1d68");
-        public SyncRifleBullet() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Spells.SpellPlayer.RifleRectShot.SyncRifleBullet..ctor"); }
+        public SyncRifleBullet() { }
     }
 }

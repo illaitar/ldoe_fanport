@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         public void StartShining() => throw new global::System.NotImplementedException("RVA 0x7ba5458");
         public void StopShining() => throw new global::System.NotImplementedException("RVA 0x7ba5630");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x7ba57a0");
-        public TabViewController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.TabViewController`1..ctor"); }
+        public TabViewController() { }
     }
 }

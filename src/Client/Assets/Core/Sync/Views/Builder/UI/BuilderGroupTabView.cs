@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Builder.UI
         public void SetImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x54af458");
         public void SetSelected(bool isSelected) => throw new global::System.NotImplementedException("RVA 0x54af490");
         void global::UnityEngine.EventSystems.IPointerClickHandler.OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54af4b4");
-        public BuilderGroupTabView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Builder.UI.BuilderGroupTabView..ctor"); }
+        public BuilderGroupTabView() { }
     }
 }

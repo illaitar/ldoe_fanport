@@ -51,6 +51,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
         private void UpdateClaimState(bool isAnyRewardsAvailable) => throw new global::System.NotImplementedException("RVA 0x4ddf7bc");
         private void UpdateActiveSubscriptionsState() => throw new global::System.NotImplementedException("RVA 0x4ddf778");
         private void UpdateShining() => throw new global::System.NotImplementedException("RVA 0x4ddf6fc");
-        public SubscriptionButtonController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.SubscriptionButtonController..ctor"); }
+        public SubscriptionButtonController() { }
     }
 }

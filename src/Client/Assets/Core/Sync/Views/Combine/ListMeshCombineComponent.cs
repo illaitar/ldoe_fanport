@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Combine
         [global::UnityEngine.SerializeField]
         protected global::System.Collections.Generic.List<global::Assets.Scripts.Views.Combine.CombineObject> _list;
         protected override void Init() => throw new global::System.NotImplementedException("RVA 0x54adf1c");
-        public ListMeshCombineComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Combine.ListMeshCombineComponent..ctor"); }
+        public ListMeshCombineComponent() { }
     }
 }

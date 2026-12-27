@@ -39,6 +39,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         private void ShowReward() => throw new global::System.NotImplementedException("RVA 0x49d46a8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49d495c");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x49d4a38");
-        public ShopPackMysteryBoxDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackMysteryBoxDialogController..ctor"); }
+        public ShopPackMysteryBoxDialogController() { }
     }
 }

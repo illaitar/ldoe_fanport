@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Views.Ui
         public virtual void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54120d0");
         public virtual void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5412110");
         private void CallDevelopEventPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5412410");
-        public UiPointerObject() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.UiPointerObject..ctor"); }
+        public UiPointerObject() { }
     }
 }

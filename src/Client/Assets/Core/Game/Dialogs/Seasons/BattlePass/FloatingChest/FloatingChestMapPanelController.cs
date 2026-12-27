@@ -47,6 +47,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x4e7d470");
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x4e7db18");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e7dd60");
-        public FloatingChestMapPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestMapPanelController..ctor"); }
+        public FloatingChestMapPanelController() { }
     }
 }

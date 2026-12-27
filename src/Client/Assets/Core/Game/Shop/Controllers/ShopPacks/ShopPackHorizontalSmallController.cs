@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         protected override void OnStateChanged() => throw new global::System.NotImplementedException("RVA 0x49bf4b8");
         private void CheckCountedByCategoryPackStatus() => throw new global::System.NotImplementedException("RVA 0x49bf5f8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49bf6e4");
-        public ShopPackHorizontalSmallController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackHorizontalSmallController..ctor"); }
+        public ShopPackHorizontalSmallController() { }
     }
 }

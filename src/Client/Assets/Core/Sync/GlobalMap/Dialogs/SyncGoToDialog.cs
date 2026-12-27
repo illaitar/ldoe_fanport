@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs
         private void Deactivate() => throw new global::System.NotImplementedException("RVA 0x551269c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x55129a4");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x5512b5c");
-        public SyncGoToDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.SyncGoToDialog..ctor"); }
+        public SyncGoToDialog() { }
     }
 }

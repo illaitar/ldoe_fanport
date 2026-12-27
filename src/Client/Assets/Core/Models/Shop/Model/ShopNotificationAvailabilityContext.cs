@@ -9,6 +9,6 @@ namespace Assets.Core.Models.Shop.Model
         public global::System.Collections.Generic.HashSet<string> AvailablePackIds { get; }
         public global::System.Collections.Generic.HashSet<string> TimedAvailablePackIds { get; }
         private static global::System.Collections.Generic.HashSet<string> EmptyPackIds { get; }
-        public ShopNotificationAvailabilityContext(bool hasShopView, global::System.Collections.Generic.HashSet<string> availablePackIds, global::System.Collections.Generic.HashSet<string> timedAvailablePackIds = default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.ShopNotificationAvailabilityContext..ctor"); }
+        public ShopNotificationAvailabilityContext(bool hasShopView, global::System.Collections.Generic.HashSet<string> availablePackIds, global::System.Collections.Generic.HashSet<string> timedAvailablePackIds = default) { this = default; }
     }
 }

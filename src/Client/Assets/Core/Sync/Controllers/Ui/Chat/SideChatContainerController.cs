@@ -28,7 +28,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Chat
         {
             get => throw new global::System.NotImplementedException("RVA 0x557552c");
         }
-        public SideChatContainerController(global::Assets.Core.Manager.GameManager gameManager, global::Core.Sync.Views.Chat.SideChatView view, global::Core.Sync.ViewDescriptions.ChatColorsViewDescription colors, string defaultTab, global::LdoeClient.Models.Chat.LocalChatModel localChat) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Chat.SideChatContainerController..ctor"); }
+        public SideChatContainerController(global::Assets.Core.Manager.GameManager gameManager, global::Core.Sync.Views.Chat.SideChatView view, global::Core.Sync.ViewDescriptions.ChatColorsViewDescription colors, string defaultTab, global::LdoeClient.Models.Chat.LocalChatModel localChat) { }
         public void Show(string inputText) => throw new global::System.NotImplementedException("RVA 0x5573cbc");
         public void Hide(string inputText = "") => throw new global::System.NotImplementedException("RVA 0x5573eac");
         private void OnChannelSwitched(global::LdoeClient.Models.Chat.MessageValue.IMessageValue message) => throw new global::System.NotImplementedException("RVA 0x5573f10");

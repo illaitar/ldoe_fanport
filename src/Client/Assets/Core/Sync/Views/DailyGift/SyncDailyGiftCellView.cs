@@ -34,6 +34,6 @@ namespace Assets.Core.Sync.Views.DailyGift
         public void SetFrameState(int state) => throw new global::System.NotImplementedException("RVA 0x54aa738");
         void global::UnityEngine.EventSystems.IPointerDownHandler.OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54aa754");
         void global::UnityEngine.EventSystems.IPointerUpHandler.OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54aa770");
-        public SyncDailyGiftCellView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.DailyGift.SyncDailyGiftCellView..ctor"); }
+        public SyncDailyGiftCellView() { }
     }
 }

@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.Challenges
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x527b884");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x527b950");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x527b97c");
-        public ChallengesDialogItemReward() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Challenges.ChallengesDialogItemReward..ctor"); }
+        public ChallengesDialogItemReward() { }
     }
 }

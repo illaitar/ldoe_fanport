@@ -22,6 +22,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest
         public void SetTime(string time) => throw new global::System.NotImplementedException("RVA 0x51b7c30");
         public override void SetBottomPanelTip(string term, int state, global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x51b7c48");
         public override void SetImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x51b7c4c");
-        public FloatingChestEventPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest.FloatingChestEventPanelContainer..ctor"); }
+        public FloatingChestEventPanelContainer() { }
     }
 }

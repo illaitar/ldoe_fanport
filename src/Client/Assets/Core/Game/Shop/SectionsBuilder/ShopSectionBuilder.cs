@@ -10,7 +10,7 @@ namespace Assets.Core.Game.Shop.SectionsBuilder
         private readonly global::Assets.Core.Game.Shop.Views.Sections.ShopSectionViewDescription _sectionViewDescripiton;
         protected int _currentPacksWeight;
         public global::Assets.Core.Game.Shop.Controllers.Sections.ShopSectionController SectionController { get; }
-        protected ShopSectionBuilder(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.ShopDialogController shopController, global::Assets.Core.Game.Shop.Views.Sections.ShopSectionViewDescription sectionViewDescripiton, global::UnityEngine.RectTransform sectionsTransform) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.SectionsBuilder.ShopSectionBuilder..ctor"); }
+        protected ShopSectionBuilder(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.ShopDialogController shopController, global::Assets.Core.Game.Shop.Views.Sections.ShopSectionViewDescription sectionViewDescripiton, global::UnityEngine.RectTransform sectionsTransform) { }
         public bool CanAddPack(global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase pack) => throw new global::System.NotImplementedException("RVA 0x48b43f4");
         protected void UpdateShopPackModel(global::Assets.Core.Game.Shop.SectionsBuilder.ShopPackViewInfo pack) => throw new global::System.NotImplementedException("RVA 0x48b4ea0");
         public abstract global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackController BuildPack(global::Assets.Core.Game.Shop.SectionsBuilder.ShopPackViewInfo pack);

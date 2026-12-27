@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Contracts
         private readonly global::LdoeClient.Models.Contracts.IContractsModel _model;
         private readonly global::LdoeClient.Models.Battle.ITickModel _tickModel;
         private readonly global::Assets.Core.Sync.Utils.TsUpdater _tsUpdater;
-        public SyncSelectedContractsTimerController(global::Assets.Core.Sync.Views.Quests.QuestView view, global::LdoeClient.Models.Contracts.IContractsModel model, global::LdoeClient.Models.Battle.ITickModel tickModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Contracts.SyncSelectedContractsTimerController..ctor"); }
+        public SyncSelectedContractsTimerController(global::Assets.Core.Sync.Views.Quests.QuestView view, global::LdoeClient.Models.Contracts.IContractsModel model, global::LdoeClient.Models.Battle.ITickModel tickModel) { }
         private void UpdateTimer() => throw new global::System.NotImplementedException("RVA 0x556ae00");
         private void OnTsChange(long ts) => throw new global::System.NotImplementedException("RVA 0x556af48");
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x556af4c");

@@ -437,7 +437,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         // PORTED_RVA: 0x50337c4
         protected override void OnDispose()
         {
-            if (!InitedController)
+            if (!IsShow)
             {
                 return;
             }

@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.BoostPopularity
     {
         private readonly global::LdoeClient.Models.PopularityClanBoost.IPopularityClanBoostModel _boostModel;
         private readonly global::UnityEngine.GameObject _lights;
-        public BoostLightsController(global::LdoeClient.Models.PopularityClanBoost.IPopularityClanBoostModel boostModel, global::UnityEngine.GameObject lights) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.BoostPopularity.BoostLightsController..ctor"); }
+        public BoostLightsController(global::LdoeClient.Models.PopularityClanBoost.IPopularityClanBoostModel boostModel, global::UnityEngine.GameObject lights) { }
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x5675b94");
         private void OnTsChanged() => throw new global::System.NotImplementedException("RVA 0x5675c50");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5675c54");

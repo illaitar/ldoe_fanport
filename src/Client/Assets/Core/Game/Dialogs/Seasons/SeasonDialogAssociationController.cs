@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Dialogs.Seasons
         {
             get => throw new global::System.NotImplementedException("RVA 0x4e2f9c8");
         }
-        public SeasonDialogAssociationController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Seasons.SeasonDialogSelectTabAssociation container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.SeasonDialogAssociationController..ctor"); }
+        public SeasonDialogAssociationController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Seasons.SeasonDialogSelectTabAssociation container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4e2f9d0");
         private void CallChangedByRewards() => throw new global::System.NotImplementedException("RVA 0x4e2fbb0");
         private void OnChanged() => throw new global::System.NotImplementedException("RVA 0x4e2fc58");

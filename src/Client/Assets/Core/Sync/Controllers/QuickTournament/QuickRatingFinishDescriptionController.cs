@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.QuickTournament
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncQuickTournamentViewDescription> _viewDescriptions;
         private readonly global::Assets.Core.Manager.LoadManager _loadManager;
         private readonly string _tournamentOverTranslation;
-        public QuickRatingFinishDescriptionController(global::Assets.Core.Sync.Views.QuickRatings.QuickRatingsDescriptionView view, global::LdoeClient.Models.QuickRatings.IQuickRatingModel quickRating, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncQuickTournamentViewDescription> viewDescriptions, global::Assets.Core.Manager.LoadManager loadManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.QuickTournament.QuickRatingFinishDescriptionController..ctor"); }
+        public QuickRatingFinishDescriptionController(global::Assets.Core.Sync.Views.QuickRatings.QuickRatingsDescriptionView view, global::LdoeClient.Models.QuickRatings.IQuickRatingModel quickRating, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncQuickTournamentViewDescription> viewDescriptions, global::Assets.Core.Manager.LoadManager loadManager) { }
         private void UpdateTask() => throw new global::System.NotImplementedException("RVA 0x55eaf7c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55eb154");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55eb158");

@@ -10,7 +10,7 @@ namespace Assets.Core.Models.Shop.ShopGacha.RewardsGenerator
         {
             get => throw new global::System.NotImplementedException("RVA 0x6bdeee0");
         }
-        protected GachaRewardsGenerator(TGeneratorDescription description) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.GachaRewardsGenerator`1..ctor"); }
+        protected GachaRewardsGenerator(TGeneratorDescription description) { }
         public abstract global::System.Collections.Generic.List<int> GenerateRewardIndexes(global::Assets.Core.Models.Entity.IEntity player, int tryNumber, global::System.Collections.Generic.List<int> gottenIndexes);
     }
 }

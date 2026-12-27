@@ -26,7 +26,7 @@ namespace Assets.Core.Models.Shop.ShopCumulativeBox
         {
             get => throw new global::System.NotImplementedException("RVA 0x5be06b4");
         }
-        public ShopCumulativeBox(global::System.Collections.Generic.IDictionary<string, object> initNode, global::Assets.Core.Models.Shop.ShopCumulativeBox.ShopCumulativeBoxDescription description) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopCumulativeBox.ShopCumulativeBox..ctor"); }
+        public ShopCumulativeBox(global::System.Collections.Generic.IDictionary<string, object> initNode, global::Assets.Core.Models.Shop.ShopCumulativeBox.ShopCumulativeBoxDescription description) { }
         public double GetCumulativeResourceAmount() => throw new global::System.NotImplementedException("RVA 0x5be0684");
         public void TransferRewards(out global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.List<int>> target) => throw new global::System.NotImplementedException("RVA 0x5be0730");
         public void TryInitBox(global::Assets.Core.Models.Entity.IEntity player) => throw new global::System.NotImplementedException("RVA 0x5be0938");

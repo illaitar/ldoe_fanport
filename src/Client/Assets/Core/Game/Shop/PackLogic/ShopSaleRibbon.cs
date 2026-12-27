@@ -10,7 +10,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         private const int State = 2;
         private const string TextId = "ui_store_pack_ribbon_sale";
         private static readonly global::System.Collections.Generic.HashSet<string> OwnedTypes;
-        private ShopSaleRibbon() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopSaleRibbon..ctor"); }
+        private ShopSaleRibbon() { }
         public void Reconcile(global::Assets.Core.Game.Shop.PackLogic.ShopPacksLogicSupervisor supervisor, global::Assets.Core.Models.Shop.Model.IShopPackModel shopPack) => throw new global::System.NotImplementedException("RVA 0x490d498");
         private static global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackSimpleRibbonLogicViewDescription BuildViewDescription() => throw new global::System.NotImplementedException("RVA 0x490da18");
     }

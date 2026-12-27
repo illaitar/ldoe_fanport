@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Controllers.QuickTournament
         private readonly global::UnityEngine.Transform _transform;
         private readonly global::UnityEngine.Transform _alternativeTransform;
         private int _oldScore;
-        public QuickRatingsShowNotifyController(global::Models.Model.BattleQuickRating.IBattleQuickRating battleQuickRating, global::Assets.Core.Sync.Controllers.FollowStatus.SyncStatusController statusController, global::Assets.Core.Sync.Utils.IHudManager hudManager, global::Assets.Core.Sync.Views.Battle.Entities.PlayerCharacterView view, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncQuickTournamentViewDescription> viewDescriptions) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.QuickTournament.QuickRatingsShowNotifyController..ctor"); }
+        public QuickRatingsShowNotifyController(global::Models.Model.BattleQuickRating.IBattleQuickRating battleQuickRating, global::Assets.Core.Sync.Controllers.FollowStatus.SyncStatusController statusController, global::Assets.Core.Sync.Utils.IHudManager hudManager, global::Assets.Core.Sync.Views.Battle.Entities.PlayerCharacterView view, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncQuickTournamentViewDescription> viewDescriptions) { }
         private void OnScoreChanged(global::Models.Model.BattleQuickRating.IBattleQuickRating model, int oldScore, int newScore) => throw new global::System.NotImplementedException("RVA 0x55eec90");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55ef030");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55ef18c");

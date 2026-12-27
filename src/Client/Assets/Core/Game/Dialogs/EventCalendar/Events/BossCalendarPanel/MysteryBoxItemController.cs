@@ -26,6 +26,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x51cb6ac");
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x51ccae0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51ccd38");
-        public MysteryBoxItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.MysteryBoxItemController..ctor"); }
+        public MysteryBoxItemController() { }
     }
 }

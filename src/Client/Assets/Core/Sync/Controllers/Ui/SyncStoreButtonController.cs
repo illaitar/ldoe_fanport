@@ -27,6 +27,6 @@ namespace Assets.Core.Sync.Controllers.Ui
         private void OnGiftAvailableUpdated() => throw new global::System.NotImplementedException("RVA 0x5544ee0");
         private void OnGiftItemsUpdated() => throw new global::System.NotImplementedException("RVA 0x5544ee8");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x5544f10");
-        public SyncStoreButtonController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.SyncStoreButtonController..ctor"); }
+        public SyncStoreButtonController() { }
     }
 }

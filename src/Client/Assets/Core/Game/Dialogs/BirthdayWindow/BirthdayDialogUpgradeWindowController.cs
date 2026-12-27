@@ -14,7 +14,7 @@ namespace Assets.Core.Game.Dialogs.BirthdayWindow
         private readonly global::Assets.Core.Game.Dialogs.Wardrobe.PerkViewController _perkController;
         private readonly global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdaySkinIcon _skinIcon;
         private int _curSelectedIndex;
-        public BirthdayDialogUpgradeWindowController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogModelView modelView, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogUpgradeWindowDescription description, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogUpgradeSkinWindowContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogUpgradeWindowController..ctor"); }
+        public BirthdayDialogUpgradeWindowController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogModelView modelView, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogUpgradeWindowDescription description, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogUpgradeSkinWindowContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x52a554c");
         private void DrawViewForIndex(int selectedIndex) => throw new global::System.NotImplementedException("RVA 0x52a5cd8");
         private string GetProgressText(int selectedIndex) => throw new global::System.NotImplementedException("RVA 0x52a68a0");

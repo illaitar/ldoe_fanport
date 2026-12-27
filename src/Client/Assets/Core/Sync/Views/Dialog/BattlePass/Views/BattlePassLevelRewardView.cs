@@ -38,6 +38,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
         public void SetInfiniteLevel() => throw new global::System.NotImplementedException("RVA 0x548a524");
         public void SetExperience(float fillAmount) => throw new global::System.NotImplementedException("RVA 0x548a5fc");
         public void ShowBestReward(int item) => throw new global::System.NotImplementedException("RVA 0x548a718");
-        public BattlePassLevelRewardView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.BattlePassLevelRewardView..ctor"); }
+        public BattlePassLevelRewardView() { }
     }
 }

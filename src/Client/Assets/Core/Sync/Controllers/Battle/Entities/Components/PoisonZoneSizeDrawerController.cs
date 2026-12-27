@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
     {
         private readonly global::LdoeClient.Models.Battle.Entities.PoisonZoneModel _zoneModel;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.PoisonZoneEntityView _view;
-        public PoisonZoneSizeDrawerController(global::LdoeClient.Models.Battle.Entities.PoisonZoneModel zoneModel, global::Assets.Core.Sync.Views.Battle.Entities.PoisonZoneEntityView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.PoisonZoneSizeDrawerController..ctor"); }
+        public PoisonZoneSizeDrawerController(global::LdoeClient.Models.Battle.Entities.PoisonZoneModel zoneModel, global::Assets.Core.Sync.Views.Battle.Entities.PoisonZoneEntityView view) { }
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x572cbc4");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x572cd80");
         private void FillingEndTsOnValueChanged(global::Models.Model.Long.ILong model, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x5749124");

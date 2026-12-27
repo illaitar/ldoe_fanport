@@ -29,6 +29,6 @@ namespace Assets.Core.Game.Dialogs.ArenaDialog
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x52d4a80");
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x52d4834");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x52d4b24");
-        public ArenaDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.ArenaDialog.ArenaDialog..ctor"); }
+        public ArenaDialog() { }
     }
 }

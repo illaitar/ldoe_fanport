@@ -24,7 +24,7 @@ namespace Assets.Core.Game.Shop.Controllers.SyncDaily.SyncDailyShopSlotInfo
         {
             get => throw new global::System.NotImplementedException("RVA 0x4945890");
         }
-        public SyncDailyShopSlotInfo(global::LdoeClient.Models.DailyShop.IDailyShopSlotModel slotModel, global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.SyncDaily.SyncDailyShopSlotInfo.SyncDailyShopSlotInfo..ctor"); }
+        public SyncDailyShopSlotInfo(global::LdoeClient.Models.DailyShop.IDailyShopSlotModel slotModel, global::Assets.Core.Manager.GameManager manager) { }
         public bool CheckOwned(global::Models.Model.DailyShop.IDailyShopProductDescription product) => throw new global::System.NotImplementedException("RVA 0x49453e8");
     }
 }

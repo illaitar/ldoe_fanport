@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.TargetSystem.Views
     public class SyncCurrencyHighlightView : global::UnityEngine.MonoBehaviour, global::Assets.Core.Sync.TargetSystem.Views.ISyncCurrencyHighlightView
     {
         public void SetVisible(bool isVisible) => throw new global::System.NotImplementedException("RVA 0x54d8940");
-        public SyncCurrencyHighlightView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Views.SyncCurrencyHighlightView..ctor"); }
+        public SyncCurrencyHighlightView() { }
     }
 }

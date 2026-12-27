@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.Views.Builder.UI
         private global::UnityEngine.Sprite _inactiveSprite;
         public void SetIcon(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x54aff00");
         public void UpdateFrameImage(bool isActive) => throw new global::System.NotImplementedException("RVA 0x54aff38");
-        public BuilderMenuItemView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Builder.UI.BuilderMenuItemView..ctor"); }
+        public BuilderMenuItemView() { }
     }
 }

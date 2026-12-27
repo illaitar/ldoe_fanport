@@ -8,13 +8,13 @@ namespace Assets.Core.Sync.Utils
         public static global::Assets.Core.Sync.Utils.MemoryLeakManager Instance;
         private readonly global::System.Collections.Generic.Dictionary<string, int> _counters;
         private readonly global::System.Collections.Generic.Dictionary<string, int> _diff;
-        public void Awake() => throw new global::System.NotImplementedException("RVA 0x54c9918");
+        public void Awake() { }
         public void AddLink(string source) => throw new global::System.NotImplementedException("RVA 0x54c9970");
         public void RemoveLink(string source) => throw new global::System.NotImplementedException("RVA 0x54c9a28");
         public void ShowLink() => throw new global::System.NotImplementedException("RVA 0x54c9b20");
         public void SaveDiff() => throw new global::System.NotImplementedException("RVA 0x54c9c34");
         public void ShowDiff() => throw new global::System.NotImplementedException("RVA 0x54c9dc8");
         private static void ResetStatics() => throw new global::System.NotImplementedException("RVA 0x54ca148");
-        public MemoryLeakManager() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.MemoryLeakManager..ctor"); }
+        public MemoryLeakManager() { }
     }
 }

@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Controllers.Ui.Chat.Lines.Actions
         {
             get => throw new global::System.NotImplementedException("RVA 0x557c0e0");
         }
-        protected AbstractTaggedChatAction(string id, global::LdoeClient.Models.Chat.MessageValue.IMessageValue message) : base((string)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Chat.Lines.Actions.AbstractTaggedChatAction..ctor"); }
+        protected AbstractTaggedChatAction(string id, global::LdoeClient.Models.Chat.MessageValue.IMessageValue message) : base(id) { }
     }
 }

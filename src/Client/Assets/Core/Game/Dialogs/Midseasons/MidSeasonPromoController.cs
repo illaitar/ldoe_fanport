@@ -19,13 +19,13 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4fbeb60");
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x4fbebf8");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x4fbf90c");
+        private void Update() { }
         private void SetTime(double time) => throw new global::System.NotImplementedException("RVA 0x4fbfaf0");
         private void OnMidSeasonButtonClick() => throw new global::System.NotImplementedException("RVA 0x4fbfb7c");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x4fbfdb4");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x4fbfdc4");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4fbfff4");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x4fc01c4");
-        public MidSeasonPromoController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonPromoController..ctor"); }
+        public MidSeasonPromoController() { }
     }
 }

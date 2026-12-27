@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         public string TabClickSound { get; }
         public string StorageId { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward ShowReward { get; }
-        public MidSeasonViewDescription(global::Assets.Core.Manager.GameManager manager, string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonViewDescription..ctor"); }
+        public MidSeasonViewDescription(global::Assets.Core.Manager.GameManager manager, string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

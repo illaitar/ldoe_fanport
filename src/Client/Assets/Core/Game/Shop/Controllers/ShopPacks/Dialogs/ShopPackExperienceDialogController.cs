@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         private void DrawExperienceBars() => throw new global::System.NotImplementedException("RVA 0x49cf75c");
         private double GetExperienceForCurrentPack() => throw new global::System.NotImplementedException("RVA 0x49cfef4");
         private static int GetLevelIndexByExperience(double experience, global::System.Collections.Generic.IList<global::Assets.Core.Models.Resources.ExperienceLevelDescription> levels) => throw new global::System.NotImplementedException("RVA 0x49d0008");
-        public ShopPackExperienceDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackExperienceDialogController..ctor"); }
+        public ShopPackExperienceDialogController() { }
     }
 }

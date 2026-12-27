@@ -9,6 +9,6 @@ namespace Assets.Core.Sync.Views.Inventories
         private global::UnityEngine.UI.Image _defaultIcon;
         public override void SetIconVisible(bool visible) => throw new global::System.NotImplementedException("RVA 0x542f42c");
         public override void SetLocked() => throw new global::System.NotImplementedException("RVA 0x542f4a4");
-        public EquipSlotView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.EquipSlotView..ctor"); }
+        public EquipSlotView() { }
     }
 }

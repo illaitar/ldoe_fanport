@@ -6,6 +6,6 @@ namespace Assets.Assets.Core.Sync.Utils
     public class DevelopDefaultClustersFiller : global::Assets.Assets.Core.Sync.Utils.IDefaultClustersFiller
     {
         public global::System.Collections.Generic.IDictionary<string, global::Models.Model.ClusterDescription.IClusterDescription> Fill(global::System.Collections.Generic.IDictionary<string, global::Models.Model.ClusterDescription.IClusterDescription> clusters) => throw new global::System.NotImplementedException("RVA 0x53d5a28");
-        public DevelopDefaultClustersFiller() { throw new global::System.NotImplementedException("RVA Assets.Assets.Core.Sync.Utils.DevelopDefaultClustersFiller..ctor"); }
+        public DevelopDefaultClustersFiller() { }
     }
 }

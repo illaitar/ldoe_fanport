@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent _targetTriggersComponent;
         private readonly bool _isCustomizationFurniture;
         private readonly bool _isPlayerApartment;
-        public CustomizationFurnitureTriggersController(global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent targetTriggersComponent, bool isCustomizationFurniture, bool isPlayerApartment) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers.CustomizationFurnitureTriggersController..ctor"); }
+        public CustomizationFurnitureTriggersController(global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent targetTriggersComponent, bool isCustomizationFurniture, bool isPlayerApartment) { }
         private bool Check() => throw new global::System.NotImplementedException("RVA 0x574da90");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x574dab0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x574db20");

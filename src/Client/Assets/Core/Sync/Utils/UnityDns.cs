@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Utils
         private readonly int _timeout;
         private readonly global::Framework.Legacy.Core.Now.INow _now;
         private readonly global::UnityEngine.MonoBehaviour _monoBehaviour;
-        public UnityDns(int timeout, global::Framework.Legacy.Core.Now.INow now, global::UnityEngine.MonoBehaviour monoBehaviour) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.UnityDns..ctor"); }
+        public UnityDns(int timeout, global::Framework.Legacy.Core.Now.INow now, global::UnityEngine.MonoBehaviour monoBehaviour) { }
         public override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::Framework.Legacy.Core.Either.IEither<string, global::System.Collections.Generic.IReadOnlyCollection<global::System.Net.IPAddress>>> GetHostAddresses(string host) => throw new global::System.NotImplementedException("RVA 0x54d5e78");
     }
 }

@@ -9,7 +9,7 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState
         private readonly global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.CurrencyView.CurrencyViewDescription> _currencies;
         private readonly global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.CurrencyView.CurrencyViewContainer> _currenciesContainers;
         private readonly global::System.Collections.Generic.IList<global::Common.ReactCore.IController> _currenciesControllers;
-        public GachaCurrenciesControllers(global::Assets.Core.Manager.GameManager manager, global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.CurrencyView.CurrencyViewDescription> currencies, global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.CurrencyView.CurrencyViewContainer> currenciesContainers) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.GachaCurrenciesControllers..ctor"); }
+        public GachaCurrenciesControllers(global::Assets.Core.Manager.GameManager manager, global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.CurrencyView.CurrencyViewDescription> currencies, global::System.Collections.Generic.IList<global::Assets.Core.Game.Dialogs.CurrencyView.CurrencyViewContainer> currenciesContainers) { }
         private void CreateCurrenciesControllers() => throw new global::System.NotImplementedException("RVA 0x4987fbc");
         private void InitCurrencies() => throw new global::System.NotImplementedException("RVA 0x4988300");
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x498867c");

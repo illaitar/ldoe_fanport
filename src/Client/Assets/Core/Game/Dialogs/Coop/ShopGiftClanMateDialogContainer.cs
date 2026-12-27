@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::UnityEngine.Transform ClanMembersRoot { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::TMPro.CustomText ClanMembersCount { get; private set; }
-        public ShopGiftClanMateDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.ShopGiftClanMateDialogContainer..ctor"); }
+        public ShopGiftClanMateDialogContainer() { }
     }
 }

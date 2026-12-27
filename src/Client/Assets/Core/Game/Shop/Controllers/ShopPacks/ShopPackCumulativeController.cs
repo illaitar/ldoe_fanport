@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         protected override void InitContent() => throw new global::System.NotImplementedException("RVA 0x49ba6f4");
         private void OnBoxChanged(global::Assets.Core.Models.Shop.ShopCumulativeBox.ShopCumulativeBox shopCumulativeBox) => throw new global::System.NotImplementedException("RVA 0x49ba9fc");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49babc0");
-        public ShopPackCumulativeController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackCumulativeController..ctor"); }
+        public ShopPackCumulativeController() { }
     }
 }

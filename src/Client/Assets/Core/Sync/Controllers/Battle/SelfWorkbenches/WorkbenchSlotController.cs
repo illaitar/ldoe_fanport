@@ -12,8 +12,8 @@ namespace Assets.Core.Sync.Controllers.Battle.SelfWorkbenches
         private readonly global::LdoeClient.Models.Battle.Business.IBusinessMinimapModel _businessMinimapModel;
         private readonly global::Assets.Core.Sync.Views.Battle.WorkbenchSlotView _view;
         private global::LdoeClient.Controllers.Controller _currentSlotStateController;
-        public WorkbenchSlotController(global::Assets.Core.Manager.GameManager gameManager, global::Models.Model.WorkbenchSlot.IWorkbenchSlotsComponent component, global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchesModel models, global::LdoeClient.Models.Battle.Entities.IWorkbenchSlotModel model, global::LdoeClient.Models.Battle.Business.IBusinessMinimapModel businessMinimapModel, global::Assets.Core.Sync.Views.Battle.WorkbenchSlotView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.WorkbenchSlotController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x56f40e4");
+        public WorkbenchSlotController(global::Assets.Core.Manager.GameManager gameManager, global::Models.Model.WorkbenchSlot.IWorkbenchSlotsComponent component, global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchesModel models, global::LdoeClient.Models.Battle.Entities.IWorkbenchSlotModel model, global::LdoeClient.Models.Battle.Business.IBusinessMinimapModel businessMinimapModel, global::Assets.Core.Sync.Views.Battle.WorkbenchSlotView view) { }
+        private void Update() { }
         private global::LdoeClient.Controllers.Controller CreateSlotStateController() => throw new global::System.NotImplementedException("RVA 0x56f4140");
         private void OnUnlockedFieldChanged(bool oldValue, bool newValue) => throw new global::System.NotImplementedException("RVA 0x56f44e4");
         private void OnEntityIdFieldChanged(string oldValue, string newValue) => throw new global::System.NotImplementedException("RVA 0x56f44e8");

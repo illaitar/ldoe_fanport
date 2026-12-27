@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Shop
         private global::System.ValueTuple<bool, int, global::System.ValueTuple<string, T>> Find(string id, global::System.Collections.Generic.List<global::System.ValueTuple<string, T>> data) => throw new global::System.NotImplementedException("RVA 0x7a90ebc");
         public global::System.ValueTuple<bool, T> GetActive(string id) => throw new global::System.NotImplementedException("RVA 0x7a90fd8");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x7a91030");
-        public ShopCategoriesCollection() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.ShopCategoriesCollection`1..ctor"); }
+        public ShopCategoriesCollection() { }
     }
 }

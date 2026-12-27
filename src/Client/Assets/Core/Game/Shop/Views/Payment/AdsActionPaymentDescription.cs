@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Shop.Views.Payment
     public class AdsActionPaymentDescription : global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription
     {
         public string GlobalTimerId { get; }
-        public AdsActionPaymentDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Payment.AdsActionPaymentDescription..ctor"); }
+        public AdsActionPaymentDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
     }
 }

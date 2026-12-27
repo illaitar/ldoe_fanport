@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         private global::Assets.Core.Game.UI.State.StateGroup _state;
         public void SetActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x5188700");
         public void SetState(int state) => throw new global::System.NotImplementedException("RVA 0x518870c");
-        public ExpeditionPointContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ExpeditionPointContainer..ctor"); }
+        public ExpeditionPointContainer() { }
     }
 }

@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Shop.Controllers.InboxItems
 {
     public class InfinityInboxScrollView : global::OneP.InfinityScrollView.InfinityScrollView<global::Assets.Core.Game.Shop.Controllers.InboxItems.InfinityInboxItemGenericController>
     {
-        public InfinityInboxScrollView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxItems.InfinityInboxScrollView..ctor"); }
+        public InfinityInboxScrollView() { }
     }
 }

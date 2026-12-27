@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Shop.Views.SyncDaily
             get => throw new global::System.NotImplementedException("RVA 0x4890fac");
         }
         public void SetDescriptionTerm(string term) => throw new global::System.NotImplementedException("RVA 0x4890f88");
-        public DailyShopBigSlotView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.SyncDaily.DailyShopBigSlotView..ctor"); }
+        public DailyShopBigSlotView() { }
     }
 }

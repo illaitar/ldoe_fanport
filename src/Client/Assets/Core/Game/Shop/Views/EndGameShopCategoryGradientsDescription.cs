@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Shop.Views
         public global::System.Collections.Generic.List<global::UnityEngine.GradientAlphaKey> MainGradientAlphaItems { get; }
         public global::System.Collections.Generic.List<global::UnityEngine.GradientColorKey> AdditionalGradientColorItems { get; }
         public global::System.Collections.Generic.List<global::UnityEngine.GradientAlphaKey> AdditionalGradientAlphaItems { get; }
-        public EndGameShopCategoryGradientsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.EndGameShopCategoryGradientsDescription..ctor"); }
+        public EndGameShopCategoryGradientsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Business
     {
         private readonly global::UnityEngine.UI.Button _button;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogs;
-        public BusinessInfoController(global::UnityEngine.UI.Button button, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Business.BusinessInfoController..ctor"); }
+        public BusinessInfoController(global::UnityEngine.UI.Button button, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { }
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x568c65c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x568c6d0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x568c760");

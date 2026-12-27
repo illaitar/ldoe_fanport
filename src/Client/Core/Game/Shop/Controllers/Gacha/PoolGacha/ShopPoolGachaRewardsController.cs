@@ -43,6 +43,6 @@ namespace Core.Game.Shop.Controllers.Gacha.PoolGacha
         private global::System.Collections.IEnumerator RedrawRewardsRoutine() => throw new global::System.NotImplementedException("RVA 0x5c1d690");
         private void TryStopCoroutine(global::UnityEngine.Coroutine coroutine) => throw new global::System.NotImplementedException("RVA 0x5c1d424");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x5c1aaa4");
-        public ShopPoolGachaRewardsController() { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.Gacha.PoolGacha.ShopPoolGachaRewardsController..ctor"); }
+        public ShopPoolGachaRewardsController() { }
     }
 }

@@ -50,7 +50,7 @@ namespace Assets.Assets.Core.Sync.Utils.SyncProceduralLocationBattleDebugger
             public bool UseBikesSpawnPositions { get; }
             public bool CheckLeavePosition(global::Models.Maths.Vector2D position) => throw new global::System.NotImplementedException("RVA 0x53dfa8c");
             public bool TryGetLootPartyBonus(int groupSize, out float modifier) => throw new global::System.NotImplementedException("RVA 0x53dfac4");
-            public MockProceduralLocationDescription() { throw new global::System.NotImplementedException("RVA Assets.Assets.Core.Sync.Utils.SyncProceduralLocationBattleDebugger.SyncProceduralLocationBattleDebugger.MockProceduralLocationDescription..ctor"); }
+            public MockProceduralLocationDescription() { }
         }
 
         private global::Models.Maths.Vector2D _gridStart;
@@ -78,6 +78,6 @@ namespace Assets.Assets.Core.Sync.Utils.SyncProceduralLocationBattleDebugger
         public int GetCellIndex(global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<global::System.Collections.Generic.IList<int>>> zonesList, int scaleIndex, int id) => throw new global::System.NotImplementedException("RVA 0x53dc7c0");
         private global::Models.NavigationGrid.NavGrid.INavGrid BuildNavGrid(global::Models.Maths.Int2 locationGridSize, float locationCellSize, global::Models.Maths.Vector2D locationSize) => throw new global::System.NotImplementedException("RVA 0x53dc664");
         private global::Models.Model.ProceduralLocation.IProceduralLocationDescription BuildProceduralLocationDescription(int gridScalesCount, float startX, float startY, global::Models.Maths.Vector2D size, float leaveBorderSize, float frontierSize, float playerSpawnSize, global::Framework.Legacy.Ecs.Random.IRandomDescription random) => throw new global::System.NotImplementedException("RVA 0x53dc598");
-        public SyncProceduralLocationBattleDebugger() { throw new global::System.NotImplementedException("RVA Assets.Assets.Core.Sync.Utils.SyncProceduralLocationBattleDebugger.SyncProceduralLocationBattleDebugger..ctor"); }
+        public SyncProceduralLocationBattleDebugger() { }
     }
 }

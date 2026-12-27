@@ -37,6 +37,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         public void HideRewards() => throw new global::System.NotImplementedException("RVA 0x4e548a0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e548cc");
         public void SwitchCircuit(string tabId) => throw new global::System.NotImplementedException("RVA 0x4e549dc");
-        public BattlePassQuestBoxRewardsItemsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassQuestBoxRewardsItemsController..ctor"); }
+        public BattlePassQuestBoxRewardsItemsController() { }
     }
 }

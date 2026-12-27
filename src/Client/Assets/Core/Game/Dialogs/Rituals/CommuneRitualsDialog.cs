@@ -32,6 +32,6 @@ namespace Assets.Core.Game.Dialogs.Rituals
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x4ea1e48");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x4ea1e70");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4ea1e78");
-        public CommuneRitualsDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Rituals.CommuneRitualsDialog..ctor"); }
+        public CommuneRitualsDialog() { }
     }
 }

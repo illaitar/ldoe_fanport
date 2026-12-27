@@ -10,10 +10,10 @@ namespace Assets.Core.Game.Shop.Controllers.SyncDaily
         private readonly global::LdoeClient.Models.Battle.ITickModel _tickModel;
         private readonly global::Framework.Legacy.Core.Now.INow _now;
         private readonly long _hour;
-        public DailyShopTimerController(global::TMPro.CustomText text, global::LdoeClient.Models.DailyShop.IDailyShopModel model, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Framework.Legacy.Core.Now.INow now) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.SyncDaily.DailyShopTimerController..ctor"); }
+        public DailyShopTimerController(global::TMPro.CustomText text, global::LdoeClient.Models.DailyShop.IDailyShopModel model, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Framework.Legacy.Core.Now.INow now) { }
         private void OnPeriodChanged(long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x4944904");
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x4944b68");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x4944908");
+        private void Update() { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x4944b6c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x4944d20");
     }

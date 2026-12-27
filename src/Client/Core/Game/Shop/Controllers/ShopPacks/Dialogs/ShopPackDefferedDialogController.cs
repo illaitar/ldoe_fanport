@@ -7,6 +7,6 @@ namespace Core.Game.Shop.Controllers.ShopPacks.Dialogs
     {
         protected override void InitContent() => throw new global::System.NotImplementedException("RVA 0x588bd38");
         protected override void BuildRewardInfo() => throw new global::System.NotImplementedException("RVA 0x588c0c8");
-        public ShopPackDefferedDialogController() { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackDefferedDialogController..ctor"); }
+        public ShopPackDefferedDialogController() { }
     }
 }

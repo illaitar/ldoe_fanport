@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x51990dc");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x519918c");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x5199190");
-        public ModesDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ModesDialog..ctor"); }
+        public ModesDialog() { }
     }
 }

@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x5662518");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x566251c");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x566286c");
-        public SyncClanStandDecorController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncClanStandDecorController..ctor"); }
+        public SyncClanStandDecorController() { }
     }
 }

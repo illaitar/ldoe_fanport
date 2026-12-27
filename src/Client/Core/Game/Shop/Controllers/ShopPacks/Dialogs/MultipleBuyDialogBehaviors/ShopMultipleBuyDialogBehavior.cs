@@ -25,6 +25,6 @@ namespace Core.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleBuyDialogBehavior
         private void DrawByRewardInfo(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo, global::UnityEngine.UI.Image image, global::TMPro.CustomText count, global::Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.ShopItemElementalView elementalView, global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackItemModuleCountView moduleCountView) => throw new global::System.NotImplementedException("RVA 0x588c51c");
         private void UpdateModulesCountView(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo, global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackItemModuleCountView moduleCountView) => throw new global::System.NotImplementedException("RVA 0x588c80c");
         private void UpdateElementalView(global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo, global::Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.ShopItemElementalView elementalView) => throw new global::System.NotImplementedException("RVA 0x588ca10");
-        protected ShopMultipleBuyDialogBehavior() { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleBuyDialogBehaviors.ShopMultipleBuyDialogBehavior..ctor"); }
+        protected ShopMultipleBuyDialogBehavior() { }
     }
 }

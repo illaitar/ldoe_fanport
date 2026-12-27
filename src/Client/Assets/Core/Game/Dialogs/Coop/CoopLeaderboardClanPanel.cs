@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         private global::System.Collections.Generic.IList<global::Assets.Core.Game.Shop.RewardInfo.RewardCell> _rewardCells;
         public void SetStaticPlaceInfo(global::Assets.Core.Manager.GameManager manager, int placeNumber, global::System.Collections.Generic.IEnumerable<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> rewardsInfo, global::Assets.Core.Game.Shop.RewardInfo.RewardCell rewardCellPrefab) => throw new global::System.NotImplementedException("RVA 0x523f58c");
         public void SetDynamicPlaceInfo(string clanName, int clanScore, bool isMyClan) => throw new global::System.NotImplementedException("RVA 0x523f6fc");
-        public CoopLeaderboardClanPanel() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopLeaderboardClanPanel..ctor"); }
+        public CoopLeaderboardClanPanel() { }
     }
 }

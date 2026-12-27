@@ -9,7 +9,7 @@ namespace Assets.Core.Models.Sync
         private readonly global::System.Collections.Generic.List<string> _quietStep;
         private readonly global::System.Collections.Generic.List<string> _bushStep;
         private readonly global::System.Collections.Generic.List<string> _bushQuietStep;
-        public SyncStepSoundsViewDescription(global::System.Collections.Generic.List<string> step, global::System.Collections.Generic.List<string> quietStep, global::System.Collections.Generic.List<string> bushStep, global::System.Collections.Generic.List<string> bushQuietStep) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncStepSoundsViewDescription..ctor"); }
+        public SyncStepSoundsViewDescription(global::System.Collections.Generic.List<string> step, global::System.Collections.Generic.List<string> quietStep, global::System.Collections.Generic.List<string> bushStep, global::System.Collections.Generic.List<string> bushQuietStep) { }
         public bool TryGetRandomDefaultSound(out string soundName) => throw new global::System.NotImplementedException("RVA 0x5ba6cb4");
         public bool TryGetRandomQuietSound(out string soundName) => throw new global::System.NotImplementedException("RVA 0x5ba6d74");
         public bool TryGetRandomBushSound(out string soundName) => throw new global::System.NotImplementedException("RVA 0x5ba6d84");

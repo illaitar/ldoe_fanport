@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Shop.Controllers.InboxItems
         public override void UpdateStatus() => throw new global::System.NotImplementedException("RVA 0x495b2d0");
         protected override void TakeItem() => throw new global::System.NotImplementedException("RVA 0x495b2d4");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x495b90c");
-        public SyncGachaInboxItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxItems.SyncGachaInboxItemController..ctor"); }
+        public SyncGachaInboxItemController() { }
     }
 }

@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Social.Invites
         private readonly global::System.Collections.Generic.Queue<global::Assets.Core.Sync.Controllers.Social.Invites.Message.IInviteMessage> _inviteQueue;
         private global::Assets.Core.Sync.Controllers.Social.Invites.Message.IInviteMessage _lastAddedMessage;
         public event global::System.Action InviteAdded;
-        public InvitesQueueModel(global::Framework.Legacy.Core.Now.INow now) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Invites.InvitesQueueModel..ctor"); }
+        public InvitesQueueModel(global::Framework.Legacy.Core.Now.INow now) { }
         public bool TryGetNextMessage(out global::Assets.Core.Sync.Controllers.Social.Invites.Message.IInviteMessage message) => throw new global::System.NotImplementedException("RVA 0x55aec84");
         public void EnqueueInvite(global::Assets.Core.Sync.Controllers.Social.Invites.Message.IInviteMessage inviteMessage) => throw new global::System.NotImplementedException("RVA 0x55af8e8");
         private void CheckLastExpire() => throw new global::System.NotImplementedException("RVA 0x55af704");

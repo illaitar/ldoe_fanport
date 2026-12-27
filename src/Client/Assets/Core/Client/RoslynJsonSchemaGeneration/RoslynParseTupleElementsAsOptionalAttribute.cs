@@ -6,6 +6,6 @@ namespace Assets.Core.Client.RoslynJsonSchemaGeneration
     [global::System.AttributeUsageAttribute((global::System.AttributeTargets)(384))]
     public class RoslynParseTupleElementsAsOptionalAttribute : global::System.Attribute
     {
-        public RoslynParseTupleElementsAsOptionalAttribute(string[] optionalAttributes) { throw new global::System.NotImplementedException("RVA Assets.Core.Client.RoslynJsonSchemaGeneration.RoslynParseTupleElementsAsOptionalAttribute..ctor"); }
+        public RoslynParseTupleElementsAsOptionalAttribute(string[] optionalAttributes) { }
     }
 }

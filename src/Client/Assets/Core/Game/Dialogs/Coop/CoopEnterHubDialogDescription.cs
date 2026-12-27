@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public string ErrorNotifyContentId { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount MinimumResourceToStartAmount { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement StartButtonAvailabilityRequirement { get; }
-        public CoopEnterHubDialogDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopEnterHubDialogDescription..ctor"); }
+        public CoopEnterHubDialogDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

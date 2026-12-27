@@ -26,6 +26,6 @@ namespace Assets.Core.Game.Shop.Container
         public global::Assets.Core.Game.Dialogs.Inbox.InboxButton InboxButton;
         public void Show(bool isActive) => throw new global::System.NotImplementedException("RVA 0x49f91e4");
         public void SetTransparent(bool isTransparent) => throw new global::System.NotImplementedException("RVA 0x49f91f0");
-        public HorizontalShopDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Container.HorizontalShopDialogContainer..ctor"); }
+        public HorizontalShopDialogContainer() { }
     }
 }

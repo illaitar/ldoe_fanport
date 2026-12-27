@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
         public global::TMPro.CustomText TipTerm { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::TMPro.CustomText Profit { get; private set; }
-        public SubscriptionItemBuyButtonsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.SubscriptionItemBuyButtonsContainer..ctor"); }
+        public SubscriptionItemBuyButtonsContainer() { }
     }
 }

@@ -15,7 +15,7 @@ namespace Assets.Core.Game.Dialogs.Rituals
         private global::Assets.Core.Game.Dialogs.Rituals.CommuneRitualDescription _currentRitualDescription;
         private global::System.ValueTuple<global::UnityEngine.Sprite, string> _firstReward;
         private global::System.ValueTuple<global::UnityEngine.Sprite, string> _secondReward;
-        public CommuneRitualsCardController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Rituals.CommuneRitualsCardDescription description, global::Assets.Core.Game.Dialogs.Rituals.CommuneRitualsCardContainer container, global::LdoeClient.Utils.Selection<global::Assets.Core.Game.Dialogs.Rituals.CommuneRitualsCardController> selection, global::Assets.Core.Models.DomainSpecificLanguage.Price.SyncPrices.ISyncPrice startPrice, int difficulty) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Rituals.CommuneRitualsCardController..ctor"); }
+        public CommuneRitualsCardController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Rituals.CommuneRitualsCardDescription description, global::Assets.Core.Game.Dialogs.Rituals.CommuneRitualsCardContainer container, global::LdoeClient.Utils.Selection<global::Assets.Core.Game.Dialogs.Rituals.CommuneRitualsCardController> selection, global::Assets.Core.Models.DomainSpecificLanguage.Price.SyncPrices.ISyncPrice startPrice, int difficulty) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4e9e80c");
         public void StartRitual() => throw new global::System.NotImplementedException("RVA 0x4e9ea10");
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x4e9e900");

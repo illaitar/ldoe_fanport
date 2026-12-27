@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions
 {
     public class EmptyCalendarEventDescription : global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.CalendarEventDescriptionBase
     {
-        public EmptyCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.EmptyCalendarEventDescription..ctor"); }
+        public EmptyCalendarEventDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         private void DisableIK() => throw new global::System.NotImplementedException("RVA 0x54babf8");
         private void SetItem() => throw new global::System.NotImplementedException("RVA 0x54bac14");
         private void UnsetItem() => throw new global::System.NotImplementedException("RVA 0x54bac30");
-        public BodyAnimatorListener() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.BodyAnimatorListener..ctor"); }
+        public BodyAnimatorListener() { }
     }
 }

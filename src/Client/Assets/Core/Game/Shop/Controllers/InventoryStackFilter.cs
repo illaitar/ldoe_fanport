@@ -6,7 +6,7 @@ namespace Assets.Core.Game.Shop.Controllers
     public sealed class InventoryStackFilter : global::Assets.Core.Game.Shop.Controllers.BaseInboxFilter
     {
         private readonly global::System.Collections.Generic.ICollection<string> _tags;
-        public InventoryStackFilter(string id, global::Assets.Core.Manager.GameManager manager) : base((string)default, (global::Assets.Core.Manager.GameManager)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InventoryStackFilter..ctor"); }
+        public InventoryStackFilter(string id, global::Assets.Core.Manager.GameManager manager) : base(id, (global::Assets.Core.Manager.GameManager)default) { }
         protected override void FilterSingleCollection(global::System.Collections.Generic.ICollection<global::Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.IInboxItemControllerDataProvider> collection) => throw new global::System.NotImplementedException("RVA 0x492b600");
     }
 }

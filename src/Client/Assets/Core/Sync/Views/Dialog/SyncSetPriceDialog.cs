@@ -39,6 +39,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x5455d40");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x545676c");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5456808");
-        public SyncSetPriceDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncSetPriceDialog..ctor"); }
+        public SyncSetPriceDialog() { }
     }
 }

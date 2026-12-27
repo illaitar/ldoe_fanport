@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons.CellsControllers
     [global::UnityEngine.RequireComponent(typeof(global::Assets.Core.Game.Dialogs.Midseasons.CellsControllers.CellRewardItemContainer))]
     public class SimpleCellRewardController : global::Assets.Core.Game.Dialogs.Midseasons.CellsControllers.BaseCellRewardItem<global::Assets.Core.Game.Dialogs.Midseasons.CellsControllers.CellRewardItemContainer>
     {
-        public SimpleCellRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.CellsControllers.SimpleCellRewardController..ctor"); }
+        public SimpleCellRewardController() { }
     }
 }

@@ -9,14 +9,14 @@ namespace Assets.Core.Sync.Utils
         private bool _isClicked;
         public event global::System.Action Selected;
         public event global::System.Action Deselected;
-        protected override void Awake() => throw new global::System.NotImplementedException("RVA 0x54d5130");
+        protected override void Awake() { }
         private void OnEndEdit(string _) => throw new global::System.NotImplementedException("RVA 0x54d51e4");
         private void NotifyDeselected() => throw new global::System.NotImplementedException("RVA 0x54d520c");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x54d5234");
+        private void Update() { }
         public override void OnSelect(global::UnityEngine.EventSystems.BaseEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54d53d0");
         public override void OnDeselect(global::UnityEngine.EventSystems.BaseEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54d540c");
         public override void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54d5454");
         public bool IsKeyboardDone() => throw new global::System.NotImplementedException("RVA 0x54d5494");
-        public TmpInputFieldSync() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.TmpInputFieldSync..ctor"); }
+        public TmpInputFieldSync() { }
     }
 }

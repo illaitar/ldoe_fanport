@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions
         public global::System.Collections.Generic.IList<string> MonthTerms { get; }
         public global::System.Collections.Generic.IDictionary<string, object> CalendarLockPanelParameters { get; }
         public int NotificationState { get; }
-        public CalendarDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.CalendarDescription..ctor"); }
+        public CalendarDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

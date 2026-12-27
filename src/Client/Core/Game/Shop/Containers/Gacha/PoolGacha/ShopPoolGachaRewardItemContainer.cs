@@ -16,6 +16,6 @@ namespace Core.Game.Shop.Containers.Gacha.PoolGacha
         public global::TMPro.CustomText ProbabilityText { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Game.UI.State.StateElementBase Rarity { get; private set; }
-        public ShopPoolGachaRewardItemContainer() { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Containers.Gacha.PoolGacha.ShopPoolGachaRewardItemContainer..ctor"); }
+        public ShopPoolGachaRewardItemContainer() { }
     }
 }

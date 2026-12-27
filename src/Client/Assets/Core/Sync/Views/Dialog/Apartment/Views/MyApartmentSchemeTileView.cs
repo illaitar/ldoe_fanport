@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Views
         public void SetImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x54a1828");
         public void SetSize(float width, float height) => throw new global::System.NotImplementedException("RVA 0x54a1904");
         public void SetRotation(float rotation) => throw new global::System.NotImplementedException("RVA 0x54a19a4");
-        public MyApartmentSchemeTileView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Views.MyApartmentSchemeTileView..ctor"); }
+        public MyApartmentSchemeTileView() { }
     }
 }

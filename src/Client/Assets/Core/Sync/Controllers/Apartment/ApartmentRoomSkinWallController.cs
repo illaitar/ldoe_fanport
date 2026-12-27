@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Apartment
         private readonly global::LdoeClient.Models.Builder.IBuilderRoomSkinPartModel _model;
         private readonly global::Assets.Core.Sync.Views.Apartment.ApartmentRoomView _view;
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.RoomSkins.SyncRoomSkinGroupViewDescription> _description;
-        public ApartmentRoomSkinWallController(global::LdoeClient.Models.Builder.IBuilderRoomSkinPartModel model, global::Assets.Core.Sync.Views.Apartment.ApartmentRoomView view, global::Assets.Core.Any.Addressable.BundleLoader skinPartLoader, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.RoomSkins.SyncRoomSkinGroupViewDescription> description) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.ApartmentRoomSkinWallController..ctor"); }
+        public ApartmentRoomSkinWallController(global::LdoeClient.Models.Builder.IBuilderRoomSkinPartModel model, global::Assets.Core.Sync.Views.Apartment.ApartmentRoomView view, global::Assets.Core.Any.Addressable.BundleLoader skinPartLoader, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.RoomSkins.SyncRoomSkinGroupViewDescription> description) { }
         private void UpdateSkin() => throw new global::System.NotImplementedException("RVA 0x5760aa0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5760c10");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5760d08");

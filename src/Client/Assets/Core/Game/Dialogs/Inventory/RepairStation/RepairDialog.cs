@@ -273,7 +273,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.RepairStation
         // PORTED_RVA: 0x50a3a0c
         protected override void OnNativeReturn()
         {
-            Manager.SoundManager.PlaySound("sounds/interface/main_click");
+            Manager.SoundManager.PlaySound("sounds_interface_main_click");
             CloseDialog();
         }
 

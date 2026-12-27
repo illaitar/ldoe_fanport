@@ -37,6 +37,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket
         public void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e94e5c");
         private void OnActionDone() => throw new global::System.NotImplementedException("RVA 0x4e9522c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e9524c");
-        public BlackMarketRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketRewardController..ctor"); }
+        public BlackMarketRewardController() { }
     }
 }

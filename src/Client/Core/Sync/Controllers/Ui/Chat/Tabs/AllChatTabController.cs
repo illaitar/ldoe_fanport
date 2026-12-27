@@ -8,7 +8,7 @@ namespace Core.Sync.Controllers.Ui.Chat.Tabs
         private readonly global::LdoeClient.Models.Chat.IChatsModel _chatsModel;
         private readonly global::Assets.Core.Sync.Controllers.Ui.Chat.SideChatController _sideChatController;
         private readonly global::Core.Sync.Views.Chat.SideChatView _view;
-        public AllChatTabController(global::LdoeClient.Models.Chat.IChatsModel chatsModel, global::Assets.Core.Sync.Controllers.Ui.Chat.SideChatController sideChatController, global::Core.Sync.Views.Chat.SideChatView view) { throw new global::System.NotImplementedException("RVA Core.Sync.Controllers.Ui.Chat.Tabs.AllChatTabController..ctor"); }
+        public AllChatTabController(global::LdoeClient.Models.Chat.IChatsModel chatsModel, global::Assets.Core.Sync.Controllers.Ui.Chat.SideChatController sideChatController, global::Core.Sync.Views.Chat.SideChatView view) { }
         public override void ClearNewMessageCounter() => throw new global::System.NotImplementedException("RVA 0x570a20c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x570a2b0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x570a3fc");

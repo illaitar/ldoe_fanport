@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         [global::UnityEngine.SerializeField]
         private global::UnityEngine.Camera _camera;
         public bool ContainsScreenPoint(global::UnityEngine.Vector2 point) => throw new global::System.NotImplementedException("RVA 0x54b329c");
-        public CancelSpellView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.CancelSpellView..ctor"); }
+        public CancelSpellView() { }
     }
 }

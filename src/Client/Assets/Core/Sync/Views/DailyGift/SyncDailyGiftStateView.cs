@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.DailyGift
         [global::UnityEngine.SerializeField]
         private global::Assets.Core.Game.UI.State.StateGroup _stateGroup;
         public void SetAvailable(bool value) => throw new global::System.NotImplementedException("RVA 0x54aaebc");
-        public SyncDailyGiftStateView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.DailyGift.SyncDailyGiftStateView..ctor"); }
+        public SyncDailyGiftStateView() { }
     }
 }

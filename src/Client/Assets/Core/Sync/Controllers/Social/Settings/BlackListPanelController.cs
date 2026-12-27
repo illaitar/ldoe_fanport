@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Social.Settings
     public class BlackListPanelController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::Assets.Core.Sync.Controllers.Social.Settings.BlackListController _blackListController;
-        public BlackListPanelController(global::LdoeClient.Models.Chat.IBlackListModel model, global::Assets.Core.Sync.Views.Social.Settings.SocialSettingsViewContainer view, global::Assets.Core.Manager.ObjectsCacheManager cacheManager, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogsController, global::LdoeClient.Models.IUserModel userModel, global::Assets.Core.Models.BoolFlags.BoolFlags flags) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Settings.BlackListPanelController..ctor"); }
+        public BlackListPanelController(global::LdoeClient.Models.Chat.IBlackListModel model, global::Assets.Core.Sync.Views.Social.Settings.SocialSettingsViewContainer view, global::Assets.Core.Manager.ObjectsCacheManager cacheManager, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogsController, global::LdoeClient.Models.IUserModel userModel, global::Assets.Core.Models.BoolFlags.BoolFlags flags) { }
         public bool IsModalDialogShow() => throw new global::System.NotImplementedException("RVA 0x55a9e7c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55a9e94");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55a9eb0");

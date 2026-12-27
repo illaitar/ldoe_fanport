@@ -8,8 +8,8 @@ namespace Assets.Core.Sync.Controllers.Inventories.Backpack
         private readonly global::Assets.Core.Sync.Controllers.Inventories.SelectedSlotModel _selectedSlotModel;
         private readonly global::Assets.Core.Sync.Views.Inventories.BackpackInventoryView _backpackInventoryView;
         private readonly global::LdoeClient.Senders.Inventory.BaseInventoryMoveMessageSender _moveSender;
-        public SplitButtonController(global::Assets.Core.Sync.Controllers.Inventories.SelectedSlotModel selectedSlotModel, global::Assets.Core.Sync.Views.Inventories.BackpackInventoryView backpackInventoryView, global::LdoeClient.Senders.Inventory.BaseInventoryMoveMessageSender moveSender) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Backpack.SplitButtonController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x564395c");
+        public SplitButtonController(global::Assets.Core.Sync.Controllers.Inventories.SelectedSlotModel selectedSlotModel, global::Assets.Core.Sync.Views.Inventories.BackpackInventoryView backpackInventoryView, global::LdoeClient.Senders.Inventory.BaseInventoryMoveMessageSender moveSender) { }
+        private void Update() { }
         private bool CanSplitSlot() => throw new global::System.NotImplementedException("RVA 0x5643984");
         private void OnSlotSelected(global::LdoeClient.Models.Inventories.InventorySlotValue oldItem, global::LdoeClient.Models.Inventories.InventorySlotValue newItem) => throw new global::System.NotImplementedException("RVA 0x5643ae0");
         private void OnSlotChanged(global::LdoeClient.Models.Inventories.InventorySlotValue slotValue) => throw new global::System.NotImplementedException("RVA 0x5643ae4");

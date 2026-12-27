@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views.Dialog.Recipes
         private void Hide() => throw new global::System.NotImplementedException("RVA 0x546864c");
         private void DisposeCoroutine() => throw new global::System.NotImplementedException("RVA 0x5468574");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5468684");
-        public SyncRecipeNotifyView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Recipes.SyncRecipeNotifyView..ctor"); }
+        public SyncRecipeNotifyView() { }
     }
 }

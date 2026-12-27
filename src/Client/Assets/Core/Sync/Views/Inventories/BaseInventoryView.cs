@@ -5,6 +5,6 @@ namespace Assets.Core.Sync.Views.Inventories
 {
     public class BaseInventoryView : global::Assets.Core.Sync.Views.SimpleView
     {
-        public BaseInventoryView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.BaseInventoryView..ctor"); }
+        public BaseInventoryView() { }
     }
 }

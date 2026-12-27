@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         public string ContractId { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount Weight { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; }
-        public MidSeasonContractPoolItemDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonContractPoolItemDescription..ctor"); }
+        public MidSeasonContractPoolItemDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

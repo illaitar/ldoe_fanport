@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::UnityEngine.Transform TaskListRoot { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Coop.CoopTaskItemContainer> TaskList { get; private set; }
-        public CoopQuestItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopQuestItemContainer..ctor"); }
+        public CoopQuestItemContainer() { }
     }
 }

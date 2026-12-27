@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.QuickTournament
     {
         private readonly global::LdoeClient.Models.QuickRatings.IQuickRatingModel _ratingModel;
         private readonly global::Assets.Core.Manager.ModelViews.DialogModelView _dialogs;
-        public QuickRatingOfflineResultController(global::LdoeClient.Models.QuickRatings.IQuickRatingModel ratingModel, global::Assets.Core.Manager.ModelViews.DialogModelView dialogs) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.QuickTournament.QuickRatingOfflineResultController..ctor"); }
+        public QuickRatingOfflineResultController(global::LdoeClient.Models.QuickRatings.IQuickRatingModel ratingModel, global::Assets.Core.Manager.ModelViews.DialogModelView dialogs) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55eb9f0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55ebb28");
     }

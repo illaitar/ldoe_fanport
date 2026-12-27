@@ -37,7 +37,7 @@ namespace Assets.Core.Game.Battle.Location.Triggers
         public void Repair()
         {
             Repaired();
-            Manager.SoundManager.PlaySound("sounds/other/start_engine");
+            Manager.SoundManager.PlaySound("sounds_other_start_engine");
         }
 
         // PORTED_RVA: 0x4ac0ea8

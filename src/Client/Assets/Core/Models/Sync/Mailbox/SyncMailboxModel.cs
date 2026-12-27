@@ -10,7 +10,7 @@ namespace Assets.Core.Models.Sync.Mailbox
         {
             get => throw new global::System.NotImplementedException("RVA 0x5baea98");
         }
-        public SyncMailboxModel(global::Assets.Core.Models.Entity.EntityContext context, global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.SyncMailboxModel..ctor"); }
+        public SyncMailboxModel(global::Assets.Core.Models.Entity.EntityContext context, global::System.Collections.Generic.IDictionary<string, object> initNode) { }
         public void PutMessage(global::Assets.Core.Models.Sync.Mailbox.Letters.IMailboxLetter message) => throw new global::System.NotImplementedException("RVA 0x5bae9b0");
         private void SavePlayer() => throw new global::System.NotImplementedException("RVA 0x5bae9d0");
         public void Serialize(global::Assets.Core.Any.ISerializeWriter writer) => throw new global::System.NotImplementedException("RVA 0x5baeaa0");

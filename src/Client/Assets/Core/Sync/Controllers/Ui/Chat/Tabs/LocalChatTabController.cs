@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Ui.Chat.Tabs
         private readonly global::Core.Sync.Views.Chat.SideChatView _view;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
         private readonly global::LdoeClient.Senders.Chat.SendLocalMessageSender _sendLocalMessageSender;
-        public LocalChatTabController(global::LdoeClient.Models.Chat.IChatsModel chatsModel, global::LdoeClient.Models.Chat.LocalChatModel localChat, global::Assets.Core.Sync.Controllers.Ui.Chat.SideChatController sideChatController, global::Core.Sync.Views.Chat.SideChatView view, global::Assets.Core.Manager.SoundManager soundManager, global::LdoeClient.Senders.Chat.SendLocalMessageSender sendLocalMessageSender) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Chat.Tabs.LocalChatTabController..ctor"); }
+        public LocalChatTabController(global::LdoeClient.Models.Chat.IChatsModel chatsModel, global::LdoeClient.Models.Chat.LocalChatModel localChat, global::Assets.Core.Sync.Controllers.Ui.Chat.SideChatController sideChatController, global::Core.Sync.Views.Chat.SideChatView view, global::Assets.Core.Manager.SoundManager soundManager, global::LdoeClient.Senders.Chat.SendLocalMessageSender sendLocalMessageSender) { }
         public override void ClearNewMessageCounter() => throw new global::System.NotImplementedException("RVA 0x5578630");
         private void OnSubmitted(string str) => throw new global::System.NotImplementedException("RVA 0x55786dc");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55787d0");

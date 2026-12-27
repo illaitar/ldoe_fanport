@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Controllers.Abonement
         [global::UnityEngine.SerializeField]
         private global::Assets.Core.Game.UI.State.StateGroup _stateGroup;
         public void SetState(int state) => throw new global::System.NotImplementedException("RVA 0x49ae9d4");
-        public ShopQuestBoxRewardItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Abonement.ShopQuestBoxRewardItemController..ctor"); }
+        public ShopQuestBoxRewardItemController() { }
     }
 }

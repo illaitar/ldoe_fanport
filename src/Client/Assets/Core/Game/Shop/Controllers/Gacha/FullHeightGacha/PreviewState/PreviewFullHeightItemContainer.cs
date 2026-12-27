@@ -51,6 +51,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState
         public global::Assets.Core.Game.UI.State.StateElementBase RewardsProbabilityStateElement { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.GachaRewardProbabilityContainer GachaRewardProbabilityContainer { get; private set; }
-        public PreviewFullHeightItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.PreviewFullHeightItemContainer..ctor"); }
+        public PreviewFullHeightItemContainer() { }
     }
 }

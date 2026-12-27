@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         private void UpdateVipPoints() => throw new global::System.NotImplementedException("RVA 0x49ca7f4");
         private void OnSecondPaymentPriceReady(global::Assets.Core.Game.Shop.Payment.IPayment payment) => throw new global::System.NotImplementedException("RVA 0x49cb090");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49cb208");
-        public ShopPackAnimatedDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackAnimatedDialogController..ctor"); }
+        public ShopPackAnimatedDialogController() { }
     }
 }

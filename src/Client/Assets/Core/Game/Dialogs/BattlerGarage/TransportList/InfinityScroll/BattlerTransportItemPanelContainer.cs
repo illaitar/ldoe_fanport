@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.TransportList.InfinityScroll
         public global::UnityEngine.UI.Button Button;
         public global::Assets.Core.Game.UI.State.StateGroup StateGroup;
         public global::UnityEngine.GameObject CanUpgradeIcon;
-        public BattlerTransportItemPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.TransportList.InfinityScroll.BattlerTransportItemPanelContainer..ctor"); }
+        public BattlerTransportItemPanelContainer() { }
     }
 }

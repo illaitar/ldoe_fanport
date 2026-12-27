@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.SelfWorkbenches
     {
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent _miniMapIconView;
         private readonly bool _enableIcon;
-        public WorkbenchMiniMapController(global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent miniMapIconView, bool enableIcon) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.WorkbenchMiniMapController..ctor"); }
+        public WorkbenchMiniMapController(global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent miniMapIconView, bool enableIcon) { }
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x56f3660");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56f37f0");
     }

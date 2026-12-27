@@ -7,7 +7,7 @@ namespace Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog.Logics
     {
         public MidSeasonStoredRewardsLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog.Logics.MidSeasonPremiumDialogDescription logicViewDescription, global::Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog.Containers.IMidSeasonStoredRewardsLogicContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog.Logics.MidSeasonPremiumDialogDescription)default, (global::Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog.Containers.IMidSeasonStoredRewardsLogicContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.ModalMidSeasonPremiumDialog.Logics.MidSeasonStoredRewardsLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4fc4a90");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x4fc4b3c");
+        public override void Update() { }
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4fc4b40");
     }
 }

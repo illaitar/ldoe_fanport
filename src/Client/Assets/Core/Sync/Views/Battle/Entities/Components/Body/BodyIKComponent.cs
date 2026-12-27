@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components.Body
         public void UpdateIk() => throw new global::System.NotImplementedException("RVA 0x54c2a88");
         private float WeightSinus(float weight) => throw new global::System.NotImplementedException("RVA 0x54c5090");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x54c30d4");
-        public BodyIKComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.Body.BodyIKComponent..ctor"); }
+        public BodyIKComponent() { }
     }
 }

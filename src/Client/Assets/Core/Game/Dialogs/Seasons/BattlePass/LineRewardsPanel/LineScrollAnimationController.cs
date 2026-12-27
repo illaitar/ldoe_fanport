@@ -33,6 +33,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel
         private void UpdateCurrentAnimation(int destinationPosition, global::System.Action<global::Assets.Core.Any.Tween.TweenAnimation> onAnimationFinished = default) => throw new global::System.NotImplementedException("RVA 0x4e61c64");
         private void PlayAnimation(global::System.ValueTuple<global::System.Nullable<int>, int> positions, float animationDuration, global::System.Action<global::Assets.Core.Any.Tween.TweenAnimation> onAnimationFinished = default) => throw new global::System.NotImplementedException("RVA 0x4e61de4");
         private global::System.ValueTuple<global::UnityEngine.Vector3, global::UnityEngine.Vector3> GetAnimationParameters(global::System.ValueTuple<global::System.Nullable<int>, int> positions) => throw new global::System.NotImplementedException("RVA 0x4e61ea4");
-        public LineScrollAnimationController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel.LineScrollAnimationController..ctor"); }
+        public LineScrollAnimationController() { }
     }
 }

@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         public global::UnityEngine.GameObject BubbleGO;
         public global::Assets.Core.Game.UI.State.StateGroup RarityState;
         public global::UnityEngine.UI.Image Icon;
-        public FloatingChestCurrentPositionContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestCurrentPositionContainer..ctor"); }
+        public FloatingChestCurrentPositionContainer() { }
     }
 }

@@ -58,14 +58,14 @@ namespace Assets.Core.Sync.Views.Ui
         public void ScrollToItem(int item) => throw new global::System.NotImplementedException("RVA 0x541083c");
         public void RebuildItems() => throw new global::System.NotImplementedException("RVA 0x541090c");
         private float GetBrakingValue() => throw new global::System.NotImplementedException("RVA 0x5410ab4");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5410ad4");
+        private void Update() { }
         private void ClampScrollPos() => throw new global::System.NotImplementedException("RVA 0x540fe7c");
-        private void OnDisable() => throw new global::System.NotImplementedException("RVA 0x5410c34");
+        private void OnDisable() { }
         private void UpdateItems() => throw new global::System.NotImplementedException("RVA 0x540ff70");
         void global::UnityEngine.EventSystems.IBeginDragHandler.OnBeginDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5410c40");
         void global::UnityEngine.EventSystems.IEndDragHandler.OnEndDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5410d54");
         void global::UnityEngine.EventSystems.IDragHandler.OnDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5410d7c");
         void global::UnityEngine.EventSystems.IPointerClickHandler.OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5410f28");
-        public InfiniteItemListView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.InfiniteItemListView..ctor"); }
+        public InfiniteItemListView() { }
     }
 }

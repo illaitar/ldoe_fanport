@@ -41,6 +41,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel
         private void StopClaimingAnimation() => throw new global::System.NotImplementedException("RVA 0x51cb0f8");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x51cb12c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51cb16c");
-        public BossItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.BossItemController..ctor"); }
+        public BossItemController() { }
     }
 }

@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Social.Friends
         private readonly global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Sync.Controllers.Social.Friends.Actions.IFriendAction> _actions;
         private readonly global::Assets.Core.Sync.Controllers.Social.Friends.Actions.SendPrivateMessageFriendAction _sendPrivateMessageFriendAction;
         public event global::System.Action<global::LdoeClient.Models.Friends.IFriendModel> OpenPmClicked;
-        public FriendOptionsController(global::Assets.Core.Sync.Controllers.Social.Friends.SocialFriendsControllerContext context, global::Assets.Core.Sync.Views.Social.Friends.FriendsOptionsView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Friends.FriendOptionsController..ctor"); }
+        public FriendOptionsController(global::Assets.Core.Sync.Controllers.Social.Friends.SocialFriendsControllerContext context, global::Assets.Core.Sync.Views.Social.Friends.FriendsOptionsView view) { }
         private void AddAction(global::Assets.Core.Sync.Controllers.Social.Friends.Actions.IFriendAction action) => throw new global::System.NotImplementedException("RVA 0x55b3484");
         public void Show(global::UnityEngine.Vector3 position, global::LdoeClient.Models.Friends.IFriendModel model) => throw new global::System.NotImplementedException("RVA 0x55b3670");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x55b3974");

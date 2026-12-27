@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.SideNotifications
         private readonly global::Assets.Core.Sync.Controllers.RentingOut.Notifications.RentingOutNotificationController _rentingOutNotification;
         private readonly global::Assets.Core.Sync.Controllers.Apartment.Notifications.ApartmentNotificationsController _apartmentNotifications;
         private readonly global::Assets.Core.Sync.Controllers.Pvp.Notifications.PvpNotificationsController _pvpNotificationsController;
-        public NotificationReceiverController(global::Assets.Core.Manager.GameManager gameManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.SideNotifications.NotificationReceiverController..ctor"); }
+        public NotificationReceiverController(global::Assets.Core.Manager.GameManager gameManager) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55e24d8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55e2560");
     }

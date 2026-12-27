@@ -33,6 +33,6 @@ namespace Assets.Core.Sync.Views.Battle.SelectArea
         public void SetRotation(float angle) => throw new global::System.NotImplementedException("RVA 0x54b6430");
         public void SetParent(global::UnityEngine.Transform parent) => throw new global::System.NotImplementedException("RVA 0x54b6494");
         public override void Prepare() => throw new global::System.NotImplementedException("RVA 0x54b64c0");
-        public CircleSelectAreaView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.SelectArea.CircleSelectAreaView..ctor"); }
+        public CircleSelectAreaView() { }
     }
 }

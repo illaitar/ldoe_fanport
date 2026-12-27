@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.Inventories.Effects
         public void RemoveBuff(string id) => throw new global::System.NotImplementedException("RVA 0x5434798");
         public void UpdateLayout() => throw new global::System.NotImplementedException("RVA 0x5434828");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x54348b4");
-        public SyncPlayerEffectsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.Effects.SyncPlayerEffectsView..ctor"); }
+        public SyncPlayerEffectsView() { }
     }
 }

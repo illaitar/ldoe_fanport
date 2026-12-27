@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Dialogs.Coop.Start
         private readonly global::LdoeClient.Models.Clan.IClanMembersModel _clanMembersModel;
         private readonly global::System.Collections.Generic.Dictionary<string, global::System.ValueTuple<global::Assets.Core.Game.Dialogs.Coop.Start.CoopClanMemberController, global::Assets.Core.Game.Dialogs.Coop.Start.CoopClanMemberContainer, global::LdoeClient.Models.Clan.IClanMemberModel>> _clanMembersControllers;
         private readonly global::UnityEngine.GameObject _clanMemberPrefab;
-        public CoopStartClanController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.CoopStartClanContainer container, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogViewDescription dialogViewDescription, global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.Start.CoopStartClanController..ctor"); }
+        public CoopStartClanController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Coop.CoopStartClanContainer container, global::Assets.Core.Game.Dialogs.Coop.Start.CoopStartDialogViewDescription dialogViewDescription, global::Assets.Core.Sync.Contexts.SocialClanControllerContext clanContext) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x5268cac");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x52697d4");
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x52695d4");

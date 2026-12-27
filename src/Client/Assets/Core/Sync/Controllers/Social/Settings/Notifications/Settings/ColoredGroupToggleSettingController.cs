@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Social.Settings.Notifications.Settings
     {
         private readonly global::Assets.Core.Models.Sync.Settings.ColoredToggleGroupSetting _setting;
         private readonly global::Assets.Core.Sync.Views.Social.Notifications.Settings.ColoredToggleSettingView _view;
-        public ColoredGroupToggleSettingController(global::Assets.Core.Models.Sync.Settings.ColoredToggleGroupSetting setting, global::Assets.Core.Sync.Views.Social.Notifications.Settings.ColoredToggleSettingView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Settings.Notifications.Settings.ColoredGroupToggleSettingController..ctor"); }
+        public ColoredGroupToggleSettingController(global::Assets.Core.Models.Sync.Settings.ColoredToggleGroupSetting setting, global::Assets.Core.Sync.Views.Social.Notifications.Settings.ColoredToggleSettingView view) { }
         private void OnToggleChanged() => throw new global::System.NotImplementedException("RVA 0x55ac2ec");
         private void OnUpdated() => throw new global::System.NotImplementedException("RVA 0x55ac304");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55ac340");

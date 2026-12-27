@@ -22,10 +22,10 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
             get => throw new global::System.NotImplementedException("RVA 0x54be534");
         }
         public override void Gather(bool showAnimation = true) => throw new global::System.NotImplementedException("RVA 0x54be364");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x54be3f4");
+        private void Update() { }
         private void SetDissolve(float dissolve) => throw new global::System.NotImplementedException("RVA 0x54be4ac");
         private void SetActiveFracture(bool value) => throw new global::System.NotImplementedException("RVA 0x54be3b8");
         public override void Attach() => throw new global::System.NotImplementedException("RVA 0x54be5a4");
-        public StoneFractureComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.StoneFractureComponent..ctor"); }
+        public StoneFractureComponent() { }
     }
 }

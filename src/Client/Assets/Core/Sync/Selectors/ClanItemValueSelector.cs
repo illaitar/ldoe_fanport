@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.Selectors
     public class ClanItemValueSelector
     {
         public readonly global::LdoeClient.Utils.Selection<global::LdoeClient.Models.Clan.ClanItemValue> CurrentSelected;
-        public ClanItemValueSelector() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Selectors.ClanItemValueSelector..ctor"); }
+        public ClanItemValueSelector() { }
     }
 }

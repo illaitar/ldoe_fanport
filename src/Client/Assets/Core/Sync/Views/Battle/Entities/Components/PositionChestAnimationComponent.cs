@@ -19,9 +19,9 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         private float _animationDuration;
         private float _startOpenPercent;
         public override void SetOpenPercent(float percent, bool isInstance) => throw new global::System.NotImplementedException("RVA 0x54bb4c0");
-        private void LateUpdate() => throw new global::System.NotImplementedException("RVA 0x54bb644");
+        private void LateUpdate() { }
         private void ApplyPosition(float curveValue) => throw new global::System.NotImplementedException("RVA 0x54bb5a8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x54bb744");
-        public PositionChestAnimationComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.PositionChestAnimationComponent..ctor"); }
+        public PositionChestAnimationComponent() { }
     }
 }

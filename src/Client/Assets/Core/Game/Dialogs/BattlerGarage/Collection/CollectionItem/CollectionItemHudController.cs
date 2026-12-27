@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.Collection.CollectionItem
         private global::UnityEngine.Coroutine _hudRoutine;
         private global::Assets.Core.Models.Builder.Collections.IBuildingCollection _collection;
         private string _stackId;
-        public CollectionItemHudController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Any.Tween.TweenAnimation animation, global::UnityEngine.Transform transform) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.Collection.CollectionItem.CollectionItemHudController..ctor"); }
+        public CollectionItemHudController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Any.Tween.TweenAnimation animation, global::UnityEngine.Transform transform) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x52b5290");
         public void UpdateCollection(global::Assets.Core.Models.Builder.Collections.IBuildingCollection collection, string stackId) => throw new global::System.NotImplementedException("RVA 0x52b3fec");
         private void CollectionOnCollectionItemChanged(global::Assets.Core.Models.Builder.Collections.IBuildingCollection collection, string stackId, int oldAmount, int newAmount) => throw new global::System.NotImplementedException("RVA 0x52b5294");

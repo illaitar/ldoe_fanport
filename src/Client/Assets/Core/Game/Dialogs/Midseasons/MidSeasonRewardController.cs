@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         private void OpenButtonClick() => throw new global::System.NotImplementedException("RVA 0x4fc0e68");
         private void OnPackDialogClose(global::Assets.Core.Manager.GameManager manager, int panelIndex) => throw new global::System.NotImplementedException("RVA 0x4fc1124");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4fc12b8");
-        public MidSeasonRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonRewardController..ctor"); }
+        public MidSeasonRewardController() { }
     }
 }

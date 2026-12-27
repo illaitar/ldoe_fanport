@@ -17,7 +17,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         }
         public ShopPackActivateTimeLockLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackActivateTimeLockLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackTimeLockableContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackActivateTimeLockLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackTimeLockableContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackActivateTimeLockLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x490dea0");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x490e680");
+        public override void Update() { }
         private void SetUnlockState() => throw new global::System.NotImplementedException("RVA 0x490e468");
         private void OnActivateRequirementCompleted(global::Assets.Core.Models.DomainSpecificLanguage.Requirement.RequirementObserver.IRequirementObserver observer) => throw new global::System.NotImplementedException("RVA 0x490e75c");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x490e978");

@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Controllers.Inbox
         public global::UnityEngine.Sprite Icon { get; }
         public bool IsImportant { get; }
         public int Order { get; }
-        public MailboxCollapsedLetterWrapper(string title, string sender, global::UnityEngine.Sprite icon, bool isImportant, int order) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inbox.MailboxCollapsedLetterWrapper..ctor"); }
+        public MailboxCollapsedLetterWrapper(string title, string sender, global::UnityEngine.Sprite icon, bool isImportant, int order) { }
     }
 }

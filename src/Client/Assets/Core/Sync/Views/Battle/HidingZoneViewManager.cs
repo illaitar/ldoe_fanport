@@ -15,11 +15,11 @@ namespace Assets.Core.Sync.Views.Battle
         private global::Models.Maths.Vector2D _locationSize;
         private global::System.ValueTuple<int, int>[] _hashes;
         private global::Assets.Core.Sync.Views.Battle.BushesShaker _bushesShaker;
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x54b2f64");
+        private void Awake() { }
         public void SetMaterial(global::UnityEngine.Material material) => throw new global::System.NotImplementedException("RVA 0x54b2f94");
         public void SetLocationSize(global::Models.Maths.Vector2D size) => throw new global::System.NotImplementedException("RVA 0x54b2f9c");
         public void SetCharacters(global::System.Collections.Generic.IEnumerable<global::System.ValueTuple<string, global::Models.Maths.Vector2D, float>> characters) => throw new global::System.NotImplementedException("RVA 0x54b2fcc");
-        private void OnDestroy() => throw new global::System.NotImplementedException("RVA 0x54b2ff8");
-        public HidingZoneViewManager() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.HidingZoneViewManager..ctor"); }
+        private void OnDestroy() { }
+        public HidingZoneViewManager() { }
     }
 }

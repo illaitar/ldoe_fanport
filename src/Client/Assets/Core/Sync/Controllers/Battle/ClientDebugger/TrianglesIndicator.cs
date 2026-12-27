@@ -9,6 +9,6 @@ namespace Assets.Core.Sync.Controllers.Battle.ClientDebugger
         private static readonly int Color;
         public void Show(global::System.Collections.Generic.List<global::System.ValueTuple<global::UnityEngine.Vector3, global::UnityEngine.Vector3, global::UnityEngine.Vector3, global::UnityEngine.Color>> triangles) => throw new global::System.NotImplementedException("RVA 0x575c25c");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x575cb50");
-        public TrianglesIndicator() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.ClientDebugger.TrianglesIndicator..ctor"); }
+        public TrianglesIndicator() { }
     }
 }

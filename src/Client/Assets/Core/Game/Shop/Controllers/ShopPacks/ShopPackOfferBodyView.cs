@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         private global::UnityEngine.Transform _sideRewardsContainer;
         public global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferContentView GetContentView(global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferContentType contentType) => throw new global::System.NotImplementedException("RVA 0x49c13b0");
         public global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferRewardView GetRewardView(global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferRewardType rewardType, bool hasContent) => throw new global::System.NotImplementedException("RVA 0x49c14d8");
-        public ShopPackOfferBodyView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferBodyView..ctor"); }
+        public ShopPackOfferBodyView() { }
     }
 }

@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard
         void global::UnityEngine.EventSystems.IPointerUpHandler.OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e6788c");
         void global::UnityEngine.EventSystems.IPointerDownHandler.OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e678b8");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e679bc");
-        public LeaderboardRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.LeaderboardRewardController..ctor"); }
+        public LeaderboardRewardController() { }
     }
 }

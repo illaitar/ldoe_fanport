@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
         public string LevelAdvantagesPrefab { get; }
         public string RewardCellPrefab { get; }
         public string LastChanceRewardCellPrefab { get; }
-        public SubscriptionsViewsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.SubscriptionsViewsDescription..ctor"); }
+        public SubscriptionsViewsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

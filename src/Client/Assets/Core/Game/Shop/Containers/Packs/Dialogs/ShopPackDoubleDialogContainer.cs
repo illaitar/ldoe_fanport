@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         public void ShowSoldState() => throw new global::System.NotImplementedException("RVA 0x49ea90c");
         public void HideLimit() => throw new global::System.NotImplementedException("RVA 0x49eaa40");
         public void UpdateHeader(int state, string label) => throw new global::System.NotImplementedException("RVA 0x49eaa44");
-        public ShopPackDoubleDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackDoubleDialogContainer..ctor"); }
+        public ShopPackDoubleDialogContainer() { }
     }
 }

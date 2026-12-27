@@ -60,12 +60,20 @@ namespace Assets.Core.Manager
         // PORTED_RVA: 0x579b69c
         public void InvokeAllDeepLinks()
         {
+            if (_tracker == null || _tracker.Collection == null || Manager == null)
+            {
+                return;
+            }
             InvokeDeepLinks(_tracker.Collection.GetDeepLinksToInvoke());
         }
 
         // PORTED_RVA: 0x579b6cc
         private void InvokeDeepLinks(IEnumerable<DeepLinkRecord> deepLinksToInvoke)
         {
+            if (Manager == null || Manager.Context == null || deepLinksToInvoke == null)
+            {
+                return;
+            }
             References references = Manager.Context.References;
             Descriptions<DeepLink> deepLinks = references.DeepLinks;
             BattleContext context = new BattleContext(

@@ -16,7 +16,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Amount
         // PORTED_RVA: 0x47e8ecc
         protected override double OnGenerate(IEntity entity, IArguments arguments = null)
         {
-            return entity.Context.Player.SubscriptionsModel.GetAllSubscriptionsCount();
+            return entity.Context.Player.SubscriptionsModel != null ? entity.Context.Player.SubscriptionsModel.GetAllSubscriptionsCount() : 0.0;
         }
     }
 }

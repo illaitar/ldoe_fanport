@@ -6,7 +6,7 @@ namespace Assets.Core.Models.Sync.Appearance
     public class SyncSkinGroupViewDescription : global::Assets.Core.Models.Description.Description
     {
         private readonly global::System.Collections.Generic.IDictionary<string, int> _skins;
-        public SyncSkinGroupViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Appearance.SyncSkinGroupViewDescription..ctor"); }
+        public SyncSkinGroupViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public int GetSkinPartIndex(string skinId) => throw new global::System.NotImplementedException("RVA 0x5bb980c");
     }
 }

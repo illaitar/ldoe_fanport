@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Dialogs.CalendarBossDialog
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x5296884");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x52968a0");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x5296958");
-        public CalendarBossDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.CalendarBossDialog.CalendarBossDialogController..ctor"); }
+        public CalendarBossDialogController() { }
     }
 }

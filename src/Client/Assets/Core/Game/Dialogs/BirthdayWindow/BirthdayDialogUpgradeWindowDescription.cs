@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.BirthdayWindow
         public global::System.Collections.Generic.IList<global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount> GetSkinButtonCostsPerUpgrade { get; }
         public string CurrentUpgradeLevelResource { get; }
         public string ResourceToUpgrade { get; }
-        public BirthdayDialogUpgradeWindowDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogUpgradeWindowDescription..ctor"); }
+        public BirthdayDialogUpgradeWindowDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

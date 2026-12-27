@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         public global::Assets.Core.Game.UI.GraphicStateControl State;
         public int RewardItemWidth;
         public int RewardPadding;
-        public BattlePassRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassRewardContainer..ctor"); }
+        public BattlePassRewardContainer() { }
     }
 }

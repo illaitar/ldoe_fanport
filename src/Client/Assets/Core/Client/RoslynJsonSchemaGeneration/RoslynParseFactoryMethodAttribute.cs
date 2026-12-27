@@ -13,6 +13,6 @@ namespace Assets.Core.Client.RoslynJsonSchemaGeneration
         public string NoTypeImplementationName { get; set; }
         public int MinPropertiesForNoTypeImplementation { get; set; }
         public string[] Filematch { get; set; }
-        public RoslynParseFactoryMethodAttribute() { throw new global::System.NotImplementedException("RVA Assets.Core.Client.RoslynJsonSchemaGeneration.RoslynParseFactoryMethodAttribute..ctor"); }
+        public RoslynParseFactoryMethodAttribute() { }
     }
 }

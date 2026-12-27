@@ -56,6 +56,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.ShipEventPanel
         public void ShowOverlayDialogButton(string buttonTerm) => throw new global::System.NotImplementedException("RVA 0x51a54e4");
         public void ShowOverlayDialogButtonTip(string tipTerm) => throw new global::System.NotImplementedException("RVA 0x51a552c");
         public void HideOverlayDialogButtonTip() => throw new global::System.NotImplementedException("RVA 0x51a5564");
-        public ShipEventPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.ShipEventPanel.ShipEventPanelContainer..ctor"); }
+        public ShipEventPanelContainer() { }
     }
 }

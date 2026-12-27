@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Dialogs.BirthdayWindow
         public global::System.Collections.Generic.List<string> RewardSoundsPerRarity { get; }
         public global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogUpgradeWindowDescription SkinsUpgradeWindowDescription { get; }
         public global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogRandomSelector RandomSelector { get; }
-        public BirthdayDialogDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogDescription..ctor"); }
+        public BirthdayDialogDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

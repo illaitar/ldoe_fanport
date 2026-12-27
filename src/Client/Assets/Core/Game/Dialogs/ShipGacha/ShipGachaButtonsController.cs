@@ -28,6 +28,6 @@ namespace Assets.Core.Game.Dialogs.ShipGacha
         private void OnBuyGachaActionFinish() => throw new global::System.NotImplementedException("RVA 0x4e29b80");
         private void RemoveListeners() => throw new global::System.NotImplementedException("RVA 0x4e29c4c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e29e5c");
-        public ShipGachaButtonsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.ShipGacha.ShipGachaButtonsController..ctor"); }
+        public ShipGachaButtonsController() { }
     }
 }

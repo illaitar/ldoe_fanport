@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Constructor
         [global::UnityEngine.SerializeField]
         private global::Assets.Core.Game.UI.State.StateElementBase _typeState;
         public void SetType(int typeState) => throw new global::System.NotImplementedException("RVA 0x49ef90c");
-        public UIShopExpireSoldOutView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopExpireSoldOutView..ctor"); }
+        public UIShopExpireSoldOutView() { }
     }
 }

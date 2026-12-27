@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.TargetSystem
     public class CustomTransform : global::Assets.Core.Sync.TargetSystem.ITransform
     {
         public global::UnityEngine.Vector3 Position { get; private set; }
-        public CustomTransform(global::UnityEngine.Vector3 position) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.CustomTransform..ctor"); }
+        public CustomTransform(global::UnityEngine.Vector3 position) { }
     }
 }

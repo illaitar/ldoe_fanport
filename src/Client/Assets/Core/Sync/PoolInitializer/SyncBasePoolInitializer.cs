@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.PoolInitializer
     public abstract class SyncBasePoolInitializer
     {
         private readonly global::Assets.Core.GameCache.SyncObjectsCacheItem _pool;
-        protected SyncBasePoolInitializer(global::Assets.Core.GameCache.SyncObjectsCacheItem pool) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.PoolInitializer.SyncBasePoolInitializer..ctor"); }
+        protected SyncBasePoolInitializer(global::Assets.Core.GameCache.SyncObjectsCacheItem pool) { }
         public void SetParent(string parentPath) => throw new global::System.NotImplementedException("RVA 0x54f7b24");
         public void InitPool() => throw new global::System.NotImplementedException("RVA 0x54f7b3c");
         protected abstract void Fill(global::System.Collections.Generic.Dictionary<string, int> cache);

@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         public global::TMPro.CustomText Name;
         public global::TMPro.CustomText Description;
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ReputationEventRewardController[] Rewards;
-        public SeasonEightEventItemInfoContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.SeasonEightEventItemInfoContainer..ctor"); }
+        public SeasonEightEventItemInfoContainer() { }
     }
 }

@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description
     public class ChestEventStackViewDescription
     {
         public string Stack { get; }
-        public ChestEventStackViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ChestEventStackViewDescription..ctor"); }
+        public ChestEventStackViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

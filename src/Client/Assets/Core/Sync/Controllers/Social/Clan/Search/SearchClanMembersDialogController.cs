@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Search
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x55ca5d8");
         private void Clear() => throw new global::System.NotImplementedException("RVA 0x55ca5f4");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x55ca768");
-        public SearchClanMembersDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Search.SearchClanMembersDialogController..ctor"); }
+        public SearchClanMembersDialogController() { }
     }
 }

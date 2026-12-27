@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Ui
         private readonly global::LdoeClient.Models.PvpChestOpenModel.IPvpChestOpenModel _openModel;
         private readonly global::LdoeClient.Models.Battle.ITickModel _tickModel;
         private readonly global::Framework.Legacy.Core.Now.INow _now;
-        public PvpChestUnlockController(global::Assets.Core.Sync.Views.Ui.PvpBoxView view, global::LdoeClient.Models.Battle.IPvpChestStateModel model, global::LdoeClient.Models.PvpChestOpenModel.IPvpChestOpenModel openModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Framework.Legacy.Core.Now.INow now) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Ui.PvpChestUnlockController..ctor"); }
+        public PvpChestUnlockController(global::Assets.Core.Sync.Views.Ui.PvpBoxView view, global::LdoeClient.Models.Battle.IPvpChestStateModel model, global::LdoeClient.Models.PvpChestOpenModel.IPvpChestOpenModel openModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Framework.Legacy.Core.Now.INow now) { }
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x56b4b40");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56b4e04");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56b4ef4");

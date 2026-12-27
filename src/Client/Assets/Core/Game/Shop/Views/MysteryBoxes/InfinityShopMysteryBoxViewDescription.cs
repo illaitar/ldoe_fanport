@@ -15,7 +15,7 @@ namespace Assets.Core.Game.Shop.Views.MysteryBoxes
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement RollStateRequirement { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Labels.ILabel RollLabel { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount RollAmount { get; }
-        public InfinityShopMysteryBoxViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.MysteryBoxes.InfinityShopMysteryBoxViewDescription..ctor"); }
+        public InfinityShopMysteryBoxViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public global::System.ValueTuple<bool, bool, bool> CheckPrice(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x48a66d8");
     }
 }

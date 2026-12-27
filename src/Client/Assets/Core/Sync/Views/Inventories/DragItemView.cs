@@ -9,6 +9,6 @@ namespace Assets.Core.Sync.Views.Inventories
         private global::UnityEngine.UI.Image _icon;
         public void SetIcon(global::UnityEngine.Sprite icon) => throw new global::System.NotImplementedException("RVA 0x542f07c");
         public void SetPosition(global::UnityEngine.Vector3 position) => throw new global::System.NotImplementedException("RVA 0x542f0c8");
-        public DragItemView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.DragItemView..ctor"); }
+        public DragItemView() { }
     }
 }

@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Map.MiniMap
         private readonly global::System.Collections.Generic.HashSet<global::Assets.Core.Sync.Controllers.Map.MiniMap.IOutMiniMapIconController> _miniMapIcons;
         private bool _isActive;
         private float _updateElapsed;
-        public MiniMapController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Map.MiniMap.MiniMapController..ctor"); }
+        public MiniMapController() { }
         public void MonoUpdate() => throw new global::System.NotImplementedException("RVA 0x55f68bc");
         private void UpdatePositions() => throw new global::System.NotImplementedException("RVA 0x55f690c");
         public void Attach(global::Assets.Core.Sync.Controllers.Map.MiniMap.IOutMiniMapIconController controller) => throw new global::System.NotImplementedException("RVA 0x55f6aac");

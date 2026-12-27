@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs.AutoPassLocation
         private class AutoPassRewardItemComparer : global::System.Collections.Generic.IComparer<global::System.ValueTuple<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription, int>>
         {
             public int Compare(global::System.ValueTuple<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription, int> x, global::System.ValueTuple<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription, int> y) => throw new global::System.NotImplementedException("RVA 0x551b628");
-            public AutoPassRewardItemComparer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.AutoPassLocation.AutoPassRewardsController.AutoPassRewardItemComparer..ctor"); }
+            public AutoPassRewardItemComparer() { }
         }
 
         private readonly global::Assets.Core.Sync.Views.AutoPass.AutoPassRewardsView _view;
@@ -20,7 +20,7 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs.AutoPassLocation
         private readonly global::Framework.Legacy.Core.Now.INow _now;
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
         private readonly global::Assets.Core.Sync.GlobalMap.Dialogs.AutoPassLocation.AutoPassRewardsController.AutoPassRewardItemComparer _rewardsComparer;
-        public AutoPassRewardsController(global::Assets.Core.Sync.Views.AutoPass.AutoPassRewardsView view, global::LdoeClient.Models.GlobalMap.AutoPass.IAutoPassRewardModel autoPassReward, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription> itemViewDescriptions, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView, global::Framework.Legacy.Core.Now.INow now, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.AutoPassLocation.AutoPassRewardsController..ctor"); }
+        public AutoPassRewardsController(global::Assets.Core.Sync.Views.AutoPass.AutoPassRewardsView view, global::LdoeClient.Models.GlobalMap.AutoPass.IAutoPassRewardModel autoPassReward, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription> itemViewDescriptions, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView, global::Framework.Legacy.Core.Now.INow now, global::Assets.Core.Manager.ISoundManager soundManager) { }
         private void CreateItemControllers() => throw new global::System.NotImplementedException("RVA 0x551a84c");
         private void OnRewardsUpdated() => throw new global::System.NotImplementedException("RVA 0x551ae44");
         private void OnShown() => throw new global::System.NotImplementedException("RVA 0x551ae6c");

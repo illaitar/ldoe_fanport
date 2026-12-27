@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Controllers
         private readonly global::LdoeClient.Models.Fields.RenewableResourceField _energy;
         private readonly global::Models.Model.PvpSettingsDescription.IPvpSettingsDescription _settings;
         private readonly string _term;
-        public PvpEnergyController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpEnergyView view, global::LdoeClient.Models.Fields.RenewableResourceField energy, global::Models.Model.PvpSettingsDescription.IPvpSettingsDescription settings) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpEnergyController..ctor"); }
+        public PvpEnergyController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpEnergyView view, global::LdoeClient.Models.Fields.RenewableResourceField energy, global::Models.Model.PvpSettingsDescription.IPvpSettingsDescription settings) { }
         private void UpdateEnergy() => throw new global::System.NotImplementedException("RVA 0x546d6ec");
         private void OnValueChanged(string entityid, long oldvalue, long newvalue) => throw new global::System.NotImplementedException("RVA 0x546d888");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x546d88c");

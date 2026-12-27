@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Shop.Views.Packs
         public string IdleDialogAnimationState { get; }
         public global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Game.Shop.Views.Packs.ShopPackAnimationViewDescription> Animations { get; }
         public string Rank { get; }
-        public ShopPackAnimatedViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopPackAnimatedViewDescription..ctor"); }
+        public ShopPackAnimatedViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         private void DebugAddressables() => throw new global::System.NotImplementedException("RVA 0x4899138");
         public override void FillResourcesToLoad(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Scenes.IResourcesContext resourcesContext) => throw new global::System.NotImplementedException("RVA 0x489913c");
     }

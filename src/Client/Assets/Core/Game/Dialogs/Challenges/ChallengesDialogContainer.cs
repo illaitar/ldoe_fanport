@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.Challenges
         public global::Assets.Core.Game.Dialogs.Challenges.ChallengesDialogItem PlayerItem;
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.Dialogs.Challenges.ChallengesDialogItem[] Items;
-        public ChallengesDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Challenges.ChallengesDialogContainer..ctor"); }
+        public ChallengesDialogContainer() { }
     }
 }

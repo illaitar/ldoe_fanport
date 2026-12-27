@@ -21,6 +21,6 @@ namespace Assets.Core.Sync.Views.QuickRatings
         public void SetLocked(bool isLocked) => throw new global::System.NotImplementedException("RVA 0x542a1c4");
         public void SetStage(int stage) => throw new global::System.NotImplementedException("RVA 0x542a1d0");
         public void SetSpecialRewardGlowEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x542a240");
-        public QuickRatingRewardView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.QuickRatings.QuickRatingRewardView..ctor"); }
+        public QuickRatingRewardView() { }
     }
 }

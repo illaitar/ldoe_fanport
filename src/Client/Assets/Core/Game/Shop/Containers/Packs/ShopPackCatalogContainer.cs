@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
     {
         public global::Assets.Core.Game.UI.State.StateGroup CatalogModeStateGroup;
         public override void SetLock(bool isActive, string lockText) => throw new global::System.NotImplementedException("RVA 0x49e5a0c");
-        public ShopPackCatalogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopPackCatalogContainer..ctor"); }
+        public ShopPackCatalogContainer() { }
     }
 }

@@ -50,6 +50,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
         public void SetLock(bool isActive, string lockText) => throw new global::System.NotImplementedException("RVA 0x49e8f70");
         public void ChangeDescription(string description, string descriptionArgument = default) => throw new global::System.NotImplementedException("RVA 0x49e9028");
         public void SetImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x49e9040");
-        public ShopPackSingleContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopPackSingleContainer..ctor"); }
+        public ShopPackSingleContainer() { }
     }
 }

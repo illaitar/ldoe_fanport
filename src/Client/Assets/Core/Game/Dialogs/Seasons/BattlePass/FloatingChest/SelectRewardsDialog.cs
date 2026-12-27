@@ -29,6 +29,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x4e78f88");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4e78f90");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x4e790a0");
-        public SelectRewardsDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.SelectRewardsDialog..ctor"); }
+        public SelectRewardsDialog() { }
     }
 }

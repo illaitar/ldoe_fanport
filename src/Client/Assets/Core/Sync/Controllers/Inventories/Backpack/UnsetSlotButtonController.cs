@@ -11,8 +11,8 @@ namespace Assets.Core.Sync.Controllers.Inventories.Backpack
         private readonly global::LdoeClient.Senders.Inventory.BaseInventoryUnsetMessageSender _unsetSender;
         private readonly global::LdoeClient.Models.Inventories.IInventoriesModel _inventoriesModel;
         private global::Assets.Core.Game.Dialogs.Inventory.ConfirmDeleteDialog _deleteDialog;
-        public UnsetSlotButtonController(global::Assets.Core.Sync.Controllers.Inventories.SelectedSlotModel selectedSlotModel, global::Assets.Core.Sync.Views.Inventories.BackpackInventoryView backpackInventoryView, global::Assets.Core.Manager.ModelViews.DialogModelView dialogModelView, global::LdoeClient.Senders.Inventory.BaseInventoryUnsetMessageSender unsetSender, global::LdoeClient.Models.Inventories.IInventoriesModel inventoriesModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Backpack.UnsetSlotButtonController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5643f4c");
+        public UnsetSlotButtonController(global::Assets.Core.Sync.Controllers.Inventories.SelectedSlotModel selectedSlotModel, global::Assets.Core.Sync.Views.Inventories.BackpackInventoryView backpackInventoryView, global::Assets.Core.Manager.ModelViews.DialogModelView dialogModelView, global::LdoeClient.Senders.Inventory.BaseInventoryUnsetMessageSender unsetSender, global::LdoeClient.Models.Inventories.IInventoriesModel inventoriesModel) { }
+        private void Update() { }
         private bool CanUnsetSlot() => throw new global::System.NotImplementedException("RVA 0x5643f9c");
         private void OnSlotSelected(global::LdoeClient.Models.Inventories.InventorySlotValue oldItem, global::LdoeClient.Models.Inventories.InventorySlotValue newItem) => throw new global::System.NotImplementedException("RVA 0x564419c");
         private void OnSlotChanged(global::LdoeClient.Models.Inventories.InventorySlotValue slotValue) => throw new global::System.NotImplementedException("RVA 0x56441a0");

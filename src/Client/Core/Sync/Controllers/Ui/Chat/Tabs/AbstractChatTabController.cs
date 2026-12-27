@@ -8,6 +8,6 @@ namespace Core.Sync.Controllers.Ui.Chat.Tabs
         public virtual void ClearNewMessageCounter() => throw new global::System.NotImplementedException("RVA 0x570a198");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x570a19c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x570a1a0");
-        protected AbstractChatTabController() { throw new global::System.NotImplementedException("RVA Core.Sync.Controllers.Ui.Chat.Tabs.AbstractChatTabController..ctor"); }
+        protected AbstractChatTabController() { }
     }
 }

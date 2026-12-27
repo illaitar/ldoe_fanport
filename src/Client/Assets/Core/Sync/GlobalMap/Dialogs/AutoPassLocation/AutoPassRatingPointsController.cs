@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs.AutoPassLocation
         private readonly global::Assets.Core.Sync.Views.AutoPass.AutoPassRatingPointsView _ratingPointsView;
         private readonly global::LdoeClient.Models.GlobalMap.AutoPass.IAutoPassRewardModel _autoPassModel;
         private readonly global::LdoeClient.Models.QuickRatings.IQuickRatingModel _quickRating;
-        public AutoPassRatingPointsController(global::Assets.Core.Sync.Views.AutoPass.AutoPassRatingPointsView ratingPointsView, global::LdoeClient.Models.GlobalMap.AutoPass.IAutoPassRewardModel autoPassModel, global::LdoeClient.Models.QuickRatings.IQuickRatingModel quickRating) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.AutoPassLocation.AutoPassRatingPointsController..ctor"); }
+        public AutoPassRatingPointsController(global::Assets.Core.Sync.Views.AutoPass.AutoPassRatingPointsView ratingPointsView, global::LdoeClient.Models.GlobalMap.AutoPass.IAutoPassRewardModel autoPassModel, global::LdoeClient.Models.QuickRatings.IQuickRatingModel quickRating) { }
         private void UpdatePoints() => throw new global::System.NotImplementedException("RVA 0x5519d70");
         private void OnRewardReceived() => throw new global::System.NotImplementedException("RVA 0x551a104");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x551a108");

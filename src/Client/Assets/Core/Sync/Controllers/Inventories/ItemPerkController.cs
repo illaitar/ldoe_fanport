@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
     {
         private readonly global::Assets.Core.Sync.Views.ItemCountView _view;
         private readonly global::Models.Model.InventoryItem.IInventoryItemDescription _description;
-        public ItemPerkController(global::Assets.Core.Sync.Views.ItemCountView countView, global::Models.Model.InventoryItem.IInventoryItemDescription item) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.ItemPerkController..ctor"); }
+        public ItemPerkController(global::Assets.Core.Sync.Views.ItemCountView countView, global::Models.Model.InventoryItem.IInventoryItemDescription item) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5605904");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5605a38");
     }

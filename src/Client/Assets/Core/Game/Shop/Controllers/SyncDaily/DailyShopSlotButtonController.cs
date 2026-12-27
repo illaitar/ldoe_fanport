@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.Controllers.SyncDaily
         private readonly global::Assets.Core.Game.Shop.Controllers.SyncDaily.SyncDailyShopSlotInfo.ISyncDailyShopSlotInfo _slotInfo;
         private readonly global::Assets.Core.Manager.ModelViews.DialogModelView _modelView;
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Game.UI.ButtonControl> _buttons;
-        public DailyShopSlotButtonController(global::Assets.Core.Game.Shop.Controllers.SyncDaily.SyncDailyShopSlotInfo.ISyncDailyShopSlotInfo slotInfo, global::System.Collections.Generic.List<global::Assets.Core.Game.UI.ButtonControl> buttons, global::Assets.Core.Manager.ModelViews.DialogModelView modelView) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.SyncDaily.DailyShopSlotButtonController..ctor"); }
+        public DailyShopSlotButtonController(global::Assets.Core.Game.Shop.Controllers.SyncDaily.SyncDailyShopSlotInfo.ISyncDailyShopSlotInfo slotInfo, global::System.Collections.Generic.List<global::Assets.Core.Game.UI.ButtonControl> buttons, global::Assets.Core.Manager.ModelViews.DialogModelView modelView) { }
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x4944170");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x494455c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x49446e8");

@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Social.Settings.Notifications.Settings
     {
         private readonly global::Assets.Core.Models.Sync.Settings.ToggleIntFlagSetting _setting;
         private readonly global::Assets.Core.Sync.Views.Social.Notifications.Settings.ToggleSettingView _view;
-        public IntFlagToggleSettingController(global::Assets.Core.Models.Sync.Settings.ToggleIntFlagSetting setting, global::Assets.Core.Sync.Views.Social.Notifications.Settings.ToggleSettingView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Settings.Notifications.Settings.IntFlagToggleSettingController..ctor"); }
+        public IntFlagToggleSettingController(global::Assets.Core.Models.Sync.Settings.ToggleIntFlagSetting setting, global::Assets.Core.Sync.Views.Social.Notifications.Settings.ToggleSettingView view) { }
         private void OnToggleChanged() => throw new global::System.NotImplementedException("RVA 0x55ac7a8");
         private void OnUpdated() => throw new global::System.NotImplementedException("RVA 0x55ac7c0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55ac61c");

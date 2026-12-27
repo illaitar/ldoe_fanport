@@ -20,6 +20,6 @@ namespace Assets.Core.Models.Sync.BattlePass
         {
             get => throw new global::System.NotImplementedException("RVA 0x5bb8634");
         }
-        public SyncBattlePassLevelRewardsViewDescription(global::System.Collections.Generic.IDictionary<string, object> levelNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.BattlePass.SyncBattlePassLevelRewardsViewDescription..ctor"); }
+        public SyncBattlePassLevelRewardsViewDescription(global::System.Collections.Generic.IDictionary<string, object> levelNode) { }
     }
 }

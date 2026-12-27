@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Shop.Views.Packs
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount StartTs { get; private set; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount EndTs { get; private set; }
         public bool Dead { get; private set; }
-        public ShopSaleDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopSaleDescription..ctor"); }
+        public ShopSaleDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public bool IsActiveNow(global::Assets.Core.Models.Entity.IEntity entity) => throw new global::System.NotImplementedException("RVA 0x489da54");
     }
 }

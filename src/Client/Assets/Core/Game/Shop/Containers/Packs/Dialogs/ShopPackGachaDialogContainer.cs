@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         public global::UnityEngine.GameObject MultiplePriceIconGo;
         public global::UnityEngine.UI.Image MultiplePriceIcon;
         public override void UpdateVipPoints(int pointsAmount) => throw new global::System.NotImplementedException("RVA 0x49eadd0");
-        public ShopPackGachaDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackGachaDialogContainer..ctor"); }
+        public ShopPackGachaDialogContainer() { }
     }
 }

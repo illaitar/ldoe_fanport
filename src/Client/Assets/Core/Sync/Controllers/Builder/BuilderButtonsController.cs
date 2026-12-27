@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Controllers.Builder
         private readonly global::UnityEngine.RectTransform _rectTransform;
         private readonly global::UnityEngine.Camera _uiCamera;
         private readonly global::LdoeClient.Utils.ICameraModel _cameraModel;
-        public BuilderButtonsController(global::LdoeClient.Models.Builder.IBuilderModel model, global::LdoeClient.Models.Builder.BuilderActionButtons modelActionButtons, global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiInputModel, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::Assets.Core.Sync.Views.Builder.BuilderButtonsView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.BuilderButtonsController..ctor"); }
+        public BuilderButtonsController(global::LdoeClient.Models.Builder.IBuilderModel model, global::LdoeClient.Models.Builder.BuilderActionButtons modelActionButtons, global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiInputModel, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::Assets.Core.Sync.Views.Builder.BuilderButtonsView view) { }
         private void OnHide(global::LdoeClient.Utils.Selection<bool> self, bool olditem, bool newitem) => throw new global::System.NotImplementedException("RVA 0x5693474");
         private void InnerHide() => throw new global::System.NotImplementedException("RVA 0x5693478");
         private void OnShow(global::LdoeClient.Utils.Selection<global::System.Collections.Generic.HashSet<string>> self, global::System.Collections.Generic.HashSet<string> olditem, global::System.Collections.Generic.HashSet<string> newitem) => throw new global::System.NotImplementedException("RVA 0x56937b0");

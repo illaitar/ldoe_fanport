@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Controllers.Ui
         {
             get => throw new global::System.NotImplementedException("RVA 0x553b010");
         }
-        public SyncBackpackButtonController(global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Sync.Views.Battle.Ui.SyncBackpackButtonView view, global::Assets.Core.Game.Battle.Gui.MainUI.Buttons.InputActionUiButtonEventSource eventSourceDown, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerBattleModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.SyncBackpackButtonController..ctor"); }
+        public SyncBackpackButtonController(global::Assets.Core.Manager.GameManager gameManager, global::Assets.Core.Sync.Views.Battle.Ui.SyncBackpackButtonView view, global::Assets.Core.Game.Battle.Gui.MainUI.Buttons.InputActionUiButtonEventSource eventSourceDown, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerBattleModel) { }
         private void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x553ad2c");
         public void Enable() => throw new global::System.NotImplementedException("RVA 0x553afc4");
         public void Disable() => throw new global::System.NotImplementedException("RVA 0x553afec");

@@ -41,7 +41,7 @@ namespace Assets.Core.Models.Sync.Appearance
         {
             get => throw new global::System.NotImplementedException("RVA 0x5bb9fac");
         }
-        public SyncSkinSchemeViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Appearance.SyncSkinSchemeViewDescription..ctor"); }
+        public SyncSkinSchemeViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         private void DebugAddressables() => throw new global::System.NotImplementedException("RVA 0x5bb9ed0");
         public global::Assets.Core.Models.Sync.Appearance.SyncSkinGroupViewDescription GetGroup(string groupId) => throw new global::System.NotImplementedException("RVA 0x5bb9ed4");
     }

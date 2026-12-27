@@ -8,7 +8,7 @@ namespace Core.Game.Shop.Controllers.Abonement
         protected readonly global::Assets.Core.Manager.GameManager _manager;
         public bool IsPremium;
         public event global::System.Action<global::Core.Game.Shop.Controllers.Abonement.AbonementRewardExecutorBase, bool> Complete;
-        protected AbonementRewardExecutorBase(global::Assets.Core.Manager.GameManager manager, bool isPremium) { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.Abonement.AbonementRewardExecutorBase..ctor"); }
+        protected AbonementRewardExecutorBase(global::Assets.Core.Manager.GameManager manager, bool isPremium) { }
         public abstract void Execute();
         protected virtual void OnComplete(bool result) => throw new global::System.NotImplementedException("RVA 0x5c1eb0c");
         public virtual void Dispose() => throw new global::System.NotImplementedException("RVA 0x5c1eb34");

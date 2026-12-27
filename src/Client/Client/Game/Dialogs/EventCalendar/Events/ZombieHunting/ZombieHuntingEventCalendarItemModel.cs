@@ -24,7 +24,7 @@ namespace Client.Game.Dialogs.EventCalendar.Events.ZombieHunting
         {
             get => throw new global::System.NotImplementedException("RVA 0x524f934");
         }
-        public ZombieHuntingEventCalendarItemModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription description, global::System.Collections.Generic.IDictionary<string, object> initNode) : base((global::Assets.Core.Models.Entity.EntityContext)default, (global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.EventCalendar.Events.ZombieHunting.ZombieHuntingEventCalendarItemModel..ctor"); }
+        public ZombieHuntingEventCalendarItemModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription description, global::System.Collections.Generic.IDictionary<string, object> initNode) : base((global::Assets.Core.Models.Entity.EntityContext)default, (global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription)default, initNode) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x524fbd4");
         protected override void OnUnlocked() => throw new global::System.NotImplementedException("RVA 0x524fbd8");
         protected override void OnUpdate() => throw new global::System.NotImplementedException("RVA 0x524fd68");

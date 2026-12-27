@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Builder.UI
         private readonly global::Assets.Core.Sync.Controllers.Builder.BuilderContext _builderContext;
         private readonly global::UnityEngine.RectTransform _tabParent;
         private readonly global::System.Collections.Generic.List<global::LdoeClient.Controllers.IController> _controllers;
-        public SkinTabGroupsBuilderController(global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiInputModel, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::UnityEngine.RectTransform tabParent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.UI.SkinTabGroupsBuilderController..ctor"); }
+        public SkinTabGroupsBuilderController(global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiInputModel, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::UnityEngine.RectTransform tabParent) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56a4020");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56a4394");
     }

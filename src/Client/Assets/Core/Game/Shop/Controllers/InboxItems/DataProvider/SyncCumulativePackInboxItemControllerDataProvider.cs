@@ -38,7 +38,7 @@ namespace Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider
         {
             get => throw new global::System.NotImplementedException("RVA 0x4968848");
         }
-        public SyncCumulativePackInboxItemControllerDataProvider(global::Models.Model.CumulativePackItem.ICumulativePackItem pack, global::Assets.Core.Models.Sync.SyncCumulativePackViewDescription viewDescription, global::System.Collections.Generic.HashSet<object> newSyncItems) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.SyncCumulativePackInboxItemControllerDataProvider..ctor"); }
+        public SyncCumulativePackInboxItemControllerDataProvider(global::Models.Model.CumulativePackItem.ICumulativePackItem pack, global::Assets.Core.Models.Sync.SyncCumulativePackViewDescription viewDescription, global::System.Collections.Generic.HashSet<object> newSyncItems) { }
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x4968538");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x496853c");
         public double ExpiringTs(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x4968794");

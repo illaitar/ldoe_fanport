@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Shop.Constructor
         private global::TMPro.CustomText _text;
         public void SetActiveState(bool isActive) => throw new global::System.NotImplementedException("RVA 0x49efbe4");
         public void SetText(string text) => throw new global::System.NotImplementedException("RVA 0x49efc08");
-        public UIShopVipPointsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopVipPointsView..ctor"); }
+        public UIShopVipPointsView() { }
     }
 }

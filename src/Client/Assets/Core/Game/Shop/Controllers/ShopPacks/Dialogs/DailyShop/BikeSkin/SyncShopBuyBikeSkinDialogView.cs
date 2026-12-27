@@ -39,6 +39,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.BikeSkin
             get => throw new global::System.NotImplementedException("RVA 0x49e500c");
         }
         public void SetRootActive(bool value) => throw new global::System.NotImplementedException("RVA 0x49e46ec");
-        public SyncShopBuyBikeSkinDialogView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.DailyShop.BikeSkin.SyncShopBuyBikeSkinDialogView..ctor"); }
+        public SyncShopBuyBikeSkinDialogView() { }
     }
 }

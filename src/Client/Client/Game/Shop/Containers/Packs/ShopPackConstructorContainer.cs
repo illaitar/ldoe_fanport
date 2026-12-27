@@ -9,6 +9,6 @@ namespace Client.Game.Shop.Containers.Packs
         public global::TMPro.CustomText VipPointsAmount;
         public void UpdateVipPoints(int pointsAmount) => throw new global::System.NotImplementedException("RVA 0x4fec1a0");
         private void CheckVipPanelActive(int pointsAmount = 0) => throw new global::System.NotImplementedException("RVA 0x4fec1e8");
-        public ShopPackConstructorContainer() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Containers.Packs.ShopPackConstructorContainer..ctor"); }
+        public ShopPackConstructorContainer() { }
     }
 }

@@ -6,7 +6,7 @@ namespace Assets.Core.Game.Shop.Views.Packs.ShowRewards
     public class ShopPackCompositeShowRewardViewDescription : global::Assets.Core.Game.Shop.Views.Packs.ShowRewards.ShopPackShowRewardViewDescription
     {
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Views.Packs.ShowRewards.IShopPackShowRewardViewDescription> _showRewardsDescriptions;
-        public ShopPackCompositeShowRewardViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShowRewards.ShopPackCompositeShowRewardViewDescription..ctor"); }
+        public ShopPackCompositeShowRewardViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         protected override global::System.Collections.Generic.IList<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> RewardsToShow(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Arguments.IArguments arguments) => throw new global::System.NotImplementedException("RVA 0x489f07c");
     }
 }

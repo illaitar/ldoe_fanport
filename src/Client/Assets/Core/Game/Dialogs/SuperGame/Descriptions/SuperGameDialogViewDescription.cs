@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.SuperGame.Descriptions
         public string RandomId { get; }
         public string BonusRequirementId { get; set; }
         public string SuperGameAttemptsResourceId { get; }
-        public SuperGameDialogViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.SuperGame.Descriptions.SuperGameDialogViewDescription..ctor"); }
+        public SuperGameDialogViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

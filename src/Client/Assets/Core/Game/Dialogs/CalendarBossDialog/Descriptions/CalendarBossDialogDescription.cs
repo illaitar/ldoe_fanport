@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.CalendarBossDialog.Descriptions
         public global::System.Collections.Generic.IDictionary<string, global::Assets.Core.Game.Dialogs.CalendarBossDialog.Descriptions.CalendarBossTabDescription> Tabs { get; }
         public string VulnerabilitiesTerm { get; }
         public string BossDeadButtonTerm { get; }
-        public CalendarBossDialogDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.CalendarBossDialog.Descriptions.CalendarBossDialogDescription..ctor"); }
+        public CalendarBossDialogDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

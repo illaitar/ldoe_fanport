@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Controllers.Ui
         public void Enable() => throw new global::System.NotImplementedException("RVA 0x553fd80");
         public void Disable() => throw new global::System.NotImplementedException("RVA 0x553fdb4");
         protected override void StateDeactivated() => throw new global::System.NotImplementedException("RVA 0x553fde4");
-        public SyncSeasonButtonController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.SyncSeasonButtonController..ctor"); }
+        public SyncSeasonButtonController() { }
     }
 }

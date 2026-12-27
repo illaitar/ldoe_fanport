@@ -14,7 +14,7 @@ namespace Assets.Core.Models.Sync.RoomSkins
         public string SmallAddressablesId { get; }
         public string WindowAddressablesId { get; }
         public string FloorAddressablesId { get; }
-        public SyncRoomSkinViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.RoomSkins.SyncRoomSkinViewDescription..ctor"); }
+        public SyncRoomSkinViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         private void DebugAddressables() => throw new global::System.NotImplementedException("RVA 0x5bac520");
     }
 }

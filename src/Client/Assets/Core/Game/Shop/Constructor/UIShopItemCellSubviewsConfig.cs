@@ -26,6 +26,6 @@ namespace Assets.Core.Game.Shop.Constructor
             get => throw new global::System.NotImplementedException("RVA 0x49f1c60");
         }
         public global::Assets.Core.Game.Shop.Constructor.ShopPrefabRef Get(global::Assets.Core.Game.Shop.Constructor.ShopItemCellSubviewType type) => throw new global::System.NotImplementedException("RVA 0x49f1bfc");
-        public UIShopItemCellSubviewsConfig() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopItemCellSubviewsConfig..ctor"); }
+        public UIShopItemCellSubviewsConfig() { }
     }
 }

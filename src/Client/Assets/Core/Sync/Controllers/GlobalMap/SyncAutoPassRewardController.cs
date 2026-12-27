@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.GlobalMap
         private readonly global::LdoeClient.Models.GlobalMap.AutoPass.IAutoPassRewardModel _rewardModel;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogs;
         private global::Assets.Core.Sync.GlobalMap.Dialogs.AutoPassLocation.SyncAutoPassRewardDialog _autoPassRewardDialog;
-        public SyncAutoPassRewardController(global::LdoeClient.Models.GlobalMap.AutoPass.IAutoPassRewardModel rewardModel, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.GlobalMap.SyncAutoPassRewardController..ctor"); }
+        public SyncAutoPassRewardController(global::LdoeClient.Models.GlobalMap.AutoPass.IAutoPassRewardModel rewardModel, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { }
         private void OnRewardsAppeared() => throw new global::System.NotImplementedException("RVA 0x564f8f0");
         private void UpdateDialog() => throw new global::System.NotImplementedException("RVA 0x564f8f4");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x564fa4c");

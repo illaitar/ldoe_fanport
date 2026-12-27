@@ -35,7 +35,9 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
                 ILocationObject target = _runActionFromEntity
                     ? (ILocationObject)entity
                     : entity.Context.Player.Character;
-                ILocationAction action = FactoryManager.Factory.Build<ILocationAction>(description.Type, description, entity.Context.Location.BattleContext, target);
+                ILocationAction action = FactoryManager.Factory.Build<ILocationAction>(
+                    description.Type,
+                    new object[] { description, entity.Context.Location.BattleContext, target, null });
                 entity.Context.Location.Actions.AddAction(action);
             }
 

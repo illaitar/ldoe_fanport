@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Controllers.Ui.Chat.Lines.Actions
         {
             get => throw new global::System.NotImplementedException("RVA 0x557c2f0");
         }
-        public KickFromClanChatAction(global::LdoeClient.Models.Clan.IClanMembersModel clanMembersModel, global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement friendRequirement, global::Assets.Core.Models.Users.Player player, global::LdoeClient.Models.Chat.MessageValue.IMessageValue message) : base((global::LdoeClient.Models.Clan.IClanMembersModel)default, (global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement)default, (global::Assets.Core.Models.Users.Player)default, (string)default, (global::LdoeClient.Models.Chat.MessageValue.IMessageValue)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Chat.Lines.Actions.KickFromClanChatAction..ctor"); }
+        public KickFromClanChatAction(global::LdoeClient.Models.Clan.IClanMembersModel clanMembersModel, global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement friendRequirement, global::Assets.Core.Models.Users.Player player, global::LdoeClient.Models.Chat.MessageValue.IMessageValue message) : base((global::LdoeClient.Models.Clan.IClanMembersModel)default, (global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement)default, (global::Assets.Core.Models.Users.Player)default, (string)default, (global::LdoeClient.Models.Chat.MessageValue.IMessageValue)default) { }
     }
 }

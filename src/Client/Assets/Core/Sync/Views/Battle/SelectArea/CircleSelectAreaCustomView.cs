@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Views.Battle.SelectArea
         public float InnerRadius;
         public float OuterRadius;
         public float Multiply;
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x54b5c40");
-        public CircleSelectAreaCustomView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.SelectArea.CircleSelectAreaCustomView..ctor"); }
+        public void Update() { }
+        public CircleSelectAreaCustomView() { }
     }
 }

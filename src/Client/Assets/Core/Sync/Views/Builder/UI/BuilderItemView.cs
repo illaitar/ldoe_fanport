@@ -22,6 +22,6 @@ namespace Assets.Core.Sync.Views.Builder.UI
         public void SetItem(string id, string addressableId) => throw new global::System.NotImplementedException("RVA 0x54afc18");
         public void SetHighlightEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x54afb00");
         public void SetCount(int count) => throw new global::System.NotImplementedException("RVA 0x54afc54");
-        public BuilderItemView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Builder.UI.BuilderItemView..ctor"); }
+        public BuilderItemView() { }
     }
 }

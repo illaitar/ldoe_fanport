@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
         }
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x54b7350");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x54b739c");
-        public BossDoorEntityView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.BossDoorEntityView..ctor"); }
+        public BossDoorEntityView() { }
     }
 }

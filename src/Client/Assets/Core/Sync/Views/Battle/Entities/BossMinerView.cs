@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
         }
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x54b73f8");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x54b7424");
-        public BossMinerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.BossMinerView..ctor"); }
+        public BossMinerView() { }
     }
 }

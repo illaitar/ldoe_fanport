@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x54b89ac");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x54b8a0c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x54b8a6c");
-        public UIPlayerCharacterView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.UIPlayerCharacterView..ctor"); }
+        public UIPlayerCharacterView() { }
     }
 }

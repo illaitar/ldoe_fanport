@@ -29,6 +29,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::UnityEngine.UI.ScrollRect ScrollRect { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Any.Tween.LineAnimation ScrollAnimation { get; private set; }
-        public CoopEquipmentRentDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopEquipmentRentDialogContainer..ctor"); }
+        public CoopEquipmentRentDialogContainer() { }
     }
 }

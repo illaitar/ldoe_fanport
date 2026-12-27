@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::Assets.Core.Sync.Views.ItemCountView _countView;
         private readonly global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription _resourceViewDescription;
         private readonly global::Assets.Core.Manager.ModelViews.TooltipModelView _tooltip;
-        public ResourceCountController(global::Assets.Core.Sync.Views.ItemCountView countView, int count, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription viewDescription, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, bool isShowOne = false, bool isShortFormat = false) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.ResourceCountController..ctor"); }
+        public ResourceCountController(global::Assets.Core.Sync.Views.ItemCountView countView, int count, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription viewDescription, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, bool isShowOne = false, bool isShortFormat = false) { }
         private void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x56064fc");
         private void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5606514");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56065e0");

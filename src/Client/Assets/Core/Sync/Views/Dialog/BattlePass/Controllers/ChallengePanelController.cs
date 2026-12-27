@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers
     public class ChallengePanelController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.ChallengePanelBattlePassView _view;
-        public ChallengePanelController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.ChallengePanelBattlePassView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.ChallengePanelController..ctor"); }
+        public ChallengePanelController(global::Assets.Core.Sync.Views.Dialog.BattlePass.Views.ChallengePanelBattlePassView view) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x54939dc");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x54939fc");
     }

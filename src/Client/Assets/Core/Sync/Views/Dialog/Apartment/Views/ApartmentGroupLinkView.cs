@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Dialog.Apartment.Views
         }
         public void SetGroup(string group) => throw new global::System.NotImplementedException("RVA 0x54a10e0");
         void global::UnityEngine.EventSystems.IPointerDownHandler.OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x54a10f8");
-        public ApartmentGroupLinkView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Apartment.Views.ApartmentGroupLinkView..ctor"); }
+        public ApartmentGroupLinkView() { }
     }
 }

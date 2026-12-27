@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket
         [global::UnityEngine.SerializeField]
         private global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.TabContainer _blackMarketContainer;
         public void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description.BlackMarketTabDescription> selection, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.Description.BlackMarketTabDescription viewDescription) => throw new global::System.NotImplementedException("RVA 0x4e9293c");
-        public BlackMarketTabController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketTabController..ctor"); }
+        public BlackMarketTabController() { }
     }
 }

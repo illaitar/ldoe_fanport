@@ -8,9 +8,9 @@ namespace Assets.Core.Sync.Controllers.Ui.BikeSkins
         private readonly global::LdoeClient.Utils.Selection<global::Models.Model.Skin.ISkinDescription> _selection;
         private readonly global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinGroupViewDescription _groupViewDescription;
         private readonly global::Assets.Core.Sync.Views.Ui.Skins.SyncSkinInfoView _infoView;
-        public BikeSkinDescriptionController(global::Assets.Core.Sync.Views.Ui.Skins.SyncSkinInfoView infoView, global::LdoeClient.Utils.Selection<global::Models.Model.Skin.ISkinDescription> selection, global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinGroupViewDescription groupViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.BikeSkins.BikeSkinDescriptionController..ctor"); }
+        public BikeSkinDescriptionController(global::Assets.Core.Sync.Views.Ui.Skins.SyncSkinInfoView infoView, global::LdoeClient.Utils.Selection<global::Models.Model.Skin.ISkinDescription> selection, global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinGroupViewDescription groupViewDescription) { }
         private void OnSelected(global::LdoeClient.Utils.Selection<global::Models.Model.Skin.ISkinDescription> self, global::Models.Model.Skin.ISkinDescription oldItem, global::Models.Model.Skin.ISkinDescription newItem) => throw new global::System.NotImplementedException("RVA 0x557d9f4");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x557d9f8");
+        private void Update() { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x557db98");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x557dc44");
     }

@@ -40,6 +40,6 @@ namespace Assets.Core.Game.Dialogs.CalendarBossDialog
         public void DrawSelectedTab(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.CalendarBossDialog.Descriptions.CalendarBossTabDescription tabDescription) => throw new global::System.NotImplementedException("RVA 0x52947a0");
         private void DrawThreats(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.CalendarBossDialog.Descriptions.CalendarBossTabDescription tabDescription) => throw new global::System.NotImplementedException("RVA 0x5294944");
         private void DrawVulnerabilities(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.CalendarBossDialog.Descriptions.CalendarBossTabDescription tabDescription) => throw new global::System.NotImplementedException("RVA 0x5294af4");
-        public CalendarBossDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.CalendarBossDialog.CalendarBossDialogContainer..ctor"); }
+        public CalendarBossDialogContainer() { }
     }
 }

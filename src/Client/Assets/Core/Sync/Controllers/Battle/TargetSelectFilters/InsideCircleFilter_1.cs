@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Battle.TargetSelectFilters
     public class InsideCircleFilter<T> : global::Assets.Core.Sync.Controllers.Battle.TargetSelectFilters.Base.BaseTargetSelectFilter<T>
     {
         private readonly float _sqrRadius;
-        public InsideCircleFilter(float radius) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.TargetSelectFilters.InsideCircleFilter`1..ctor"); }
+        public InsideCircleFilter(float radius) { }
         protected override bool CheckTarget(T item, global::Models.Maths.Vector2D sourcePosition, global::Models.Maths.Vector2D targetPosition) => throw new global::System.NotImplementedException("RVA 0x6cf756c");
     }
 }

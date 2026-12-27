@@ -21,6 +21,6 @@ namespace Assets.Core.Sync.Views.Dialog.Benches
         }
         public void SetIcon(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x5485c54");
         public void SetLock(bool active) => throw new global::System.NotImplementedException("RVA 0x5485c6c");
-        public SyncBenchRecipeCellView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Benches.SyncBenchRecipeCellView..ctor"); }
+        public SyncBenchRecipeCellView() { }
     }
 }

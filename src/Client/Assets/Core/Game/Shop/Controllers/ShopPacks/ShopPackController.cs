@@ -74,8 +74,8 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         public void OnUpdate() => throw new global::System.NotImplementedException("RVA 0x49ba424");
         protected virtual void OnUpdateHandler() => throw new global::System.NotImplementedException("RVA 0x49ba494");
         private void PostUpdate() => throw new global::System.NotImplementedException("RVA 0x49ba474");
-        public void OnDisable() => throw new global::System.NotImplementedException("RVA 0x49ba498");
+        public void OnDisable() { }
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49b06d8");
-        protected ShopPackController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackController..ctor"); }
+        protected ShopPackController() { }
     }
 }

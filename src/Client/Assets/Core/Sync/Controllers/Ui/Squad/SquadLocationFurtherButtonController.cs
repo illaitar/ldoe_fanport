@@ -9,8 +9,8 @@ namespace Assets.Core.Sync.Controllers.Ui.Squad
         private readonly global::UnityEngine.UI.Button _furtherButton;
         private readonly global::LdoeClient.Models.Squad.ISquadModel _squad;
         private readonly global::LdoeClient.Models.Squad.ISquadScreenModel _squadScreen;
-        public SquadLocationFurtherButtonController(global::Assets.Core.Manager.ISoundManager soundManager, global::UnityEngine.UI.Button furtherButton, global::LdoeClient.Models.Squad.ISquadModel squad, global::LdoeClient.Models.Squad.ISquadScreenModel squadScreen) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Squad.SquadLocationFurtherButtonController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x55506bc");
+        public SquadLocationFurtherButtonController(global::Assets.Core.Manager.ISoundManager soundManager, global::UnityEngine.UI.Button furtherButton, global::LdoeClient.Models.Squad.ISquadModel squad, global::LdoeClient.Models.Squad.ISquadScreenModel squadScreen) { }
+        private void Update() { }
         private void OnLocationChanged() => throw new global::System.NotImplementedException("RVA 0x555077c");
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x5550780");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55508bc");

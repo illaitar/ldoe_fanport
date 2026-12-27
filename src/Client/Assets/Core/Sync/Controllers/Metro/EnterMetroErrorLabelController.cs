@@ -15,7 +15,7 @@ namespace Assets.Core.Sync.Controllers.Metro
         private readonly global::UnityEngine.Color _errorColor;
         private string _noMoneyText;
         private string _overLimitText;
-        public EnterMetroErrorLabelController(global::UnityEngine.GameObject errorPanelObject, global::TMPro.CustomText errorLabel, global::LdoeClient.Models.Metro.IMetroTravelModel metroTravelModel, global::LdoeClient.Models.Metro.IMetroEntranceModel metroEntranceModel, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Framework.Legacy.Core.Now.INow now) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Metro.EnterMetroErrorLabelController..ctor"); }
+        public EnterMetroErrorLabelController(global::UnityEngine.GameObject errorPanelObject, global::TMPro.CustomText errorLabel, global::LdoeClient.Models.Metro.IMetroTravelModel metroTravelModel, global::LdoeClient.Models.Metro.IMetroEntranceModel metroEntranceModel, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::LdoeClient.Models.Battle.ITickModel tickModel, global::Framework.Legacy.Core.Now.INow now) { }
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x55f31ac");
         private void OnMetroEntranceAvailableChanged() => throw new global::System.NotImplementedException("RVA 0x55f3958");
         private void FindBattleModelOnBattleFound(global::LdoeClient.Models.Battle.FindBattleType obj) => throw new global::System.NotImplementedException("RVA 0x55f395c");

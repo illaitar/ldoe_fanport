@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Store.Controllers.InboxTooltip
     {
         public void ShowTooltip() => throw new global::System.NotImplementedException("RVA 0x4e26b94");
         public void HideTooltip() => throw new global::System.NotImplementedException("RVA 0x4e26b98");
-        public EmptyInboxTooltipHandler() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.Controllers.InboxTooltip.EmptyInboxTooltipHandler..ctor"); }
+        public EmptyInboxTooltipHandler() { }
     }
 }

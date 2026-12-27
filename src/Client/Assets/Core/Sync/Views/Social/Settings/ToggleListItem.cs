@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Social.Settings
         {
             get => throw new global::System.NotImplementedException("RVA 0x541c088");
         }
-        public ToggleListItem() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Settings.ToggleListItem..ctor"); }
+        public ToggleListItem() { }
     }
 }

@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Search
         public void ShowProgress() => throw new global::System.NotImplementedException("RVA 0x5421eb8");
         public void ShowNoResult() => throw new global::System.NotImplementedException("RVA 0x5421f30");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x5421fa8");
-        public ClanSearchNotificationView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Search.ClanSearchNotificationView..ctor"); }
+        public ClanSearchNotificationView() { }
     }
 }

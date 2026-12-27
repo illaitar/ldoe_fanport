@@ -45,6 +45,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Challenges
         private bool DailyQuestsAvailable() => throw new global::System.NotImplementedException("RVA 0x4e8e398");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x4e8f55c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e8f5f4");
-        public ChallengesPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Challenges.ChallengesPanelController..ctor"); }
+        public ChallengesPanelController() { }
     }
 }

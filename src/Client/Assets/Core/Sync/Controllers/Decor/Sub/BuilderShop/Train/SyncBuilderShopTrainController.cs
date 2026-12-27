@@ -27,6 +27,6 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.BuilderShop.Train
         private void StopSound(float fadeTime) => throw new global::System.NotImplementedException("RVA 0x56753c0");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5675490");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5675520");
-        public SyncBuilderShopTrainController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.BuilderShop.Train.SyncBuilderShopTrainController..ctor"); }
+        public SyncBuilderShopTrainController() { }
     }
 }

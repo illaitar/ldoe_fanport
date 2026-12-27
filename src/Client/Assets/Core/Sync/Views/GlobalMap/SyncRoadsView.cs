@@ -21,6 +21,6 @@ namespace Assets.Core.Sync.Views.GlobalMap
         public void Run() => throw new global::System.NotImplementedException("RVA 0x5436fc8");
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x5437008");
         public void Walk() => throw new global::System.NotImplementedException("RVA 0x5437048");
-        public SyncRoadsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.GlobalMap.SyncRoadsView..ctor"); }
+        public SyncRoadsView() { }
     }
 }

@@ -12,10 +12,10 @@ namespace Assets.Core.Sync.TargetSystem.Conditions
         {
             get => throw new global::System.NotImplementedException("RVA 0x54e04d4");
         }
-        public FollowTargetCondition(global::Assets.Core.Game.Battle.Gui.MainUI.Dpad.SyncFollowController followController, global::Assets.Core.Sync.Views.Battle.Entities.Components.TransformComponent transformComponent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Conditions.FollowTargetCondition..ctor"); }
+        public FollowTargetCondition(global::Assets.Core.Game.Battle.Gui.MainUI.Dpad.SyncFollowController followController, global::Assets.Core.Sync.Views.Battle.Entities.Components.TransformComponent transformComponent) { }
         public void Run(global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand command) => throw new global::System.NotImplementedException("RVA 0x54dfa74");
         private void StopMoveAndRun(global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand command) => throw new global::System.NotImplementedException("RVA 0x54dfee0");
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x54e017c");
+        public void Update() { }
         private void RotateToTarget(global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand command) => throw new global::System.NotImplementedException("RVA 0x54dffe4");
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x54dffa8");
         public bool IsSameCommand(global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand command) => throw new global::System.NotImplementedException("RVA 0x54e04e4");

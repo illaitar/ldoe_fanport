@@ -12,8 +12,8 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.States.States
         {
             get => throw new global::System.NotImplementedException("RVA 0x573a950");
         }
-        public DeadBodyState(global::Assets.Core.Sync.Controllers.Battle.Movement.ITickMoveController moveController, global::Assets.Core.Sync.Views.Battle.Entities.Components.Body.BodyAnimationComponent animationComponent, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.IdleCharacterSoundController idleSoundController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.States.States.DeadBodyState..ctor"); }
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x573a94c");
+        public DeadBodyState(global::Assets.Core.Sync.Controllers.Battle.Movement.ITickMoveController moveController, global::Assets.Core.Sync.Views.Battle.Entities.Components.Body.BodyAnimationComponent animationComponent, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.IdleCharacterSoundController idleSoundController) { }
+        public override void Update() { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x573a958");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x573aa1c");
     }

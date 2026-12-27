@@ -36,6 +36,6 @@ namespace Assets.Core.Sync.Views.Ui.Skins
         {
             get => throw new global::System.NotImplementedException("RVA 0x54153f8");
         }
-        public SyncBikePreviewView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Skins.SyncBikePreviewView..ctor"); }
+        public SyncBikePreviewView() { }
     }
 }

@@ -7,6 +7,6 @@ namespace Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process
     {
         public void StartProcess() => throw new global::System.NotImplementedException("RVA 0x56f5504");
         public void StopProcess() => throw new global::System.NotImplementedException("RVA 0x56f5508");
-        public NoProcess() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process.NoProcess..ctor"); }
+        public NoProcess() { }
     }
 }

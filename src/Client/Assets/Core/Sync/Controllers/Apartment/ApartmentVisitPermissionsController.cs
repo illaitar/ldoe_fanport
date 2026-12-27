@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Controllers.Apartment
         {
             get => throw new global::System.NotImplementedException("RVA 0x5761db0");
         }
-        public ApartmentVisitPermissionsController(global::Assets.Core.Sync.Views.Apartment.ApartmentVisitPermissionsView view, global::LdoeClient.Models.Apartment.Permissions.IApartmentPermissionProvider provider, global::LdoeClient.Models.Apartment.Permissions.IApartmentPermissionInputModel input, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.ApartmentVisitPermissionsController..ctor"); }
+        public ApartmentVisitPermissionsController(global::Assets.Core.Sync.Views.Apartment.ApartmentVisitPermissionsView view, global::LdoeClient.Models.Apartment.Permissions.IApartmentPermissionProvider provider, global::LdoeClient.Models.Apartment.Permissions.IApartmentPermissionInputModel input, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void UpdatePermissions() => throw new global::System.NotImplementedException("RVA 0x5761b00");
         private void TogglePermissions(bool isOn) => throw new global::System.NotImplementedException("RVA 0x5761cd4");
         private void OnToggleClicked() => throw new global::System.NotImplementedException("RVA 0x5761e10");

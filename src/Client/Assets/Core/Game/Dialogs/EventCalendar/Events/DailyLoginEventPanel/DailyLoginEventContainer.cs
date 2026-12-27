@@ -43,6 +43,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.DailyLoginEventPanel
         public override void SetImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x51b9e44");
         public void SetTitleTerm(string term) => throw new global::System.NotImplementedException("RVA 0x51b9e5c");
         public void SetTime(string time) => throw new global::System.NotImplementedException("RVA 0x51b9e74");
-        public DailyLoginEventContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.DailyLoginEventPanel.DailyLoginEventContainer..ctor"); }
+        public DailyLoginEventContainer() { }
     }
 }

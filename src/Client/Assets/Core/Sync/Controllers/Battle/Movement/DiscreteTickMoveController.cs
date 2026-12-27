@@ -15,8 +15,8 @@ namespace Assets.Core.Sync.Controllers.Battle.Movement
         {
             get => throw new global::System.NotImplementedException("RVA 0x56f8050");
         }
-        protected DiscreteTickMoveController(global::LdoeClient.Models.Battle.IMoveModel moveModel, global::Assets.Core.Sync.Views.Battle.Entities.Components.TransformComponent transformComponent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Movement.DiscreteTickMoveController..ctor"); }
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x56f7e54");
+        protected DiscreteTickMoveController(global::LdoeClient.Models.Battle.IMoveModel moveModel, global::Assets.Core.Sync.Views.Battle.Entities.Components.TransformComponent transformComponent) { }
+        public void Update() { }
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x56f7e58");
         public void UpdateRotation() => throw new global::System.NotImplementedException("RVA 0x56f7e5c");
         public void Enable() => throw new global::System.NotImplementedException("RVA 0x56f7e60");

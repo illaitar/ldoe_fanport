@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Controllers.Inventories.Chest
         private bool HasFilledAvailableSlots(global::LdoeClient.Models.Inventories.IInventoryModel inventory) => throw new global::System.NotImplementedException("RVA 0x563a27c");
         private bool CheckSlotAvailable(global::LdoeClient.Models.Inventories.ISlotModel slot) => throw new global::System.NotImplementedException("RVA 0x563a684");
         private bool AnyStackCanBeSupplemented(global::LdoeClient.Models.Inventories.IInventoryModel from, global::LdoeClient.Models.Inventories.IInventoryModel to) => throw new global::System.NotImplementedException("RVA 0x563a4b4");
-        public InventoryTransferModel() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Chest.InventoryTransferModel..ctor"); }
+        public InventoryTransferModel() { }
     }
 }

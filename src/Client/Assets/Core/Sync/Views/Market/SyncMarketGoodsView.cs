@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Market
         [global::UnityEngine.SerializeField]
         private global::System.Collections.Generic.List<global::UnityEngine.Transform> _goodsPlaces;
         public global::UnityEngine.Transform GetParent(int index) => throw new global::System.NotImplementedException("RVA 0x542d2c4");
-        public SyncMarketGoodsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Market.SyncMarketGoodsView..ctor"); }
+        public SyncMarketGoodsView() { }
     }
 }

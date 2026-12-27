@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.Coop.Start
         public void Show(global::UnityEngine.Vector3 position) => throw new global::System.NotImplementedException("RVA 0x5264ab4");
         public void Show() => throw new global::System.NotImplementedException("RVA 0x5264ab4");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x5264ac4");
-        public CoopPlayerOptionsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.Start.CoopPlayerOptionsContainer..ctor"); }
+        public CoopPlayerOptionsContainer() { }
     }
 }

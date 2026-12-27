@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.TransportList
         public global::Assets.Core.Game.Dialogs.BattlerGarage.TransportList.InfinityScroll.InfinityBattlerTransportsScrollView ScrollView;
         public global::UnityEngine.UI.ScrollRect ContentScrollRect;
         public global::UnityEngine.RectTransform SectionsContent;
-        public BattlerTransportListPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.TransportList.BattlerTransportListPanelContainer..ctor"); }
+        public BattlerTransportListPanelContainer() { }
     }
 }

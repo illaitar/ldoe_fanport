@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Barracks.LevelUpDialog
         public global::UnityEngine.UI.Button ApplyButton;
         public global::Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.MercenaryStatsLevelUpStatView LevelUpStatViewPrefab;
         public global::UnityEngine.Transform Container;
-        public MercenaryStatsLevelUpViewContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.MercenaryStatsLevelUpViewContainer..ctor"); }
+        public MercenaryStatsLevelUpViewContainer() { }
     }
 }

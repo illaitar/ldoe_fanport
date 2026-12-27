@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Shop.Containers.Sections
         public global::I2.Loc.Localize SelectedItemName;
         public global::I2.Loc.Localize SelectedItemDescription;
         public global::TMPro.CustomText TimerLabel;
-        public ShopWeaponSectionContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Sections.ShopWeaponSectionContainer..ctor"); }
+        public ShopWeaponSectionContainer() { }
     }
 }

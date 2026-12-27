@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Views
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.Appearance.SyncSkinSchemeViewDescription> _skinSchemeViewDescriptions;
         private readonly global::Assets.Core.Models.Sync.SyncCharacterViewDescription _viewDescription;
         private readonly global::Assets.Core.Game.Battle.Equipment.WeaponGenerationController _weaponGeneration;
-        public SyncPlayerCharacterGenerator(global::Assets.Core.Manager.GameManager gameManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.SyncPlayerCharacterGenerator..ctor"); }
+        public SyncPlayerCharacterGenerator(global::Assets.Core.Manager.GameManager gameManager) { }
         public global::Assets.Core.Sync.Views.Battle.Entities.UIPlayerCharacterView GenerateUI(string schemeId, global::UnityEngine.Transform placer) => throw new global::System.NotImplementedException("RVA 0x540ce1c");
     }
 }

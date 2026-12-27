@@ -5,7 +5,7 @@ namespace Assets.Core.Models.Sync.Mailbox.Strings
 {
     public class UserIndexStringProvider : global::Assets.Core.Models.Sync.Mailbox.Strings.StringProvider
     {
-        public UserIndexStringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.Strings.UserIndexStringProvider..ctor"); }
+        public UserIndexStringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
         public override string GetString(global::Assets.Core.Models.Entity.EntityContext entity) => throw new global::System.NotImplementedException("RVA 0x5bb2e10");
     }
 }

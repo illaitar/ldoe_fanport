@@ -23,6 +23,6 @@ namespace Assets.Core.Game.Shop.Constructor
         public virtual void Dispose() => throw new global::System.NotImplementedException("RVA 0x49f0130");
         private void OnClickBuyButton() => throw new global::System.NotImplementedException("RVA 0x49f0218");
         private void OnClickCloseButton() => throw new global::System.NotImplementedException("RVA 0x49f0298");
-        public UIShopDetailView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopDetailView..ctor"); }
+        public UIShopDetailView() { }
     }
 }

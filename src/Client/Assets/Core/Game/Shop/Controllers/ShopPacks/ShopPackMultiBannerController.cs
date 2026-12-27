@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         private void ReinitWithNewItem() => throw new global::System.NotImplementedException("RVA 0x49c08a4");
         private global::Assets.Core.Game.Shop.ReferenceItems.IShopItemReference GetCurrentItem(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.ShopDialogController shopController) => throw new global::System.NotImplementedException("RVA 0x49bfc00");
         private void DrawContent() => throw new global::System.NotImplementedException("RVA 0x49c0178");
-        public ShopPackMultiBannerController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackMultiBannerController..ctor"); }
+        public ShopPackMultiBannerController() { }
     }
 }

@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         [global::UnityEngine.SerializeField]
         private global::TMPro.CustomText _label;
         public void SetText(string text) => throw new global::System.NotImplementedException("RVA 0x5413358");
-        public SquadLocationOtherRewardsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadLocationOtherRewardsView..ctor"); }
+        public SquadLocationOtherRewardsView() { }
     }
 }

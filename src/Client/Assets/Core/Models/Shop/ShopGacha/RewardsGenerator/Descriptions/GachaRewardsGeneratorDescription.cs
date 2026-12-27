@@ -7,7 +7,7 @@ namespace Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions
     {
         public global::System.Collections.Generic.List<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward> Rewards { get; private set; }
         public global::System.Collections.Generic.List<global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement> AlreadyGotRewardRequirements { get; protected set; }
-        protected GachaRewardsGeneratorDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions.GachaRewardsGeneratorDescription..ctor"); }
+        protected GachaRewardsGeneratorDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
         protected void FillAlreadyGotRewardRequirements(global::System.Collections.Generic.IDictionary<string, object> descrNode) => throw new global::System.NotImplementedException("RVA 0x5bde19c");
     }
 }

@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement ActiveRequirement { get; private set; }
         public bool AffectMainLimit { get; private set; }
         public string MigratePurchaseFrom { get; private set; }
-        public ShopPackSaleLimitsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopPackSaleLimitsDescription..ctor"); }
+        public ShopPackSaleLimitsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
     }
 }

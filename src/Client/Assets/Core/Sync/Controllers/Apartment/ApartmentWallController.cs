@@ -8,11 +8,11 @@ namespace Assets.Core.Sync.Controllers.Apartment
         private readonly global::LdoeClient.Models.Builder.IBuilderModel _builderModel;
         private readonly global::LdoeClient.Models.Builder.IBuilderUiInputModel _builderUiInputModel;
         private readonly global::Assets.Core.Sync.Views.Apartment.BuilderWallSchemeView _view;
-        public ApartmentWallController(global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiInputModel, global::Assets.Core.Sync.Views.Apartment.BuilderWallSchemeView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.ApartmentWallController..ctor"); }
+        public ApartmentWallController(global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiInputModel, global::Assets.Core.Sync.Views.Apartment.BuilderWallSchemeView view) { }
         private void CheckBuilderMode() => throw new global::System.NotImplementedException("RVA 0x57621ac");
         private void OnBuilderModeChanged(bool isEnable) => throw new global::System.NotImplementedException("RVA 0x5762354");
         private void OnCategoryChanged() => throw new global::System.NotImplementedException("RVA 0x5762358");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5762278");
+        private void Update() { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x576235c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5762510");
     }

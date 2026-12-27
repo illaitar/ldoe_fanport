@@ -189,9 +189,12 @@ namespace Assets.Core.Game.Dialogs.Inventory
                 _buttonsHandler = null;
             }
             _petUiController?.Dispose();
-            _container.Inventory.Dispose();
-            _container.Equip.Dispose();
-            _container.PetInfoPerks.Dispose();
+            if (_container != null)
+            {
+                _container.Inventory.Dispose();
+                _container.Equip.Dispose();
+                _container.PetInfoPerks.Dispose();
+            }
             _dogModel = null;
         }
 

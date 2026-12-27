@@ -16,6 +16,6 @@ namespace Assets.Core.Models.Sync
         public bool IsRewardIndex(int index) => throw new global::System.NotImplementedException("RVA 0x5ba5898");
         public bool IsCurrentIndex(int index) => throw new global::System.NotImplementedException("RVA 0x5ba58a8");
         public bool IsSkipAnimation(int index) => throw new global::System.NotImplementedException("RVA 0x5ba58b8");
-        public SyncRewardsBoxAnimationModel() { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncRewardsBoxAnimationModel..ctor"); }
+        public SyncRewardsBoxAnimationModel() { }
     }
 }

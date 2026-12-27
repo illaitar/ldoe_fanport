@@ -26,6 +26,6 @@ namespace Assets.Core.Sync.Views
         public override void Prepare() => throw new global::System.NotImplementedException("RVA 0x540aea4");
         private void OnSettingClicked() => throw new global::System.NotImplementedException("RVA 0x540af40");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x540af5c");
-        public SideChatMessageView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.SideChatMessageView..ctor"); }
+        public SideChatMessageView() { }
     }
 }

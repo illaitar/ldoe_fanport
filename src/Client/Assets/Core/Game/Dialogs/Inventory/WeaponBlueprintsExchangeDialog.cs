@@ -276,7 +276,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         // PORTED_RVA: 0x508a664
         private void OnTakeClick()
         {
-            Manager.SoundManager.PlaySound("sounds/interface/main_click");
+            Manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (_action.Check(Player))
             {
                 _action.Make(Player);

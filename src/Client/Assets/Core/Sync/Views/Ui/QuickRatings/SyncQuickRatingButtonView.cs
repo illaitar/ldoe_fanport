@@ -25,7 +25,7 @@ namespace Assets.Core.Sync.Views.Ui.QuickRatings
         private global::UnityEngine.UI.Button _messageButton;
         public event global::System.Action OnClick;
         public event global::System.Action OnMessageClick;
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x54163b4");
+        private void Awake() { }
         private void OnButtonClickListener() => throw new global::System.NotImplementedException("RVA 0x541649c");
         private void OnMessageClickListener() => throw new global::System.NotImplementedException("RVA 0x54164b8");
         public void SetVisible(bool isVisible) => throw new global::System.NotImplementedException("RVA 0x54164d4");
@@ -36,6 +36,6 @@ namespace Assets.Core.Sync.Views.Ui.QuickRatings
         public void SetMessageEnabled(bool value) => throw new global::System.NotImplementedException("RVA 0x541658c");
         public void SetMessageText(string text) => throw new global::System.NotImplementedException("RVA 0x5416598");
         public void SetTimerActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x54165b0");
-        public SyncQuickRatingButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.QuickRatings.SyncQuickRatingButtonView..ctor"); }
+        public SyncQuickRatingButtonView() { }
     }
 }

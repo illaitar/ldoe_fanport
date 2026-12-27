@@ -43,6 +43,6 @@ namespace Assets.Core.Sync.GlobalMap.UI
         private global::Assets.Core.Game.Dialogs.Coop.CoopJoinPartyButtonController _joinPartyButtonController;
         public void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Sync.GlobalMap.SyncGlobalMapController globalMapController) => throw new global::System.NotImplementedException("RVA 0x55074c0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x550bbf4");
-        public SyncGlobalMainUiController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.UI.SyncGlobalMainUiController..ctor"); }
+        public SyncGlobalMainUiController() { }
     }
 }

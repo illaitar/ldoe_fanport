@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Ui.RewardsBox
         {
             get => throw new global::System.NotImplementedException("RVA 0x555f940");
         }
-        public RewardBoxItemController(global::Assets.Core.Sync.Views.Ui.RewardsBox.RewardBoxCellView view, global::Models.Model.RewardsBox.IRewardsBoxItem rewardsBoxItem, global::Assets.Core.Models.Sync.RewardBoxRarityViewDescription rarityViewDescription, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView, global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription itemViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.RewardsBox.RewardBoxItemController..ctor"); }
+        public RewardBoxItemController(global::Assets.Core.Sync.Views.Ui.RewardsBox.RewardBoxCellView view, global::Models.Model.RewardsBox.IRewardsBoxItem rewardsBoxItem, global::Assets.Core.Models.Sync.RewardBoxRarityViewDescription rarityViewDescription, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView, global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription itemViewDescription) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x555f954");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x555f9a0");
         public void HideItemCount() => throw new global::System.NotImplementedException("RVA 0x555f9d8");

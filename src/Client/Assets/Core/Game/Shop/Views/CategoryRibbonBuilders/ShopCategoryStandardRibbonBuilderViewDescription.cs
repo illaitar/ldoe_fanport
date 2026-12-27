@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views.CategoryRibbonBuilders
     {
         public int RibbonState { get; private set; }
         public string RibbonText { get; private set; }
-        public ShopCategoryStandardRibbonBuilderViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.CategoryRibbonBuilders.ShopCategoryStandardRibbonBuilderViewDescription..ctor"); }
+        public ShopCategoryStandardRibbonBuilderViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
     }
 }

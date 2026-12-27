@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Builder
         [global::UnityEngine.SerializeField]
         private global::UnityEngine.Renderer _foundationGridRenderer;
         public void SetGrid(float startX, float startY, int sizeX, int sizeY, float cellSize) => throw new global::System.NotImplementedException("RVA 0x54af1a4");
-        public FoundationGridView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Builder.FoundationGridView..ctor"); }
+        public FoundationGridView() { }
     }
 }

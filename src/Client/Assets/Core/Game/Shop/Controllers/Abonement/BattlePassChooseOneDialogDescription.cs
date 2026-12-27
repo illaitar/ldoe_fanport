@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Controllers.Abonement
         public string BoxDropSound { get; }
         public string ChooseRewardTerm { get; }
         public string TooltipModeChooseRewardTerm { get; }
-        public BattlePassChooseOneDialogDescription(global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Abonement.BattlePassChooseOneDialogDescription..ctor"); }
+        public BattlePassChooseOneDialogDescription(global::System.Collections.Generic.IDictionary<string, object> initNode) { }
     }
 }

@@ -30,6 +30,6 @@ namespace Assets.Core.Game.Shop.Constructor
             get => throw new global::System.NotImplementedException("RVA 0x49eca24");
         }
         public global::Assets.Core.Game.Shop.Constructor.ConstructorItemData GetConstructionData() => throw new global::System.NotImplementedException("RVA 0x49eca34");
-        public ShopItemData() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.ShopItemData..ctor"); }
+        public ShopItemData() { }
     }
 }

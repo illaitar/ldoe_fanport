@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Combine
         {
             get => throw new global::System.NotImplementedException("RVA 0x54ae498");
         }
-        public StateMeshCombine() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Combine.StateMeshCombine..ctor"); }
+        public StateMeshCombine() { }
     }
 }

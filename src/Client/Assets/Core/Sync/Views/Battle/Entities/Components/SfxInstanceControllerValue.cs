@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         {
             get => throw new global::System.NotImplementedException("RVA 0x54bdf50");
         }
-        public SfxInstanceControllerValue() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.SfxInstanceControllerValue..ctor"); }
+        public SfxInstanceControllerValue() { }
     }
 }

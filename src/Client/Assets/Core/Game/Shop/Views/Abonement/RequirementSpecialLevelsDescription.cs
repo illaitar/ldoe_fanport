@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.Views.Abonement
         private readonly global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement _requirement;
         private readonly global::System.Collections.Generic.HashSet<string> _trueSpecialLevels;
         private readonly global::System.Collections.Generic.HashSet<string> _falseSpecialLevels;
-        public RequirementSpecialLevelsDescription(global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Abonement.RequirementSpecialLevelsDescription..ctor"); }
+        public RequirementSpecialLevelsDescription(global::System.Collections.Generic.IDictionary<string, object> initNode) { }
         public global::System.Collections.Generic.ISet<string> GetSpecialLevels(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments = default) => throw new global::System.NotImplementedException("RVA 0x48b02c4");
     }
 }

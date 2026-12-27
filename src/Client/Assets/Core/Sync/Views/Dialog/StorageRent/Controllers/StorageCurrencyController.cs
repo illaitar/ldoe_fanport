@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Views.Dialog.StorageRent.Controllers
         private readonly global::TMPro.CustomText _currencyLabel;
         private readonly string _prefix;
         private readonly global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription _viewDescription;
-        public StorageCurrencyController(global::LdoeClient.Models.Fields.IResourceField resource, global::TMPro.CustomText currencyLabel, string prefixTerm, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.StorageRent.Controllers.StorageCurrencyController..ctor"); }
+        public StorageCurrencyController(global::LdoeClient.Models.Fields.IResourceField resource, global::TMPro.CustomText currencyLabel, string prefixTerm, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription viewDescription) { }
         private void OnValueChanged(string entityId, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x546232c");
         private void UpdateValue() => throw new global::System.NotImplementedException("RVA 0x5462330");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5462448");

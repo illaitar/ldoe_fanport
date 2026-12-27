@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Effects
         public void SetTag(string friendName, long index) => throw new global::System.NotImplementedException("RVA 0x5429658");
         public void DisableBuffs() => throw new global::System.NotImplementedException("RVA 0x54296f8");
         public void SetBuffDescription(string str, int index) => throw new global::System.NotImplementedException("RVA 0x5429834");
-        public ClanBuffView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Effects.ClanBuffView..ctor"); }
+        public ClanBuffView() { }
     }
 }

@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers
     public class SyncBattleEnterController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::Assets.Core.Manager.GameManager _gameManager;
-        public SyncBattleEnterController(global::Assets.Core.Manager.GameManager gameManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.SyncBattleEnterController..ctor"); }
+        public SyncBattleEnterController(global::Assets.Core.Manager.GameManager gameManager) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5522eb0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55230bc");
         private void OnBattleSessionRun() => throw new global::System.NotImplementedException("RVA 0x55230b0");

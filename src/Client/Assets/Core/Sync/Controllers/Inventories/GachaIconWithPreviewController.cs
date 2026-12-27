@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::Assets.Core.Sync.Views.ItemCountView _view;
         private readonly global::Assets.Core.Manager.ModelViews.TooltipModelView _tooltip;
         private readonly global::Models.Model.Gacha.IGachaDescription _gacha;
-        public GachaIconWithPreviewController(global::Models.Model.Gacha.IGachaDescription gacha, global::Assets.Core.Sync.Views.ItemCountView view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Assets.Core.Models.Sync.SyncGachaViewDescription viewDescription, global::Assets.Core.Manager.LoadManager loadManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.GachaIconWithPreviewController..ctor"); }
+        public GachaIconWithPreviewController(global::Models.Model.Gacha.IGachaDescription gacha, global::Assets.Core.Sync.Views.ItemCountView view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Assets.Core.Models.Sync.SyncGachaViewDescription viewDescription, global::Assets.Core.Manager.LoadManager loadManager) { }
         private void OnClick(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x56012e8");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56013a4");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5601434");

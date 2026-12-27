@@ -34,6 +34,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         private void CleanMissions() => throw new global::System.NotImplementedException("RVA 0x518f0b4");
         private void OnMissionSelected(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Expeditions.ExpeditionMissionController> self, global::Assets.Core.Game.Dialogs.Expeditions.ExpeditionMissionController olditem, global::Assets.Core.Game.Dialogs.Expeditions.ExpeditionMissionController newitem) => throw new global::System.NotImplementedException("RVA 0x518fa50");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x518fae4");
-        public ExpeditionsPanel() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ExpeditionsPanel..ctor"); }
+        public ExpeditionsPanel() { }
     }
 }

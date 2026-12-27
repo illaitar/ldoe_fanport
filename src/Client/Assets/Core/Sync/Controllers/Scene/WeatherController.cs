@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Scene
     {
         private readonly global::Assets.Core.Any.SfxInstanceController _sfxInstanceController;
         private readonly global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Battle.Location.SunLight.GraphicsQuality> _qualitySelection;
-        public WeatherController(global::Assets.Core.Any.SfxInstanceController sfxInstanceController, global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Battle.Location.SunLight.GraphicsQuality> qualitySelection) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Scene.WeatherController..ctor"); }
+        public WeatherController(global::Assets.Core.Any.SfxInstanceController sfxInstanceController, global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Battle.Location.SunLight.GraphicsQuality> qualitySelection) { }
         private void QualityChanged(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Battle.Location.SunLight.GraphicsQuality> self, global::Assets.Core.Game.Battle.Location.SunLight.GraphicsQuality olditem, global::Assets.Core.Game.Battle.Location.SunLight.GraphicsQuality newitem) => throw new global::System.NotImplementedException("RVA 0x55e4918");
         private void UpdateQuality(global::Assets.Core.Game.Battle.Location.SunLight.GraphicsQuality quality) => throw new global::System.NotImplementedException("RVA 0x55e4920");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x55e4a0c");

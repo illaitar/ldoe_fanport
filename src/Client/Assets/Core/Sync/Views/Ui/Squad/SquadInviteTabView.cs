@@ -20,6 +20,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         public void SetTabName(string tabName) => throw new global::System.NotImplementedException("RVA 0x5412914");
         public void SetSelected(bool isSelected) => throw new global::System.NotImplementedException("RVA 0x541292c");
         public void SetOnlineText(string text) => throw new global::System.NotImplementedException("RVA 0x5412948");
-        public SquadInviteTabView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadInviteTabView..ctor"); }
+        public SquadInviteTabView() { }
     }
 }

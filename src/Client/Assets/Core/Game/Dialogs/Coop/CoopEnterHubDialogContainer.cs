@@ -29,6 +29,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::TMPro.CustomText Description { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::I2.Loc.Localize ButtonLabel { get; private set; }
-        public CoopEnterHubDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopEnterHubDialogContainer..ctor"); }
+        public CoopEnterHubDialogContainer() { }
     }
 }

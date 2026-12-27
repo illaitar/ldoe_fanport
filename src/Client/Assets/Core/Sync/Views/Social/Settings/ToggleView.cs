@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Social.Settings
         private void OnValueChanged(bool isOn) => throw new global::System.NotImplementedException("RVA 0x541c22c");
         public void AddListener() => throw new global::System.NotImplementedException("RVA 0x541c24c");
         public void RemoveListener() => throw new global::System.NotImplementedException("RVA 0x541c2f0");
-        public ToggleView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Settings.ToggleView..ctor"); }
+        public ToggleView() { }
     }
 }

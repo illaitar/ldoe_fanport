@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.Coop.Start
     public class ShopGiftClanMemberDialogViewDescription
     {
         public string CurrencyResource { get; }
-        public ShopGiftClanMemberDialogViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.Start.ShopGiftClanMemberDialogViewDescription..ctor"); }
+        public ShopGiftClanMemberDialogViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

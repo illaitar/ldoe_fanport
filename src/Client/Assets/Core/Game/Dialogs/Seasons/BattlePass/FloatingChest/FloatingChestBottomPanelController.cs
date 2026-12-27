@@ -49,6 +49,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         private float GetInventoryCost(global::Assets.Core.Models.InventoryModels.InventoryStack.IInventoryStack stack) => throw new global::System.NotImplementedException("RVA 0x4e74bcc");
         private void UpdateProgressBar() => throw new global::System.NotImplementedException("RVA 0x4e71b04");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e74c90");
-        public FloatingChestBottomPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestBottomPanelController..ctor"); }
+        public FloatingChestBottomPanelController() { }
     }
 }

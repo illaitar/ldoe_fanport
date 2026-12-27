@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Dialogs.Seasons
         public global::UnityEngine.UI.Image ResourceImage;
         public global::TMPro.CustomText ShopLeftTime;
         public global::Assets.Core.Game.Dialogs.Seasons.SeasonDialogSelectTabAssociation[] SelectTabAssociations;
-        public SeasonDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.SeasonDialogContainer..ctor"); }
+        public SeasonDialogContainer() { }
     }
 }

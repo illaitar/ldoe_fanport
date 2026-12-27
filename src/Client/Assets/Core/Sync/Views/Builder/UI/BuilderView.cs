@@ -39,6 +39,6 @@ namespace Assets.Core.Sync.Views.Builder.UI
         public override void SetActive(bool active) => throw new global::System.NotImplementedException("RVA 0x54b0230");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x54b025c");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x54b02fc");
-        public BuilderView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Builder.UI.BuilderView..ctor"); }
+        public BuilderView() { }
     }
 }

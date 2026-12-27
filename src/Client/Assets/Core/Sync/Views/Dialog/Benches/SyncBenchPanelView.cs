@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views.Dialog.Benches
         public void SetName(string term) => throw new global::System.NotImplementedException("RVA 0x5485c14");
         public void SetSelection(bool active) => throw new global::System.NotImplementedException("RVA 0x5485c2c");
         public void SetLocked(bool value) => throw new global::System.NotImplementedException("RVA 0x5485c38");
-        public SyncBenchPanelView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Benches.SyncBenchPanelView..ctor"); }
+        public SyncBenchPanelView() { }
     }
 }

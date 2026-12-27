@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         private void OnBusinessGradeCountChanged(int arg1, int arg2) => throw new global::System.NotImplementedException("RVA 0x5668d50");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5668d54");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5668ecc");
-        public SyncRentingOutMinimapIconDecorController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncRentingOutMinimapIconDecorController..ctor"); }
+        public SyncRentingOutMinimapIconDecorController() { }
     }
 }

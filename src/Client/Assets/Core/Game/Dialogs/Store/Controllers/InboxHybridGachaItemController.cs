@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Dialogs.Store.Controllers
         private void OnExpiringTsChanged(string id, long oldvalue, long newvalue) => throw new global::System.NotImplementedException("RVA 0x4e23458");
         private void UpdateTimeLabel() => throw new global::System.NotImplementedException("RVA 0x4e22cd8");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4e2345c");
-        public InboxHybridGachaItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.Controllers.InboxHybridGachaItemController..ctor"); }
+        public InboxHybridGachaItemController() { }
     }
 }

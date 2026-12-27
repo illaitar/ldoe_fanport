@@ -33,6 +33,6 @@ namespace Assets.Core.Game.Shop.Views.SyncDaily
         private void OnButtonClicked() => throw new global::System.NotImplementedException("RVA 0x4891358");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x4891374");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x4891438");
-        public DailyShopGiftSlotView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.SyncDaily.DailyShopGiftSlotView..ctor"); }
+        public DailyShopGiftSlotView() { }
     }
 }

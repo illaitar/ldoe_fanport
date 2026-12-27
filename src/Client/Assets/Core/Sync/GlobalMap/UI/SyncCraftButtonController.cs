@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.GlobalMap.UI
         protected override void StateDeactivated() => throw new global::System.NotImplementedException("RVA 0x550a3c8");
         private void OnInventoryHide(string dialogId) => throw new global::System.NotImplementedException("RVA 0x550a624");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x550a7b0");
-        public SyncCraftButtonController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.UI.SyncCraftButtonController..ctor"); }
+        public SyncCraftButtonController() { }
     }
 }

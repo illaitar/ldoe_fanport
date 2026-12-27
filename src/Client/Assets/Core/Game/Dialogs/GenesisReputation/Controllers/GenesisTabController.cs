@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Controllers
         public void SetTabState(global::Assets.Core.Game.Dialogs.GenesisReputation.Controllers.GenesisTabState state) => throw new global::System.NotImplementedException("RVA 0x5175a7c");
         private void OnTabButtonClick() => throw new global::System.NotImplementedException("RVA 0x5175b38");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5175b58");
-        public GenesisTabController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Controllers.GenesisTabController..ctor"); }
+        public GenesisTabController() { }
     }
 }

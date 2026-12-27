@@ -43,6 +43,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4fbd97c");
         private void InnerDispose() => throw new global::System.NotImplementedException("RVA 0x4fbc2ac");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x4fbd9fc");
-        public MidSeasonDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonDialog..ctor"); }
+        public MidSeasonDialog() { }
     }
 }

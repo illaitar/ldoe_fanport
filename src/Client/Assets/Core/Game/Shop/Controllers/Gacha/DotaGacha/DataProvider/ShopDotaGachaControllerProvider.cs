@@ -30,7 +30,7 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha.DataProvider
         }
         public int Count { get; private set; }
         public global::Assets.Core.Game.Battle.Gui.Tooltip.TooltipProviders.ITooltipProvider TooltipProvider { get; }
-        public ShopDotaGachaControllerProvider(global::Assets.Core.Manager.GameManager gameManager, string gachaId) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha.DataProvider.ShopDotaGachaControllerProvider..ctor"); }
+        public ShopDotaGachaControllerProvider(global::Assets.Core.Manager.GameManager gameManager, string gachaId) { }
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x4999160");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x49996ec");
         public bool Check() => throw new global::System.NotImplementedException("RVA 0x4999ac0");

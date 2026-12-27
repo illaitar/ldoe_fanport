@@ -26,6 +26,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         public void StopAnimation() => throw new global::System.NotImplementedException("RVA 0x49cf388");
         public void SetOverflow(int overhead) => throw new global::System.NotImplementedException("RVA 0x49cf49c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49c8b68");
-        public ShopPackDialogItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackDialogItemController..ctor"); }
+        public ShopPackDialogItemController() { }
     }
 }

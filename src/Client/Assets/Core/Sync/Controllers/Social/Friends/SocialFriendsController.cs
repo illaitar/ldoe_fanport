@@ -29,7 +29,7 @@ namespace Assets.Core.Sync.Controllers.Social.Friends
         {
             get => throw new global::System.NotImplementedException("RVA 0x55b6d40");
         }
-        public SocialFriendsController(global::Assets.Core.Sync.Controllers.Social.Friends.SocialFriendsControllerContext context, global::Assets.Core.Sync.Views.Social.Friends.SocialFriendsView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Friends.SocialFriendsController..ctor"); }
+        public SocialFriendsController(global::Assets.Core.Sync.Controllers.Social.Friends.SocialFriendsControllerContext context, global::Assets.Core.Sync.Views.Social.Friends.SocialFriendsView view) { }
         private void AddFriend(global::LdoeClient.Models.Friends.IFriendModel friendModel) => throw new global::System.NotImplementedException("RVA 0x55b626c");
         private void OnFriendAdded(global::LdoeClient.Models.Friends.IFriendModel friendModel) => throw new global::System.NotImplementedException("RVA 0x55b6430");
         private void OnFriendRemoved(global::LdoeClient.Models.Friends.IFriendModel friendModel) => throw new global::System.NotImplementedException("RVA 0x55b69e8");

@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Shop.Views.Abonement
     public class RewardsBoxBestRewardsDescription : global::Assets.Core.Game.Shop.Views.Abonement.IHeaderBestRewardsDescription
     {
         public string Type { get; }
-        public RewardsBoxBestRewardsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Abonement.RewardsBoxBestRewardsDescription..ctor"); }
+        public RewardsBoxBestRewardsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

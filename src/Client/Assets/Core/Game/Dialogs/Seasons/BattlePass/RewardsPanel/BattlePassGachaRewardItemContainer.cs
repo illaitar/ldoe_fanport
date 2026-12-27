@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         public float LockedAlpha;
         public float UnlockedAlpha;
         public global::UnityEngine.Material StandardItemMaterial;
-        public BattlePassGachaRewardItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassGachaRewardItemContainer..ctor"); }
+        public BattlePassGachaRewardItemContainer() { }
     }
 }

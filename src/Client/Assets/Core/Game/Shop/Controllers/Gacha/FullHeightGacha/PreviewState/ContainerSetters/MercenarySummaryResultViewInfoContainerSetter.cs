@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.C
     {
         public override void SetView(global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.IFullHeightGachaRewardResultContainer container, global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.ItemViewInfos.IMercenaryFullHeightGachaItemViewInfo<global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.IFullHeightGachaRewardResultContainer> viewInfo, global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x498a458");
         public override void SetTooltip(global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.IFullHeightGachaRewardResultContainer container, global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.ItemViewInfos.IMercenaryFullHeightGachaItemViewInfo<global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.IFullHeightGachaRewardResultContainer> viewInfo, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView) => throw new global::System.NotImplementedException("RVA 0x498a6e0");
-        public MercenarySummaryResultViewInfoContainerSetter() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.PreviewState.ContainerSetters.MercenarySummaryResultViewInfoContainerSetter..ctor"); }
+        public MercenarySummaryResultViewInfoContainerSetter() { }
     }
 }

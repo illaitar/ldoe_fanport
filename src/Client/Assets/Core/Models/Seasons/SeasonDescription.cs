@@ -23,6 +23,6 @@ namespace Assets.Core.Models.Seasons
         public global::Assets.Core.Models.Seasons.SeasonCircuit GetCircuit(global::Assets.Core.Models.Shop.ShopAbonement.Circuit circuit) => throw new global::System.NotImplementedException("RVA 0x5c08488");
         public string GetPremiumShopPackId(global::Assets.Core.Models.Shop.ShopAbonement.Circuit circuit) => throw new global::System.NotImplementedException("RVA 0x5c084e0");
         public string GetSkipLevelShopPackId(global::Assets.Core.Models.Shop.ShopAbonement.Circuit circuit) => throw new global::System.NotImplementedException("RVA 0x5c08544");
-        public SeasonDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Seasons.SeasonDescription..ctor"); }
+        public SeasonDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

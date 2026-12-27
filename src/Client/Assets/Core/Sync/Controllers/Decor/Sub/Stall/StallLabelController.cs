@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.Stall
         private readonly string _stallId;
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56700cc");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56700d0");
-        public StallLabelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.Stall.StallLabelController..ctor"); }
+        public StallLabelController() { }
     }
 }

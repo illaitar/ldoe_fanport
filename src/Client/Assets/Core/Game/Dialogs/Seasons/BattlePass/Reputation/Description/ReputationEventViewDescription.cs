@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description
     public class ReputationEventViewDescription
     {
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ReputationEventNpcViewDescription> Items { get; }
-        public ReputationEventViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ReputationEventViewDescription..ctor"); }
+        public ReputationEventViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

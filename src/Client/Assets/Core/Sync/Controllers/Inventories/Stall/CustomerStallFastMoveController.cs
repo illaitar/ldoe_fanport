@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
         private readonly global::LdoeClient.Models.Battle.Stalls.IStallItemsModel _stallItemsModel;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogs;
         private readonly global::LdoeClient.Models.Fields.IResourceField _buyResource;
-        public CustomerStallFastMoveController(global::LdoeClient.Models.Inventories.IInventoryModel backpack, global::LdoeClient.Models.Battle.Stalls.IStallModel stall, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs, global::LdoeClient.Models.Fields.IResourceField buyResource) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.CustomerStallFastMoveController..ctor"); }
+        public CustomerStallFastMoveController(global::LdoeClient.Models.Inventories.IInventoryModel backpack, global::LdoeClient.Models.Battle.Stalls.IStallModel stall, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs, global::LdoeClient.Models.Fields.IResourceField buyResource) { }
         private void OnFastMovedToBackpack(global::LdoeClient.Models.Battle.Stalls.IStallItemModel item) => throw new global::System.NotImplementedException("RVA 0x561c810");
         private bool CheckCanBuy(global::LdoeClient.Models.Battle.Stalls.IStallItemModel item) => throw new global::System.NotImplementedException("RVA 0x561ca88");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x561cbb4");

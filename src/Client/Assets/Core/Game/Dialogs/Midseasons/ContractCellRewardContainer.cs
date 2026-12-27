@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
     {
         public global::Assets.Core.Game.UI.State.StateGroup GlowState;
         public global::Assets.Core.Game.UI.State.StateGroup ConditionState;
-        public ContractCellRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.ContractCellRewardContainer..ctor"); }
+        public ContractCellRewardContainer() { }
     }
 }

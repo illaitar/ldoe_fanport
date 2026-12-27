@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Controllers.Wardrobe
         private readonly global::Assets.Core.Sync.Controllers.Wardrobe.SyncSkinsGroupController _groupController;
         private global::Models.Model.SkinGroup.ISkinGroupDescription _selectedGroupDescription;
         public event global::System.Action ChangeSkinCompleted;
-        public SyncWardrobeController(global::Assets.Core.Sync.Controllers.Wardrobe.SyncWardrobeContext context, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerModel, global::Assets.Core.Sync.Views.Wardrobe.SyncWardrobeContainer container, global::Assets.Core.Sync.Views.Wardrobe.SyncGroupsViewData viewData) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Wardrobe.SyncWardrobeController..ctor"); }
+        public SyncWardrobeController(global::Assets.Core.Sync.Controllers.Wardrobe.SyncWardrobeContext context, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerModel, global::Assets.Core.Sync.Views.Wardrobe.SyncWardrobeContainer container, global::Assets.Core.Sync.Views.Wardrobe.SyncGroupsViewData viewData) { }
         private void SelectGroup(global::Models.Model.SkinGroup.ISkinGroupDescription groupDescription) => throw new global::System.NotImplementedException("RVA 0x55374fc");
         private void OnGroupSelected(global::Models.Model.SkinGroup.ISkinGroupDescription groupDescription) => throw new global::System.NotImplementedException("RVA 0x5537544");
         private void OnChangeSkinCompleted() => throw new global::System.NotImplementedException("RVA 0x55375d0");

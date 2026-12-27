@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Builder
         private readonly global::UnityEngine.Transform _locationTransform;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.BattleEntitiesController _battleEntitiesController;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
-        protected BaseBuilderObjectController(global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::LdoeClient.Models.Builder.BuilderActionButtons builderActionButtons, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::Assets.Core.Sync.Views.Battle.Entities.BuilderEntityView view, global::UnityEngine.Transform locationTransform) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.BaseBuilderObjectController..ctor"); }
+        protected BaseBuilderObjectController(global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::LdoeClient.Models.Builder.BuilderActionButtons builderActionButtons, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::Assets.Core.Sync.Views.Battle.Entities.BuilderEntityView view, global::UnityEngine.Transform locationTransform) { }
         protected void SetToolTip(string tip) => throw new global::System.NotImplementedException("RVA 0x5691978");
         private void OnHolderSet() => throw new global::System.NotImplementedException("RVA 0x5691a30");
         private void OnHolderCleared() => throw new global::System.NotImplementedException("RVA 0x5691c54");

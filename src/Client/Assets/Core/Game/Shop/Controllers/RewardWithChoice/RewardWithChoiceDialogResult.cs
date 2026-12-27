@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Shop.Controllers.RewardWithChoice
         public string optionId { get; set; }
         public global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo { get; set; }
         public bool userChoseRandom { get; set; }
-        public RewardWithChoiceDialogResult(string optionId, global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo, bool userChoseRandom) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.RewardWithChoice.RewardWithChoiceDialogResult..ctor"); }
+        public RewardWithChoiceDialogResult(string optionId, global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo, bool userChoseRandom) { }
         public override string ToString() => throw new global::System.NotImplementedException("RVA 0x49558b8");
         protected virtual bool PrintMembers(global::System.Text.StringBuilder builder) => throw new global::System.NotImplementedException("RVA 0x49559a0");
         public static bool operator !=(global::Assets.Core.Game.Shop.Controllers.RewardWithChoice.RewardWithChoiceDialogResult left, global::Assets.Core.Game.Shop.Controllers.RewardWithChoice.RewardWithChoiceDialogResult right) => throw new global::System.NotImplementedException("RVA 0x4955ab8");
@@ -20,7 +20,7 @@ namespace Assets.Core.Game.Shop.Controllers.RewardWithChoice
         public override int GetHashCode() => throw new global::System.NotImplementedException("RVA 0x4955b14");
         public override bool Equals(object obj) => throw new global::System.NotImplementedException("RVA 0x4955cd8");
         public virtual bool Equals(global::Assets.Core.Game.Shop.Controllers.RewardWithChoice.RewardWithChoiceDialogResult other) => throw new global::System.NotImplementedException("RVA 0x4955cd8");
-        protected RewardWithChoiceDialogResult(global::Assets.Core.Game.Shop.Controllers.RewardWithChoice.RewardWithChoiceDialogResult original) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.RewardWithChoice.RewardWithChoiceDialogResult..ctor"); }
+        protected RewardWithChoiceDialogResult(global::Assets.Core.Game.Shop.Controllers.RewardWithChoice.RewardWithChoiceDialogResult original) { }
         public void Deconstruct(out string optionId, out global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo rewardInfo, out bool userChoseRandom) => throw new global::System.NotImplementedException("RVA 0x4955ee0");
     }
 }

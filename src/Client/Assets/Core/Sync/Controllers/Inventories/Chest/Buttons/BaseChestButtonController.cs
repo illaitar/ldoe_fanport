@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Chest.Buttons
         private readonly global::Assets.Core.Game.Dialogs.Craft.Controllers.LabelNotifyController _labelNotify;
         protected readonly global::LdoeClient.Callbacks.EventCallbacks _callbacks;
         protected bool _isWaiting;
-        protected BaseChestButtonController(global::UnityEngine.UI.Button button, global::Assets.Core.Game.Dialogs.Craft.Controllers.LabelNotifyController labelNotify, global::LdoeClient.Models.Inventories.IInventoryModel targetInventory, global::LdoeClient.Models.Battle.Entities.IBattleEntityModel inventoryOwner, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Chest.Buttons.BaseChestButtonController..ctor"); }
+        protected BaseChestButtonController(global::UnityEngine.UI.Button button, global::Assets.Core.Game.Dialogs.Craft.Controllers.LabelNotifyController labelNotify, global::LdoeClient.Models.Inventories.IInventoryModel targetInventory, global::LdoeClient.Models.Battle.Entities.IBattleEntityModel inventoryOwner, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel player, global::Assets.Core.Manager.ISoundManager soundManager) { }
         protected abstract bool CheckButtonAvailable();
         protected abstract void OnClick();
         private void ButtonClicked() => throw new global::System.NotImplementedException("RVA 0x563b214");

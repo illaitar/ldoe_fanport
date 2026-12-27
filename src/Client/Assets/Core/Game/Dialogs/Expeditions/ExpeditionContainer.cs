@@ -32,6 +32,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void SetBlockedLabel(string labelTerm) => throw new global::System.NotImplementedException("RVA 0x51850f8");
         public void SetExpeditionImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x5185110");
         public void SetMissionsAmount(double currentMissionCount, double maxMissionCount) => throw new global::System.NotImplementedException("RVA 0x5185128");
-        public ExpeditionContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ExpeditionContainer..ctor"); }
+        public ExpeditionContainer() { }
     }
 }

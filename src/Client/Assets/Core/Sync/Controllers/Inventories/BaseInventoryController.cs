@@ -17,7 +17,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::Assets.Core.Sync.Controllers.Inventories.InventoriesItemManager _itemManager;
         protected readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogs;
         private readonly global::LdoeClient.Models.Battle.Business.IBusinessModel _business;
-        protected BaseInventoryController(global::LdoeClient.Models.Inventories.IInventoryModel model, global::Assets.Core.Sync.Views.Inventories.BaseInventoryView view, global::Assets.Core.Sync.Controllers.Inventories.InventoriesContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.BaseInventoryController..ctor"); }
+        protected BaseInventoryController(global::LdoeClient.Models.Inventories.IInventoryModel model, global::Assets.Core.Sync.Views.Inventories.BaseInventoryView view, global::Assets.Core.Sync.Controllers.Inventories.InventoriesContext context) { }
         protected abstract void CreateSlotControllers();
         private void OnSlotSelected(global::LdoeClient.Models.Inventories.InventorySlotValue oldItem, global::LdoeClient.Models.Inventories.InventorySlotValue newItem) => throw new global::System.NotImplementedException("RVA 0x55fad3c");
         private void OnSlotClick(global::LdoeClient.Models.Inventories.ISlotModel slot) => throw new global::System.NotImplementedException("RVA 0x55faff0");

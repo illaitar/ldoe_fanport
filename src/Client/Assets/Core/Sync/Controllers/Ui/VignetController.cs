@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Ui
         private readonly global::LdoeClient.Models.Battle.IHealthModel _healthModel;
         private readonly global::Assets.Core.Game.Battle.Gui.DamageVignetteController _vignette;
         private readonly global::Assets.Core.Game.Dialogs.DialogsController _dialogsController;
-        public VignetController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::Assets.Core.Game.Dialogs.DialogsController dialogsController, global::Assets.Core.Game.Battle.Gui.DamageVignetteController vignette) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.VignetController..ctor"); }
+        public VignetController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::Assets.Core.Game.Dialogs.DialogsController dialogsController, global::Assets.Core.Game.Battle.Gui.DamageVignetteController vignette) { }
         private void OnDamageReceived() => throw new global::System.NotImplementedException("RVA 0x5548a14");
         private void OnCriticalHealthChanged() => throw new global::System.NotImplementedException("RVA 0x5548a50");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5548a8c");

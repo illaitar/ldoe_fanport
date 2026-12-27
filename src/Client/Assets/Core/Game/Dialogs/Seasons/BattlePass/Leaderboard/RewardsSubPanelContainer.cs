@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard
         public global::TMPro.CustomText Description;
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.LeaderboardRewardController> RewardControllers;
         public global::Assets.Core.Game.Battle.Gui.InventoryUI.ButtonContainer ClaimButton;
-        public RewardsSubPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.RewardsSubPanelContainer..ctor"); }
+        public RewardsSubPanelContainer() { }
     }
 }

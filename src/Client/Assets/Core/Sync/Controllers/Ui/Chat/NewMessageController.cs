@@ -11,8 +11,8 @@ namespace Assets.Core.Sync.Controllers.Ui.Chat
         private readonly global::System.Collections.Generic.Dictionary<string, global::Core.Sync.Controllers.Ui.Chat.Tabs.IChatTabController> _tabs;
         private readonly global::Core.Sync.Controllers.Ui.Chat.Tabs.PmChatTabController _pmTabController;
         private string _currentTab;
-        public NewMessageController(global::LdoeClient.Models.Chat.IChatsModel chatsModel, global::Core.Sync.Controllers.Ui.UiSelectController uiTabsController, global::Core.Sync.Controllers.Ui.Chat.ChatFriendsListController chatFriendsListController, global::System.Collections.Generic.Dictionary<string, global::Core.Sync.Controllers.Ui.Chat.Tabs.IChatTabController> tabs, string currentTab) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Chat.NewMessageController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5570b84");
+        public NewMessageController(global::LdoeClient.Models.Chat.IChatsModel chatsModel, global::Core.Sync.Controllers.Ui.UiSelectController uiTabsController, global::Core.Sync.Controllers.Ui.Chat.ChatFriendsListController chatFriendsListController, global::System.Collections.Generic.Dictionary<string, global::Core.Sync.Controllers.Ui.Chat.Tabs.IChatTabController> tabs, string currentTab) { }
+        private void Update() { }
         private void OnOpenFriend(global::LdoeClient.Models.Friends.IFriendModel obj) => throw new global::System.NotImplementedException("RVA 0x55712cc");
         private void OnChatModelUpdated() => throw new global::System.NotImplementedException("RVA 0x55712d0");
         private void OnChatRemoved() => throw new global::System.NotImplementedException("RVA 0x55712d4");

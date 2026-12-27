@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall.Notifications
         private readonly global::Client.Models.References.References _references;
         private readonly global::Framework.Legacy.Ecs.Timers.ITimers _timers;
         private global::Assets.Core.Sync.Controllers.Inventories.Stall.Notifications.StallNotificationController _observableStallController;
-        public HomeStallsNotificationController(global::LdoeClient.Models.Battle.Stalls.IStallsModel stalls, global::Client.Auth.Session.IGameSessionSource auth, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel notification, global::Client.Models.References.References references, global::Framework.Legacy.Ecs.Timers.ITimers timers) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.Notifications.HomeStallsNotificationController..ctor"); }
+        public HomeStallsNotificationController(global::LdoeClient.Models.Battle.Stalls.IStallsModel stalls, global::Client.Auth.Session.IGameSessionSource auth, global::Assets.Core.Models.Sync.Notifications.SideNotificationModel notification, global::Client.Models.References.References references, global::Framework.Legacy.Ecs.Timers.ITimers timers) { }
         private void UpdateController() => throw new global::System.NotImplementedException("RVA 0x562c900");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x562ce58");
         private void OnStallsChanged(global::LdoeClient.Models.Battle.Stalls.IStallModel stall) => throw new global::System.NotImplementedException("RVA 0x562cfdc");

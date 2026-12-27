@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.AutoPass
         private global::UnityEngine.GameObject _quickPointLabelObject;
         public void SetQuickTournamentPoint(string prefix, long points) => throw new global::System.NotImplementedException("RVA 0x54c5908");
         public void ShowPoint(bool showQuickTournament) => throw new global::System.NotImplementedException("RVA 0x54c599c");
-        public AutoPassRatingPointsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.AutoPass.AutoPassRatingPointsView..ctor"); }
+        public AutoPassRatingPointsView() { }
     }
 }

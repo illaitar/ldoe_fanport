@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Builder.UI
         private readonly global::UnityEngine.RectTransform _tabParent;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
         private global::Assets.Core.Sync.Views.Builder.UI.BuilderGroupTabView _view;
-        public TabGroupBuilderController(global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiInputModel, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::Assets.Core.Sync.Controllers.Builder.UI.ITabGroupBuilderDescription description, global::UnityEngine.RectTransform tabParent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.UI.TabGroupBuilderController..ctor"); }
+        public TabGroupBuilderController(global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiInputModel, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::Assets.Core.Sync.Controllers.Builder.UI.ITabGroupBuilderDescription description, global::UnityEngine.RectTransform tabParent) { }
         private void CreateView() => throw new global::System.NotImplementedException("RVA 0x56a5928");
         private void OnGroupChanged() => throw new global::System.NotImplementedException("RVA 0x56a5c30");
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x56a5d74");

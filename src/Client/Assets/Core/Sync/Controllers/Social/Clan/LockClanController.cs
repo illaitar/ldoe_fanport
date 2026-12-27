@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan
     public class LockClanController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::Assets.Core.Sync.Views.Social.Clan.LockClanView _view;
-        public LockClanController(global::Assets.Core.Sync.Views.Social.Clan.LockClanView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.LockClanController..ctor"); }
+        public LockClanController(global::Assets.Core.Sync.Views.Social.Clan.LockClanView view) { }
         public void Setup(string captionTerm, string descriptionTerm) => throw new global::System.NotImplementedException("RVA 0x55c1778");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55c1860");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55c1880");

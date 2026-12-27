@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.BuilderShop
     public class BuilderShopSlotsController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Sync.Controllers.Decor.Sub.BuilderShop.BuilderShopSlotController> _controllers;
-        public BuilderShopSlotsController(global::LdoeClient.Models.BuilderShop.IBuilderShopModel shopModel, global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.BuilderShop.BuilderShopSlotView> views, global::Assets.Core.Sync.Views.FurnitureViewGenerator furnitureViewGenerator, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Manager.IObjectsCacheManager cacheManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.BuilderShop.BuilderShopSlotsController..ctor"); }
+        public BuilderShopSlotsController(global::LdoeClient.Models.BuilderShop.IBuilderShopModel shopModel, global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.BuilderShop.BuilderShopSlotView> views, global::Assets.Core.Sync.Views.FurnitureViewGenerator furnitureViewGenerator, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Manager.IObjectsCacheManager cacheManager) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56747ec");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56748f0");
     }

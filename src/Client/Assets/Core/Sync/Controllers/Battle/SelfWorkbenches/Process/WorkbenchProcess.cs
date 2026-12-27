@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process
     {
         private readonly global::LdoeClient.Models.Battle.Entities.IWorkbenchProcessModel _model;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.IWorkbenchProcessComponent _view;
-        public WorkbenchProcess(global::LdoeClient.Models.Battle.Entities.IWorkbenchProcessModel model, global::Assets.Core.Sync.Views.Battle.Entities.Components.IWorkbenchProcessComponent view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process.WorkbenchProcess..ctor"); }
+        public WorkbenchProcess(global::LdoeClient.Models.Battle.Entities.IWorkbenchProcessModel model, global::Assets.Core.Sync.Views.Battle.Entities.Components.IWorkbenchProcessComponent view) { }
         void global::Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process.IProcess.StartProcess() => throw new global::System.NotImplementedException("RVA 0x56f5860");
         void global::Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process.IProcess.StopProcess() => throw new global::System.NotImplementedException("RVA 0x56f5ae4");
     }

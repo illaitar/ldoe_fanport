@@ -36,6 +36,6 @@ namespace Assets.Core.Sync.Views.Battle
         public void HasWorkbench() => throw new global::System.NotImplementedException("RVA 0x54b31e4");
         public void SetMinimapIconEnable(bool value) => throw new global::System.NotImplementedException("RVA 0x54b3220");
         public void SetMinimapIconHighlightEnable(bool value) => throw new global::System.NotImplementedException("RVA 0x54b322c");
-        public WorkbenchSlotView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.WorkbenchSlotView..ctor"); }
+        public WorkbenchSlotView() { }
     }
 }

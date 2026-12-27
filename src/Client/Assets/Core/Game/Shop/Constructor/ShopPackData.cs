@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Shop.Constructor
         public global::UnityEngine.Sprite StaticImage;
         public global::Assets.Core.Game.Shop.Constructor.ShopLayoutScheme LayoutScheme;
         public global::Assets.Core.Game.Shop.Constructor.ShopSizeTypeParams SizeParams;
-        public ShopPackData() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.ShopPackData..ctor"); }
+        public ShopPackData() { }
     }
 }

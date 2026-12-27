@@ -51,6 +51,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void SetLoaderFraction(global::UnityEngine.Sprite fractionIcon) => throw new global::System.NotImplementedException("RVA 0x5196154");
         public void InitObjectDrawer(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.IItemTooltipDescription objectDescription) => throw new global::System.NotImplementedException("RVA 0x51961ec");
         public void DisposeObjectDrawer() => throw new global::System.NotImplementedException("RVA 0x5196288");
-        public MercenarySlotContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.MercenarySlotContainer..ctor"); }
+        public MercenarySlotContainer() { }
     }
 }

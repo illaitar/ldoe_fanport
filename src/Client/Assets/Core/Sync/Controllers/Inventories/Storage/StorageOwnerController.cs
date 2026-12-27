@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Storage
     {
         private readonly global::Assets.Core.Sync.Views.Inventories.Storage.StorageOwnerView _view;
         private readonly global::LdoeClient.Models.Battle.Entities.Storage.IStorageModel _storage;
-        public StorageOwnerController(global::Assets.Core.Sync.Views.Inventories.Storage.StorageOwnerView view, global::LdoeClient.Models.Battle.Entities.Storage.IStorageModel storage) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Storage.StorageOwnerController..ctor"); }
+        public StorageOwnerController(global::Assets.Core.Sync.Views.Inventories.Storage.StorageOwnerView view, global::LdoeClient.Models.Battle.Entities.Storage.IStorageModel storage) { }
         private void UpdateOwner() => throw new global::System.NotImplementedException("RVA 0x5616e74");
         private void OnSelectedChanged(global::LdoeClient.Models.Battle.Entities.Storage.IStorageInventoryModel storageInventoryModel) => throw new global::System.NotImplementedException("RVA 0x5617064");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5617068");

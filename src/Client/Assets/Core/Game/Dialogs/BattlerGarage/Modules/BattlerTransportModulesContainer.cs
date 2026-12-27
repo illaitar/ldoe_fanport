@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.Modules
     public class BattlerTransportModulesContainer : global::UnityEngine.MonoBehaviour
     {
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.BattlerGarage.Modules.BattlerTransportModuleItemController> Modules;
-        public BattlerTransportModulesContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.Modules.BattlerTransportModulesContainer..ctor"); }
+        public BattlerTransportModulesContainer() { }
     }
 }

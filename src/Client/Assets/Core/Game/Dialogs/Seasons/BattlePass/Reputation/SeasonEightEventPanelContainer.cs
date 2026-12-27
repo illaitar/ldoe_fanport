@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         [global::UnityEngine.SpaceAttribute]
         public global::TMPro.CustomText CurrencyText;
         public global::UnityEngine.UI.Image CurrencyIcon;
-        public SeasonEightEventPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.SeasonEightEventPanelContainer..ctor"); }
+        public SeasonEightEventPanelContainer() { }
     }
 }

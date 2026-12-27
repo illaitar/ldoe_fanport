@@ -7,10 +7,10 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers
     {
         private readonly global::LdoeClient.Models.Fields.HealthResourceField _health;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent _targetTriggersComponent;
-        public BuildingTargetTriggersController(global::LdoeClient.Models.Fields.HealthResourceField health, global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent targetTriggersComponent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers.BuildingTargetTriggersController..ctor"); }
+        public BuildingTargetTriggersController(global::LdoeClient.Models.Fields.HealthResourceField health, global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent targetTriggersComponent) { }
         public void ServerRemove(bool isBattleEndClear) => throw new global::System.NotImplementedException("RVA 0x574d134");
         private void OnValueChanged(string entityId, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x574d19c");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x574d1f4");
+        private void Update() { }
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x574d280");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x574d32c");
     }

@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Metro
         private readonly global::LdoeClient.Models.Battle.IFindBattleModel _findBattleModel;
         private readonly global::LdoeClient.Models.Battle.IBattleModel _battleModel;
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
-        public EnterMetroHomeButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView view, global::LdoeClient.Models.Metro.IMetroEntranceModel model, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Metro.EnterMetroHomeButtonController..ctor"); }
+        public EnterMetroHomeButtonController(global::Assets.Core.Sync.GlobalMap.UI.SyncWaitingButtonView view, global::LdoeClient.Models.Metro.IMetroEntranceModel model, global::LdoeClient.Models.Battle.IFindBattleModel findBattleModel, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void OnFail(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x55f53fc");
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x55f5418");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55f54fc");

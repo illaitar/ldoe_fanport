@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Controllers.Ui.Skins
         {
             get => throw new global::System.NotImplementedException("RVA 0x5559f84");
         }
-        public StallSkinDescriptionProvider(global::Assets.Core.Models.Sync.SyncStallSkinsViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Skins.StallSkinDescriptionProvider..ctor"); }
+        public StallSkinDescriptionProvider(global::Assets.Core.Models.Sync.SyncStallSkinsViewDescription viewDescription) { }
     }
 }

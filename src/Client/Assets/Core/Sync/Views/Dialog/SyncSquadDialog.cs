@@ -23,6 +23,6 @@ namespace Assets.Core.Sync.Views.Dialog
         private void OnCloseInitiated() => throw new global::System.NotImplementedException("RVA 0x5457b24");
         private void Activate() => throw new global::System.NotImplementedException("RVA 0x545745c");
         private void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5457ae8");
-        public SyncSquadDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncSquadDialog..ctor"); }
+        public SyncSquadDialog() { }
     }
 }

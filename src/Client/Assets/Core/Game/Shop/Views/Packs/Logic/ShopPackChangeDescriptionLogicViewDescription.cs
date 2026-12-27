@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
     {
         public string Description { get; private set; }
         public string DescriptionArgument { get; private set; }
-        public ShopPackChangeDescriptionLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackChangeDescriptionLogicViewDescription..ctor"); }
+        public ShopPackChangeDescriptionLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

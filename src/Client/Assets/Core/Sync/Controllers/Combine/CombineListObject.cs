@@ -17,7 +17,7 @@ namespace Assets.Core.Sync.Controllers.Combine
         {
             get => throw new global::System.NotImplementedException("RVA 0x568b398");
         }
-        public CombineListObject(global::Assets.Core.Sync.Views.Scenes.SyncSceneView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Combine.CombineListObject..ctor"); }
+        public CombineListObject(global::Assets.Core.Sync.Views.Scenes.SyncSceneView view) { }
         public void Recombine(bool force) => throw new global::System.NotImplementedException("RVA 0x568a724");
         public bool Add(global::Assets.Core.Sync.Views.Combine.ICombineContext view) => throw new global::System.NotImplementedException("RVA 0x568ad90");
         public bool Remove(global::Assets.Core.Sync.Views.Combine.ICombineContext view) => throw new global::System.NotImplementedException("RVA 0x568afa8");

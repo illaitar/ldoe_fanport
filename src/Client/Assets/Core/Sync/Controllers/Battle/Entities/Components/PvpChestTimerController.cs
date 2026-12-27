@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::LdoeClient.Models.Battle.ITickModel _tickModel;
         private readonly global::LdoeClient.Models.ILongTsModel _timer;
         private readonly global::Framework.Legacy.Core.Now.INow _now;
-        public PvpChestTimerController(global::Assets.Core.Sync.Views.Battle.Entities.Components.PvpChestTimerComponent timerComponent, global::LdoeClient.Models.Battle.Entities.IPvpChestEntityModel entity, global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext context) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.PvpChestTimerController..ctor"); }
+        public PvpChestTimerController(global::Assets.Core.Sync.Views.Battle.Entities.Components.PvpChestTimerComponent timerComponent, global::LdoeClient.Models.Battle.Entities.IPvpChestEntityModel entity, global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext context) { }
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x57497c8");
         private void OnTimerElapsed() => throw new global::System.NotImplementedException("RVA 0x5749960");
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x5749b08");

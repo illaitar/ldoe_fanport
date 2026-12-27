@@ -111,6 +111,6 @@ namespace Assets.Core.Sync.GlobalMap
         private void Activate() => throw new global::System.NotImplementedException("RVA 0x55032d0");
         private void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5503954");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5504050");
-        public SyncGlobalMapController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.SyncGlobalMapController..ctor"); }
+        public SyncGlobalMapController() { }
     }
 }

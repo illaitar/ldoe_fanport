@@ -14,7 +14,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         public double CreationTs { get; set; }
         public string DescriptionId { get; set; }
         public string SeasonLabel { get; set; }
-        public SeasonTimelineData(string StorageId, string storageResetKey, double CreationTs, string DescriptionId, string SeasonLabel) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.SeasonTimelineData..ctor"); }
+        public SeasonTimelineData(string StorageId, string storageResetKey, double CreationTs, string DescriptionId, string SeasonLabel) { }
         public override string ToString() => throw new global::System.NotImplementedException("RVA 0x4e30b0c");
         protected virtual bool PrintMembers(global::System.Text.StringBuilder builder) => throw new global::System.NotImplementedException("RVA 0x4e30bf4");
         public static bool operator !=(global::Assets.Core.Game.Dialogs.Seasons.BattlePass.SeasonTimelineData left, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.SeasonTimelineData right) => throw new global::System.NotImplementedException("RVA 0x4e30d64");
@@ -22,7 +22,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass
         public override int GetHashCode() => throw new global::System.NotImplementedException("RVA 0x4e30dc0");
         public override bool Equals(object obj) => throw new global::System.NotImplementedException("RVA 0x4e30f40");
         public virtual bool Equals(global::Assets.Core.Game.Dialogs.Seasons.BattlePass.SeasonTimelineData other) => throw new global::System.NotImplementedException("RVA 0x4e30f40");
-        protected SeasonTimelineData(global::Assets.Core.Game.Dialogs.Seasons.BattlePass.SeasonTimelineData original) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.SeasonTimelineData..ctor"); }
+        protected SeasonTimelineData(global::Assets.Core.Game.Dialogs.Seasons.BattlePass.SeasonTimelineData original) { }
         public void Deconstruct(out string StorageId, out string storageResetKey, out double CreationTs, out string DescriptionId, out string SeasonLabel) => throw new global::System.NotImplementedException("RVA 0x4e31220");
     }
 }

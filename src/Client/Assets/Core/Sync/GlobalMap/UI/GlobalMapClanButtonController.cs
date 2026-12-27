@@ -22,6 +22,6 @@ namespace Assets.Core.Sync.GlobalMap.UI
         private void UpdateNewMessages() => throw new global::System.NotImplementedException("RVA 0x5509034");
         protected override void StateDeactivated() => throw new global::System.NotImplementedException("RVA 0x5509158");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x5509298");
-        public GlobalMapClanButtonController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.UI.GlobalMapClanButtonController..ctor"); }
+        public GlobalMapClanButtonController() { }
     }
 }

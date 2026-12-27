@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Utils
         private readonly global::System.Collections.Generic.List<string> _logs;
         private string _header;
         private int _part;
-        public CsvLogger(string filename = "", string basePath = "", string separator = ";") { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.CsvLogger..ctor"); }
+        public CsvLogger(string filename = "", string basePath = "", string separator = ";") { }
         public void SetHeader(string[] list) => throw new global::System.NotImplementedException("RVA 0x54c8cb0");
         public void Add(object[] list) => throw new global::System.NotImplementedException("RVA 0x54c8d78");
         public void Save() => throw new global::System.NotImplementedException("RVA 0x54c8ee4");

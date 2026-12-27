@@ -50,6 +50,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::Assets.Core.Game.UI.State.StateElementBase SelectButtonPreloaderState { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Game.Dialogs.Coop.CoopEquipmentSetPerkContainer PerkContainer { get; private set; }
-        public CoopEquipmentSetContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopEquipmentSetContainer..ctor"); }
+        public CoopEquipmentSetContainer() { }
     }
 }

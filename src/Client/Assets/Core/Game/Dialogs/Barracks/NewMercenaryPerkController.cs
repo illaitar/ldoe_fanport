@@ -27,6 +27,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         private void Hide() => throw new global::System.NotImplementedException("RVA 0x52be11c");
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x52be15c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52be180");
-        public NewMercenaryPerkController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.NewMercenaryPerkController..ctor"); }
+        public NewMercenaryPerkController() { }
     }
 }

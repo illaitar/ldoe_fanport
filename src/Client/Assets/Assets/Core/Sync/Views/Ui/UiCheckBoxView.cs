@@ -21,6 +21,6 @@ namespace Assets.Assets.Core.Sync.Views.Ui
         public void Select(bool isSelected) => throw new global::System.NotImplementedException("RVA 0x53d34b8");
         public void Enable(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x53d34f0");
         public void OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x53d3514");
-        public UiCheckBoxView() { throw new global::System.NotImplementedException("RVA Assets.Assets.Core.Sync.Views.Ui.UiCheckBoxView..ctor"); }
+        public UiCheckBoxView() { }
     }
 }

@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::TMPro.CustomText PlayersCount { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::UnityEngine.UI.Button GoToPartyButton { get; private set; }
-        public CoopJoinPartyButtonContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopJoinPartyButtonContainer..ctor"); }
+        public CoopJoinPartyButtonContainer() { }
     }
 }

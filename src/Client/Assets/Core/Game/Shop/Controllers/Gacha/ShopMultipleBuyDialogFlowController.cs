@@ -14,7 +14,7 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha
         {
             get => throw new global::System.NotImplementedException("RVA 0x4970588");
         }
-        public ShopMultipleBuyDialogFlowController(global::Assets.Core.Manager.GameManager manager, global::System.Action onDialogHidden = default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.ShopMultipleBuyDialogFlowController..ctor"); }
+        public ShopMultipleBuyDialogFlowController(global::Assets.Core.Manager.GameManager manager, global::System.Action onDialogHidden = default) { }
         public bool Show(global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription packViewDescription, global::System.Collections.Generic.IList<global::Assets.Core.Game.Shop.Payment.IPayment> payments, global::System.Collections.Generic.IDictionary<string, object> param = default) => throw new global::System.NotImplementedException("RVA 0x49634c0");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x4970634");
         private void OnSecondRateTick() => throw new global::System.NotImplementedException("RVA 0x4970850");

@@ -14,6 +14,6 @@ namespace Assets.Assets.Core.Sync.Views.Ui
             get => throw new global::System.NotImplementedException("RVA 0x53d317c");
         }
         public void SetActiveIcon(bool active) => throw new global::System.NotImplementedException("RVA 0x53d3184");
-        public LocationLootView() { throw new global::System.NotImplementedException("RVA Assets.Assets.Core.Sync.Views.Ui.LocationLootView..ctor"); }
+        public LocationLootView() { }
     }
 }

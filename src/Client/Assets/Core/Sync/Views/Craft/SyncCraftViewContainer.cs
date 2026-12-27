@@ -23,6 +23,6 @@ namespace Assets.Core.Sync.Views.Craft
         }
         public void SetContentInteractable(bool value) => throw new global::System.NotImplementedException("RVA 0x54aca54");
         public void SetCountRecipes(string recipeHeader) => throw new global::System.NotImplementedException("RVA 0x54aca70");
-        public SyncCraftViewContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Craft.SyncCraftViewContainer..ctor"); }
+        public SyncCraftViewContainer() { }
     }
 }

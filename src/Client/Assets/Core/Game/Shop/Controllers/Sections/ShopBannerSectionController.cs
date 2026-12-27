@@ -20,16 +20,16 @@ namespace Assets.Core.Game.Shop.Controllers.Sections
         private double _lastSwipeTs;
         private global::Assets.Core.Game.Shop.Controllers.Sections.ShopBannerSectionController.AutoScrollDirection _currentAutoDirection;
         public override void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Sections.ShopSectionViewDescription viewDescription) => throw new global::System.NotImplementedException("RVA 0x494d2cc");
-        private void OnEnable() => throw new global::System.NotImplementedException("RVA 0x494d624");
+        private void OnEnable() { }
         private void OnSectionClick() => throw new global::System.NotImplementedException("RVA 0x494d738");
         private void OnSwiped(global::UnityEngine.Vector2 vector2) => throw new global::System.NotImplementedException("RVA 0x494d854");
         private void OnSwipeEnded() => throw new global::System.NotImplementedException("RVA 0x494da54");
         private void SetBannerPointsState() => throw new global::System.NotImplementedException("RVA 0x494d99c");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x494da5c");
+        private void Update() { }
         private void AutoScrollBanner() => throw new global::System.NotImplementedException("RVA 0x494db68");
         private void BannerSliderAutoMoveCompleted() => throw new global::System.NotImplementedException("RVA 0x494dd0c");
         public override void AddPackController(global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackController packController) => throw new global::System.NotImplementedException("RVA 0x494dda4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x494e10c");
-        public ShopBannerSectionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Sections.ShopBannerSectionController..ctor"); }
+        public ShopBannerSectionController() { }
     }
 }

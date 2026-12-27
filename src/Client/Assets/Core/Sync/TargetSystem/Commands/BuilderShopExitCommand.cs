@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54e1b78");
         }
-        public BuilderShopExitCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView triggerView, global::Assets.Core.Manager.ModelViews.GameManagerModelView dialogs) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.BuilderShopExitCommand..ctor"); }
+        public BuilderShopExitCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView triggerView, global::Assets.Core.Manager.ModelViews.GameManagerModelView dialogs) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54e1a94");
     }
 }

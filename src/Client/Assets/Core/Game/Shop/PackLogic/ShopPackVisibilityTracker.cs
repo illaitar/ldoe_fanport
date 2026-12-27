@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         private readonly global::UnityEngine.RectTransform _viewportRect;
         private bool _wasEverVisible;
         private readonly global::System.Action _onBecameVisible;
-        public ShopPackVisibilityTracker(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Shop.Model.IShopPackModel model, global::UnityEngine.RectTransform packRect, global::UnityEngine.UI.ScrollRect scrollRect, global::System.Action onBecameVisible = default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackVisibilityTracker..ctor"); }
+        public ShopPackVisibilityTracker(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Shop.Model.IShopPackModel model, global::UnityEngine.RectTransform packRect, global::UnityEngine.UI.ScrollRect scrollRect, global::System.Action onBecameVisible = default) { }
         public void Tick() => throw new global::System.NotImplementedException("RVA 0x491a8fc");
         private void OnScrollValueChanged(global::UnityEngine.Vector2 _) => throw new global::System.NotImplementedException("RVA 0x491aa70");
         private void MarkVisible() => throw new global::System.NotImplementedException("RVA 0x491a9e0");

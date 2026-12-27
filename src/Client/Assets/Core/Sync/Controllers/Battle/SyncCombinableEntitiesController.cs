@@ -17,8 +17,8 @@ namespace Assets.Core.Sync.Controllers.Battle
         private readonly global::System.Collections.Generic.Dictionary<string, global::LdoeClient.Models.Battle.Entities.IHealthBattleEntityModel> _entities;
         private global::Models.Maths.Vector2D _playerPosition;
         private bool _playerPositionChanged;
-        public SyncCombinableEntitiesController(global::LdoeClient.Models.Battle.SyncLocationModel.ISyncLocationModel locationModel, global::LdoeClient.Controllers.BattleReconciliation.IBattleReconciliation reconciliation, global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel, global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator viewGenerator, global::Client.Models.References.References references) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SyncCombinableEntitiesController..ctor"); }
-        public void Reset() => throw new global::System.NotImplementedException("RVA 0x56abff4");
+        public SyncCombinableEntitiesController(global::LdoeClient.Models.Battle.SyncLocationModel.ISyncLocationModel locationModel, global::LdoeClient.Controllers.BattleReconciliation.IBattleReconciliation reconciliation, global::LdoeClient.Models.Battle.IEntitiesModel entitiesModel, global::Assets.Core.Sync.Views.BattleEntitiesViewGenerator viewGenerator, global::Client.Models.References.References references) { }
+        public void Reset() { }
         private void FillLocationGrid() => throw new global::System.NotImplementedException("RVA 0x56ac598");
         private void OnPlayerUpdated(global::Framework.Legacy.Ecs.Entity.IEntity entity) => throw new global::System.NotImplementedException("RVA 0x56aca30");
         private void OnContainerAdded(global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer container) => throw new global::System.NotImplementedException("RVA 0x56acb24");

@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha
         public void UpdateTradeButtonImages(global::UnityEngine.Sprite currencySprite, global::UnityEngine.Sprite chestSprite) => throw new global::System.NotImplementedException("RVA 0x498290c");
         public void UpdateTradeButtonAmounts(long currencyAmount, float chestCost) => throw new global::System.NotImplementedException("RVA 0x498294c");
         public void UpdateTradeButtonState(bool isTradeButton) => throw new global::System.NotImplementedException("RVA 0x49829e8");
-        public TradeBuyButtonContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.TradeBuyButtonContainer..ctor"); }
+        public TradeBuyButtonContainer() { }
     }
 }

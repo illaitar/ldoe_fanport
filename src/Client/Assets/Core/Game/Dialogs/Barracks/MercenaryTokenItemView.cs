@@ -22,6 +22,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         public void SetUnSelected() => throw new global::System.NotImplementedException("RVA 0x52bfe70");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x52bfe90");
         private void OnClickHandler() => throw new global::System.NotImplementedException("RVA 0x52bff30");
-        public MercenaryTokenItemView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.MercenaryTokenItemView..ctor"); }
+        public MercenaryTokenItemView() { }
     }
 }

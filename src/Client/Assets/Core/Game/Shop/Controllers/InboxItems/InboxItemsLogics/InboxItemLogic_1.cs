@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.Controllers.InboxItems.InboxItemsLogics
         protected readonly global::Assets.Core.Manager.GameManager _gameManager;
         protected readonly TInboxItem _inboxItem;
         protected readonly global::Assets.Core.Game.Dialogs.Store.Containers.InboxItemContainer _itemContainer;
-        protected InboxItemLogic(global::Assets.Core.Manager.GameManager gameManager, TInboxItem inboxItem, global::Assets.Core.Game.Dialogs.Store.Containers.InboxItemContainer itemContainer) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxItems.InboxItemsLogics.InboxItemLogic`1..ctor"); }
+        protected InboxItemLogic(global::Assets.Core.Manager.GameManager gameManager, TInboxItem inboxItem, global::Assets.Core.Game.Dialogs.Store.Containers.InboxItemContainer itemContainer) { }
         public void Draw() => throw new global::System.NotImplementedException("RVA 0x6ca4c98");
         public void OpenDialog() => throw new global::System.NotImplementedException("RVA 0x6ca51d0");
         public virtual void UpdateStatus() => throw new global::System.NotImplementedException("RVA 0x6ca5428");

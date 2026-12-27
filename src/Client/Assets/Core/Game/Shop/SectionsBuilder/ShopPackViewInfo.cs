@@ -12,7 +12,7 @@ namespace Assets.Core.Game.Shop.SectionsBuilder
         {
             get => throw new global::System.NotImplementedException("RVA 0x48b4e14");
         }
-        public ShopPackViewInfo(global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase rawPack) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.SectionsBuilder.ShopPackViewInfo..ctor"); }
+        public ShopPackViewInfo(global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase rawPack) { }
         public void ChangeSizeToMiddle() => throw new global::System.NotImplementedException("RVA 0x48b4e2c");
     }
 }

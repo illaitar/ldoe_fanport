@@ -25,6 +25,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities
         }
         protected override void Attach() => throw new global::System.NotImplementedException("RVA 0x54b82dc");
         protected override void Detach() => throw new global::System.NotImplementedException("RVA 0x54b833c");
-        public ShowerEntityView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.ShowerEntityView..ctor"); }
+        public ShowerEntityView() { }
     }
 }

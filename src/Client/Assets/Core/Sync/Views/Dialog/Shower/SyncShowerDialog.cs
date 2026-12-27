@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Views.Dialog.Shower
         protected override void OnConfirmButtonClick() => throw new global::System.NotImplementedException("RVA 0x5464418");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5464478");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x54647c8");
-        public SyncShowerDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Shower.SyncShowerDialog..ctor"); }
+        public SyncShowerDialog() { }
     }
 }

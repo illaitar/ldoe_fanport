@@ -21,7 +21,7 @@ namespace Assets.Core.Game.Shop
         {
             get => throw new global::System.NotImplementedException("RVA 0x487b1ac");
         }
-        public HorizontalShopDialogController(global::Assets.Core.Manager.GameManager manager, string prefabPath, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, (string)default, (global::UnityEngine.RectTransform)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.HorizontalShopDialogController..ctor"); }
+        public HorizontalShopDialogController(global::Assets.Core.Manager.GameManager manager, string prefabPath, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, prefabPath, (global::UnityEngine.RectTransform)default) { }
         private void CreateBannerController() => throw new global::System.NotImplementedException("RVA 0x487b30c");
         protected override void CreateAdditionalControllers() => throw new global::System.NotImplementedException("RVA 0x487b388");
         protected override void InstantiateContainer() => throw new global::System.NotImplementedException("RVA 0x487b38c");

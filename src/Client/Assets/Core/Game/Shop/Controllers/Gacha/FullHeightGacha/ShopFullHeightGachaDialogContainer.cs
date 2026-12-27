@@ -53,6 +53,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha
         public global::System.Collections.Generic.List<global::TMPro.CustomText> OpenCounts { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::System.Collections.Generic.List<global::Assets.Core.Game.UI.State.StateElementBase> OpenCountStates { get; private set; }
-        public ShopFullHeightGachaDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.ShopFullHeightGachaDialogContainer..ctor"); }
+        public ShopFullHeightGachaDialogContainer() { }
     }
 }

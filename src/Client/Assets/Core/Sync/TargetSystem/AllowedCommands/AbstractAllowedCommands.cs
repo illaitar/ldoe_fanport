@@ -17,7 +17,7 @@ namespace Assets.Core.Sync.TargetSystem.AllowedCommands
             get => throw new global::System.NotImplementedException("RVA 0x54f6b60");
         }
         public abstract void Run();
-        public virtual void Update() => throw new global::System.NotImplementedException("RVA 0x54f6a50");
+        public virtual void Update() { }
         protected void ChooseCurrentCommand() => throw new global::System.NotImplementedException("RVA 0x54f6a54");
         public abstract void SetChooseCommand(global::Assets.Core.Sync.TargetSystem.ChooseCommands.IChooseCommand chooseCommand);
         public bool IsAnyActive() => throw new global::System.NotImplementedException("RVA 0x54dbf90");
@@ -26,6 +26,6 @@ namespace Assets.Core.Sync.TargetSystem.AllowedCommands
         public void Add(global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand command) => throw new global::System.NotImplementedException("RVA 0x54f6bdc");
         public virtual void Remove(global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand command) => throw new global::System.NotImplementedException("RVA 0x54f6c88");
         public virtual void Stop() => throw new global::System.NotImplementedException("RVA 0x54f6ce0");
-        protected AbstractAllowedCommands() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.AllowedCommands.AbstractAllowedCommands..ctor"); }
+        protected AbstractAllowedCommands() { }
     }
 }

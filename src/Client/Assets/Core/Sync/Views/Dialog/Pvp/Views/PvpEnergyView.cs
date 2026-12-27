@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Views
         private global::Assets.Core.Game.UI.GraphicStateControl _graphicState;
         public void SetEnergyText(string text) => throw new global::System.NotImplementedException("RVA 0x546b7cc");
         public void SetEnough(bool isEnough) => throw new global::System.NotImplementedException("RVA 0x546b7e4");
-        public PvpEnergyView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpEnergyView..ctor"); }
+        public PvpEnergyView() { }
     }
 }

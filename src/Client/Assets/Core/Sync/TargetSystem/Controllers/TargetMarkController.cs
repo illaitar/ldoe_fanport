@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.TargetSystem.Controllers
         {
             get => throw new global::System.NotImplementedException("RVA 0x54deb20");
         }
-        public TargetMarkController(global::Assets.Core.Sync.TargetSystem.Views.ITargetMarkView view, string commandId) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Controllers.TargetMarkController..ctor"); }
+        public TargetMarkController(global::Assets.Core.Sync.TargetSystem.Views.ITargetMarkView view, string commandId) { }
         private void AttachMark(global::Assets.Core.Sync.TargetSystem.UnityTransform transform, float targetMarkSize) => throw new global::System.NotImplementedException("RVA 0x54de994");
         private void DettachMark() => throw new global::System.NotImplementedException("RVA 0x54dea54");
         public void Attach(global::Assets.Core.Sync.TargetSystem.AllowedCommands.IAllowedCommands commands) => throw new global::System.NotImplementedException("RVA 0x54deb28");

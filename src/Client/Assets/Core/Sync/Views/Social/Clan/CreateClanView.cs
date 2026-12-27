@@ -68,6 +68,6 @@ namespace Assets.Core.Sync.Views.Social.Clan
         private void CallCreateButtonClicked() => throw new global::System.NotImplementedException("RVA 0x541faa8");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x541fb4c");
         public void Dettach() => throw new global::System.NotImplementedException("RVA 0x541fddc");
-        public CreateClanView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.CreateClanView..ctor"); }
+        public CreateClanView() { }
     }
 }

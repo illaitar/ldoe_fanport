@@ -280,6 +280,7 @@ namespace Assets.Core.Manager
             string error = job.GetError();
             if (!string.IsNullOrEmpty(error))
             {
+                UnityEngine.Debug.LogError("[CryptoManager] MakeLocalSave error: " + error);
                 double elapsedMs = (DateTime.Now - _lastSaveTryTs).TotalMilliseconds;
                 _saveTimer.Restart();
                 _lastSaveTryTs = DateTime.Now;

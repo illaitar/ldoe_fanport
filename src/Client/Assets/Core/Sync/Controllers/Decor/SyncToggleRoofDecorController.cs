@@ -53,6 +53,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         private void UpdateRoof() => throw new global::System.NotImplementedException("RVA 0x566b540");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x566b5cc");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x566b6c4");
-        public SyncToggleRoofDecorController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncToggleRoofDecorController..ctor"); }
+        public SyncToggleRoofDecorController() { }
     }
 }

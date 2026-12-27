@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel
         public void Init(global::Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel.AllEventsPanelDateConverter dateConverter, global::Assets.Core.Models.TsNow.ITsNow tsNow) => throw new global::System.NotImplementedException("RVA 0x51d0538");
         public void Show(global::System.DateTime firstDayInPanel) => throw new global::System.NotImplementedException("RVA 0x51d06a0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51d0780");
-        public DaysOfWeekLineController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.CalendarPanel.DaysOfWeekLineController..ctor"); }
+        public DaysOfWeekLineController() { }
     }
 }

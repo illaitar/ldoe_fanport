@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.Controllers.Inventories.Drag.Implementations
     public class InventoryTakeItemModel : global::Assets.Core.Sync.Controllers.Inventories.Drag.ITakeItemModel<global::LdoeClient.Models.Inventories.InventorySlotValue>
     {
         public bool CheckTake(global::LdoeClient.Models.Inventories.InventorySlotValue source) => throw new global::System.NotImplementedException("RVA 0x5635f28");
-        public InventoryTakeItemModel() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Drag.Implementations.InventoryTakeItemModel..ctor"); }
+        public InventoryTakeItemModel() { }
     }
 }

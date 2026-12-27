@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Benches
         private readonly global::Models.Model.WorkbenchRecipeDescription.IWorkbenchRecipeDescription _recipe;
         private readonly global::Assets.Core.Manager.ModelViews.TooltipModelView _tooltipModelView;
         private readonly global::Assets.Core.Sync.Views.Dialog.Benches.SyncBenchRecipeCellView _view;
-        public SyncBenchRecipeCellController(global::Models.Model.WorkbenchRecipeDescription.IWorkbenchRecipeDescription recipe, global::Assets.Core.Sync.Views.Dialog.Benches.SyncBenchRecipeCellView view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Benches.SyncBenchRecipeCellController..ctor"); }
+        public SyncBenchRecipeCellController(global::Models.Model.WorkbenchRecipeDescription.IWorkbenchRecipeDescription recipe, global::Assets.Core.Sync.Views.Dialog.Benches.SyncBenchRecipeCellView view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView) { }
         private void ViewOnEventPointerDown(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x56a74b4");
         private void ViewOnEventPointerUp(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x56a75ec");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x56a6fb8");

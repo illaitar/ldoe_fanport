@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Dialogs.ArenaDialog
         private void OnSelected(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.ArenaDialog.Descriptions.ArenaItemViewDescription> self, global::Assets.Core.Game.Dialogs.ArenaDialog.Descriptions.ArenaItemViewDescription oldItem, global::Assets.Core.Game.Dialogs.ArenaDialog.Descriptions.ArenaItemViewDescription newItem) => throw new global::System.NotImplementedException("RVA 0x52d5380");
         void global::UnityEngine.EventSystems.IPointerClickHandler.OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x52d53a8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52d53fc");
-        public ArenaDialogItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.ArenaDialog.ArenaDialogItemController..ctor"); }
+        public ArenaDialogItemController() { }
     }
 }

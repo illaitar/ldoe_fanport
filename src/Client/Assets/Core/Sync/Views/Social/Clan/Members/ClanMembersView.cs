@@ -23,6 +23,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Members
         public void SetMembersMax(int max) => throw new global::System.NotImplementedException("RVA 0x5424868");
         public void SortViews(global::System.Collections.Generic.List<string> members) => throw new global::System.NotImplementedException("RVA 0x5424870");
         private void UpdateRequestsCount() => throw new global::System.NotImplementedException("RVA 0x54244e4");
-        public ClanMembersView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Members.ClanMembersView..ctor"); }
+        public ClanMembersView() { }
     }
 }

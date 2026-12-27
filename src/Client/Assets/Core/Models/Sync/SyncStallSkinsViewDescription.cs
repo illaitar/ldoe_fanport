@@ -12,7 +12,7 @@ namespace Assets.Core.Models.Sync
         public string Prefab { get; }
         public string NotifySprite { get; }
         public bool IsBusiness { get; }
-        public SyncStallSkinsViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncStallSkinsViewDescription..ctor"); }
+        public SyncStallSkinsViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         private void DebugAddressables() => throw new global::System.NotImplementedException("RVA 0x5ba6cb0");
     }
 }

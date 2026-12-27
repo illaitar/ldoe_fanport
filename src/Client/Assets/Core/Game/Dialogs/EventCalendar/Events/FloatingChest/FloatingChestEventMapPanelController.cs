@@ -42,6 +42,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x51b6f2c");
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x51b776c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51b79b0");
-        public FloatingChestEventMapPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.FloatingChest.FloatingChestEventMapPanelController..ctor"); }
+        public FloatingChestEventMapPanelController() { }
     }
 }

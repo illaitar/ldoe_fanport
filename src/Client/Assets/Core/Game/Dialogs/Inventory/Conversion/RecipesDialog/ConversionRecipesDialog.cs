@@ -119,7 +119,7 @@ namespace Assets.Core.Game.Dialogs.Inventory.Conversion.RecipesDialog
                         }
                         if (_manager.SoundManager != null)
                         {
-                            _manager.SoundManager.PlaySound("sounds/interface/dialog_window");
+                            _manager.SoundManager.PlaySound("sounds_interface_dialog_window");
                         }
                         SelectFilter(tabIndex);
                     });

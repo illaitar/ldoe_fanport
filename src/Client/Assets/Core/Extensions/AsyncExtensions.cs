@@ -176,7 +176,7 @@ namespace Assets.Core.Extensions
 
             static IEnumerator WaitForEndOfFrameRoutine(Awaiter<Unit> awaiter)
             {
-                yield return new WaitForEndOfFrame();
+                yield return Application.isBatchMode ? null : new WaitForEndOfFrame();
                 awaiter.Complete(Unit.unit);
             }
         }

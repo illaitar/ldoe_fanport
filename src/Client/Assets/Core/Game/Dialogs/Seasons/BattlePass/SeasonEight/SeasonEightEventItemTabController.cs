@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.SeasonEight
         [global::UnityEngine.SerializeField]
         private global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.TabContainer _seasonEightContainer;
         public void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.SeasonEightEventItemViewDescription> selection, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.SeasonEightEventItemViewDescription viewDescription) => throw new global::System.NotImplementedException("RVA 0x4e48294");
-        public SeasonEightEventItemTabController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.SeasonEight.SeasonEightEventItemTabController..ctor"); }
+        public SeasonEightEventItemTabController() { }
     }
 }

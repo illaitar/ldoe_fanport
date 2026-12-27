@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters
         public global::TMPro.CustomText TipText;
         public global::Assets.Core.Game.UI.State.StateCustomTextColor TipState;
         public global::UnityEngine.GameObject CheckBox;
-        public LettersStatusContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.LettersStatusContainer..ctor"); }
+        public LettersStatusContainer() { }
     }
 }

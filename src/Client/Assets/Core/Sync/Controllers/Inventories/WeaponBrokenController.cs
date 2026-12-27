@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::LdoeClient.Models.Inventories.ISlotModel _quickSlot;
         private readonly global::LdoeClient.Models.Inventories.ISlotModel _secondQuickSlot;
         private long _oldTs;
-        public WeaponBrokenController(global::LdoeClient.Models.Inventories.IInventoryModel backpackInventory, global::LdoeClient.Models.Inventories.IInventoryModel equipInventory, global::LdoeClient.Models.Fields.ILongField weaponBreakTime, global::LdoeClient.Senders.Inventory.BattleInventoryMoveMessageSender moveSender) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.WeaponBrokenController..ctor"); }
+        public WeaponBrokenController(global::LdoeClient.Models.Inventories.IInventoryModel backpackInventory, global::LdoeClient.Models.Inventories.IInventoryModel equipInventory, global::LdoeClient.Models.Fields.ILongField weaponBreakTime, global::LdoeClient.Senders.Inventory.BattleInventoryMoveMessageSender moveSender) { }
         private void OnWeaponBreakTimeValueChanged(string entityId, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x560cd90");
         private bool TryEquipWeaponFromQuickSlot(global::LdoeClient.Models.Inventories.ISlotModel quickSlot) => throw new global::System.NotImplementedException("RVA 0x560cdd8");
         private bool TryEquipWeaponFromBackpackInventory() => throw new global::System.NotImplementedException("RVA 0x560cf48");

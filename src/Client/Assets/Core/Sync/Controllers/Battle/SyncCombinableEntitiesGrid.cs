@@ -20,7 +20,7 @@ namespace Assets.Core.Sync.Controllers.Battle
         {
             get => throw new global::System.NotImplementedException("RVA 0x56ae5e4");
         }
-        public SyncCombinableEntitiesGrid(int width, int height, float cellSize) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SyncCombinableEntitiesGrid..ctor"); }
+        public SyncCombinableEntitiesGrid(int width, int height, float cellSize) { }
         public void AddEntity(string id, float x, float y) => throw new global::System.NotImplementedException("RVA 0x56ae12c");
         public void RemoveEntity(string id) => throw new global::System.NotImplementedException("RVA 0x56ae318");
         public int GetCellIndex(float x, float y) => throw new global::System.NotImplementedException("RVA 0x56ae1f8");

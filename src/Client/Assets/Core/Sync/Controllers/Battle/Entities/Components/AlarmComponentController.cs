@@ -8,9 +8,9 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::LdoeClient.Models.Battle.Entities.Components.AlarmComponentModel _model;
         private readonly global::Framework.Legacy.Core.Now.INow _now;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.AlarmComponent _alarmComponent;
-        public AlarmComponentController(global::LdoeClient.Models.Battle.Entities.Components.AlarmComponentModel model, global::Framework.Legacy.Core.Now.INow now, global::Assets.Core.Sync.Views.Battle.Entities.Components.AlarmComponent alarmComponent) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.AlarmComponentController..ctor"); }
+        public AlarmComponentController(global::LdoeClient.Models.Battle.Entities.Components.AlarmComponentModel model, global::Framework.Legacy.Core.Now.INow now, global::Assets.Core.Sync.Views.Battle.Entities.Components.AlarmComponent alarmComponent) { }
         private void OnActivated() => throw new global::System.NotImplementedException("RVA 0x5741fb8");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5741fbc");
+        private void Update() { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x57420c0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5742158");
     }

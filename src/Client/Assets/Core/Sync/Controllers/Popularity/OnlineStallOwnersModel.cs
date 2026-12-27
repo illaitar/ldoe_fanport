@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Popularity
         {
             get => throw new global::System.NotImplementedException("RVA 0x55f089c");
         }
-        public OnlineStallOwnersModel(global::LdoeClient.Models.Battle.Stalls.IStallsModel stallsModel, global::LdoeClient.Models.Battle.IWorldBattleCharactersModel charactersModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Popularity.OnlineStallOwnersModel..ctor"); }
+        public OnlineStallOwnersModel(global::LdoeClient.Models.Battle.Stalls.IStallsModel stallsModel, global::LdoeClient.Models.Battle.IWorldBattleCharactersModel charactersModel) { }
         private int GetCount() => throw new global::System.NotImplementedException("RVA 0x55f0110");
         private void UpdateCount() => throw new global::System.NotImplementedException("RVA 0x55f00c4");
         private void OnCharacterAdded(global::LdoeClient.Models.Battle.IWorldBattleCharacterModel character) => throw new global::System.NotImplementedException("RVA 0x55f0560");

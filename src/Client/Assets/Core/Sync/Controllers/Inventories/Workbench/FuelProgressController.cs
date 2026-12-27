@@ -10,8 +10,8 @@ namespace Assets.Core.Sync.Controllers.Inventories.Workbench
         private readonly global::Assets.Core.Manager.LoadManager _loadManager;
         private readonly global::Assets.Core.Sync.Views.Inventories.FuelProgressView _view;
         private readonly global::Assets.Core.Models.Sync.SyncFuelWorkbenchViewDescription _viewDescription;
-        public FuelProgressController(global::LdoeClient.Models.Battle.Entities.Components.IFuelProcessModel model, global::LdoeClient.Models.Inventories.ISlotModel slot, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Sync.Views.Inventories.FuelProgressView view, global::Assets.Core.Models.Sync.SyncFuelWorkbenchViewDescription viewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Workbench.FuelProgressController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x560ddf0");
+        public FuelProgressController(global::LdoeClient.Models.Battle.Entities.Components.IFuelProcessModel model, global::LdoeClient.Models.Inventories.ISlotModel slot, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Sync.Views.Inventories.FuelProgressView view, global::Assets.Core.Models.Sync.SyncFuelWorkbenchViewDescription viewDescription) { }
+        private void Update() { }
         private void UpdateIcon() => throw new global::System.NotImplementedException("RVA 0x560dfcc");
         private void OnItemDescriptionChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, global::Models.Model.InventoryItem.IInventoryItemDescription item, global::Models.Model.InventoryItem.IInventoryItemDescription newItem) => throw new global::System.NotImplementedException("RVA 0x560e088");
         private void OnChanged() => throw new global::System.NotImplementedException("RVA 0x560e08c");

@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Requests
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x5422d0c");
         private void OnToggleChanged(bool value) => throw new global::System.NotImplementedException("RVA 0x5422dc8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5422de8");
-        public ClanRequestLineView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Requests.ClanRequestLineView..ctor"); }
+        public ClanRequestLineView() { }
     }
 }

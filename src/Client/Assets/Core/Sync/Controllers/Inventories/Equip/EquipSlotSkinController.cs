@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Equip
         private readonly global::Assets.Core.Manager.LoadManager _loadManager;
         private readonly global::Models.Model.SkinGroup.ISkinGroupDescription _skinGroupDescription;
         private readonly global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinGroupViewDescription _groupViewDescription;
-        public EquipSlotSkinController(global::LdoeClient.Models.Inventories.ISlotModel backpackSlotModel, global::LdoeClient.Models.Skins.ISelectedSkinsModel selectedSkinsModel, global::Assets.Core.Sync.Views.Inventories.EquipInventoryView view, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Equip.EquipSlotSkinController..ctor"); }
+        public EquipSlotSkinController(global::LdoeClient.Models.Inventories.ISlotModel backpackSlotModel, global::LdoeClient.Models.Skins.ISelectedSkinsModel selectedSkinsModel, global::Assets.Core.Sync.Views.Inventories.EquipInventoryView view, global::Client.Models.References.References references, global::Assets.Core.Manager.LoadManager loadManager) { }
         private void UpdateSkin() => throw new global::System.NotImplementedException("RVA 0x5631a40");
         private void OnItemDescriptionChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, global::Models.Model.InventoryItem.IInventoryItemDescription olditem, global::Models.Model.InventoryItem.IInventoryItemDescription newitem) => throw new global::System.NotImplementedException("RVA 0x5631c1c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5631c20");

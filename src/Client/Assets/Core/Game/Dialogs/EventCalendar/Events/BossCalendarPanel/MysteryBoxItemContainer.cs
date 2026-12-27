@@ -44,6 +44,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel
         public void SetCurrencySprite(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x51cbc44");
         public void SetPriceAmount(double amount) => throw new global::System.NotImplementedException("RVA 0x51cbc84");
         public void SetTotalAmount(double amount) => throw new global::System.NotImplementedException("RVA 0x51cbd9c");
-        public MysteryBoxItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.BossCalendarPanel.MysteryBoxItemContainer..ctor"); }
+        public MysteryBoxItemContainer() { }
     }
 }

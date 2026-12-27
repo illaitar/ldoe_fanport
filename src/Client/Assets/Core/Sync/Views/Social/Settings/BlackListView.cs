@@ -22,6 +22,6 @@ namespace Assets.Core.Sync.Views.Social.Settings
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x541bf00");
         public void AddListener() => throw new global::System.NotImplementedException("RVA 0x541bf18");
         public void RemoveListener() => throw new global::System.NotImplementedException("RVA 0x541bfb4");
-        public BlackListView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Settings.BlackListView..ctor"); }
+        public BlackListView() { }
     }
 }

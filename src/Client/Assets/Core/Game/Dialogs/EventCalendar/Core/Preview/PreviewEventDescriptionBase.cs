@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Preview
         public int SortOrder { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount StartInLocalTimeZoneTsAmount { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount EndInLocalTimeZoneTsAmount { get; }
-        protected PreviewEventDescriptionBase(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Preview.PreviewEventDescriptionBase..ctor"); }
+        protected PreviewEventDescriptionBase(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

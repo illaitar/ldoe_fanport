@@ -298,7 +298,7 @@ namespace Assets.Core.Manager
             GameSceneManager.OnSceneLoaded += OnSceneLoaded;
             LoadingScreensManager.DefaultScreen.SetVersionAtVeryStart(BundleVersionCode);
             LoadingScreensManager.DefaultScreen.SetLoadingInfoActive(false);
-            yield return new WaitForEndOfFrame();
+            yield return Application.isBatchMode ? null : new WaitForEndOfFrame();
 
             CrashlyticsManager.SetSystemLog("start_game");
             _gameLoader.AddLoadStep(new GetDeviceIdStep(this, Context, Context.KeyStore));

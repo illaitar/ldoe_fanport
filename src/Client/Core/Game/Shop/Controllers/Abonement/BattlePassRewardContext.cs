@@ -17,7 +17,7 @@ namespace Core.Game.Shop.Controllers.Abonement
         public global::Assets.Core.Manager.GameManager Manager { get; set; }
         public int InfinityRewardIndex { get; set; }
         public global::Assets.Core.Models.Shop.ShopAbonement.Circuit Circuit { get; set; }
-        public BattlePassRewardContext(int CurrentRewardsBoxIndex, int RemainingRewardsBoxes, bool IsPremium, int CurrentLevelIndex, bool RewardSeasonActive, global::Assets.Core.Manager.GameManager Manager, int InfinityRewardIndex, global::Assets.Core.Models.Shop.ShopAbonement.Circuit Circuit) { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.Abonement.BattlePassRewardContext..ctor"); }
+        public BattlePassRewardContext(int CurrentRewardsBoxIndex, int RemainingRewardsBoxes, bool IsPremium, int CurrentLevelIndex, bool RewardSeasonActive, global::Assets.Core.Manager.GameManager Manager, int InfinityRewardIndex, global::Assets.Core.Models.Shop.ShopAbonement.Circuit Circuit) { }
         public override string ToString() => throw new global::System.NotImplementedException("RVA 0x5c1ec60");
         protected virtual bool PrintMembers(global::System.Text.StringBuilder builder) => throw new global::System.NotImplementedException("RVA 0x5c1ed48");
         public static bool operator !=(global::Core.Game.Shop.Controllers.Abonement.BattlePassRewardContext left, global::Core.Game.Shop.Controllers.Abonement.BattlePassRewardContext right) => throw new global::System.NotImplementedException("RVA 0x5c1f020");
@@ -25,7 +25,7 @@ namespace Core.Game.Shop.Controllers.Abonement
         public override int GetHashCode() => throw new global::System.NotImplementedException("RVA 0x5c1f07c");
         public override bool Equals(object obj) => throw new global::System.NotImplementedException("RVA 0x5c1f2a4");
         public virtual bool Equals(global::Core.Game.Shop.Controllers.Abonement.BattlePassRewardContext other) => throw new global::System.NotImplementedException("RVA 0x5c1f2a4");
-        protected BattlePassRewardContext(global::Core.Game.Shop.Controllers.Abonement.BattlePassRewardContext original) { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.Abonement.BattlePassRewardContext..ctor"); }
+        protected BattlePassRewardContext(global::Core.Game.Shop.Controllers.Abonement.BattlePassRewardContext original) { }
         public void Deconstruct(out int CurrentRewardsBoxIndex, out int RemainingRewardsBoxes, out bool IsPremium, out int CurrentLevelIndex, out bool RewardSeasonActive, out global::Assets.Core.Manager.GameManager Manager, out int InfinityRewardIndex, out global::Assets.Core.Models.Shop.ShopAbonement.Circuit Circuit) => throw new global::System.NotImplementedException("RVA 0x5c1f60c");
     }
 }

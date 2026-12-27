@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Views.Ui.RewardsBox
         public void ResetAnimation() => throw new global::System.NotImplementedException("RVA 0x5415c18");
         public void StartAnimation(int rewardAnimationState, bool isReward, bool skip) => throw new global::System.NotImplementedException("RVA 0x5415c54");
         private global::System.Collections.IEnumerator Animation(int state, float animLength) => throw new global::System.NotImplementedException("RVA 0x5415cec");
-        private void OnDisable() => throw new global::System.NotImplementedException("RVA 0x5415da0");
-        public RewardBoxAnimatedCellView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.RewardsBox.RewardBoxAnimatedCellView..ctor"); }
+        private void OnDisable() { }
+        public RewardBoxAnimatedCellView() { }
     }
 }

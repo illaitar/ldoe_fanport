@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.GatherResource
         private readonly global::Assets.Core.Models.Sync.SyncCharacterViewDescription _viewDescription;
         private readonly global::UnityEngine.Transform _soundTransform;
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
-        protected ResourceNodeGatherController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity.ResourceRemoveController removeController, global::Assets.Core.Models.Sync.SyncCharacterViewDescription viewDescription, global::UnityEngine.Transform soundTransform, global::Assets.Core.Manager.ISoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.GatherResourceNode.ResourceNodeGatherController..ctor"); }
+        protected ResourceNodeGatherController(global::LdoeClient.Models.Battle.IHealthModel healthModel, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity.ResourceRemoveController removeController, global::Assets.Core.Models.Sync.SyncCharacterViewDescription viewDescription, global::UnityEngine.Transform soundTransform, global::Assets.Core.Manager.ISoundManager soundManager) { }
         protected virtual void OnDied(string id) => throw new global::System.NotImplementedException("RVA 0x57557a4");
         public virtual void Activate() => throw new global::System.NotImplementedException("RVA 0x5755898");
         public virtual void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5755974");

@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Social.Invites
         private readonly global::Assets.Core.Sync.Controllers.Social.Invites.FriendInvitesController _friendInvitesController;
         private readonly global::Assets.Core.Sync.Controllers.Social.Invites.ClanInvitesController _clanInvitesController;
         private readonly global::Assets.Core.Sync.Controllers.Social.Invites.SquadInvitesController _squadInvitesController;
-        protected BaseAllInvitesController(global::Assets.Core.Manager.GameManager gameManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Invites.BaseAllInvitesController..ctor"); }
+        protected BaseAllInvitesController(global::Assets.Core.Manager.GameManager gameManager) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55ad92c");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55ad978");
     }

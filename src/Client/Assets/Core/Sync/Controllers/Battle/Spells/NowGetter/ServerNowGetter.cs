@@ -10,6 +10,6 @@ namespace Assets.Core.Sync.Controllers.Battle.Spells.NowGetter
         {
             get => throw new global::System.NotImplementedException("RVA 0x56e80b4");
         }
-        public ServerNowGetter(global::Framework.Legacy.Core.Now.INow now) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.ServerNowGetter..ctor"); }
+        public ServerNowGetter(global::Framework.Legacy.Core.Now.INow now) { }
     }
 }

@@ -1,17 +1,25 @@
 // PORTED_CLASS: LZ4
 using System;
 using System.Buffers.Binary;
-using System.Runtime.InteropServices;
-using K4os.Compression.LZ4;
 
 public static class LZ4
 {
     private const int FooterSize = 4;
     private const int MaximumExpansionRatio = 255;
+    private const int HashLog = 12;
+    private const int HashSize = 1 << HashLog;
+    private const int MinMatch = 4;
+    private const int LastLiterals = 5;
+    private const int MFLimit = 12;
+    private const int MaxDistance = 65535;
 
     // PORTED_RVA: 0x9542ee4
     public static byte[] CompressBuffer(byte[] inBuffer, int level, bool includeSize = true)
     {
+        if (inBuffer == null)
+        {
+            return Array.Empty<byte>();
+        }
         byte[] outBuffer = Array.Empty<byte>();
         int num = CompressBuffer(inBuffer, inBuffer.Length, ref outBuffer, level, includeSize);
         if (num < 0)
@@ -25,105 +33,258 @@ public static class LZ4
     // PORTED_RVA: 0x9543044
     public static int CompressBuffer(byte[] inBuffer, int length, ref byte[] outBuffer, int level, bool includeSize = true)
     {
-        ReadOnlySpan<byte> readOnlySpan = inBuffer.AsSpan(0, length);
-        int num = LZ4Codec.MaximumOutputSize(length);
-        if (num <= 0)
+        if (inBuffer == null || length < 0 || length > inBuffer.Length)
         {
             return -1;
         }
-        int num2 = includeSize ? FooterSize : 0;
-        if (outBuffer == null || outBuffer.Length < num + num2)
+        int maxOut = length + (length / 255) + 16;
+        int footer = includeSize ? FooterSize : 0;
+        if (outBuffer == null || outBuffer.Length < maxOut + footer)
         {
-            Array.Resize(ref outBuffer, num + num2);
+            Array.Resize(ref outBuffer, maxOut + footer);
         }
-        if (outBuffer == inBuffer)
-        {
-            readOnlySpan = readOnlySpan.ToArray();
-        }
-        int num3;
-        if (readOnlySpan.IsEmpty)
+        byte[] src = ReferenceEquals(outBuffer, inBuffer) ? inBuffer.AsSpan(0, length).ToArray() : inBuffer;
+
+        int written;
+        if (length == 0)
         {
             outBuffer[0] = 0;
-            num3 = 1;
+            written = 1;
         }
         else
         {
-            LZ4Level level2 = (LZ4Level)Math.Clamp(level, 3, 9);
-            Span<byte> targetSpan = outBuffer.AsSpan(0, num);
-            unsafe
-            {
-                fixed (byte* src = &MemoryMarshal.GetReference(readOnlySpan))
-                fixed (byte* dst = &MemoryMarshal.GetReference(targetSpan))
-                {
-                    num3 = LZ4Codec.Encode(src, readOnlySpan.Length, dst, targetSpan.Length, level2);
-                }
-            }
-            if (num3 <= 0)
+            written = EncodeBlock(src, length, outBuffer);
+            if (written <= 0)
             {
                 return -1;
             }
         }
+
         if (includeSize)
         {
-            BinaryPrimitives.WriteInt32LittleEndian(outBuffer.AsSpan(num3, FooterSize), length);
+            BinaryPrimitives.WriteInt32LittleEndian(outBuffer.AsSpan(written, FooterSize), length);
         }
-        return num3 + num2;
+        return written + footer;
     }
 
     // PORTED_RVA: 0x95433d8
     public static byte[] decompressBuffer(byte[] inBuffer, bool useFooter = true, int customLength = 0)
     {
-        int num = inBuffer.Length;
-        int num2;
+        if (inBuffer == null)
+        {
+            return null;
+        }
+        int srcLen = inBuffer.Length;
+        int targetLen;
         if (useFooter)
         {
-            num -= FooterSize;
-            if (num <= 0)
+            srcLen -= FooterSize;
+            if (srcLen <= 0)
             {
                 return null;
             }
-            num2 = BinaryPrimitives.ReadInt32LittleEndian(inBuffer.AsSpan(num, FooterSize));
+            targetLen = BinaryPrimitives.ReadInt32LittleEndian(inBuffer.AsSpan(srcLen, FooterSize));
         }
         else
         {
-            if (num <= 0)
+            if (srcLen <= 0)
             {
                 return null;
             }
-            num2 = customLength;
+            targetLen = customLength;
         }
-        if (num2 == 0)
+        if (targetLen == 0)
         {
-            if (num == 1 && inBuffer[0] == 0)
+            return (srcLen == 1 && inBuffer[0] == 0) ? Array.Empty<byte>() : null;
+        }
+        if (targetLen < 0 || (ulong)srcLen * (ulong)MaximumExpansionRatio < (ulong)targetLen)
+        {
+            return null;
+        }
+        byte[] output = new byte[targetLen];
+        int decoded = DecodeBlock(inBuffer, srcLen, output, targetLen);
+        return decoded == targetLen ? output : null;
+    }
+
+    private static int EncodeBlock(byte[] src, int srcLen, byte[] dst)
+    {
+        int ip = 0;
+        int anchor = 0;
+        int op = 0;
+        int mflimit = srcLen - MFLimit;
+        int matchlimit = srcLen - LastLiterals;
+
+        if (srcLen >= MFLimit + 1)
+        {
+            int[] hashTable = new int[HashSize];
+            for (int i = 0; i < HashSize; i++)
             {
-                return Array.Empty<byte>();
+                hashTable[i] = -1;
             }
-            return null;
-        }
-        if (num2 < 0)
-        {
-            return null;
-        }
-        if ((ulong)num * (ulong)MaximumExpansionRatio < (ulong)num2)
-        {
-            return null;
-        }
-        byte[] array = new byte[num2];
-        ReadOnlySpan<byte> srcSpan = inBuffer.AsSpan(0, num);
-        Span<byte> dstSpan = array;
-        int decoded;
-        unsafe
-        {
-            fixed (byte* src = &MemoryMarshal.GetReference(srcSpan))
-            fixed (byte* dst = &MemoryMarshal.GetReference(dstSpan))
+
+            while (ip < mflimit)
             {
-                decoded = LZ4Codec.Decode(src, srcSpan.Length, dst, dstSpan.Length);
+                uint seq = BinaryPrimitives.ReadUInt32LittleEndian(src.AsSpan(ip, 4));
+                int h = (int)((seq * 2654435761u) >> (32 - HashLog));
+                int refPos = hashTable[h];
+                hashTable[h] = ip;
+
+                if (refPos >= 0 && (ip - refPos) <= MaxDistance &&
+                    src[refPos] == src[ip] &&
+                    src[refPos + 1] == src[ip + 1] &&
+                    src[refPos + 2] == src[ip + 2] &&
+                    src[refPos + 3] == src[ip + 3])
+                {
+                    int litLen = ip - anchor;
+                    int tokenPos = op++;
+
+                    if (litLen >= 15)
+                    {
+                        dst[tokenPos] = 0xF0;
+                        int rem = litLen - 15;
+                        while (rem >= 255)
+                        {
+                            dst[op++] = 255;
+                            rem -= 255;
+                        }
+                        dst[op++] = (byte)rem;
+                    }
+                    else
+                    {
+                        dst[tokenPos] = (byte)(litLen << 4);
+                    }
+
+                    Buffer.BlockCopy(src, anchor, dst, op, litLen);
+                    op += litLen;
+
+                    int offset = ip - refPos;
+                    dst[op++] = (byte)(offset & 0xFF);
+                    dst[op++] = (byte)((offset >> 8) & 0xFF);
+
+                    int matchLen = MinMatch;
+                    int p1 = ip + MinMatch;
+                    int p2 = refPos + MinMatch;
+                    while (p1 < matchlimit && src[p1] == src[p2])
+                    {
+                        p1++;
+                        p2++;
+                        matchLen++;
+                    }
+
+                    int mlCode = matchLen - MinMatch;
+                    if (mlCode >= 15)
+                    {
+                        dst[tokenPos] |= 0x0F;
+                        int rem = mlCode - 15;
+                        while (rem >= 255)
+                        {
+                            dst[op++] = 255;
+                            rem -= 255;
+                        }
+                        dst[op++] = (byte)rem;
+                    }
+                    else
+                    {
+                        dst[tokenPos] |= (byte)mlCode;
+                    }
+
+                    ip += matchLen;
+                    anchor = ip;
+                }
+                else
+                {
+                    ip++;
+                }
             }
         }
-        if (decoded != num2)
+
+        int lastLitLen = srcLen - anchor;
+        if (lastLitLen >= 15)
         {
-            return null;
+            dst[op++] = 0xF0;
+            int rem = lastLitLen - 15;
+            while (rem >= 255)
+            {
+                dst[op++] = 255;
+                rem -= 255;
+            }
+            dst[op++] = (byte)rem;
         }
-        return array;
+        else
+        {
+            dst[op++] = (byte)(lastLitLen << 4);
+        }
+
+        Buffer.BlockCopy(src, anchor, dst, op, lastLitLen);
+        op += lastLitLen;
+        return op;
+    }
+
+    private static int DecodeBlock(byte[] src, int srcLen, byte[] dst, int dstLen)
+    {
+        int ip = 0;
+        int op = 0;
+        while (ip < srcLen)
+        {
+            byte token = src[ip++];
+            int litLen = token >> 4;
+            if (litLen == 15)
+            {
+                byte s;
+                do
+                {
+                    if (ip >= srcLen) return -1;
+                    s = src[ip++];
+                    litLen += s;
+                } while (s == 255);
+            }
+
+            if (ip + litLen > srcLen || op + litLen > dstLen)
+            {
+                return -1;
+            }
+            Buffer.BlockCopy(src, ip, dst, op, litLen);
+            ip += litLen;
+            op += litLen;
+
+            if (ip >= srcLen)
+            {
+                break;
+            }
+
+            if (ip + 2 > srcLen)
+            {
+                return -1;
+            }
+            int offset = src[ip] | (src[ip + 1] << 8);
+            ip += 2;
+            if (offset <= 0 || offset > op)
+            {
+                return -1;
+            }
+
+            int matchLen = (token & 0x0F) + MinMatch;
+            if ((token & 0x0F) == 15)
+            {
+                byte s;
+                do
+                {
+                    if (ip >= srcLen) return -1;
+                    s = src[ip++];
+                    matchLen += s;
+                } while (s == 255);
+            }
+
+            if (op + matchLen > dstLen)
+            {
+                return -1;
+            }
+            int matchPos = op - offset;
+            for (int i = 0; i < matchLen; i++)
+            {
+                dst[op++] = dst[matchPos + i];
+            }
+        }
+        return op;
     }
 }

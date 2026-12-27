@@ -36,6 +36,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters
         private void OnResourceValueChanged(global::Assets.Core.Models.Resources.IResource resource, double oldvalue, double newvalue) => throw new global::System.NotImplementedException("RVA 0x4e65550");
         private void DrawResourceAmount() => throw new global::System.NotImplementedException("RVA 0x4e64dfc");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e65554");
-        public LettersPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.LettersPanelController..ctor"); }
+        public LettersPanelController() { }
     }
 }

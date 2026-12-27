@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         private readonly global::Assets.Core.Sync.TargetSystem.Views.EntityTargetTriggerView _view;
         private readonly global::Assets.Core.Manager.ModelViews.GameManagerModelView _modelView;
         private readonly global::Assets.Core.Manager.GameManager _manager;
-        public RefillEquipmentSetCommand(global::Assets.Core.Sync.TargetSystem.Views.EntityTargetTriggerView view, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, global::Assets.Core.Manager.GameManager manager) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.RefillEquipmentSetCommand..ctor"); }
+        public RefillEquipmentSetCommand(global::Assets.Core.Sync.TargetSystem.Views.EntityTargetTriggerView view, global::Assets.Core.Manager.ModelViews.GameManagerModelView modelView, global::Assets.Core.Manager.GameManager manager) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54e97b8");
     }
 }

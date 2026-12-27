@@ -25,9 +25,9 @@ namespace Assets.Core.Models.Shop.Model
             get => throw new global::System.NotImplementedException("RVA 0x7a92d28");
         }
         public bool IsCompleted { get; private set; }
-        protected ShopPackLogicModel(global::Assets.Core.Manager.GameManager manager, T logicViewDescription, global::System.Collections.Generic.IDictionary<string, object> initNode, global::Assets.Core.Models.Shop.Model.IShopPackModel shopPackModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.ShopPackLogicModel`1..ctor"); }
+        protected ShopPackLogicModel(global::Assets.Core.Manager.GameManager manager, T logicViewDescription, global::System.Collections.Generic.IDictionary<string, object> initNode, global::Assets.Core.Models.Shop.Model.IShopPackModel shopPackModel) { }
         public void Init() => throw new global::System.NotImplementedException("RVA 0x7a930ec");
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x7a9324c");
+        public void Update() { }
         public void Serialize(global::Assets.Core.Any.ISerializeWriter writer) => throw new global::System.NotImplementedException("RVA 0x7a9325c");
         protected abstract void OnInit();
         protected abstract void OnUpdate();

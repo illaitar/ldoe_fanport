@@ -119,6 +119,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel
         private void TryResetAdsWatchedCount() => throw new global::System.NotImplementedException("RVA 0x4e5a470");
         private void OnDailyResetTimerCompleted() => throw new global::System.NotImplementedException("RVA 0x4e5a998");
         private void SaveAdsWatchedState() => throw new global::System.NotImplementedException("RVA 0x4e5a8ec");
-        public BattlePassLineRewardsPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel.BattlePassLineRewardsPanelController..ctor"); }
+        public BattlePassLineRewardsPanelController() { }
     }
 }

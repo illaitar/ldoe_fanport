@@ -6,6 +6,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
     public abstract class BaseGatherResourceComponent : global::Assets.Core.Sync.Views.Battle.Entities.Components.BaseBodyComponent
     {
         public abstract void Gather(bool showAnimation = true);
-        protected BaseGatherResourceComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.BaseGatherResourceComponent..ctor"); }
+        protected BaseGatherResourceComponent() { }
     }
 }

@@ -15,7 +15,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         }
         public ShopPackTimeLockLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackTimeLockLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackTimeLockableContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackTimeLockLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackTimeLockableContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackTimeLockLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4919278");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x4919594");
+        public override void Update() { }
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x49194fc");
         private void OnSecondsRateTick() => throw new global::System.NotImplementedException("RVA 0x49196b0");
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x49197a8");

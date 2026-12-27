@@ -15,7 +15,7 @@ namespace Assets.Core.Sync.Views.Inventories.Storage
         private global::UnityEngine.RectTransform _content;
         [global::UnityEngine.SerializeField]
         private int _space;
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x5433f20");
-        public StorageScrollFixView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.Storage.StorageScrollFixView..ctor"); }
+        public void Update() { }
+        public StorageScrollFixView() { }
     }
 }

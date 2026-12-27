@@ -21,8 +21,8 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         private global::System.Collections.IEnumerator Tick(int timer) => throw new global::System.NotImplementedException("RVA 0x54bf110");
         private void PlayAnimation() => throw new global::System.NotImplementedException("RVA 0x54bf1dc");
         private void Stop() => throw new global::System.NotImplementedException("RVA 0x54bf060");
-        private void OnEnable() => throw new global::System.NotImplementedException("RVA 0x54bf224");
-        private void OnDisable() => throw new global::System.NotImplementedException("RVA 0x54bf240");
-        public TimerTextViewComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.TimerTextViewComponent..ctor"); }
+        private void OnEnable() { }
+        private void OnDisable() { }
+        public TimerTextViewComponent() { }
     }
 }

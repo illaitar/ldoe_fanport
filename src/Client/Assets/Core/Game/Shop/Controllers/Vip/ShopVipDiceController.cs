@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Shop.Controllers.Vip
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4942a98");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4942bb8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4942be4");
-        public ShopVipDiceController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Vip.ShopVipDiceController..ctor"); }
+        public ShopVipDiceController() { }
     }
 }

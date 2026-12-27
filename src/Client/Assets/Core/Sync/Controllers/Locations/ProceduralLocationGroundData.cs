@@ -42,7 +42,7 @@ namespace Assets.Core.Sync.Controllers.Locations
         {
             get => throw new global::System.NotImplementedException("RVA 0x55fa408");
         }
-        public ProceduralLocationGroundData(global::LdoeClient.Models.Battle.SyncLocationModel.ProceduralSyncLocationModel locationModel, global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Locations.ProceduralLocationGroundData..ctor"); }
+        public ProceduralLocationGroundData(global::LdoeClient.Models.Battle.SyncLocationModel.ProceduralSyncLocationModel locationModel, global::Assets.Core.Models.Sync.SyncLocationViewDescription locationViewDescription) { }
         private void CreateGrasslessZones(global::LdoeClient.Models.Battle.SyncLocationModel.ProceduralSyncLocationModel locationModel) => throw new global::System.NotImplementedException("RVA 0x55f81ec");
         private void CreateDecorationsGrasslessZones(global::LdoeClient.Models.Battle.SyncLocationModel.ProceduralSyncLocationModel locationModel) => throw new global::System.NotImplementedException("RVA 0x55f822c");
         private void CreateStaticObstaclesGrasslessZones(global::LdoeClient.Models.Battle.SyncLocationModel.ProceduralSyncLocationModel locationModel) => throw new global::System.NotImplementedException("RVA 0x55f8af8");

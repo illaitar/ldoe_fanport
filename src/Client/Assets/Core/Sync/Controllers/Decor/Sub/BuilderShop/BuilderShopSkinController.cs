@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Decor.Sub.BuilderShop
         private readonly global::Assets.Core.Sync.Views.BuilderShop.BuilderShopSlotView _slotView;
         private readonly float _yOffset;
         private readonly global::Assets.Core.Sync.Views.BuilderShop.BuilderShopSkinView _view;
-        public BuilderShopSkinController(global::Assets.Core.Sync.Views.BuilderShop.BuilderShopSlotView slotView, global::Assets.Core.Manager.IObjectsCacheManager cacheManager, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.Sync.RoomSkins.SyncRoomSkinViewDescription viewDescription, global::UnityEngine.Transform locationTransform, float yOffset) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.Sub.BuilderShop.BuilderShopSkinController..ctor"); }
+        public BuilderShopSkinController(global::Assets.Core.Sync.Views.BuilderShop.BuilderShopSlotView slotView, global::Assets.Core.Manager.IObjectsCacheManager cacheManager, global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.Sync.RoomSkins.SyncRoomSkinViewDescription viewDescription, global::UnityEngine.Transform locationTransform, float yOffset) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56741d8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x567423c");
     }

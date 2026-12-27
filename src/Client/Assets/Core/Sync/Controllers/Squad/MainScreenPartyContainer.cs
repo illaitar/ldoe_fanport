@@ -9,6 +9,6 @@ namespace Assets.Core.Sync.Controllers.Squad
         public global::System.Collections.Generic.List<global::Assets.Core.Sync.Controllers.Squad.MainScreenPartyMemberContainer> PartyMembersContainers { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::UnityEngine.GameObject CurrentPlayerLeaderMarkGO { get; private set; }
-        public MainScreenPartyContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Squad.MainScreenPartyContainer..ctor"); }
+        public MainScreenPartyContainer() { }
     }
 }

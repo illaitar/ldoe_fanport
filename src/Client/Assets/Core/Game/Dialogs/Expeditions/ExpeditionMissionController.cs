@@ -28,6 +28,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         private void OnSelected(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Expeditions.ExpeditionMissionController> self, global::Assets.Core.Game.Dialogs.Expeditions.ExpeditionMissionController oldItem, global::Assets.Core.Game.Dialogs.Expeditions.ExpeditionMissionController newItem) => throw new global::System.NotImplementedException("RVA 0x5188124");
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x51881c0");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x51881e0");
-        public ExpeditionMissionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ExpeditionMissionController..ctor"); }
+        public ExpeditionMissionController() { }
     }
 }

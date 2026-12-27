@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
         {
             get => throw new global::System.NotImplementedException("RVA 0x5489dcc");
         }
-        public BattlePassAllBestRewardsItemView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.BattlePassAllBestRewardsItemView..ctor"); }
+        public BattlePassAllBestRewardsItemView() { }
     }
 }

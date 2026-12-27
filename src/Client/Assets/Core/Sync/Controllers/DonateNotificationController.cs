@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers
         private readonly global::Assets.Core.Manager.ModelViews.DialogModelView _dialogModel;
         private readonly global::Assets.Core.Manager.ISoundManager _soundManager;
         private readonly global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription _resourceViewDescription;
-        public DonateNotificationController(global::LdoeClient.Models.IDonateNotificationModel donateNotificationModel, global::Assets.Core.Models.Users.Player player, global::Assets.Core.Manager.ModelViews.DialogModelView dialogModel, global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription resourceViewDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.DonateNotificationController..ctor"); }
+        public DonateNotificationController(global::LdoeClient.Models.IDonateNotificationModel donateNotificationModel, global::Assets.Core.Models.Users.Player player, global::Assets.Core.Manager.ModelViews.DialogModelView dialogModel, global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription resourceViewDescription) { }
         private void OnNeedEnergy(int energy) => throw new global::System.NotImplementedException("RVA 0x551f818");
         private void RefillEnergy() => throw new global::System.NotImplementedException("RVA 0x551f81c");
         private void OnBuyDialogClose(bool result) => throw new global::System.NotImplementedException("RVA 0x551f9ec");

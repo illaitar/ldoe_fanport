@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Shop.Container
         {
             get => throw new global::System.NotImplementedException("RVA 0x49f91d4");
         }
-        public HorizontalShopCategorySectionContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Container.HorizontalShopCategorySectionContainer..ctor"); }
+        public HorizontalShopCategorySectionContainer() { }
     }
 }

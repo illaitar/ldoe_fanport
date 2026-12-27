@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Inventories
         }
         public global::Assets.Core.Sync.Views.Inventories.SlotView GetSlot(string id) => throw new global::System.NotImplementedException("RVA 0x54302b0");
         public void DisableSlots() => throw new global::System.NotImplementedException("RVA 0x54304d0");
-        public SingleInventoryView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.SingleInventoryView..ctor"); }
+        public SingleInventoryView() { }
     }
 }

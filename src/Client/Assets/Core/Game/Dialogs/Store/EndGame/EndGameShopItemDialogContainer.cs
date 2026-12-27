@@ -59,6 +59,6 @@ namespace Assets.Core.Game.Dialogs.Store.EndGame
         public void SetElementalModifierActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x4e1f354");
         public void SetElementalModifierSpriteItem(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x4e1f360");
         public void SetElementalModifierDescription(string description) => throw new global::System.NotImplementedException("RVA 0x4e1f378");
-        public EndGameShopItemDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Store.EndGame.EndGameShopItemDialogContainer..ctor"); }
+        public EndGameShopItemDialogContainer() { }
     }
 }

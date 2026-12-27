@@ -6,7 +6,7 @@ namespace Assets.Core.Models.Shop.ShopGacha.RewardsGenerator
     public abstract class RewardsInfoGenerator<TDescription> : global::Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.IRewardsInfoGenerator where TDescription : global::Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions.RewardsInfoGeneratorDescription
     {
         protected readonly TDescription _description;
-        protected RewardsInfoGenerator(TDescription description) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.RewardsInfoGenerator`1..ctor"); }
+        protected RewardsInfoGenerator(TDescription description) { }
         public abstract global::System.Collections.Generic.List<int> GenerateRewardIndexes(global::Assets.Core.Models.Users.Player player, global::System.Collections.Generic.List<int> gottenIndexes);
         public abstract global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo GetSingleRewardInfo(global::Assets.Core.Models.Users.Player player, int index);
     }

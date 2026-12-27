@@ -31,6 +31,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Controllers
         private global::Assets.Core.Game.Dialogs.GenesisReputation.Descriptions.CommonRewardDescription GetCommonRewardDescription() => throw new global::System.NotImplementedException("RVA 0x5174b2c");
         private bool IsLastLevel() => throw new global::System.NotImplementedException("RVA 0x5174774");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5174e34");
-        public GenesisProgressInfoController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Controllers.GenesisProgressInfoController..ctor"); }
+        public GenesisProgressInfoController() { }
     }
 }

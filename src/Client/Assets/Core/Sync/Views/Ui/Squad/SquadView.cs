@@ -23,6 +23,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         {
             get => throw new global::System.NotImplementedException("RVA 0x54153c4");
         }
-        public SquadView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadView..ctor"); }
+        public SquadView() { }
     }
 }

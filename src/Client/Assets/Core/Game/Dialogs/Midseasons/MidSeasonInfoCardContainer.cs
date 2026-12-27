@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
     {
         public global::UnityEngine.UI.Image Image;
         public global::TMPro.CustomText DescriptionText;
-        public MidSeasonInfoCardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonInfoCardContainer..ctor"); }
+        public MidSeasonInfoCardContainer() { }
     }
 }

@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.PrizeExchange.Description
     {
         public string RequirementId { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.PrizeExchange.Description.PrizeExchangeItemViewDescription> Items { get; }
-        public PrizeExchangeWeeksViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.PrizeExchange.Description.PrizeExchangeWeeksViewDescription..ctor"); }
+        public PrizeExchangeWeeksViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

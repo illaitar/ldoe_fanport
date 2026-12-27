@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.QuickTournament
     {
         private readonly global::LdoeClient.Models.QuickRatings.IQuickRatingModel _quickRating;
         private readonly global::Assets.Core.Game.Dialogs.SystemNotificationDialog _notificationDialog;
-        public QuickRatingFinishedNotificationController(global::LdoeClient.Models.QuickRatings.IQuickRatingModel quickRating, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.QuickTournament.QuickRatingFinishedNotificationController..ctor"); }
+        public QuickRatingFinishedNotificationController(global::LdoeClient.Models.QuickRatings.IQuickRatingModel quickRating, global::Assets.Core.Game.Dialogs.SystemNotificationDialog notificationDialog) { }
         private void OnPlayStageFinished() => throw new global::System.NotImplementedException("RVA 0x55eb1a0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55eb254");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55eb348");

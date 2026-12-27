@@ -40,6 +40,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.ResourcesProcessing
         public void SetBackgroundImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x51a8f5c");
         public void SetDescriptionTerm(string term) => throw new global::System.NotImplementedException("RVA 0x51a8f44");
         public override void SetBottomPanelTip(string term, int state, global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x51aa4a4");
-        public ResourcesProcessingPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.ResourcesProcessing.ResourcesProcessingPanelContainer..ctor"); }
+        public ResourcesProcessingPanelContainer() { }
     }
 }

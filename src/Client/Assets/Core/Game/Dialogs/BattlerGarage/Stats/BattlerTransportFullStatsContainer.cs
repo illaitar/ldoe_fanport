@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.Stats
     public class BattlerTransportFullStatsContainer : global::UnityEngine.MonoBehaviour
     {
         public global::UnityEngine.Transform Root;
-        public BattlerTransportFullStatsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.Stats.BattlerTransportFullStatsContainer..ctor"); }
+        public BattlerTransportFullStatsContainer() { }
     }
 }

@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54e2eb8");
         }
-        public EnterMetroCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView triggerView, global::LdoeClient.Models.Metro.IMetroEntranceModel entranceModel, global::Assets.Core.Manager.ModelViews.GameManagerModelView dialogs, global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerEntityModel) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.EnterMetroCommand..ctor"); }
+        public EnterMetroCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView triggerView, global::LdoeClient.Models.Metro.IMetroEntranceModel entranceModel, global::Assets.Core.Manager.ModelViews.GameManagerModelView dialogs, global::Assets.Core.Sync.Controllers.Ui.SyncUiController uiController, global::LdoeClient.Models.Battle.Entities.IPlayerEntityModel playerEntityModel) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54e29c0");
     }
 }

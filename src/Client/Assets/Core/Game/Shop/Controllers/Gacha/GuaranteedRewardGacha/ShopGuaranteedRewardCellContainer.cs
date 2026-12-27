@@ -21,6 +21,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.GuaranteedRewardGacha
         [global::UnityEngine.SerializeField]
         private global::Assets.Core.Game.UI.State.StateElementBase _petRank;
         public void SetPetRank(bool isAvailable, int rankAmount = 0) => throw new global::System.NotImplementedException("RVA 0x4972a00");
-        public ShopGuaranteedRewardCellContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.GuaranteedRewardGacha.ShopGuaranteedRewardCellContainer..ctor"); }
+        public ShopGuaranteedRewardCellContainer() { }
     }
 }

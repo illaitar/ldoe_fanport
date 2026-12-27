@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.GlobalMap.Dialogs
         public void Setup(global::Assets.Core.Models.Sync.SyncMapPointViewDescription viewDescription) => throw new global::System.NotImplementedException("RVA 0x5510784");
         private void SetImages(global::System.Collections.Generic.List<global::Assets.Core.Game.GlobalMap.MapUI.LocationStats.LocationStatContainer> images, global::System.Collections.Generic.List<string> spriteIds) => throw new global::System.NotImplementedException("RVA 0x5512d20");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5512f08");
-        public SyncLocationStatsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.Dialogs.SyncLocationStatsController..ctor"); }
+        public SyncLocationStatsController() { }
     }
 }

@@ -66,6 +66,6 @@ namespace Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers
         public abstract void SetLockState(bool isLocked, string lockDescription, string lockTimeDescription = default);
         public abstract void SetPrice(string price, string oldPrice = default, string icon = default);
         public abstract void SetLock(bool isLocked, string lockText);
-        protected ShopMultipleOfferItemBaseContainer() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.ShopMultipleOfferItemBaseContainer..ctor"); }
+        protected ShopMultipleOfferItemBaseContainer() { }
     }
 }

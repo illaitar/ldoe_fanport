@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54ea248");
         }
-        public SendApartmentLikeCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView triggerView, global::LdoeClient.Senders.Apartment.LikeApartmentMessageSender sender, global::Assets.Core.Manager.ISoundManager soundManager) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.SendApartmentLikeCommand..ctor"); }
+        public SendApartmentLikeCommand(global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView triggerView, global::LdoeClient.Senders.Apartment.LikeApartmentMessageSender sender, global::Assets.Core.Manager.ISoundManager soundManager) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54ea128");
     }
 }

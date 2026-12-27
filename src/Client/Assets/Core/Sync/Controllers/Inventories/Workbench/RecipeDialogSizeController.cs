@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Workbench
         private readonly global::UnityEngine.UI.ScrollRect _scroll;
         private readonly global::UnityEngine.RectTransform _root;
         private readonly global::Framework.Legacy.Core.Collection.IReadOnlyCollection<global::Models.Model.WorkbenchRecipeDescription.IWorkbenchRecipeDescription> _recipes;
-        public RecipeDialogSizeController(global::UnityEngine.UI.ScrollRect scroll, global::UnityEngine.RectTransform root, global::Framework.Legacy.Core.Collection.IReadOnlyCollection<global::Models.Model.WorkbenchRecipeDescription.IWorkbenchRecipeDescription> recipes) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Workbench.RecipeDialogSizeController..ctor"); }
+        public RecipeDialogSizeController(global::UnityEngine.UI.ScrollRect scroll, global::UnityEngine.RectTransform root, global::Framework.Legacy.Core.Collection.IReadOnlyCollection<global::Models.Model.WorkbenchRecipeDescription.IWorkbenchRecipeDescription> recipes) { }
         private void UpdateSize() => throw new global::System.NotImplementedException("RVA 0x560e4a0");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x560e598");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x560e59c");

@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Shop.Views.Payment
         public string RequirementId { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; }
         public global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription PaymentDescription { get; }
-        public ConditionalPaymentVariant(string id, global::System.Collections.Generic.IDictionary<string, object> variantNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Payment.ConditionalPaymentVariant..ctor"); }
+        public ConditionalPaymentVariant(string id, global::System.Collections.Generic.IDictionary<string, object> variantNode) { }
     }
 }

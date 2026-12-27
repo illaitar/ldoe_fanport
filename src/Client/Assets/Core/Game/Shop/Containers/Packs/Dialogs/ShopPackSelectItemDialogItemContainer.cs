@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         public global::TMPro.CustomText Count;
         [global::UnityEngine.SpaceAttribute]
         public global::UnityEngine.Material StandardItemMaterial;
-        public ShopPackSelectItemDialogItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackSelectItemDialogItemContainer..ctor"); }
+        public ShopPackSelectItemDialogItemContainer() { }
     }
 }

@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views
         private long Lerp(long from, long to, float t) => throw new global::System.NotImplementedException("RVA 0x540b81c");
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x540b84c");
         private void InnerStop() => throw new global::System.NotImplementedException("RVA 0x540b6a8");
-        public CurrencyView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.CurrencyView..ctor"); }
+        public CurrencyView() { }
     }
 }

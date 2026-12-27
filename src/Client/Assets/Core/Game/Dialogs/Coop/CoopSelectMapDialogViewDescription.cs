@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public string CompletePreviousLocationTerm { get; }
         public string CoopKeysPackId { get; }
         public string CurrencyResource { get; }
-        public CoopSelectMapDialogViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopSelectMapDialogViewDescription..ctor"); }
+        public CoopSelectMapDialogViewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

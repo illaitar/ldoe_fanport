@@ -9,8 +9,8 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::LdoeClient.Models.Fields.IBoolField _isOccupiedField;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent _targetTriggers;
         private readonly bool _isInMetroLocation;
-        public ShowerOccupiedController(global::LdoeClient.Models.Fields.IBoolField isOccupiedField, global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent targetTriggers, bool isInMetroLocation) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.ShowerOccupiedController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x574a340");
+        public ShowerOccupiedController(global::LdoeClient.Models.Fields.IBoolField isOccupiedField, global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent targetTriggers, bool isInMetroLocation) { }
+        private void Update() { }
         private void OnValueChanged(string entityId, bool oldValue, bool newValue) => throw new global::System.NotImplementedException("RVA 0x574a42c");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x57373ac");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x57375a0");

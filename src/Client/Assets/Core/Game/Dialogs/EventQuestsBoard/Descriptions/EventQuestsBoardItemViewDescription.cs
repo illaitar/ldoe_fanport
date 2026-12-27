@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.EventQuestsBoard.Descriptions
         public string TaskMax { get; }
         public string RequirementId { get; }
         public string SkipActionId { get; }
-        public EventQuestsBoardItemViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventQuestsBoard.Descriptions.EventQuestsBoardItemViewDescription..ctor"); }
+        public EventQuestsBoardItemViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

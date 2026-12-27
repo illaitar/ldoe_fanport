@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Effects
         {
             get => throw new global::System.NotImplementedException("RVA 0x5633d88");
         }
-        public SyncPlayerEffectController(global::LdoeClient.Models.BuffModel buffModel, global::Assets.Core.Sync.Views.Inventories.Effects.SyncPlayerEffectView view, global::Assets.Core.Models.Sync.Rating.SyncBuffViewDescription viewDescription, global::Assets.Core.Manager.LoadManager loadManager, global::Framework.Legacy.Core.Now.INow now) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Effects.SyncPlayerEffectController..ctor"); }
+        public SyncPlayerEffectController(global::LdoeClient.Models.BuffModel buffModel, global::Assets.Core.Sync.Views.Inventories.Effects.SyncPlayerEffectView view, global::Assets.Core.Models.Sync.Rating.SyncBuffViewDescription viewDescription, global::Assets.Core.Manager.LoadManager loadManager, global::Framework.Legacy.Core.Now.INow now) { }
         public void MonoUpdate() => throw new global::System.NotImplementedException("RVA 0x5633d60");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5633e78");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5634050");

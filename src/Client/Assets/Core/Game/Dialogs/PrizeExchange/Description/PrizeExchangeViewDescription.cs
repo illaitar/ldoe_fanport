@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.PrizeExchange.Description
         public string SuccessNotifyText { get; }
         public string TicketsSound { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.PrizeExchange.Description.PrizeExchangeWeeksViewDescription> Weeks { get; }
-        public PrizeExchangeViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.PrizeExchange.Description.PrizeExchangeViewDescription..ctor"); }
+        public PrizeExchangeViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

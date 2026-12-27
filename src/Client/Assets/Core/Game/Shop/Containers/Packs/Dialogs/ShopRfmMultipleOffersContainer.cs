@@ -35,6 +35,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         }
         public void SetOfferButtonsVisibility(bool isVisibility) => throw new global::System.NotImplementedException("RVA 0x49ebb7c");
         public void SetThereIsUnreviewedOfferState(bool state) => throw new global::System.NotImplementedException("RVA 0x49ebb9c");
-        public ShopRfmMultipleOffersContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopRfmMultipleOffersContainer..ctor"); }
+        public ShopRfmMultipleOffersContainer() { }
     }
 }

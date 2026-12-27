@@ -35,6 +35,6 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Views
         {
             get => throw new global::System.NotImplementedException("RVA 0x546c3b4");
         }
-        public PvpRewardsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpRewardsView..ctor"); }
+        public PvpRewardsView() { }
     }
 }

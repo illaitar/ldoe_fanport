@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.Controllers.Battle.SelfWorkbenches
         private readonly bool _isMetro;
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.TargetTriggersComponent _targetTriggersComponent;
         private global::LdoeClient.Controllers.IController _workbenchController;
-        public FilledWorkbenchSlotController(global::Assets.Core.Manager.GameManager gameManager, global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchModel slotWorkbench, global::Assets.Core.Sync.Views.Battle.WorkbenchSlotView view, bool enableTrigger, bool isMetro) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.FilledWorkbenchSlotController..ctor"); }
+        public FilledWorkbenchSlotController(global::Assets.Core.Manager.GameManager gameManager, global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchModel slotWorkbench, global::Assets.Core.Sync.Views.Battle.WorkbenchSlotView view, bool enableTrigger, bool isMetro) { }
         private global::LdoeClient.Controllers.IController CreateWorkbenchController() => throw new global::System.NotImplementedException("RVA 0x56f1fb8");
         private global::LdoeClient.Controllers.IController CreateTimeFuelWorkbenchController() => throw new global::System.NotImplementedException("RVA 0x56f2504");
         private global::LdoeClient.Controllers.IController CreateConsumableFuelWorkbenchController() => throw new global::System.NotImplementedException("RVA 0x56f2a98");

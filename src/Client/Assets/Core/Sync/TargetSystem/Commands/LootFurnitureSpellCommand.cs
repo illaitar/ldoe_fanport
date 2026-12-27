@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54e4908");
         }
-        public LootFurnitureSpellCommand(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::Models.SpellCastChecker.ISpellCastChecker checker, global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer target, global::Models.Model.Spell.ISpellDescription spellDescription) : base((global::Assets.Core.Sync.Contexts.CommandGenerateContext)default, (string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.LootFurnitureSpellCommand..ctor"); }
+        public LootFurnitureSpellCommand(global::Assets.Core.Sync.Contexts.CommandGenerateContext context, global::Assets.Core.Sync.TargetSystem.Views.TargetTriggerView view, global::Models.SpellCastChecker.ISpellCastChecker checker, global::LdoeClient.Models.Battle.Entities.IBattleEntityContainer target, global::Models.Model.Spell.ISpellDescription spellDescription) : base((global::Assets.Core.Sync.Contexts.CommandGenerateContext)default, (string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         protected override void UseSpell() => throw new global::System.NotImplementedException("RVA 0x54e4bc4");
     }
 }

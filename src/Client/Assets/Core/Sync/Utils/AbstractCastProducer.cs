@@ -17,9 +17,9 @@ namespace Assets.Core.Sync.Utils
         {
             get => throw new global::System.NotImplementedException("RVA 0x54c7df4");
         }
-        protected AbstractCastProducer(global::LdoeClient.Models.Fields.ISelectedSpellField selectedSpell, global::Models.Model.SpellTarget.ISpellTarget spellTarget, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.AbstractCastProducer..ctor"); }
+        protected AbstractCastProducer(global::LdoeClient.Models.Fields.ISelectedSpellField selectedSpell, global::Models.Model.SpellTarget.ISpellTarget spellTarget, global::Assets.Core.Sync.Controllers.Battle.Spells.NowGetter.INowGetter nowGetter) { }
         protected bool IsTimeCastState(global::Models.Model.Spell.ISpellDescription spellDescription, long startTs) => throw new global::System.NotImplementedException("RVA 0x54c7a4c");
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x54c7cc0");
+        public void Update() { }
         public abstract void Init();
         public abstract void PredictedUpdate();
         public abstract void ReconciliationUpdate();

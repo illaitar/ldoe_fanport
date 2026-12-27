@@ -11,7 +11,7 @@ namespace Client.Game.Dialogs.Market
         {
             get => throw new global::System.NotImplementedException("RVA 0x5129f04");
         }
-        public SyncItemDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Client.Game.Dialogs.Market.SyncItemDescription..ctor"); }
+        public SyncItemDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
         public bool TryGetPriceAction(global::Assets.Core.Manager.GameManager manager, out global::Assets.Core.Models.DomainSpecificLanguage.Price.SyncPrices.ISyncPriceAction priceAction) => throw new global::System.NotImplementedException("RVA 0x512a2b8");
         public override double GetPrice(global::Assets.Core.Manager.GameManager manager) => throw new global::System.NotImplementedException("RVA 0x512a520");
         private global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward ResolveBuyReward() => throw new global::System.NotImplementedException("RVA 0x5129f44");

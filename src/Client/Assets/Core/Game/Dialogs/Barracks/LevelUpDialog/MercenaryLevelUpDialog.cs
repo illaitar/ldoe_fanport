@@ -33,6 +33,6 @@ namespace Assets.Core.Game.Dialogs.Barracks.LevelUpDialog
         private void OnCloseButtonClickHandler() => throw new global::System.NotImplementedException("RVA 0x52c2d94");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x52c2e04");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x52c3030");
-        public MercenaryLevelUpDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.LevelUpDialog.MercenaryLevelUpDialog..ctor"); }
+        public MercenaryLevelUpDialog() { }
     }
 }

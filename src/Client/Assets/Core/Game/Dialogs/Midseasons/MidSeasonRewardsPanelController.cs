@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.Midseasons
         private int GetStorageRewards() => throw new global::System.NotImplementedException("RVA 0x4fc22e8");
         private void OnVipButtonClick() => throw new global::System.NotImplementedException("RVA 0x4fc2644");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x4fc27cc");
-        public MidSeasonRewardsPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.MidSeasonRewardsPanelController..ctor"); }
+        public MidSeasonRewardsPanelController() { }
     }
 }

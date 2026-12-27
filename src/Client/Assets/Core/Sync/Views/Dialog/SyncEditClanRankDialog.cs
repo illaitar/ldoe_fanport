@@ -34,6 +34,6 @@ namespace Assets.Core.Sync.Views.Dialog
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x54536f8");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x5453e0c");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x5453e1c");
-        public SyncEditClanRankDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncEditClanRankDialog..ctor"); }
+        public SyncEditClanRankDialog() { }
     }
 }

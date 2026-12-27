@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket
         public global::TMPro.CustomText Timer;
         public global::UnityEngine.UI.Image Currency;
         public global::TMPro.CustomText ResourceAmount;
-        public BlackMarketBottomPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketBottomPanelContainer..ctor"); }
+        public BlackMarketBottomPanelContainer() { }
     }
 }

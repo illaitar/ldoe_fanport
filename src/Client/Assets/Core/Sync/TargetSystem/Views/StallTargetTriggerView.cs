@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.TargetSystem.Views
         {
             get => throw new global::System.NotImplementedException("RVA 0x54d8724");
         }
-        public StallTargetTriggerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Views.StallTargetTriggerView..ctor"); }
+        public StallTargetTriggerView() { }
     }
 }

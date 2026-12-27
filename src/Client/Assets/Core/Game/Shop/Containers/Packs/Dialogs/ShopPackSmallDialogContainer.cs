@@ -34,6 +34,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         public void ChangeName(string packName) => throw new global::System.NotImplementedException("RVA 0x49eb158");
         public void ChangeDescription(string description, string descriptionArgument = default) => throw new global::System.NotImplementedException("RVA 0x49eb1fc");
         public void SetImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x49eb2b0");
-        public ShopPackSmallDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackSmallDialogContainer..ctor"); }
+        public ShopPackSmallDialogContainer() { }
     }
 }

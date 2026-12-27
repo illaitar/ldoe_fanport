@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
         private readonly global::Assets.Core.Manager.SoundManager _soundManager;
         private bool _isWaitingForResponse;
         private global::LdoeClient.Models.Battle.Stalls.IStallItemModel _selectedItem;
-        public TakeStallItemButtonController(global::Assets.Core.Sync.Views.ButtonView takeButton, global::LdoeClient.Models.Battle.Stalls.IStallItemsModel stallItemsModel, global::LdoeClient.Models.Inventories.IInventoryModel backpack, global::LdoeClient.Senders.Stalls.TakeItemFromStallSender takeItemFromStallSender, global::Assets.Core.Manager.SoundManager soundManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.TakeStallItemButtonController..ctor"); }
+        public TakeStallItemButtonController(global::Assets.Core.Sync.Views.ButtonView takeButton, global::LdoeClient.Models.Battle.Stalls.IStallItemsModel stallItemsModel, global::LdoeClient.Models.Inventories.IInventoryModel backpack, global::LdoeClient.Senders.Stalls.TakeItemFromStallSender takeItemFromStallSender, global::Assets.Core.Manager.SoundManager soundManager) { }
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x5628050");
         private void OnResponse(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x56288b0");
         private void UpdateInteractable() => throw new global::System.NotImplementedException("RVA 0x5628400");

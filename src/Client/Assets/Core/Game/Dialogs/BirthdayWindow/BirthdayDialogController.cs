@@ -41,6 +41,6 @@ namespace Assets.Core.Game.Dialogs.BirthdayWindow
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x529f328");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x529f330");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x529f370");
-        public BirthdayDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogController..ctor"); }
+        public BirthdayDialogController() { }
     }
 }

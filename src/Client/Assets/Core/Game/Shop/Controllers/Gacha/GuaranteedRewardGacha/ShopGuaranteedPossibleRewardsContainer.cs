@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.GuaranteedRewardGacha
         public global::UnityEngine.Transform ParentTransform;
         public global::UnityEngine.UI.ScrollRect ScrollRect;
         public global::UnityEngine.UI.HorizontalLayoutGroup HorizontalLayoutGroup;
-        public ShopGuaranteedPossibleRewardsContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.GuaranteedRewardGacha.ShopGuaranteedPossibleRewardsContainer..ctor"); }
+        public ShopGuaranteedPossibleRewardsContainer() { }
     }
 }

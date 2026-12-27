@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Builder.UI
         private readonly global::LdoeClient.Controllers.IController _itemsController;
         private readonly global::LdoeClient.Controllers.IController _apartmentPermissionsCloseController;
         private readonly global::Assets.Core.Sync.Models.BuilderItemListModel _builderItemListModel;
-        public SyncUiBuilderController(global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::UnityEngine.Plane groundPlane, global::Assets.Core.Sync.Views.Builder.UI.BuilderView builderView, global::LdoeClient.Models.Apartment.Permissions.IApartmentPermissionsModels apartmentPermissions, global::LdoeClient.Models.IHomeModel home) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Builder.UI.SyncUiBuilderController..ctor"); }
+        public SyncUiBuilderController(global::LdoeClient.Controllers.ISyncModels models, global::Assets.Core.Sync.Controllers.Builder.BuilderContext builderContext, global::UnityEngine.Plane groundPlane, global::Assets.Core.Sync.Views.Builder.UI.BuilderView builderView, global::LdoeClient.Models.Apartment.Permissions.IApartmentPermissionsModels apartmentPermissions, global::LdoeClient.Models.IHomeModel home) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56a4e04");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56a5034");
     }

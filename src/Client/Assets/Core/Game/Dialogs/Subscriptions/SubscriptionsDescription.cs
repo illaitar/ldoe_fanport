@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Subscriptions
     {
         public global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Game.Dialogs.Subscriptions.SubscriptionItemDescription> Subscriptions { get; }
         public string GlobalTimerId { get; }
-        public SubscriptionsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Subscriptions.SubscriptionsDescription..ctor"); }
+        public SubscriptionsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::LdoeClient.Models.Fields.HealthResourceField _health;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.Components.CrashBuildingController _crashController;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity.EntityRemoveController _entityRemoveController;
-        public BuildingDeathController(global::LdoeClient.Models.Fields.HealthResourceField health, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.CrashBuildingController crashController, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity.EntityRemoveController entityRemoveController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.BuildingDeathController..ctor"); }
+        public BuildingDeathController(global::LdoeClient.Models.Fields.HealthResourceField health, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.CrashBuildingController crashController, global::Assets.Core.Sync.Controllers.Battle.Entities.Components.RemoveEntity.EntityRemoveController entityRemoveController) { }
         private void OnHealthChanged(string entityId, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x5744318");
         private void Die() => throw new global::System.NotImplementedException("RVA 0x5744370");
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x57443b0");

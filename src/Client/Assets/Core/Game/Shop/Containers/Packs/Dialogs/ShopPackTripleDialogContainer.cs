@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
     public class ShopPackTripleDialogContainer : global::Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackDialogContainer
     {
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackTripleDialogPanelController> PanelControllers;
-        public ShopPackTripleDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackTripleDialogContainer..ctor"); }
+        public ShopPackTripleDialogContainer() { }
     }
 }

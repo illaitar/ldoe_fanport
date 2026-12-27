@@ -27,6 +27,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopSelectItemsPackDialog
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x494c954");
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x494d118");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x494d274");
-        public ShopSelectItemsPackRewardsController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopSelectItemsPackDialog.ShopSelectItemsPackRewardsController..ctor"); }
+        public ShopSelectItemsPackRewardsController() { }
     }
 }

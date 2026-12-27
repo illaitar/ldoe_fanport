@@ -16,6 +16,6 @@ namespace Assets.Core.Sync.Views.Builder.UI
         public global::Assets.Core.Sync.Views.Builder.UI.BuilderMenuItemView GetView(int i) => throw new global::System.NotImplementedException("RVA 0x54affe8");
         public void DiscardScrollPosition() => throw new global::System.NotImplementedException("RVA 0x54b0040");
         public void SetScrollEnabled(bool value) => throw new global::System.NotImplementedException("RVA 0x54b005c");
-        public BuilderMenuView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Builder.UI.BuilderMenuView..ctor"); }
+        public BuilderMenuView() { }
     }
 }

@@ -18,6 +18,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.Modules
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x52b0d0c");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x52b0e4c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52b0e78");
-        public BattlerTransportModuleItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.Modules.BattlerTransportModuleItemController..ctor"); }
+        public BattlerTransportModuleItemController() { }
     }
 }

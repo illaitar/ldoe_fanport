@@ -10,7 +10,7 @@ namespace Assets.Core.Game.Shop.Views.Packs
         public string SaleId { get; }
         public global::System.Collections.Generic.IReadOnlyList<global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription> Payments { get; }
         public global::System.Collections.Generic.IReadOnlyList<string> Profits { get; }
-        public ShopPackSaleDescription(string saleId, global::System.Collections.Generic.IDictionary<string, object> saleNode, int itemCount, string packId) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopPackSaleDescription..ctor"); }
+        public ShopPackSaleDescription(string saleId, global::System.Collections.Generic.IDictionary<string, object> saleNode, int itemCount, string packId) { }
         private static global::System.Collections.Generic.IReadOnlyList<global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription> ParsePayments(global::System.Collections.Generic.IDictionary<string, object> entryNode, int itemCount, string packId, string saleId) => throw new global::System.NotImplementedException("RVA 0x489a1ec");
         private static global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription BuildPayment(object element) => throw new global::System.NotImplementedException("RVA 0x489aa40");
         private static global::System.Collections.Generic.IReadOnlyList<string> ParseProfits(global::System.Collections.Generic.IDictionary<string, object> entryNode, int itemCount, global::System.Collections.Generic.IReadOnlyList<global::Assets.Core.Game.Shop.Views.Payment.PaymentDescription> payments, string packId, string saleId) => throw new global::System.NotImplementedException("RVA 0x489a754");

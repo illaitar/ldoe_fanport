@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers
         private readonly global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassViewDescription _viewDescription;
         private readonly global::LdoeClient.Models.BattlePass.IBattlePassModel _battlePass;
         private readonly global::Assets.Core.Models.Users.Player _player;
-        public SkipLevelButtonBattlePassController(global::Assets.Core.Sync.Views.SaleButtonView view, global::Assets.Core.Manager.ModelViews.DialogModelView dialogs, global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassDescription description, global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassViewDescription viewDescription, global::LdoeClient.Models.BattlePass.IBattlePassModel battlePass, global::Assets.Core.Models.Users.Player player) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.SkipLevelButtonBattlePassController..ctor"); }
+        public SkipLevelButtonBattlePassController(global::Assets.Core.Sync.Views.SaleButtonView view, global::Assets.Core.Manager.ModelViews.DialogModelView dialogs, global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassDescription description, global::Assets.Core.Models.Sync.BattlePass.SyncBattlePassViewDescription viewDescription, global::LdoeClient.Models.BattlePass.IBattlePassModel battlePass, global::Assets.Core.Models.Users.Player player) { }
         private void UpdateVisible() => throw new global::System.NotImplementedException("RVA 0x549ea50");
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x549ec2c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x549ecd8");

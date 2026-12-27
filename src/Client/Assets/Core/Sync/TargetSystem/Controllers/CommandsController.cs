@@ -7,12 +7,12 @@ namespace Assets.Core.Sync.TargetSystem.Controllers
     {
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Sync.TargetSystem.Controllers.ICommandHolder> _commandHolders;
         private readonly global::System.Collections.Generic.Dictionary<string, global::Assets.Core.Sync.TargetSystem.AllowedCommands.IAllowedCommands> _allowedCommands;
-        public CommandsController(global::Assets.Core.Sync.Views.Battle.Entities.PlayerCharacterView playerCharacterView, global::Assets.Core.Game.Battle.Gui.MainUI.Dpad.SyncFollowController followController, global::System.Collections.Generic.List<global::Assets.Core.Sync.TargetSystem.Controllers.ICommandHolder> commandHolders, global::Assets.Core.Sync.TargetSystem.ChooseCommands.IChooseCommand closestChooseCommand) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Controllers.CommandsController..ctor"); }
+        public CommandsController(global::Assets.Core.Sync.Views.Battle.Entities.PlayerCharacterView playerCharacterView, global::Assets.Core.Game.Battle.Gui.MainUI.Dpad.SyncFollowController followController, global::System.Collections.Generic.List<global::Assets.Core.Sync.TargetSystem.Controllers.ICommandHolder> commandHolders, global::Assets.Core.Sync.TargetSystem.ChooseCommands.IChooseCommand closestChooseCommand) { }
         public void AddCommand(global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand command) => throw new global::System.NotImplementedException("RVA 0x54db374");
         public void RemoveCommand(global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand command) => throw new global::System.NotImplementedException("RVA 0x54db688");
         public void SetChooseCommand(string groupId, global::Assets.Core.Sync.TargetSystem.ChooseCommands.IChooseCommand chooseCommand) => throw new global::System.NotImplementedException("RVA 0x54db7dc");
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x54db8bc");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x54db4c8");
+        private void Update() { }
         public void MonoUpdate() => throw new global::System.NotImplementedException("RVA 0x54dba7c");
         private global::Assets.Core.Sync.TargetSystem.AllowedCommands.IAllowedCommands GetAllowedCommands(string groupId) => throw new global::System.NotImplementedException("RVA 0x54dba80");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x54dbad8");

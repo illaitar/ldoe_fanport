@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Apartment
     {
         private readonly global::LdoeClient.Models.Fields.Base.IField<int> _likes;
         private readonly global::Assets.Core.Sync.Views.Apartment.ApartmentView _view;
-        public ApartmentLikeCountController(global::LdoeClient.Models.Fields.Base.IField<int> likes, global::Assets.Core.Sync.Views.Apartment.ApartmentView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Apartment.ApartmentLikeCountController..ctor"); }
+        public ApartmentLikeCountController(global::LdoeClient.Models.Fields.Base.IField<int> likes, global::Assets.Core.Sync.Views.Apartment.ApartmentView view) { }
         private void UpdateLikes() => throw new global::System.NotImplementedException("RVA 0x575e170");
         private void OnNewLikesReceived(string entityId, int oldValue, int newValue) => throw new global::System.NotImplementedException("RVA 0x575e22c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x575e230");

@@ -127,7 +127,7 @@ namespace Assets.Core.Game.Dialogs.Inventory
         // PORTED_RVA: 0x502e6d0
         protected void CallCancel()
         {
-            _manager.SoundManager.PlaySound("sounds/interface/main_click");
+            _manager.SoundManager.PlaySound("sounds_interface_main_click");
             if (IsShow)
             {
                 OnBackgroundButtonClick();

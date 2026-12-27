@@ -23,15 +23,15 @@ namespace Assets.Core.Sync.Views.Builder
         {
             get => throw new global::System.NotImplementedException("RVA 0x54aef4c");
         }
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x54aec48");
+        private void Awake() { }
         public void Init(global::UnityEngine.RectTransform rectTransform, global::UnityEngine.Camera camera, global::UnityEngine.Camera uiCamera) => throw new global::System.NotImplementedException("RVA 0x54aee08");
         public void StartFollow(global::UnityEngine.Vector3 vector) => throw new global::System.NotImplementedException("RVA 0x54aee4c");
         public void StopFollow() => throw new global::System.NotImplementedException("RVA 0x54aef34");
-        private void LateUpdate() => throw new global::System.NotImplementedException("RVA 0x54aef3c");
+        private void LateUpdate() { }
         private void UpdatePosition() => throw new global::System.NotImplementedException("RVA 0x54aee60");
         public void SetTooltip(string tooltip) => throw new global::System.NotImplementedException("RVA 0x54aef54");
         public void Loading(string action) => throw new global::System.NotImplementedException("RVA 0x54aefbc");
         public void Default(string action) => throw new global::System.NotImplementedException("RVA 0x54af01c");
-        public BuilderButtonsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Builder.BuilderButtonsView..ctor"); }
+        public BuilderButtonsView() { }
     }
 }

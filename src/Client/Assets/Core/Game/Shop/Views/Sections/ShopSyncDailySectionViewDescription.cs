@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Shop.Views.Sections
 {
     public class ShopSyncDailySectionViewDescription : global::Assets.Core.Game.Shop.Views.Sections.ShopSectionViewDescription
     {
-        public ShopSyncDailySectionViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Sections.ShopSyncDailySectionViewDescription..ctor"); }
+        public ShopSyncDailySectionViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

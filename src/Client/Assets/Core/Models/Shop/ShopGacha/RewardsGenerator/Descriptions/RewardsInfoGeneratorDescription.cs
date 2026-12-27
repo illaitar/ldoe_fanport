@@ -6,6 +6,6 @@ namespace Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions
     public abstract class RewardsInfoGeneratorDescription : global::Assets.Core.Models.Description.TypedDescription
     {
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardView.IRewardView> RewardViews { get; }
-        protected RewardsInfoGeneratorDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions.RewardsInfoGeneratorDescription..ctor"); }
+        protected RewardsInfoGeneratorDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Shop.Containers.Sections
         public global::Assets.Core.Game.Shop.RewardInfo.RewardCell RewardCell { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::TMPro.CustomText RewardLabel { get; private set; }
-        public ShopSingleDailyMediumItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Sections.ShopSingleDailyMediumItemContainer..ctor"); }
+        public ShopSingleDailyMediumItemContainer() { }
     }
 }

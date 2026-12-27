@@ -16,7 +16,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         }
         public ShopPackRibbonTsLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackRibbonTsLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackRibbonContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackRibbonTsLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackRibbonContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackRibbonTsLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4917fe4");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x491856c");
+        public override void Update() { }
         public override void BecameVisible() => throw new global::System.NotImplementedException("RVA 0x49185c0");
         private double GetPeriodBegin(global::Assets.Core.Models.Users.Player player) => throw new global::System.NotImplementedException("RVA 0x4918668");
         private double GetPeriodEnd(global::Assets.Core.Models.Users.Player player) => throw new global::System.NotImplementedException("RVA 0x491871c");

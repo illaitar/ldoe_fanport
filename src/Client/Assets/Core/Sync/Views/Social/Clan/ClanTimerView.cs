@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.Views.Social.Clan
         [global::UnityEngine.SerializeField]
         private global::TMPro.CustomText _text;
         public void SetText(string term, long seconds) => throw new global::System.NotImplementedException("RVA 0x541ece4");
-        public ClanTimerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.ClanTimerView..ctor"); }
+        public ClanTimerView() { }
     }
 }

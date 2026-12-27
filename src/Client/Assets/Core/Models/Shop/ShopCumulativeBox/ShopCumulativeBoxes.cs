@@ -9,7 +9,7 @@ namespace Assets.Core.Models.Shop.ShopCumulativeBox
         {
             get => throw new global::System.NotImplementedException("RVA 0x5be232c");
         }
-        public ShopCumulativeBoxes(global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Shop.ShopCumulativeBox.ShopCumulativeBoxDescription> descrNode, global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopCumulativeBox.ShopCumulativeBoxes..ctor"); }
+        public ShopCumulativeBoxes(global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Shop.ShopCumulativeBox.ShopCumulativeBoxDescription> descrNode, global::System.Collections.Generic.IDictionary<string, object> initNode) { }
         public void Serialize(global::Assets.Core.Any.ISerializeWriter writer) => throw new global::System.NotImplementedException("RVA 0x5be2524");
     }
 }

@@ -51,6 +51,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         public void HideStatusIconWithoutDelay() => throw new global::System.NotImplementedException("RVA 0x5413f48");
         private global::System.Collections.IEnumerator HideStatusIconsCoroutine() => throw new global::System.NotImplementedException("RVA 0x5413edc");
         private void DisableAllIcons() => throw new global::System.NotImplementedException("RVA 0x5413f64");
-        public SquadMemberView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadMemberView..ctor"); }
+        public SquadMemberView() { }
     }
 }

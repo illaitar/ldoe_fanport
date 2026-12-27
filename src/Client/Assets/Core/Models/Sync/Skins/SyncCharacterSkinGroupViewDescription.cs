@@ -11,7 +11,7 @@ namespace Assets.Core.Models.Sync.Skins
         public string Name { get; }
         public string NotifyHeader { get; }
         public global::Assets.Core.Models.Sync.Skins.PreviewStyle PreviewStyle { get; }
-        public SyncCharacterSkinGroupViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Skins.SyncCharacterSkinGroupViewDescription..ctor"); }
+        public SyncCharacterSkinGroupViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         private global::Assets.Core.Models.Sync.Skins.PreviewStyle ParseStyle(string style) => throw new global::System.NotImplementedException("RVA 0x5ba8688");
         public global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinViewDescription GetSkin(string skinId) => throw new global::System.NotImplementedException("RVA 0x5ba870c");
         public global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinViewDescription TryGetSkin(string skinId) => throw new global::System.NotImplementedException("RVA 0x5ba8840");

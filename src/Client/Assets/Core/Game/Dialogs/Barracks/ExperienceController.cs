@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Dialogs.Barracks
         public void UpdatePreviewBar(float value) => throw new global::System.NotImplementedException("RVA 0x52bca50");
         protected int GetNextLevelExperienceAmount(global::Models.Resources.ExperienceResource experienceResource) => throw new global::System.NotImplementedException("RVA 0x52bc8c8");
         public void SetDefault(string levelTerm) => throw new global::System.NotImplementedException("RVA 0x52b9700");
-        public ExperienceController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Barracks.ExperienceController..ctor"); }
+        public ExperienceController() { }
     }
 }

@@ -50,6 +50,6 @@ namespace Assets.Core.Sync.Views.Apartment
         }
         public void Init(global::Assets.Core.Any.Addressable.BundleLoader loader) => throw new global::System.NotImplementedException("RVA 0x54c6708");
         private void CreateDummy(ref global::Assets.Core.Sync.Views.Apartment.ApartmentConstructionView view) => throw new global::System.NotImplementedException("RVA 0x54c67c0");
-        public ApartmentRoomView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Apartment.ApartmentRoomView..ctor"); }
+        public ApartmentRoomView() { }
     }
 }

@@ -26,6 +26,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         }
         public bool HasLocation(string key) => throw new global::System.NotImplementedException("RVA 0x54132e0");
         private void UpdatePointsDict() => throw new global::System.NotImplementedException("RVA 0x5413128");
-        public SquadLocationMapView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadLocationMapView..ctor"); }
+        public SquadLocationMapView() { }
     }
 }

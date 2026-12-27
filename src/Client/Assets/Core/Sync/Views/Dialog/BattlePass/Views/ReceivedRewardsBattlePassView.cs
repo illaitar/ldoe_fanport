@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
         {
             get => throw new global::System.NotImplementedException("RVA 0x548b6e8");
         }
-        public ReceivedRewardsBattlePassView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.ReceivedRewardsBattlePassView..ctor"); }
+        public ReceivedRewardsBattlePassView() { }
     }
 }

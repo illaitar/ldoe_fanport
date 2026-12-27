@@ -6,6 +6,6 @@ namespace Assets.Core.Client.RoslynJsonSchemaGeneration
     [global::System.AttributeUsageAttribute((global::System.AttributeTargets)(384))]
     public class RoslynOverrideMemberNameAttribute : global::System.Attribute
     {
-        public RoslynOverrideMemberNameAttribute(string newName) { throw new global::System.NotImplementedException("RVA Assets.Core.Client.RoslynJsonSchemaGeneration.RoslynOverrideMemberNameAttribute..ctor"); }
+        public RoslynOverrideMemberNameAttribute(string newName) { }
     }
 }

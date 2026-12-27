@@ -32,7 +32,7 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha
         {
             get => throw new global::System.NotImplementedException("RVA 0x498c0c0");
         }
-        public ShopDotaGachaDialogController(global::Assets.Core.Manager.GameManager manager, string prefabPath, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, (string)default, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha.ShopDotaGachaDialogController..ctor"); }
+        public ShopDotaGachaDialogController(global::Assets.Core.Manager.GameManager manager, string prefabPath, global::UnityEngine.RectTransform parentTransform) : base((global::Assets.Core.Manager.GameManager)default, prefabPath, (global::Assets.Core.Game.Scenes.IResourcesContext)default, (global::UnityEngine.RectTransform)default) { }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x498c368");
         private void InitAdsButton() => throw new global::System.NotImplementedException("RVA 0x498c594");
         private void DisposeAdsButton() => throw new global::System.NotImplementedException("RVA 0x498c844");

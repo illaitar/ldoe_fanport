@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.GenesisReputation.Containers
     {
         public global::UnityEngine.RectTransform RectForToolTip;
         public global::UnityEngine.UI.Image RewardImage;
-        public GenesisRewardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.GenesisReputation.Containers.GenesisRewardContainer..ctor"); }
+        public GenesisRewardContainer() { }
     }
 }

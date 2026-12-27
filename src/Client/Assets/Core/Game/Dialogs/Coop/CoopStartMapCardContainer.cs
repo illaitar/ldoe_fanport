@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::I2.Loc.Localize OpenLocationSelectButtonLabel { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::UnityEngine.UI.Button OpenLocationSelectButton { get; private set; }
-        public CoopStartMapCardContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopStartMapCardContainer..ctor"); }
+        public CoopStartMapCardContainer() { }
     }
 }

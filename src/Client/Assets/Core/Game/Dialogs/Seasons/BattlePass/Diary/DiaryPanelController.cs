@@ -31,6 +31,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Diary
         public void TakeReward() => throw new global::System.NotImplementedException("RVA 0x4e7f544");
         private void UpdateTakeButton() => throw new global::System.NotImplementedException("RVA 0x4e7f140");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e7f6e8");
-        public DiaryPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Diary.DiaryPanelController..ctor"); }
+        public DiaryPanelController() { }
     }
 }

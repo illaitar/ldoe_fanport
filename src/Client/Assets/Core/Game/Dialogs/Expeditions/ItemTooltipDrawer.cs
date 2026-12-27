@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x518fef4");
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x518ff0c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5190110");
-        public ItemTooltipDrawer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.ItemTooltipDrawer..ctor"); }
+        public ItemTooltipDrawer() { }
     }
 }

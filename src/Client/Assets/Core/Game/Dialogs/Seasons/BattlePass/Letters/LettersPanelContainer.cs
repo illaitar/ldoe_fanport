@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.LettersLettersController Letters;
         public global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.LettersStatusController Status;
         public global::TMPro.CustomText ResourceAmount;
-        public LettersPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.LettersPanelContainer..ctor"); }
+        public LettersPanelContainer() { }
     }
 }

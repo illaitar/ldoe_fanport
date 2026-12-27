@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.TargetSystem.Views
         {
             get => throw new global::System.NotImplementedException("RVA 0x54d8420");
         }
-        public BuilderShopTargetTriggerView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Views.BuilderShopTargetTriggerView..ctor"); }
+        public BuilderShopTargetTriggerView() { }
     }
 }

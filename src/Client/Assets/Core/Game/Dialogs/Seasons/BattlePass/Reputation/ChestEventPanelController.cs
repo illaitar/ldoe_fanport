@@ -34,6 +34,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x4e83fec");
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x4e8411c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e84710");
-        public ChestEventPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.ChestEventPanelController..ctor"); }
+        public ChestEventPanelController() { }
     }
 }

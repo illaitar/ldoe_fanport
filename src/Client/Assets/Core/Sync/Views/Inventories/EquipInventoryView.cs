@@ -40,6 +40,6 @@ namespace Assets.Core.Sync.Views.Inventories
         }
         public void SetSkinIconVisible(bool value) => throw new global::System.NotImplementedException("RVA 0x542f3c8");
         public void SetSkinIcon(global::UnityEngine.Sprite item) => throw new global::System.NotImplementedException("RVA 0x542f3e4");
-        public EquipInventoryView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.EquipInventoryView..ctor"); }
+        public EquipInventoryView() { }
     }
 }

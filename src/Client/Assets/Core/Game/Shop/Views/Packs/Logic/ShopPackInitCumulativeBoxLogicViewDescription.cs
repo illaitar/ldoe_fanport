@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
     public class ShopPackInitCumulativeBoxLogicViewDescription : global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLogicViewDescription
     {
         public string BoxId { get; }
-        public ShopPackInitCumulativeBoxLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackInitCumulativeBoxLogicViewDescription..ctor"); }
+        public ShopPackInitCumulativeBoxLogicViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

@@ -282,17 +282,17 @@ namespace Assets.Core.Manager
         private IEnumerator WaitForResourceCleanupSafePoint(string reason)
         {
             bool waited = false;
-            while (Platform.CurrentEnvironment == Platform.Environment.Runtime && !Application.isFocused)
+            while (Platform.CurrentEnvironment == Platform.Environment.Runtime && !Application.isBatchMode && !Application.isFocused)
             {
                 if (!waited)
                 {
                     waited = true;
                 }
 
-                yield return _frameWaiter;
+                yield return Application.isBatchMode ? null : _frameWaiter;
             }
 
-            yield return _frameWaiter;
+            yield return Application.isBatchMode ? null : _frameWaiter;
         }
 
         private IEnumerator ShowCompleteRoutine(RequestScene requestScene)
@@ -309,7 +309,7 @@ namespace Assets.Core.Manager
             }
 
             OnSceneLoaded?.Invoke();
-            yield return _frameWaiter;
+            yield return Application.isBatchMode ? null : _frameWaiter;
             _manager.LoadingScreensManager.Hide();
             requestScene.Complete(true);
         }

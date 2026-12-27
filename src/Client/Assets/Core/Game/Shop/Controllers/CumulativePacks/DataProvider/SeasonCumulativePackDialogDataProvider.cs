@@ -22,7 +22,7 @@ namespace Assets.Core.Game.Shop.Controllers.CumulativePacks.DataProvider
         {
             get => throw new global::System.NotImplementedException("RVA 0x49a4144");
         }
-        public SeasonCumulativePackDialogDataProvider(global::Assets.Core.Models.Shop.ShopCumulativeBox.ShopCumulativeBox cumulativeBox) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.CumulativePacks.DataProvider.SeasonCumulativePackDialogDataProvider..ctor"); }
+        public SeasonCumulativePackDialogDataProvider(global::Assets.Core.Models.Shop.ShopCumulativeBox.ShopCumulativeBox cumulativeBox) { }
         public int GetStageResourceAmount(int stageIndex) => throw new global::System.NotImplementedException("RVA 0x49a403c");
     }
 }

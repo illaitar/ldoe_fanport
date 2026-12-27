@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::Models.Model.Gacha.IGachaDescription _gacha;
         private readonly bool _isLight;
         private bool _isPressed;
-        public GachaIconController(global::Models.Model.Gacha.IGachaDescription gacha, global::Assets.Core.Sync.Views.ItemCountView view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Assets.Core.Models.Sync.SyncGachaViewDescription viewDescription, global::Assets.Core.Manager.LoadManager loadManager, bool isLight = false) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.GachaIconController..ctor"); }
+        public GachaIconController(global::Models.Model.Gacha.IGachaDescription gacha, global::Assets.Core.Sync.Views.ItemCountView view, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltip, global::Assets.Core.Models.Sync.SyncGachaViewDescription viewDescription, global::Assets.Core.Manager.LoadManager loadManager, bool isLight = false) { }
         private void ShowTooltip() => throw new global::System.NotImplementedException("RVA 0x5600ecc");
         private void OnDown(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5600f88");
         private void OnUp(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5600f94");

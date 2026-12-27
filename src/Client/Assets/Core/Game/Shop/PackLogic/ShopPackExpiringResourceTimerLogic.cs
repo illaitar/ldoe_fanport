@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         private readonly global::Assets.Core.Models.Resources.ExpiringResource _resource;
         public ShopPackExpiringResourceTimerLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackExpiringResourceTimerLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackExpiringContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackExpiringResourceTimerLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackExpiringContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackExpiringResourceTimerLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4912094");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x4912138");
+        public override void Update() { }
         protected override void OnComplete() => throw new global::System.NotImplementedException("RVA 0x491230c");
     }
 }

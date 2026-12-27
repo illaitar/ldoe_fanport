@@ -13,7 +13,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Core.Models
         {
             get => throw new global::System.NotImplementedException("RVA 0x51d74e8");
         }
-        public EventCalendarModel(global::Assets.Core.Models.Entity.EntityContext context, global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Core.Models.EventCalendarModel..ctor"); }
+        public EventCalendarModel(global::Assets.Core.Models.Entity.EntityContext context, global::System.Collections.Generic.IDictionary<string, object> initNode) { }
         private void OnEventChanged(global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items.IEventCalendarItemModel eventCalendarItem) => throw new global::System.NotImplementedException("RVA 0x51d7c60");
         public void Update(double deltaTime) => throw new global::System.NotImplementedException("RVA 0x51d7c7c");
         public global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items.IEventCalendarItemModel GetModel(string modelId) => throw new global::System.NotImplementedException("RVA 0x51d7c94");

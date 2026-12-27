@@ -31,6 +31,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         private global::Assets.Core.Sync.Contexts.SocialClanControllerContext GetClanContext() => throw new global::System.NotImplementedException("RVA 0x5242a84");
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x524416c");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x5244174");
-        public ShopGiftClanMateDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.ShopGiftClanMateDialogController..ctor"); }
+        public ShopGiftClanMateDialogController() { }
     }
 }

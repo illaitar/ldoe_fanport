@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine
     {
         public string StackId { get; }
         public int Amount { get; }
-        public VaccineEventRewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccineEventRewardViewDescription..ctor"); }
+        public VaccineEventRewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

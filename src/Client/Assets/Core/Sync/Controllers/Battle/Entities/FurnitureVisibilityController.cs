@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.BuilderEntityView _view;
         private readonly global::LdoeClient.Models.Builder.IBuilderModel _builderModel;
         private readonly global::LdoeClient.Models.Builder.IBuilderUiInputModel _builderUiModel;
-        public FurnitureVisibilityController(global::Assets.Core.Sync.Views.Battle.Entities.BuilderEntityView view, global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.FurnitureVisibilityController..ctor"); }
+        public FurnitureVisibilityController(global::Assets.Core.Sync.Views.Battle.Entities.BuilderEntityView view, global::LdoeClient.Models.Builder.IBuilderModel builderModel, global::LdoeClient.Models.Builder.IBuilderUiInputModel builderUiModel) { }
         private void UpdateVisibility() => throw new global::System.NotImplementedException("RVA 0x572b8c0");
         private void OnBuilderModeChange(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x572ba44");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x572ba48");

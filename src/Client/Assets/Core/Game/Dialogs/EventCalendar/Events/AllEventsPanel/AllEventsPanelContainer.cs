@@ -10,6 +10,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.AllEventsPanel
         public override global::Assets.Core.Game.Dialogs.EventCalendar.Core.Controllers.ICalendarEventPanelController CreateController(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Models.Items.IEventCalendarItemModel itemModel, global::Assets.Core.Game.Dialogs.EventCalendar.Core.Controllers.EventsCalendarContext context) => throw new global::System.NotImplementedException("RVA 0x51d47c0");
         public override void SetImage(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x51d49f8");
         public override void SetBottomPanelTip(string term, int state, global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x51d49fc");
-        public AllEventsPanelContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.AllEventsPanel.AllEventsPanelContainer..ctor"); }
+        public AllEventsPanelContainer() { }
     }
 }

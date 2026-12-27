@@ -10,7 +10,7 @@ namespace Assets.Core.Models.Sync
             public readonly string NameText;
             public readonly string DescriptionText;
             public readonly string TaskText;
-            public Character(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncContractViewDescription.Character..ctor"); }
+            public Character(global::System.Collections.Generic.IDictionary<string, object> descrNode) { this = default; }
         }
 
         private readonly string _nameText;
@@ -22,7 +22,7 @@ namespace Assets.Core.Models.Sync
         {
             get => throw new global::System.NotImplementedException("RVA 0x5ba0808");
         }
-        public SyncContractViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.SyncContractViewDescription..ctor"); }
+        public SyncContractViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public void GetDescription(global::Models.Model.CharacterDescription.ICharacterDescription characterDescription, out string name, out string description, out string task) => throw new global::System.NotImplementedException("RVA 0x5ba0674");
     }
 }

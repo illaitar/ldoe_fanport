@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.TargetSystem.ChooseCommands
         {
             set => throw new global::System.NotImplementedException("RVA 0x54f657c");
         }
-        public LineChooseCommand(global::Assets.Core.Sync.Controllers.Battle.Movement.ITickMoveController tickMoveController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.ChooseCommands.LineChooseCommand..ctor"); }
+        public LineChooseCommand(global::Assets.Core.Sync.Controllers.Battle.Movement.ITickMoveController tickMoveController) { }
         public global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand Get(global::System.Collections.Generic.IEnumerable<global::Assets.Core.Sync.TargetSystem.Commands.ITargetSystemCommand> list) => throw new global::System.NotImplementedException("RVA 0x54f632c");
         public void SpellDpadPosition(global::Models.Maths.Vector2D vector) => throw new global::System.NotImplementedException("RVA 0x54f6584");
     }

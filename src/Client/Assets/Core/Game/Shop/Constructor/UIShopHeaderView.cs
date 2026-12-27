@@ -24,6 +24,6 @@ namespace Assets.Core.Game.Shop.Constructor
         public void SetTitleTerm(string term) => throw new global::System.NotImplementedException("RVA 0x49ef968");
         public void SetSubTitleTerm(string term) => throw new global::System.NotImplementedException("RVA 0x49ef980");
         public void SetDescriptionTerm(string term) => throw new global::System.NotImplementedException("RVA 0x49ef998");
-        public UIShopHeaderView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopHeaderView..ctor"); }
+        public UIShopHeaderView() { }
     }
 }

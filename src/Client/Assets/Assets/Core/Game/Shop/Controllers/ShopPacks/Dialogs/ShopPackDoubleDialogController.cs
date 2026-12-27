@@ -16,6 +16,6 @@ namespace Assets.Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         protected override void OnStateChanged() => throw new global::System.NotImplementedException("RVA 0x53e1b70");
         private void Deactivate() => throw new global::System.NotImplementedException("RVA 0x53e19a4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x53e1b74");
-        public ShopPackDoubleDialogController() { throw new global::System.NotImplementedException("RVA Assets.Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackDoubleDialogController..ctor"); }
+        public ShopPackDoubleDialogController() { }
     }
 }

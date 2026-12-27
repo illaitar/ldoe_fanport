@@ -8,7 +8,7 @@ namespace Assets.Core.Models.Sync.Mailbox.Strings
         private readonly string _resource;
         private readonly global::System.Collections.Generic.IDictionary<int, global::System.Collections.Generic.IDictionary<string, object>> _stringsProviders;
         private readonly global::System.Collections.Generic.IDictionary<string, object> _default;
-        public SwitchResourceStringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.Strings.SwitchResourceStringProvider..ctor"); }
+        public SwitchResourceStringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
         public override string GetString(global::Assets.Core.Models.Entity.EntityContext context) => throw new global::System.NotImplementedException("RVA 0x5bb22b0");
     }
 }

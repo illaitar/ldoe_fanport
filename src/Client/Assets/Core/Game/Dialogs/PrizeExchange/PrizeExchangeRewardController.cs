@@ -28,6 +28,6 @@ namespace Assets.Core.Game.Dialogs.PrizeExchange
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4ed8fdc");
         private void HideTooltip() => throw new global::System.NotImplementedException("RVA 0x4ed8fec");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4ed9018");
-        public PrizeExchangeRewardController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.PrizeExchange.PrizeExchangeRewardController..ctor"); }
+        public PrizeExchangeRewardController() { }
     }
 }

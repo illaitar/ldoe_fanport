@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description
         public string Icon { get; }
         public int Count { get; }
         public string StackId { get; }
-        public RewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.Description.RewardViewDescription..ctor"); }
+        public RewardViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

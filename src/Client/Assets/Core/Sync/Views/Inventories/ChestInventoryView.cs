@@ -38,6 +38,6 @@ namespace Assets.Core.Sync.Views.Inventories
         private void OnAccessSettingsClick() => throw new global::System.NotImplementedException("RVA 0x542e644");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x542e660");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x542e748");
-        public ChestInventoryView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.ChestInventoryView..ctor"); }
+        public ChestInventoryView() { }
     }
 }

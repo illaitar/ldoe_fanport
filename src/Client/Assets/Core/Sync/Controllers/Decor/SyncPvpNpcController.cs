@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         private void OnGradeCountChanged(int oldValue, int newValue) => throw new global::System.NotImplementedException("RVA 0x5667930");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5667934");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5667a34");
-        public SyncPvpNpcController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncPvpNpcController..ctor"); }
+        public SyncPvpNpcController() { }
     }
 }

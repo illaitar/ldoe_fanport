@@ -20,7 +20,7 @@ namespace Assets.Core.Game.Dialogs.GoToLocation
             : base(id, descrNode)
         {
             ResourceId = descrNode.GetString("resource_id", string.Empty);
-            RequiredAmount = BuildTypedDescription<IAmount>(descrNode.GetNode("required_amount"));
+            RequiredAmount = global::Assets.Core.Factory.FactoryManager.Factory.Build<IAmount>(descrNode.GetValue("required_amount", 0));
         }
     }
 }

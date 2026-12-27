@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.Views.Abonement
         private readonly global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement _requirement;
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Views.Abonement.SeasonLineAbonementBestRewardViewDescription> _trueBestRewards;
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.Views.Abonement.SeasonLineAbonementBestRewardViewDescription> _falseBestRewards;
-        public RequirementBestRewardsDescription(global::System.Collections.Generic.IDictionary<string, object> initNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Abonement.RequirementBestRewardsDescription..ctor"); }
+        public RequirementBestRewardsDescription(global::System.Collections.Generic.IDictionary<string, object> initNode) { }
         public global::System.Collections.Generic.IList<global::Assets.Core.Game.Shop.Views.Abonement.SeasonLineAbonementBestRewardViewDescription> GetBestRewards(global::Assets.Core.Models.Entity.IEntity entity, global::Assets.Core.Models.Arguments.IArguments arguments = default) => throw new global::System.NotImplementedException("RVA 0x48afffc");
     }
 }

@@ -9,6 +9,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel
         private global::Assets.Core.Game.UI.GraphicStateControl LevelAmountBackgroundState;
         protected override void OnLevelCompleted() => throw new global::System.NotImplementedException("RVA 0x4e50a5c");
         protected override void OnLevelIncomplete() => throw new global::System.NotImplementedException("RVA 0x4e50a78");
-        public BattlePassRewardAnimation() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.RewardsPanel.BattlePassRewardAnimation..ctor"); }
+        public BattlePassRewardAnimation() { }
     }
 }

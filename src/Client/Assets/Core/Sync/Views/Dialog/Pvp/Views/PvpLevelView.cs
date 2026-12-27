@@ -14,6 +14,6 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Views
         public void SetProgress(float progress) => throw new global::System.NotImplementedException("RVA 0x546b910");
         public void SetLevel(int level, bool isMax) => throw new global::System.NotImplementedException("RVA 0x546b928");
         public void SetPoints(int points, int targetPoints) => throw new global::System.NotImplementedException("RVA 0x546ba8c");
-        public PvpLevelView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpLevelView..ctor"); }
+        public PvpLevelView() { }
     }
 }

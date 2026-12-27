@@ -10,7 +10,7 @@ namespace Assets.Core.Game.Shop.PackLogic
         private global::Assets.Core.Models.Arguments.Arguments _arguments;
         public ShopPackLimitedAmountLogic(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLimitedAmountLogicViewDescription logicViewDescription, global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackLimitedContainer logicContainer, global::Assets.Core.Models.Shop.Model.IShopPackModel packModel) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackLimitedAmountLogicViewDescription)default, (global::Assets.Core.Game.Shop.Containers.Packs.Logic.IShopPackLimitedContainer)default, (global::Assets.Core.Models.Shop.Model.IShopPackModel)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.PackLogic.ShopPackLimitedAmountLogic..ctor"); }
         protected override void OnInit() => throw new global::System.NotImplementedException("RVA 0x4912bd0");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x491314c");
+        public override void Update() { }
         private void AttachAmountObserver() => throw new global::System.NotImplementedException("RVA 0x4912be8");
         private void DetachAmountObserver() => throw new global::System.NotImplementedException("RVA 0x4913150");
         private void AmountChanged(global::Assets.Core.Models.DomainSpecificLanguage.Amount.AmountObserver.IAmountObserver observer) => throw new global::System.NotImplementedException("RVA 0x49132a8");

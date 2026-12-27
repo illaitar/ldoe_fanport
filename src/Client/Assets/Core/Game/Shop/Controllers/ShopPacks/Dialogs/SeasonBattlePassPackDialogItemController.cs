@@ -14,14 +14,14 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         private readonly global::UnityEngine.YieldInstruction _glowDelayWaiter;
         public void SetAsPattern(bool isPattern) => throw new global::System.NotImplementedException("RVA 0x49c8428");
         public void SetAsBodypartSkin(bool isBodypartkin) => throw new global::System.NotImplementedException("RVA 0x49c8514");
-        private void OnEnable() => throw new global::System.NotImplementedException("RVA 0x49c8550");
-        private void OnDisable() => throw new global::System.NotImplementedException("RVA 0x49c8554");
+        private void OnEnable() { }
+        private void OnDisable() { }
         private global::System.Collections.IEnumerator GlowRoutine() => throw new global::System.NotImplementedException("RVA 0x49c85c0");
         private void StartRewardGlow() => throw new global::System.NotImplementedException("RVA 0x49c8464");
         private void StopTransportSkinGlow() => throw new global::System.NotImplementedException("RVA 0x49c8558");
         protected override void OnPointerDown() => throw new global::System.NotImplementedException("RVA 0x49c8654");
         public override void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x49c8b28");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49c8b50");
-        public SeasonBattlePassPackDialogItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.SeasonBattlePassPackDialogItemController..ctor"); }
+        public SeasonBattlePassPackDialogItemController() { }
     }
 }

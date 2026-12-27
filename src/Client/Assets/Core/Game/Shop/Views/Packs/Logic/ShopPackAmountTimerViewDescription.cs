@@ -7,7 +7,7 @@ namespace Assets.Core.Game.Shop.Views.Packs.Logic
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount BeginTs { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount EndTs { get; }
-        public ShopPackAmountTimerViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.Logic.ShopPackAmountTimerViewDescription..ctor"); }
+        public ShopPackAmountTimerViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         public bool IsTimerActive(global::Assets.Core.Models.Entity.IEntity entity) => throw new global::System.NotImplementedException("RVA 0x48a29b0");
         public global::System.TimeSpan GetRemainingTime(global::Assets.Core.Models.Entity.IEntity entity) => throw new global::System.NotImplementedException("RVA 0x48a2cb0");
     }

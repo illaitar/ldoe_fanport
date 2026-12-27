@@ -28,6 +28,6 @@ namespace Assets.Core.Game.Shop.Views.SyncDaily
         public void Set3DPreview(string prefab) => throw new global::System.NotImplementedException("RVA 0x4891934");
         public void SetLimit(int value, int max) => throw new global::System.NotImplementedException("RVA 0x489197c");
         private void HideLimit() => throw new global::System.NotImplementedException("RVA 0x4891834");
-        public DailyShopSmallSlotView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.SyncDaily.DailyShopSmallSlotView..ctor"); }
+        public DailyShopSmallSlotView() { }
     }
 }

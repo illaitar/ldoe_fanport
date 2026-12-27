@@ -10,8 +10,8 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
         private readonly global::Assets.Core.Sync.Views.Battle.Entities.Components.TimerTextViewComponent _view;
         private readonly global::LdoeClient.Models.Battle.IMoveModel _modelModel;
         private readonly global::Assets.Core.Sync.Controllers.Battle.Movement.LocationLeaveChecker _leaveChecker;
-        public TimerDelayedLeaveController(global::LdoeClient.Controllers.Time.TimeController timeController, global::LdoeClient.Models.Fields.ILongField delayedLeaveTs, global::Assets.Core.Sync.Views.Battle.Entities.Components.TimerTextViewComponent view, global::LdoeClient.Models.Battle.IMoveModel modelModel, global::Assets.Core.Sync.Controllers.Battle.Movement.LocationLeaveChecker leaveChecker) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.TimerDelayedLeaveController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x574a570");
+        public TimerDelayedLeaveController(global::LdoeClient.Controllers.Time.TimeController timeController, global::LdoeClient.Models.Fields.ILongField delayedLeaveTs, global::Assets.Core.Sync.Views.Battle.Entities.Components.TimerTextViewComponent view, global::LdoeClient.Models.Battle.IMoveModel modelModel, global::Assets.Core.Sync.Controllers.Battle.Movement.LocationLeaveChecker leaveChecker) { }
+        private void Update() { }
         private void OnTsValueChanged(string entityId, long oldValue, long newValue) => throw new global::System.NotImplementedException("RVA 0x574a824");
         private void OnPositionChanged(global::Models.Maths.Vector2D oldValue, global::Models.Maths.Vector2D newValue) => throw new global::System.NotImplementedException("RVA 0x574a828");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x574a82c");

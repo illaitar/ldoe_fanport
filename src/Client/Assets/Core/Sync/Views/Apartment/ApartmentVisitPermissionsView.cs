@@ -42,6 +42,6 @@ namespace Assets.Core.Sync.Views.Apartment
         public void ToggleState() => throw new global::System.NotImplementedException("RVA 0x54c6c08");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x54c6c74");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x54c6d04");
-        public ApartmentVisitPermissionsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Apartment.ApartmentVisitPermissionsView..ctor"); }
+        public ApartmentVisitPermissionsView() { }
     }
 }

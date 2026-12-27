@@ -7,7 +7,7 @@ namespace Assets.Core.Game.Dialogs.Midseasons.CellsControllers
     {
         protected readonly global::Assets.Core.Manager.GameManager _manager;
         protected readonly TContainer _container;
-        protected BaseRewardCellView(global::Assets.Core.Manager.GameManager manager, TContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Midseasons.CellsControllers.BaseRewardCellView`1..ctor"); }
+        protected BaseRewardCellView(global::Assets.Core.Manager.GameManager manager, TContainer container) { }
         public void Draw() => throw new global::System.NotImplementedException("RVA 0x7e74474");
         public void Clear() => throw new global::System.NotImplementedException("RVA 0x7e74480");
         protected void SetIcon(string iconId) => throw new global::System.NotImplementedException("RVA 0x7e7448c");

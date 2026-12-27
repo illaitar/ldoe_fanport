@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components
     {
         private readonly global::Models.Model.RadiationBackground.IRadiationBackgroundDescription _radiationBackground;
         private readonly global::UnityEngine.Transform _transform;
-        public DebugRadiationController(global::Models.Model.RadiationBackground.IRadiationBackgroundDescription radiationBackground, global::UnityEngine.Transform transform) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.DebugRadiationController..ctor"); }
+        public DebugRadiationController(global::Models.Model.RadiationBackground.IRadiationBackgroundDescription radiationBackground, global::UnityEngine.Transform transform) { }
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x5732194");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5732198");
         public void DebugShowRadiationIndicator() => throw new global::System.NotImplementedException("RVA 0x5745824");

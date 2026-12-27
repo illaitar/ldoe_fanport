@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters
         public global::UnityEngine.UI.Button Button;
         public global::UnityEngine.GameObject SelectionAnimation;
         public global::Assets.Core.Game.UI.State.StateGraphicColor StateGraphicColor;
-        public LettersItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Letters.LettersItemContainer..ctor"); }
+        public LettersItemContainer() { }
     }
 }

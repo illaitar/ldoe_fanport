@@ -23,6 +23,6 @@ namespace Assets.Core.Game.Shop.Constructor
         private void UpdateVipPointsWithData(global::Assets.Core.Game.Shop.Constructor.ShopVipPointsData vipPointsData) => throw new global::System.NotImplementedException("RVA 0x49f4b38");
         private void UpdateProfitWithData(global::Assets.Core.Game.Shop.Constructor.ShopProfitData profitData) => throw new global::System.NotImplementedException("RVA 0x49f4c60");
         private void UpdateStickerWithData(global::Assets.Core.Game.Shop.Constructor.ShopStickerData stickerData) => throw new global::System.NotImplementedException("RVA 0x49f4bac");
-        public UIShopLotView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Constructor.UIShopLotView..ctor"); }
+        public UIShopLotView() { }
     }
 }

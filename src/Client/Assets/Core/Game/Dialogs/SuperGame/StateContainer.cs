@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Dialogs.SuperGame
     {
         public bool IsWinner;
         public double CoinAnimationEndTs;
-        public StateContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.SuperGame.StateContainer..ctor"); }
+        public StateContainer() { }
     }
 }

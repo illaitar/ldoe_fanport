@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Controllers
     {
         private readonly global::UnityEngine.GameObject _view;
         private readonly global::Assets.Core.Sync.Views.Dialog.BattlePass.Models.RewardsPaginationModel<global::LdoeClient.Models.BattlePass.IBattlePassRewardModel> _paginationModel;
-        public ReceivedRewardsDescriptionController(global::UnityEngine.GameObject view, global::Assets.Core.Sync.Views.Dialog.BattlePass.Models.RewardsPaginationModel<global::LdoeClient.Models.BattlePass.IBattlePassRewardModel> paginationModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Controllers.ReceivedRewardsDescriptionController..ctor"); }
+        public ReceivedRewardsDescriptionController(global::UnityEngine.GameObject view, global::Assets.Core.Sync.Views.Dialog.BattlePass.Models.RewardsPaginationModel<global::LdoeClient.Models.BattlePass.IBattlePassRewardModel> paginationModel) { }
         private void UpdateView() => throw new global::System.NotImplementedException("RVA 0x549df08");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x549df70");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x549e01c");

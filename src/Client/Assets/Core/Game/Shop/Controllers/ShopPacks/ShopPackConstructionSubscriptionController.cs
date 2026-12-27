@@ -28,6 +28,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         protected override void ButtonControlOnClick() => throw new global::System.NotImplementedException("RVA 0x49b6294");
         private global::Framework.Legacy.Core.Awaiter.IAwaiter<global::Models.Unit.Unit> Claim(global::System.Threading.CancellationToken cancellationToken) => throw new global::System.NotImplementedException("RVA 0x49b658c");
         private void OnDialogClose(string dialogId) => throw new global::System.NotImplementedException("RVA 0x49b6674");
-        public ShopPackConstructionSubscriptionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackConstructionSubscriptionController..ctor"); }
+        public ShopPackConstructionSubscriptionController() { }
     }
 }

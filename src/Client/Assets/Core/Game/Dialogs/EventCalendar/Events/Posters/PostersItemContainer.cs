@@ -35,6 +35,6 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.Posters
         public void SetProgressBar(float amount) => throw new global::System.NotImplementedException("RVA 0x51b0050");
         public void SetState(bool isReceive, bool isComplete) => throw new global::System.NotImplementedException("RVA 0x51b0080");
         public void UpdatePosters() => throw new global::System.NotImplementedException("RVA 0x51b00c4");
-        public PostersItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.Posters.PostersItemContainer..ctor"); }
+        public PostersItemContainer() { }
     }
 }

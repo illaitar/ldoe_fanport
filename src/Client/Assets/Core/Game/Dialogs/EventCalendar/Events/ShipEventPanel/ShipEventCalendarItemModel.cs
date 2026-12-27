@@ -10,7 +10,7 @@ namespace Assets.Core.Game.Dialogs.EventCalendar.Events.ShipEventPanel
         {
             get => throw new global::System.NotImplementedException("RVA 0x51a4674");
         }
-        public ShipEventCalendarItemModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Dialogs.EventCalendar.Events.ShipEventPanel.ShipCalendarEventDescription description, global::System.Collections.Generic.IDictionary<string, object> initNode) : base((global::Assets.Core.Models.Entity.EntityContext)default, (global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventCalendar.Events.ShipEventPanel.ShipEventCalendarItemModel..ctor"); }
+        public ShipEventCalendarItemModel(global::Assets.Core.Models.Entity.EntityContext context, global::Assets.Core.Game.Dialogs.EventCalendar.Events.ShipEventPanel.ShipCalendarEventDescription description, global::System.Collections.Generic.IDictionary<string, object> initNode) : base((global::Assets.Core.Models.Entity.EntityContext)default, (global::Assets.Core.Game.Dialogs.EventCalendar.Core.Descriptions.ICalendarEventDescription)default, initNode) { }
         public bool IsArtReward() => throw new global::System.NotImplementedException("RVA 0x51a4748");
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x51a48d4");
         protected override void OnDeactivate() => throw new global::System.NotImplementedException("RVA 0x51a48d8");

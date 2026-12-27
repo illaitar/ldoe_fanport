@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.Rituals
         public string SecondRewardResourceId { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount SecondRewardResourceAmount { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward StartReward { get; }
-        public CommuneRitualDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Rituals.CommuneRitualDescription..ctor"); }
+        public CommuneRitualDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

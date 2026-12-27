@@ -5,7 +5,7 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha.DataProvider
 {
     public class ShopGuaranteedGachaControllerProvider : global::Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha.DataProvider.ShopDotaGachaControllerProvider
     {
-        public ShopGuaranteedGachaControllerProvider(global::Assets.Core.Manager.GameManager gameManager, string gachaId) : base((global::Assets.Core.Manager.GameManager)default, (string)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.DotaGacha.DataProvider.ShopGuaranteedGachaControllerProvider..ctor"); }
+        public ShopGuaranteedGachaControllerProvider(global::Assets.Core.Manager.GameManager gameManager, string gachaId) : base((global::Assets.Core.Manager.GameManager)default, gachaId) { }
         public override void AwardGachaRewards() => throw new global::System.NotImplementedException("RVA 0x499e9d8");
         private bool CheckMidSeasonButtons() => throw new global::System.NotImplementedException("RVA 0x499eab4");
     }

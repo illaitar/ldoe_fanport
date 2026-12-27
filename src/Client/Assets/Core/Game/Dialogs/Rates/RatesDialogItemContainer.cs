@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.Rates
         public global::TMPro.CustomText Description;
         public global::TMPro.CustomText Perk;
         public global::TMPro.CustomText Rate;
-        public RatesDialogItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Rates.RatesDialogItemContainer..ctor"); }
+        public RatesDialogItemContainer() { }
     }
 }

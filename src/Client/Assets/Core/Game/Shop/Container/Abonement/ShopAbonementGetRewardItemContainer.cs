@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Container.Abonement
         public global::UnityEngine.GameObject BackgroundGo;
         public global::Assets.Core.Game.UI.State.StateElementBase PremiumState;
         public void SetRewardType(global::Assets.Core.Game.Shop.RewardInfo.RewardType rewardType) => throw new global::System.NotImplementedException("RVA 0x49f94f0");
-        public ShopAbonementGetRewardItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Container.Abonement.ShopAbonementGetRewardItemContainer..ctor"); }
+        public ShopAbonementGetRewardItemContainer() { }
     }
 }

@@ -36,7 +36,7 @@ namespace Assets.Core.Sync.Controllers.Squad
         public void StartAnimation(string statusText) => throw new global::System.NotImplementedException("RVA 0x5584738");
         private void InnerStartAnimation() => throw new global::System.NotImplementedException("RVA 0x558478c");
         public void StopAnimation() => throw new global::System.NotImplementedException("RVA 0x5584900");
-        private void OnEnable() => throw new global::System.NotImplementedException("RVA 0x5584954");
-        public MainScreenPartyMemberContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Squad.MainScreenPartyMemberContainer..ctor"); }
+        private void OnEnable() { }
+        public MainScreenPartyMemberContainer() { }
     }
 }

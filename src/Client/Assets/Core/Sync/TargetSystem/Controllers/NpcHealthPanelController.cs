@@ -12,7 +12,7 @@ namespace Assets.Core.Sync.TargetSystem.Controllers
         {
             get => throw new global::System.NotImplementedException("RVA 0x54dd174");
         }
-        public NpcHealthPanelController(global::Assets.Core.Sync.TargetSystem.Views.SyncHealthPanelView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Controllers.NpcHealthPanelController..ctor"); }
+        public NpcHealthPanelController(global::Assets.Core.Sync.TargetSystem.Views.SyncHealthPanelView view) { }
         private void OnCurrentCommandChanged() => throw new global::System.NotImplementedException("RVA 0x54dcf48");
         private void SetActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x54dd13c");
         public void Attach(global::Assets.Core.Sync.TargetSystem.AllowedCommands.IAllowedCommands commands) => throw new global::System.NotImplementedException("RVA 0x54dd1b4");

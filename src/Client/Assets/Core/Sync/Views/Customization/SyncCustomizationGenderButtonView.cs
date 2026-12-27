@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.Customization
         private void OnClicked() => throw new global::System.NotImplementedException("RVA 0x54ab058");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x54ab074");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x54ab104");
-        public SyncCustomizationGenderButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Customization.SyncCustomizationGenderButtonView..ctor"); }
+        public SyncCustomizationGenderButtonView() { }
     }
 }

@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Dialogs.Coop
         public global::UnityEngine.Transform SetContainersRoot { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Coop.CoopEquipmentSetContainer> SetContainers { get; private set; }
-        public CoopEquipmentCategoryContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Coop.CoopEquipmentCategoryContainer..ctor"); }
+        public CoopEquipmentCategoryContainer() { }
     }
 }

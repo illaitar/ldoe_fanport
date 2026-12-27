@@ -21,13 +21,13 @@ namespace Assets.Core.Game.Shop.Other
         {
             get => throw new global::System.NotImplementedException("RVA 0x4922f6c");
         }
-        private void OnEnable() => throw new global::System.NotImplementedException("RVA 0x4922f74");
-        private void OnDestroy() => throw new global::System.NotImplementedException("RVA 0x4923070");
+        private void OnEnable() { }
+        private void OnDestroy() { }
         public void SetPosition(int slot) => throw new global::System.NotImplementedException("RVA 0x49230b8");
         public void MovePosition(int slot) => throw new global::System.NotImplementedException("RVA 0x4922f94");
         public void Stop() => throw new global::System.NotImplementedException("RVA 0x4923074");
         private global::System.Collections.IEnumerator SetPositionRoutine(int slot) => throw new global::System.NotImplementedException("RVA 0x49231d4");
         private void MovePosition(float value) => throw new global::System.NotImplementedException("RVA 0x4922f94");
-        public BannerSlider() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Other.BannerSlider..ctor"); }
+        public BannerSlider() { }
     }
 }

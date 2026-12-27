@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Dialogs.Rates
         public global::UnityEngine.UI.Image[] StackIcons;
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Game.Dialogs.Rates.RatesDialogItemController[] Items;
-        public RatesDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Rates.RatesDialogContainer..ctor"); }
+        public RatesDialogContainer() { }
     }
 }

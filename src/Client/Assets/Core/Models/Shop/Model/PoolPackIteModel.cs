@@ -8,6 +8,6 @@ namespace Assets.Core.Models.Shop.Model
         public readonly int Index;
         public readonly string RewardId;
         public global::Assets.Core.Models.Shop.Model.PoolPackRewardState State;
-        public PoolPackIteModel(int index, global::Assets.Core.Models.Shop.Model.PoolPackRewardState state, string rewardId) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.Model.PoolPackIteModel..ctor"); }
+        public PoolPackIteModel(int index, global::Assets.Core.Models.Shop.Model.PoolPackRewardState state, string rewardId) { }
     }
 }

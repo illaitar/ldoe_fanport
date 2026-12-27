@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
     public class StallAmountSliderController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::Assets.Assets.Core.Sync.Views.Ui.UiSliderView _view;
-        public StallAmountSliderController(global::Assets.Assets.Core.Sync.Views.Ui.UiSliderView view, int count) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.StallAmountSliderController..ctor"); }
+        public StallAmountSliderController(global::Assets.Assets.Core.Sync.Views.Ui.UiSliderView view, int count) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5621454");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x562146c");
     }

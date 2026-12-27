@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Dialog.RentingOut
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x5464a04");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5464cf0");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5464d0c");
-        public SyncRentingOutDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.RentingOut.SyncRentingOutDialog..ctor"); }
+        public SyncRentingOutDialog() { }
     }
 }

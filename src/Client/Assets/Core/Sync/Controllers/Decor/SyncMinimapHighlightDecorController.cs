@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.Controllers.Decor
         private void UpdateIconHighlight() => throw new global::System.NotImplementedException("RVA 0x5666d68");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5666e3c");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5666fc0");
-        public SyncMinimapHighlightDecorController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncMinimapHighlightDecorController..ctor"); }
+        public SyncMinimapHighlightDecorController() { }
     }
 }

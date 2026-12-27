@@ -50,6 +50,6 @@ namespace Assets.Core.Sync.GlobalMap
         public global::Assets.Core.Sync.Views.SideNotificationView NotificationView;
         [global::UnityEngine.SpaceAttribute]
         public global::Assets.Core.Sync.Views.Quests.QuestView QuestView;
-        public SyncGlobalMapUiContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.SyncGlobalMapUiContainer..ctor"); }
+        public SyncGlobalMapUiContainer() { }
     }
 }

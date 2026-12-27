@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Shop.ShopAbonement
     {
         public global::System.Collections.Generic.List<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward> FreeRewards { get; set; }
         public global::System.Collections.Generic.List<global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward> PremiumRewards { get; set; }
-        public AbonementLevelRewards() { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopAbonement.AbonementLevelRewards..ctor"); }
+        public AbonementLevelRewards() { }
     }
 }

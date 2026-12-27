@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.Views.Dialog.QuickRatings
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x5468a50");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x5468d60");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5468d7c");
-        public SyncQuickRatingRewardsBoxDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.QuickRatings.SyncQuickRatingRewardsBoxDialog..ctor"); }
+        public SyncQuickRatingRewardsBoxDialog() { }
     }
 }

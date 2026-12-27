@@ -9,6 +9,6 @@ namespace Assets.Core.Models.Sync.Mailbox.Letters
         {
             get => throw new global::System.NotImplementedException("RVA 0x5bb3600");
         }
-        public NotifyMailboxLetter(global::Assets.Core.Models.Entity.EntityContext context, global::System.Collections.Generic.IDictionary<string, object> paramsNode) : base((global::Assets.Core.Models.Entity.EntityContext)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.Letters.NotifyMailboxLetter..ctor"); }
+        public NotifyMailboxLetter(global::Assets.Core.Models.Entity.EntityContext context, global::System.Collections.Generic.IDictionary<string, object> paramsNode) : base((global::Assets.Core.Models.Entity.EntityContext)default, paramsNode) { }
     }
 }

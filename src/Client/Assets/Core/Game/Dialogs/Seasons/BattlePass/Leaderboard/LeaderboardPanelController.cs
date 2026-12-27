@@ -30,6 +30,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard
         protected override void OnShow() => throw new global::System.NotImplementedException("RVA 0x4e67230");
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x4e67234");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e67518");
-        public LeaderboardPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Leaderboard.LeaderboardPanelController..ctor"); }
+        public LeaderboardPanelController() { }
     }
 }

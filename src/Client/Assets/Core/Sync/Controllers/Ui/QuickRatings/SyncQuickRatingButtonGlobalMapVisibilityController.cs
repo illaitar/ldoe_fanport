@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Ui.QuickRatings
         private readonly global::LdoeClient.Models.QuickRatings.IQuickRatingStartModel _ratingStartModel;
         private readonly global::LdoeClient.Models.QuickRatings.IQuickRatingModel _ratingModel;
         private readonly bool _isQuickRatingQuestActive;
-        public SyncQuickRatingButtonGlobalMapVisibilityController(global::Assets.Core.Sync.Views.Ui.QuickRatings.SyncQuickRatingButtonView view, global::LdoeClient.Models.QuickRatings.IQuickRatingStartModel ratingStartModel, global::LdoeClient.Models.QuickRatings.IQuickRatingModel ratingModel, bool isQuickRatingQuestActive) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.QuickRatings.SyncQuickRatingButtonGlobalMapVisibilityController..ctor"); }
+        public SyncQuickRatingButtonGlobalMapVisibilityController(global::Assets.Core.Sync.Views.Ui.QuickRatings.SyncQuickRatingButtonView view, global::LdoeClient.Models.QuickRatings.IQuickRatingStartModel ratingStartModel, global::LdoeClient.Models.QuickRatings.IQuickRatingModel ratingModel, bool isQuickRatingQuestActive) { }
         private void UpdateVisibility() => throw new global::System.NotImplementedException("RVA 0x5564568");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5564744");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x556494c");

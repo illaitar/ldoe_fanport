@@ -7,7 +7,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
     {
         public string Icon { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement Requirement { get; }
-        public FloatingChestPreviewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestPreviewDescription..ctor"); }
+        public FloatingChestPreviewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
         private global::Assets.Core.Models.DomainSpecificLanguage.Requirement.IRequirement BuildRequirement(global::System.Collections.Generic.IDictionary<string, object> requirementNode) => throw new global::System.NotImplementedException("RVA 0x4e7a8cc");
     }
 }

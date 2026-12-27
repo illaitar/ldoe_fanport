@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Social.Friends
         private void CallBackgroundClicked(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x541df30");
         public void AddListener() => throw new global::System.NotImplementedException("RVA 0x541df4c");
         public void RemoveListener() => throw new global::System.NotImplementedException("RVA 0x541dfd8");
-        public FriendsOptionsView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Friends.FriendsOptionsView..ctor"); }
+        public FriendsOptionsView() { }
     }
 }

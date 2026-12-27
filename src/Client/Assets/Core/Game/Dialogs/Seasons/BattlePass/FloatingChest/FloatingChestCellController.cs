@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e756a4");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4e757e4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e75810");
-        public FloatingChestCellController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestCellController..ctor"); }
+        public FloatingChestCellController() { }
     }
 }

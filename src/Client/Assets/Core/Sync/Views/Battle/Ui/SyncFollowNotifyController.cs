@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Battle.Ui
         public void NotifyLimited(string text, global::Assets.Core.Any.NotifyHud.NotifyHudType type) => throw new global::System.NotImplementedException("RVA 0x54b4a04");
         public void Notify(string text, global::Assets.Core.Any.NotifyHud.NotifyHudType type) => throw new global::System.NotImplementedException("RVA 0x54b4ac4");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x54b4b6c");
-        public SyncFollowNotifyController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Ui.SyncFollowNotifyController..ctor"); }
+        public SyncFollowNotifyController() { }
     }
 }

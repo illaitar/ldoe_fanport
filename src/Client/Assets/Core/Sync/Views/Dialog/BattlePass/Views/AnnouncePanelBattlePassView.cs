@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
         public void AnnounceNextSeason() => throw new global::System.NotImplementedException("RVA 0x5489d78");
         public void SetRequirementText(string text) => throw new global::System.NotImplementedException("RVA 0x5489d98");
         public void SetRequirementEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x5489db0");
-        public AnnouncePanelBattlePassView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.AnnouncePanelBattlePassView..ctor"); }
+        public AnnouncePanelBattlePassView() { }
     }
 }

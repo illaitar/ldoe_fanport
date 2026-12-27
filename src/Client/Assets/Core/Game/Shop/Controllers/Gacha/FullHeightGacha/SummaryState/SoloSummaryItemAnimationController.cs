@@ -7,7 +7,7 @@ namespace Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.SummaryState
     {
         private readonly global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.FullHeightGachaSummaryStateContainer _container;
         private global::UnityEngine.Coroutine _animationRoutine;
-        public SoloSummaryItemAnimationController(global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.FullHeightGachaSummaryStateContainer container) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.SummaryState.SoloSummaryItemAnimationController..ctor"); }
+        public SoloSummaryItemAnimationController(global::Assets.Core.Game.Shop.Controllers.Gacha.FullHeightGacha.FullHeightGachaSummaryStateContainer container) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x498428c");
         private global::System.Collections.IEnumerator StartAlphaAnimation() => throw new global::System.NotImplementedException("RVA 0x4984408");
         private void SetAnimatedItemDefault() => throw new global::System.NotImplementedException("RVA 0x498449c");

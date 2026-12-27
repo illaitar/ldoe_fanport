@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Market
             get => throw new global::System.NotImplementedException("RVA 0x542d32c");
         }
         public void Init(global::Assets.Core.Manager.IObjectsCacheManager cacheManager) => throw new global::System.NotImplementedException("RVA 0x542d324");
-        public SyncMarketItemView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Market.SyncMarketItemView..ctor"); }
+        public SyncMarketItemView() { }
     }
 }

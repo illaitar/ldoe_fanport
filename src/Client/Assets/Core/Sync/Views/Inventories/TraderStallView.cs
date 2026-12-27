@@ -50,6 +50,6 @@ namespace Assets.Core.Sync.Views.Inventories
         public void SetTotalPrice(string text) => throw new global::System.NotImplementedException("RVA 0x5431ef4");
         public void SetActiveItemInfo(bool value) => throw new global::System.NotImplementedException("RVA 0x5431f0c");
         public void SetItemInfo(string value) => throw new global::System.NotImplementedException("RVA 0x5431f18");
-        public TraderStallView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.TraderStallView..ctor"); }
+        public TraderStallView() { }
     }
 }

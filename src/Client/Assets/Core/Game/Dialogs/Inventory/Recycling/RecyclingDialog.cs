@@ -380,8 +380,11 @@ namespace Assets.Core.Game.Dialogs.Inventory.Recycling
         // PORTED_RVA: 0x50aa7ec
         private void Detach()
         {
-            _commandModel.OnActionAdded -= OnActionAdded;
-            _commandModel.OnActionClear -= OnActionClear;
+            if (_commandModel != null)
+            {
+                _commandModel.OnActionAdded -= OnActionAdded;
+                _commandModel.OnActionClear -= OnActionClear;
+            }
             Manager.ModelView.SecondsRate.OnTick -= SecondsRateOnTick;
         }
 

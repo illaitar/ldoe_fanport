@@ -10,9 +10,9 @@ namespace Assets.Core.Sync.Utils
         private readonly global::System.Collections.Generic.IList<global::Assets.Core.Sync.Utils.ISimpleTimer> _toAdd;
         private readonly global::System.Collections.Generic.IList<global::Assets.Core.Sync.Utils.ISimpleTimer> _toRemove;
         private long _prevNow;
-        public TimersManager(global::Framework.Legacy.Core.Now.INow now) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Utils.TimersManager..ctor"); }
+        public TimersManager(global::Framework.Legacy.Core.Now.INow now) { }
         public global::Assets.Core.Sync.Utils.ITimerUnit BuildTimer(long duration, long tickRate = 0L) => throw new global::System.NotImplementedException("RVA 0x54d436c");
-        public void Update() => throw new global::System.NotImplementedException("RVA 0x54d44cc");
+        public void Update() { }
         private void AddTimers() => throw new global::System.NotImplementedException("RVA 0x54d44ec");
         private void UpdateTimers() => throw new global::System.NotImplementedException("RVA 0x54d4830");
         private void RemoveTimers() => throw new global::System.NotImplementedException("RVA 0x54d4b7c");

@@ -41,7 +41,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities
         {
             get => throw new global::System.NotImplementedException("RVA 0x573218c");
         }
-        protected SyncEntityController(global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext context, global::LdoeClient.Models.Battle.Entities.IBattleEntityModel model, global::Assets.Core.Sync.Views.Battle.Entities.BaseEntityView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.SyncEntityController..ctor"); }
+        protected SyncEntityController(global::Assets.Core.Sync.Controllers.Battle.EntityControllerContext context, global::LdoeClient.Models.Battle.Entities.IBattleEntityModel model, global::Assets.Core.Sync.Views.Battle.Entities.BaseEntityView view) { }
         public T GetView<T>() where T : global::Assets.Core.Sync.Views.Battle.Entities.BaseEntityView => throw new global::System.NotImplementedException("RVA 0x6873a54");
         public virtual void Activate() => throw new global::System.NotImplementedException("RVA 0x5727f1c");
         public virtual void Deactivate() => throw new global::System.NotImplementedException("RVA 0x57282e0");

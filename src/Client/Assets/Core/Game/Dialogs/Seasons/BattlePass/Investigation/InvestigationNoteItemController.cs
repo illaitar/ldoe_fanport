@@ -19,6 +19,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation
         private void OnSelect(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationNoteViewDescription> self, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationNoteViewDescription oldItem, global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationNoteViewDescription newItem) => throw new global::System.NotImplementedException("RVA 0x4e6bf90");
         private void OnClick() => throw new global::System.NotImplementedException("RVA 0x4e6c040");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e6c0b8");
-        public InvestigationNoteItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.InvestigationNoteItemController..ctor"); }
+        public InvestigationNoteItemController() { }
     }
 }

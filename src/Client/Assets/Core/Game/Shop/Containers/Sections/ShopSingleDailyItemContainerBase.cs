@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Shop.Containers.Sections
         public global::UnityEngine.UI.Button BuyButton { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::Assets.Core.Game.Dialogs.AdsButtonContainer AdsButtonContainer { get; private set; }
-        protected ShopSingleDailyItemContainerBase() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Sections.ShopSingleDailyItemContainerBase..ctor"); }
+        protected ShopSingleDailyItemContainerBase() { }
     }
 }

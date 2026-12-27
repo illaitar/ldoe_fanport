@@ -20,8 +20,8 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public global::Models.Model.Battler.Transport.Data.IBattlerTransport CurrentTransport { get; private set; }
         public global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.NewMercenaryTransportDescription CurrentClientTransportDescription { get; private set; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Expeditions.MercenarySlot> Slots { get; }
-        public Expedition() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.Expedition..ctor"); }
-        public Expedition(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Expeditions.ExpeditionsMercenariesPanelDescription description) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.Expedition..ctor"); }
+        public Expedition() { }
+        public Expedition(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Expeditions.ExpeditionsMercenariesPanelDescription description) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x51828bc");
         public void SetCurrentMission(string missionId) => throw new global::System.NotImplementedException("RVA 0x51828c0");
         public void SetCurrentTransport(string transportId) => throw new global::System.NotImplementedException("RVA 0x5182be0");

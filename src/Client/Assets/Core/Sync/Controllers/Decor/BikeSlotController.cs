@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.Decor
         private readonly global::Assets.Core.Sync.Views.BikePlaceView _view;
         private readonly global::LdoeClient.Models.Battle.Bikes.IBikeModel _model;
         private readonly global::Assets.Core.Sync.Controllers.Decor.BikeSkinController _bikeSkinController;
-        public BikeSlotController(global::Assets.Core.Sync.Views.BikePlaceView view, global::LdoeClient.Models.Battle.Bikes.IBikeModel model, global::Assets.Core.Manager.LoadManager loadManager, global::Client.Models.References.References references) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.BikeSlotController..ctor"); }
+        public BikeSlotController(global::Assets.Core.Sync.Views.BikePlaceView view, global::LdoeClient.Models.Battle.Bikes.IBikeModel model, global::Assets.Core.Manager.LoadManager loadManager, global::Client.Models.References.References references) { }
         private void UpdateSlot() => throw new global::System.NotImplementedException("RVA 0x565d36c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x565d470");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x565d57c");

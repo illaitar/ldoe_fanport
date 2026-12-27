@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         private void DrawRewards(global::System.Collections.Generic.List<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo> rewardsInfo) => throw new global::System.NotImplementedException("RVA 0x49d84dc");
         private void ClearRewards() => throw new global::System.NotImplementedException("RVA 0x49d843c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49d8624");
-        public ShopPackTripleDialogPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopPackTripleDialogPanelController..ctor"); }
+        public ShopPackTripleDialogPanelController() { }
     }
 }

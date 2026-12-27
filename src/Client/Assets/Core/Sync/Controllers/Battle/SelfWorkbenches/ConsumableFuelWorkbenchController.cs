@@ -10,7 +10,7 @@ namespace Assets.Core.Sync.Controllers.Battle.SelfWorkbenches
         private readonly global::LdoeClient.Controllers.IController _processController;
         private readonly global::LdoeClient.Controllers.IController _consumableFuelController;
         private readonly global::LdoeClient.Controllers.IController _workbenchCombineController;
-        public ConsumableFuelWorkbenchController(global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchModel slotWorkbench, global::Assets.Core.Sync.Views.Battle.ConsumableFuelWorkbenchView view, global::Assets.Core.Sync.Models.ISyncCommonCombineModel combineModel, bool enableMinimapIcon, global::Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process.IProcess process) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.ConsumableFuelWorkbenchController..ctor"); }
+        public ConsumableFuelWorkbenchController(global::LdoeClient.Models.Battle.Entities.Components.ISlotWorkbenchModel slotWorkbench, global::Assets.Core.Sync.Views.Battle.ConsumableFuelWorkbenchView view, global::Assets.Core.Sync.Models.ISyncCommonCombineModel combineModel, bool enableMinimapIcon, global::Assets.Core.Sync.Controllers.Battle.SelfWorkbenches.Process.IProcess process) { }
         public void Activate() => throw new global::System.NotImplementedException("RVA 0x56f1b80");
         public void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56f1d40");
     }

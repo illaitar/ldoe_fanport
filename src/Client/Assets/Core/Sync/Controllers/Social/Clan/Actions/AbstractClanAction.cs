@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Actions
         }
         public abstract string Id { get; }
         public abstract bool IsActive { get; }
-        protected AbstractClanAction(global::Models.Model.Tag.ITagDescription tagDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Actions.AbstractClanAction..ctor"); }
+        protected AbstractClanAction(global::Models.Model.Tag.ITagDescription tagDescription) { }
         public void SetMember(global::LdoeClient.Models.Clan.IClanMemberModel member) => throw new global::System.NotImplementedException("RVA 0x55db620");
         public abstract void Do();
     }

@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description
         public string DescriptionUnknown { get; }
         public string RequirementId { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ReputationEventRewardViewDescription> Rewards { get; }
-        public ReputationEventNpcViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.ReputationEventNpcViewDescription..ctor"); }
+        public ReputationEventNpcViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

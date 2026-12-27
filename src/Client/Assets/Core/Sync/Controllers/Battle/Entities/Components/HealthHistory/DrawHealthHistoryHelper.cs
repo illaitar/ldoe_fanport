@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.HealthHistory
     public class DrawHealthHistoryHelper
     {
         private readonly global::Assets.Core.Sync.Utils.IHudManager _hudManager;
-        public DrawHealthHistoryHelper(global::Assets.Core.Sync.Utils.IHudManager hudManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.HealthHistory.DrawHealthHistoryHelper..ctor"); }
+        public DrawHealthHistoryHelper(global::Assets.Core.Sync.Utils.IHudManager hudManager) { }
         public void ShowDamage(global::Models.Model.HealthHistoryItem.IHealthHistoryItem historyItem, global::UnityEngine.Transform transform, global::Assets.Core.Any.HpHud.HpHudType damageType) => throw new global::System.NotImplementedException("RVA 0x57549a4");
     }
 }

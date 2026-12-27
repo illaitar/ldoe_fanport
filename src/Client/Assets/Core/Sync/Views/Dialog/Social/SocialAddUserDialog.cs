@@ -52,6 +52,6 @@ namespace Assets.Core.Sync.Views.Dialog.Social
         private void Deactivate() => throw new global::System.NotImplementedException("RVA 0x545d3b8");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x545dde8");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x545de10");
-        public SocialAddUserDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Social.SocialAddUserDialog..ctor"); }
+        public SocialAddUserDialog() { }
     }
 }

@@ -14,7 +14,7 @@ namespace Assets.Core.Models.Sync
         {
             get => throw new global::System.NotImplementedException("RVA 0x5b9e828");
         }
-        public BusinessMinimapIconSaveModel(global::System.Collections.Generic.List<string> keys) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.BusinessMinimapIconSaveModel..ctor"); }
+        public BusinessMinimapIconSaveModel(global::System.Collections.Generic.List<string> keys) { }
         public void Serialize(global::Assets.Core.Any.ISerializeWriter writer) => throw new global::System.NotImplementedException("RVA 0x5b9e640");
         public void SetKeys(global::System.Collections.Generic.IReadOnlyCollection<string> keys) => throw new global::System.NotImplementedException("RVA 0x5b9e6ec");
     }

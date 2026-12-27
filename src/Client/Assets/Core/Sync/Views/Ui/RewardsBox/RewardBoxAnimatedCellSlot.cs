@@ -15,6 +15,6 @@ namespace Assets.Core.Sync.Views.Ui.RewardsBox
             get => throw new global::System.NotImplementedException("RVA 0x5415a80");
         }
         public void SetContentVisible(bool isVisible) => throw new global::System.NotImplementedException("RVA 0x5415a88");
-        public RewardBoxAnimatedCellSlot() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.RewardsBox.RewardBoxAnimatedCellSlot..ctor"); }
+        public RewardBoxAnimatedCellSlot() { }
     }
 }

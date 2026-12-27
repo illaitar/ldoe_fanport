@@ -15,7 +15,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel
         {
             get => throw new global::System.NotImplementedException("RVA 0x4e621e4");
         }
-        public RewardsScrollAnimationController(global::Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel.LineScrollAnimationController animationController) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel.RewardsScrollAnimationController..ctor"); }
+        public RewardsScrollAnimationController(global::Assets.Core.Game.Dialogs.Seasons.BattlePass.LineRewardsPanel.LineScrollAnimationController animationController) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x4e62258");
         public void SetExperienceAnimationPriority() => throw new global::System.NotImplementedException("RVA 0x4e622e4");
         public void SetRewardViewPosition(global::Assets.Core.Game.Dialogs.IRewardViewInfo rewardViewInfo) => throw new global::System.NotImplementedException("RVA 0x4e622f0");

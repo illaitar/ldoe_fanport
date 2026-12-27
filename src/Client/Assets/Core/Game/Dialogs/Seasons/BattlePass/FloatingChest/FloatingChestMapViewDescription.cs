@@ -16,7 +16,7 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest
         public string ChestTooltipDescription { get; }
         public string DefaultChestPreviewIcon { get; }
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestPreviewDescription> ChestPreviews { get; }
-        public FloatingChestMapViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.FloatingChest.FloatingChestMapViewDescription..ctor"); }
+        public FloatingChestMapViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
         private global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount BuildAmount(params object[] param) => throw new global::System.NotImplementedException("RVA 0x4e7a158");
     }
 }

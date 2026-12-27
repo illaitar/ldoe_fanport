@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components
         {
             get => throw new global::System.NotImplementedException("RVA 0x54b8658");
         }
-        public HitPositionComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.HitPositionComponent..ctor"); }
+        public HitPositionComponent() { }
     }
 }

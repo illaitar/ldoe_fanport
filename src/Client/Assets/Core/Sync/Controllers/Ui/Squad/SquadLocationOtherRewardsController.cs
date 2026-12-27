@@ -10,8 +10,8 @@ namespace Assets.Core.Sync.Controllers.Ui.Squad
         private readonly global::LdoeClient.Models.Squad.ISquadModel _squadModel;
         private readonly global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncSquadLocationViewDescription> _viewDescriptions;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogs;
-        public SquadLocationOtherRewardsController(global::Assets.Core.Sync.Views.Ui.Squad.SquadLocationOtherRewardsView view, global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.ItemCountView> itemViews, global::LdoeClient.Models.Squad.ISquadModel squadModel, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncSquadLocationViewDescription> viewDescriptions, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.Squad.SquadLocationOtherRewardsController..ctor"); }
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x5551ce8");
+        public SquadLocationOtherRewardsController(global::Assets.Core.Sync.Views.Ui.Squad.SquadLocationOtherRewardsView view, global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.ItemCountView> itemViews, global::LdoeClient.Models.Squad.ISquadModel squadModel, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncSquadLocationViewDescription> viewDescriptions, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogs) { }
+        private void Update() { }
         private void OnClick(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5551f4c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5551fc0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5552114");

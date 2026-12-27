@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         public void SetLockState(bool isLocked, string lockDescription, string lockTimeDescription = default) => throw new global::System.NotImplementedException("RVA 0x49af44c");
         public void SetLockTime(double restSeconds) => throw new global::System.NotImplementedException("RVA 0x49af494");
         public void InvokeCheckCountedByCategoryPackStatus() => throw new global::System.NotImplementedException("RVA 0x49af518");
-        public ShopPackAdvertismentContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackAdvertismentContainer..ctor"); }
+        public ShopPackAdvertismentContainer() { }
     }
 }

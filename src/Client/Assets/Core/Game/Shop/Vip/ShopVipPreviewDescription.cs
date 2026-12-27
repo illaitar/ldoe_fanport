@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Vip
     {
         public string Type { get; }
         public string PreviewId { get; }
-        public ShopVipPreviewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Vip.ShopVipPreviewDescription..ctor"); }
+        public ShopVipPreviewDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

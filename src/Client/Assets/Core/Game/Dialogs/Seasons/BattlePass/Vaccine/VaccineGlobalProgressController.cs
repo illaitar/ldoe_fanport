@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine
         private void UpdateCaption() => throw new global::System.NotImplementedException("RVA 0x4e44d94");
         private void UpdateProgressBars() => throw new global::System.NotImplementedException("RVA 0x4e45088");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e452d4");
-        public VaccineGlobalProgressController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccineGlobalProgressController..ctor"); }
+        public VaccineGlobalProgressController() { }
     }
 }

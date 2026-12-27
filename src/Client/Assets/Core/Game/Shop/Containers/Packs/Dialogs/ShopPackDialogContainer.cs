@@ -31,6 +31,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
         public virtual void UpdateVipPoints(int pointsAmount) => throw new global::System.NotImplementedException("RVA 0x49ea50c");
         public void SetNewItemAmounts(global::System.ValueTuple<int, int> firstPaymentValues, global::System.ValueTuple<int, int> secondPaymentValues, global::System.ValueTuple<int, int> thirdPaymentValues) => throw new global::System.NotImplementedException("RVA 0x49ea510");
         public void SetOldItemState(int firstPaymentOldValue, int secondPaymentOldValue, int thirdPaymentOldValue) => throw new global::System.NotImplementedException("RVA 0x49ea514");
-        public ShopPackDialogContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackDialogContainer..ctor"); }
+        public ShopPackDialogContainer() { }
     }
 }

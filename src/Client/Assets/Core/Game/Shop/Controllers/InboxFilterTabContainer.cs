@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Shop.Controllers
         public global::UnityEngine.UI.Button ChooseButton;
         public global::Assets.Core.Game.UI.State.StateGroup TabState;
         public global::Assets.Core.Game.UI.State.StateGraphicColor TabNewState;
-        public InboxFilterTabContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.InboxFilterTabContainer..ctor"); }
+        public InboxFilterTabContainer() { }
     }
 }

@@ -22,6 +22,6 @@ namespace Assets.Core.Sync.Controllers.Social.Clan.Members
         private void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55d8900");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x55d8a44");
         protected override global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<bool, object>> GetResult() => throw new global::System.NotImplementedException("RVA 0x55d8a6c");
-        public ClanMembersDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Clan.Members.ClanMembersDialog..ctor"); }
+        public ClanMembersDialog() { }
     }
 }

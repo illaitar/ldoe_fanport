@@ -7,6 +7,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs.Dialogs
     {
         public global::UnityEngine.Animation GlowAnimation;
         public global::Assets.Core.Game.UI.State.StateGroup FrameGroupState;
-        public ShopPackMysteryBoxDialogItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.Dialogs.ShopPackMysteryBoxDialogItemContainer..ctor"); }
+        public ShopPackMysteryBoxDialogItemContainer() { }
     }
 }

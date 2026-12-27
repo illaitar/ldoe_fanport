@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.GlobalMap.UI
         private readonly global::Assets.Core.Manager.ServerCommands.IServerCommandModel _commandModel;
         private global::Assets.Core.Manager.ServerCommands.IClientCommand _command;
         public event global::System.Action Successed;
-        public FillEnergyExecutor(global::Assets.Core.Models.Users.Player player) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.GlobalMap.UI.FillEnergyExecutor..ctor"); }
+        public FillEnergyExecutor(global::Assets.Core.Models.Users.Player player) { }
         public void Execute() => throw new global::System.NotImplementedException("RVA 0x55087d4");
         private void OnClear() => throw new global::System.NotImplementedException("RVA 0x5508974");
         public void Dispose() => throw new global::System.NotImplementedException("RVA 0x5508b10");

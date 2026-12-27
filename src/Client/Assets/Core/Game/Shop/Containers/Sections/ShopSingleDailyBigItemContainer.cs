@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Shop.Containers.Sections
         public global::TMPro.CustomText RewardLabel { get; private set; }
         [field: global::UnityEngine.SerializeField]
         public global::UnityEngine.UI.Button ShowTooltipButton { get; private set; }
-        public ShopSingleDailyBigItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Sections.ShopSingleDailyBigItemContainer..ctor"); }
+        public ShopSingleDailyBigItemContainer() { }
     }
 }

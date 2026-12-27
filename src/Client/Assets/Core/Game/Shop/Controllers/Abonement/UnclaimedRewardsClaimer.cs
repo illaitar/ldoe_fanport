@@ -8,7 +8,7 @@ namespace Assets.Core.Game.Shop.Controllers.Abonement
         private readonly global::Assets.Core.Models.Shop.ShopAbonement.ShopQuestsBoxDescription _abonementDescription;
         private readonly global::Assets.Core.Manager.GameManager _manager;
         private readonly global::Assets.Core.Models.Shop.ShopAbonement.Circuit _circuit;
-        public UnclaimedRewardsClaimer(global::Assets.Core.Models.Shop.ShopAbonement.ShopQuestsBoxDescription abonementDescription, global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Shop.ShopAbonement.Circuit circuit) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Abonement.UnclaimedRewardsClaimer..ctor"); }
+        public UnclaimedRewardsClaimer(global::Assets.Core.Models.Shop.ShopAbonement.ShopQuestsBoxDescription abonementDescription, global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Models.Shop.ShopAbonement.Circuit circuit) { }
         public global::Framework.Legacy.Core.Awaiter.IAwaiter<global::System.ValueTuple<global::Framework.Legacy.Core.Either.IEither<global::Framework.Legacy.Core.Value.IValue, global::Framework.Legacy.Core.Value.IValue>, global::System.Collections.Generic.IEnumerable<global::Assets.Core.Game.Shop.RewardInfo.SingleRewardInfo>>> Claim() => throw new global::System.NotImplementedException("RVA 0x49aea5c");
     }
 }

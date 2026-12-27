@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Social.Settings.Notifications.Settings
     {
         private readonly global::Assets.Core.Sync.Views.Social.Notifications.Settings.LabelSettingView _view;
         private readonly global::Assets.Core.Models.Sync.Settings.LabelSetting _setting;
-        public LabelSettingController(global::Assets.Core.Sync.Views.Social.Notifications.Settings.LabelSettingView view, global::Assets.Core.Models.Sync.Settings.LabelSetting setting) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Settings.Notifications.Settings.LabelSettingController..ctor"); }
+        public LabelSettingController(global::Assets.Core.Sync.Views.Social.Notifications.Settings.LabelSettingView view, global::Assets.Core.Models.Sync.Settings.LabelSetting setting) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x55ac8f8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x55ac9bc");
     }

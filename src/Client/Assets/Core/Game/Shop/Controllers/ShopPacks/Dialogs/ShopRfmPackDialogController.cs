@@ -25,6 +25,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49da020");
         private void DrawPrice(global::Assets.Core.Game.Shop.Views.Packs.ShopPackWithPriceStatesViewDescription viewDescription) => throw new global::System.NotImplementedException("RVA 0x49d9880");
         private bool CheckPriceButtonEnable() => throw new global::System.NotImplementedException("RVA 0x49d9574");
-        public ShopRfmPackDialogController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.Dialogs.ShopRfmPackDialogController..ctor"); }
+        public ShopRfmPackDialogController() { }
     }
 }

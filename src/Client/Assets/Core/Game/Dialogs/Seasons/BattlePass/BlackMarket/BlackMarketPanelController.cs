@@ -40,6 +40,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket
         protected override void OnHide() => throw new global::System.NotImplementedException("RVA 0x4e93f40");
         private void RemoveListeners() => throw new global::System.NotImplementedException("RVA 0x4e93f78");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e940dc");
-        public BlackMarketPanelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.BlackMarket.BlackMarketPanelController..ctor"); }
+        public BlackMarketPanelController() { }
     }
 }

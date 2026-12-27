@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
         public global::Assets.Core.Game.Shop.Views.Packs.LimitPurchaseShopPackDescription MainLimitsDescription { get; private set; }
         public global::Assets.Core.Game.Shop.Views.Packs.ShopPackSaleLimitsDescription SaleLimitsDescription { get; private set; }
         public global::Assets.Core.Game.Shop.Views.Packs.LimitTsShopPackDescription RfmLimitsDescription { get; private set; }
-        public ShopPackLimitsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.ShopPackLimitsDescription..ctor"); }
+        public ShopPackLimitsDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

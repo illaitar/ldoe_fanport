@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description
         public string CompleteDescription { get; }
         public bool ChangeCompleteColor { get; }
         public global::System.Collections.Generic.List<global::System.ValueTuple<string, string>> Stacks { get; }
-        public InvestigationNoteViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationNoteViewDescription..ctor"); }
+        public InvestigationNoteViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

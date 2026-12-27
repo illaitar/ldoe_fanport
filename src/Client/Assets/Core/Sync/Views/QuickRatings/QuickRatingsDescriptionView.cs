@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.QuickRatings
         private global::TMPro.CustomText _taskLabel;
         public void SetImage(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x542a420");
         public void SetTask(string task) => throw new global::System.NotImplementedException("RVA 0x542a438");
-        public QuickRatingsDescriptionView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.QuickRatings.QuickRatingsDescriptionView..ctor"); }
+        public QuickRatingsDescriptionView() { }
     }
 }

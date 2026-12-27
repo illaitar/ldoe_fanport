@@ -8,6 +8,6 @@ namespace Assets.Core.Sync.TargetSystem.Views
         [global::UnityEngine.SerializeField]
         private global::TMPro.CustomText _radBackgroundAmount;
         public void SetRadiationBackground(int amount, string measure) => throw new global::System.NotImplementedException("RVA 0x54d8490");
-        public RadiationBackgroundView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Views.RadiationBackgroundView..ctor"); }
+        public RadiationBackgroundView() { }
     }
 }

@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Decor
         private readonly global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinGroupViewDescription _skinGroupViewDescription;
         private readonly global::Assets.Core.Models.Transport.View.TransportViews _transportViewDescriptions;
         private global::Assets.Core.Sync.Views.Battle.BikeView _view;
-        public SyncBikeSkinGenerator(global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinGroupViewDescription skinGroupViewDescription, global::Assets.Core.Models.Transport.View.TransportViews transportViewDescriptions) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Decor.SyncBikeSkinGenerator..ctor"); }
+        public SyncBikeSkinGenerator(global::Assets.Core.Manager.LoadManager loadManager, global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinGroupViewDescription skinGroupViewDescription, global::Assets.Core.Models.Transport.View.TransportViews transportViewDescriptions) { }
         public void SetBikeView(global::Assets.Core.Sync.Views.Battle.BikeView view) => throw new global::System.NotImplementedException("RVA 0x56613a0");
         public void UpdateSkin(string id) => throw new global::System.NotImplementedException("RVA 0x56613cc");
         public void SetLocked(bool isLocked) => throw new global::System.NotImplementedException("RVA 0x5661578");

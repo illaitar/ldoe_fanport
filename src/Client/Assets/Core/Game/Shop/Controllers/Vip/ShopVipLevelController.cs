@@ -29,6 +29,6 @@ namespace Assets.Core.Game.Shop.Controllers.Vip
         private void ClearBonusesContainers() => throw new global::System.NotImplementedException("RVA 0x49433b4");
         private void UpdateLockState() => throw new global::System.NotImplementedException("RVA 0x4942f68");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x49436c8");
-        public ShopVipLevelController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Vip.ShopVipLevelController..ctor"); }
+        public ShopVipLevelController() { }
     }
 }

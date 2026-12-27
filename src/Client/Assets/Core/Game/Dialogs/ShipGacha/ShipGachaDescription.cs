@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.ShipGacha
         public string CurvesForMoveAddressable { get; }
         public string ConfirmPaymentDialogContentViewId { get; }
         public string BuyGachaActionAnalyticsLabel { get; }
-        public ShipGachaDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.ShipGacha.ShipGachaDescription..ctor"); }
+        public ShipGachaDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) { }
     }
 }

@@ -81,7 +81,7 @@ namespace Assets.Core.Models.Sync.Skins
         {
             get => throw new global::System.NotImplementedException("RVA 0x5ba90cc");
         }
-        public SyncCharacterSkinViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Skins.SyncCharacterSkinViewDescription..ctor"); }
+        public SyncCharacterSkinViewDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
         private void DebugAddressables() => throw new global::System.NotImplementedException("RVA 0x5ba8fa0");
         public global::Assets.Core.Models.Sync.Skins.SyncCharacterSkinSchemeViewDescription GetScheme(string id) => throw new global::System.NotImplementedException("RVA 0x5ba8fa4");
     }

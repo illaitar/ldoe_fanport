@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.Views.GlobalMap
         public void HideSeizeButton() => throw new global::System.NotImplementedException("RVA 0x5435d18");
         public void SetSeizeButtonEnabled(bool enable) => throw new global::System.NotImplementedException("RVA 0x5435d28");
         void global::UnityEngine.EventSystems.IPointerClickHandler.OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5435d94");
-        public SeizeLocationButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.GlobalMap.SeizeLocationButtonView..ctor"); }
+        public SeizeLocationButtonView() { }
     }
 }

@@ -21,7 +21,7 @@ namespace Assets.Core.Sync.TargetSystem.Commands
         {
             get => throw new global::System.NotImplementedException("RVA 0x54e4308");
         }
-        public LeaveHomeTargetSystemCommand(global::Assets.Core.Sync.TargetSystem.Views.UseTargetTriggerView view, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::Assets.Core.Manager.ISoundManager soundManager) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Commands.LeaveHomeTargetSystemCommand..ctor"); }
+        public LeaveHomeTargetSystemCommand(global::Assets.Core.Sync.TargetSystem.Views.UseTargetTriggerView view, global::LdoeClient.Models.Battle.IBattleModel battleModel, global::Assets.Core.Manager.ISoundManager soundManager) : base((string)default, (string)default, (global::Assets.Core.Sync.TargetSystem.ITransform)default, (float)default) { }
         public override void Run() => throw new global::System.NotImplementedException("RVA 0x54e41b8");
     }
 }

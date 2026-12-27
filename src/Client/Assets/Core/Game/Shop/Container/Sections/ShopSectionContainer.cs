@@ -5,6 +5,6 @@ namespace Assets.Core.Game.Shop.Container.Sections
 {
     public abstract class ShopSectionContainer : global::UnityEngine.MonoBehaviour
     {
-        protected ShopSectionContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Container.Sections.ShopSectionContainer..ctor"); }
+        protected ShopSectionContainer() { }
     }
 }

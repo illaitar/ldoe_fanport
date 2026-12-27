@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Dialogs.EventQuestsBoard
         private void Attach() => throw new global::System.NotImplementedException("RVA 0x519b6b0");
         private void Detach() => throw new global::System.NotImplementedException("RVA 0x519bbc4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x519bd1c");
-        public EventQuestsSelectionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.EventQuestsBoard.EventQuestsSelectionController..ctor"); }
+        public EventQuestsSelectionController() { }
     }
 }

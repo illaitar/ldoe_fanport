@@ -5,7 +5,7 @@ namespace Assets.Core.Models.Sync.Mailbox.Strings
 {
     public class EmptyStringProvider : global::Assets.Core.Models.Sync.Mailbox.Strings.StringProvider
     {
-        public EmptyStringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.Strings.EmptyStringProvider..ctor"); }
+        public EmptyStringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
         public override string GetString(global::Assets.Core.Models.Entity.EntityContext context) => throw new global::System.NotImplementedException("RVA 0x5bb1c1c");
     }
 }

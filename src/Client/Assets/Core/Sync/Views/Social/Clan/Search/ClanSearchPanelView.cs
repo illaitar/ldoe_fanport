@@ -24,6 +24,6 @@ namespace Assets.Core.Sync.Views.Social.Clan.Search
         public void HideRequestLifetime() => throw new global::System.NotImplementedException("RVA 0x54222dc");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x542231c");
         public void Detach() => throw new global::System.NotImplementedException("RVA 0x54223c0");
-        public ClanSearchPanelView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Social.Clan.Search.ClanSearchPanelView..ctor"); }
+        public ClanSearchPanelView() { }
     }
 }

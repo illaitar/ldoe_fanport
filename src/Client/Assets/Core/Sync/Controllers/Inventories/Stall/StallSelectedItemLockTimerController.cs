@@ -11,7 +11,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Stall
         private readonly global::LdoeClient.Models.Battle.ITickModel _tickModel;
         private readonly long _hour;
         private global::LdoeClient.Models.Battle.Stalls.IStallItemModel _selectedItem;
-        public StallSelectedItemLockTimerController(global::LdoeClient.Models.Battle.Stalls.IStallItemsModel stallItems, global::Assets.Core.Sync.Views.Inventories.TraderStallView view, global::Framework.Legacy.Core.Now.INow now, global::LdoeClient.Models.Battle.ITickModel tickModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Stall.StallSelectedItemLockTimerController..ctor"); }
+        public StallSelectedItemLockTimerController(global::LdoeClient.Models.Battle.Stalls.IStallItemsModel stallItems, global::Assets.Core.Sync.Views.Inventories.TraderStallView view, global::Framework.Legacy.Core.Now.INow now, global::LdoeClient.Models.Battle.ITickModel tickModel) { }
         private void UpdateTimer() => throw new global::System.NotImplementedException("RVA 0x5625c94");
         private void OnLockExpired() => throw new global::System.NotImplementedException("RVA 0x562651c");
         private void OnSoldChanged() => throw new global::System.NotImplementedException("RVA 0x5626520");

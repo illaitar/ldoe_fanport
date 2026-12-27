@@ -15,6 +15,6 @@ namespace Assets.Core.Game.Dialogs.BirthdayWindow
         }
         public void OnPointerDown(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x52a81a4");
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x52a81c0");
-        public BirthdaySkinIconContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BirthdayWindow.BirthdaySkinIconContainer..ctor"); }
+        public BirthdaySkinIconContainer() { }
     }
 }

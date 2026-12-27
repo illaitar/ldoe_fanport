@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Controllers.GlobalMap
         private readonly global::Assets.Core.Sync.Views.GlobalMap.SyncRoadsView _roadsView;
         private readonly global::System.Collections.Generic.IDictionary<string, int> _mapTransportCounts;
         private readonly global::System.Collections.Generic.IDictionary<global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel, string> _mapTransports;
-        public SyncRoadController(global::Assets.Core.Sync.Views.GlobalMap.SyncRoadsView roadsView) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.GlobalMap.SyncRoadController..ctor"); }
+        public SyncRoadController(global::Assets.Core.Sync.Views.GlobalMap.SyncRoadsView roadsView) { }
         public void AttachRoad(global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel road) => throw new global::System.NotImplementedException("RVA 0x56520b0");
         public void DetachRoad(global::LdoeClient.Models.GlobalMap.Road.IReadOnlyRoadModel road) => throw new global::System.NotImplementedException("RVA 0x5652608");
         public void SetSpline(global::Assets.Core.Sync.Controllers.GlobalMap.CubicSpline spline) => throw new global::System.NotImplementedException("RVA 0x56525d4");

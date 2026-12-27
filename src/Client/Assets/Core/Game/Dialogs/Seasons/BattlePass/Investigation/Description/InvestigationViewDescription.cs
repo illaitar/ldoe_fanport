@@ -6,6 +6,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description
     public class InvestigationViewDescription
     {
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationFractionViewDescription> Items { get; }
-        public InvestigationViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Investigation.Description.InvestigationViewDescription..ctor"); }
+        public InvestigationViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

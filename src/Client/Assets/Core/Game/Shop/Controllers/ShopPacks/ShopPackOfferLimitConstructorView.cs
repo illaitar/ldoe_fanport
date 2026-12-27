@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Shop.Controllers.ShopPacks
         public void HideLimit() => throw new global::System.NotImplementedException("RVA 0x49c1a74");
         public void ShowSoldState() => throw new global::System.NotImplementedException("RVA 0x49c1a98");
         public void HideAllLogicsObjects() => throw new global::System.NotImplementedException("RVA 0x49c1758");
-        public ShopPackOfferLimitConstructorView() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackOfferLimitConstructorView..ctor"); }
+        public ShopPackOfferLimitConstructorView() { }
     }
 }

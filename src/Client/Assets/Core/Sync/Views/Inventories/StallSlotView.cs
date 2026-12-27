@@ -29,6 +29,6 @@ namespace Assets.Core.Sync.Views.Inventories
         void global::UnityEngine.EventSystems.IBeginDragHandler.OnBeginDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5431b84");
         void global::UnityEngine.EventSystems.IDragHandler.OnDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5431ba0");
         void global::UnityEngine.EventSystems.IEndDragHandler.OnEndDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5431bbc");
-        public StallSlotView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.StallSlotView..ctor"); }
+        public StallSlotView() { }
     }
 }

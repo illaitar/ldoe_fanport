@@ -17,6 +17,6 @@ namespace Assets.Core.Sync.TargetSystem.Views
         public void OnTriggerExit(global::UnityEngine.Collider collider) => throw new global::System.NotImplementedException("RVA 0x54d9aec");
         public void Enable() => throw new global::System.NotImplementedException("RVA 0x54d9bb0");
         public void Disable() => throw new global::System.NotImplementedException("RVA 0x54d9bf0");
-        public TargetFinderView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Views.TargetFinderView..ctor"); }
+        public TargetFinderView() { }
     }
 }

@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Workbench
     public class WorkbenchRecipeController : global::LdoeClient.Controllers.Controller
     {
         private readonly global::System.Collections.Generic.List<global::LdoeClient.Controllers.Controller> _itemControllers;
-        public WorkbenchRecipeController(global::Assets.Core.Sync.Views.Dialog.Recipes.SyncWorkbenchRecipeView view, global::Models.Model.WorkbenchRecipeDescription.IWorkbenchRecipeDescription workbenchRecipe, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription> itemViewDescriptions, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView, global::Assets.Core.Manager.LoadManager loadManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Workbench.WorkbenchRecipeController..ctor"); }
+        public WorkbenchRecipeController(global::Assets.Core.Sync.Views.Dialog.Recipes.SyncWorkbenchRecipeView view, global::Models.Model.WorkbenchRecipeDescription.IWorkbenchRecipeDescription workbenchRecipe, global::Assets.Core.Models.Description.Descriptions<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription> itemViewDescriptions, global::Assets.Core.Manager.ModelViews.TooltipModelView tooltipModelView, global::Assets.Core.Manager.LoadManager loadManager) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56101b0");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56102e4");
     }

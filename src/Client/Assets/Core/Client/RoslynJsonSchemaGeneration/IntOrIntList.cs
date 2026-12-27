@@ -5,6 +5,6 @@ namespace Assets.Core.Client.RoslynJsonSchemaGeneration
 {
     public class IntOrIntList
     {
-        public IntOrIntList() { throw new global::System.NotImplementedException("RVA Assets.Core.Client.RoslynJsonSchemaGeneration.IntOrIntList..ctor"); }
+        public IntOrIntList() { }
     }
 }

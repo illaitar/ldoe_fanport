@@ -8,7 +8,7 @@ namespace Assets.Core.Sync.Views.Dialog.Workbench
         private readonly global::Assets.Core.Sync.Views.Inventories.WorkbenchPanel _workbenchPanel;
         private readonly global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController _overlayDialogsController;
         private readonly global::Framework.Legacy.Core.Collection.IReadOnlyCollection<global::Models.Model.WorkbenchRecipeDescription.IWorkbenchRecipeDescription> _recipes;
-        public WorkbenchRecipesPanelController(global::Framework.Legacy.Core.Collection.IReadOnlyCollection<global::Models.Model.WorkbenchRecipeDescription.IWorkbenchRecipeDescription> recipes, global::Assets.Core.Sync.Views.Inventories.WorkbenchPanel workbenchPanel, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogsController) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Workbench.WorkbenchRecipesPanelController..ctor"); }
+        public WorkbenchRecipesPanelController(global::Framework.Legacy.Core.Collection.IReadOnlyCollection<global::Models.Model.WorkbenchRecipeDescription.IWorkbenchRecipeDescription> recipes, global::Assets.Core.Sync.Views.Inventories.WorkbenchPanel workbenchPanel, global::Assets.Core.Game.Dialogs.OverlayDialogs.OverlayDialogsController overlayDialogsController) { }
         private void OnRecipesClicked() => throw new global::System.NotImplementedException("RVA 0x545ee4c");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x545eed4");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x545ef74");

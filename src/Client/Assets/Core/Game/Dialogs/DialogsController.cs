@@ -157,20 +157,30 @@ namespace Assets.Core.Game.Dialogs
             }
 
             _showAwaiter = new Awaiter<Unit>();
-            string prevName = CurrentDialogId;
-            param ??= new Dictionary<string, object>();
-
-            IEither<bool, DialogController> either = await GetDialogController(dialogId);
-            if (either.IsLeft)
+            try
             {
-                return false;
-            }
+                string prevName = CurrentDialogId;
+                param ??= new Dictionary<string, object>();
 
-            InnerHideDialog();
-            InnerShowDialog(either.AsRight, param, prevName);
-            _gameManager.InputController.InputModel.StateMachine.SetState(InputState.GeneralUI);
-            _showAwaiter.Complete(Unit.unit);
-            return true;
+                IEither<bool, DialogController> either = await GetDialogController(dialogId);
+                if (either.IsLeft)
+                {
+                    _showAwaiter.Complete(Unit.unit);
+                    return false;
+                }
+
+                InnerHideDialog();
+                InnerShowDialog(either.AsRight, param, prevName);
+                _gameManager.InputController.InputModel.StateMachine.SetState(InputState.GeneralUI);
+                _showAwaiter.Complete(Unit.unit);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                UnityEngine.Debug.LogException(ex);
+                _showAwaiter.Complete(Unit.unit);
+                throw;
+            }
         }
 
         // PORTED_RVA: 0x4d264c4

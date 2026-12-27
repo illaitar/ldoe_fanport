@@ -11,6 +11,6 @@ namespace Assets.Core.Game.Shop.CategoryRibbonBuilders
         private bool _falseRibbonBuilt;
         public ShopCategoryRequirementRibbonBuilder(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.CategoryRibbonBuilders.ShopCategoryRequirementRibbonBuilderViewDescription viewDescription, global::Assets.Core.Game.Shop.Container.ShopCategoryContainer container) : base((global::Assets.Core.Manager.GameManager)default, (global::Assets.Core.Game.Shop.Views.CategoryRibbonBuilders.ShopCategoryRequirementRibbonBuilderViewDescription)default, (global::Assets.Core.Game.Shop.Container.ShopCategoryContainer)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.CategoryRibbonBuilders.ShopCategoryRequirementRibbonBuilder..ctor"); }
         protected override void OnBuilding() => throw new global::System.NotImplementedException("RVA 0x49f8ac8");
-        public override void Update() => throw new global::System.NotImplementedException("RVA 0x49f8c78");
+        public override void Update() { }
     }
 }

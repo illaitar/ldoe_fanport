@@ -5,7 +5,7 @@ namespace Assets.Core.Models.Sync.Mailbox.Strings
 {
     public class UserTagStringProvider : global::Assets.Core.Models.Sync.Mailbox.Strings.StringProvider
     {
-        public UserTagStringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Sync.Mailbox.Strings.UserTagStringProvider..ctor"); }
+        public UserTagStringProvider(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(descrNode) { }
         public override string GetString(global::Assets.Core.Models.Entity.EntityContext context) => throw new global::System.NotImplementedException("RVA 0x5bb2f68");
     }
 }

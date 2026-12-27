@@ -25,11 +25,11 @@ namespace Assets.Core.Sync.Controllers.Battle.Movement
         private global::Models.Maths.Vector2D _lastPredictedPosition;
         private readonly float _minMagnitude;
         private readonly float _maxMagnitude;
-        public MoveController(global::LdoeClient.Models.Battle.ISpeedModel speedModel, global::LdoeClient.Models.Battle.IMoveModel moveModel, global::LdoeClient.Models.Battle.INavModel navModel, long period, global::LdoeClient.Models.Battle.INavGridModel navGridModel) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Movement.MoveController..ctor"); }
+        public MoveController(global::LdoeClient.Models.Battle.ISpeedModel speedModel, global::LdoeClient.Models.Battle.IMoveModel moveModel, global::LdoeClient.Models.Battle.INavModel navModel, long period, global::LdoeClient.Models.Battle.INavGridModel navGridModel) { }
         public void NewInput(global::Models.Maths.Vector2D oldPosition, int oldCellIndex, byte oldNodeIndex, long ts, global::Models.Maths.Vector2D velocityInput, float oldRotation) => throw new global::System.NotImplementedException("RVA 0x56f9050");
         public void NewPredictedPosition(global::Models.Maths.Vector2D predictedPosition, int predictedCellIndex, byte predictedNodeIndex, long ts, global::Models.Maths.Vector2D velocity, float predictedRotation) => throw new global::System.NotImplementedException("RVA 0x56f905c");
         private void Update(long now) => throw new global::System.NotImplementedException("RVA 0x56f9534");
-        public void Reset() => throw new global::System.NotImplementedException("RVA 0x56f9694");
+        public void Reset() { }
         public global::LdoeClient.Timelines.TimelineData Get(long ts) => throw new global::System.NotImplementedException("RVA 0x56f9928");
         private float CalculateCompensationPower(float errorMagnitude) => throw new global::System.NotImplementedException("RVA 0x56f94dc");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56f99e0");

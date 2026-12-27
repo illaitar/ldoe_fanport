@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Battle
         private global::LdoeClient.Models.Clan.IClanMembersModel _clanMembers;
         private global::Models.Entities.IUserEntity _entity;
         private string _uid;
-        public MissingStallsTrackingController(global::Assets.Core.Manager.GameManager gameManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.MissingStallsTrackingController..ctor"); }
+        public MissingStallsTrackingController(global::Assets.Core.Manager.GameManager gameManager) { }
         private void OnBattleStarted() => throw new global::System.NotImplementedException("RVA 0x56aa600");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x56aaad8");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x56ab09c");

@@ -6,6 +6,6 @@ namespace Assets.Core.Client.RoslynJsonSchemaGeneration
     [global::System.AttributeUsageAttribute((global::System.AttributeTargets)(384))]
     public class RoslynStringConstraintsAttribute : global::System.Attribute
     {
-        public RoslynStringConstraintsAttribute(string[] availableStrings) { throw new global::System.NotImplementedException("RVA Assets.Core.Client.RoslynJsonSchemaGeneration.RoslynStringConstraintsAttribute..ctor"); }
+        public RoslynStringConstraintsAttribute(string[] availableStrings) { }
     }
 }

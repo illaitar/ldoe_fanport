@@ -43,6 +43,6 @@ namespace Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.GachaOff
         public override void SetLockState(bool isLocked, string lockDescription, string lockTimeDescription = default) => throw new global::System.NotImplementedException("RVA 0x4fe6c3c");
         public override void SetPrice(string price, string oldPrice = default, string icon = default) => throw new global::System.NotImplementedException("RVA 0x4fe6c40");
         public override void SetLock(bool isActive, string lockText) => throw new global::System.NotImplementedException("RVA 0x4fe6c44");
-        public ShopMultipleOfferGachaContainer() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.GachaOffer.ShopMultipleOfferGachaContainer..ctor"); }
+        public ShopMultipleOfferGachaContainer() { }
     }
 }

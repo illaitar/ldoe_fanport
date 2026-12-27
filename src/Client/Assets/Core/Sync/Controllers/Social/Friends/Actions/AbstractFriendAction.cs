@@ -13,7 +13,7 @@ namespace Assets.Core.Sync.Controllers.Social.Friends.Actions
         }
         public abstract string Id { get; }
         public abstract bool IsActive { get; }
-        protected AbstractFriendAction(global::Models.Model.Tag.ITagDescription tagDescription) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Social.Friends.Actions.AbstractFriendAction..ctor"); }
+        protected AbstractFriendAction(global::Models.Model.Tag.ITagDescription tagDescription) { }
         public void SetFriend(global::LdoeClient.Models.Friends.IFriendModel member) => throw new global::System.NotImplementedException("RVA 0x55b92e8");
         public abstract void Do();
     }

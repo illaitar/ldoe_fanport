@@ -8,9 +8,9 @@ namespace Assets.Core.Sync.Views.Ui.RewardsBox
         [global::UnityEngine.SerializeField]
         private global::UnityEngine.UI.Button _button;
         public event global::System.Action Clicked;
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x5416074");
+        private void Awake() { }
         private void OnButtonClick() => throw new global::System.NotImplementedException("RVA 0x5416104");
         public void SetEnabled(bool isEnabled) => throw new global::System.NotImplementedException("RVA 0x5416120");
-        public RewardsBoxClaimRewardButtonView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.RewardsBox.RewardsBoxClaimRewardButtonView..ctor"); }
+        public RewardsBoxClaimRewardButtonView() { }
     }
 }

@@ -19,6 +19,6 @@ namespace Assets.Core.Sync.Views.Dialog.Social.Clan
         private void CallCreateClicked() => throw new global::System.NotImplementedException("RVA 0x545e924");
         public void Attach() => throw new global::System.NotImplementedException("RVA 0x545e940");
         public void Dettach() => throw new global::System.NotImplementedException("RVA 0x545ea3c");
-        public StartClanView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Social.Clan.StartClanView..ctor"); }
+        public StartClanView() { }
     }
 }

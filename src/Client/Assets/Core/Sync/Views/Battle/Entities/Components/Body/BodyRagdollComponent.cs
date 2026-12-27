@@ -21,13 +21,13 @@ namespace Assets.Core.Sync.Views.Battle.Entities.Components.Body
         private global::UnityEngine.Vector3 _hitVectorLerp;
         private global::Assets.Core.Manager.GameManager _manager;
         public void Init(global::Assets.Core.Manager.GameManager gameManager, global::UnityEngine.Transform transfrom, bool rigActive, global::UnityEngine.GameObject rigObject, global::UnityEngine.Transform spineTransform, int controlledRagdollCount, global::System.Collections.Generic.List<global::UnityEngine.Rigidbody> ragdoll, global::UnityEngine.GameObject cutLimbsContainer, global::System.Collections.Generic.List<global::Assets.Core.Game.Battle.Character.CharacterRagdollLimb> limbs) => throw new global::System.NotImplementedException("RVA 0x54c16cc");
-        public void LateUpdate() => throw new global::System.NotImplementedException("RVA 0x54c1260");
+        public void LateUpdate() { }
         public void StartHitReaction(global::UnityEngine.Vector3 direction) => throw new global::System.NotImplementedException("RVA 0x54c27cc");
         private void HitRotate() => throw new global::System.NotImplementedException("RVA 0x54c515c");
         public void SetRagdoll(bool ragdoll, global::Assets.Core.Models.Avatar.View.DeathAnimationView deathAnimationView) => throw new global::System.NotImplementedException("RVA 0x54c2718");
         private void SetupBodyParts(bool ragdoll, global::Assets.Core.Models.Avatar.View.DeathAnimationView deathAnimationView) => throw new global::System.NotImplementedException("RVA 0x54c5300");
         private void SetupCutLimbs(bool ragdoll, global::Assets.Core.Models.Avatar.View.DeathAnimationView deathAnimationView) => throw new global::System.NotImplementedException("RVA 0x54c5524");
         private void SetRigActive(bool active) => throw new global::System.NotImplementedException("RVA 0x54c50cc");
-        public BodyRagdollComponent() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Battle.Entities.Components.Body.BodyRagdollComponent..ctor"); }
+        public BodyRagdollComponent() { }
     }
 }

@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Dialog.BattlePass.Views
         public void AnimateAppear() => throw new global::System.NotImplementedException("RVA 0x548b620");
         public void AnimateHide() => throw new global::System.NotImplementedException("RVA 0x548b630");
         public void StopAnimation() => throw new global::System.NotImplementedException("RVA 0x548b644");
-        public ReceivedItemBattlePassView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.BattlePass.Views.ReceivedItemBattlePassView..ctor"); }
+        public ReceivedItemBattlePassView() { }
     }
 }

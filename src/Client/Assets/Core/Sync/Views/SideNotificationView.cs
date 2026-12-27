@@ -32,18 +32,18 @@ namespace Assets.Core.Sync.Views
         {
             get => throw new global::System.NotImplementedException("RVA 0x540cb24");
         }
-        private void Awake() => throw new global::System.NotImplementedException("RVA 0x540c7b8");
-        public void Reset() => throw new global::System.NotImplementedException("RVA 0x540c804");
+        private void Awake() { }
+        public void Reset() { }
         public void SetOpacity(float alpha) => throw new global::System.NotImplementedException("RVA 0x540c7c0");
         public void SetColor(global::UnityEngine.Color color) => throw new global::System.NotImplementedException("RVA 0x540c864");
         public void SetText(string text) => throw new global::System.NotImplementedException("RVA 0x540c884");
-        private void OnDisable() => throw new global::System.NotImplementedException("RVA 0x540c89c");
-        private void OnEnable() => throw new global::System.NotImplementedException("RVA 0x540c8ec");
-        private void Update() => throw new global::System.NotImplementedException("RVA 0x540c908");
+        private void OnDisable() { }
+        private void OnEnable() { }
+        private void Update() { }
         void global::UnityEngine.EventSystems.IPointerClickHandler.OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x540ca2c");
         void global::UnityEngine.EventSystems.IBeginDragHandler.OnBeginDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x540ca50");
         void global::UnityEngine.EventSystems.IEndDragHandler.OnEndDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x540ca7c");
         void global::UnityEngine.EventSystems.IDragHandler.OnDrag(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x540ca9c");
-        public SideNotificationView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.SideNotificationView..ctor"); }
+        public SideNotificationView() { }
     }
 }

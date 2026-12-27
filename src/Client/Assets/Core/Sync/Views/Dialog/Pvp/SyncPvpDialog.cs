@@ -18,6 +18,6 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp
         protected override void CreateControllers() => throw new global::System.NotImplementedException("RVA 0x546b030");
         protected override void Activate() => throw new global::System.NotImplementedException("RVA 0x546b6dc");
         protected override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x546b714");
-        public SyncPvpDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.SyncPvpDialog..ctor"); }
+        public SyncPvpDialog() { }
     }
 }

@@ -41,6 +41,6 @@ namespace Assets.Core.Sync.Views.Ui.Squad
         public void SetEnergy(int left, int right) => throw new global::System.NotImplementedException("RVA 0x5412d28");
         public void SetSquadSize(int size) => throw new global::System.NotImplementedException("RVA 0x5412de0");
         public void SetPlayerGearScore(int playerGearScore, int requiredGearScore) => throw new global::System.NotImplementedException("RVA 0x5412ecc");
-        public SquadLocationInfoView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Ui.Squad.SquadLocationInfoView..ctor"); }
+        public SquadLocationInfoView() { }
     }
 }

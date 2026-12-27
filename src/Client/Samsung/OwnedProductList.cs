@@ -8,6 +8,6 @@ namespace Samsung
     {
         public global::Samsung.ErrorVo errorInfo;
         public global::System.Collections.Generic.List<global::Samsung.OwnedProductVo> results;
-        public OwnedProductList() { throw new global::System.NotImplementedException("RVA Samsung.OwnedProductList..ctor"); }
+        public OwnedProductList() { }
     }
 }

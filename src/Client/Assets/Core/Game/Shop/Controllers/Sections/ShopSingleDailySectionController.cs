@@ -13,6 +13,6 @@ namespace Assets.Core.Game.Shop.Controllers.Sections
         public override void ShowSection() => throw new global::System.NotImplementedException("RVA 0x494ef8c");
         public override void HideSection() => throw new global::System.NotImplementedException("RVA 0x494efa4");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x494efbc");
-        public ShopSingleDailySectionController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Sections.ShopSingleDailySectionController..ctor"); }
+        public ShopSingleDailySectionController() { }
     }
 }

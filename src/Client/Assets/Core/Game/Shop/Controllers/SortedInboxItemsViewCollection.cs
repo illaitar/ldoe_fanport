@@ -22,7 +22,7 @@ namespace Assets.Core.Game.Shop.Controllers
         private readonly global::System.Collections.Generic.List<global::System.Collections.Generic.KeyValuePair<int, global::Assets.Core.Game.Shop.Controllers.InboxItems.DataProvider.IInboxItemControllerDataProvider>> _topItems;
         private readonly global::System.Collections.Generic.HashSet<object> _newSyncItems;
         public event global::System.Action<global::Assets.Core.Game.Shop.Controllers.SortedInboxItemsViewCollection> Changed;
-        public SortedInboxItemsViewCollection(global::Assets.Core.Manager.GameManager manager) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.SortedInboxItemsViewCollection..ctor"); }
+        public SortedInboxItemsViewCollection(global::Assets.Core.Manager.GameManager manager) { }
         public bool HaveNewSingleItems() => throw new global::System.NotImplementedException("RVA 0x4939ad8");
         public bool HaveNewSyncItems() => throw new global::System.NotImplementedException("RVA 0x4939c58");
         public void SetAllItemsViewed() => throw new global::System.NotImplementedException("RVA 0x4939ca8");

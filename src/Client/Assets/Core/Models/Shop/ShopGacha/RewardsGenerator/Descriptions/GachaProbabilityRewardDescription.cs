@@ -7,6 +7,6 @@ namespace Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions
     {
         public global::Assets.Core.Models.DomainSpecificLanguage.Amount.IAmount Probability { get; private set; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Reward.IReward Reward { get; private set; }
-        public GachaProbabilityRewardDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Models.Shop.ShopGacha.RewardsGenerator.Descriptions.GachaProbabilityRewardDescription..ctor"); }
+        public GachaProbabilityRewardDescription(global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, descrNode) { }
     }
 }

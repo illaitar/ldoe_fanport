@@ -34,6 +34,6 @@ namespace Assets.Core.Sync.Views.Inventories
         private void OnRecipesClicked(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x54326d0");
         public void AddListeners() => throw new global::System.NotImplementedException("RVA 0x54326ec");
         public void RemoveListeners() => throw new global::System.NotImplementedException("RVA 0x543277c");
-        public WorkbenchPanel() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Inventories.WorkbenchPanel..ctor"); }
+        public WorkbenchPanel() { }
     }
 }

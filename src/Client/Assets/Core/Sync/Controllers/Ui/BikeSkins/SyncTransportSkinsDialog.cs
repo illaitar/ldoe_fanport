@@ -33,6 +33,6 @@ namespace Assets.Core.Sync.Controllers.Ui.BikeSkins
         private void Activate() => throw new global::System.NotImplementedException("RVA 0x5580a88");
         private void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5580eb0");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x5580f2c");
-        public SyncTransportSkinsDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.BikeSkins.SyncTransportSkinsDialog..ctor"); }
+        public SyncTransportSkinsDialog() { }
     }
 }

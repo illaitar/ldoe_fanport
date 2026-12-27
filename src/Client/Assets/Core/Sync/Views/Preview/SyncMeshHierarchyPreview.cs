@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Views.Preview
         protected override void ReleaseObjects() => throw new global::System.NotImplementedException("RVA 0x542bdc0");
         protected override void DrawObjects() => throw new global::System.NotImplementedException("RVA 0x542bf2c");
         private void AddChilds(global::UnityEngine.Transform root) => throw new global::System.NotImplementedException("RVA 0x542b9e0");
-        public SyncMeshHierarchyPreview() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Preview.SyncMeshHierarchyPreview..ctor"); }
+        public SyncMeshHierarchyPreview() { }
     }
 }

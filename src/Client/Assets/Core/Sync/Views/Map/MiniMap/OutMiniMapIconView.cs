@@ -11,6 +11,6 @@ namespace Assets.Core.Sync.Views.Map.MiniMap
         public void SetRotation(float angle) => throw new global::System.NotImplementedException("RVA 0x542d43c");
         public void SetIcon(global::UnityEngine.Sprite sprite) => throw new global::System.NotImplementedException("RVA 0x542d49c");
         public void SetAlpha(float alpha) => throw new global::System.NotImplementedException("RVA 0x542d4b4");
-        public OutMiniMapIconView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Map.MiniMap.OutMiniMapIconView..ctor"); }
+        public OutMiniMapIconView() { }
     }
 }

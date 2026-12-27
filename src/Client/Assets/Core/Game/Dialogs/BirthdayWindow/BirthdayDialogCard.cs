@@ -11,7 +11,7 @@ namespace Assets.Core.Game.Dialogs.BirthdayWindow
         private readonly global::System.Collections.Generic.IDictionary<string, global::Assets.Core.Game.Dialogs.BirthdayWindow.IRewardInfoModel> _models;
         private global::Assets.Core.Game.Dialogs.BirthdayWindow.IRewardInfoModel _curInfoModel;
         private global::System.Action<global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogCard> _claimAnimationEndedCallback;
-        public BirthdayDialogCard(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogModelView modelView, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogCardContainer container, global::System.Collections.Generic.IDictionary<string, global::Assets.Core.Game.Dialogs.BirthdayWindow.IRewardInfoModel> models) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogCard..ctor"); }
+        public BirthdayDialogCard(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogModelView modelView, global::Assets.Core.Game.Dialogs.BirthdayWindow.BirthdayDialogCardContainer container, global::System.Collections.Generic.IDictionary<string, global::Assets.Core.Game.Dialogs.BirthdayWindow.IRewardInfoModel> models) { }
         protected override void OnActivate() => throw new global::System.NotImplementedException("RVA 0x5297c6c");
         private void OnRerollButtonClicked() => throw new global::System.NotImplementedException("RVA 0x529819c");
         private void HalfRerollAnimationPlayed() => throw new global::System.NotImplementedException("RVA 0x5298500");

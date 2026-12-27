@@ -22,7 +22,7 @@ namespace Assets.Core.Sync.Models
         {
             get => throw new global::System.NotImplementedException("RVA 0x54ff0d4");
         }
-        public BuilderShopTimeProgressModel(global::Framework.Legacy.Core.Now.INow now, global::LdoeClient.Models.Battle.ITickModel tickModel, global::LdoeClient.Models.BuilderShop.IBuilderShopModel builderShopModel, global::LdoeClient.Callbacks.EventCallbacks refreshCallbacks) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Models.BuilderShopTimeProgressModel..ctor"); }
+        public BuilderShopTimeProgressModel(global::Framework.Legacy.Core.Now.INow now, global::LdoeClient.Models.Battle.ITickModel tickModel, global::LdoeClient.Models.BuilderShop.IBuilderShopModel builderShopModel, global::LdoeClient.Callbacks.EventCallbacks refreshCallbacks) { }
         public void Close() => throw new global::System.NotImplementedException("RVA 0x54fee18");
         private void OnTick() => throw new global::System.NotImplementedException("RVA 0x54fee3c");
         private void OnAcked(global::Framework.Legacy.Core.Value.IValue value) => throw new global::System.NotImplementedException("RVA 0x54fefd8");

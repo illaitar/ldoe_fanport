@@ -15,7 +15,7 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         }
         public bool IsMercenarySet { get; private set; }
         public global::Models.Model.Mercenaries.Mercenary.IMercenary CurrentMercenary { get; private set; }
-        public MercenarySlot(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.BattlerTransportMercenarySlotDescription description, global::Assets.Core.Game.Dialogs.Expeditions.Expedition expedition, global::Models.Model.Battler.Transport.Data.IBattlerTransportSlot battlerTransportSlot) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.MercenarySlot..ctor"); }
+        public MercenarySlot(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Dialogs.Mercenaries.Descriptions.BattlerTransportMercenarySlotDescription description, global::Assets.Core.Game.Dialogs.Expeditions.Expedition expedition, global::Models.Model.Battler.Transport.Data.IBattlerTransportSlot battlerTransportSlot) { }
         public void SetMercenaryInSlot(string id) => throw new global::System.NotImplementedException("RVA 0x5195e38");
         public void UnsetSetMercenaryInSlot() => throw new global::System.NotImplementedException("RVA 0x5192d9c");
     }

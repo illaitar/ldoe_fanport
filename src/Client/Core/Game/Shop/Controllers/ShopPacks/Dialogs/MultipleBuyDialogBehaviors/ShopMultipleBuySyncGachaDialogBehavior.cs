@@ -9,6 +9,6 @@ namespace Core.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleBuyDialogBehavior
         public override void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescription packViewDescription, global::Assets.Core.Game.Shop.Containers.Gacha.ShopMultipleBuyDialogContainer container, global::Assets.Core.Game.Shop.Payment.IPayment firstPayment, global::Assets.Core.Game.Shop.Payment.IPayment secondPayment, global::Assets.Core.Game.Shop.Payment.IPayment thirdPayment) => throw new global::System.NotImplementedException("RVA 0x5c174dc");
         public override void OnShow() => throw new global::System.NotImplementedException("RVA 0x5c175f8");
         protected override void DrawItemInfo(global::Assets.Core.Game.Shop.Payment.IPayment payment, global::UnityEngine.UI.Image image, global::TMPro.CustomText count, global::Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.ShopItemElementalView elementalView, global::Assets.Core.Game.Shop.Controllers.ShopPacks.ShopPackItemModuleCountView moduleCountView) => throw new global::System.NotImplementedException("RVA 0x5c17628");
-        public ShopMultipleBuySyncGachaDialogBehavior() { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleBuyDialogBehaviors.ShopMultipleBuySyncGachaDialogBehavior..ctor"); }
+        public ShopMultipleBuySyncGachaDialogBehavior() { }
     }
 }

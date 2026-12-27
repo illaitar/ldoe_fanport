@@ -17,6 +17,6 @@ namespace Assets.Core.Game.Dialogs.Rates
         private void OnSelected(global::Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers.Selection<global::Assets.Core.Game.Dialogs.Rates.Descriptions.RatesItemViewDescription> self, global::Assets.Core.Game.Dialogs.Rates.Descriptions.RatesItemViewDescription oldItem, global::Assets.Core.Game.Dialogs.Rates.Descriptions.RatesItemViewDescription newItem) => throw new global::System.NotImplementedException("RVA 0x4ea5920");
         void global::UnityEngine.EventSystems.IPointerClickHandler.OnPointerClick(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x4ea5a1c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4ea5a70");
-        public RatesDialogItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Rates.RatesDialogItemController..ctor"); }
+        public RatesDialogItemController() { }
     }
 }

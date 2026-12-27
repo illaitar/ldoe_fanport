@@ -12,6 +12,6 @@ namespace Assets.Core.Sync.Controllers.GlobalMap
         public void Init(global::Assets.Core.Manager.GameManager manager, global::Assets.Core.Sync.GlobalMap.SyncGlobalMapUiContainer uiContainer, global::UnityEngine.Transform target) => throw new global::System.NotImplementedException("RVA 0x56563bc");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x565653c");
         private void AnalyticsClickEvent() => throw new global::System.NotImplementedException("RVA 0x5656614");
-        public SyncMapPointersController() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.GlobalMap.SyncMapPointersController..ctor"); }
+        public SyncMapPointersController() { }
     }
 }

@@ -26,6 +26,6 @@ namespace Assets.Core.Game.Dialogs.BattlerGarage.Collection.CollectionItem
         private void UpdatePlusButton() => throw new global::System.NotImplementedException("RVA 0x52b45bc");
         private void OnPlusButtonClick() => throw new global::System.NotImplementedException("RVA 0x52b5024");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x52b5198");
-        public BattlerTransportCollectionItemController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.BattlerGarage.Collection.CollectionItem.BattlerTransportCollectionItemController..ctor"); }
+        public BattlerTransportCollectionItemController() { }
     }
 }

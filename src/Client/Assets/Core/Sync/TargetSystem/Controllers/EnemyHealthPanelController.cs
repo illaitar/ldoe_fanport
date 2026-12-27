@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.TargetSystem.Controllers
         {
             get => throw new global::System.NotImplementedException("RVA 0x54dcd38");
         }
-        public EnemyHealthPanelController(global::Assets.Core.Sync.TargetSystem.Views.SyncHealthPanelView view) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.TargetSystem.Controllers.EnemyHealthPanelController..ctor"); }
+        public EnemyHealthPanelController(global::Assets.Core.Sync.TargetSystem.Views.SyncHealthPanelView view) { }
         private void OnCurrentCommandChanged() => throw new global::System.NotImplementedException("RVA 0x54dbef0");
         private void OnCurrentEnemyHealthAmountChanged(string entityId, long oldAmount, long newAmount) => throw new global::System.NotImplementedException("RVA 0x54dc5a4");
         private void AttachEnemy() => throw new global::System.NotImplementedException("RVA 0x54dc194");

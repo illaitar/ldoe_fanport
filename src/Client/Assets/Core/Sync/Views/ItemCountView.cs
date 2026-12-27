@@ -23,6 +23,6 @@ namespace Assets.Core.Sync.Views
         public virtual void SetColor(global::UnityEngine.Color color) => throw new global::System.NotImplementedException("RVA 0x540be70");
         protected virtual void OnSetCount(int count, bool isShowOne) => throw new global::System.NotImplementedException("RVA 0x540be88");
         public void SetEnablePerk(bool isEnable) => throw new global::System.NotImplementedException("RVA 0x540be8c");
-        public ItemCountView() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.ItemCountView..ctor"); }
+        public ItemCountView() { }
     }
 }

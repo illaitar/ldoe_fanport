@@ -85,6 +85,6 @@ namespace Assets.Core.Game.Shop.Containers.Packs
         public void SetPackActiveTime(double time) => throw new global::System.NotImplementedException("RVA 0x49e8340");
         public void SetNewItemAmounts(global::System.ValueTuple<int, int> firstPaymentValues, global::System.ValueTuple<int, int> secondPaymentValues, global::System.ValueTuple<int, int> thirdPaymentValues) => throw new global::System.NotImplementedException("RVA 0x49e83c4");
         public void SetOldItemState(int firstPaymentOldValue, int secondPaymentOldValue, int thirdPaymentOldValue) => throw new global::System.NotImplementedException("RVA 0x49e83c8");
-        public ShopPackHorizontalSmallContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Containers.Packs.ShopPackHorizontalSmallContainer..ctor"); }
+        public ShopPackHorizontalSmallContainer() { }
     }
 }

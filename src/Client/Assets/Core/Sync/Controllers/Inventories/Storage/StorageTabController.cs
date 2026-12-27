@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Controllers.Inventories.Storage
         private readonly global::UnityEngine.Sprite _humanSprite;
         private readonly string _prefix;
         private readonly string _myStorage;
-        public StorageTabController(global::Assets.Core.Sync.Views.Inventories.Storage.StorageTabView tabView, global::LdoeClient.Models.Battle.Entities.Storage.IStorageModel storage, global::LdoeClient.Models.Battle.Entities.Storage.IStorageInventoryModel storageInventory, global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Manager.LoadManager loadManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.Storage.StorageTabController..ctor"); }
+        public StorageTabController(global::Assets.Core.Sync.Views.Inventories.Storage.StorageTabView tabView, global::LdoeClient.Models.Battle.Entities.Storage.IStorageModel storage, global::LdoeClient.Models.Battle.Entities.Storage.IStorageInventoryModel storageInventory, global::Assets.Core.Manager.ISoundManager soundManager, global::Assets.Core.Manager.LoadManager loadManager) { }
         private void UpdateState() => throw new global::System.NotImplementedException("RVA 0x56180dc");
         private void SetOwner() => throw new global::System.NotImplementedException("RVA 0x5618344");
         private void UpdateSelected() => throw new global::System.NotImplementedException("RVA 0x56184fc");

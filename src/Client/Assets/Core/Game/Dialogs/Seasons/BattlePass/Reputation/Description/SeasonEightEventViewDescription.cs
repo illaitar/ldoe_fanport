@@ -8,6 +8,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.SeasonEightEventItemViewDescription> Items { get; }
         public string CurrencyResourceId { get; }
         public string CurrencyIconId { get; }
-        public SeasonEightEventViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Reputation.Description.SeasonEightEventViewDescription..ctor"); }
+        public SeasonEightEventViewDescription(global::System.Collections.Generic.IDictionary<string, object> node) { }
     }
 }

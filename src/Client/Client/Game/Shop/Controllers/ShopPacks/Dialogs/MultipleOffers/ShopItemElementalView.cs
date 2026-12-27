@@ -13,6 +13,6 @@ namespace Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers
         public void SetElementalModifierActive(bool isActive) => throw new global::System.NotImplementedException("RVA 0x4ec0978");
         public void SetElementalModifierSpriteItem(global::UnityEngine.Sprite spriteItem) => throw new global::System.NotImplementedException("RVA 0x4ec0a14");
         public void SetElementalModifierDescription(string description) => throw new global::System.NotImplementedException("RVA 0x4ec0aac");
-        public ShopItemElementalView() { throw new global::System.NotImplementedException("RVA Client.Game.Shop.Controllers.ShopPacks.Dialogs.MultipleOffers.ShopItemElementalView..ctor"); }
+        public ShopItemElementalView() { }
     }
 }

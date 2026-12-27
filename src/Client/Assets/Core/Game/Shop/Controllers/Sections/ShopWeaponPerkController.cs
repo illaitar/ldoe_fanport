@@ -16,6 +16,6 @@ namespace Assets.Core.Game.Shop.Controllers.Sections
         public void Init(global::Assets.Core.Manager.GameManager gameManager) => throw new global::System.NotImplementedException("RVA 0x4950530");
         public void Setup(string perkId) => throw new global::System.NotImplementedException("RVA 0x4950550");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x495063c");
-        public ShopWeaponPerkController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Controllers.Sections.ShopWeaponPerkController..ctor"); }
+        public ShopWeaponPerkController() { }
     }
 }

@@ -9,7 +9,7 @@ namespace Assets.Core.Sync.Controllers.Inventories
         private readonly global::Assets.Core.Models.Sync.Furniture.SyncFurnitureViewDescription _furnitureViewDescription;
         private readonly global::Assets.Core.Manager.ModelViews.TooltipModelView _tooltip;
         private bool _isPointerDown;
-        public FurnitureCountController(global::Assets.Core.Sync.Views.Icon3dCountView view, global::Assets.Core.Models.Sync.Furniture.SyncFurnitureViewDescription furnitureViewDescription, int count, global::Assets.Core.Manager.GameManager gameManager, bool isShowOne = false) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Inventories.FurnitureCountController..ctor"); }
+        public FurnitureCountController(global::Assets.Core.Sync.Views.Icon3dCountView view, global::Assets.Core.Models.Sync.Furniture.SyncFurnitureViewDescription furnitureViewDescription, int count, global::Assets.Core.Manager.GameManager gameManager, bool isShowOne = false) { }
         private void OnEventPointerDown(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5600b24");
         private void OnEventPointerUp(global::UnityEngine.EventSystems.PointerEventData obj) => throw new global::System.NotImplementedException("RVA 0x5600c04");
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5600c2c");

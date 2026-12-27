@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Views.Dialog.Pvp.Controllers
     {
         private readonly global::System.Collections.Generic.List<global::Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpRewardLevelController> _levelControllers;
         private readonly global::Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpScrollController _scrollController;
-        public PvpRewardPanelController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpRewardPanelView view, global::LdoeClient.Models.Pvp.Rewards.IPvpRewardsModel rewards, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext pvpContext) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.Pvp.Controllers.PvpRewardPanelController..ctor"); }
+        public PvpRewardPanelController(global::Assets.Core.Sync.Views.Dialog.Pvp.Views.PvpRewardPanelView view, global::LdoeClient.Models.Pvp.Rewards.IPvpRewardsModel rewards, global::Assets.Core.Sync.Views.Dialog.Pvp.PvpContext pvpContext) { }
         public override void Activate() => throw new global::System.NotImplementedException("RVA 0x5472100");
         public override void Deactivate() => throw new global::System.NotImplementedException("RVA 0x5472250");
     }

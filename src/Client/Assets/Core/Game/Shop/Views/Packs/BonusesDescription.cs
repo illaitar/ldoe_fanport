@@ -20,6 +20,6 @@ namespace Assets.Core.Game.Shop.Views.Packs
         {
             get => throw new global::System.NotImplementedException("RVA 0x489407c");
         }
-        public BonusesDescription(global::System.Collections.Generic.IDictionary<string, object> node, string packId) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Shop.Views.Packs.BonusesDescription..ctor"); }
+        public BonusesDescription(global::System.Collections.Generic.IDictionary<string, object> node, string packId) { }
     }
 }

@@ -12,6 +12,6 @@ namespace Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine
         public global::UnityEngine.UI.Image ThirdProgressBar;
         [global::UnityEngine.SpaceAttribute]
         public global::System.Collections.Generic.List<global::Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccineGlobalEventController> GlobalEventsList;
-        public VaccineGlobalProgressContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.BattlePass.Vaccine.VaccineGlobalProgressContainer..ctor"); }
+        public VaccineGlobalProgressContainer() { }
     }
 }

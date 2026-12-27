@@ -32,6 +32,6 @@ namespace Assets.Core.Game.Dialogs.Seasons
         public void Hide() => throw new global::System.NotImplementedException("RVA 0x4e2ccf8");
         private void UpdateTime() => throw new global::System.NotImplementedException("RVA 0x4e2bf5c");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x4e2ceb0");
-        public AnnounceController() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Seasons.AnnounceController..ctor"); }
+        public AnnounceController() { }
     }
 }

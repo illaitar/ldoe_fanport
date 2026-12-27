@@ -25,6 +25,6 @@ namespace Assets.Core.Sync.Views.Dialog
         protected override void OnNativeReturn() => throw new global::System.NotImplementedException("RVA 0x543c10c");
         public void OnCancel(global::UnityEngine.EventSystems.BaseEventData eventData) => throw new global::System.NotImplementedException("RVA 0x543c114");
         protected override void OnDispose() => throw new global::System.NotImplementedException("RVA 0x543c11c");
-        public SyncCustomizationDialog() { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.SyncCustomizationDialog..ctor"); }
+        public SyncCustomizationDialog() { }
     }
 }

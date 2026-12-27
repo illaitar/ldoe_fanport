@@ -19,6 +19,6 @@ namespace Core.Game.Shop.Controllers.Gacha.PoolGacha
         public void OnPointerUp(global::UnityEngine.EventSystems.PointerEventData eventData) => throw new global::System.NotImplementedException("RVA 0x5c1c324");
         private void ShowCounter() => throw new global::System.NotImplementedException("RVA 0x5c1bd24");
         public override void Dispose() => throw new global::System.NotImplementedException("RVA 0x5c1c360");
-        public ShopPoolGachaRewardItemController() { throw new global::System.NotImplementedException("RVA Core.Game.Shop.Controllers.Gacha.PoolGacha.ShopPoolGachaRewardItemController..ctor"); }
+        public ShopPoolGachaRewardItemController() { }
     }
 }

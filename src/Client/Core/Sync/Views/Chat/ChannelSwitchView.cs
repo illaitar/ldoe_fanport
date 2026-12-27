@@ -8,6 +8,6 @@ namespace Core.Sync.Views.Chat
         [global::UnityEngine.SerializeField]
         private global::TMPro.CustomText _placeholder;
         public void SetText(string text) => throw new global::System.NotImplementedException("RVA 0x5702e84");
-        public ChannelSwitchView() { throw new global::System.NotImplementedException("RVA Core.Sync.Views.Chat.ChannelSwitchView..ctor"); }
+        public ChannelSwitchView() { }
     }
 }

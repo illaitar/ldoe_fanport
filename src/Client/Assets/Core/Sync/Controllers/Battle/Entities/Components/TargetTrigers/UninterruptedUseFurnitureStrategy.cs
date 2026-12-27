@@ -6,7 +6,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers
     public class UninterruptedUseFurnitureStrategy : global::Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers.IUseFurnitureStrategy
     {
         private readonly global::LdoeClient.Models.Battle.Entities.Components.ISlotFurnitureComponentModel _slotFurniture;
-        public UninterruptedUseFurnitureStrategy(global::LdoeClient.Models.Battle.Entities.Components.ISlotFurnitureComponentModel slotFurniture) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.TargetTrigers.UninterruptedUseFurnitureStrategy..ctor"); }
+        public UninterruptedUseFurnitureStrategy(global::LdoeClient.Models.Battle.Entities.Components.ISlotFurnitureComponentModel slotFurniture) { }
         public bool CheckUseFurniture() => throw new global::System.NotImplementedException("RVA 0x574f1bc");
     }
 }

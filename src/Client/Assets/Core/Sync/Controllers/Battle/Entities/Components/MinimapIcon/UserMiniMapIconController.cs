@@ -14,7 +14,7 @@ namespace Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon
         private readonly bool _isOwner;
         private readonly bool _isEnemy;
         public UserMiniMapIconController(global::LdoeClient.Models.Battle.IWorldBattleCharacterModel battleCharacter, global::LdoeClient.Models.Clan.IClanMembersModel clanMembers, global::LdoeClient.Models.Dormitory.IDormitoryMembersModel dormitoryMembers, global::LdoeClient.Models.Squad.ISquadMembersModel squadMembers, global::LdoeClient.Models.Battle.Entities.IHealthBattleEntityModel battleEntityModel, global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent miniMapIconView, global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription viewDescriptions, bool isOwner, bool isEnemy) : base((global::Assets.Core.Sync.Views.Battle.Entities.Components.MiniMapIconViewComponent)default, (global::Core.Sync.ViewDescriptions.SyncMinimapViewDescription)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Battle.Entities.Components.MinimapIcon.UserMiniMapIconController..ctor"); }
-        public override void Reset() => throw new global::System.NotImplementedException("RVA 0x57533bc");
+        public override void Reset() { }
         private void UpdateMiniMapIcon() => throw new global::System.NotImplementedException("RVA 0x57533c0");
         private void OnMembersChanged(object member) => throw new global::System.NotImplementedException("RVA 0x57538c8");
         private void OnDied(string entityId) => throw new global::System.NotImplementedException("RVA 0x57538cc");

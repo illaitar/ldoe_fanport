@@ -13,6 +13,6 @@ namespace Assets.Core.Sync.Views.Dialog.RentingOut
         public global::Assets.Core.Sync.Controllers.Inventories.PointNotifyManager PointNotify { get; }
         public global::Assets.Core.Manager.SoundManager SoundManager { get; }
         public global::Framework.Legacy.Core.Now.INow Now { get; }
-        public RentingOutContext(global::Assets.Core.Manager.GameManager gameManager) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Views.Dialog.RentingOut.RentingOutContext..ctor"); }
+        public RentingOutContext(global::Assets.Core.Manager.GameManager gameManager) { }
     }
 }

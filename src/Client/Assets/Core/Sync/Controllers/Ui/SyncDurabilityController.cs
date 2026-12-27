@@ -7,7 +7,7 @@ namespace Assets.Core.Sync.Controllers.Ui
     {
         private readonly global::Assets.Core.Sync.Views.Battle.Ui.SyncAttackButtonView _view;
         private readonly global::LdoeClient.Models.Inventories.ISlotModel _slot;
-        public SyncDurabilityController(global::Assets.Core.Sync.Views.Battle.Ui.SyncAttackButtonView view, global::LdoeClient.Models.Inventories.ISlotModel slot) { throw new global::System.NotImplementedException("RVA Assets.Core.Sync.Controllers.Ui.SyncDurabilityController..ctor"); }
+        public SyncDurabilityController(global::Assets.Core.Sync.Views.Battle.Ui.SyncAttackButtonView view, global::LdoeClient.Models.Inventories.ISlotModel slot) { }
         private void OnItemDescriptionChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, global::Models.Model.InventoryItem.IInventoryItemDescription olditem, global::Models.Model.InventoryItem.IInventoryItemDescription newitem) => throw new global::System.NotImplementedException("RVA 0x553be88");
         private void OnDurabilityChanged(global::LdoeClient.Models.Inventories.ISlotModel slot, int oldValue, int newValue) => throw new global::System.NotImplementedException("RVA 0x553bf50");
         public void SetDurability() => throw new global::System.NotImplementedException("RVA 0x553bf54");

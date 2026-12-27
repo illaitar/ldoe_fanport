@@ -14,6 +14,6 @@ namespace Assets.Core.Game.Dialogs.WinFailBattler
         public string SentOnceRewardsTerm { get; }
         public string SentChestRewardsTerm { get; }
         public global::Assets.Core.Models.DomainSpecificLanguage.Labels.ILabel TipsOnFailLabel { get; }
-        public WinFailBattlerDialogDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base((string)default, (global::System.Collections.Generic.IDictionary<string, object>)default) { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.WinFailBattler.WinFailBattlerDialogDescription..ctor"); }
+        public WinFailBattlerDialogDescription(string id, global::System.Collections.Generic.IDictionary<string, object> descrNode) : base(id, descrNode) { }
     }
 }

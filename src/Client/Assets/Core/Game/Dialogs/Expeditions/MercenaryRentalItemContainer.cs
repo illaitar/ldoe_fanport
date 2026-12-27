@@ -53,6 +53,6 @@ namespace Assets.Core.Game.Dialogs.Expeditions
         public void SetState(int state) => throw new global::System.NotImplementedException("RVA 0x5194c8c");
         public void SetGs(string gsValue) => throw new global::System.NotImplementedException("RVA 0x5194ca8");
         public void SetRarityState(int state) => throw new global::System.NotImplementedException("RVA 0x5194cc0");
-        public MercenaryRentalItemContainer() { throw new global::System.NotImplementedException("RVA Assets.Core.Game.Dialogs.Expeditions.MercenaryRentalItemContainer..ctor"); }
+        public MercenaryRentalItemContainer() { }
     }
 }
