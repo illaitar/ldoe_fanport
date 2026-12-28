@@ -401,8 +401,16 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
         }
     }
 
+    private bool _capturedLoading;
+
     private void RunGameplayDiag(float t)
     {
+        if (!_capturedLoading && _step == 0 && t >= 4.0f)
+        {
+            _capturedLoading = true;
+            Shot("gdiag_loading");
+        }
+
         Type gmType = Type.GetType("Assets.Core.Manager.GameManager, Client");
         object gm = gmType?.GetField("Instance", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)?.GetValue(null);
         if (gm == null) return;
@@ -633,7 +641,9 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
                             {
                                 var tk = tabsVe[ti];
                                 var lbl = UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(tk, "tab-text");
-                                Debug.Log($"[GDIAG_TROPHY_TAB] [{ti}] type={tk.GetType().Name} layout={tk.layout} world={tk.worldBound} disp={tk.resolvedStyle.display} vis={tk.resolvedStyle.visibility} op={tk.resolvedStyle.opacity} bg={tk.resolvedStyle.backgroundImage} text='{lbl?.text}' lblLayout={lbl?.layout} classes={string.Join(",", tk.GetClasses())}");
+                                var fa = lbl?.resolvedStyle.unityFontDefinition.fontAsset;
+                                var at = fa?.atlasTexture as Texture2D;
+                                Debug.Log($"[GDIAG_TROPHY_TAB] [{ti}] type={tk.GetType().Name} layout={tk.layout} world={tk.worldBound} disp={tk.resolvedStyle.display} vis={tk.resolvedStyle.visibility} op={tk.resolvedStyle.opacity} bg={tk.resolvedStyle.backgroundImage} text='{lbl?.text}' font={fa?.name} atlasFmt={(at != null ? at.format.ToString() : "null")} lblLayout={lbl?.layout} classes={string.Join(",", tk.GetClasses())}");
                             }
                         }
                         if (vpSv != null)

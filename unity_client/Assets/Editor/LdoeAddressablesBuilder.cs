@@ -425,4 +425,83 @@ public static class LdoeAddressablesBuilder
 
         Debug.Log($"[LdoeAddressablesBuilder] SUCCESS! Built macOS ARM64 Metal app at {outPath} ({report.summary.totalSize / (1024 * 1024)} MB, {report.summary.totalTime.TotalSeconds:F1}s)");
     }
+
+    [MenuItem("LDOE/5. Fix SDF Font Atlases (Alpha8) + Rebuild Addressables + Player")]
+    public static void FixSdfFontAtlasesAndRebuild()
+    {
+        string[] atlasPaths =
+        {
+            "Assets/Texture2D/DigitalDisplayRegular-ODEO SDF Atlas.png",
+            "Assets/Texture2D/NotoSansCJKsc-Regular_SDF Atlas.png",
+            "Assets/Texture2D/NotoSansCJKsc-Regular_SDF Atlas_0.png",
+            "Assets/Texture2D/NotoSansThai_Condensed SDF Atlas.png",
+            "Assets/Texture2D/NotoSansThai_Condensed SDF Atlas_0.png",
+            "Assets/Texture2D/RobotoCondensed-Bold SDF Atlas.png",
+            "Assets/Texture2D/RobotoCondensed-Regular SDF Atlas.png",
+            "Assets/Texture2D/RobotoCondensed-Regular SDF Atlas_0.png",
+            "Assets/Texture2D/SlotMachineBoard Atlas.png",
+        };
+
+        foreach (string path in atlasPaths)
+        {
+            TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null)
+            {
+                Debug.LogWarning("[LdoeAddressablesBuilder] Missing SDF atlas importer: " + path);
+                continue;
+            }
+
+            importer.textureType = TextureImporterType.SingleChannel;
+            TextureImporterSettings tiSettings = new TextureImporterSettings();
+            importer.ReadTextureSettings(tiSettings);
+            tiSettings.singleChannelComponent = TextureImporterSingleChannelComponent.Alpha;
+            tiSettings.sRGBTexture = false;
+            tiSettings.mipmapEnabled = false;
+            tiSettings.alphaIsTransparency = false;
+            tiSettings.filterMode = FilterMode.Bilinear;
+            tiSettings.wrapMode = TextureWrapMode.Clamp;
+            importer.SetTextureSettings(tiSettings);
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+
+            TextureImporterPlatformSettings defaultPlat = importer.GetDefaultPlatformTextureSettings();
+            defaultPlat.format = TextureImporterFormat.Alpha8;
+            defaultPlat.textureCompression = TextureImporterCompression.Uncompressed;
+            defaultPlat.maxTextureSize = 2048;
+            importer.SetPlatformTextureSettings(defaultPlat);
+
+            TextureImporterPlatformSettings standalonePlat = importer.GetPlatformTextureSettings("Standalone");
+            standalonePlat.overridden = true;
+            standalonePlat.format = TextureImporterFormat.Alpha8;
+            standalonePlat.textureCompression = TextureImporterCompression.Uncompressed;
+            standalonePlat.maxTextureSize = 2048;
+            importer.SetPlatformTextureSettings(standalonePlat);
+
+            importer.SaveAndReimport();
+
+            Texture2D tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (tex == null || tex.format != TextureFormat.Alpha8)
+            {
+                throw new Exception($"[LdoeAddressablesBuilder] Expected Alpha8 after reimport for {path}, got {(tex != null ? tex.format.ToString() : "null")}");
+            }
+            Debug.Log($"[LdoeAddressablesBuilder] Reimported SDF atlas as Alpha8: {path} ({tex.width}x{tex.height}, format={tex.format})");
+        }
+
+        AssetDatabase.SaveAssets();
+
+        AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.Settings;
+        if (settings == null)
+        {
+            SetupAddressables();
+            settings = AddressableAssetSettingsDefaultObject.Settings;
+        }
+
+        AddressableAssetSettings.BuildPlayerContent(out AddressablesPlayerBuildResult result);
+        if (!string.IsNullOrEmpty(result.Error))
+        {
+            throw new Exception("[LdoeAddressablesBuilder] Addressables incremental build failed: " + result.Error);
+        }
+        Debug.Log($"[LdoeAddressablesBuilder] Addressables rebuilt in {result.Duration:F1}s -> {result.OutputPath}");
+
+        RebuildMacOSPlayerOnly();
+    }
 }
