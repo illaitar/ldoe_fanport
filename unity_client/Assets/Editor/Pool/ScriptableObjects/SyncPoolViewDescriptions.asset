@@ -1,0 +1,675 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -2113554800, guid: 68707d576d8225e9ea2aec01dbadf5e4, type: 3}
+  m_Name: SyncPoolViewDescriptions
+  m_EditorClassIdentifier:
+  _itemsList:
+  - _id: health_box
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_health_box
+  - _id: zombie
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_common
+  - _id: simple_zombie
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_common_1
+  - _id: simple_zombie_2
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_common_2
+  - _id: simple_zombie_3
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_common_3
+  - _id: simple_zombie_4
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_common_4
+  - _id: simple_zombie_5
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_common_5
+  - _id: simple_zombie_6
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_common_6
+  - _id: simple_zombie_7
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_common_7
+  - _id: horde_zombie
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_horde_zombie_common
+  - _id: zombie_fat
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_fat
+  - _id: simple_zombie_fat
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_fat_1
+  - _id: horde_zombie_fat
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_horde_zombie_fat
+  - _id: boss_door
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_boss_door_container
+  - _id: zombie_fat_toxic
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_fat_toxic
+  - _id: zombie_toxic
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_common_toxic
+  - _id: simple_zombie_toxic
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_common_toxic_1
+  - _id: horde_zombie_toxic
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_horde_zombie_common_toxic
+  - _id: zombie_furuncle
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_bomber
+  - _id: horde_zombie_furuncle
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_horde_zombie_bomber
+  - _id: sync_worm
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_worm
+  - _id: zombie_boss_miner
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_miner
+  - _id: zombie_guard
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_common_chest_guard
+  - _id: simple_zombie_guard
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_common_chest_guard
+  - _id: sync_chest
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_chest_small_location
+  - _id: sync_sports_bag
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_sport_bag_location
+  - _id: sync_junkyard_sedan
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_junkyard_sedan
+  - _id: sync_junkyard_taxi2
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_junkyard_taxi2
+  - _id: sync_junkyard_dodge_rightdoor_loot
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_junkyard_dodge_rightdoor_loot
+  - _id: sync_infected_chest_01
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_infected_chest_01
+  - _id: sync_infected_chest_02
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_infected_chest_02
+  - _id: sync_infected_chest_03
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_infected_chest_03
+  - _id: sync_wood_item_0
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_wood_item_0
+  - _id: sync_stone_item_0
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_stone_item_0
+  - _id: sync_wood_node_0
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_wood_node_0
+  - _id: sync_wood_node_1
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_wood_node_1
+  - _id: sync_wood_node_2
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_wood_node_2
+  - _id: sync_wood_node_3
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_wood_node_3
+  - _id: sync_stone_node_0
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_stone_node_0
+  - _id: sync_bauxite_node
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_bauxite_node
+  - _id: sync_iron_node_0
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_iron_node_0
+  - _id: sync_fiber_item_0
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_fiber_item_0
+  - _id: sync_fiber_item_1
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_fiber_item_1
+  - _id: sync_berries_0
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_berries_0
+  - _id: sync_chest_small
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_chest_small
+  - _id: sync_wood_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_wood_workbench
+  - _id: sync_smeltery_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_smeltery_workbench
+  - _id: sync_sewing_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_sewing_workbench
+  - _id: sync_nail_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_nail_workbench
+  - _id: sync_furnace_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_furnace_workbench
+  - _id: sync_bonfire_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_bonfire_workbench
+  - _id: sync_chemical_lab_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_chemical_lab_workbench
+  - _id: sync_stonecutter_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_stonecutter_workbench
+  - _id: sync_watercatcher_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_watercatcher_workbench
+  - _id: sync_milling_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_milling_workbench
+  - _id: sync_lathe_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_lathe_workbench
+  - _id: sync_drawing_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_wire_workbench
+  - _id: sync_skindryer_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dryingrack_workbench
+  - _id: sync_cutting_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_cutting_workbench
+  - _id: sync_medical_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_medictable_workbench
+  - _id: zombie_squat
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_squat
+  - _id: horde_zombie_squat
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_horde_zombie_squat
+  - _id: user_character_man
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_character_user_man
+  - _id: user_character_man_lite
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_character_user_man_lite
+  - _id: user_character_woman
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_character_user_woman
+  - _id: user_character_woman_lite
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_character_user_woman_lite
+  - _id: player_character_man
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_character_player_man
+  - _id: player_character_man_lite
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_character_player_man_lite
+  - _id: player_character_man_ui
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_character_player_man_ui
+  - _id: player_character_woman
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_character_player_woman
+  - _id: player_character_woman_lite
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_character_player_woman_lite
+  - _id: player_character_woman_ui
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_character_player_woman_ui
+  - _id: easy_wood_node
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_spruce_green
+  - _id: easy_fiber
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_fiber_green
+  - _id: easy_berries
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_berries_green
+  - _id: easy_dead_wood_node
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_spruce_log
+  - _id: normal_wood_node
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_spruce_sallow
+  - _id: normal_berries
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_berries_sallow
+  - _id: normal_fiber
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_fiber_sallow
+  - _id: hard_wood_node
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_spruce_yellow
+  - _id: wood_oak_node
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_wood_oak
+  - _id: wood_oak_node_1
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_wood_oak_red
+  - _id: hard_fiber
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_fiber_yellow
+  - _id: hard_berries
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_berries_yellow
+  - _id: sync_junkyard_sedan_door_loot
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_junkyard_Sedan_door_loot
+  - _id: sync_junkyard_sedan_hood_loot
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_junkyard_Sedan_hood_loot
+  - _id: sync_junkyard_taxi_door_loot
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_junkyard_Taxi_door_loot
+  - _id: sync_junkyard_taxi_hood_loot
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_junkyard_Taxi_hood_loot
+  - _id: wolf
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_wolf
+  - _id: zombie_wolf
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_wolf_zombie_white
+  - _id: sync_shower
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_shower_workbench
+  - _id: sync_waterfilter_workbench
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_waterfilter_workbench
+  - _id: sync_sulfur_node
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_sulfur_node_0
+  - _id: mushroom
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_mushrom_porcini
+  - _id: quartz_node
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_quartz_node
+  - _id: dusty_zombie_fat
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_horde_zombie_fat
+  - _id: sync_berries_1
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_berries_red
+  - _id: deer
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_deer
+  - _id: sync_bike
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_bike
+  - _id: skins_cupboard
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_furniture_chair_1
+  - _id: wall_0
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_Decor_Wall_StripsBlue
+  - _id: floor_0
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_Floor_Wood_Parquet
+  - _id: sync_pvp_chest
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_chest_PvP
+  - _id: rocket_flare
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_rocket_flare
+  - _id: sync_door
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_door
+  - _id: zombie_bravo_shielded
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_bravo_shielded
+  - _id: sync_zombie_ogre
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_ogre
+  - _id: acid_puddle
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_puddle
+  - _id: sync_double_door
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_double_door
+  - _id: dummy_world_object
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dummy_world_object
+  - _id: dummy_world_object_1
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dummy_world_object_1
+  - _id: dummy_world_object_2
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dummy_world_object_2
+  - _id: dummy_world_object_3
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dummy_world_object_3
+  - _id: dummy_world_object_4
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dummy_world_object_4
+  - _id: dummy_world_object_5
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dummy_world_object_5
+  - _id: dummy_world_object_6
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dummy_world_object_6
+  - _id: dummy_world_object_7
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dummy_world_object_7
+  - _id: dummy_world_object_8
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dummy_world_object_8
+  - _id: dummy_world_object_9
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dummy_world_object_9
+  - _id: zombie_police_explosive
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_police_explosive
+  - _id: sync_miner_common
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_miner_green
+  - _id: dummy_world_object_1_1
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dummy_world_object_1
+  - _id: dummy_world_object_2_1
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dummy_world_object_2
+  - _id: dummy_world_object_1_2
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dummy_world_object_1
+  - _id: dummy_world_object_3_1
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dummy_world_object_3
+  - _id: dummy_world_object_1_3
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_dummy_world_object_1
+  - _id: poison_zone
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_poison_zone
+  - _id: sync_bulkhead_door
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_bulkhead_door
+  - _id: sync_refill_box
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_refill_box
+  - _id: sync_zombie_fat_rad
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_fat_rad
+  - _id: sync_zombie_common_vomiter
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_common_vomiter
+  - _id: sync_zombie_common_vomiter_1
+    _parentPath: Location
+    _isLocalPool: 1
+    _offset: {x: 0, y: 10000, z: 0}
+    _addressables: prefab_sync_zombie_common_vomiter_1

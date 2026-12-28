@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags:
+  - IgnoreMeshCombine
+  - Water
+  - BuilderObstacle
+  - character_player
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - UIRenderTexture
+  - Water
+  - UI
+  - NoLight
+  - CustomTarget
+  - Character
+  - Obstacle
+  - Ragdoll
+  - UseTarget
+  - AttackTarget
+  - UIHud
+  - Ground
+  - CharacterTrigger
+  - HatchTrigger
+  - PostEffect
+  - EnemyRagdoll
+  - ObstacleRagdoll
+  - CharacterNonCollision
+  - Invisable
+  - DisableObjects
+  - DecorPhysics
+  - AttackCollider
+  - BuilderCollider
+  - GlobalMap
+  - MiniMapObjects
+  - Physical
+  - ShadowCasterCollider
+  - ShadowCasterDynamic
+  - DisableReflections
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: VFX_UI
+    uniqueID: 4066939789
+    locked: 0
+  m_RenderingLayers:
+  - Default

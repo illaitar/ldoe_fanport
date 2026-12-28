@@ -35,4 +35,11 @@ tools/apk_compiler/__pycache__/
 client/.godot/
 *.export_presets.cfg.bak
 
+# Build outputs
+builds/
+src/*/bin/
+src/*/obj/
+tools/re/DllScaffoldGen/bin/
+tools/re/DllScaffoldGen/obj/
+
 scratch/
