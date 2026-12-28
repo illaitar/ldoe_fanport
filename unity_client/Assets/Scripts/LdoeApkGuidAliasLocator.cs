@@ -935,8 +935,10 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
                 Shot("legacy_global_map");
                 var dlBtn = UnityEngine.Object.FindFirstObjectByType(Type.GetType("Assets.Core.Game.Dialogs.OverlayDialogs.DailyLogin.DialogButton.DailyLoginButtonController, Client")) as Component;
                 var trBtn = UnityEngine.Object.FindFirstObjectByType(Type.GetType("Assets.Core.Game.Dialogs.TrophyRoad.TrophyRoadButton, Client")) as Component;
+                var fogT1 = GameObject.Find("FogOfWarTier1");
+                var nbGo = GameObject.Find("NewBase");
                 object dmv = GetMember(GetMember(gm, "ModelView"), "DialogsModel");
-                Debug.Log($"[TDIAG_GLOBAL_MAP] anyDlg={GetMember(dmv, "IsAnyDialogOpened")} curOverlay='{GetMember(dmv, "CurrentOverlayDialogId")}' trBtn={trBtn?.gameObject.activeInHierarchy} dailyBtn={dlBtn?.gameObject.activeInHierarchy}");
+                Debug.Log($"[TDIAG_GLOBAL_MAP] anyDlg={GetMember(dmv, "IsAnyDialogOpened")} curOverlay='{GetMember(dmv, "CurrentOverlayDialogId")}' trBtn={trBtn?.gameObject.activeInHierarchy} dailyBtn={dlBtn?.gameObject.activeInHierarchy} fogT1={(fogT1 != null ? fogT1.transform.localScale.ToString() : "null")} newBase={(nbGo != null && nbGo.activeInHierarchy)}");
                 Debug.Log($"[TDIAG_DONE] exceptions={_exceptions} errors={_errors}");
                 Application.Quit(0);
             }
@@ -1200,6 +1202,7 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
         var trBtn = UnityEngine.Object.FindFirstObjectByType(Type.GetType("Assets.Core.Game.Dialogs.TrophyRoad.TrophyRoadButton, Client")) as Component;
         var dlBtn = UnityEngine.Object.FindFirstObjectByType(Type.GetType("Assets.Core.Game.Dialogs.OverlayDialogs.DailyLogin.DialogButton.DailyLoginButtonController, Client")) as Component;
         var stBtn = UnityEngine.Object.FindFirstObjectByType(Type.GetType("Assets.Core.Game.Battle.Gui.MainUI.Buttons.StoreButton.StoreButtonController, Client")) as Component;
+        var sbBtn = UnityEngine.Object.FindFirstObjectByType(Type.GetType("Assets.Core.Game.Battle.Gui.MainUI.Buttons.SwitchBaseButtonController, Client")) as Component;
 
         // Check GlobalMap Bunker Alpha & Farm & Trees_01_1 requirements at Level 1!
         object gmaps = GetMember(refs, "GlobalMaps");
@@ -1238,7 +1241,7 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
             }
         }
 
-        Debug.Log($"[TDIAG_LEGACY] trChapters={chCnt} trBtnActive={trBtn?.gameObject.activeInHierarchy} dailyBtnActive={dlBtn?.gameObject.activeInHierarchy} storeBtnActive={stBtn?.gameObject.activeInHierarchy} homeFoundaments={fndCnt} homeWalls={wallCnt} homeFurnitures={furnCnt} hatchet={hatchetState} radio={radioState} chopper={chopperState} chopperReason='{chopperReason}' plankTimeSec={plankVal:F0} gmOpen=[{gmCheck}]");
+        Debug.Log($"[TDIAG_LEGACY] trChapters={chCnt} trBtnActive={trBtn?.gameObject.activeInHierarchy} dailyBtnActive={dlBtn?.gameObject.activeInHierarchy} storeBtnActive={stBtn?.gameObject.activeInHierarchy} switchBaseActive={sbBtn?.gameObject.activeInHierarchy} homeFoundaments={fndCnt} homeWalls={wallCnt} homeFurnitures={furnCnt} hatchet={hatchetState} radio={radioState} chopper={chopperState} chopperReason='{chopperReason}' plankTimeSec={plankVal:F0} gmOpen=[{gmCheck}]");
     }
 
     private static object FindNearestPineTree(object loc, object ch)

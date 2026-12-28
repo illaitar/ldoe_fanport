@@ -263,7 +263,6 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                 "trophy_road_tutorial_complete",
                 "trophy_road_ch4_completed",
                 "tutor_aircraft_done",
-                "settlement_access",
                 "home_builder_requirement"
             };
 
@@ -285,7 +284,10 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                         if (allFlags[i] is string flag
                             && flag.StartsWith("mstone_", global::System.StringComparison.Ordinal)
                             && flag != "mstone_ui_trophy_road_available"
-                            && flag != "mstone_event_trophy_road_available")
+                            && flag != "mstone_event_trophy_road_available"
+                            && !flag.Contains("settlement")
+                            && !flag.Contains("expedition")
+                            && !flag.Contains("mercenary"))
                         {
                             flagsToEnable.Add(flag);
                         }
@@ -789,6 +791,31 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                     {
                         reqs.Remove(toRemove[i]);
                     }
+                }
+            }
+
+            // Disable Settlement (NewBase) and Mercenary Expeditions completely
+            global::System.Collections.Generic.Dictionary<string, object> allReqs = MaterializeSection(repositories, "requirements");
+            if (allReqs != null)
+            {
+                allReqs["tier_settlement"] = MakeDict("type", "false");
+            }
+            if (gm0.TryGetValue("locations", out object gmLocsObj2)
+                && gmLocsObj2 is global::System.Collections.Generic.Dictionary<string, object> gmLocs2)
+            {
+                if (gmLocs2.TryGetValue("NewBase", out object nbObj)
+                    && nbObj is global::System.Collections.Generic.Dictionary<string, object> nbDict
+                    && nbDict.TryGetValue("requirements", out object nbReqObj)
+                    && nbReqObj is global::System.Collections.Generic.Dictionary<string, object> nbReqs)
+                {
+                    nbReqs["new_base_access"] = MakeDict("type", "false");
+                }
+                if (gmLocs2.TryGetValue("Battler_Depot_Location", out object bdObj)
+                    && bdObj is global::System.Collections.Generic.Dictionary<string, object> bdDict
+                    && bdDict.TryGetValue("requirements", out object bdReqObj)
+                    && bdReqObj is global::System.Collections.Generic.Dictionary<string, object> bdReqs)
+                {
+                    bdReqs["access_denied"] = MakeDict("type", "false");
                 }
             }
 

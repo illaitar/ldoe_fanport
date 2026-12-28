@@ -43,14 +43,32 @@ namespace Assets.Core.Game.GlobalMap.GlobalMapPoint
                 TierViewDescription tierViewDescription = _view.Tiers[tierLocation.TierId];
                 bool flag = _manager.References.Requirements[tierViewDescription.RequirementId].Requirement.Check(_manager.Player);
                 tierLocation.Root.SetSafeActive(flag);
-                if (flag && LdoePlayerPrefs.GetInt(tierLocation.TierId) == 0)
+                if (flag)
                 {
-                    LdoePlayerPrefs.SetInt(tierLocation.TierId, 1);
-                    if (tierLocation.Animation != null)
+                    if (tierLocation.TierId == "initial_tier")
                     {
-                        tierLocation.Animation.transform.localScale = tierLocation.Animation.From;
-                        tierLocation.Animation.Play();
-                        _manager.SoundManager.PlaySound("sounds_other_open_new_zone");
+                        LdoePlayerPrefs.SetInt(tierLocation.TierId, 1);
+                        if (tierLocation.Animation != null)
+                        {
+                            tierLocation.Animation.transform.localScale = tierLocation.Animation.To;
+                        }
+                    }
+                    else if (LdoePlayerPrefs.GetInt(tierLocation.TierId) == 0)
+                    {
+                        LdoePlayerPrefs.SetInt(tierLocation.TierId, 1);
+                        if (tierLocation.Animation != null)
+                        {
+                            tierLocation.Animation.transform.localScale = tierLocation.Animation.From;
+                            tierLocation.Animation.Play();
+                            _manager.SoundManager.PlaySound("sounds_other_open_new_zone");
+                        }
+                    }
+                }
+                foreach (MapLocation locationPoint in tierLocation.LocationPoints)
+                {
+                    if (locationPoint.Id == "NewBase" && locationPoint.PointContainer != null)
+                    {
+                        locationPoint.PointContainer.gameObject.SetSafeActive(false);
                     }
                 }
             }

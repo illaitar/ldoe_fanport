@@ -71,7 +71,6 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
             ButtonViewModel secondQuickVm = _manager.ModelView.UiButtonsModelView.GetButton<ButtonViewModel>(Container.SecondQuickButtonController.KeyId);
             ButtonViewModel skillVm = _manager.ModelView.UiButtonsModelView.GetButton<ButtonViewModel>(Container.SkillButtonController.KeyId);
             ButtonViewModel builderVm = _manager.ModelView.UiButtonsModelView.GetButton<ButtonViewModel>(Container.BuilderButtonContoller.KeyId);
-            ButtonViewModel switchBaseVm = _manager.ModelView.UiButtonsModelView.GetButton<ButtonViewModel>(Container.SwitchBaseButtonController.KeyId);
 
             _singleDpadProducer = new SingleDpadProducer(_manager, _battleController);
 
@@ -84,7 +83,6 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
             _secondQuickButtonViewModelController = new ButtonViewModelController(secondQuickVm, Container.SecondQuickButtonController.Container, battleController.BattleContext, _battleController, battleController.BattleContext.Player.Character);
             _skillButtonViewModelController = new ButtonViewModelController(skillVm, Container.SkillButtonController.Container, battleController.BattleContext, _battleController, battleController.BattleContext.Player.Character);
             _builderButtonViewModelController = new ButtonViewModelController(builderVm, Container.BuilderButtonContoller.Container, battleController.BattleContext, _battleController, battleController.BattleContext.Player.Character);
-            _switchBaseButtonViewModelController = new ButtonViewModelController(switchBaseVm, Container.SwitchBaseButtonController.Container, battleController.BattleContext, _battleController, battleController.BattleContext.Player.Character);
 
             _notificationPanelController = new NotificationPanelController(Container.NotificationPanelState, _manager.EntityContext);
 
@@ -135,7 +133,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
             Container.GrowFundButtonController?.gameObject.SetSafeActive(false);
             Container.TrophyRoadButton?.gameObject.SetSafeActive(false);
             Container.EndGameShopButton?.gameObject.SetSafeActive(false);
-            Container.SwitchBaseButtonController.Init(_manager, switchBaseVm);
+            Container.SwitchBaseButtonController?.gameObject.SetSafeActive(false);
             Container.DailyLoginButton?.gameObject.SetSafeActive(false);
             Container.RfmButton?.gameObject.SetSafeActive(false);
             Container.BestiaryButton.Init(_manager, null);
@@ -430,7 +428,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
             _secondQuickButtonViewModelController.Dispose();
             _skillButtonViewModelController.Dispose();
             _builderButtonViewModelController.Dispose();
-            _switchBaseButtonViewModelController.Dispose();
+            _switchBaseButtonViewModelController?.Dispose();
             _notificationPanelController.Deactivate();
             _joinPartyButtonController?.Deactivate();
             _calendarPriorityEventsButtonsController?.Deactivate();
@@ -459,7 +457,6 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
             Container.CompanionRidingModeButtonController?.Dispose();
             Container.CompanionAbilityButtonController?.Dispose();
             Container.CompanionUseButtonController?.Dispose();
-            Container.SwitchBaseButtonController.Dispose();
             Container.MiniMapRenderer.Dispose();
             Container.LevelUpButtonController.Dispose();
             Container.DailyLoginButton.Dispose();
