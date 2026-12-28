@@ -104,14 +104,7 @@ namespace Assets.Core.Game.Battle.Gui.BuilderUI
         // PORTED_RVA: 0x4cab0a0
         private void UpdateShopButton(ShopButtonDescription description)
         {
-            if (description.ShowShopButton)
-            {
-                ShowShopButton(description);
-            }
-            else
-            {
-                HideShopButton();
-            }
+            HideShopButton();
         }
 
         // PORTED_RVA: 0x4cab26c

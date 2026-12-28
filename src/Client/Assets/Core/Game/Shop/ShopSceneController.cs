@@ -28,7 +28,7 @@ namespace Assets.Core.Game.Shop
 
         public global::System.Collections.IEnumerator LoadPool()
         {
-            _poolLoad = true;
+            LoadPoolInternal();
             yield break;
         }
 
@@ -37,12 +37,14 @@ namespace Assets.Core.Game.Shop
         public bool EnsureInitialized(global::Assets.Core.Manager.GameManager manager)
         {
             _manager = manager;
+            LoadPoolInternal();
             return false;
         }
 
         public void Init(global::Assets.Core.Manager.GameManager manager)
         {
             _manager = manager;
+            LoadPoolInternal();
             if (!InitedController)
             {
                 CallInited();
@@ -69,6 +71,11 @@ namespace Assets.Core.Game.Shop
 
         public void OnSceneUnload()
         {
+            if (_poolLoad && _manager != null && _manager.CacheManager != null)
+            {
+                _manager.CacheManager.Remove(global::Assets.Core.Manager.CacheType.Shop);
+            }
+            _poolLoad = false;
             Dispose();
         }
 
@@ -79,11 +86,21 @@ namespace Assets.Core.Game.Shop
                 CallDisposed();
             }
             _dialogsInited = false;
-            _poolLoad = false;
         }
 
         private void LoadPoolInternal()
         {
+            if (_poolLoad)
+            {
+                return;
+            }
+            if (_pool == null || _manager == null || _manager.CacheManager == null)
+            {
+                return;
+            }
+            _poolLoad = true;
+            _pool.FillScreenPool();
+            _manager.CacheManager.Add(global::Assets.Core.Manager.CacheType.Shop, _pool);
         }
 
         private void AddPreinitializedDialogsToViewModel()

@@ -7,7 +7,7 @@ using Assets.Core.Game.Shop.Controllers.InboxItems.InboxItemsLogics;
 using Assets.Core.Game.Shop.RewardInfo.ShopInboxRewardInfoBuilders;
 using Assets.Core.Manager;
 using Assets.Core.Models.Arguments;
-using Assets.Core.Models.Dialogs;
+using Assets.Core.Models.Content;
 using Assets.Core.Models.DomainSpecificLanguage.Requirement;
 using Assets.Core.Models.DomainSpecificLanguage.Requirement.RequirementContainer;
 using Assets.Core.Models.ElementalDamageRules;
@@ -82,8 +82,8 @@ namespace Assets.Core.Game.Dialogs.Store.Controllers
         // PORTED_RVA: 0x4e240bc
         private bool CheckExternalRequirement()
         {
-            OverlayDialogDescription dialogDescription = Manager.References.OverlayDialogs["inbox_item"];
-            IRequirementContainer requirementContainer = Manager.References.Requirements[dialogDescription.Params.GetString("get_item_requirement_id", "")];
+            ContentView contentView = Manager.References.ContentViews["inbox_item"];
+            IRequirementContainer requirementContainer = Manager.References.Requirements[contentView.ParamsNode.GetString("get_item_requirement_id", "")];
             IRequirement requirement = requirementContainer.Requirement;
             Arguments arguments = new Arguments();
             arguments.AddEntity("player", Manager.Player);

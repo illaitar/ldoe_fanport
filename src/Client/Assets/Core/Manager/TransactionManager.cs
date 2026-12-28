@@ -231,7 +231,8 @@ namespace Assets.Core.Manager
                 return Options.TestISOCurrencyCode.Item2;
             }
 
-            if (!Manager.PaymentsManagerSupervisor.Context.Model.IsInitialized)
+            if (Manager?.PaymentsManagerSupervisor?.Context?.Model == null
+                || !Manager.PaymentsManagerSupervisor.Context.Model.IsInitialized)
             {
                 return string.Empty;
             }

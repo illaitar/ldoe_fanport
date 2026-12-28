@@ -27,7 +27,7 @@ namespace Assets.Core.Game.Dialogs.Store.Controllers
             Container.PrepareTexts();
             Container.SetNewState(itemDataProvider.IsNew);
             SetDefaultState();
-            UpdateStatus();
+            UpdateLockState();
             InitUseButtonText(Container, ref _useButtonTermBase);
             Container.Button.onClick.AddListener(OnTakeClick);
             Container.ChangeUIId("tutorial_inbox_take_" + itemDataProvider.ItemId + "_button");

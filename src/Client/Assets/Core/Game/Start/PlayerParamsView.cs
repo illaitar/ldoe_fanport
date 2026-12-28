@@ -64,11 +64,11 @@ namespace Assets.Core.Game.Start
         // PORTED_RVA: 0x48125cc
         public void Init(Player player, Framework.Legacy.Ecs.Resource.IResource energyResource)
         {
-            LimitedResource health = player.Resources.Get<LimitedResource>("health");
+            LimitedResource health = player.Character.Stats.Get<LimitedResource>("health");
             double healthAmount = health.GetAmount() <= 0.0 ? health.Maximum : health.GetAmount();
-            ConsumableResource hunger = player.Resources.Get<ConsumableResource>("hunger");
+            ConsumableResource hunger = player.Character.Stats.Get<ConsumableResource>("hunger");
             int hungerValue = (int)(hunger.Maximum - hunger.GetAmount());
-            ConsumableResource thirst = player.Resources.Get<ConsumableResource>("thirst");
+            ConsumableResource thirst = player.Character.Stats.Get<ConsumableResource>("thirst");
             int thirstValue = (int)(thirst.Maximum - thirst.GetAmount());
             SetValue(HealthItem, HealthLabel, healthAmount.ToString(CultureInfo.InvariantCulture), healthAmount / health.Maximum);
             SetValue(HungerItem, HungerLabel, hungerValue.ToString(), (float)hungerValue / hunger.Maximum);

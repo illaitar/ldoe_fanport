@@ -60,8 +60,18 @@ namespace Assets.Core.Game.News
             OnStartLoad?.Invoke();
             using (UnityWebRequest www = UnityWebRequest.Get(_newsListUrl))
             {
-                yield return www.SendWebRequest();
-                if (www.isNetworkError)
+                UnityWebRequestAsyncOperation op;
+                try
+                {
+                    op = www.SendWebRequest();
+                }
+                catch (InvalidOperationException)
+                {
+                    CallOnFailure();
+                    yield break;
+                }
+                yield return op;
+                if (www.result != UnityWebRequest.Result.Success)
                 {
                     CallOnFailure();
                 }

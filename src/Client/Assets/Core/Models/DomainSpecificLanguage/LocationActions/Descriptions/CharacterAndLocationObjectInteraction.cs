@@ -116,7 +116,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions.Descriptions
         protected override void OnDeactivate()
         {
             Character.OnHit -= OnCharacterHit;
-            _cancelState.Changed -= OnStealthStateChanged;
+            _cancelState.Changed -= OnCancelTriggerChanged;
             _stealthState.Changed -= OnStealthStateChanged;
         }
     }

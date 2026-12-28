@@ -9,7 +9,7 @@ using Assets.Core.Game.Shop.ResourceViewDescriptions;
 using Assets.Core.Game.Shop.RewardInfo;
 using Assets.Core.Game.Shop.SpecialBox;
 using Assets.Core.Manager;
-using Assets.Core.Models.Dialogs;
+using Assets.Core.Models.Content;
 using Assets.Core.Models.Sync;
 using Extensions;
 using Framework.Legacy.Core.Value;
@@ -69,10 +69,10 @@ namespace Assets.Core.Game.Dialogs.Store.Controllers
         {
             if (!Manager.Player.BoolFlags["is_sync"].IsActive)
             {
-                OverlayDialogDescription dialogDescription = Manager.References.OverlayDialogs["sync_inbox_item"];
+                ContentView contentView = Manager.References.ContentViews["sync_inbox_item"];
                 ShowMessageNotifyDialog notifyDialog = Manager.ModelView.DialogsModel.OverlayDialogs.Get<ShowMessageNotifyDialog>("show_message_notify");
-                string header = LocalizationManager.GetTermTranslation(dialogDescription.Params.GetString("not_accessible_dialog_header", ""), true);
-                string body = LocalizationManager.GetTermTranslation(dialogDescription.Params.GetString("not_accessible_dialog_body", ""), true);
+                string header = LocalizationManager.GetTermTranslation(contentView.ParamsNode.GetString("not_accessible_dialog_header", ""), true);
+                string body = LocalizationManager.GetTermTranslation(contentView.ParamsNode.GetString("not_accessible_dialog_body", ""), true);
                 notifyDialog.SetText(header, body);
                 notifyDialog.Show();
                 return;

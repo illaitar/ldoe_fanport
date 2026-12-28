@@ -79,16 +79,12 @@ namespace Assets.Core.Game.Battle.InputModule
 
             Bind(controls.General.Settings, _model.General.Settings, true);
             Bind(controls.General.Social, _model.General.Social, true);
-            Bind(controls.General.Store, _model.General.Store, true);
             Bind(controls.General.Craft, _model.General.Craft, true);
             Bind(controls.General.Inventory, _model.General.Inventory, true);
             Bind(controls.General.Quests, _model.General.Quests, true);
             Bind(controls.General.Chat, _model.General.Chat, true);
-            Bind(controls.General.Season, _model.General.Season, true);
             Bind(controls.General.OpenMenu, _model.General.OpenMenu, true);
             Bind(controls.General.ToggleCursor, _model.General.ToggleCursor, true);
-            Bind(controls.General.TrophyRoad, _model.General.TrophyRoad, true);
-            Bind(controls.General.EndGameShop, _model.General.EndGameShop, true);
 
             Bind(controls.GeneralUI.Back, _model.GeneralUI.Back, false);
             Bind(controls.GeneralUI.Submit, _model.GeneralUI.Submit, false);

@@ -488,25 +488,22 @@ namespace Assets.Core.Game.Battle.Builder
                 BuilderContainer.GridMaterialSate.State = hasLockMechanism ? 1 : 0;
             }
 
-            Material material = Object.Instantiate(BuilderContainer.FoundationsDefaultMaterial);
-            if (material != null)
+            MaterialPropertyBlock mpb = new MaterialPropertyBlock();
+            mpb.SetVector(MainTexSt, new Vector4(gridSizeX, gridSizeZ, 0f, 0f));
+            if (hasLockMechanism)
             {
-                material.SetVector(MainTexSt, new Vector4(gridSizeX, gridSizeZ, 0f, 0f));
-                if (hasLockMechanism)
-                {
-                    CreateFoundationGridMask(gridSizeX, gridSizeZ);
-                    material.SetTexture(SecondTexMask, _foundationGridMask);
-                    material.SetVector(SecondTexMaskTexelSize, new Vector4(1f / gridSizeX, 1f / gridSizeZ, gridSizeX, gridSizeZ));
-                }
+                CreateFoundationGridMask(gridSizeX, gridSizeZ);
+                mpb.SetTexture(SecondTexMask, _foundationGridMask);
+                mpb.SetVector(SecondTexMaskTexelSize, new Vector4(1f / gridSizeX, 1f / gridSizeZ, gridSizeX, gridSizeZ));
             }
-            FoundationGridRenderer.sharedMaterial = material;
+            FoundationGridRenderer.SetPropertyBlock(mpb);
         }
 
         // PORTED_RVA: 0x4bf6e40
         private void CreateFoundationGridMask(int gridSizeX, int gridSizeZ)
         {
             DisposeFoundationGridMask();
-            _foundationGridMask = new Texture2D(gridSizeX, gridSizeZ, TextureFormat.Alpha8, false)
+            _foundationGridMask = new Texture2D(gridSizeX, gridSizeZ, TextureFormat.RGBA32, false, true)
             {
                 name = "FoundationGridMask",
                 filterMode = FilterMode.Point,

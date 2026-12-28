@@ -504,4 +504,24 @@ public static class LdoeAddressablesBuilder
 
         RebuildMacOSPlayerOnly();
     }
+
+    [MenuItem("LDOE/6. Incremental Rebuild Addressables + Player")]
+    public static void RebuildAddressablesAndPlayer()
+    {
+        AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.Settings;
+        if (settings == null)
+        {
+            SetupAddressables();
+            settings = AddressableAssetSettingsDefaultObject.Settings;
+        }
+
+        AddressableAssetSettings.BuildPlayerContent(out AddressablesPlayerBuildResult result);
+        if (!string.IsNullOrEmpty(result.Error))
+        {
+            throw new Exception("[LdoeAddressablesBuilder] Addressables incremental build failed: " + result.Error);
+        }
+        Debug.Log($"[LdoeAddressablesBuilder] Addressables rebuilt in {result.Duration:F1}s -> {result.OutputPath}");
+
+        RebuildMacOSPlayerOnly();
+    }
 }

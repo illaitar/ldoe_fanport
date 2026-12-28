@@ -56,13 +56,13 @@ namespace Assets.Core.Game.Dialogs
             bool flag = IsSkipButtonInteractable(skipData);
             if (_skipButtonGo != null && _skipButton != null)
             {
-                _skipButtonGo.SetSafeActive(_workbench.Working && _workbench.Description.SkipByCoinsPossibility);
-                _skipButton.interactable = skipData.CanFinishRecipe && flag;
+                _skipButtonGo.SetSafeActive(false);
+                _skipButton.interactable = false;
             }
             if (_adsButtonController != null)
             {
-                _adsButtonController.SetVisibility(_workbench.Working && _workbench.Description.SkipByAdsPossibility);
-                _adsButtonController.SetInteractable(skipData.SkipByAdsAvailable && skipData.CanFinishRecipe && !skipData.FreeSkipAvailable && flag);
+                _adsButtonController.SetVisibility(false);
+                _adsButtonController.SetInteractable(false);
             }
             return skipData;
         }

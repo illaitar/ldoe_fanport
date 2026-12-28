@@ -104,56 +104,53 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions
             Vector3 direction = (GatheredObject.Position - Character.Position).normalized;
             Character.SetRotation(direction.RotationVector());
 
-            if (_elapsedTime >= _gatherStartSpeed)
+            if (!_gathered && _elapsedTime >= _gatherStartSpeed)
             {
-                if (!_gathered)
+                if (!SetTool(GatheredObject.ToolFinder.GetTool(Character)))
                 {
-                    if (!SetTool(GatheredObject.ToolFinder.GetTool(Character)))
-                    {
-                        Complete();
-                        return;
-                    }
+                    Complete();
+                    return;
+                }
 
-                    _tool.Use(Character, _arguments, GatheredObject.GatheringModifier);
-                    int amountBefore = GatheredObject.Amount;
-                    int newAmount = Math.Max(0, amountBefore - _tool.Description.GatherModifier);
-                    GatheredObject.Amount = newAmount;
+                _tool.Use(Character, _arguments, GatheredObject.GatheringModifier);
+                int amountBefore = GatheredObject.Amount;
+                int newAmount = Math.Max(0, amountBefore - _tool.Description.GatherModifier);
+                GatheredObject.Amount = newAmount;
+
+                if (IsPlayer)
+                {
+                    int gatheredCount = amountBefore - GatheredObject.Amount;
+                    for (int i = 0; i < gatheredCount; i++)
+                    {
+                        GatheredObject.GatheringReward.Award(_context.Player, _arguments);
+                    }
+                }
+
+                IRewardResult rewardResult = null;
+                if (GatheredObject.Amount == 0)
+                {
+                    rewardResult = GatheredObject.CharacterGatheringReward.Award(Character, _arguments);
+                    if (Character != _context.Player.Character)
+                    {
+                        Character.SetVar("gather_complete", 1.0);
+                    }
 
                     if (IsPlayer)
                     {
-                        int gatheredCount = amountBefore - GatheredObject.Amount;
-                        for (int i = 0; i < gatheredCount; i++)
-                        {
-                            GatheredObject.GatheringReward.Award(_context.Player, _arguments);
-                        }
+                        int addedAmount = GetAddedAmount(rewardResult);
+                        _context.ManagerModelView?.GameEventsManager?.TriggerEvent(
+                            new ResourceGatheredEventData(GatheredObject.LocationObjectId, addedAmount));
                     }
-
-                    IRewardResult rewardResult = null;
-                    if (GatheredObject.Amount == 0)
-                    {
-                        rewardResult = GatheredObject.CharacterGatheringReward.Award(Character, _arguments);
-                        if (Character != _context.Player.Character)
-                        {
-                            Character.SetVar("gather_complete", 1.0);
-                        }
-
-                        if (IsPlayer)
-                        {
-                            int addedAmount = GetAddedAmount(rewardResult);
-                            _context.ManagerModelView?.GameEventsManager?.TriggerEvent(
-                                new ResourceGatheredEventData(GatheredObject.LocationObjectId, addedAmount));
-                        }
-                    }
-
-                    OnGathered?.Invoke(rewardResult, _tool);
-                    _gathered = true;
-                    _elapsedTime -= _gatherStartSpeed;
                 }
 
-                if (_elapsedTime >= _gatherEndingSpeed)
-                {
-                    Complete();
-                }
+                OnGathered?.Invoke(rewardResult, _tool);
+                _gathered = true;
+                _elapsedTime -= _gatherStartSpeed;
+            }
+
+            if (_gathered && _elapsedTime >= _gatherEndingSpeed)
+            {
+                Complete();
             }
 
             _tool.Update(deltaTime);

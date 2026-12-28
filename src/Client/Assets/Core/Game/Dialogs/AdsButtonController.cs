@@ -48,14 +48,13 @@ namespace Assets.Core.Game.Dialogs
         // PORTED_RVA: 0x4d20d90
         protected override void OnActivate()
         {
-            UpdateSkipAdsView();
-            UpdateImpressionsView();
+            _container.SetActive(false);
         }
 
         // PORTED_RVA: 0x4d1e860
         public void SetVisibility(bool isVisible)
         {
-            _container.SetActive(isVisible);
+            _container.SetActive(false);
         }
 
         // PORTED_RVA: 0x4d1e880

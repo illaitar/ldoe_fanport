@@ -152,7 +152,7 @@ namespace Assets.Core.Game.Dialogs
         protected override void Localize()
         {
             string termTranslation = LocalizationManager.GetTermTranslation("ui_settings_dialog_server_name");
-            string text = Manager.RequestManager.BtlConnection.UdpHost.UdpBattleWrapper.Statistic.Cluster();
+            string text = Manager.RequestManager?.BtlConnection?.UdpHost?.UdpBattleWrapper?.Statistic?.Cluster();
             Container.ServerNameLabel.text = string.Format(termTranslation, string.IsNullOrEmpty(text) ? "Server 1" : text);
         }
 

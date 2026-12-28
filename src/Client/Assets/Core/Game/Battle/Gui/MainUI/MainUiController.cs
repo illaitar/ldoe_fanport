@@ -133,17 +133,10 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
             Container.EventButtonController?.gameObject.SetSafeActive(false);
             Container.InboxButton?.gameObject.SetSafeActive(false);
             Container.GrowFundButtonController?.gameObject.SetSafeActive(false);
-            if (_manager.Player.TrophyRoad != null)
-            {
-                Container.TrophyRoadButton?.Init(_manager, null);
-            }
-            else
-            {
-                Container.TrophyRoadButton?.gameObject.SetSafeActive(false);
-            }
+            Container.TrophyRoadButton?.gameObject.SetSafeActive(false);
             Container.EndGameShopButton?.gameObject.SetSafeActive(false);
             Container.SwitchBaseButtonController.Init(_manager, switchBaseVm);
-            Container.DailyLoginButton.Init(_manager, null);
+            Container.DailyLoginButton?.gameObject.SetSafeActive(false);
             Container.RfmButton?.gameObject.SetSafeActive(false);
             Container.BestiaryButton.Init(_manager, null);
             Container.SubscriptionsButton?.gameObject.SetSafeActive(false);
@@ -164,6 +157,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
             Container.EventTimerController.Init(_manager, _battleController.Location);
             _currenciesUiController = new CurrenciesUiController(_manager, Container.CurrenciesUiContainer);
             _currenciesUiController.Activate();
+            Container.CurrenciesUiContainer?.gameObject.SetSafeActive(false);
             Container.DpadController.Init(_manager, _singleDpadProducer);
             Container.TransportControlButtonsController.Init(manager, battleController, _singleDpadProducer);
             Transform characterTransform = _battleController.Characters[_manager.Player.Character].CachedTransform;

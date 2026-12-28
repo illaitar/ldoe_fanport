@@ -61,8 +61,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.Buttons.Settings
         {
             if (_container.NotifyGo != null)
             {
-                bool show = _manager.AnalyticsManager.CountMessage > 0 ||
-                            _description.NeedShowLoginNotify.Check(_manager.Player, _manager.EntityContext.Arguments);
+                bool show = _manager.AnalyticsManager.CountMessage > 0;
                 _container.NotifyGo.SetActive(show);
             }
 

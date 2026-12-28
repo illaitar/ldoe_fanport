@@ -132,11 +132,17 @@ namespace Assets.Core.Game.Dialogs.OverlayDialogs.DailyLogin.DialogButton
         // PORTED_RVA: 0x4f9fab0
         private void Detach()
         {
-            _container.Button.onClick.RemoveListener(OnClick);
-            _model.RewardClaimed -= OnRewardClaimed;
-            _model.CheckedDaysIncreased -= OnCheckedDaysIncreased;
-            _model.CurrentSetListUpdated -= OnCurrentSetListUpdated;
-            _model.PeriodChanged -= OnPeriodChanged;
+            if (_container != null && _container.Button != null)
+            {
+                _container.Button.onClick.RemoveListener(OnClick);
+            }
+            if (_model != null)
+            {
+                _model.RewardClaimed -= OnRewardClaimed;
+                _model.CheckedDaysIncreased -= OnCheckedDaysIncreased;
+                _model.CurrentSetListUpdated -= OnCurrentSetListUpdated;
+                _model.PeriodChanged -= OnPeriodChanged;
+            }
         }
 
         // PORTED_RVA: 0x4f9fc98

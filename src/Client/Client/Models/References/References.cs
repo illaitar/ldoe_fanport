@@ -534,7 +534,7 @@ namespace Client.Models.References
             BehaviourTreeConditions = new LazyMaterializedDictionary<global::Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition.Container.IBehaviourNodeConditionDescriptionContainer>(GetNode("behaviour_tree_conditions", true), (string key, IDictionary<string, object> rawData) => FactoryManager.Factory.SimpleBuild<global::Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition.Container.IBehaviourNodeConditionDescriptionContainer>(key, rawData));
             Healers = CreateInjectedDescriptions<global::Assets.Core.Models.Healer.IHealerDescription>(GetNode("healers", true));
             // DISABLED_SCOPE: Shop gachas/boxes/abonements disabled
-            ShopGachasDescriptions = new Descriptions<global::Assets.Core.Models.Shop.ShopGacha.ShopGachaDescription>();
+            ShopGachasDescriptions = CreateDescriptions<global::Assets.Core.Models.Shop.ShopGacha.ShopGachaDescription>(GetNode("shop_gachas", true));
             ShopDotaGachasDescriptions = new Descriptions<global::Assets.Core.Models.Shop.ShopGacha.IShopDotaGachaDescription>();
             ShopPoolGachasDescriptions = new Descriptions<global::Assets.Core.Models.Shop.ShopGacha.ShopPoolGachaDescription>();
             ShopSelectItemsPackDescriptions = new Descriptions<global::Assets.Core.Models.Shop.ShopGacha.ShopSelectItemsPackDescription>();
@@ -560,16 +560,16 @@ namespace Client.Models.References
             ShopPacks = new Descriptions<global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase>();
             ShopSales = new Descriptions<global::Assets.Core.Game.Shop.Views.Packs.IShopSaleDescription>();
             RfmPatchedPacks = new Descriptions<global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase>();
-            ShopViews = new Descriptions<global::Assets.Core.Game.Shop.Views.ShopViewDescription>();
+            ShopViews = CreateTypedDescriptions<global::Assets.Core.Game.Shop.Views.ShopViewDescription>(GetNode("shop_view", true));
             TransportViews = new global::Assets.Core.Models.Transport.View.TransportViews(GetNode("transport_views", true));
             LocationTriggerObjectViews = new global::Assets.Core.Game.Battle.Location.Generation.LocationTriggerObjectViews(GetNode("location_trigger_views", true));
             ResourceViewDescriptions = CreateDescriptions<global::Assets.Core.Game.Shop.ResourceViewDescriptions.ResourceViewDescription>(GetNode("resources_view", true));
             ServerResourceViewDescriptions = CreateDescriptions<global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription>(GetNode("server_resources_view", true));
-            ShopGachasViewDescriptions = new Descriptions<global::Assets.Core.Game.Shop.Views.Gacha.ShopGachaViewDescription>();
+            ShopGachasViewDescriptions = CreateDescriptions<global::Assets.Core.Game.Shop.Views.Gacha.ShopGachaViewDescription>(GetNode("shop_gachas_views", true));
             ShopDotaGachasViewDescriptions = new Descriptions<global::Assets.Core.Game.Shop.Views.Gacha.ShopDotaGachaViewDescription>();
             ShopPoolGachasViewDescriptions = new Descriptions<global::Assets.Core.Game.Shop.Views.Gacha.ShopPoolGachaViewDescription>();
             ShopSelectItemsPackViewDescriptions = new Descriptions<global::Assets.Core.Game.Shop.Views.Gacha.ShopSelectItemsPackViewDescription>();
-            ShopInboxItemsViewDescriptions = new Descriptions<global::Assets.Core.Models.Shop.View.ShopInboxItemViewDescription>();
+            ShopInboxItemsViewDescriptions = CreateDescriptions<global::Assets.Core.Models.Shop.View.ShopInboxItemViewDescription>(GetNode("inbox_items_view", true));
             ShopMysteryBoxViewDescriptions = new Descriptions<global::Assets.Core.Game.Shop.Views.MysteryBoxes.IMysteryBoxViewDescription>();
             ShopCumulativeBoxesViewDescriptions = new Descriptions<global::Assets.Core.Game.Shop.Views.CumulativeBoxes.ShopCumulativeBoxViewDescription>();
             ShopDefferedSetsViewDescriptions = new Descriptions<global::Assets.Core.Game.Shop.Views.ShopDefferedSetViewDescription>();

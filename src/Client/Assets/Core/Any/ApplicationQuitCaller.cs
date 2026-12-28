@@ -11,6 +11,12 @@ namespace Assets.Core.Any
         // PORTED_RVA: 0x53169c0
         public static void SoftQuit()
         {
+            if (Application.platform != RuntimePlatform.Android)
+            {
+                Application.Quit();
+                return;
+            }
+
             if (_androidJavaClass == null)
             {
                 _androidJavaClass = new AndroidJavaClass("com.unity3d.player.UnityPlayer");

@@ -95,14 +95,8 @@ namespace Assets.Core.Game.Dialogs.Craft.Controllers
         // PORTED_RVA: 0x5218cb0
         private void UpdateButton()
         {
-            if (_recipe == null)
-            {
-                _needTick = false;
-                return;
-            }
-            bool show = _recipe.BuyRecipe.CanBuy && _recipe.BuyRecipe.BuyRequirement.Check(_manager.Player);
-            Container.RootGo.SetActive(show);
-            _needTick = show && _recipe.BuyRecipe.NeedUpdate;
+            _needTick = false;
+            Container.RootGo.SetActive(false);
         }
 
         // PORTED_RVA: 0x52192bc

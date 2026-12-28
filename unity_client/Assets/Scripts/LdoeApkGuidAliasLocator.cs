@@ -37,7 +37,7 @@ public sealed class LdoeApkGuidAliasLocator : IResourceLocator
         string[] args = Environment.GetCommandLineArgs();
         for (int i = 0; i < args.Length - 1; i++)
         {
-            if (args[i] == "-ldoe-diag-shot" || args[i] == "-ldoe-diag-e2e" || args[i] == "-ldoe-diag-gameplay")
+            if (args[i] == "-ldoe-diag-shot" || args[i] == "-ldoe-diag-e2e" || args[i] == "-ldoe-diag-gameplay" || args[i] == "-ldoe-diag-tree")
             {
                 GameObject go = new GameObject("_LdoeDiagShotRunner");
                 UnityEngine.Object.DontDestroyOnLoad(go);
@@ -45,6 +45,7 @@ public sealed class LdoeApkGuidAliasLocator : IResourceLocator
                 runner.Prefix = args[i + 1];
                 runner.FullE2E = args[i] == "-ldoe-diag-e2e";
                 runner.GameplayDiag = args[i] == "-ldoe-diag-gameplay";
+                runner.TreeDiag = args[i] == "-ldoe-diag-tree";
                 break;
             }
         }
@@ -150,6 +151,10 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
     public string Prefix;
     public bool FullE2E;
     public bool GameplayDiag;
+    public bool TreeDiag;
+    private object _diagTree;
+    private int _lastTreeAmt = -1;
+    private float _treeDoneTime = -1f;
     private readonly List<float> _frameTimes = new List<float>(256);
     private int _gc0Start;
     private long _memStart;
@@ -232,11 +237,17 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
     private void Update()
     {
         float t = Time.realtimeSinceStartup - _start;
-        if (!FullE2E && !GameplayDiag)
+        if (!FullE2E && !GameplayDiag && !TreeDiag)
         {
             if (_step == 0 && t >= 2.5f) { _step = 1; Shot("01_loading"); }
             else if (_step == 1 && t >= 19.0f) { _step = 2; Shot("02_main"); }
             else if (_step == 2 && t >= 27.0f) { _step = 3; Shot("03_late"); }
+            return;
+        }
+
+        if (TreeDiag)
+        {
+            RunTreeDiag(t);
             return;
         }
 
@@ -609,6 +620,40 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
             _stepTime = t;
             Shot("gdiag_perks");
             HideDialogs(gm);
+            // Complete chapter 1 part 1 in diagnostic mode so "ЗАБРАТЬ ВСЁ (2)" is enabled for real end-to-end claim + Inbox verification
+            try
+            {
+                object tr = GetMember(GetMember(gm, "Player"), "TrophyRoad");
+                var chapters = GetMember(tr, "AllChapters") as System.Collections.IEnumerable;
+                if (chapters != null)
+                {
+                    bool completedOne = false;
+                    foreach (object ch in chapters)
+                    {
+                        var parts = GetMember(ch, "Parts") as System.Collections.IEnumerable;
+                        if (parts != null)
+                        {
+                            foreach (object kv in parts)
+                            {
+                                object part = GetMember(kv, "Value");
+                                bool done = (bool)(GetMember(part, "Completed") ?? false);
+                                if (!done)
+                                {
+                                    part?.GetType().GetMethod("Complete")?.Invoke(part, null);
+                                    Debug.Log($"[GDIAG_CLAIM_SETUP] Completed chapter part for claim test: {GetMember(kv, "Key")}");
+                                    completedOne = true;
+                                    break;
+                                }
+                            }
+                        }
+                        if (completedOne) break;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[GDIAG_CLAIM_SETUP] failed: {ex}");
+            }
             ShowOverlay(gm, "new_trophy_road_dialog");
         }
         else if (_step == 10 && t - _stepTime >= 2.0f)
@@ -658,29 +703,655 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
                 }
             }
             Shot("gdiag_trophy_road");
+            // Click Claim All button (ЗАБРАТЬ ВСЁ) via real UI button / controller if enabled
+            var flagsTr = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            foreach (var doc in docs)
+            {
+                if (doc == null || doc.rootVisualElement == null) continue;
+                var trType = Type.GetType("Assets.Core.Game.Dialogs.NewTrophyRoadDialogContainer, Client");
+                if (trType == null) continue;
+                foreach (var ve in UnityEngine.UIElements.UQueryExtensions.Query<UnityEngine.UIElements.VisualElement>(doc.rootVisualElement).ToList())
+                {
+                    if (!trType.IsInstanceOfType(ve)) continue;
+                    var btn = GetMember(ve, "ClaimAllButton") as UnityEngine.UIElements.Button;
+                    var amt = GetMember(ve, "ClaimAllAmount") as UnityEngine.UIElements.Label;
+                    Debug.Log($"[GDIAG_CLAIM] ClaimAllButton found={(btn != null)} enabled={btn?.enabledSelf} amount='{amt?.text}'");
+                    if (btn != null && btn.enabledSelf)
+                    {
+                        using (var evt = UnityEngine.UIElements.NavigationSubmitEvent.GetPooled())
+                        {
+                            evt.target = btn;
+                            btn.SendEvent(evt);
+                        }
+                        var qTypeCheck = Type.GetType("Assets.Core.Game.Dialogs.TrophyRoad.GetRewardsQueueDialogController, Client");
+                        var qCtrlCheck = qTypeCheck != null ? UnityEngine.Object.FindFirstObjectByType(qTypeCheck) : null;
+                        bool qNowShown = qCtrlCheck != null && (bool)(GetMember(qCtrlCheck, "IsShow") ?? false);
+                        if (!qNowShown)
+                        {
+                            var ctrlType = Type.GetType("Assets.Core.Game.Dialogs.NewTrophyRoadDialogController, Client");
+                            var ctrl = ctrlType != null ? UnityEngine.Object.FindFirstObjectByType(ctrlType) : null;
+                            var btns = ctrl != null ? GetMember(ctrl, "_buttons") : null;
+                            btns?.GetType().GetMethod("OnClaimAllClicked", flagsTr)?.Invoke(btns, null);
+                        }
+                    }
+                    else
+                    {
+                        // Also test opening inbox_dialog directly if no unclaimed trophy road rewards on fresh save
+                        Debug.Log("[GDIAG_CLAIM] ClaimAll disabled on this save; will still test inbox_dialog");
+                    }
+                }
+            }
         }
-        else if (_step == 11 && t - _stepTime >= 0.4f)
+        else if (_step == 11 && t - _stepTime >= 2.0f)
         {
             _step = 12;
             _stepTime = t;
-            HideDialogs(gm);
-            ShowOverlay(gm, "daily_login");
+            var qType = Type.GetType("Assets.Core.Game.Dialogs.TrophyRoad.GetRewardsQueueDialogController, Client");
+            var qCtrl = qType != null ? UnityEngine.Object.FindFirstObjectByType(qType) : null;
+            bool qShown = qCtrl != null && (bool)(GetMember(qCtrl, "IsShow") ?? false);
+            var bpTitle = qCtrl != null ? GetMember(qCtrl, "_blueprintsTitle") as GameObject : null;
+            var cmTitle = qCtrl != null ? GetMember(qCtrl, "_commonTitle") as GameObject : null;
+            var inboxBtn = qCtrl != null ? GetMember(qCtrl, "_inboxButton") as UnityEngine.UI.Button : null;
+            var cellsObj = qCtrl != null ? GetMember(qCtrl, "_rewardsCellsControllers") as System.Collections.IEnumerable : null;
+            int activeCells = 0;
+            if (cellsObj != null)
+            {
+                foreach (object c in cellsObj)
+                {
+                    if ((bool)(GetMember(c, "_isInited") ?? false))
+                    {
+                        activeCells++;
+                        object cont = GetMember(c, "Container");
+                        var icon = cont != null ? GetMember(cont, "Icon") as UnityEngine.UI.Image : null;
+                        var cntObj = cont != null ? GetMember(cont, "Count") : null;
+                        string cntTxt = cntObj != null ? GetMember(cntObj, "text") as string : null;
+                        object cntAlpha = cntObj != null ? GetMember(cntObj, "alpha") : null;
+                        Debug.Log($"[GDIAG_REWARDS_CELL] #{activeCells} sprite={icon?.sprite?.name} iconColor={icon?.color} iconRect={icon?.rectTransform.rect} iconActive={icon?.gameObject.activeInHierarchy} count='{cntTxt}' countAlpha={cntAlpha}");
+                    }
+                }
+            }
+            Debug.Log($"[GDIAG_REWARDS_QUEUE] shown={qShown} activeCells={activeCells} bpTitle={bpTitle?.activeSelf} cmTitle={cmTitle?.activeSelf} inboxBtnInteractable={inboxBtn?.interactable}");
+            if (qShown)
+            {
+                Shot("gdiag_claim_rewards");
+            }
         }
-        else if (_step == 12 && t - _stepTime >= 1.5f)
+        else if (_step == 12 && t - _stepTime >= 0.4f)
         {
             _step = 13;
             _stepTime = t;
-            Shot("gdiag_daily_login");
+            var qType = Type.GetType("Assets.Core.Game.Dialogs.TrophyRoad.GetRewardsQueueDialogController, Client");
+            var qCtrl = qType != null ? UnityEngine.Object.FindFirstObjectByType(qType) : null;
+            bool qShown = qCtrl != null && (bool)(GetMember(qCtrl, "IsShow") ?? false);
+            var inboxBtn = qCtrl != null ? GetMember(qCtrl, "_inboxButton") as UnityEngine.UI.Button : null;
+            if (qShown && inboxBtn != null)
+            {
+                inboxBtn.onClick.Invoke();
+            }
+            else
+            {
+                HideDialogs(gm);
+                ShowDialog(gm, "inbox_dialog");
+            }
         }
-        else if (_step == 13 && t - _stepTime >= 0.3f)
+        else if (_step == 13 && t - _stepTime >= 2.0f)
         {
             _step = 14;
+            _stepTime = t;
+            var qType = Type.GetType("Assets.Core.Game.Dialogs.TrophyRoad.GetRewardsQueueDialogController, Client");
+            var qCtrl = qType != null ? UnityEngine.Object.FindFirstObjectByType(qType) : null;
+            bool qShown = qCtrl != null && (bool)(GetMember(qCtrl, "IsShow") ?? false);
+            var inbType = Type.GetType("Assets.Core.Game.Dialogs.Inbox.InboxDialog, Client");
+            var inbCtrl = inbType != null ? UnityEngine.Object.FindFirstObjectByType(inbType) : null;
+            bool inbShown = inbCtrl != null && (bool)(GetMember(inbCtrl, "IsShow") ?? false);
+            object inbCont = inbCtrl != null ? GetMember(inbCtrl, "Container") : null;
+            object scroll = inbCont != null ? GetMember(inbCont, "InfinityScroll") : null;
+            var itemsList = scroll != null ? GetMember(scroll, "ItemsList") as System.Collections.ICollection : null;
+            var col = inbCtrl != null ? GetMember(inbCtrl, "_inboxItemsCollection") as System.Collections.ICollection : null;
+            Debug.Log($"[GDIAG_INBOX] rewardsQueueStillShown={qShown} inboxShown={inbShown} totalInboxItems={col?.Count} scrollCells={itemsList?.Count}");
+            if (itemsList != null)
+            {
+                int idx = 0;
+                foreach (object cell in itemsList)
+                {
+                    if (idx++ >= 4) break;
+                    object cont = GetMember(cell, "Container");
+                    var icon = cont != null ? GetMember(cont, "Icon") as UnityEngine.UI.Image : null;
+                    var nameLbl = cont != null ? GetMember(cont, "NameLabel") : null;
+                    var amtLbl = cont != null ? GetMember(cont, "AmountLabel") : null;
+                    Debug.Log($"[GDIAG_INBOX_CELL] #{idx} sprite={icon?.sprite?.name} color={icon?.color} mat={icon?.material?.name} name='{GetMember(nameLbl, "text")}' amt='{GetMember(amtLbl, "text")}'");
+                }
+            }
+            Shot("gdiag_inbox");
+        }
+        else if (_step == 14 && t - _stepTime >= 0.4f)
+        {
+            _step = 15;
+            _stepTime = t;
+            var inbType = Type.GetType("Assets.Core.Game.Dialogs.Inbox.InboxDialog, Client");
+            var inbCtrl = inbType != null ? UnityEngine.Object.FindFirstObjectByType(inbType) : null;
+            object inbCont = inbCtrl != null ? GetMember(inbCtrl, "Container") : null;
+            var closeBtn = inbCont != null ? GetMember(inbCont, "CloseButton") as UnityEngine.UI.Button : null;
+            closeBtn?.onClick?.Invoke();
+        }
+        else if (_step == 15 && t - _stepTime >= 0.8f)
+        {
+            _step = 16;
+            _stepTime = t;
+            var inbType = Type.GetType("Assets.Core.Game.Dialogs.Inbox.InboxDialog, Client");
+            var inbCtrl = inbType != null ? UnityEngine.Object.FindFirstObjectByType(inbType) : null;
+            bool inbShown = inbCtrl != null && (bool)(GetMember(inbCtrl, "IsShow") ?? false);
+            Debug.Log($"[GDIAG_INBOX_AFTER_CLOSE] inboxShown={inbShown}");
+            HideDialogs(gm);
+            ShowDialog(gm, "settings");
+        }
+        else if (_step == 16 && t - _stepTime >= 1.5f)
+        {
+            _step = 17;
+            _stepTime = t;
+            var setType = Type.GetType("Assets.Core.Game.Dialogs.SettingsDialog, Client");
+            var setCtrl = setType != null ? UnityEngine.Object.FindFirstObjectByType(setType) : null;
+            bool setShown = setCtrl != null && (bool)(GetMember(setCtrl, "IsShow") ?? false);
+            object setCont = setCtrl != null ? GetMember(setCtrl, "Container") : null;
+            var cancelBtn = setCont != null ? GetMember(setCont, "CancelButton") as UnityEngine.UI.Button : null;
+            Debug.Log($"[GDIAG_SETTINGS] shown={setShown} cancelBtnFound={(cancelBtn != null)} interactable={cancelBtn?.interactable}");
+            Shot("gdiag_settings");
+        }
+        else if (_step == 17 && t - _stepTime >= 0.4f)
+        {
+            _step = 18;
+            _stepTime = t;
+            var setType = Type.GetType("Assets.Core.Game.Dialogs.SettingsDialog, Client");
+            var setCtrl = setType != null ? UnityEngine.Object.FindFirstObjectByType(setType) : null;
+            object setCont = setCtrl != null ? GetMember(setCtrl, "Container") : null;
+            var cancelBtn = setCont != null ? GetMember(setCont, "CancelButton") as UnityEngine.UI.Button : null;
+            cancelBtn?.onClick?.Invoke();
+        }
+        else if (_step == 18 && t - _stepTime >= 0.8f)
+        {
+            _step = 19;
+            _stepTime = t;
+            var setType = Type.GetType("Assets.Core.Game.Dialogs.SettingsDialog, Client");
+            var setCtrl = setType != null ? UnityEngine.Object.FindFirstObjectByType(setType) : null;
+            bool setShown = setCtrl != null && (bool)(GetMember(setCtrl, "IsShow") ?? false);
+            object setCont = setCtrl != null ? GetMember(setCtrl, "Container") : null;
+            var rootGo = setCont != null ? GetMember(setCont, "Root") as GameObject : null;
+            Debug.Log($"[GDIAG_SETTINGS_AFTER_CLOSE] shown={setShown} rootActive={rootGo?.activeInHierarchy}");
+            ShowOverlay(gm, "daily_login");
+        }
+        else if (_step == 19 && t - _stepTime >= 1.5f)
+        {
+            _step = 20;
+            _stepTime = t;
+            Shot("gdiag_daily_login");
+        }
+        else if (_step == 20 && t - _stepTime >= 0.3f)
+        {
+            _step = 21;
             Debug.Log($"[GDIAG_DONE] exceptions={_exceptions} errors={_errors}");
             Application.Quit(0);
         }
     }
 
     private object _diagZombie;
+    private int _choppedTrees;
+
+    private void RunTreeDiag(float t)
+    {
+        Type gmType = Type.GetType("Assets.Core.Manager.GameManager, Client");
+        object gm = gmType?.GetField("Instance", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)?.GetValue(null);
+        if (gm == null) return;
+
+        if (!_confirmedCust)
+        {
+            object mdmv = GetMember(GetMember(gm, "ModelView"), "ModalDialogModelView");
+            string mdId = GetMember(mdmv, "CurrentDialogId") as string;
+            if (mdId == "customization")
+            {
+                object dCtrl = GetMember(mdmv, "Dialogs");
+                object isShowing = GetMember(dCtrl, "IsDialogShowing");
+                if (isShowing is bool b && !b)
+                {
+                    _confirmedCust = true;
+                    object curDlg = GetMember(dCtrl, "CurrentDialog");
+                    var fl = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance;
+                    curDlg?.GetType().GetMethod("OnConfirmButtonClick", fl)?.Invoke(curDlg, null);
+                    Debug.Log("[TDIAG] Confirmed CustomizationDialog at " + t.ToString("F1") + "s");
+                }
+            }
+        }
+
+        object gsm = GetMember(gm, "GameSceneManager");
+        bool loading = gsm != null && (bool)(GetMember(gsm, "IsLoading") ?? false);
+        object curScene = GetMember(gsm, "CurrentScene");
+        string sceneId = GetMember(GetMember(curScene, "View"), "Id") as string;
+        if (loading) return;
+
+        if (sceneId == "global_map" && _step == 10)
+        {
+            if (t - _stepTime >= 2.5f)
+            {
+                _step = 11;
+                Shot("legacy_global_map");
+                var dlBtn = UnityEngine.Object.FindFirstObjectByType(Type.GetType("Assets.Core.Game.Dialogs.OverlayDialogs.DailyLogin.DialogButton.DailyLoginButtonController, Client")) as Component;
+                var trBtn = UnityEngine.Object.FindFirstObjectByType(Type.GetType("Assets.Core.Game.Dialogs.TrophyRoad.TrophyRoadButton, Client")) as Component;
+                object dmv = GetMember(GetMember(gm, "ModelView"), "DialogsModel");
+                Debug.Log($"[TDIAG_GLOBAL_MAP] anyDlg={GetMember(dmv, "IsAnyDialogOpened")} curOverlay='{GetMember(dmv, "CurrentOverlayDialogId")}' trBtn={trBtn?.gameObject.activeInHierarchy} dailyBtn={dlBtn?.gameObject.activeInHierarchy}");
+                Debug.Log($"[TDIAG_DONE] exceptions={_exceptions} errors={_errors}");
+                Application.Quit(0);
+            }
+            return;
+        }
+        if (sceneId != "battle") return;
+
+        object sc = curScene.GetType().GetMethod("GetSceneController")?.Invoke(curScene, null);
+        object player = GetMember(gm, "Player");
+        object ch = GetMember(player, "Character");
+        object loc = GetMember(sc, "Location");
+        var flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+
+        if (_step == 0)
+        {
+            _step = 1;
+            _stepTime = t;
+            DumpTreeFullState("BOOT", gm, ch, loc);
+            DumpQuestsAndResources(player, loc);
+        }
+        else if (_step == 1)
+        {
+            string st = DumpActiveStates(ch);
+            if (st.Contains("default,") || t - _stepTime >= 5.0f)
+            {
+                _step = 15;
+                _stepTime = t;
+                DumpTreeFullState("LEGACY_READY", gm, ch, loc);
+                DumpLegacyVerification(gm, player, loc);
+                Shot("legacy_home_clean");
+            }
+        }
+        else if (_step == 15 && t - _stepTime >= 0.4f)
+        {
+            _step = 2;
+            _stepTime = t;
+            // Find a live pine_tree furthest from zombies so combat doesn't interrupt chopping
+            _diagTree = FindNearestPineTree(loc, ch);
+            if (_diagTree != null)
+            {
+                bool hasTool = (bool)(ch.GetType().GetMethod("CheckTool", flags)?.Invoke(ch, new object[] { _diagTree }) ?? false);
+                if (!hasTool)
+                {
+                    GiveItemToPlayer(gm, player, "hatchet", 1);
+                    hasTool = (bool)(ch.GetType().GetMethod("CheckTool", flags)?.Invoke(ch, new object[] { _diagTree }) ?? false);
+                }
+                Vector3 tp = (Vector3)GetMember(_diagTree, "Position");
+                _lastTreeAmt = (int)(GetMember(_diagTree, "Amount") ?? 0);
+                Vector3 standPos = tp + new Vector3(0.8f, 0f, 0f);
+                var setPos = ch.GetType().GetMethod("SetPosition", new[] { typeof(Vector3), typeof(bool), typeof(bool), typeof(bool) });
+                setPos?.Invoke(ch, new object[] { standPos, true, true, true });
+                object charsMap = GetMember(sc, "Characters");
+                object battleChar = charsMap?.GetType().GetProperty("Item")?.GetValue(charsMap, new object[] { ch });
+                Component comp = battleChar as Component;
+                if (comp != null)
+                {
+                    var agent = comp.GetComponent<UnityEngine.AI.NavMeshAgent>();
+                    if (agent != null && agent.enabled) agent.Warp(standPos);
+                    comp.transform.position = standPos;
+                }
+                Debug.Log($"[TDIAG_TREE_FOUND] id={GetMember(_diagTree, "Id")} locObjId={GetMember(_diagTree, "LocationObjectId")} pos={tp} amt={_lastTreeAmt} playerMovedTo={standPos} hasTool={hasTool}");
+                Shot("tree_before");
+            }
+            else
+            {
+                Debug.Log("[TDIAG_TREE_FOUND] NO LIVE PINE_TREE!");
+                _step = 99;
+            }
+        }
+        else if (_step == 2 && t - _stepTime >= 1.0f)
+        {
+            _step = 3;
+            _stepTime = t;
+            _treeDoneTime = 0f;
+            _lastChopTickTime = t;
+            var useCtrlType = Type.GetType("Assets.Core.Game.Battle.Gui.MainUI.Buttons.UseController, Client");
+            var useCtrls = UnityEngine.Object.FindObjectsByType(useCtrlType, FindObjectsSortMode.None);
+            object battleUseCtrl = null;
+            foreach (var uc in useCtrls)
+            {
+                if (((Component)uc).gameObject.activeInHierarchy) { battleUseCtrl = uc; break; }
+            }
+            Debug.Log($"[TDIAG_PRESS_USE] useCtrl={(battleUseCtrl != null)} useTarget={GetMember(GetMember(ch, "UseTarget"), "Item")} states=[{DumpActiveStates(ch)}]");
+            if (battleUseCtrl != null)
+            {
+                battleUseCtrl.GetType().GetMethod("OnPointerDown", flags)?.Invoke(battleUseCtrl, new object[] { null });
+            }
+            else
+            {
+                _diagTree.GetType().GetMethod("CallUse", flags)?.Invoke(_diagTree, new object[] { ch });
+            }
+        }
+        else if (_step == 3)
+        {
+            int amt = (int)(GetMember(_diagTree, "Amount") ?? 0);
+            if (amt != _lastTreeAmt)
+            {
+                _lastTreeAmt = amt;
+                _lastChopTickTime = t;
+                Debug.Log($"[TDIAG_CHOP_TICK] t={t:F2}s treeAmt={amt} states=[{DumpActiveStates(ch)}]");
+                DumpActions("TDIAG_CHOP_ACTIONS", GetMember(loc, "Actions"));
+                if (amt == 0)
+                {
+                    _treeDoneTime = t;
+                    _choppedTrees++;
+                    Shot("tree_fell_" + _choppedTrees);
+                }
+            }
+            string st = DumpActiveStates(ch);
+            if (amt > 0 && st.Contains("default,") && t - _lastChopTickTime >= 1.2f)
+            {
+                _lastChopTickTime = t;
+                _diagTree.GetType().GetMethod("CallUse", flags)?.Invoke(_diagTree, new object[] { ch });
+            }
+            if ((amt == 0 && t - _treeDoneTime >= 2.0f) || (t - _stepTime >= 15.0f))
+            {
+                _step = 4;
+                _stepTime = t;
+                var useCtrlType = Type.GetType("Assets.Core.Game.Battle.Gui.MainUI.Buttons.UseController, Client");
+                var useCtrls = UnityEngine.Object.FindObjectsByType(useCtrlType, FindObjectsSortMode.None);
+                foreach (var uc in useCtrls)
+                {
+                    if (((Component)uc).gameObject.activeInHierarchy)
+                        uc.GetType().GetMethod("OnPointerUp", flags)?.Invoke(uc, new object[] { null });
+                }
+                DumpTreeFullState("AFTER_TREE_FELL", gm, ch, loc);
+                Shot("tree_after");
+            }
+        }
+        else if (_step == 4 && t - _stepTime >= 1.5f)
+        {
+            _step = 5;
+            _stepTime = t;
+            Vector3 posBeforeMove = (Vector3)GetMember(ch, "Position");
+            var setDpad = ch.GetType().GetMethod("SetDpadSpeed", new[] { typeof(float) });
+            var setRot = ch.GetType().GetMethod("SetRotation", new[] { typeof(Vector3), typeof(bool) });
+            setRot?.Invoke(ch, new object[] { new Vector3(1f, 0f, 0f), false });
+            setDpad?.Invoke(ch, new object[] { 1.0f });
+            Debug.Log($"[TDIAG_MOVE_TEST_START] posBefore={posBeforeMove} states=[{DumpActiveStates(ch)}]");
+        }
+        else if (_step == 5 && t - _stepTime >= 1.0f)
+        {
+            _step = 6;
+            _stepTime = t;
+            var clearDpad = ch.GetType().GetMethod("ClearDpadSpeed", flags);
+            clearDpad?.Invoke(ch, null);
+            Vector3 posAfterMove = (Vector3)GetMember(ch, "Position");
+            Debug.Log($"[TDIAG_MOVE_TEST_END] posAfter={posAfterMove} states=[{DumpActiveStates(ch)}]");
+            DumpTreeFullState("AFTER_TREE_SETTLED", gm, ch, loc);
+            ShowDialog(gm, "craft");
+        }
+        else if (_step == 6 && t - _stepTime >= 1.8f)
+        {
+            _step = 65;
+            _stepTime = t;
+            Shot("legacy_craft");
+        }
+        else if (_step == 65 && t - _stepTime >= 0.4f)
+        {
+            _step = 7;
+            _stepTime = t;
+            HideDialogs(gm);
+            var bldCtrl = GetMember(sc, "BuilderController");
+            bldCtrl?.GetType().GetMethod("ChangeBuilderMode", flags)?.Invoke(bldCtrl, new object[] { true });
+        }
+        else if (_step == 7 && t - _stepTime >= 1.2f)
+        {
+            _step = 75;
+            _stepTime = t;
+            Shot("legacy_builder");
+        }
+        else if (_step == 75 && t - _stepTime >= 0.4f)
+        {
+            _step = 8;
+            _stepTime = t;
+            var bldCtrl = GetMember(sc, "BuilderController");
+            bldCtrl?.GetType().GetMethod("ChangeBuilderMode", flags)?.Invoke(bldCtrl, new object[] { false });
+            ShowDialog(gm, "settings");
+        }
+        else if (_step == 8 && t - _stepTime >= 1.0f)
+        {
+            _step = 9;
+            _stepTime = t;
+            var setType = Type.GetType("Assets.Core.Game.Dialogs.SettingsDialog, Client");
+            var setCtrl = setType != null ? UnityEngine.Object.FindFirstObjectByType(setType) : null;
+            object setCont = setCtrl != null ? GetMember(setCtrl, "Container") : null;
+            var cancelBtn = setCont != null ? GetMember(setCont, "CancelButton") as UnityEngine.UI.Button : null;
+            cancelBtn?.onClick?.Invoke();
+        }
+        else if (_step == 9 && t - _stepTime >= 0.8f)
+        {
+            _step = 10;
+            _stepTime = t;
+            var setType = Type.GetType("Assets.Core.Game.Dialogs.SettingsDialog, Client");
+            var setCtrl = setType != null ? UnityEngine.Object.FindFirstObjectByType(setType) : null;
+            bool setShown = setCtrl != null && (bool)(GetMember(setCtrl, "IsShow") ?? false);
+            Debug.Log($"[TDIAG_SETTINGS_AFTER_CLOSE] shown={setShown}");
+            // Leave home to Global Map via real BattleController.LeaveLocation() path!
+            object gmm = GetMember(player, "GlobalMapMovement");
+            gmm?.GetType().GetMethod("SetToGlobalMap", flags)?.Invoke(gmm, null);
+            var leaveLocMethod = sc?.GetType().GetMethod("LeaveLocation", flags);
+            if (leaveLocMethod != null)
+            {
+                leaveLocMethod.Invoke(sc, null);
+                Debug.Log("[TDIAG_EXIT_GLOBAL] Invoked BattleController.LeaveLocation()");
+            }
+            else
+            {
+                var sw = gsm?.GetType().GetMethod("SwitchLevel", flags);
+                sw?.Invoke(gsm, new object[] { "global_map", null });
+                Debug.Log("[TDIAG_EXIT_GLOBAL] Invoked GameSceneManager.SwitchLevel(global_map)");
+            }
+        }
+        else if (_step == 10 && t - _stepTime >= 20.0f)
+        {
+            _step = 99;
+            Debug.LogWarning("[TDIAG_EXIT_GLOBAL] Timeout waiting for global_map scene");
+        }
+        else if (_step == 99)
+        {
+            _step = 100;
+            Debug.Log($"[TDIAG_DONE] exceptions={_exceptions} errors={_errors}");
+            Application.Quit(0);
+        }
+    }
+
+    private float _lastChopTickTime;
+
+    private static void DumpLegacyVerification(object gm, object player, object loc)
+    {
+        var flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+        object refs = GetMember(gm, "References");
+        object tr = GetMember(player, "TrophyRoad");
+        var allChapters = tr != null ? GetMember(tr, "AllChapters") as System.Collections.IEnumerable : null;
+        int chCnt = 0;
+        if (allChapters != null) foreach (var _ in allChapters) chCnt++;
+
+        object bld = GetMember(loc, "BuilderModel");
+        object furns = bld != null ? GetMember(bld, "Furnitures") : null;
+        object fnds = bld != null ? GetMember(bld, "Foundations") : null;
+        object walls = bld != null ? GetMember(bld, "Walls") : null;
+        object furnCnt = furns != null ? GetMember(furns, "Count") : null;
+        object fndCnt = fnds != null ? GetMember(fnds, "Count") : null;
+        object wallCnt = walls != null ? GetMember(walls, "Count") : null;
+
+        object reses = GetMember(player, "Researches");
+        var rIdx = reses?.GetType().GetProperty("Item");
+        object rHatchet = rIdx?.GetValue(reses, new object[] { "research_001" });
+        object rRadio = rIdx?.GetValue(reses, new object[] { "research_buildingsite_radiotable" });
+        object rChopper = rIdx?.GetValue(reses, new object[] { "research_buildingsite_chopper" });
+        string hatchetState = rHatchet?.GetType().GetMethod("GetRecipeState", flags)?.Invoke(rHatchet, new object[] { player })?.ToString();
+        string radioState = rRadio?.GetType().GetMethod("GetRecipeState", flags)?.Invoke(rRadio, new object[] { player })?.ToString();
+        string chopperState = rChopper?.GetType().GetMethod("GetRecipeState", flags)?.Invoke(rChopper, new object[] { player })?.ToString();
+        string chopperReason = GetMember(rChopper, "Description")?.GetType().GetMethod("GetReasonDescriptionLocalized", flags)?.Invoke(GetMember(rChopper, "Description"), new object[] { player }) as string;
+
+        object wbs = GetMember(refs, "Workbenches");
+        object sawmill = wbs?.GetType().GetProperty("Item")?.GetValue(wbs, new object[] { "workbench_sawmill" });
+        var smRecs = GetMember(sawmill, "Recipes") as System.Collections.IDictionary;
+        object plankTime = smRecs != null && smRecs.Contains("resource_plank_1") ? smRecs["resource_plank_1"] : null;
+
+        var trBtn = UnityEngine.Object.FindFirstObjectByType(Type.GetType("Assets.Core.Game.Dialogs.TrophyRoad.TrophyRoadButton, Client")) as Component;
+        var dlBtn = UnityEngine.Object.FindFirstObjectByType(Type.GetType("Assets.Core.Game.Dialogs.OverlayDialogs.DailyLogin.DialogButton.DailyLoginButtonController, Client")) as Component;
+        var stBtn = UnityEngine.Object.FindFirstObjectByType(Type.GetType("Assets.Core.Game.Battle.Gui.MainUI.Buttons.StoreButton.StoreButtonController, Client")) as Component;
+
+        // Check GlobalMap Bunker Alpha & Farm & Trees_01_1 requirements at Level 1!
+        object gmaps = GetMember(refs, "GlobalMaps");
+        object gm0 = gmaps?.GetType().GetProperty("Item")?.GetValue(gmaps, new object[] { "0" });
+        var gmLocs = GetMember(gm0, "Locations") as System.Collections.IDictionary;
+        string gmCheck = "";
+        foreach (string lid in new[] { "Trees_01_1", "Stones_01_5", "Farm_01", "Motel", "Tower_town", "Shelter_01_8", "Port" })
+        {
+            if (gmLocs != null && gmLocs.Contains(lid))
+            {
+                object ld = gmLocs[lid];
+                var reqs = GetMember(ld, "Requirements") as System.Collections.IDictionary;
+                bool ok = true;
+                if (reqs != null)
+                {
+                    foreach (System.Collections.DictionaryEntry de in reqs)
+                    {
+                        var chk = de.Value?.GetType().GetMethod("Check", new[] { Type.GetType("Assets.Core.Models.Entity.IEntity, Client"), Type.GetType("Assets.Core.Models.Arguments.IArguments, Client") });
+                        if (chk != null && !(bool)chk.Invoke(de.Value, new object[] { player, null })) ok = false;
+                    }
+                }
+                gmCheck += $"{lid}={ok},";
+            }
+        }
+
+        double plankVal = 0;
+        if (plankTime != null)
+        {
+            var gen = plankTime.GetType().GetMethod("Generate", flags);
+            if (gen != null)
+            {
+                var p = gen.GetParameters();
+                object[] pArgs = new object[p.Length];
+                if (p.Length >= 1) pArgs[0] = player;
+                plankVal = Convert.ToDouble(gen.Invoke(plankTime, pArgs));
+            }
+        }
+
+        Debug.Log($"[TDIAG_LEGACY] trChapters={chCnt} trBtnActive={trBtn?.gameObject.activeInHierarchy} dailyBtnActive={dlBtn?.gameObject.activeInHierarchy} storeBtnActive={stBtn?.gameObject.activeInHierarchy} homeFoundaments={fndCnt} homeWalls={wallCnt} homeFurnitures={furnCnt} hatchet={hatchetState} radio={radioState} chopper={chopperState} chopperReason='{chopperReason}' plankTimeSec={plankVal:F0} gmOpen=[{gmCheck}]");
+    }
+
+    private static object FindNearestPineTree(object loc, object ch)
+    {
+        var zombiePositions = new List<Vector3>();
+        object chars = GetMember(loc, "Characters");
+        if (chars is System.Collections.IEnumerable chEnum)
+        {
+            foreach (object c in chEnum)
+            {
+                object val = GetMember(c, "Value") ?? c;
+                if (val == ch) continue;
+                object posObj = GetMember(val, "Position");
+                if (posObj is Vector3 zp) zombiePositions.Add(zp);
+            }
+        }
+        var resObjs = GetMember(loc, "ResourceObjects") as System.Collections.IEnumerable;
+        object bestTree = null;
+        float bestScore = float.MaxValue;
+        Vector3 pPos = (Vector3)GetMember(ch, "Position");
+        if (resObjs != null)
+        {
+            foreach (object ro in resObjs)
+            {
+                string id = GetMember(ro, "Id") as string;
+                string locId = GetMember(ro, "LocationObjectId") as string;
+                int amt = (int)(GetMember(ro, "Amount") ?? 0);
+                if (amt > 0 && ((id != null && id.Contains("pine_tree")) || (locId != null && locId.Contains("pine_tree"))))
+                {
+                    Vector3 rp = (Vector3)GetMember(ro, "Position");
+                    float minZDist = 999f;
+                    foreach (var zp in zombiePositions)
+                    {
+                        float zd = Vector3.Distance(rp, zp);
+                        if (zd < minZDist) minZDist = zd;
+                    }
+                    float score = Vector3.Distance(pPos, rp) + (minZDist < 12f ? 1000f : 0f);
+                    if (score < bestScore) { bestScore = score; bestTree = ro; }
+                }
+            }
+        }
+        return bestTree;
+    }
+
+    private static void GiveItemToPlayer(object gm, object player, string itemId, int amount)
+    {
+        try
+        {
+            var flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            object refs = GetMember(gm, "References");
+            var initNode = new Dictionary<string, object> { ["id"] = itemId, ["amount"] = amount };
+            var buildStack = refs?.GetType().GetMethod("BuildInventoryStack", flags);
+            object stack = buildStack?.Invoke(refs, new object[] { itemId, initNode });
+            object ch = GetMember(player, "Character");
+            object invs = GetMember(ch, "Inventories");
+            Type stackIface = Type.GetType("Assets.Core.Models.InventoryModels.InventoryStack.IInventoryStack, Client");
+            var addMethod = invs?.GetType().GetMethod("Add", new[] { stackIface });
+            addMethod?.Invoke(invs, new object[] { stack });
+            Debug.Log($"[TDIAG] Gave player {amount}x {itemId} (stack={stack != null}, invs={invs != null}, addMethod={addMethod != null})");
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"[TDIAG] GiveItemToPlayer failed: {ex.InnerException?.GetType().Name}: {ex.InnerException?.Message ?? ex.Message}");
+        }
+    }
+
+    private static void DumpQuestsAndResources(object player, object loc)
+    {
+        var counts = new Dictionary<string, int>();
+        var resObjs = GetMember(loc, "ResourceObjects") as System.Collections.IEnumerable;
+        if (resObjs != null)
+        {
+            foreach (object ro in resObjs)
+            {
+                string key = $"{GetMember(ro, "Id")}/{GetMember(ro, "LocationObjectId")}";
+                int amt = (int)(GetMember(ro, "Amount") ?? 0);
+                if (amt > 0)
+                {
+                    counts.TryGetValue(key, out int c);
+                    counts[key] = c + 1;
+                }
+            }
+        }
+        string rSummary = "";
+        foreach (var kv in counts) rSummary += $"{kv.Key}={kv.Value},";
+        Debug.Log($"[TDIAG_RESOURCES] {rSummary}");
+
+        object quests = GetMember(player, "QuestsNew");
+        object active = GetMember(quests, "ActiveQuests") ?? GetMember(quests, "_activeQuests");
+        string qSummary = "";
+        if (active is System.Collections.IEnumerable qEnum)
+        {
+            foreach (object q in qEnum)
+            {
+                object val = GetMember(q, "Value") ?? q;
+                string qid = GetMember(val, "Id") as string ?? GetMember(GetMember(val, "Description"), "Id") as string ?? val?.ToString();
+                qSummary += qid + ",";
+            }
+        }
+        Debug.Log($"[TDIAG_QUESTS] [{qSummary}]");
+    }
+
+    private static void DumpTreeFullState(string tag, object gm, object ch, object loc)
+    {
+        object ic = GetMember(gm, "InputController");
+        object im = GetMember(ic, "InputModel");
+        object sm = GetMember(im, "StateMachine");
+        object blocker = GetMember(ic, "_inputBlocker");
+        object dmv = GetMember(GetMember(gm, "ModelView"), "DialogsModel");
+        object player = GetMember(gm, "Player");
+        Debug.Log($"[TDIAG_{tag}] states=[{DumpActiveStates(ch)}] pos={GetMember(ch, "Position")} useTarget={GetMember(GetMember(ch, "UseTarget"), "Item")} inputState={GetMember(sm, "State")} manualCursor={GetMember(sm, "ManualCursor")} blocked={GetMember(blocker, "_isBlocked")} anyDlg={GetMember(dmv, "IsAnyDialogOpened")} curDlg='{GetMember(dmv, "CurrentDialogId")}' curOverlay='{GetMember(dmv, "CurrentOverlayDialogId")}' overlayCnt={GetMember(dmv, "OpenedOverlayDialogsCount")} blockDpad={GetMember(dmv, "BlockDpad")} lvl={GetMember(player, "Level")}");
+        DumpActions("TDIAG_" + tag + "_ACTS", GetMember(loc, "Actions"));
+    }
 
     private static string DumpActiveStates(object ch)
     {
