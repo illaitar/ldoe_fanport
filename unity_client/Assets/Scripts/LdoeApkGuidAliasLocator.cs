@@ -1476,6 +1476,29 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
             _stepTime = t;
             bool interrupted = !(bool)(GetMember(rt, "IsMapChanneling") ?? true);
             Debug.Log($"[OWDIAG_CHANNEL_INTERRUPT] interruptedByDamage={interrupted}");
+            // Keep any nearby wild zombie in home from interrupting the diagnostic 0.9s map-open channel!
+            try
+            {
+                object ch = GetMember(curBattle, "Character");
+                Vector3 pPos = (Vector3)GetMember(ch, "Position");
+                object loc = GetMember(curBattle, "Location");
+                var chars = GetMember(loc, "Characters") as System.Collections.IEnumerable;
+                if (chars != null)
+                {
+                    foreach (object c in chars)
+                    {
+                        if (c == ch) continue;
+                        Vector3 cp = (Vector3)GetMember(c, "Position");
+                        if ((cp - pPos).sqrMagnitude < 400f)
+                        {
+                            object stats = GetMember(c, "Stats");
+                            object zHp = stats?.GetType().GetProperty("Item")?.GetValue(stats, new object[] { "health" });
+                            zHp?.GetType().GetMethod("SetAmount", flags)?.Invoke(zHp, new object[] { 0.0 });
+                        }
+                    }
+                }
+            }
+            catch { }
             // Now start a 0.9s channel in diag so it completes and opens GlobalMap additively over live Battle!
             rtType.GetMethod("StartMapChannelAction", flags)?.Invoke(rt, new object[] { 0.9f });
         }

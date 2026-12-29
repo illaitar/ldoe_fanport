@@ -427,6 +427,7 @@ namespace Client.Core.OpenWorld
         public double ContainersLootedTimeSec;
         public CellBuildingSummary BuildingSummary = new CellBuildingSummary();
         public List<BotItemStack> StoredLoot = new List<BotItemStack>();
+        public List<int> HarvestedNodeIndices = new List<int>();
         public Dictionary<string, object> NativeLocationSnapshot;
     }
 

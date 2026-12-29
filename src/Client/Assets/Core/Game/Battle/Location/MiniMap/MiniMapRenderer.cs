@@ -31,6 +31,7 @@ namespace Assets.Core.Game.Battle.Location.MiniMap
         public Vector3 FollowPosition;
         private GameManager _manager;
         private readonly BundleLoader _loader = new BundleLoader("");
+        private bool _followOpenWorldGround;
         private static readonly int MainTex = Shader.PropertyToID("_MainTex");
 
         // PORTED_RVA: 0x4ac7054
@@ -52,6 +53,12 @@ namespace Assets.Core.Game.Battle.Location.MiniMap
                 float innerX = sizeData.ChunkScale * (float)(sizeData.ChunksCountX - 2 * sizeData.ChunkBorder);
                 float innerZ = sizeData.ChunkScale * (float)(sizeData.ChunksCountZ - 2 * sizeData.ChunkBorder);
                 CreateExitZone(innerX, innerX + 100f, innerZ, innerZ + 100f);
+            }
+            else if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && _manager?.Player?.GlobalMapMovement?.CurrentLevel == 0)
+            {
+                CreateOpenWorldGroundQuad(140f);
+                _followOpenWorldGround = true;
             }
             AttachManagerModelView();
             CallInited();
@@ -120,6 +127,46 @@ namespace Assets.Core.Game.Battle.Location.MiniMap
             {
                 CameraStand.position = FollowPosition;
             }
+            if (_followOpenWorldGround && _exitZoneObject != null)
+            {
+                Vector3 p = CameraStand.position;
+                _exitZoneObject.transform.position = new Vector3(p.x, -5f, p.z);
+            }
+        }
+
+        private void CreateOpenWorldGroundQuad(float size)
+        {
+            _exitZoneObject = new GameObject("ow_minimap_ground");
+            _exitZoneObject.transform.SetParent(_locationTransform);
+            _exitZoneObject.layer = LayerMask.NameToLayer("MiniMapObjects");
+            _exitZoneObject.transform.position = new Vector3(0f, -5f, 0f);
+            MeshFilter meshFilter = _exitZoneObject.AddComponent<MeshFilter>();
+            MeshRenderer meshRenderer = _exitZoneObject.AddComponent<MeshRenderer>();
+            meshRenderer.shadowCastingMode = ShadowCastingMode.Off;
+            meshRenderer.receiveShadows = false;
+            meshRenderer.motionVectorGenerationMode = MotionVectorGenerationMode.ForceNoMotion;
+            meshRenderer.lightProbeUsage = LightProbeUsage.Off;
+            meshRenderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            meshRenderer.sortingOrder = -1;
+            _exitZoneMaterial = new Material(_loader.Get<Shader>("shader_UnlitAlphaVertexColor"));
+            meshRenderer.sharedMaterial = _exitZoneMaterial;
+            float h = size * 0.5f;
+            _exitZoneMesh = new Mesh
+            {
+                vertices = new Vector3[]
+                {
+                    new Vector3(-h, 0f, -h),
+                    new Vector3( h, 0f, -h),
+                    new Vector3(-h, 0f,  h),
+                    new Vector3( h, 0f,  h)
+                },
+                triangles = new int[] { 0, 2, 1, 2, 3, 1 },
+                normals = new Vector3[] { Vector3.up, Vector3.up, Vector3.up, Vector3.up },
+                uv = new Vector2[] { new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f) },
+                colors = new Color[] { GameZoneColor, GameZoneColor, GameZoneColor, GameZoneColor }
+            };
+            _exitZoneMesh.RecalculateBounds();
+            meshFilter.sharedMesh = _exitZoneMesh;
         }
 
         // PORTED_RVA: 0x4ac7450

@@ -124,6 +124,18 @@ namespace Assets.Core.Models.Characters
             return character;
         }
 
+        internal CharacterModel AddAvatarWithName(string avatarId, Vector3 position, IEntity location, IEntity player, string customName, float rotation = 0f, string luid = "")
+        {
+            CharacterModel character = GenerateAvatar(avatarId, position, location, player, rotation, luid);
+            if (!string.IsNullOrEmpty(customName))
+            {
+                character.SetName(customName);
+            }
+            AddItem(character, string.Empty, null);
+            CallCreated(character);
+            return character;
+        }
+
         // PORTED_RVA: 0x5e4b464
         private CharacterModel GenerateAvatar(string avatarId, Vector3 position, IEntity location, IEntity player, float rotation = 0f, string luid = "")
         {

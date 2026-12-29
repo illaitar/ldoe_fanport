@@ -48,7 +48,14 @@ namespace Assets.Core.Game.GlobalMap
             Container.GuildButtonController?.gameObject.SetSafeActive(false);
             Container.DestinationInfoController.Init(_manager, globalMapController.GlobalMapUiController.Container.MapCameraDrag);
             Container.DangerLevelButtonController.Init(_manager);
-            Container.SwitchCharacterButtonController?.gameObject.SetSafeActive(false);
+            if (Container.SwitchCharacterButtonController != null)
+            {
+                UnityEngine.Transform swTr = Container.SwitchCharacterButtonController.transform;
+                UnityEngine.GameObject swRoot = (swTr.parent != null && swTr.parent.name == "ButtonSwitchCharacters")
+                    ? swTr.parent.gameObject
+                    : swTr.gameObject;
+                swRoot.SetSafeActive(false);
+            }
             Container.ChallengesButtonController?.gameObject.SetSafeActive(false);
             Container.EventButtonController?.gameObject.SetSafeActive(false);
             Container.InboxButton?.gameObject.SetSafeActive(false);
@@ -57,13 +64,33 @@ namespace Assets.Core.Game.GlobalMap
             Container.EndGameShopButton?.gameObject.SetSafeActive(false);
             Container.DailyLoginButton?.gameObject.SetSafeActive(false);
             Container.CurrencyController?.gameObject.SetSafeActive(false);
-            Container.BestiaryButton.Init(_manager, null);
+            Container.BestiaryButton?.Init(_manager, null);
             Container.SubscriptionsButton?.gameObject.SetSafeActive(false);
             Container.QuestsListViewController.Init(_manager, QuestsListContext.GlobalMap);
             Container.CoopPartyJoinButtonContainer?.gameObject.SetSafeActive(false);
             Container.CalendarEventsContainer?.gameObject.SetSafeActive(false);
+            HideOrphanBottomBarSeparators();
             AttachGlobalMapTransportChanged();
             InitDividers();
+        }
+
+        private void HideOrphanBottomBarSeparators()
+        {
+            UnityEngine.Transform buttonsRoot = Container.CraftButtonContoller != null
+                ? Container.CraftButtonContoller.transform.parent
+                : null;
+            if (buttonsRoot == null)
+            {
+                return;
+            }
+            for (int i = 0; i < buttonsRoot.childCount; i++)
+            {
+                UnityEngine.Transform child = buttonsRoot.GetChild(i);
+                if (child != null && (child.name == "Separator" || child.name.StartsWith("ImgSeparator")))
+                {
+                    child.gameObject.SetSafeActive(false);
+                }
+            }
         }
 
         // PORTED_RVA: 0x482c310
@@ -131,9 +158,16 @@ namespace Assets.Core.Game.GlobalMap
         // PORTED_RVA: 0x482c40c
         private void CheckEventsDividerVisibility()
         {
-            bool anyVisible = Container.EventsButtonsToListen.Any((UiButtonControllerBase uiButtonControllerBase) => uiButtonControllerBase.IsVisible);
-            Container.EventsSeparatorVisibilityStateGroup.State = anyVisible ? 1 : 0;
-            Container.EventsParentGo.SetSafeActive(anyVisible);
+            bool anyVisible = Container.EventsButtonsToListen != null
+                && Container.EventsButtonsToListen.Any((UiButtonControllerBase uiButtonControllerBase) => uiButtonControllerBase != null && uiButtonControllerBase.IsVisible);
+            if (Container.EventsSeparatorVisibilityStateGroup != null)
+            {
+                Container.EventsSeparatorVisibilityStateGroup.State = anyVisible ? 1 : 0;
+            }
+            if (Container.EventsParentGo != null)
+            {
+                Container.EventsParentGo.SetSafeActive(anyVisible);
+            }
         }
 
         // PORTED_RVA: 0x482c8bc
@@ -156,7 +190,7 @@ namespace Assets.Core.Game.GlobalMap
             {
                 Container.DailyLoginButton.Dispose();
             }
-            Container.BestiaryButton.Dispose();
+            Container.BestiaryButton?.Dispose();
             Container.QuestsListViewController.Dispose();
             _joinPartyButtonController?.Deactivate();
             _calendarPriorityEventsButtonsController?.Deactivate();

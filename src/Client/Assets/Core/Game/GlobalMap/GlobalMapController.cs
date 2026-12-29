@@ -463,7 +463,7 @@ namespace Assets.Core.Game.GlobalMap
             try { _playerController?.Detach(); } catch { }
             try { _modelView?.Dispose(); } catch { }
             try { _playerModelView?.Dispose(); } catch { }
-            try { DialogsController?.HideDialog(); DialogsController?.Dispose(); } catch { }
+            try { DialogsController?.HideDialogImmediate(); DialogsController?.DisposeAdditive(gameObject.scene); } catch { }
             try { GlobalMapUiController?.Dispose(); } catch { }
             try { Container?.GraphicsController?.Dispose(); } catch { }
             try { Container?.GlobalMapCanvasController?.Dispose(); } catch { }

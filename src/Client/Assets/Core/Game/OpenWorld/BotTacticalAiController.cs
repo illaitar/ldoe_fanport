@@ -42,8 +42,10 @@ namespace Assets.Core.Game.OpenWorld
         private bool _fledOrDead;
         private Vector3 _coverPoint;
         private GridDirection _fleeDir;
+        private Vector3 _cellCenter;
+        private GridCoord _botCell;
 
-        public void Init(OpenWorldRuntime runtime, BattleController battle, CharacterController botCtrl, BotProfile profile, bool isRaidMode)
+        public void Init(OpenWorldRuntime runtime, BattleController battle, CharacterController botCtrl, BotProfile profile, bool isRaidMode, Vector3 cellWorldCenter = default, GridCoord botCell = default)
         {
             _runtime = runtime;
             _battle = battle;
@@ -52,6 +54,8 @@ namespace Assets.Core.Game.OpenWorld
             _agent = botCtrl != null ? botCtrl.GetComponent<NavMeshAgent>() : null;
             Profile = profile;
             IsRaidMode = isRaidMode;
+            _cellCenter = cellWorldCenter;
+            _botCell = botCell.IsValid ? botCell : (runtime?.Session != null ? runtime.Session.ActiveCell : default);
             State = isRaidMode ? BotTacticalState.BreachWall : BotTacticalState.PatrolOrLoot;
             _strafeSign = (profile.BotId.GetHashCode() & 1) == 0 ? 1f : -1f;
         }
@@ -242,24 +246,26 @@ namespace Assets.Core.Game.OpenWorld
                     }
                 }
             }
-            MoveAgentTo(Vector3.zero, 4.4f);
+            MoveAgentTo(_cellCenter, 4.4f);
         }
 
         private void ExecuteFleeToBorder(Vector3 botPos)
         {
             LocationDescription desc = _battle.Location.Description;
-            float maxX = desc.MaxBorderX > 1f ? desc.MaxBorderX - 1.5f : 36f;
-            float minX = desc.MinBorderX < -1f ? desc.MinBorderX + 1.5f : -36f;
-            float maxZ = desc.MaxBorderZ > 1f ? desc.MaxBorderZ - 1.5f : 36f;
-            float minZ = desc.MinBorderZ < -1f ? desc.MinBorderZ + 1.5f : -36f;
+            float halfX = desc.MaxBorderX > 1f ? desc.MaxBorderX - 1.5f : 36f;
+            float halfZ = desc.MaxBorderZ > 1f ? desc.MaxBorderZ - 1.5f : 36f;
+            float maxX = _cellCenter.x + halfX;
+            float minX = _cellCenter.x - halfX;
+            float maxZ = _cellCenter.z + halfZ;
+            float minZ = _cellCenter.z - halfZ;
 
             Vector3 edgeTarget = botPos;
             switch (_fleeDir)
             {
-                case GridDirection.East: edgeTarget = new Vector3(maxX, 0f, botPos.z); break;
-                case GridDirection.West: edgeTarget = new Vector3(minX, 0f, botPos.z); break;
-                case GridDirection.North: edgeTarget = new Vector3(botPos.x, 0f, maxZ); break;
-                case GridDirection.South: edgeTarget = new Vector3(botPos.x, 0f, minZ); break;
+                case GridDirection.East: edgeTarget = new Vector3(maxX, 0f, Mathf.Clamp(botPos.z, minZ, maxZ)); break;
+                case GridDirection.West: edgeTarget = new Vector3(minX, 0f, Mathf.Clamp(botPos.z, minZ, maxZ)); break;
+                case GridDirection.North: edgeTarget = new Vector3(Mathf.Clamp(botPos.x, minX, maxX), 0f, maxZ); break;
+                case GridDirection.South: edgeTarget = new Vector3(Mathf.Clamp(botPos.x, minX, maxX), 0f, minZ); break;
             }
 
             MoveAgentTo(edgeTarget, 5.8f);
@@ -275,11 +281,13 @@ namespace Assets.Core.Game.OpenWorld
 
         private void ExecutePatrol(Vector3 botPos)
         {
-            // Wander softly between nearby wild resource nodes
+            // Wander softly within this bot's cell
             if (_agent != null && _agent.enabled && !_agent.pathPending && _agent.remainingDistance < 1.5f)
             {
                 float ang = (Time.time * 0.7f + Profile.BotId.GetHashCode()) % (Mathf.PI * 2f);
                 Vector3 wp = botPos + new Vector3(Mathf.Cos(ang) * 7f, 0f, Mathf.Sin(ang) * 7f);
+                wp.x = Mathf.Clamp(wp.x, _cellCenter.x - 28f, _cellCenter.x + 28f);
+                wp.z = Mathf.Clamp(wp.z, _cellCenter.z - 28f, _cellCenter.z + 28f);
                 MoveAgentTo(wp, 3.2f);
             }
         }
@@ -335,16 +343,19 @@ namespace Assets.Core.Game.OpenWorld
             float bestDist = float.MaxValue;
             TravelCapabilities caps = new TravelCapabilities { HasChopper = true };
             LocationDescription desc = _battle.Location.Description;
+            float halfX = desc.MaxBorderX > 1f ? desc.MaxBorderX : 38f;
+            float halfZ = desc.MaxBorderZ > 1f ? desc.MaxBorderZ : 38f;
+            GridCoord origin = _botCell.IsValid ? _botCell : _runtime.Session.ActiveCell;
             (GridDirection dir, float d)[] edges =
             {
-                (GridDirection.East,  Mathf.Abs(desc.MaxBorderX - pos.x)),
-                (GridDirection.West,  Mathf.Abs(pos.x - desc.MinBorderX)),
-                (GridDirection.North, Mathf.Abs(desc.MaxBorderZ - pos.z)),
-                (GridDirection.South, Mathf.Abs(pos.z - desc.MinBorderZ))
+                (GridDirection.East,  Mathf.Abs((_cellCenter.x + halfX) - pos.x)),
+                (GridDirection.West,  Mathf.Abs(pos.x - (_cellCenter.x - halfX))),
+                (GridDirection.North, Mathf.Abs((_cellCenter.z + halfZ) - pos.z)),
+                (GridDirection.South, Mathf.Abs(pos.z - (_cellCenter.z - halfZ)))
             };
             foreach (var e in edges)
             {
-                GridCoord nb = _runtime.Session.ActiveCell.Step(e.dir);
+                GridCoord nb = origin.Step(e.dir);
                 if (e.d < bestDist && GridPathfinder.CanEnterCell(_runtime.Session.World, _runtime.Session.Meta, nb, caps, out _))
                 {
                     bestDist = e.d;

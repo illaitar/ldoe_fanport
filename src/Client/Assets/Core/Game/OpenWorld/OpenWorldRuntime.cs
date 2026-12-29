@@ -110,11 +110,25 @@ namespace Assets.Core.Game.OpenWorld
         private OverlayDialogsController _savedBattleOverlayDialogs;
         private double _lastOverlayBattleHp = -1.0;
         private float _lastUnderAttackAlertTime = -10f;
+        private bool _hasSavedRenderSettings;
+        private Color _savedAmbientSky;
+        private Color _savedAmbientEquator;
+        private Color _savedAmbientGround;
+        private bool _savedFogEnabled;
+        private Color _savedFogColor;
+        private FogMode _savedFogMode;
+        private float _savedFogStart;
+        private float _savedFogEnd;
+        private float _savedFogDensity;
+        private readonly List<Canvas> _disabledBattleCanvases = new List<Canvas>();
+        private readonly List<Camera> _disabledBattleCameras = new List<Camera>();
 
-        // Deferred zero-hitch save state for seamless cell crossings
+        // Deferred zero-hitch save state for seamless cell crossings & streamed cell harvests
         private float _deferredSaveDueTime = -1f;
         private GridCoord _deferredVisitedCell = new GridCoord(-1, -1);
         private bool _deferredOriginDirty;
+        private readonly Dictionary<GridCoord, HashSet<int>> _pendingHarvestedNodes = new Dictionary<GridCoord, HashSet<int>>();
+        private readonly Dictionary<GridCoord, HashSet<int>> _knownHarvestedCache = new Dictionary<GridCoord, HashSet<int>>();
         private Task _bgSaveTask;
 
         public void SetPendingGoToCell(GridCoord cell, FastTravelPlan plan)
@@ -407,6 +421,7 @@ namespace Assets.Core.Game.OpenWorld
             _savedBattleDialogs = Manager.ModelView.DialogsModel.Dialogs;
             _savedBattleOverlayDialogs = Manager.ModelView.DialogsModel.OverlayDialogs;
             _lastOverlayBattleHp = CurrentBattle?.Character?.Stats["health"]?.GetAmount() ?? 100.0;
+            SaveBattleRenderSettings();
 
             // Hide Battle HUD canvas & pause Dpad movement while keeping Battle.unity 100% LIVE (zombies/bots still attack!)
             SetBattleUiVisibleForMapOverlay(false);
@@ -548,7 +563,11 @@ namespace Assets.Core.Game.OpenWorld
             // Restore Battle's DialogsController, OverlayDialogs, InputState, HUD & lighting (ZERO reload!)
             if (Manager?.ModelView?.DialogsModel != null)
             {
-                if (_savedBattleDialogs != null) Manager.ModelView.DialogsModel.SetDialogs(_savedBattleDialogs);
+                if (_savedBattleDialogs != null)
+                {
+                    Manager.ModelView.DialogsModel.SetDialogs(_savedBattleDialogs);
+                    _savedBattleDialogs.RebindCachedDialogs();
+                }
                 if (_savedBattleOverlayDialogs != null) Manager.ModelView.DialogsModel.SetOverlayDialogs(_savedBattleOverlayDialogs);
             }
             _savedBattleDialogs = null;
@@ -556,28 +575,217 @@ namespace Assets.Core.Game.OpenWorld
 
             if (!skipRestoreBattleUi && CurrentBattle != null)
             {
+                RestoreBattleRenderSettings();
                 SetBattleUiVisibleForMapOverlay(true);
                 Manager?.Context?.InputModel?.StateMachine?.SetState(InputState.Battle);
-                try { CurrentBattle.SunLightController?.SetFogEnabled(true); } catch { }
+                try { CurrentBattle.SunLightController?.SetFogEnabled(_savedFogEnabled); } catch { }
             }
 
             Debug.Log("[OpenWorld64] Closed additive GlobalMap overlay (returned cleanly to live Battle.unity)");
         }
 
-        private void SetBattleUiVisibleForMapOverlay(bool visible)
+        private void SaveBattleRenderSettings()
         {
-            if (CurrentBattle?.BattleUiController?.Container == null) return;
-            var ui = CurrentBattle.BattleUiController.Container;
-            if (ui.MainCanvas != null) ui.MainCanvas.enabled = visible;
-            if (ui.HudCanvas != null) ui.HudCanvas.enabled = visible;
+            _hasSavedRenderSettings = true;
+            _savedAmbientSky = RenderSettings.ambientSkyColor;
+            _savedAmbientEquator = RenderSettings.ambientEquatorColor;
+            _savedAmbientGround = RenderSettings.ambientGroundColor;
+            _savedFogEnabled = RenderSettings.fog;
+            _savedFogColor = RenderSettings.fogColor;
+            _savedFogMode = RenderSettings.fogMode;
+            _savedFogStart = RenderSettings.fogStartDistance;
+            _savedFogEnd = RenderSettings.fogEndDistance;
+            _savedFogDensity = RenderSettings.fogDensity;
+        }
+
+        private void RestoreBattleRenderSettings()
+        {
+            if (!_hasSavedRenderSettings) return;
+            _hasSavedRenderSettings = false;
+            RenderSettings.ambientSkyColor = _savedAmbientSky;
+            RenderSettings.ambientEquatorColor = _savedAmbientEquator;
+            RenderSettings.ambientGroundColor = _savedAmbientGround;
+            RenderSettings.fog = _savedFogEnabled;
+            RenderSettings.fogColor = _savedFogColor;
+            RenderSettings.fogMode = _savedFogMode;
+            RenderSettings.fogStartDistance = _savedFogStart;
+            RenderSettings.fogEndDistance = _savedFogEnd;
+            RenderSettings.fogDensity = _savedFogDensity;
+        }
+
+        public HashSet<int> GetKnownHarvestedNodes(GridCoord coord)
+        {
+            if (Session == null || !coord.IsValid) return null;
+            if (!_knownHarvestedCache.TryGetValue(coord, out HashSet<int> set))
+            {
+                set = new HashSet<int>();
+                try
+                {
+                    CellBlueprint bp = Session.World.GetCell(coord);
+                    CellSaveEnvelope env = Session.Store.LoadCell(coord.X, coord.Y);
+                    if (env != null)
+                    {
+                        CellDiskStore.ApplyAbsenceRegen(env, bp, Session.Meta.WorldTimeSec);
+                        if (env.HarvestedNodeIndices != null)
+                        {
+                            for (int i = 0; i < env.HarvestedNodeIndices.Count; i++)
+                                set.Add(env.HarvestedNodeIndices[i]);
+                        }
+                    }
+                }
+                catch { }
+                _knownHarvestedCache[coord] = set;
+            }
+            return set;
+        }
+
+        public void ScheduleStreamedCellHarvestSave(GridCoord coord, int nodeIndex)
+        {
+            if (Session == null || !coord.IsValid || nodeIndex < 0) return;
+            HashSet<int> known = GetKnownHarvestedNodes(coord);
+            known?.Add(nodeIndex);
+
+            if (!_pendingHarvestedNodes.TryGetValue(coord, out HashSet<int> dirtySet))
+            {
+                dirtySet = new HashSet<int>();
+                _pendingHarvestedNodes[coord] = dirtySet;
+            }
+            dirtySet.Add(nodeIndex);
+            _deferredSaveDueTime = Time.unscaledTime + 1.8f;
+        }
+
+        private void OnApplicationQuit()
+        {
             try
             {
+                if (_bgSaveTask != null && !_bgSaveTask.IsCompleted)
+                {
+                    _bgSaveTask.Wait(1500);
+                }
+                FlushPendingHarvestsSync();
+                if (CurrentBattle != null)
+                {
+                    SaveActiveBattleCell(CurrentBattle);
+                }
+                if (Session != null)
+                {
+                    if (_deferredVisitedCell.IsValid)
+                    {
+                        Session.PersistCellVisitAndMeta(_deferredVisitedCell);
+                        _deferredVisitedCell = new GridCoord(-1, -1);
+                    }
+                    else
+                    {
+                        Session.SaveMeta();
+                    }
+                }
+                Manager?.SyncGameManager?.SaveOfflineEnergy();
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[OpenWorld64] OnApplicationQuit flush warning: {ex.Message}");
+            }
+        }
+
+        private void FlushPendingHarvestsSync()
+        {
+            if (Session == null || _pendingHarvestedNodes.Count == 0) return;
+            foreach (var kv in _pendingHarvestedNodes)
+            {
+                PersistHarvestedNodesForCell(Session, kv.Key, kv.Value);
+            }
+            _pendingHarvestedNodes.Clear();
+        }
+
+        private static void PersistHarvestedNodesForCell(OpenWorldSession session, GridCoord coord, HashSet<int> newlyHarvested)
+        {
+            if (session == null || newlyHarvested == null || newlyHarvested.Count == 0) return;
+            CellBlueprint bp = session.World.GetCell(coord);
+            CellSaveEnvelope env = session.Store.LoadOrCreateCell(bp, session.Meta.WorldTimeSec);
+            if (env.HarvestedNodeIndices == null) env.HarvestedNodeIndices = new List<int>();
+            foreach (int idx in newlyHarvested)
+            {
+                if (!env.HarvestedNodeIndices.Contains(idx))
+                    env.HarvestedNodeIndices.Add(idx);
+            }
+            env.LastVisitedWorldTimeSec = session.Meta.WorldTimeSec;
+            session.Store.SaveCell(env);
+        }
+
+        private void SetBattleUiVisibleForMapOverlay(bool visible)
+        {
+            if (CurrentBattle == null) return;
+
+            if (!visible)
+            {
+                _disabledBattleCanvases.Clear();
+                _disabledBattleCameras.Clear();
+                try { CurrentBattle.BattleUiController?.EnableUi(false); } catch { }
+
+                Scene battleScene = CurrentBattle.gameObject.scene;
+                if (battleScene.IsValid())
+                {
+                    GameObject[] roots = battleScene.GetRootGameObjects();
+                    for (int r = 0; r < roots.Length; r++)
+                    {
+                        Canvas[] canvases = roots[r].GetComponentsInChildren<Canvas>(true);
+                        for (int i = 0; i < canvases.Length; i++)
+                        {
+                            if (canvases[i] != null && canvases[i].enabled)
+                            {
+                                canvases[i].enabled = false;
+                                _disabledBattleCanvases.Add(canvases[i]);
+                            }
+                        }
+
+                        Camera[] cams = roots[r].GetComponentsInChildren<Camera>(true);
+                        for (int i = 0; i < cams.Length; i++)
+                        {
+                            if (cams[i] != null && cams[i].enabled)
+                            {
+                                cams[i].enabled = false;
+                                _disabledBattleCameras.Add(cams[i]);
+                            }
+                        }
+                    }
+                }
+            }
+            else
+            {
+                for (int i = 0; i < _disabledBattleCameras.Count; i++)
+                {
+                    if (_disabledBattleCameras[i] != null) _disabledBattleCameras[i].enabled = true;
+                }
+                _disabledBattleCameras.Clear();
+
+                for (int i = 0; i < _disabledBattleCanvases.Count; i++)
+                {
+                    if (_disabledBattleCanvases[i] != null) _disabledBattleCanvases[i].enabled = true;
+                }
+                _disabledBattleCanvases.Clear();
+
+                try
+                {
+                    if (CurrentBattle.BattleUiController?.Container != null)
+                    {
+                        var ui = CurrentBattle.BattleUiController.Container;
+                        if (ui.MainCanvas != null) ui.MainCanvas.enabled = true;
+                        if (ui.HudCanvas != null) ui.HudCanvas.enabled = true;
+                    }
+                    CurrentBattle.BattleUiController?.EnableUi(true);
+                }
+                catch { }
+            }
+
+            if (CurrentBattle.BattleUiController?.Container == null) return;
+            try
+            {
+                var ui = CurrentBattle.BattleUiController.Container;
                 var dpadEither = ui.MainUiController?.TryGetUiItem<DpadController>("dpad_controller");
                 if (dpadEither != null && dpadEither.IsRight && dpadEither.AsRight != null)
                 {
                     dpadEither.AsRight.SetInteractable(visible);
-                    if (!visible) dpadEither.AsRight.SetEnabled(false);
-                    else dpadEither.AsRight.SetEnabled(true);
+                    dpadEither.AsRight.SetEnabled(visible);
                 }
             }
             catch { }
@@ -863,6 +1071,14 @@ namespace Assets.Core.Game.OpenWorld
             bool saveOrigin = _deferredOriginDirty;
             _deferredVisitedCell = new GridCoord(-1, -1);
             _deferredOriginDirty = false;
+            Dictionary<GridCoord, HashSet<int>> harvestsSnapshot = null;
+            if (_pendingHarvestedNodes.Count > 0)
+            {
+                harvestsSnapshot = new Dictionary<GridCoord, HashSet<int>>(_pendingHarvestedNodes.Count);
+                foreach (var kv in _pendingHarvestedNodes)
+                    harvestsSnapshot[kv.Key] = new HashSet<int>(kv.Value);
+                _pendingHarvestedNodes.Clear();
+            }
 
             // Capture lightweight snapshot strings on main thread ONLY if origin cell was left, then write on background thread!
             string rawLocJson = null;
@@ -924,6 +1140,11 @@ namespace Assets.Core.Game.OpenWorld
                     if (visited.IsValid)
                     {
                         sessionRef.PersistCellVisitAndMeta(visited);
+                    }
+                    if (harvestsSnapshot != null)
+                    {
+                        foreach (var kv in harvestsSnapshot)
+                            PersistHarvestedNodesForCell(sessionRef, kv.Key, kv.Value);
                     }
                 }
                 catch (Exception ex)
@@ -1517,6 +1738,7 @@ namespace Assets.Core.Game.OpenWorld
             {
                 var res = Manager.SyncGameManager.Models.UserModel.Resources["energy"];
                 res.Amount = Math.Max(0L, res.Amount - cost);
+                Manager.SyncGameManager?.SaveOfflineEnergy();
             }
             catch (Exception ex)
             {

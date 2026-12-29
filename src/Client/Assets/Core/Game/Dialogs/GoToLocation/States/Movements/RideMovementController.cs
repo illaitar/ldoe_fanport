@@ -74,6 +74,12 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
                 return;
             }
             int timeSec = (int)(Distance / _transportModel.TransportDescription.RideSpeed);
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToPlan != null)
+            {
+                var plan = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToPlan;
+                timeSec = Mathf.CeilToInt(Mathf.Clamp((float)plan.WeightedDistance * 0.35f, 1.0f, 2.0f));
+            }
             _timeLabel.text = timeSec > 0 ? TextHelper.ParsTime(timeSec) : string.Empty;
         }
 

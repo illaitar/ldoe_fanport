@@ -34,7 +34,7 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
             {
                 var plan = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToPlan;
                 boostPrice = plan.RunEnergyCost;
-                timeSec = (int)plan.RunSimTimeSec;
+                timeSec = Mathf.CeilToInt(Mathf.Clamp((float)plan.WeightedDistance * 0.50f, 1.2f, 2.6f));
             }
             _timeLabel.text = timeSec > 0 ? TextHelper.ParsTime(timeSec) : string.Empty;
             _priceRoot.SetActive(boostPrice != 0);

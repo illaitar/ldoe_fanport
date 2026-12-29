@@ -39,6 +39,7 @@ namespace Assets.Core.Game.OpenWorld
         {
             public ResourceObjectModel Model;
             public LocationResourceController View;
+            public Action<int, int> AmountHandler;
         }
 
         private struct PendingMobSpawn
@@ -56,6 +57,7 @@ namespace Assets.Core.Game.OpenWorld
             public CellBlueprint Blueprint;
             public Vector3 WorldCenter;
             public GameObject Root;
+            public MeshRenderer GroundRenderer;
             public readonly List<Mesh> OwnedMeshes = new List<Mesh>();
             public readonly List<SpawnedResourcePair> SpawnedResources = new List<SpawnedResourcePair>();
             public readonly List<CharacterModel> SpawnedMobs = new List<CharacterModel>();
@@ -69,9 +71,16 @@ namespace Assets.Core.Game.OpenWorld
         private GameObject _streamRoot;
         private GameObject _continuousGroundObj;
         private Material _fallbackChunkMat;
+        private Material _barrierRockMat;
+        private Material _barrierWinterRockMat;
+        private Material _barrierWallMat;
+        private Material _barrierOceanMat;
+        private Material _barrierSwampWaterMat;
         private Material _groundMat;
         private Material _grassMat;
 
+        private readonly Dictionary<BiomeType, Material> _biomeGroundMats = new Dictionary<BiomeType, Material>();
+        private readonly List<AsyncOperationHandle<Texture2D>> _loadedTextureHandles = new List<AsyncOperationHandle<Texture2D>>();
         private readonly Dictionary<string, List<ResourcePrefabEntry>> _resourcePrefabs = new Dictionary<string, List<ResourcePrefabEntry>>(StringComparer.Ordinal);
         private readonly List<AsyncOperationHandle<GameObject>> _loadedPrefabHandles = new List<AsyncOperationHandle<GameObject>>();
         private readonly Dictionary<GridCoord, StreamedCellEntry> _streamedCells = new Dictionary<GridCoord, StreamedCellEntry>();
@@ -125,6 +134,23 @@ namespace Assets.Core.Game.OpenWorld
             _fallbackChunkMat.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
             _fallbackChunkMat.SetInt("_Cull", (int)CullMode.Back);
             _fallbackChunkMat.SetInt("_ZWrite", 1);
+
+            Shader litShader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Universal Render Pipeline/Simple Lit") ?? shader;
+            _barrierRockMat = CreateBarrierLitMaterial(litShader, new Color(0.39f, 0.37f, 0.34f, 1f), 0.18f);
+            _barrierWinterRockMat = CreateBarrierLitMaterial(litShader, new Color(0.68f, 0.74f, 0.80f, 1f), 0.25f);
+            _barrierWallMat = CreateBarrierLitMaterial(litShader, new Color(0.50f, 0.51f, 0.53f, 1f), 0.12f);
+            _barrierOceanMat = CreateBarrierLitMaterial(litShader, new Color(0.11f, 0.34f, 0.50f, 1f), 0.72f);
+            _barrierSwampWaterMat = CreateBarrierLitMaterial(litShader, new Color(0.19f, 0.28f, 0.17f, 1f), 0.55f);
+        }
+
+        private static Material CreateBarrierLitMaterial(Shader s, Color color, float smoothness)
+        {
+            Material m = new Material(s);
+            if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", color);
+            else if (m.HasProperty("_Color")) m.SetColor("_Color", color);
+            if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", smoothness);
+            if (m.HasProperty("_Metallic")) m.SetFloat("_Metallic", 0f);
+            return m;
         }
 
         public Vector3 CellToBattleWorld(GridCoord c)
@@ -340,6 +366,13 @@ namespace Assets.Core.Game.OpenWorld
                 {
                     string addr = v.Addressables[a];
                     if (string.IsNullOrEmpty(addr)) continue;
+                    string al = addr.ToLowerInvariant();
+                    if (group == "pine" && (al.Contains("winter") || al.Contains("snow") || al.Contains("ice") || al.Contains("frost")
+                        || al.Contains("oak") || al.Contains("swamp") || al.Contains("ash") || al.Contains("palm")
+                        || al.Contains("dead") || al.Contains("dry") || al.Contains("burnt") || al.Contains("xmas")))
+                    {
+                        continue;
+                    }
                     bool dup = false;
                     for (int j = 0; j < list.Count; j++) if (list[j].addr == addr) { dup = true; break; }
                     if (!dup) list.Add((id, d, v, addr));
@@ -362,21 +395,25 @@ namespace Assets.Core.Game.OpenWorld
                     continue;
                 }
 
-                if (low.Contains("pine") || (low.Contains("tree") && !low.Contains("oak") && !low.Contains("ash") && !low.Contains("winter") && !low.Contains("snow") && !low.Contains("swamp") && !low.Contains("palm") && !low.Contains("dead") && !low.Contains("dry") && !low.Contains("burnt")))
+                if ((low.Contains("winter") || low.Contains("snow") || low.Contains("frost") || low.Contains("ice"))
+                    && (low.Contains("tree") || low.Contains("pine")))
                 {
-                    TryAdd("pine", id, desc, view);
+                    TryAdd("winter_tree", id, desc, view);
                 }
                 else if (low.Contains("oak"))
                 {
                     TryAdd("oak", id, desc, view);
                 }
-                else if ((low.Contains("winter") || low.Contains("snow")) && low.Contains("tree"))
-                {
-                    TryAdd("winter_tree", id, desc, view);
-                }
                 else if ((low.Contains("ash") || low.Contains("swamp")) && low.Contains("tree"))
                 {
                     TryAdd("swamp_tree", id, desc, view);
+                }
+                else if ((low.Contains("pine") || low.Contains("tree"))
+                    && !low.Contains("winter") && !low.Contains("snow") && !low.Contains("frost") && !low.Contains("ice")
+                    && !low.Contains("oak") && !low.Contains("ash") && !low.Contains("swamp") && !low.Contains("palm")
+                    && !low.Contains("dead") && !low.Contains("dry") && !low.Contains("burnt"))
+                {
+                    TryAdd("pine", id, desc, view);
                 }
                 else if (low.Contains("iron"))
                 {
@@ -473,7 +510,111 @@ namespace Assets.Core.Game.OpenWorld
                     _resourcePopulateQueue.Enqueue(entry);
                 }
             }
+
+            // Also preload authentic LDOE biome ground layer textures (Winter/Swamp/Oak/Quarry) off the main hitch path!
+            yield return StartCoroutine(PreloadBiomeGroundMaterialsRoutine());
             _preloadCoroutine = null;
+        }
+
+        private IEnumerator PreloadBiomeGroundMaterialsRoutine()
+        {
+            if (!IsActiveInBattle || _groundMat == null) yield break;
+            var locViews = _activeBattle?.Manager?.References?.LocationsView;
+            var groundSets = _activeBattle?.Manager?.References?.GroundSettings;
+            var player = _activeBattle?.Manager?.Player;
+            if (locViews == null || groundSets == null || player == null) yield break;
+
+            (BiomeType biome, string tplId)[] targets =
+            {
+                (BiomeType.SnowyPine, "tier_02_winter_normal_forest"),
+                (BiomeType.CopperQuarry, "tier_02_winter_normal_forest"),
+                (BiomeType.AshSwamp, "tier_03_normal_swamp"),
+                (BiomeType.OakForest, "tier_02_oak_normal_forest"),
+                (BiomeType.LimestoneQuarry, "normal_rocks"),
+                (BiomeType.UrbanRuins, "normal_rocks")
+            };
+
+            var pending = new List<(BiomeType biome, AsyncOperationHandle<Texture2D> l0, AsyncOperationHandle<Texture2D> l1, AsyncOperationHandle<Texture2D> l2)>();
+            for (int i = 0; i < targets.Length; i++)
+            {
+                var (biome, tplId) = targets[i];
+                if (_biomeGroundMats.ContainsKey(biome)) continue;
+                if (!locViews.TryGetValue(tplId, out LocationViewDescription lv) || lv?.GroundSettings == null) continue;
+                string gsId = lv.GroundSettings.CalcGroundSettingsId(player, null);
+                if (string.IsNullOrEmpty(gsId) || !groundSets.TryGetValue(gsId, out GroundSettingsDescription gsd) || gsd?.MaterialSettings == null) continue;
+                var ms = gsd.MaterialSettings;
+                if (string.IsNullOrEmpty(ms.Layer0TexPathAddressable)) continue;
+
+                try
+                {
+                    var h0 = Addressables.LoadAssetAsync<Texture2D>(ms.Layer0TexPathAddressable);
+                    _loadedTextureHandles.Add(h0);
+                    AsyncOperationHandle<Texture2D> h1 = default;
+                    AsyncOperationHandle<Texture2D> h2 = default;
+                    if (!string.IsNullOrEmpty(ms.Layer1TexPathAddressable))
+                    {
+                        h1 = Addressables.LoadAssetAsync<Texture2D>(ms.Layer1TexPathAddressable);
+                        _loadedTextureHandles.Add(h1);
+                    }
+                    if (!string.IsNullOrEmpty(ms.Layer2TexPathAddressable))
+                    {
+                        h2 = Addressables.LoadAssetAsync<Texture2D>(ms.Layer2TexPathAddressable);
+                        _loadedTextureHandles.Add(h2);
+                    }
+                    pending.Add((biome, h0, h1, h2));
+                }
+                catch { }
+            }
+
+            if (pending.Count == 0) yield break;
+
+            float deadline = Time.realtimeSinceStartup + 2.5f;
+            while (IsActiveInBattle && Time.realtimeSinceStartup < deadline)
+            {
+                bool allDone = true;
+                for (int i = 0; i < pending.Count; i++)
+                {
+                    if (!pending[i].l0.IsDone
+                        || (pending[i].l1.IsValid() && !pending[i].l1.IsDone)
+                        || (pending[i].l2.IsValid() && !pending[i].l2.IsDone))
+                    {
+                        allDone = false;
+                        break;
+                    }
+                }
+                if (allDone) break;
+                yield return null;
+            }
+
+            if (!IsActiveInBattle || _groundMat == null) yield break;
+
+            int matsBuilt = 0;
+            for (int i = 0; i < pending.Count; i++)
+            {
+                var p = pending[i];
+                if (!p.l0.IsDone || p.l0.Status != AsyncOperationStatus.Succeeded || p.l0.Result == null) continue;
+                Material cloned = new Material(_groundMat);
+                if (cloned.HasProperty("_Layer0")) cloned.SetTexture("_Layer0", p.l0.Result);
+                if (p.l1.IsValid() && p.l1.IsDone && p.l1.Status == AsyncOperationStatus.Succeeded && p.l1.Result != null && cloned.HasProperty("_Layer1"))
+                    cloned.SetTexture("_Layer1", p.l1.Result);
+                if (p.l2.IsValid() && p.l2.IsDone && p.l2.Status == AsyncOperationStatus.Succeeded && p.l2.Result != null && cloned.HasProperty("_Layer2"))
+                    cloned.SetTexture("_Layer2", p.l2.Result);
+                _biomeGroundMats[p.biome] = cloned;
+                matsBuilt++;
+            }
+
+            if (matsBuilt > 0)
+            {
+                foreach (StreamedCellEntry entry in _streamedCells.Values)
+                {
+                    if (!entry.PendingUnload && entry.GroundRenderer != null
+                        && _biomeGroundMats.TryGetValue(entry.Blueprint.Biome, out Material bMat))
+                    {
+                        entry.GroundRenderer.sharedMaterial = bMat;
+                    }
+                }
+                Debug.Log($"[OpenWorldSeamless] Preloaded {matsBuilt} biome-specific LDOE ground materials.");
+            }
         }
 
         private void Enqueue3x3Around(GridCoord center)
@@ -607,6 +748,10 @@ namespace Assets.Core.Game.OpenWorld
                 int last = entry.SpawnedResources.Count - 1;
                 SpawnedResourcePair pair = entry.SpawnedResources[last];
                 entry.SpawnedResources.RemoveAt(last);
+                if (pair.Model != null && pair.AmountHandler != null)
+                {
+                    pair.Model.OnAmountChanged -= pair.AmountHandler;
+                }
                 if (objs != null && pair.Model != null)
                 {
                     objs.LocationResources.Remove(pair.Model);
@@ -705,6 +850,7 @@ namespace Assets.Core.Game.OpenWorld
             float usableZ = CellSpanZ * 0.44f;
             var placed = new List<Vector2>(targetCount);
             var objs = _activeBattle.LocationController?.ObjectsCollection;
+            HashSet<int> harvestedNodes = _runtime?.GetKnownHarvestedNodes(bp.Coord);
             int spawnedThisFrame = 0;
 
             for (int i = 0; i < targetCount; i++)
@@ -730,6 +876,8 @@ namespace Assets.Core.Game.OpenWorld
                 if (chosen.Prefab == null || chosen.Desc == null) continue;
 
                 placed.Add(new Vector2(rx, rz));
+                if (harvestedNodes != null && harvestedNodes.Contains(i)) continue;
+
                 Vector3 worldPos = entry.WorldCenter + new Vector3(rx, 0f, rz);
                 float yaw = ((h >> 24) & 255) * (360f / 255f);
                 Vector2 scRange = chosen.View != null ? chosen.View.Scale : new Vector2(0.92f, 1.12f);
@@ -744,6 +892,16 @@ namespace Assets.Core.Game.OpenWorld
                     };
                     ResourceObjectModel model = new ResourceObjectModel(chosen.ResourceId, chosen.Desc, initNode);
                     model.SetUId($"ow_res_{bp.Gx}_{bp.Gy}_{i}");
+                    GridCoord cellCoord = bp.Coord;
+                    int nodeIdx = i;
+                    Action<int, int> harvestHandler = (oldAmt, newAmt) =>
+                    {
+                        if (newAmt <= 0)
+                        {
+                            _runtime?.ScheduleStreamedCellHarvestSave(cellCoord, nodeIdx);
+                        }
+                    };
+                    model.OnAmountChanged += harvestHandler;
 
                     GameObject go = Instantiate(chosen.Prefab, entry.Root.transform);
                     go.name = $"OWRes_{chosen.ResourceId}_{i}";
@@ -762,7 +920,7 @@ namespace Assets.Core.Game.OpenWorld
                             objs.LocationResources[model] = lrc;
                             objs.AddToMain(model, lrc);
                         }
-                        entry.SpawnedResources.Add(new SpawnedResourcePair { Model = model, View = lrc });
+                        entry.SpawnedResources.Add(new SpawnedResourcePair { Model = model, View = lrc, AmountHandler = harvestHandler });
                     }
                 }
                 catch (Exception ex)
@@ -870,13 +1028,18 @@ namespace Assets.Core.Game.OpenWorld
             int shadowLayer = LayerMask.NameToLayer("ShadowCasterDynamic");
             if (shadowLayer < 0) shadowLayer = 0;
 
+            Material cellGroundMat = _biomeGroundMats.TryGetValue(bp.Biome, out Material bMat)
+                ? bMat
+                : (_groundMat != null ? _groundMat : _fallbackChunkMat);
+
             GameObject groundGo = ProceduralHelper.CreateEmptyGameObject(
-                _groundMat != null ? _groundMat : _fallbackChunkMat,
+                cellGroundMat,
                 "Ground",
                 shadowLayer,
                 false,
                 true);
             groundGo.transform.SetParent(entry.Root.transform, false);
+            entry.GroundRenderer = groundGo.GetComponent<MeshRenderer>();
 
             Mesh mesh = ProceduralHelper.GeneratePlaneMesh(groundGo, res, res, CellSpanX, CellSpanZ);
             entry.OwnedMeshes.Add(mesh);
@@ -1011,31 +1174,43 @@ namespace Assets.Core.Game.OpenWorld
             List<Color32> cols = new List<Color32>(512);
             List<int> tris = new List<int>(768);
 
+            Material barrierMat = _fallbackChunkMat;
             if (bp.Barrier == BarrierType.MountainRidge || bp.Barrier == BarrierType.WorldEdge)
             {
-                Color cliff = bp.Region == RegionId.NorthOakWinter
-                    ? new Color(0.55f, 0.60f, 0.66f, 1f)
-                    : new Color(0.36f, 0.34f, 0.32f, 1f);
-                for (int i = -2; i <= 2; i++)
+                barrierMat = bp.Region == RegionId.NorthOakWinter ? _barrierWinterRockMat : _barrierRockMat;
+                Color cliff = Color.white;
+                System.Random rng = new System.Random(bp.CellSeed ^ 0x3A17B);
+                for (int i = -3; i <= 3; i++)
                 {
-                    AddBox(verts, cols, tris, new Vector3(i * (CellSpanX * 0.19f), 5.5f, 0f), new Vector3(CellSpanX * 0.22f, 11f, CellSpanZ * 0.65f), cliff);
+                    float px = i * (CellSpanX * 0.135f) + ((float)rng.NextDouble() - 0.5f) * 3.5f;
+                    float pz = ((float)rng.NextDouble() - 0.5f) * (CellSpanZ * 0.25f);
+                    float h = 8.5f + (float)rng.NextDouble() * 7.5f;
+                    float w = CellSpanX * (0.16f + (float)rng.NextDouble() * 0.08f);
+                    float d = CellSpanZ * (0.42f + (float)rng.NextDouble() * 0.22f);
+                    AddBox(verts, cols, tris, new Vector3(px, h * 0.5f - 0.2f, pz), new Vector3(w, h, d), cliff);
+                    AddBox(verts, cols, tris, new Vector3(px + w * 0.2f, h * 0.25f, pz + d * 0.28f), new Vector3(w * 0.7f, h * 0.5f, d * 0.45f), cliff);
                 }
             }
             else if (bp.Barrier == BarrierType.ConcreteWall)
             {
-                AddBox(verts, cols, tris, new Vector3(0f, 3.2f, 0f), new Vector3(5.5f, 6.4f, CellSpanZ * 0.98f), new Color(0.45f, 0.46f, 0.48f, 1f));
+                barrierMat = _barrierWallMat;
+                AddBox(verts, cols, tris, new Vector3(0f, 3.0f, 0f), new Vector3(4.2f, 6.0f, CellSpanZ * 0.98f), Color.white);
+                AddBox(verts, cols, tris, new Vector3(0f, 6.15f, 0f), new Vector3(4.8f, 0.45f, CellSpanZ * 0.99f), Color.white);
+                for (int p = -3; p <= 3; p++)
+                {
+                    float pz = p * (CellSpanZ * 0.145f);
+                    AddBox(verts, cols, tris, new Vector3(0f, 3.3f, pz), new Vector3(5.6f, 6.6f, 2.2f), Color.white);
+                }
             }
             else if (bp.Barrier == BarrierType.OceanWater || bp.Barrier == BarrierType.SwampRiver)
             {
-                Color water = bp.Barrier == BarrierType.OceanWater
-                    ? new Color(0.11f, 0.34f, 0.48f, 1f)
-                    : new Color(0.18f, 0.26f, 0.17f, 1f);
+                barrierMat = bp.Barrier == BarrierType.OceanWater ? _barrierOceanMat : _barrierSwampWaterMat;
                 AddQuad(verts, cols, tris,
-                    new Vector3(-CellSpanX * 0.5f, 0.15f, -CellSpanZ * 0.5f),
-                    new Vector3(-CellSpanX * 0.5f, 0.15f,  CellSpanZ * 0.5f),
-                    new Vector3( CellSpanX * 0.5f, 0.15f,  CellSpanZ * 0.5f),
-                    new Vector3( CellSpanX * 0.5f, 0.15f, -CellSpanZ * 0.5f),
-                    water);
+                    new Vector3(-CellSpanX * 0.5f, 0.12f, -CellSpanZ * 0.5f),
+                    new Vector3(-CellSpanX * 0.5f, 0.12f,  CellSpanZ * 0.5f),
+                    new Vector3( CellSpanX * 0.5f, 0.12f,  CellSpanZ * 0.5f),
+                    new Vector3( CellSpanX * 0.5f, 0.12f, -CellSpanZ * 0.5f),
+                    Color.white);
             }
 
             if (verts.Count > 0)
@@ -1050,7 +1225,11 @@ namespace Assets.Core.Game.OpenWorld
                 m.RecalculateBounds();
                 entry.OwnedMeshes.Add(m);
                 visGo.AddComponent<MeshFilter>().sharedMesh = m;
-                visGo.AddComponent<MeshRenderer>().sharedMaterial = _fallbackChunkMat;
+                MeshRenderer mr = visGo.AddComponent<MeshRenderer>();
+                mr.sharedMaterial = barrierMat != null ? barrierMat : _fallbackChunkMat;
+                mr.shadowCastingMode = bp.Barrier == BarrierType.OceanWater || bp.Barrier == BarrierType.SwampRiver
+                    ? ShadowCastingMode.Off
+                    : ShadowCastingMode.On;
             }
         }
 
@@ -1138,6 +1317,46 @@ namespace Assets.Core.Game.OpenWorld
                 }
             }
 
+            // Bridge OriginCell's outer ChunkBorder strip (~11m) on every passable edge so mobs/bots never snag on the seam!
+            float halfX = CellSpanX * 0.5f;
+            float halfZ = CellSpanZ * 0.5f;
+            const float stripW = 12.0f;
+            if (Mathf.Abs(center.X - OriginCell.X) <= 1 && Mathf.Abs(center.Y - OriginCell.Y) <= 1)
+            {
+                if (GridPathfinder.CanEnterCell(_runtime.Session.World, _runtime.Session.Meta, OriginCell.Step(GridDirection.East), caps, out _))
+                {
+                    sources.Add(new NavMeshBuildSource
+                    {
+                        shape = NavMeshBuildSourceShape.Mesh, sourceObject = quad, area = 0,
+                        transform = Matrix4x4.TRS(new Vector3(halfX - stripW, 0f, -halfZ), Quaternion.identity, new Vector3(stripW + 1.5f, 1f, CellSpanZ))
+                    });
+                }
+                if (GridPathfinder.CanEnterCell(_runtime.Session.World, _runtime.Session.Meta, OriginCell.Step(GridDirection.West), caps, out _))
+                {
+                    sources.Add(new NavMeshBuildSource
+                    {
+                        shape = NavMeshBuildSourceShape.Mesh, sourceObject = quad, area = 0,
+                        transform = Matrix4x4.TRS(new Vector3(-halfX - 1.5f, 0f, -halfZ), Quaternion.identity, new Vector3(stripW + 1.5f, 1f, CellSpanZ))
+                    });
+                }
+                if (GridPathfinder.CanEnterCell(_runtime.Session.World, _runtime.Session.Meta, OriginCell.Step(GridDirection.North), caps, out _))
+                {
+                    sources.Add(new NavMeshBuildSource
+                    {
+                        shape = NavMeshBuildSourceShape.Mesh, sourceObject = quad, area = 0,
+                        transform = Matrix4x4.TRS(new Vector3(-halfX, 0f, halfZ - stripW), Quaternion.identity, new Vector3(CellSpanX, 1f, stripW + 1.5f))
+                    });
+                }
+                if (GridPathfinder.CanEnterCell(_runtime.Session.World, _runtime.Session.Meta, OriginCell.Step(GridDirection.South), caps, out _))
+                {
+                    sources.Add(new NavMeshBuildSource
+                    {
+                        shape = NavMeshBuildSourceShape.Mesh, sourceObject = quad, area = 0,
+                        transform = Matrix4x4.TRS(new Vector3(-halfX, 0f, -halfZ - 1.5f), Quaternion.identity, new Vector3(CellSpanX, 1f, stripW + 1.5f))
+                    });
+                }
+            }
+
             if (sources.Count > 0)
             {
                 NavMeshBuildSettings settings = NavMesh.GetSettingsByIndex(0);
@@ -1194,6 +1413,22 @@ namespace Assets.Core.Game.OpenWorld
                 catch { }
             }
             _loadedPrefabHandles.Clear();
+
+            foreach (Material bm in _biomeGroundMats.Values)
+            {
+                if (bm != null) Destroy(bm);
+            }
+            _biomeGroundMats.Clear();
+
+            for (int i = 0; i < _loadedTextureHandles.Count; i++)
+            {
+                try
+                {
+                    if (_loadedTextureHandles[i].IsValid()) Addressables.Release(_loadedTextureHandles[i]);
+                }
+                catch { }
+            }
+            _loadedTextureHandles.Clear();
 
             if (_expandedNavMeshInstance.valid) _expandedNavMeshInstance.Remove();
             if (_expandedNavMeshData != null) { Destroy(_expandedNavMeshData); _expandedNavMeshData = null; }

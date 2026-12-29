@@ -128,6 +128,19 @@ namespace Client.Core.OpenWorld
             {
                 env.WildResourceRatio = Math.Min(1.0f, env.WildResourceRatio + fullDays * 0.20f);
                 env.WildEnemyRatio = Math.Min(1.0f, env.WildEnemyRatio + fullDays * 0.25f);
+                if (env.HarvestedNodeIndices != null && env.HarvestedNodeIndices.Count > 0)
+                {
+                    if (fullDays >= 5)
+                    {
+                        env.HarvestedNodeIndices.Clear();
+                    }
+                    else
+                    {
+                        int regrowCount = Math.Max(1, (int)Math.Ceiling(env.HarvestedNodeIndices.Count * Math.Min(1.0, fullDays * 0.20)));
+                        int removeCount = Math.Min(regrowCount, env.HarvestedNodeIndices.Count);
+                        env.HarvestedNodeIndices.RemoveRange(0, removeCount);
+                    }
+                }
                 env.LastRegenWorldTimeSec += fullDays * SecondsPerInGameDay;
             }
 

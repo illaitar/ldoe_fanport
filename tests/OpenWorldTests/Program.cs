@@ -380,6 +380,28 @@ namespace OpenWorldTests
                 RaidLogEntry fortressRes = RaidResolver.ResolveOfflineRaid(raider, fortress, raiderBaseEnv, s.Meta.WorldTimeSec);
                 Check(fortressRes.RaiderRepelled && fortressRes.StacksStolen == 0,
                     "Heavily fortified turret+spike base repels Raider cleanly", fortressRes.SummaryRu);
+
+                // Verify HarvestedNodeIndices persistence + gradual daily regrowth + EnterCellInMemoryOnly!
+                GridCoord wildCell = new GridCoord(s.World.HomeCell.X + 1, s.World.HomeCell.Y);
+                s.EnterCellInMemoryOnly(wildCell);
+                Check(s.ActiveCell == wildCell, "EnterCellInMemoryOnly updates ActiveCell immediately without disk hitch");
+                s.PersistCellVisitAndMeta(wildCell);
+                CellBlueprint wildBp = s.World.GetCell(wildCell);
+                CellSaveEnvelope hEnv = s.Store.LoadOrCreateCell(wildBp, s.Meta.WorldTimeSec);
+                hEnv.HarvestedNodeIndices = new List<int> { 1, 3, 5, 7, 9, 11, 13, 15, 17, 19 };
+                hEnv.LastRegenWorldTimeSec = s.Meta.WorldTimeSec;
+                s.Store.SaveCell(hEnv);
+
+                CellSaveEnvelope reloadedH = s.Store.LoadCell(wildCell.X, wildCell.Y);
+                Check(reloadedH != null && reloadedH.HarvestedNodeIndices.Count == 10,
+                    "HarvestedNodeIndices persists 10 chopped nodes cleanly on disk");
+                CellDiskStore.ApplyAbsenceRegen(reloadedH, wildBp, s.Meta.WorldTimeSec + 2.0 * CellDiskStore.SecondsPerInGameDay);
+                Check(reloadedH.HarvestedNodeIndices.Count < 10 && reloadedH.HarvestedNodeIndices.Count > 0,
+                    "Absence regen partially regrows harvested nodes after 2 in-game days",
+                    $"remaining={reloadedH.HarvestedNodeIndices.Count}/10");
+                CellDiskStore.ApplyAbsenceRegen(reloadedH, wildBp, s.Meta.WorldTimeSec + 8.0 * CellDiskStore.SecondsPerInGameDay);
+                Check(reloadedH.HarvestedNodeIndices.Count == 0,
+                    "Absence regen fully restores harvested nodes after 5+ in-game days");
             }
             finally
             {

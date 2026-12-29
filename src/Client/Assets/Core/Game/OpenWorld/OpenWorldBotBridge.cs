@@ -48,7 +48,7 @@ namespace Assets.Core.Game.OpenWorld
                 if (!_spawnedBotIdsInBattle.Add(bot.BotId)) continue;
                 bool isRaidingHere = bot.CurrentGoal == BotGoal.RaidTarget && bot.TargetCell == cell;
                 if (cell == _runtime.Session.World.HomeCell && !isRaidingHere) continue;
-                StartCoroutine(SpawnPersistentBotRoutine(battle, bot, isRaidingHere, cellWorldCenter));
+                StartCoroutine(SpawnPersistentBotRoutine(battle, bot, isRaidingHere, cellWorldCenter, cell));
             }
         }
 
@@ -60,7 +60,7 @@ namespace Assets.Core.Game.OpenWorld
             Vector3 center = _runtime.ActiveStreamer != null && _runtime.ActiveStreamer.IsActiveInBattle
                 ? _runtime.ActiveStreamer.CellToBattleWorld(_runtime.Session.ActiveCell)
                 : Vector3.zero;
-            StartCoroutine(SpawnPersistentBotRoutine(_runtime.CurrentBattle, raider, isRaidMode: true, center));
+            StartCoroutine(SpawnPersistentBotRoutine(_runtime.CurrentBattle, raider, isRaidMode: true, center, _runtime.Session.ActiveCell));
         }
 
         public void ForceSpawnBotForDiagnostics(BattleController battle, BotProfile bot, bool isRaidMode)
@@ -69,10 +69,10 @@ namespace Assets.Core.Game.OpenWorld
             Vector3 center = _runtime.ActiveStreamer != null && _runtime.ActiveStreamer.IsActiveInBattle
                 ? _runtime.ActiveStreamer.CellToBattleWorld(_runtime.Session.ActiveCell)
                 : Vector3.zero;
-            StartCoroutine(SpawnPersistentBotRoutine(battle, bot, isRaidMode, center));
+            StartCoroutine(SpawnPersistentBotRoutine(battle, bot, isRaidMode, center, _runtime.Session.ActiveCell));
         }
 
-        private IEnumerator SpawnPersistentBotRoutine(BattleController battle, BotProfile bot, bool isRaidMode, Vector3 cellWorldCenter)
+        private IEnumerator SpawnPersistentBotRoutine(BattleController battle, BotProfile bot, bool isRaidMode, Vector3 cellWorldCenter, GridCoord cell)
         {
             if (battle == null || battle.Location == null || battle.Character == null) yield break;
 
@@ -93,7 +93,7 @@ namespace Assets.Core.Game.OpenWorld
             CharacterModel spawned = null;
             try
             {
-                spawned = battle.Location.Characters.AddAvatar(avatarId, desired, battle.Location, battle.Manager.Player, 0f, bot.BotId);
+                spawned = battle.Location.Characters.AddAvatarWithName(avatarId, desired, battle.Location, battle.Manager.Player, bot.DisplayName, 0f, bot.BotId);
             }
             catch (Exception ex)
             {
@@ -135,8 +135,17 @@ namespace Assets.Core.Game.OpenWorld
 
             if (ctrl == null) yield break;
 
+            if (!string.IsNullOrEmpty(bot.DisplayName))
+            {
+                spawned.SetName(bot.DisplayName);
+                if (ctrl.CharacterContainer?.TextName != null)
+                {
+                    ctrl.CharacterContainer.TextName.text = bot.DisplayName;
+                }
+            }
+
             BotTacticalAiController ai = ctrl.gameObject.GetComponent<BotTacticalAiController>() ?? ctrl.gameObject.AddComponent<BotTacticalAiController>();
-            ai.Init(_runtime, battle, ctrl, bot, isRaidMode);
+            ai.Init(_runtime, battle, ctrl, bot, isRaidMode, cellWorldCenter, cell);
             _activeBotControllers.Add(ai);
 
             string tagRu = isRaidMode ? "РЕЙДЕР" : bot.Archetype.ToString();
