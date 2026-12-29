@@ -96,7 +96,28 @@ namespace Assets.Core.Game.GlobalMap.Models
         // PORTED_RVA: 0x483cb54
         public global::Assets.Core.Models.Users.LocationModel GetOrCreateLocation(global::Assets.Core.Models.Entity.IEntity player, string globalMapLocationId, int level)
         {
-            global::Assets.Core.Models.Location.LocationDescription locationDescription = _description.Locations[globalMapLocationId].Levels[level];
+            global::Assets.Core.Game.GlobalMap.Models.GlobalMapLocationDescription mapLocDesc = _description.Locations[globalMapLocationId];
+            if (level == 0 && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled)
+            {
+                global::Assets.Core.Models.Users.LocationModel owLoc = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.TryBuildCellLocation(
+                    this, player, mapLocDesc, level, (desc, node) => Build(player, desc, node));
+                if (owLoc != null)
+                {
+                    if (_locations.TryGetValue(owLoc.Description.Id, out global::Assets.Core.Models.Users.LocationModel prev))
+                    {
+                        if (object.ReferenceEquals(prev, owLoc))
+                        {
+                            return owLoc;
+                        }
+                        DetachLocation(prev);
+                    }
+                    _locations[owLoc.Description.Id] = owLoc;
+                    AttachLocation(owLoc);
+                    return owLoc;
+                }
+            }
+
+            global::Assets.Core.Models.Location.LocationDescription locationDescription = mapLocDesc.Levels[level];
             if (!_locations.TryGetValue(locationDescription.Id, out global::Assets.Core.Models.Users.LocationModel locationModel))
             {
                 return GenerateLocation(player, globalMapLocationId, level, null);

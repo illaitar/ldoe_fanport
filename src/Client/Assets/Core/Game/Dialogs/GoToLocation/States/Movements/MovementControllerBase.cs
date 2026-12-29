@@ -75,6 +75,12 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
         private void MoveClick()
         {
             Manager.SoundManager.PlaySound("sounds_interface_main_click");
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToCell.HasValue)
+            {
+                OnMoveClick();
+                return;
+            }
             if (!Movement.CheckMoveToPoint(LocationDescription))
             {
                 return;

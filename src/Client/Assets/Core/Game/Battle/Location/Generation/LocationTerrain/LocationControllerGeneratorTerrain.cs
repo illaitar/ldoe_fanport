@@ -30,6 +30,9 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
         private global::UnityEngine.Material _grassMaterial;
         private global::Common.ReactCore.IController _waterController = BaseEmptyController.Instance;
 
+        public global::UnityEngine.Material GroundMaterial => _groundMaterial;
+        public global::UnityEngine.Material GrassMaterial => _grassMaterial;
+
         // PORTED_RVA: 0x4b4c044
         public LocationControllerGeneratorTerrain(
             global::Assets.Core.Game.Battle.Location.Generation.LocationTerrain.LocationControllerChunk[,] chunks,

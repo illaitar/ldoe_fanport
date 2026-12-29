@@ -33,9 +33,21 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States
         // PORTED_RVA: 0x500cde0
         protected override void OnActivate()
         {
-            LocationAvailabilityState state = _locationDescription.Id == _manager.Player.GlobalMapMovement.GlobalMapLocationDescription.Id
-                ? LocationAvailabilityState.GoIn
-                : LocationAvailabilityState.Available;
+            LocationAvailabilityState state;
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToCell.HasValue)
+            {
+                var ow = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance;
+                state = ow.PendingGoToCell.Value == ow.Session.ActiveCell
+                    ? LocationAvailabilityState.GoIn
+                    : LocationAvailabilityState.Available;
+            }
+            else
+            {
+                state = _locationDescription.Id == _manager.Player.GlobalMapMovement.GlobalMapLocationDescription.Id
+                    ? LocationAvailabilityState.GoIn
+                    : LocationAvailabilityState.Available;
+            }
             _container.SetLocationAvailability(state, _mapLocationViewDescription.CustomDescriptionText);
             foreach (MovementControllerBase controller in _container.MovementControllers)
             {

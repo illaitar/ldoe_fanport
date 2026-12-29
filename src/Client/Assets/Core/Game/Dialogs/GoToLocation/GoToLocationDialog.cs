@@ -202,6 +202,12 @@ namespace Assets.Core.Game.Dialogs.GoToLocation
             string defaultTitleTerm = nameLabel.GetLabel(Manager.Player, Manager.EntityContext.Arguments);
             string largeIconPath = largeIconLabel.GetLabel(Manager.Player, Manager.EntityContext.Arguments);
             _container.SetHeader(opponentName, defaultTitleTerm, Manager.LoadManager.GetSprite(largeIconPath));
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToCell.HasValue)
+            {
+                var ow = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance;
+                _container.SetTitleOverride(ow.GetCellDisplayTitleRu(ow.PendingGoToCell.Value));
+            }
             _container.SetWatchtowerAvailability(mapLocationViewDescription.IsWatchtower);
             _container.SetThreatLevel(threats, id => Manager.LoadManager.GetSprite(id));
             UpdateLocationEffects(mapLocationViewDescription);
@@ -279,6 +285,7 @@ namespace Assets.Core.Game.Dialogs.GoToLocation
         // PORTED_RVA: 0x5005ce4
         protected override void OnHide()
         {
+            global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance?.ClearPendingGoToCell();
             base.OnHide();
             Detach();
             _syncPriceButtonController?.Deactivate();

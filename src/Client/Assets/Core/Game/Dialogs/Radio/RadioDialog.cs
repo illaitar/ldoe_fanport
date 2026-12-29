@@ -74,6 +74,10 @@ namespace Assets.Core.Game.Dialogs.Radio
         protected override void OnShow()
         {
             Container.Root.SetActive(true);
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled)
+            {
+                global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.TriggerNativeRadioBroadcast();
+            }
             Container.CloseButton.onClick.AddListener(CloseDialog);
             foreach (RadioState state in _states.Values)
             {

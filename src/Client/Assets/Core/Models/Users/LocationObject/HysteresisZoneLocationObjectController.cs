@@ -33,6 +33,16 @@ namespace Assets.Core.Models.Users.LocationObject
                 return;
             }
 
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance?.Manager?.Player?.GlobalMapMovement?.CurrentLevel == 0)
+            {
+                if (_zone.activeSelf)
+                {
+                    _zone.SetActive(false);
+                }
+                return;
+            }
+
             bool active = _activeProperty.Value;
             if (_zone.activeSelf != active)
             {

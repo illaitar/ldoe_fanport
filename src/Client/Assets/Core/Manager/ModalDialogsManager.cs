@@ -82,7 +82,8 @@ namespace Assets.Core.Manager
             NotifyAndQuitDialog.Init(manager);
             SaveOutdatedDialog.Init(manager);
             RenameDialog.Init(manager);
-            // DISABLED_SCOPE: SyncRenameDialog / SyncRecipeNotifyView skipped in offline single-player mode
+            SyncRenameDialog.Init(manager);
+            // DISABLED_SCOPE: SyncRecipeNotifyView skipped in offline single-player mode
             ShowMessageNotifyDialog.Init(manager);
             NewsDialog.Init(manager);
             IdfaDialog.Init(manager);
@@ -109,7 +110,8 @@ namespace Assets.Core.Manager
             NotifyAndQuitDialog.Dispose();
             SaveOutdatedDialog.Dispose();
             RenameDialog.Dispose();
-            // DISABLED_SCOPE: CountdownDialogView / SyncRenameDialog skipped in offline single-player mode
+            SyncRenameDialog.Dispose();
+            // DISABLED_SCOPE: CountdownDialogView skipped in offline single-player mode
             ShowMessageNotifyDialog.Dispose();
             NewsDialog.Dispose();
             IdfaDialog.Dispose();

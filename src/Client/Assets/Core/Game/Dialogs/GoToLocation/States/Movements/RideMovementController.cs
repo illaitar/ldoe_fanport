@@ -45,6 +45,11 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
                 return;
             }
             int fuelPrice = Movement.GetFuelPrice(LocationDescription, _transportModel);
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToPlan != null)
+            {
+                fuelPrice = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToPlan.ChopperFuelCost;
+            }
             _priceRoot.SetActive(fuelPrice != 0);
             _priceLabel.text = fuelPrice.ToString();
         }
@@ -84,6 +89,17 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
         // PORTED_RVA: 0x5018958
         protected override async void OnMoveClick()
         {
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToCell.HasValue)
+            {
+                var ow = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance;
+                var target = ow.PendingGoToCell.Value;
+                if (ow.ExecuteFastTravelToCell(target, useChopper: true, out _))
+                {
+                    CallMovementStarted();
+                }
+                return;
+            }
             if (!await IsMovementAllowedAsync())
             {
                 return;

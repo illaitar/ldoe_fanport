@@ -211,6 +211,7 @@ namespace Assets.Core.Game.Battle
             CallInited();
             CallInitCompleted();
             _asyncInitCompleted = true;
+            global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance?.OnBattleEntered(this);
         }
 
         private void PrewarmLocationShaderVariants()
@@ -441,7 +442,9 @@ namespace Assets.Core.Game.Battle
                 _manager.LocationsManager);
 
             _manager.LocationsManager.EnterLocation(Location, _globalMapLocationDescription);
-            IsHome = _globalMapLocationDescription.Id == globalMapMovement.HomeLocationId;
+            bool owOutpostBuildable = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.ActiveBlueprintAllowsOutpost();
+            IsHome = _globalMapLocationDescription.Id == globalMapMovement.HomeLocationId || owOutpostBuildable;
             BattleUiModelView.LocationSelection.Item = IsHome ? LocationState.HomeLocationState : LocationState.AnyLocationState;
 
             BattleContexts = new Dictionary<CharacterModel, BattleContext>
@@ -490,6 +493,12 @@ namespace Assets.Core.Game.Battle
             PlayerAndTransportPositionCalculator.Data positionsData = PositionsCalculator.CalculatePositions();
             Vector3 playerPosition = positionsData.PlayerPosition;
             Vector3 playerRotation = positionsData.PlayerRotation;
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.TryConsumePendingSpawn(out Vector3 owSpawnPos, out Vector3 owSpawnRot))
+            {
+                playerPosition = owSpawnPos;
+                playerRotation = owSpawnRot;
+            }
 
             if (!Character.DragBox.IsEmpty())
             {
@@ -1072,6 +1081,12 @@ namespace Assets.Core.Game.Battle
 
         private void LeaveLocation()
         {
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.TryHandleBorderExit(this))
+            {
+                return;
+            }
+
             DetachBattleSystems();
             _manager.AnalyticsManager.ExitLocation(Location.Description.Id);
 
@@ -1393,6 +1408,12 @@ namespace Assets.Core.Game.Battle
 
         public virtual bool CanBuild()
         {
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.ActiveBlueprintAllowsOutpost())
+            {
+                return true;
+            }
+
             return LocationController.ViewDescription.CanBuildOnLocation &&
                    LocationController.ViewDescription.BuildRequirement.Check(_manager.Player, null);
         }
@@ -1525,6 +1546,7 @@ namespace Assets.Core.Game.Battle
             _manager.DayNightTimeManager.OnChangeDay -= OnChangeDay;
             _manager.DayNightTimeManager.EnableTimer(true);
 
+            global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance?.OnBattleDisposing(this);
             DetachBattleSystems();
 
             _globalMapMovement.ReturnedHome -= OnReturnedHome;

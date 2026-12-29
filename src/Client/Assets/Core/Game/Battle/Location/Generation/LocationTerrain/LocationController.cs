@@ -496,10 +496,20 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
             float halfChunk = chunkSize * 0.5f;
             Shader.SetGlobalFloat(WorldSize, worldSize);
             Shader.SetGlobalFloat(WorldSizeHalf, worldSize * 0.5f);
-            Shader.SetGlobalVector(LocationSize, new Vector4((locationSize.x - 2) * halfChunk, (locationSize.y - 2) * halfChunk, 0f, 0f));
-            Shader.SetGlobalVector(BorderOffset, new Vector4(locationSize.x * halfChunk, locationSize.y * halfChunk, 0f, 0f));
-            Shader.SetGlobalFloat(GreenzoneWidth, chunkBorder * chunkSize);
-            Shader.SetGlobalColor(BorderColor, borderColor);
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled)
+            {
+                Shader.SetGlobalVector(LocationSize, new Vector4(100000f, 100000f, 0f, 0f));
+                Shader.SetGlobalVector(BorderOffset, new Vector4(100000f, 100000f, 0f, 0f));
+                Shader.SetGlobalFloat(GreenzoneWidth, 0f);
+                Shader.SetGlobalColor(BorderColor, new Color(1f, 1f, 1f, 0f));
+            }
+            else
+            {
+                Shader.SetGlobalVector(LocationSize, new Vector4((locationSize.x - 2) * halfChunk, (locationSize.y - 2) * halfChunk, 0f, 0f));
+                Shader.SetGlobalVector(BorderOffset, new Vector4(locationSize.x * halfChunk, locationSize.y * halfChunk, 0f, 0f));
+                Shader.SetGlobalFloat(GreenzoneWidth, chunkBorder * chunkSize);
+                Shader.SetGlobalColor(BorderColor, borderColor);
+            }
         }
 
         // PORTED_RVA: 0x4b23854

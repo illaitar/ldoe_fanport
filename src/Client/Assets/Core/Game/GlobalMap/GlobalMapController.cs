@@ -193,6 +193,7 @@ namespace Assets.Core.Game.GlobalMap
             SwitchCamerasOn();
             CallInited();
             CallInitCompleted();
+            global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance?.OnGlobalMapEntered(this);
             EventNotify();
             _asyncInitCompleted = true;
         }
@@ -239,12 +240,15 @@ namespace Assets.Core.Game.GlobalMap
             _manager.SoundManager.PlayMusic("music_map", null, false, 2f);
             Container.GraphicsController.Init(_manager);
             _pvpLocationLoaders = new List<PvpLocationLoader>();
-            foreach (GlobalMapSiegeViewDescription siege in _player.References.GlobalMapsView[_manager.LocationsManager.GlobalMap.Id].Sieges)
+            if (!global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled)
             {
-                PvpLocationLoader loader = new PvpLocationLoader(_manager, siege);
-                if (loader.CheckLoad())
+                foreach (GlobalMapSiegeViewDescription siege in _player.References.GlobalMapsView[_manager.LocationsManager.GlobalMap.Id].Sieges)
                 {
-                    _pvpLocationLoaders.Add(loader);
+                    PvpLocationLoader loader = new PvpLocationLoader(_manager, siege);
+                    if (loader.CheckLoad())
+                    {
+                        _pvpLocationLoaders.Add(loader);
+                    }
                 }
             }
             if (_pvpLocationLoaders.Count > 0)
@@ -506,6 +510,7 @@ namespace Assets.Core.Game.GlobalMap
         // PORTED_RVA: 0x482fcc4
         public override void Dispose()
         {
+            global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance?.OnGlobalMapDisposing(this);
             if (!InitedController || !_asyncInitCompleted)
             {
                 return;

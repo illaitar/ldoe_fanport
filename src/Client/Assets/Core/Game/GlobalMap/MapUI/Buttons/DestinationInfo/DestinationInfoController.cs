@@ -48,6 +48,13 @@ namespace Assets.Core.Game.GlobalMap.MapUI.Buttons.DestinationInfo
         // PORTED_RVA: 0x4855470
         private void OnFocusButtonClick()
         {
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.ActiveGlobalMapAdapter != null)
+            {
+                global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.ActiveGlobalMapAdapter.CenterOnCell(
+                    global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.Session.ActiveCell);
+                return;
+            }
             Vector3 v3Position = _manager.Player.GlobalMapMovement.MapPoints.GetV3Position(_manager.References, _globalMapMovement.GlobalMapPointId);
             _mapCameraDrag.Focus(v3Position);
             _manager.AnalyticsManager.CurrentLocationClick();
@@ -56,6 +63,14 @@ namespace Assets.Core.Game.GlobalMap.MapUI.Buttons.DestinationInfo
         // PORTED_RVA: 0x4855078
         private void UpdateView()
         {
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled)
+            {
+                var ow = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance;
+                Container.NameLabel.text = ow.GetCellDisplayTitleRu(ow.Session.ActiveCell);
+                Container.DestinationLabel.gameObject.SetActive(false);
+                Container.LocationLabel.gameObject.SetActive(true);
+                return;
+            }
             GlobalMapDescription globalMapDescription = _globalMapMovement.GlobalMapDescription;
             GlobalMapLocationDescription globalMapLocationDescription = _globalMapMovement.GlobalMapLocationDescription;
             GlobalMapLocationViewDescription globalMapLocationViewDescription = _manager.References.GlobalMapsView[globalMapDescription.Id].Locations[globalMapLocationDescription.Id];

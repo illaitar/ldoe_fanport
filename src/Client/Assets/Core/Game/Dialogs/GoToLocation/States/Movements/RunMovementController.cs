@@ -28,8 +28,15 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
         protected override void OnInit()
         {
             int timeSec = (int)(Distance / Movement.GlobalMapDescription.MaxSpeed);
-            _timeLabel.text = timeSec > 0 ? TextHelper.ParsTime(timeSec) : string.Empty;
             int boostPrice = Movement.GetBoostPrice(LocationDescription);
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToPlan != null)
+            {
+                var plan = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToPlan;
+                boostPrice = plan.RunEnergyCost;
+                timeSec = (int)plan.RunSimTimeSec;
+            }
+            _timeLabel.text = timeSec > 0 ? TextHelper.ParsTime(timeSec) : string.Empty;
             _priceRoot.SetActive(boostPrice != 0);
             _priceLabel.text = boostPrice.ToString();
             _refillPrice = Manager.References.SyncPrices["refill_energy"];
@@ -49,6 +56,17 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
         // PORTED_RVA: 0x5019890
         protected override async void OnMoveClick()
         {
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToCell.HasValue)
+            {
+                var ow = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance;
+                var target = ow.PendingGoToCell.Value;
+                if (ow.ExecuteFastTravelToCell(target, useChopper: false, out _))
+                {
+                    CallMovementStarted();
+                }
+                return;
+            }
             if (Manager.ModelView.DialogsModel.OverlayDialogs.IsShow("buy_energy") ||
                 _commandModel.ContainsCommand(command => command is DecreaseEnergyByRunCommand))
             {
@@ -77,6 +95,11 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
         // PORTED_RVA: 0x5019938
         protected override bool IsMovementAvailable()
         {
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToPlan != null)
+            {
+                return global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToPlan.Reachable;
+            }
             return LocationDescription.RunRequirement.Check(Manager.Player);
         }
 

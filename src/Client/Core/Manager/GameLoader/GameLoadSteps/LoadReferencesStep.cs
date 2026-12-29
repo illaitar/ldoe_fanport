@@ -409,6 +409,70 @@ namespace Core.Manager.GameLoader.GameLoadSteps
             }
 
             locDict["home"] = home;
+
+            // Enable native BuilderModel on wild biome templates so player can construct persistent Outposts across the 64x64 world
+            if (home.TryGetValue("builder", out object homeBuilderRaw) && homeBuilderRaw != null)
+            {
+                string[] outpostWildTemplates =
+                {
+                    "easy_forest", "normal_forest", "hard_forest",
+                    "easy_rocks", "normal_rocks", "hard_rocks",
+                    "tier_02_oak_normal_forest", "tier_02_winter_normal_forest", "tier_02_winter_hard_forest",
+                    "tier_03_normal_swamp", "tier_03_hard_swamp"
+                };
+                for (int i = 0; i < outpostWildTemplates.Length; i++)
+                {
+                    string tid = outpostWildTemplates[i];
+                    if (locDict.TryGetValue(tid, out object wRaw) && wRaw != null
+                        && CloneValue(wRaw) is global::System.Collections.Generic.Dictionary<string, object> wDict)
+                    {
+                        wDict["builder"] = CloneValue(homeBuilderRaw);
+                        wDict["is_home_builder"] = true;
+                        locDict[tid] = wDict;
+                    }
+                }
+
+                // Also clone home's builder UI components/behaviours/materials into locations_view so [B] Build button appears on wild Outpost cells
+                global::System.Collections.Generic.Dictionary<string, object> locViewDict = MaterializeSection(repositories, "locations_view");
+                if (locViewDict != null && locViewDict.TryGetValue("home", out object homeViewRaw)
+                    && homeViewRaw is global::System.Collections.Generic.IDictionary<string, object> homeView)
+                {
+                    for (int i = 0; i < outpostWildTemplates.Length; i++)
+                    {
+                        string tid = outpostWildTemplates[i];
+                        if (locViewDict.TryGetValue(tid, out object wvRaw) && wvRaw != null
+                            && CloneValue(wvRaw) is global::System.Collections.Generic.Dictionary<string, object> wvDict)
+                        {
+                            wvDict["can_build_on_location"] = true;
+                            foreach (string matKey in new[] { "builder_foundation_default_material_id", "builder_foundation_disabled_material_id", "builder_wall_default_material_id", "builder_wall_disabled_material_id" })
+                            {
+                                if (homeView.TryGetValue(matKey, out object mv) && mv != null) wvDict[matKey] = mv;
+                            }
+                            foreach (string listKey in new[] { "components", "behaviours" })
+                            {
+                                if (homeView.TryGetValue(listKey, out object hvListObj) && hvListObj is global::System.Collections.Generic.IList<object> hvList)
+                                {
+                                    global::System.Collections.Generic.List<object> merged = new global::System.Collections.Generic.List<object>();
+                                    if (wvDict.TryGetValue(listKey, out object existingObj) && existingObj is global::System.Collections.Generic.IList<object> existing)
+                                    {
+                                        for (int k = 0; k < existing.Count; k++) merged.Add(existing[k]);
+                                    }
+                                    for (int k = 0; k < hvList.Count; k++)
+                                    {
+                                        string itemStr = hvList[k] as string ?? string.Empty;
+                                        if (itemStr.IndexOf("builder", global::System.StringComparison.OrdinalIgnoreCase) >= 0 && !merged.Contains(hvList[k]))
+                                        {
+                                            merged.Add(hvList[k]);
+                                        }
+                                    }
+                                    wvDict[listKey] = merged;
+                                }
+                            }
+                            locViewDict[tid] = wvDict;
+                        }
+                    }
+                }
+            }
         }
 
         private static global::System.Collections.Generic.Dictionary<string, int> PatchLegacyBlueprints(

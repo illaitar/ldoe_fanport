@@ -66,6 +66,13 @@ namespace Assets.Core.Models.Users.LocationObject
                 return;
             }
 
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && context.Player.GlobalMapMovement.CurrentLevel == 0
+                && context.Player.Character == character)
+            {
+                return;
+            }
+
             bool isLocationCharacter = context.Player.Character != character;
             double health = character.Stats["health"].GetAmount();
             if (!Contains(character))
@@ -93,6 +100,13 @@ namespace Assets.Core.Models.Users.LocationObject
             }
 
             if (model.Driver == null)
+            {
+                return;
+            }
+
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && context.Player.GlobalMapMovement.CurrentLevel == 0
+                && context.Player.Character == model.Driver)
             {
                 return;
             }

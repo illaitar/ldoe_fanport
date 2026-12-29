@@ -224,6 +224,14 @@ namespace Assets.Core.Game.Dialogs.GoToLocation
             _locationIcon.sprite = locationImage;
         }
 
+        internal void SetTitleOverride(string customTitle)
+        {
+            if (_title != null && !string.IsNullOrEmpty(customTitle))
+            {
+                _title.SetText(customTitle);
+            }
+        }
+
         // PORTED_RVA: 0x500673c
         public void SetLocationAvailability(LocationAvailabilityState state, string descriptionTerm = null)
         {

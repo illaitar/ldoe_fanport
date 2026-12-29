@@ -149,6 +149,16 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
                     out _exitColliderObject,
                     out _exitColliderMesh);
                 _exitColliderObject.transform.SetParent(locationController.LocationContainer.LocationTransform);
+                if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                    && locationController.Manager.Player.GlobalMapMovement.CurrentLevel == 0)
+                {
+                    MeshCollider exitMc = _exitColliderObject.GetComponent<MeshCollider>();
+                    if (exitMc != null)
+                    {
+                        exitMc.enabled = false;
+                    }
+                    _exitColliderObject.SetActive(false);
+                }
             }
         }
 

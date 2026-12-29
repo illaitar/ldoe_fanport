@@ -55,6 +55,11 @@ namespace Assets.Core.Game.GlobalMap.MapUI.Buttons.GoInButton
             if (_isActive)
             {
                 Manager.SoundManager.PlaySound("sounds_interface_main_click");
+                if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled)
+                {
+                    global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.ReturnFromGlobalMapToActiveCell();
+                    return;
+                }
                 _playerModelView.EnterLocation();
             }
         }
@@ -104,6 +109,13 @@ namespace Assets.Core.Game.GlobalMap.MapUI.Buttons.GoInButton
         // PORTED_RVA: 0x4854a0c
         private void UpdateButtonPos()
         {
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled)
+            {
+                Vector3 owPos = global::Assets.Core.Game.OpenWorld.OpenWorldGlobalMapSceneAdapter.CellToWorld(
+                    global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.Session.ActiveCell, 0f) + new Vector3(0f, 0f, -2.5f);
+                GoInContainer.FollowPoint.Follow(owPos);
+                return;
+            }
             Vector3 position = _sceneController.Container.LocationPoints.IsContains(_mapMovement.GlobalMapLocationDescription.Id)
                 ? _sceneController.Container.LocationPoints.Get(_mapMovement.GlobalMapLocationDescription.Id).DefaultButtonsPosition
                 : (Manager.Player.GlobalMapMovement.MapPoints.GetV3Position(Manager.References, _mapMovement.GlobalMapPointId) + new Vector3(0f, 0f, -1.75f));

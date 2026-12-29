@@ -37,7 +37,7 @@ public sealed class LdoeApkGuidAliasLocator : IResourceLocator
         string[] args = Environment.GetCommandLineArgs();
         for (int i = 0; i < args.Length - 1; i++)
         {
-            if (args[i] == "-ldoe-diag-shot" || args[i] == "-ldoe-diag-e2e" || args[i] == "-ldoe-diag-gameplay" || args[i] == "-ldoe-diag-tree")
+            if (args[i] == "-ldoe-diag-shot" || args[i] == "-ldoe-diag-e2e" || args[i] == "-ldoe-diag-gameplay" || args[i] == "-ldoe-diag-tree" || args[i] == "-ldoe-diag-openworld")
             {
                 GameObject go = new GameObject("_LdoeDiagShotRunner");
                 UnityEngine.Object.DontDestroyOnLoad(go);
@@ -46,6 +46,7 @@ public sealed class LdoeApkGuidAliasLocator : IResourceLocator
                 runner.FullE2E = args[i] == "-ldoe-diag-e2e";
                 runner.GameplayDiag = args[i] == "-ldoe-diag-gameplay";
                 runner.TreeDiag = args[i] == "-ldoe-diag-tree";
+                runner.OpenWorldDiag = args[i] == "-ldoe-diag-openworld";
                 break;
             }
         }
@@ -152,6 +153,8 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
     public bool FullE2E;
     public bool GameplayDiag;
     public bool TreeDiag;
+    public bool OpenWorldDiag;
+    private object _owBattleBeforeWalk;
     private object _diagTree;
     private int _lastTreeAmt = -1;
     private float _treeDoneTime = -1f;
@@ -237,11 +240,17 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
     private void Update()
     {
         float t = Time.realtimeSinceStartup - _start;
-        if (!FullE2E && !GameplayDiag && !TreeDiag)
+        if (!FullE2E && !GameplayDiag && !TreeDiag && !OpenWorldDiag)
         {
             if (_step == 0 && t >= 2.5f) { _step = 1; Shot("01_loading"); }
             else if (_step == 1 && t >= 19.0f) { _step = 2; Shot("02_main"); }
             else if (_step == 2 && t >= 27.0f) { _step = 3; Shot("03_late"); }
+            return;
+        }
+
+        if (OpenWorldDiag)
+        {
+            RunOpenWorldDiag(t);
             return;
         }
 
@@ -1166,6 +1175,479 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
     }
 
     private float _lastChopTickTime;
+    private object _owTargetCell;
+    private int _owEnergyBefore;
+    private object _owSpawnedBotAi;
+
+    private void RunOpenWorldDiag(float t)
+    {
+        Type gmType = Type.GetType("Assets.Core.Manager.GameManager, Client");
+        object gm = gmType?.GetField("Instance", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)?.GetValue(null);
+        if (gm == null) return;
+
+        var flags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+        var sflags = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
+
+        if (!_confirmedCust)
+        {
+            object mdmv = GetMember(GetMember(gm, "ModelView"), "ModalDialogModelView");
+            string mdId = GetMember(mdmv, "CurrentDialogId") as string;
+            if (mdId == "customization")
+            {
+                object dCtrl = GetMember(mdmv, "Dialogs");
+                object isShowing = GetMember(dCtrl, "IsDialogShowing");
+                if (isShowing is bool b && !b)
+                {
+                    // Test character rename to "Death" via real SyncRenameDialog before confirming CustomizationDialog!
+                    object mdMgr = GetMember(gm, "ModalDialogsManager");
+                    object renameDlg = GetMember(mdMgr, "SyncRenameDialog");
+                    if (_step == 0 && renameDlg != null)
+                    {
+                        _step = -3;
+                        _stepTime = t;
+                        renameDlg.GetType().GetMethod("Show", flags)?.Invoke(renameDlg, null);
+                    }
+                    else if (_step == -3 && t - _stepTime >= 0.6f)
+                    {
+                        _step = -2;
+                        _stepTime = t;
+                        object inp = GetMember(renameDlg, "_inputField");
+                        inp?.GetType().GetProperty("text", flags)?.SetValue(inp, "Death");
+                        renameDlg.GetType().GetMethod("OnNameChanged", flags)?.Invoke(renameDlg, new object[] { "Death" });
+                        bool checkOk = (bool)(GetMember(renameDlg, "CheckName") ?? false);
+                        Debug.Log($"[OWDIAG_RENAME] typed='Death' CheckName={checkOk}");
+                        Shot("ow_00_rename_death");
+                    }
+                    else if (_step == -2 && t - _stepTime >= 0.5f)
+                    {
+                        _step = -1;
+                        _stepTime = t;
+                        renameDlg.GetType().GetMethod("OnConfirmButtonClick", flags)?.Invoke(renameDlg, null);
+                        object player = GetMember(gm, "Player");
+                        Debug.Log($"[OWDIAG_RENAME_CONFIRMED] Player.Name='{GetMember(player, "Name")}'");
+                    }
+                    else if (_step == -1 && t - _stepTime >= 0.5f)
+                    {
+                        _step = 0;
+                        _confirmedCust = true;
+                        object curDlg = GetMember(dCtrl, "CurrentDialog");
+                        curDlg?.GetType().GetMethod("OnConfirmButtonClick", flags)?.Invoke(curDlg, null);
+                        Debug.Log("[OWDIAG] Confirmed CustomizationDialog at " + t.ToString("F1") + "s");
+                    }
+                }
+            }
+        }
+
+        object gsm = GetMember(gm, "GameSceneManager");
+        bool loading = gsm != null && (bool)(GetMember(gsm, "IsLoading") ?? false);
+        object curScene = GetMember(gsm, "CurrentScene");
+        string sceneId = GetMember(GetMember(curScene, "View"), "Id") as string;
+        if (loading || !_confirmedCust) return;
+
+        Type rtType = Type.GetType("Assets.Core.Game.OpenWorld.OpenWorldRuntime, Client");
+        object rt = rtType?.GetProperty("Instance", sflags)?.GetValue(null);
+        object session = GetMember(rt, "Session");
+        if (rt == null || session == null) return;
+
+        object curBattle = GetMember(rt, "CurrentBattle");
+        object mapAdapter = GetMember(rt, "ActiveGlobalMapAdapter");
+        Type botBridgeType = Type.GetType("Assets.Core.Game.OpenWorld.OpenWorldBotBridge, Client");
+        object botBridge = (rt as Component)?.GetComponent(botBridgeType);
+        Type streamerType = Type.GetType("Assets.Core.Game.OpenWorld.OpenWorldSeamlessStreamer, Client");
+        object streamer = (rt as Component)?.GetComponent(streamerType);
+        Type coordType = Type.GetType("Client.Core.OpenWorld.GridCoord, Client");
+
+        // Steps 50..58 run on the REAL 1-to-1 GlobalMap.unity scene!
+        if (_step >= 50 && _step <= 58)
+        {
+            if (sceneId != "global_map" || mapAdapter == null) return;
+            Type adType = mapAdapter.GetType();
+            if (_step == 50 && t - _stepTime >= 2.2f)
+            {
+                _step = 51;
+                _stepTime = t;
+                // Shot 03: TRUE INITIAL STATE — clean circular clearing on Home + real native "ВОЙТИ" button + zero custom panels!
+                object home = GetMember(GetMember(session, "World"), "HomeCell");
+                adType.GetMethod("CenterOnCell", flags)?.Invoke(mapAdapter, new object[] { home });
+                adType.GetMethod("SetZoomForDiagnostics", flags)?.Invoke(mapAdapter, new object[] { 42f });
+                Debug.Log($"[OWDIAG_MAP1TO1] GlobalMap.unity ready with clean circular Fog of War & native GoIn button!");
+            }
+            else if (_step == 51 && t - _stepTime >= 0.8f)
+            {
+                _step = 52;
+                _stepTime = t;
+                Shot("ow_03_map_initial_fog");
+                DumpGlobalMapDebug("SHOT03", mapAdapter, session);
+            }
+            else if (_step == 52 && t - _stepTime >= 0.5f)
+            {
+                _step = 53;
+                _stepTime = t;
+                // Scout realistic local r=4 frontier and test wide zoom (distance=80)!
+                object world = GetMember(session, "World");
+                object meta = GetMember(session, "Meta");
+                byte[] fog = GetMember(meta, "Fog") as byte[];
+                object home = GetMember(world, "HomeCell");
+                int hx = (int)GetMember(home, "X");
+                int hy = (int)GetMember(home, "Y");
+                if (fog != null)
+                {
+                    for (int dy = -4; dy <= 4; dy++)
+                    {
+                        for (int dx = -4; dx <= 4; dx++)
+                        {
+                            int gx = hx + dx, gy = hy + dy;
+                            if (gx >= 0 && gx < 64 && gy >= 0 && gy < 64 && (dx * dx + dy * dy <= 18))
+                            {
+                                int idx = gy * 64 + gx;
+                                if (fog[idx] < 2) fog[idx] = 2;
+                            }
+                        }
+                    }
+                }
+                adType.GetMethod("RefreshFogAndProps", flags)?.Invoke(mapAdapter, null);
+                adType.GetMethod("SetZoomForDiagnostics", flags)?.Invoke(mapAdapter, new object[] { 78f });
+                adType.GetMethod("CenterOnCell", flags)?.Invoke(mapAdapter, new object[] { home });
+            }
+            else if (_step == 53 && t - _stepTime >= 1.1f)
+            {
+                _step = 54;
+                _stepTime = t;
+                Shot("ow_04_map_wide_zoom");
+                DumpGlobalMapDebug("SHOT04", mapAdapter, session);
+            }
+            else if (_step == 54 && t - _stepTime >= 0.5f)
+            {
+                _step = 55;
+                _stepTime = t;
+                // Click adjacent frontier cell -> open LDOE's REAL native GoToLocationDialog!
+                adType.GetMethod("SelectCellForDiagnostics", flags)?.Invoke(mapAdapter, new object[] { _owTargetCell, true });
+                Debug.Log($"[OWDIAG_MAP1TO1] Opened native GoToLocationDialog for {_owTargetCell}");
+            }
+            else if (_step == 55 && t - _stepTime >= 1.2f)
+            {
+                _step = 56;
+                _stepTime = t;
+                Shot("ow_04b_native_goto_dialog");
+            }
+            else if (_step == 56 && t - _stepTime >= 0.5f)
+            {
+                _step = 9;
+                _stepTime = t;
+                object capsBefore = rtType.GetMethod("GetTravelCapabilities", flags)?.Invoke(rt, null);
+                _owEnergyBefore = (int)(GetMember(capsBefore, "AvailableEnergy") ?? -1);
+                object[] ftArgs = new object[] { _owTargetCell, false, null };
+                bool ok = (bool)(rtType.GetMethod("ExecuteFastTravelToCell", flags)?.Invoke(rt, ftArgs) ?? false);
+                Debug.Log($"[OWDIAG_FAST_TRAVEL_START] target={_owTargetCell} ok={ok} fail='{ftArgs[2]}' energyBefore={_owEnergyBefore}");
+            }
+            return;
+        }
+
+        if (sceneId != "battle" || curBattle == null) return;
+
+        if (_step == 0)
+        {
+            _step = 1;
+            _stepTime = t;
+            Debug.Log("[OWDIAG] Entered battle with OpenWorldRuntime active at " + t.ToString("F1") + "s");
+        }
+        else if (_step == 1 && t - _stepTime >= 2.8f)
+        {
+            _step = 2;
+            _stepTime = t;
+            object world = GetMember(session, "World");
+            object meta = GetMember(session, "Meta");
+            object caps = rtType.GetMethod("GetTravelCapabilities", flags)?.Invoke(rt, null);
+            int energy = (int)(GetMember(caps, "AvailableEnergy") ?? -1);
+            int neighbors = (int)(GetMember(streamer, "ActiveNeighborCount") ?? -1);
+            float navMs = (float)(GetMember(streamer, "LastAsyncNavMeshMs") ?? -1f);
+            int visited = (int)(session.GetType().GetMethod("CountVisitedCells", flags)?.Invoke(session, null) ?? -1);
+            var botsList = GetMember(meta, "Bots") as System.Collections.ICollection;
+            object player = GetMember(gm, "Player");
+            Debug.Log($"[OWDIAG_BOOT] playerName='{GetMember(player, "Name")}' seed={GetMember(world, "Seed")} home={GetMember(world, "HomeCell")} active={GetMember(session, "ActiveCell")} visited={visited} bots={botsList?.Count} energy={energy} neighbors={neighbors} navMs={navMs:F1}");
+            Shot("ow_01_home_hud");
+        }
+        else if (_step == 2 && t - _stepTime >= 0.6f)
+        {
+            _step = 3;
+            _stepTime = t;
+            // Trigger native CB Radio broadcast (uses LDOE's REAL notify_hud, zero homemade modal!)
+            rtType.GetMethod("TriggerNativeRadioBroadcast", flags)?.Invoke(rt, null);
+            object meta = GetMember(session, "Meta");
+            object world = GetMember(session, "World");
+            Type radioSvc = Type.GetType("Client.Core.OpenWorld.RadioBearingService, Client");
+            string code = radioSvc?.GetMethod("GetDailyBunkerCode", sflags)?.Invoke(null, new object[] { GetMember(world, "Seed"), GetMember(meta, "WorldTimeSec") }) as string;
+            var bearings = GetMember(meta, "RadioBearings") as System.Collections.ICollection;
+            var events = GetMember(meta, "ActiveEvents") as System.Collections.ICollection;
+            Debug.Log($"[OWDIAG_RADIO] code={code} bearings={bearings?.Count} events={events?.Count}");
+        }
+        else if (_step == 3 && t - _stepTime >= 0.8f)
+        {
+            _step = 4;
+            _stepTime = t;
+            Shot("ow_02_native_radio_notify");
+        }
+        else if (_step == 4 && t - _stepTime >= 0.5f)
+        {
+            _step = 50;
+            _stepTime = t;
+            object home = GetMember(GetMember(session, "World"), "HomeCell");
+            int hx = (int)GetMember(home, "X");
+            int hy = (int)GetMember(home, "Y");
+            _owTargetCell = Activator.CreateInstance(coordType, new object[] { hx + 1, hy });
+            // Switch to the REAL GlobalMap.unity scene with 1-to-1 LDOE 3D grid + clean circular Cloud Fog of War!
+            rtType.GetMethod("ToggleMap", flags)?.Invoke(rt, null);
+            Debug.Log($"[OWDIAG_MAP1TO1] Switching to real GlobalMap.unity scene...");
+        }
+        else if (_step == 9 && t - _stepTime >= 3.2f)
+        {
+            object activeCell = GetMember(session, "ActiveCell");
+            if (!Equals(activeCell, _owTargetCell) && t - _stepTime < 12.0f) return;
+
+            _step = 10;
+            _stepTime = t;
+            object capsAfter = rtType.GetMethod("GetTravelCapabilities", flags)?.Invoke(rt, null);
+            int energyAfter = (int)(GetMember(capsAfter, "AvailableEnergy") ?? -1);
+            int neighbors = (int)(GetMember(streamer, "ActiveNeighborCount") ?? -1);
+            float navMs = (float)(GetMember(streamer, "LastAsyncNavMeshMs") ?? -1f);
+            bool isHomeOutpost = (bool)(GetMember(curBattle, "IsHome") ?? false);
+            int tx = (int)GetMember(_owTargetCell, "X");
+            int ty = (int)GetMember(_owTargetCell, "Y");
+            string cellPath = Path.Combine(Application.persistentDataPath, "openworld_64", "cells", $"c_{tx:D2}_{ty:D2}.json");
+            object home = GetMember(GetMember(session, "World"), "HomeCell");
+            string homePath = Path.Combine(Application.persistentDataPath, "openworld_64", "cells", $"c_{(int)GetMember(home, "X"):D2}_{(int)GetMember(home, "Y"):D2}.json");
+            var bldBtnType = Type.GetType("Assets.Core.Game.Battle.Gui.MainUI.Buttons.BuilderButtonContoller, Client");
+            var bldBtn = bldBtnType != null ? UnityEngine.Object.FindFirstObjectByType(bldBtnType) as Component : null;
+            bool bldBtnActive = bldBtn != null && bldBtn.gameObject.activeInHierarchy;
+            Debug.Log($"[OWDIAG_FAST_TRAVEL_DONE] activeCell={activeCell} energy={_owEnergyBefore}->{energyAfter} isHomeOutpost={isHomeOutpost} builderBtnActive={bldBtnActive} homeCellSaved={File.Exists(homePath)} targetCellSaved={File.Exists(cellPath)} neighbors={neighbors} navMs={navMs:F1}");
+            Shot("ow_05_wild_cell_after_ft");
+        }
+        else if (_step == 10 && t - _stepTime >= 0.6f)
+        {
+            _step = 11;
+            _stepTime = t;
+            // M3: Force-spawn a persistent named BotProfile in this wild cell to test live rendering + utility tactical AI
+            object meta = GetMember(session, "Meta");
+            var bots = GetMember(meta, "Bots") as System.Collections.IList;
+            if (bots != null && bots.Count > 0 && botBridge != null)
+            {
+                object bot = bots[0];
+                botBridgeType.GetMethod("ForceSpawnBotForDiagnostics", flags)?.Invoke(botBridge, new object[] { curBattle, bot, false });
+                Debug.Log($"[OWDIAG_BOT_SPAWN_REQ] bot={GetMember(bot, "DisplayName")} archetype={GetMember(bot, "Archetype")} weapon={GetMember(bot, "WeaponId")}");
+            }
+        }
+        else if (_step == 11 && t - _stepTime >= 2.2f)
+        {
+            _step = 12;
+            _stepTime = t;
+            var ctrls = GetMember(botBridge, "ActiveBotControllers") as System.Collections.IList;
+            if (ctrls != null && ctrls.Count > 0)
+            {
+                _owSpawnedBotAi = ctrls[0];
+                object botModel = GetMember(_owSpawnedBotAi, "_botModel");
+                object prof = GetMember(_owSpawnedBotAi, "Profile");
+                Vector3 botPos = (Vector3)GetMember(botModel, "Position");
+                // Position player cleanly 2.6m away so live bot + HUD + world are framed right in the center!
+                object playerCh = GetMember(curBattle, "Character");
+                Vector3 nearPos = botPos + new Vector3(2.4f, 0f, -1.8f);
+                playerCh?.GetType().GetMethod("SetPosition", new[] { typeof(Vector3), typeof(bool), typeof(bool), typeof(bool) })
+                    ?.Invoke(playerCh, new object[] { nearPos, true, true, true });
+                object charsMap = GetMember(curBattle, "Characters");
+                object pCtrl = charsMap?.GetType().GetProperty("Item")?.GetValue(charsMap, new object[] { playerCh });
+                if (pCtrl is Component pc)
+                {
+                    var ag = pc.GetComponent<UnityEngine.AI.NavMeshAgent>();
+                    if (ag != null && ag.enabled) ag.Warp(nearPos);
+                    pc.transform.position = nearPos;
+                }
+                Debug.Log($"[OWDIAG_BOT_LIVE] name={GetMember(prof, "DisplayName")} state={GetMember(_owSpawnedBotAi, "State")} botPos={botPos} hp={GetStatValue(botModel, "health")}");
+            }
+            else
+            {
+                Debug.LogWarning("[OWDIAG_BOT_LIVE] No active bot controller attached!");
+            }
+        }
+        else if (_step == 12 && t - _stepTime >= 0.7f)
+        {
+            _step = 13;
+            _stepTime = t;
+            Shot("ow_06_live_bot_encounter");
+
+            // Trigger TakeCoverAndHeal (<55% HP) on the live bot AI
+            if (_owSpawnedBotAi != null)
+            {
+                object botModel = GetMember(_owSpawnedBotAi, "_botModel");
+                object prof = GetMember(_owSpawnedBotAi, "Profile");
+                float maxHp = (float)(GetMember(prof, "MaxHp") ?? 100f);
+                object stats = GetMember(botModel, "Stats");
+                object hpStat = stats?.GetType().GetProperty("Item")?.GetValue(stats, new object[] { "health" });
+                hpStat?.GetType().GetMethod("SetAmount", flags)?.Invoke(hpStat, new object[] { (double)(maxHp * 0.45f) });
+            }
+        }
+        else if (_step == 13 && t - _stepTime >= 0.8f)
+        {
+            _step = 14;
+            _stepTime = t;
+            if (_owSpawnedBotAi != null)
+            {
+                Debug.Log($"[OWDIAG_BOT_STATE_MIDHP] state={GetMember(_owSpawnedBotAi, "State")}");
+                object botModel = GetMember(_owSpawnedBotAi, "_botModel");
+                object prof = GetMember(_owSpawnedBotAi, "Profile");
+                float maxHp = (float)(GetMember(prof, "MaxHp") ?? 100f);
+                object stats = GetMember(botModel, "Stats");
+                object hpStat = stats?.GetType().GetProperty("Item")?.GetValue(stats, new object[] { "health" });
+                hpStat?.GetType().GetMethod("SetAmount", flags)?.Invoke(hpStat, new object[] { (double)(maxHp * 0.15f) });
+            }
+        }
+        else if (_step == 14 && t - _stepTime >= 0.8f)
+        {
+            _step = 15;
+            _stepTime = t;
+            if (_owSpawnedBotAi != null)
+            {
+                Debug.Log($"[OWDIAG_BOT_STATE_LOWHP] state={GetMember(_owSpawnedBotAi, "State")}");
+            }
+
+            // M4: Test TRUE continuous single-scene walking across a cell border using REAL SingleDpadProducer!
+            // Zero scene reload, zero flicker, zero animation loop!
+            object prevCell = GetMember(session, "ActiveCell");
+            _owBattleBeforeWalk = curBattle;
+            float cellSpanX = (float)(GetMember(streamer, "CellSpanX") ?? 80f);
+            Vector3 startEdgePos = new Vector3(cellSpanX * 0.5f - 5.5f, 0f, 0f);
+            object playerCh = GetMember(curBattle, "Character");
+            playerCh?.GetType().GetMethod("SetPosition", new[] { typeof(Vector3), typeof(bool), typeof(bool), typeof(bool) })
+                ?.Invoke(playerCh, new object[] { startEdgePos, true, true, true });
+            object charsMap = GetMember(curBattle, "Characters");
+            object pCtrl = charsMap?.GetType().GetProperty("Item")?.GetValue(charsMap, new object[] { playerCh });
+            if (pCtrl is Component pc) pc.transform.position = startEdgePos;
+
+            object mainUi = GetMember(GetMember(GetMember(curBattle, "BattleUiController"), "Container"), "MainUiController");
+            object dpadProd = GetMember(mainUi, "_singleDpadProducer");
+            dpadProd?.GetType().GetMethod("Add", flags)?.Invoke(dpadProd, new object[] { new Vector2(0.7071f, 0.7071f), 1.0f });
+            Debug.Log($"[OWDIAG_SEAMLESS_WALK_START] from={prevCell} startPos={startEdgePos} cellSpanX={cellSpanX:F1} hasProducer={(dpadProd != null)}");
+        }
+        else if (_step == 15)
+        {
+            object mainUi = GetMember(GetMember(GetMember(curBattle, "BattleUiController"), "Container"), "MainUiController");
+            object dpadProd = GetMember(mainUi, "_singleDpadProducer");
+            dpadProd?.GetType().GetMethod("Add", flags)?.Invoke(dpadProd, new object[] { new Vector2(0.7071f, 0.7071f), 1.0f });
+            if (t - _stepTime >= 1.5f)
+            {
+                _step = 155;
+                _stepTime = t;
+                Vector3 midPos = (Vector3)GetMember(GetMember(curBattle, "Character"), "Position");
+                Debug.Log($"[OWDIAG_SEAMLESS_WALK_MID] activeCell={GetMember(session, "ActiveCell")} pos={midPos} sameBattle={ReferenceEquals(_owBattleBeforeWalk, curBattle)}");
+                Shot("ow_07a_mid_crossing");
+            }
+        }
+        else if (_step == 155)
+        {
+            object mainUi = GetMember(GetMember(GetMember(curBattle, "BattleUiController"), "Container"), "MainUiController");
+            object dpadProd = GetMember(mainUi, "_singleDpadProducer");
+            if (t - _stepTime < 2.4f)
+            {
+                dpadProd?.GetType().GetMethod("Add", flags)?.Invoke(dpadProd, new object[] { new Vector2(0.7071f, 0.7071f), 1.0f });
+                return;
+            }
+            // Stop walking cleanly via real SingleDpadProducer.Stop()!
+            dpadProd?.GetType().GetMethod("Stop", flags)?.Invoke(dpadProd, null);
+
+            _step = 16;
+            _stepTime = t;
+            object afterCell = GetMember(session, "ActiveCell");
+            int shiftCnt = (int)(GetMember(streamer, "SeamlessInPlaceShifts") ?? 0);
+            int neighbors = (int)(GetMember(streamer, "ActiveNeighborCount") ?? -1);
+            float navMs = (float)(GetMember(streamer, "LastAsyncNavMeshMs") ?? -1f);
+            object playerCh = GetMember(curBattle, "Character");
+            Vector3 finalPos = (Vector3)GetMember(playerCh, "Position");
+            bool sameBattle = ReferenceEquals(_owBattleBeforeWalk, curBattle);
+            string activeStates = DumpActiveStates(playerCh);
+            Debug.Log($"[OWDIAG_SEAMLESS_WALK_DONE] sameBattleScene={sameBattle} activeCell={afterCell} pos={finalPos} crossings={shiftCnt} states=[{activeStates}] neighbors={neighbors} navMs={navMs:F1}");
+
+            // Verify Watchtower East City barrier gating (blocked -> unlocked)
+            Type pfType = Type.GetType("Client.Core.OpenWorld.GridPathfinder, Client");
+            Type genType = Type.GetType("Client.Core.OpenWorld.WorldGenerator64, Client");
+            object world = GetMember(session, "World");
+            object meta = GetMember(session, "Meta");
+            object caps = rtType.GetMethod("GetTravelCapabilities", flags)?.Invoke(rt, null);
+            object eastCity = Activator.CreateInstance(coordType, new object[] { 52, 33 });
+            object[] chk1 = new object[] { world, meta, eastCity, caps, null };
+            bool beforeUnlock = (bool)(pfType?.GetMethod("CanEnterCell", sflags)?.Invoke(null, chk1) ?? true);
+            string passEastId = genType?.GetField("PassEastId", sflags)?.GetValue(null) as string;
+            session.GetType().GetMethod("UnlockWatchtowerPass", flags)?.Invoke(session, new object[] { passEastId });
+            object[] chk2 = new object[] { world, meta, eastCity, caps, null };
+            bool afterUnlock = (bool)(pfType?.GetMethod("CanEnterCell", sflags)?.Invoke(null, chk2) ?? false);
+            Debug.Log($"[OWDIAG_BARRIER_CHECK] eastCityBefore={beforeUnlock} reason='{chk1[4]}' eastCityAfterUnlock={afterUnlock} neighbors={neighbors} navMs={navMs:F1}");
+
+            Shot("ow_07_seamless_border_cell");
+        }
+        else if (_step == 16 && t - _stepTime >= 0.8f)
+        {
+            _step = 17;
+            Debug.Log($"[OWDIAG_DONE] exceptions={_exceptions} errors={_errors}");
+            Application.Quit(0);
+        }
+    }
+
+    private static void DumpGlobalMapDebug(string tag, object mapAdapter, object session)
+    {
+        bool kw = Shader.IsKeywordEnabled("FOGMASKDISABLED");
+        var fowType = Type.GetType("MapFogOfWar, Client");
+        var fow = fowType != null ? UnityEngine.Object.FindFirstObjectByType(fowType) as Behaviour : null;
+        int l2Count = 0;
+        string l2Other = "";
+        string nearObjs = "";
+        var allR = UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None);
+        Vector3 homeW = Vector3.zero;
+        if (mapAdapter != null)
+        {
+            object home = GetMember(GetMember(session, "World"), "HomeCell");
+            var m = mapAdapter.GetType().GetMethod("CellToWorld", new[] { home.GetType(), typeof(float) });
+            if (m != null) homeW = (Vector3)m.Invoke(mapAdapter, new[] { home, 0f });
+        }
+        for (int i = 0; i < allR.Length; i++)
+        {
+            Renderer r = allR[i];
+            if (r == null || !r.enabled || !r.gameObject.activeInHierarchy) continue;
+            if (r.gameObject.layer == 2)
+            {
+                l2Count++;
+                if (!r.gameObject.name.StartsWith("FogClear_")) l2Other += $"{r.gameObject.name}({r.bounds.size}),";
+            }
+            else if (Vector3.Distance(r.bounds.center, homeW) < 25f
+                && !r.gameObject.name.StartsWith("TerrainBiome")
+                && !r.gameObject.name.StartsWith("OW")
+                && r.gameObject.name != "Paper"
+                && r.gameObject.name != "Clouds"
+                && !r.gameObject.name.StartsWith("Cell_"))
+            {
+                Transform t = r.transform;
+                string p = t.name;
+                while (t.parent != null) { t = t.parent; p = t.name + "/" + p; }
+                nearObjs += $"{p}@{r.bounds.center}|";
+            }
+        }
+        string fogPx = "null";
+        if (fow != null)
+        {
+            var rt = GetMember(fow, "_fogTexture") as RenderTexture;
+            if (rt != null)
+            {
+                var prev = RenderTexture.active;
+                RenderTexture.active = rt;
+                var tex = new Texture2D(rt.width, rt.height, TextureFormat.RGBA32, false);
+                tex.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+                tex.Apply();
+                RenderTexture.active = prev;
+                Color cCorner = tex.GetPixel(4, 4);
+                Color cCenter = tex.GetPixel(rt.width / 2, rt.height / 2);
+                Color cRight = tex.GetPixel(rt.width - 5, rt.height / 2);
+                fogPx = $"{rt.width}x{rt.height} corner={cCorner} center={cCenter} right={cRight}";
+                UnityEngine.Object.Destroy(tex);
+            }
+        }
+        Debug.Log($"[OWDIAG_MAPDBG_{tag}] FOGMASKDISABLED={kw} fowEnabled={fow?.enabled} fogRT=[{fogPx}] l2Count={l2Count} l2Other=[{l2Other}] nearHome=[{nearObjs}]");
+    }
 
     private static void DumpLegacyVerification(object gm, object player, object loc)
     {

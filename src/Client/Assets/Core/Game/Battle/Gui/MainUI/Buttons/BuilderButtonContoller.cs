@@ -21,6 +21,12 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.Buttons
         protected override void OnInit()
         {
             UseContainer = (BuilderButtonContainer)Container;
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && SceneController is global::Assets.Core.Game.Battle.BattleController bc
+                && bc.CanBuild())
+            {
+                _isActive = true;
+            }
             SetActive(_isActive);
         }
 
@@ -29,6 +35,10 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.Buttons
         {
             _isActive = active;
             Container.Root.SetSafeActive(active);
+            if (active && !gameObject.activeSelf)
+            {
+                gameObject.SetActive(true);
+            }
         }
 
         // PORTED_RVA: 0x4d055a8

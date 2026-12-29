@@ -188,6 +188,10 @@ namespace Assets.Core.Models.Users
         {
             get
             {
+                if (!string.IsNullOrEmpty(_name.Value))
+                {
+                    return _name.Value;
+                }
                 IUserModel userModel = Context.SyncModels.UserModel;
                 if (userModel != null && !string.IsNullOrEmpty(userModel.TagName))
                 {

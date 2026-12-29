@@ -18,6 +18,15 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
         {
             double speed = Movement.GlobalMapDescription.MinSpeed.Generate(Manager.Player);
             int timeSec = (int)(Distance / speed);
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToPlan != null)
+            {
+                var plan = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToPlan;
+                timeSec = (int)plan.RunSimTimeSec;
+                _timeLabel.text = timeSec > 0 ? TextHelper.ParsTime(timeSec) : string.Empty;
+                SetMovementActive(plan.Reachable);
+                return;
+            }
             _timeLabel.text = timeSec > 0 ? TextHelper.ParsTime(timeSec) : string.Empty;
             bool isFreeRun = LocationDescription.UseFreeRunRequirement.Check(Manager.Player);
             SetMovementActive(!isFreeRun && IsMovementAvailable());
@@ -32,6 +41,17 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
         // PORTED_RVA: 0x501b214
         protected override async void OnMoveClick()
         {
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToCell.HasValue)
+            {
+                var ow = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance;
+                var target = ow.PendingGoToCell.Value;
+                if (ow.ExecuteFastTravelToCell(target, useChopper: false, out _))
+                {
+                    CallMovementStarted();
+                }
+                return;
+            }
             if (!await IsMovementAllowedAsync())
             {
                 return;
@@ -65,6 +85,11 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
         // PORTED_RVA: 0x501b2bc
         protected override bool IsMovementAvailable()
         {
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToPlan != null)
+            {
+                return global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToPlan.Reachable;
+            }
             return LocationDescription.WalkRequirement.Check(Manager.Player);
         }
 

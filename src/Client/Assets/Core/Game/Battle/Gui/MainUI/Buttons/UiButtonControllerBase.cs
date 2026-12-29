@@ -189,6 +189,13 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.Buttons
         {
             bool alwaysVisible = Manager.References.ButtonDescriptions[KeyId].VisibleStatusDescriptions.Count == 0;
             bool visible = alwaysVisible | state;
+            if (this is BuilderButtonContoller
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && SceneController is global::Assets.Core.Game.Battle.BattleController bc
+                && bc.CanBuild())
+            {
+                visible = true;
+            }
             if (Container.Group != null)
             {
                 Container.Root.SetSafeActive(visible);

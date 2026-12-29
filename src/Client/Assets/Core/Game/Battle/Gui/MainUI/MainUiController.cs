@@ -159,7 +159,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI
             Container.DpadController.Init(_manager, _singleDpadProducer);
             Container.TransportControlButtonsController.Init(manager, battleController, _singleDpadProducer);
             Transform characterTransform = _battleController.Characters[_manager.Player.Character].CachedTransform;
-            Container.MiniMapRenderer.Init(_manager, characterTransform, _battleController.Location.Description, _battleController.LocationController.LocationContainer.LocationTransform, true);
+            Container.MiniMapRenderer.Init(_manager, characterTransform, _battleController.Location.Description, _battleController.LocationController.LocationContainer.LocationTransform, !global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled);
             Container.MiniMapRenderer.SetupRenderer(Container.RadarRenderer);
             AddUiItem("dpad", Container.DpadController);
             AddUiItem("mini_map_renderer", Container.MiniMapRenderer);

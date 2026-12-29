@@ -275,6 +275,7 @@ namespace Assets.Core.Manager
             }
             DontDestroyOnLoad(gameObject);
             Instance = this;
+            global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.AttachTo(this);
             _inited = true;
             CharacterPreviewUtility.SetManager(this);
             _awakeCompleted = true;
