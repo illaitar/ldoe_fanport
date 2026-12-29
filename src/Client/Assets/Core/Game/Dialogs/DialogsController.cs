@@ -97,6 +97,7 @@ namespace Assets.Core.Game.Dialogs
 
             if (string.IsNullOrEmpty(preloadDialogsId))
             {
+                _showAwaiter.Complete(Unit.unit);
                 return Unit.unit;
             }
 
@@ -233,7 +234,7 @@ namespace Assets.Core.Game.Dialogs
                 lazyDependencies.EnsureDialogDependencies(dialogId);
             }
 
-            if (_cachedDialogs.TryGetValue(dialogId, out DialogController dialog))
+            if (_cachedDialogs.TryGetValue(dialogId, out DialogController dialog) && dialog != null)
             {
                 if (!dialog.InitedController)
                 {
@@ -242,6 +243,10 @@ namespace Assets.Core.Game.Dialogs
             }
             else
             {
+                if (dialog == null)
+                {
+                    _cachedDialogs.Remove(dialogId);
+                }
                 DialogDescription description = _gameManager.References.GetDialogDescription(dialogId);
                 (Canvas canvas, bool needCache) = GetCanvasFromDescription(description);
                 IEither<bool, DialogController> either = await LoadDialog(dialogId, canvas);
@@ -558,6 +563,61 @@ namespace Assets.Core.Game.Dialogs
         {
             _cachedDialogs.Remove(dialog.DialogId);
             dialog.Dispose();
+        }
+
+        public void RebindCachedDialogs()
+        {
+            List<string> stale = null;
+            foreach (KeyValuePair<string, DialogController> kv in _cachedDialogs)
+            {
+                if (kv.Value == null)
+                {
+                    stale ??= new List<string>();
+                    stale.Add(kv.Key);
+                }
+                else
+                {
+                    kv.Value.SetDialogsController(this);
+                }
+            }
+            if (stale != null)
+            {
+                for (int i = 0; i < stale.Count; i++)
+                {
+                    _cachedDialogs.Remove(stale[i]);
+                }
+            }
+        }
+
+        public void DisposeAdditive(Scene ownerScene)
+        {
+            if (!InitedController)
+            {
+                return;
+            }
+
+            CallDisposed();
+            _gameManager.ScreenResolutionScaler.Unregister(DialogsCanvasScaler);
+            if (_windowLayerContext != null)
+            {
+                _windowLayerContext.UnregisterScalers(_gameManager.ScreenResolutionScaler);
+            }
+
+            OnDialogHide = null;
+            OnCurrentDialogHidden = null;
+
+            RemoveSceneDialogsFromStaticCache(ownerScene);
+
+            foreach (DialogController dialog in _runtimeDialogs.Values.ToList())
+            {
+                if (dialog != null && dialog.gameObject.scene == ownerScene)
+                {
+                    dialog.Dispose();
+                }
+            }
+
+            _runtimeDialogs.Clear();
+            CurrentDialog = null;
         }
 
         // PORTED_RVA: 0x4d28198

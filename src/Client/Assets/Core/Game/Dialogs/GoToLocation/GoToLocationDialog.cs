@@ -55,6 +55,7 @@ namespace Assets.Core.Game.Dialogs.GoToLocation
             _container.FuelBarController.Init(Manager);
             _container.CurrencyController.Init(Manager, "auto_tokens", string.Empty,
                 Manager.References.ContentViews["auto_tokens_shop_pack"].Name);
+            _container.CurrencyController?.gameObject.SetSafeActive(false);
         }
 
         // PORTED_RVA: 0x5003b18
