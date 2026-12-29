@@ -11,6 +11,10 @@ namespace Assets.Core.Any
         // PORTED_RVA: 0x531d4f4
         public static bool IsGooglePlayGamesPc()
         {
+            if (Application.platform != RuntimePlatform.Android)
+            {
+                return false;
+            }
             try
             {
                 using (AndroidJavaClass unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))

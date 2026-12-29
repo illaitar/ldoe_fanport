@@ -39,6 +39,14 @@ namespace Assets.Core.Manager.Notifications.Scheduler
         // PORTED_RVA: 0x5831460
         public MobileNotificationsScheduler()
         {
+            if (global::UnityEngine.Application.platform != global::UnityEngine.RuntimePlatform.Android)
+            {
+                global::Framework.Legacy.Core.Awaiter.Awaiter<bool> denied = new global::Framework.Legacy.Core.Awaiter.Awaiter<bool>();
+                denied.Complete(false);
+                _permissionGrantedAwaiter = denied;
+                return;
+            }
+
             global::Unity.Notifications.NotificationCenterArgs args = global::Unity.Notifications.NotificationCenterArgs.Default;
             args.AndroidChannelId = "default";
             global::Unity.Notifications.NotificationCenter.Initialize(args);
@@ -117,6 +125,10 @@ namespace Assets.Core.Manager.Notifications.Scheduler
         // PORTED_RVA: 0x5831eb0
         public void UnScheduleAll()
         {
+            if (_androidScheduler == null)
+            {
+                return;
+            }
             _androidScheduler.CallStatic("cancelAll");
         }
     }

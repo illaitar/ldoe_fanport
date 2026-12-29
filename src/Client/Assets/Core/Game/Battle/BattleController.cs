@@ -660,7 +660,6 @@ namespace Assets.Core.Game.Battle
             _manager.Player.DogsModel.TrySpawnPlayerDogs(Location);
             _manager.Player.RobodogModel.OnEnterLocation(Location);
             _manager.Player.Companions.Spawner.OnEnterLocation(Location);
-            _manager.Player.DailyLogin.TryToAutoOpenDialog();
         }
 
         private void OnSubscriptionLastChanceUpdated(List<string> lastChanceUpdatedIdList)
@@ -797,61 +796,7 @@ namespace Assets.Core.Game.Battle
 
         private void ShowReviveDialogs(OverlayDialogsController overlayDialogsController)
         {
-            int deathCount = LdoePlayerPrefs.GetInt("death_count", 1);
-            if (deathCount != 2 && (deathCount < 5 || deathCount % 5 != 0))
-            {
-                return;
-            }
-
-            int deathReason = LdoePlayerPrefs.GetInt("death_reason", 0);
-            switch (deathReason)
-            {
-                case 0:
-                    ShowOverlayDialog(MakeAction("gift_hungry") ? "go_to_shop_gift_food" : "go_to_shop_hunger");
-                    break;
-                case 1:
-                    if (MakeAction("revive_rfm_offer"))
-                    {
-                        return;
-                    }
-
-                    if (MakeAction("gift_enemy"))
-                    {
-                        ShowGoToShopGiftWeaponDialog();
-                        return;
-                    }
-
-                    ShowOverlayDialog("go_to_shop_bot");
-                    break;
-                case 2:
-                    if (MakeAction("revive_rfm_offer"))
-                    {
-                        return;
-                    }
-
-                    if (MakeAction("gift_enemy"))
-                    {
-                        ShowGoToShopGiftWeaponDialog();
-                        return;
-                    }
-
-                    ShowOverlayDialog("go_to_shop_wolf");
-                    break;
-                case 3:
-                    if (MakeAction("revive_rfm_offer"))
-                    {
-                        return;
-                    }
-
-                    if (MakeAction("gift_enemy"))
-                    {
-                        ShowGoToShopGiftWeaponDialog();
-                        return;
-                    }
-
-                    ShowOverlayDialog("go_to_shop_zombie");
-                    break;
-            }
+            // DISABLED_SCOPE: skip F2P death shop/RFM popups in offline non-P2W mode
         }
 
         private void ShowOverlayDialog(string overlayDialogId)

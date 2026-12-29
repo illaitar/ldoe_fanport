@@ -30,6 +30,14 @@ namespace Assets.LdoeCMP
         // PORTED_RVA: 0x53cd7ac
         protected override void OnActivate()
         {
+            if (Application.platform != RuntimePlatform.Android)
+            {
+                _initACNoticeResponse = (SfbxRequestStateEnum.Fail, null);
+                _consentGivenResponse = (SfbxRequestStateEnum.Fail, null);
+                ManageAdsSdkConsent(false);
+                CompleteInitialAwaiter(false);
+                return;
+            }
             _initACNoticeResponse = (SfbxRequestStateEnum.InProcess, null);
             _consentGivenResponse = (SfbxRequestStateEnum.InProcess, null);
             ACNotice.SetNoticeCallback(this);

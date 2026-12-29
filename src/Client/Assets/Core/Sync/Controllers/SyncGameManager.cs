@@ -163,6 +163,9 @@ namespace Assets.Core.Sync.Controllers
 
             SetNow userSetNow = new SetNow();
             SetNow battleSetNow = new SetNow();
+            long nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            userSetNow.Set(nowMs);
+            battleSetNow.Set(nowMs);
             RealNow realNow = new RealNow();
             OfflineUdpWrapper offlineUdp = new OfflineUdpWrapper();
             _timeController = new TimeController(battleSetNow, userSetNow, realNow, offlineUdp, offlineUdp, _serverTick, _clientTick, 1000L, false, 1000L, 100L);
@@ -205,12 +208,13 @@ namespace Assets.Core.Sync.Controllers
 
                 if (_models.UserModel.Resources.TryGetValue("energy", out Framework.Legacy.Ecs.Resource.IResource energyResource) && energyResource is RenewableResource renewableEnergy)
                 {
-                    renewableEnergy.Amount = renewableEnergy.Description.Maximum;
+                    RestoreOfflineEnergy(renewableEnergy);
+                    renewableEnergy.AmountChanged += OnOfflineEnergyChanged;
                 }
 
                 if (_models.UserModel.Resources.TryGetValue("coins", out Framework.Legacy.Ecs.Resource.IResource coinsResource))
                 {
-                    coinsResource.Amount = 100L;
+                    coinsResource.Amount = 0L;
                 }
 
                 _isInited = false;
@@ -257,8 +261,80 @@ namespace Assets.Core.Sync.Controllers
 
         public void MonoUpdate()
         {
+            if (_timeController != null)
+            {
+                long nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                _timeController.UserNow.Set(nowMs);
+                _timeController.BattleNow.Set(nowMs);
+            }
             _userUpdateTimers?.Update();
             _battleUpdateTimers?.Update();
+        }
+
+        private static string GetOfflineEnergyPath()
+        {
+            return System.IO.Path.Combine(global::Assets.Core.Helpers.SaveRootPath.Get(), "offline_energy.dat");
+        }
+
+        private void RestoreOfflineEnergy(RenewableResource energy)
+        {
+            long max = energy.Description.Maximum;
+            long target = max;
+            try
+            {
+                string path = GetOfflineEnergyPath();
+                if (System.IO.File.Exists(path))
+                {
+                    string[] parts = System.IO.File.ReadAllText(path).Trim().Split('|');
+                    if (parts.Length == 2
+                        && long.TryParse(parts[0], out long savedAmount)
+                        && long.TryParse(parts[1], out long savedTsMs))
+                    {
+                        long nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                        long elapsedMs = Math.Max(0L, nowMs - savedTsMs);
+                        long recoveryTime = Math.Max(1000L, energy.Description.RecoveryTime);
+                        long recovered = (elapsedMs / recoveryTime) * energy.Description.RecoveryStep;
+                        target = Math.Max(0L, Math.Min(max, savedAmount + recovered));
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                target = max;
+            }
+            energy.Amount = target;
+        }
+
+        private void OnOfflineEnergyChanged(Framework.Legacy.Ecs.Resource.IResource resource, long oldValue, long newValue)
+        {
+            SaveOfflineEnergy();
+        }
+
+        public void SaveOfflineEnergy()
+        {
+            if (_models?.UserModel?.Resources == null)
+            {
+                return;
+            }
+            if (!_models.UserModel.Resources.TryGetValue("energy", out Framework.Legacy.Ecs.Resource.IResource energyResource)
+                || !(energyResource is RenewableResource renewableEnergy))
+            {
+                return;
+            }
+            try
+            {
+                string path = GetOfflineEnergyPath();
+                string dir = System.IO.Path.GetDirectoryName(path);
+                if (!string.IsNullOrEmpty(dir))
+                {
+                    System.IO.Directory.CreateDirectory(dir);
+                }
+                long nowMs = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                System.IO.File.WriteAllText(path, renewableEnergy.Amount + "|" + nowMs);
+            }
+            catch (Exception)
+            {
+            }
         }
     }
 }

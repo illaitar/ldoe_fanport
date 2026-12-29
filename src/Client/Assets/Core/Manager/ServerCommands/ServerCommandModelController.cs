@@ -3,6 +3,8 @@ using Assets.Core.Manager.BtlConnectManager;
 using Assets.Core.Models.Users;
 using Framework.Legacy.Core.Awaiter;
 using Framework.Legacy.Core.Either;
+using Framework.Legacy.Core.Message;
+using Framework.Legacy.Core.ReplicationSettings;
 using Framework.Legacy.Core.Value;
 using Framework.Legacy.Ecs.Resource;
 using LdoeClient.Callbacks;
@@ -100,7 +102,53 @@ namespace Assets.Core.Manager.ServerCommands
             {
                 _syncChanged = new Awaiter<bool>();
             }
+            if (_manager != null && (_manager.SyncGameManager == null || !_manager.SyncGameManager.IsInited))
+            {
+                ExecuteOfflineCommand(command);
+                return;
+            }
             _btlConnection.UdpHost.SendMessage(command.GetMessage(), new SimpleCallbacks(Ack, Fail));
+        }
+
+        private void ExecuteOfflineCommand(IClientCommand command)
+        {
+            IMessage message = command?.GetMessage();
+            if (message == null)
+            {
+                Fail(new StringValue("validation_error"));
+                return;
+            }
+
+            if (message.Type == "decrease_resource")
+            {
+                IValue packed = message.To(ReplicationSettings.Default);
+                string resourceId = packed?.TryGetNode(1)?.AsString(string.Empty) ?? string.Empty;
+                int amount = packed?.TryGetNode(2)?.AsInt(0) ?? 0;
+
+                if (amount <= 0)
+                {
+                    _resourcesVersion.Amount++;
+                    Ack(new NullValue());
+                    return;
+                }
+
+                if (!string.IsNullOrEmpty(resourceId)
+                    && _userModel != null
+                    && _userModel.Resources.TryGetValue(resourceId, out IResource resource)
+                    && resource.Amount >= amount)
+                {
+                    resource.Amount -= amount;
+                    _resourcesVersion.Amount++;
+                    _manager.SyncGameManager?.SaveOfflineEnergy();
+                    Ack(new NullValue());
+                    return;
+                }
+
+                Fail(new StringValue("validation_error"));
+                return;
+            }
+
+            Fail(new StringValue("validation_error"));
         }
 
         // PORTED_RVA: 0x57eeff8

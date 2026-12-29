@@ -21,6 +21,7 @@ namespace Assets.Core.Manager
         private AudioListener _currentAudioListener;
         private readonly List<AudioCollection> _audioCollections = new List<AudioCollection>();
         private Coroutine _fadeMuteRoutine;
+        private Coroutine _fadeSoundMuteRoutine;
 
         public bool IsInited { get; private set; }
         public AudioCollection MusicCollection { get; private set; }
@@ -216,11 +217,11 @@ namespace Assets.Core.Manager
             {
                 return;
             }
-            if (_fadeMuteRoutine != null)
+            if (_fadeSoundMuteRoutine != null)
             {
-                StopCoroutine(_fadeMuteRoutine);
+                StopCoroutine(_fadeSoundMuteRoutine);
             }
-            _fadeMuteRoutine = StartCoroutine(SoundCollection.SetMuteFading(value, fadeTime, targetVolume));
+            _fadeSoundMuteRoutine = StartCoroutine(SoundCollection.SetMuteFading(value, fadeTime, targetVolume));
         }
 
         public void SetOverrideMusicVolume(float volume, float fadeTime = 0.2f, Func<ISoundController, bool> predicate = null)

@@ -12,6 +12,10 @@ namespace Assets.Core.Manager.GameLoader.GameLoadSteps
 
         protected override void OnLoad()
         {
+            if (_manager.Player != null && _manager.SyncGameManager?.Models != null)
+            {
+                _manager.ServerCommandModelController.Init(_manager, _manager.Player, _manager.RequestManager.BtlConnection);
+            }
             AwardLoadGameReward();
             CallCompleted();
         }
