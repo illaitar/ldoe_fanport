@@ -32,9 +32,8 @@ namespace Assets.Core.Game.News
         // PORTED_RVA: 0x4877c14
         public void Load()
         {
-            StopLoadCoroutine();
-            _behaviour = new GameObject("news_info_loader").AddComponent<NewsInfoLoaderBehaviour>();
-            _behaviour.StartCoroutine(LoadRemoteNewsData());
+            // DISABLED_SCOPE: skip live HTTP news fetch in offline standalone mode
+            CallOnFailure();
         }
 
         // PORTED_RVA: 0x4877edc

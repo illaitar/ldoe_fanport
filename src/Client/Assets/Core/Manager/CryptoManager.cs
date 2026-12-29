@@ -256,6 +256,51 @@ namespace Assets.Core.Manager
         {
         }
 
+        public void FlushSaveSync()
+        {
+            if (!_managersInited || Locked || LoadSpecialInfo.IsLoaded || _queue.Count == 0)
+            {
+                return;
+            }
+            if (!Dirty && !_forcedSave && _saveDataCoroutine == null)
+            {
+                return;
+            }
+
+            try
+            {
+                if (_saveDataCoroutine != null && Manager != null)
+                {
+                    Manager.StopCoroutine(_saveDataCoroutine);
+                    _saveDataCoroutine = null;
+                }
+
+                string fileName = _queue.Peek();
+                _queue.Enqueue(_queue.Dequeue());
+                string finalPath = _pathDir + fileName;
+                string tempPath = finalPath + ".tmp";
+                PrepareProducersForSave();
+                SaveJob job = new SaveJob(_saveManagers, tempPath);
+                job.RunSync();
+                if (string.IsNullOrEmpty(job.GetError()))
+                {
+                    AtomicFileCopy(tempPath, finalPath);
+                    _queueDirty = true;
+                    SaveCurrentFile();
+                    Dirty = false;
+                    _forcedSave = false;
+                }
+                else
+                {
+                    UnityEngine.Debug.LogError("[CryptoManager] FlushSaveSync error: " + job.GetError());
+                }
+            }
+            catch (Exception ex)
+            {
+                UnityEngine.Debug.LogException(ex);
+            }
+        }
+
         private void PrepareProducersForSave()
         {
             Manager.ProducerService.PrepareForSave();

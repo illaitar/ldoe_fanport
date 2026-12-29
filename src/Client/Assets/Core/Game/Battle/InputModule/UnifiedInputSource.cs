@@ -324,7 +324,7 @@ namespace Assets.Core.Game.Battle.InputModule
                 return;
             }
 
-            if (_gameManager.SyncGameManager.Models.BuilderModel.IsBuilderModeEnabled)
+            if (_gameManager.SyncGameManager?.Models?.BuilderModel != null && _gameManager.SyncGameManager.Models.BuilderModel.IsBuilderModeEnabled)
             {
                 _gameManager.SyncGameManager.Models.BuilderModel.SetBuilderMode(false);
                 return;

@@ -152,7 +152,10 @@ namespace Assets.Core.Game.GlobalMap
             Container.CurrencyController.Dispose();
             Container.DestinationInfoController.Dispose();
             Container.DangerLevelButtonController.Dispose();
-            Container.DailyLoginButton.Dispose();
+            if (Container.DailyLoginButton != null && Container.DailyLoginButton.InitedController)
+            {
+                Container.DailyLoginButton.Dispose();
+            }
             Container.BestiaryButton.Dispose();
             Container.QuestsListViewController.Dispose();
             _joinPartyButtonController?.Deactivate();

@@ -167,6 +167,10 @@ namespace Assets.Core.Manager
 
         public static int GetSDKLevel()
         {
+            if (Application.platform != RuntimePlatform.Android)
+            {
+                return 33;
+            }
             using (AndroidJavaClass version = new AndroidJavaClass("android.os.Build$VERSION"))
             {
                 return version.GetStatic<int>("SDK_INT");

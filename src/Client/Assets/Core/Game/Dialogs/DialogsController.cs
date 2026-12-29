@@ -109,7 +109,7 @@ namespace Assets.Core.Game.Dialogs
                 .GetDialogsIds(SystemRequirementHelper.GetDeviceRAMType());
             foreach (string dialogId in preloadIds)
             {
-                if (_cachedDialogs.ContainsKey(dialogId))
+                if (_cachedDialogs.ContainsKey(dialogId) || IsDisabledOfflinePreloadDialog(dialogId))
                 {
                     continue;
                 }
@@ -127,7 +127,10 @@ namespace Assets.Core.Game.Dialogs
                     }
                     catch (NotImplementedException ex)
                     {
-                        // DISABLED_SCOPE: skip excluded Shop/Seasons/Sync preload dialog cleanly
+                        if (controller != null)
+                        {
+                            UnityEngine.Object.Destroy(controller.gameObject);
+                        }
                         UnityEngine.Debug.LogWarning("[DialogsController] Skipped disabled-scope preload dialog '" + dialogId + "': " + ex.Message);
                     }
                 }
@@ -135,6 +138,19 @@ namespace Assets.Core.Game.Dialogs
 
             _showAwaiter.Complete(Unit.unit);
             return Unit.unit;
+        }
+
+        private static bool IsDisabledOfflinePreloadDialog(string dialogId)
+        {
+            if (string.IsNullOrEmpty(dialogId))
+            {
+                return true;
+            }
+            return dialogId == "season"
+                || dialogId == "sync_social_dialog"
+                || dialogId == "sync_quick_tournament"
+                || dialogId == "sync_craft_dialog"
+                || dialogId == "sync_squad_dialog";
         }
 
         // PORTED_RVA: 0x4d2630c

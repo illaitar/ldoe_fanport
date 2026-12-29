@@ -10,7 +10,9 @@ public class UniClipboard
         {
             if (_board == null)
             {
-                _board = new AndroidBoard();
+                _board = UnityEngine.Application.platform == UnityEngine.RuntimePlatform.Android
+                    ? (IBoard)new AndroidBoard()
+                    : new EditorBoard();
             }
             return _board;
         }

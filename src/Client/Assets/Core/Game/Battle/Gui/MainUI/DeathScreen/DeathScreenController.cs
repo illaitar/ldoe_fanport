@@ -129,14 +129,20 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.DeathScreen
             SetupReviveButtons();
             UpdateReviveButton();
 
-            _adsButtonController.SetTimer(isCooldown, remainingTime.TotalSeconds);
-            _adsButtonController.SetInteractable(!isBlocked && !_isProcessing);
-
-            bool coinAvailable = _coinReviveAction.CheckRequirement(_manager.Player);
-            Container.CoinReviveButton.interactable = coinAvailable && !_isProcessing;
-
-            int price = (int)_coinReviveAction.SyncPrice.GetAmount(_manager.Player);
-            Container.CoinRevivePrice.text = price.ToString();
+            _adsButtonController.SetTimer(false, 0.0);
+            _adsButtonController.SetInteractable(false);
+            if (Container.InsuranceReviveButtonContainer != null)
+            {
+                Container.InsuranceReviveButtonContainer.gameObject.SetActive(false);
+            }
+            if (Container.CoinReviveButton != null)
+            {
+                Container.CoinReviveButton.gameObject.SetActive(false);
+            }
+            if (Container.CurrencyResourceView != null)
+            {
+                Container.CurrencyResourceView.gameObject.SetActive(false);
+            }
         }
 
         // PORTED_RVA: 0x4ced04c
@@ -321,7 +327,7 @@ namespace Assets.Core.Game.Battle.Gui.MainUI.DeathScreen
         // PORTED_RVA: 0x4ced278
         private void SetupReviveButtons()
         {
-            Container.SetButtonsLayout(CheckFreeInsurance(), true);
+            Container.SetButtonsLayout(false, false);
         }
 
         // PORTED_RVA: 0x4ced2b0

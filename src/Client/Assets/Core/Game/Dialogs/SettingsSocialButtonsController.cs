@@ -56,17 +56,9 @@ namespace Assets.Core.Game.Dialogs
         }
 
         // PORTED_RVA: 0x4d34584
-        private async IAwaiter<Unit> ShowFacebookButtonWhenAvailableAsync()
+        private IAwaiter<Unit> ShowFacebookButtonWhenAvailableAsync()
         {
-            if (_facebookAvailabilityAwaiter == null)
-            {
-                _facebookAvailabilityAwaiter = ConnectionHelper.CheckConnectionByHeadRequest(_description.FacebookURL);
-            }
-            if (await _facebookAvailabilityAwaiter && _inited)
-            {
-                SetSocialButtonsState(SocialButtonsLayout.DiscordAndFacebook);
-            }
-            return Unit.unit;
+            return CompletedAwaiter.Default<Unit>();
         }
 
         // PORTED_RVA: 0x4d3455c

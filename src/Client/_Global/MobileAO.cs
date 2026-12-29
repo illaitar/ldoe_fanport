@@ -33,7 +33,7 @@ public class MobileAO : global::UnityEngine.MonoBehaviour
     // PORTED_RVA: 0x44bba98
     public void Init()
     {
-        if (_inited)
+        if (_inited || global::UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline != null)
         {
             return;
         }

@@ -75,35 +75,38 @@ namespace Client.Utils
             dictionary.Add("screen_dpi", Screen.dpi);
             dictionary.Add("target_frame_rate", Application.targetFrameRate);
             dictionary.Add("v_sync_count", QualitySettings.vSyncCount);
-            try
+            if (Application.platform == RuntimePlatform.Android)
             {
-                using (AndroidJavaClass androidJavaClass = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+                try
                 {
-                    using (AndroidJavaObject androidJavaObject = androidJavaClass.GetStatic<AndroidJavaObject>("currentActivity"))
+                    using (AndroidJavaClass androidJavaClass = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
                     {
-                        string json = androidJavaObject.Call<string>("getGraphicsStartupDiagnostics", Array.Empty<object>());
-                        IDictionary<string, object> dictionary2 = (IDictionary<string, object>)JSON.Parse(json, false);
-                        foreach (KeyValuePair<string, object> item in dictionary2)
+                        using (AndroidJavaObject androidJavaObject = androidJavaClass.GetStatic<AndroidJavaObject>("currentActivity"))
                         {
-                            dictionary[item.Key] = item.Value;
+                            string json = androidJavaObject.Call<string>("getGraphicsStartupDiagnostics", Array.Empty<object>());
+                            IDictionary<string, object> dictionary2 = (IDictionary<string, object>)JSON.Parse(json, false);
+                            foreach (KeyValuePair<string, object> item in dictionary2)
+                            {
+                                dictionary[item.Key] = item.Value;
+                            }
+                            if (dictionary.TryGetValue("vkquality_recommendation", out object value) && value != null)
+                            {
+                                dictionary["vkquality_recommendation_name"] = GetRecommendationName(Convert.ToInt32(value));
+                            }
+                            if (dictionary.TryGetValue("vkquality_init_result", out object value2) && value2 != null)
+                            {
+                                dictionary["vkquality_init_result_name"] = GetInitializationResultName(Convert.ToInt32(value2));
+                            }
+                            bool flag = dictionary.TryGetValue("requested_graphics_api", out object value3) && string.Equals(value3 as string, SystemInfo.graphicsDeviceType.ToString(), StringComparison.Ordinal);
+                            dictionary["requested_graphics_api_matches_actual"] = flag;
                         }
-                        if (dictionary.TryGetValue("vkquality_recommendation", out object value) && value != null)
-                        {
-                            dictionary["vkquality_recommendation_name"] = GetRecommendationName(Convert.ToInt32(value));
-                        }
-                        if (dictionary.TryGetValue("vkquality_init_result", out object value2) && value2 != null)
-                        {
-                            dictionary["vkquality_init_result_name"] = GetInitializationResultName(Convert.ToInt32(value2));
-                        }
-                        bool flag = dictionary.TryGetValue("requested_graphics_api", out object value3) && string.Equals(value3 as string, SystemInfo.graphicsDeviceType.ToString(), StringComparison.Ordinal);
-                        dictionary["requested_graphics_api_matches_actual"] = flag;
                     }
                 }
-            }
-            catch (Exception ex)
-            {
-                dictionary["android_diagnostics_status"] = "bridge_error";
-                dictionary["android_diagnostics_error"] = ex.GetType().Name + ": " + ex.Message;
+                catch (Exception ex)
+                {
+                    dictionary["android_diagnostics_status"] = "bridge_error";
+                    dictionary["android_diagnostics_error"] = ex.GetType().Name + ": " + ex.Message;
+                }
             }
             return dictionary;
         }

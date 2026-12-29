@@ -50,6 +50,14 @@ namespace Assets.Core.Manager
             return sWriteBytes;
         }
 
+        internal void RunSync()
+        {
+            _error = null;
+            IsDone = false;
+            ThreadFunction();
+            IsDone = true;
+        }
+
         private static CustomStringBuilder RentBuilder()
         {
             if (_builderPool.TryTake(out CustomStringBuilder sb))

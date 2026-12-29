@@ -439,6 +439,11 @@ namespace Assets.Core.Manager
         {
             IsQuitting = true;
             CrashlyticsManager.SetCoreActionLog("application_quit");
+            if (LoadCompleted)
+            {
+                CryptoManager.FlushSaveSync();
+                SyncGameManager?.SaveOfflineEnergy();
+            }
             CryptoManager.DebugSaveIntoFile(Application.dataPath + "/save_auto.json");
             ProducerService.Shutdown();
             InputController?.Dispose();
