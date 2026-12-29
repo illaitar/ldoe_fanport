@@ -1178,6 +1178,7 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
     private object _owTargetCell;
     private int _owEnergyBefore;
     private object _owSpawnedBotAi;
+    private object _owBattleBeforeMap;
 
     private void RunOpenWorldDiag(float t)
     {
@@ -1257,33 +1258,66 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
         object streamer = (rt as Component)?.GetComponent(streamerType);
         Type coordType = Type.GetType("Client.Core.OpenWorld.GridCoord, Client");
 
-        // Steps 50..58 run on the REAL 1-to-1 GlobalMap.unity scene!
-        if (_step >= 50 && _step <= 58)
+        // Steps 50..62 test: Additive live-Battle GlobalMap (radius-1 + fixed player icon + live damage alert) -> zero-reload close -> Walk + SpeedUp animated travel!
+        bool isAdditiveOpen = (bool)(GetMember(rt, "IsAdditiveMapOverlayOpen") ?? false);
+        if (_step >= 50 && _step <= 62)
         {
-            if (sceneId != "global_map" || mapAdapter == null) return;
-            Type adType = mapAdapter.GetType();
-            if (_step == 50 && t - _stepTime >= 2.2f)
+            if (_step == 50)
             {
+                if (!isAdditiveOpen || mapAdapter == null) return;
                 _step = 51;
                 _stepTime = t;
-                // Shot 03: TRUE INITIAL STATE — clean circular clearing on Home + real native "ВОЙТИ" button + zero custom panels!
                 object home = GetMember(GetMember(session, "World"), "HomeCell");
-                adType.GetMethod("CenterOnCell", flags)?.Invoke(mapAdapter, new object[] { home });
-                adType.GetMethod("SetZoomForDiagnostics", flags)?.Invoke(mapAdapter, new object[] { 42f });
-                Debug.Log($"[OWDIAG_MAP1TO1] GlobalMap.unity ready with clean circular Fog of War & native GoIn button!");
+                mapAdapter.GetType().GetMethod("CenterOnCell", flags)?.Invoke(mapAdapter, new object[] { home });
+                mapAdapter.GetType().GetMethod("SetZoomForDiagnostics", flags)?.Invoke(mapAdapter, new object[] { 46f });
+                Debug.Log($"[OWDIAG_ADDITIVE_MAP] Additive GlobalMap open over LIVE Battle! curBattleAlive={(curBattle != null)}");
             }
-            else if (_step == 51 && t - _stepTime >= 0.8f)
+            else if (_step == 51 && t - _stepTime >= 1.0f)
             {
                 _step = 52;
                 _stepTime = t;
-                Shot("ow_03_map_initial_fog");
-                DumpGlobalMapDebug("SHOT03", mapAdapter, session);
+                Shot("ow_03_additive_map_radius1_icon");
+                DumpGlobalMapDebug("SHOT03_ADDITIVE", mapAdapter, session);
+                // Verify player icon RectTransform is near screen center (NOT jammed in corner!)
+                object gmCtrlObj = GetMember(rt, "CurrentGlobalMap");
+                object pPoint = GetMember(GetMember(gmCtrlObj, "Container"), "PlayerPoint");
+                if (pPoint is Component ppComp)
+                {
+                    Debug.Log($"[OWDIAG_PLAYER_ICON] active={ppComp.gameObject.activeInHierarchy} screenPos={ppComp.transform.position}");
+                }
+                // Prove Battle.unity is LIVE underneath: deal 3 HP damage to player while viewing map!
+                if (curBattle != null)
+                {
+                    object ch = GetMember(curBattle, "Character");
+                    object hpStat = GetMember(ch, "Stats")?.GetType().GetProperty("Item")?.GetValue(GetMember(ch, "Stats"), new object[] { "health" });
+                    double hpBefore = (double)(hpStat?.GetType().GetMethod("GetAmount", flags)?.Invoke(hpStat, null) ?? 100.0);
+                    hpStat?.GetType().GetMethod("SetAmount", flags)?.Invoke(hpStat, new object[] { hpBefore - 3.0 });
+                    Debug.Log($"[OWDIAG_LIVE_BATTLE_UNDER_MAP] Applied 3 dmg while viewing map: {hpBefore:F0} -> {hpBefore - 3.0:F0}");
+                }
             }
-            else if (_step == 52 && t - _stepTime >= 0.5f)
+            else if (_step == 52 && t - _stepTime >= 0.7f)
             {
                 _step = 53;
                 _stepTime = t;
-                // Scout realistic local r=4 frontier and test wide zoom (distance=80)!
+                // Close additive overlay -> verify ZERO reload (exact same BattleController instance!)
+                rtType.GetMethod("CloseAdditiveGlobalMapOverlay", flags)?.Invoke(rt, new object[] { false });
+            }
+            else if (_step == 53 && t - _stepTime >= 0.8f)
+            {
+                _step = 54;
+                _stepTime = t;
+                bool sameBattle = ReferenceEquals(_owBattleBeforeMap, curBattle);
+                bool stillOpen = (bool)(GetMember(rt, "IsAdditiveMapOverlayOpen") ?? false);
+                Debug.Log($"[OWDIAG_ADDITIVE_CLOSED] sameBattleNoReload={sameBattle} overlayOpen={stillOpen}");
+                // Re-open additive overlay to test wide zoom, native GoToLocationDialog, and free Walk -> SpeedUp!
+                rtType.GetMethod("OpenAdditiveGlobalMapOverlay", flags)?.Invoke(rt, null);
+            }
+            else if (_step == 54)
+            {
+                if (!isAdditiveOpen || mapAdapter == null) return;
+                _step = 55;
+                _stepTime = t;
+                // Scout local frontier + verify multi-biome, winding roads, and Variant 4 watercolor vignette
                 object world = GetMember(session, "World");
                 object meta = GetMember(session, "Meta");
                 byte[] fog = GetMember(meta, "Fog") as byte[];
@@ -1292,12 +1326,12 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
                 int hy = (int)GetMember(home, "Y");
                 if (fog != null)
                 {
-                    for (int dy = -4; dy <= 4; dy++)
+                    for (int dy = -5; dy <= 5; dy++)
                     {
-                        for (int dx = -4; dx <= 4; dx++)
+                        for (int dx = -5; dx <= 5; dx++)
                         {
                             int gx = hx + dx, gy = hy + dy;
-                            if (gx >= 0 && gx < 64 && gy >= 0 && gy < 64 && (dx * dx + dy * dy <= 18))
+                            if (gx >= 0 && gx < 64 && gy >= 0 && gy < 64 && (dx * dx + dy * dy <= 28))
                             {
                                 int idx = gy * 64 + gx;
                                 if (fog[idx] < 2) fog[idx] = 2;
@@ -1305,40 +1339,63 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
                         }
                     }
                 }
+                Type adType = mapAdapter.GetType();
                 adType.GetMethod("RefreshFogAndProps", flags)?.Invoke(mapAdapter, null);
                 adType.GetMethod("SetZoomForDiagnostics", flags)?.Invoke(mapAdapter, new object[] { 78f });
                 adType.GetMethod("CenterOnCell", flags)?.Invoke(mapAdapter, new object[] { home });
             }
-            else if (_step == 53 && t - _stepTime >= 1.1f)
-            {
-                _step = 54;
-                _stepTime = t;
-                Shot("ow_04_map_wide_zoom");
-                DumpGlobalMapDebug("SHOT04", mapAdapter, session);
-            }
-            else if (_step == 54 && t - _stepTime >= 0.5f)
-            {
-                _step = 55;
-                _stepTime = t;
-                // Click adjacent frontier cell -> open LDOE's REAL native GoToLocationDialog!
-                adType.GetMethod("SelectCellForDiagnostics", flags)?.Invoke(mapAdapter, new object[] { _owTargetCell, true });
-                Debug.Log($"[OWDIAG_MAP1TO1] Opened native GoToLocationDialog for {_owTargetCell}");
-            }
-            else if (_step == 55 && t - _stepTime >= 1.2f)
+            else if (_step == 55 && t - _stepTime >= 1.0f)
             {
                 _step = 56;
                 _stepTime = t;
+                Shot("ow_04_map_wide_zoom");
+                DumpGlobalMapDebug("SHOT04_WIDE", mapAdapter, session);
+                mapAdapter.GetType().GetMethod("SelectCellForDiagnostics", flags)?.Invoke(mapAdapter, new object[] { _owTargetCell, true });
+                Debug.Log($"[OWDIAG_MAP1TO1] Opened native GoToLocationDialog for {_owTargetCell}");
+            }
+            else if (_step == 56 && t - _stepTime >= 1.1f)
+            {
+                _step = 57;
+                _stepTime = t;
                 Shot("ow_04b_native_goto_dialog");
             }
-            else if (_step == 56 && t - _stepTime >= 0.5f)
+            else if (_step == 57 && t - _stepTime >= 0.4f)
             {
-                _step = 9;
+                _step = 58;
                 _stepTime = t;
                 object capsBefore = rtType.GetMethod("GetTravelCapabilities", flags)?.Invoke(rt, null);
                 _owEnergyBefore = (int)(GetMember(capsBefore, "AvailableEnergy") ?? -1);
-                object[] ftArgs = new object[] { _owTargetCell, false, null };
-                bool ok = (bool)(rtType.GetMethod("ExecuteFastTravelToCell", flags)?.Invoke(rt, ftArgs) ?? false);
-                Debug.Log($"[OWDIAG_FAST_TRAVEL_START] target={_owTargetCell} ok={ok} fail='{ftArgs[2]}' energyBefore={_owEnergyBefore}");
+                Type modeType = Type.GetType("Client.Core.OpenWorld.OpenWorldTravelMode, Client");
+                object walkMode = Enum.Parse(modeType, "Walk");
+                object[] stArgs = new object[] { _owTargetCell, walkMode, null };
+                bool ok = (bool)(rtType.GetMethod("StartMapTravel", flags)?.Invoke(rt, stArgs) ?? false);
+                Debug.Log($"[OWDIAG_WALK_START] target={_owTargetCell} ok={ok} fail='{stArgs[2]}' energyBefore={_owEnergyBefore}");
+            }
+            else if (_step == 58)
+            {
+                // Wait for standalone GlobalMap.unity to load and animate Walk!
+                if (sceneId != "global_map" || mapAdapter == null) return;
+                if (t - _stepTime < 2.2f) return;
+                _step = 59;
+                _stepTime = t;
+                object capsMid = rtType.GetMethod("GetTravelCapabilities", flags)?.Invoke(rt, null);
+                int energyDuringWalk = (int)(GetMember(capsMid, "AvailableEnergy") ?? -1);
+                bool travelActive = (bool)(GetMember(rt, "IsMapTravelActive") ?? false);
+                Debug.Log($"[OWDIAG_WALK_LIVE] travelActive={travelActive} energyFreeCheck={_owEnergyBefore}->{energyDuringWalk}");
+                Shot("ow_04c_walk_travel_and_speedup");
+                // Click native SpeedUp boost!
+                bool boosted = (bool)(rtType.GetMethod("TryBoostActiveMapTravel", flags)?.Invoke(rt, null) ?? false);
+                Debug.Log($"[OWDIAG_WALK_SPEEDUP] boosted={boosted}");
+            }
+            else if (_step == 59)
+            {
+                if (sceneId != "global_map") return;
+                bool travelActive = (bool)(GetMember(rt, "IsMapTravelActive") ?? false);
+                if (travelActive && t - _stepTime < 8.0f) return;
+                _step = 9;
+                _stepTime = t;
+                Debug.Log($"[OWDIAG_MAP_ARRIVED] activeCell={GetMember(session, "ActiveCell")} entering cell...");
+                rtType.GetMethod("ReturnFromGlobalMapToActiveCell", flags)?.Invoke(rt, null);
             }
             return;
         }
@@ -1389,15 +1446,38 @@ public sealed class LdoeDiagShotRunner : MonoBehaviour
         }
         else if (_step == 4 && t - _stepTime >= 0.5f)
         {
-            _step = 50;
+            _step = 41;
             _stepTime = t;
             object home = GetMember(GetMember(session, "World"), "HomeCell");
             int hx = (int)GetMember(home, "X");
             int hy = (int)GetMember(home, "Y");
             _owTargetCell = Activator.CreateInstance(coordType, new object[] { hx + 1, hy });
-            // Switch to the REAL GlobalMap.unity scene with 1-to-1 LDOE 3D grid + clean circular Cloud Fog of War!
-            rtType.GetMethod("ToggleMap", flags)?.Invoke(rt, null);
-            Debug.Log($"[OWDIAG_MAP1TO1] Switching to real GlobalMap.unity scene...");
+            _owBattleBeforeMap = curBattle;
+            // Start 5s native white progress bar action (`loot_progress_bar`) above survivor!
+            rtType.GetMethod("StartMapChannelAction", flags)?.Invoke(rt, new object[] { 5.0f });
+        }
+        else if (_step == 41 && t - _stepTime >= 1.4f)
+        {
+            _step = 42;
+            _stepTime = t;
+            bool chActive = (bool)(GetMember(rt, "IsMapChanneling") ?? false);
+            float chProg = (float)(GetMember(rt, "MapChannelProgress") ?? 0f);
+            Debug.Log($"[OWDIAG_CHANNEL_BAR] active={chActive} progress={chProg:F2}");
+            Shot("ow_02b_map_channel_bar");
+            // Deal 2 HP damage to verify damage IMMEDIATELY interrupts the 5s channel bar!
+            object ch = GetMember(curBattle, "Character");
+            object hpStat = GetMember(ch, "Stats")?.GetType().GetProperty("Item")?.GetValue(GetMember(ch, "Stats"), new object[] { "health" });
+            double hpBefore = (double)(hpStat?.GetType().GetMethod("GetAmount", flags)?.Invoke(hpStat, null) ?? 100.0);
+            hpStat?.GetType().GetMethod("SetAmount", flags)?.Invoke(hpStat, new object[] { hpBefore - 2.0 });
+        }
+        else if (_step == 42 && t - _stepTime >= 0.35f)
+        {
+            _step = 50;
+            _stepTime = t;
+            bool interrupted = !(bool)(GetMember(rt, "IsMapChanneling") ?? true);
+            Debug.Log($"[OWDIAG_CHANNEL_INTERRUPT] interruptedByDamage={interrupted}");
+            // Now start a 0.9s channel in diag so it completes and opens GlobalMap additively over live Battle!
+            rtType.GetMethod("StartMapChannelAction", flags)?.Invoke(rt, new object[] { 0.9f });
         }
         else if (_step == 9 && t - _stepTime >= 3.2f)
         {

@@ -440,6 +440,13 @@ namespace Client.Core.OpenWorld
         public bool AllowDeepFog;
     }
 
+    public enum OpenWorldTravelMode
+    {
+        Walk = 0,
+        Run = 1,
+        Ride = 2
+    }
+
     public sealed class FastTravelPlan
     {
         public bool Reachable;
@@ -451,6 +458,8 @@ namespace Client.Core.OpenWorld
         public double OffroadDistance;
         public int RunEnergyCost;
         public double RunSimTimeSec;
+        public double WalkSimTimeSec;
+        public double WalkRealTimeSec;
         public int ChopperFuelCost;
         public double ChopperSimTimeSec;
         public bool RequiresBoat;

@@ -94,7 +94,7 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
             {
                 var ow = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance;
                 var target = ow.PendingGoToCell.Value;
-                if (ow.ExecuteFastTravelToCell(target, useChopper: true, out _))
+                if (ow.StartMapTravel(target, global::Client.Core.OpenWorld.OpenWorldTravelMode.Ride, out _))
                 {
                     CallMovementStarted();
                 }

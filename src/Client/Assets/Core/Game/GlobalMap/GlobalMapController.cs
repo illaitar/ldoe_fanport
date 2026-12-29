@@ -134,6 +134,7 @@ namespace Assets.Core.Game.GlobalMap
         private readonly float _newEventTimeGap = 30f;
 
         private bool _asyncInitCompleted;
+        private bool _isAdditiveOverlay;
 
         private CharacterWeaponBreakController _characterWeaponBreakController;
 
@@ -409,10 +410,63 @@ namespace Assets.Core.Game.GlobalMap
         // PORTED_RVA: 0x482f75c
         private void Update()
         {
+            if (_isAdditiveOverlay)
+            {
+                return;
+            }
             _playerController?.Update();
             _pointsController?.Update();
             _globalMapActionsController?.Update(Time.deltaTime);
             _syncQueueNotifyController?.MonoUpdate();
+        }
+
+        public void InitAsAdditiveOverlay(GameManager manager)
+        {
+            _isAdditiveOverlay = true;
+            _manager = manager;
+            StartCoroutine(InitAdditiveOverlayRoutine());
+        }
+
+        private IEnumerator InitAdditiveOverlayRoutine()
+        {
+            GlobalMapUiController.RegisterCanvasScalers(_manager);
+            SwitchCamerasOff();
+            _player = _manager.Player;
+            _description = _player.GlobalMapMovement.GlobalMapDescription;
+            _globalMapMovemenet = _player.GlobalMapMovement;
+            _modelView = new CharacterModelView(_player.Context, _player.Character);
+            _playerModelView = new GlobalMapPlayerModelView(_manager.ModelView, GlobalMapUiController);
+            _playerController = new GlobalMapPlayerController(_manager, this);
+            GlobalMapUiController.Init(_manager, this);
+            yield return DialogsController.Init(_manager, this, string.Empty).WaitByRoutine();
+            _manager.ModelView.DialogsModel.SetDialogs(DialogsController);
+            yield return DialogsController.Warmup().WaitByRoutine();
+            GlobalMapUiController.Container.MapCameraDrag.Init(_manager);
+            GlobalMapUiController.Container.MapCameraDrag.SetEnable(false);
+            Container.GraphicsController.Init(_manager);
+            Container.GlobalMapCanvasController.Init(_manager);
+            _playerController.Attach();
+            SwitchCamerasOn();
+            _asyncInitCompleted = true;
+            global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance?.OnAdditiveGlobalMapEntered(this);
+        }
+
+        public void DisposeAdditiveOverlay()
+        {
+            if (!_isAdditiveOverlay) return;
+            _isAdditiveOverlay = false;
+            global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance?.OnGlobalMapDisposing(this);
+            if (!_asyncInitCompleted) return;
+            _asyncInitCompleted = false;
+            try { SwitchCamerasOff(); } catch { }
+            try { GlobalMapUiController.Container.MapCameraDrag.Dispose(); } catch { }
+            try { _playerController?.Detach(); } catch { }
+            try { _modelView?.Dispose(); } catch { }
+            try { _playerModelView?.Dispose(); } catch { }
+            try { DialogsController?.HideDialog(); DialogsController?.Dispose(); } catch { }
+            try { GlobalMapUiController?.Dispose(); } catch { }
+            try { Container?.GraphicsController?.Dispose(); } catch { }
+            try { Container?.GlobalMapCanvasController?.Dispose(); } catch { }
         }
 
         // PORTED_RVA: 0x482f7c4
@@ -510,6 +564,11 @@ namespace Assets.Core.Game.GlobalMap
         // PORTED_RVA: 0x482fcc4
         public override void Dispose()
         {
+            if (_isAdditiveOverlay)
+            {
+                DisposeAdditiveOverlay();
+                return;
+            }
             global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance?.OnGlobalMapDisposing(this);
             if (!InitedController || !_asyncInitCompleted)
             {

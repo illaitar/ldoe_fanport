@@ -6,49 +6,89 @@ using Assets.Core.Game.Battle.Location.Generation;
 using Assets.Core.Game.Battle.Location.Generation.LocationTerrain;
 using Assets.Core.Models.Characters;
 using Assets.Core.Models.Location;
+using Assets.Core.Models.ResourceObjects;
+using Assets.Core.Models.ResourceObjects.Views;
 using Client.Core.OpenWorld;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.AI;
 using UnityEngine.Rendering;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace Assets.Core.Game.OpenWorld
 {
     /// <summary>
     /// True single-scene seamless Open World chunk streamer inside Battle.unity.
     /// Keeps the entry cell at world (0,0,0) and streams a live sliding 3x3 grid of surrounding
-    /// 64x64 world cells using real LDOE terrain/grass shaders, cloned LDOE trees/rocks/bushes,
-    /// live LDOE enemies/animals, physical impassable barriers, continuous ground collision,
-    /// and async 3x3 NavMesh expansion with ZERO scene reloads, ZERO teleports, and ZERO flicker.
+    /// 64x64 world cells using real LDOE terrain/grass shaders, REAL interactive choppable/mineable
+    /// LDOE trees/rocks/ores/berries/logs loaded via Addressables ResourceObjectViews,
+    /// staggered live LDOE enemies/animals, physical impassable barriers, continuous ground collision,
+    /// and async 3x3 NavMesh expansion with ZERO scene reloads, ZERO teleports, and ZERO crossing stutter.
     /// </summary>
     public sealed class OpenWorldSeamlessStreamer : MonoBehaviour
     {
+        private struct ResourcePrefabEntry
+        {
+            public string ResourceId;
+            public ResourceObjectDescription Desc;
+            public ResourceObjectView View;
+            public GameObject Prefab;
+        }
+
+        private struct SpawnedResourcePair
+        {
+            public ResourceObjectModel Model;
+            public LocationResourceController View;
+        }
+
+        private struct PendingMobSpawn
+        {
+            public GridCoord Coord;
+            public string AvatarId;
+            public Vector3 WorldPos;
+            public float YawDeg;
+            public string Uid;
+        }
+
         private sealed class StreamedCellEntry
         {
             public GridCoord Coord;
+            public CellBlueprint Blueprint;
+            public Vector3 WorldCenter;
             public GameObject Root;
             public readonly List<Mesh> OwnedMeshes = new List<Mesh>();
+            public readonly List<SpawnedResourcePair> SpawnedResources = new List<SpawnedResourcePair>();
             public readonly List<CharacterModel> SpawnedMobs = new List<CharacterModel>();
+            public bool ResourcesPopulated;
+            public bool MobsEnqueued;
+            public bool PendingUnload;
         }
 
         private OpenWorldRuntime _runtime;
         private BattleController _activeBattle;
         private GameObject _streamRoot;
-        private GameObject _templatesRoot;
         private GameObject _continuousGroundObj;
         private Material _fallbackChunkMat;
         private Material _groundMat;
         private Material _grassMat;
 
-        private readonly Dictionary<string, List<GameObject>> _propTemplates = new Dictionary<string, List<GameObject>>(StringComparer.Ordinal);
+        private readonly Dictionary<string, List<ResourcePrefabEntry>> _resourcePrefabs = new Dictionary<string, List<ResourcePrefabEntry>>(StringComparer.Ordinal);
+        private readonly List<AsyncOperationHandle<GameObject>> _loadedPrefabHandles = new List<AsyncOperationHandle<GameObject>>();
         private readonly Dictionary<GridCoord, StreamedCellEntry> _streamedCells = new Dictionary<GridCoord, StreamedCellEntry>();
         private readonly Queue<GridCoord> _buildQueue = new Queue<GridCoord>();
         private readonly HashSet<GridCoord> _queuedSet = new HashSet<GridCoord>();
+        private readonly Queue<StreamedCellEntry> _resourcePopulateQueue = new Queue<StreamedCellEntry>();
+        private readonly Queue<PendingMobSpawn> _mobSpawnQueue = new Queue<PendingMobSpawn>();
+        private readonly Queue<StreamedCellEntry> _unloadQueue = new Queue<StreamedCellEntry>();
 
         private NavMeshData _expandedNavMeshData;
         private NavMeshDataInstance _expandedNavMeshInstance;
+        private Coroutine _preloadCoroutine;
         private Coroutine _workerCoroutine;
         private Coroutine _navMeshCoroutine;
+        private bool _prefabsReady;
         private float _lastAsyncNavMeshMs;
+        private float _lastCrossingMs;
         private int _seamlessCellCrossings;
         private float _lastBarrierNotifyTime = -10f;
 
@@ -57,7 +97,20 @@ namespace Assets.Core.Game.OpenWorld
         public float CellSpanZ { get; private set; } = 80f;
         public bool IsActiveInBattle => _activeBattle != null && _streamRoot != null;
         public int ActiveNeighborCount => _streamedCells.Count;
+        public int ActiveStreamedResourceCount
+        {
+            get
+            {
+                int total = 0;
+                foreach (StreamedCellEntry e in _streamedCells.Values)
+                {
+                    if (!e.PendingUnload) total += e.SpawnedResources.Count;
+                }
+                return total;
+            }
+        }
         public float LastAsyncNavMeshMs => _lastAsyncNavMeshMs;
+        public float LastCrossingMs => _lastCrossingMs;
         public int SeamlessInPlaceShifts => _seamlessCellCrossings;
 
         public void Init(OpenWorldRuntime runtime)
@@ -104,13 +157,13 @@ namespace Assets.Core.Game.OpenWorld
 
             _streamRoot = new GameObject("OpenWorldSeamlessRoot");
             CreateContinuousGroundCollider(CellToBattleWorld(OriginCell));
-            HarvestLivePropTemplates(battle);
 
             Enqueue3x3Around(OriginCell);
+            _preloadCoroutine = StartCoroutine(PreloadBiomeResourcePrefabsRoutine());
             _workerCoroutine = StartCoroutine(StreamWorkerRoutine());
             RestartAsyncNavMesh(OriginCell);
 
-            Debug.Log($"[OpenWorldSeamless] Single-scene world ready origin={OriginCell} span={CellSpanX:F0}x{CellSpanZ:F0} groundMat={(_groundMat != null)} propGroups={_propTemplates.Count}");
+            Debug.Log($"[OpenWorldSeamless] Single-scene world ready origin={OriginCell} span={CellSpanX:F0}x{CellSpanZ:F0} groundMat={(_groundMat != null)}");
         }
 
         private void OnBattleDisposing(BattleController battle)
@@ -204,6 +257,7 @@ namespace Assets.Core.Game.OpenWorld
 
         private void HandleSeamlessCellCrossing(GridCoord prevCell, GridCoord nextCell)
         {
+            float t0 = Time.realtimeSinceStartup;
             _seamlessCellCrossings++;
             Vector3 nextCenter = CellToBattleWorld(nextCell);
 
@@ -212,26 +266,28 @@ namespace Assets.Core.Game.OpenWorld
                 _continuousGroundObj.transform.position = nextCenter;
             }
 
+            // ZERO synchronous disk I/O! In-memory update + debounced background save!
             _runtime.OnSeamlessCellWalked(_activeBattle, prevCell, nextCell, nextCenter);
 
-            // Spawn ambient wild enemies lazily ONLY when player actually steps into this neighbor cell
-            // (avoids mutating Location.Characters during initial CryptoManager MakeLocalSave!)
+            // Queue ambient wild enemies lazily (spawned 1 every 3 frames in worker coroutine -> zero hitch!)
             if (_streamedCells.TryGetValue(nextCell, out StreamedCellEntry enteredEntry)
-                && enteredEntry.SpawnedMobs.Count == 0)
+                && !enteredEntry.MobsEnqueued)
             {
+                enteredEntry.MobsEnqueued = true;
                 CellBlueprint nextBp = _runtime.Session.World.GetCell(nextCell);
                 if (nextBp.Barrier == BarrierType.None)
                 {
-                    SpawnAmbientWildEnemies(nextBp, nextCenter, enteredEntry);
+                    EnqueueAmbientWildEnemies(nextBp, nextCenter);
                 }
             }
 
-            // Slide the 3x3 streaming window cleanly: unload far cells (> 1 step away), enqueue newly adjacent horizon cells
-            UnloadCellsOutside3x3(nextCell);
+            // Queue far cells for staggered background cleanup & enqueue newly adjacent horizon cells
+            ScheduleUnloadOutside3x3(nextCell);
             Enqueue3x3Around(nextCell);
             RestartAsyncNavMesh(nextCell);
 
-            Debug.Log($"[OpenWorldSeamless] Seamless crossing #{_seamlessCellCrossings}: {prevCell} -> {nextCell} worldCenter={nextCenter} streamed={_streamedCells.Count}");
+            _lastCrossingMs = (Time.realtimeSinceStartup - t0) * 1000f;
+            Debug.Log($"[OpenWorldSeamless] Seamless crossing #{_seamlessCellCrossings}: {prevCell} -> {nextCell} frameMs={_lastCrossingMs:F2}ms streamed={_streamedCells.Count} resources={ActiveStreamedResourceCount}");
         }
 
         private void ShowThrottledBarrierNotify(string reason)
@@ -255,102 +311,169 @@ namespace Assets.Core.Game.OpenWorld
             bc.size = new Vector3(CellSpanX * 5f, 1f, CellSpanZ * 5f);
         }
 
-        private void HarvestLivePropTemplates(BattleController battle)
+        private IEnumerator PreloadBiomeResourcePrefabsRoutine()
         {
-            _propTemplates.Clear();
-            _templatesRoot = new GameObject("_OWSeamlessTemplates");
-            _templatesRoot.transform.SetParent(_streamRoot.transform, false);
-            _templatesRoot.SetActive(false);
+            _prefabsReady = false;
+            _resourcePrefabs.Clear();
 
-            var resDict = battle?.LocationController?.ObjectsCollection?.LocationResources;
-            if (resDict == null) return;
-
-            foreach (var kv in resDict)
+            var resViews = _activeBattle?.Manager?.References?.ResourceObjectViews;
+            var resDescs = _activeBattle?.Manager?.References?.ResourceObjects;
+            if (resViews == null || resDescs == null)
             {
-                string id = kv.Key?.Id ?? string.Empty;
-                LocationResourceController lrc = kv.Value;
-                if (lrc == null) continue;
+                _prefabsReady = true;
+                yield break;
+            }
 
-                string group = null;
-                if (id.IndexOf("pine_tree", StringComparison.OrdinalIgnoreCase) >= 0 || id.IndexOf("tree", StringComparison.OrdinalIgnoreCase) >= 0)
-                    group = "tree";
-                else if (id.IndexOf("stone", StringComparison.OrdinalIgnoreCase) >= 0 || id.IndexOf("iron", StringComparison.OrdinalIgnoreCase) >= 0 || id.IndexOf("ore", StringComparison.OrdinalIgnoreCase) >= 0)
-                    group = "rock";
-                else if (id.IndexOf("bush", StringComparison.OrdinalIgnoreCase) >= 0 || id.IndexOf("berry", StringComparison.OrdinalIgnoreCase) >= 0 || id.IndexOf("grass", StringComparison.OrdinalIgnoreCase) >= 0)
-                    group = "bush";
-                else if (id.IndexOf("wood", StringComparison.OrdinalIgnoreCase) >= 0 || id.IndexOf("stump", StringComparison.OrdinalIgnoreCase) >= 0)
-                    group = "log";
+            // Pick authentic LDOE resource definitions per biome category directly from ResourceObjectViews!
+            var wanted = new Dictionary<string, List<(string id, ResourceObjectDescription desc, ResourceObjectView view, string addr)>>(StringComparer.Ordinal);
 
-                if (group == null) continue;
-
-                if (!_propTemplates.TryGetValue(group, out List<GameObject> list))
+            void TryAdd(string group, string id, ResourceObjectDescription d, ResourceObjectView v)
+            {
+                if (v.Addressables == null || v.Addressables.Count == 0) return;
+                if (!wanted.TryGetValue(group, out var list))
                 {
-                    list = new List<GameObject>(4);
-                    _propTemplates[group] = list;
+                    list = new List<(string, ResourceObjectDescription, ResourceObjectView, string)>(4);
+                    wanted[group] = list;
                 }
-                if (list.Count >= 4) continue;
-
-                GameObject tpl = BuildVisualPropTemplate(lrc.gameObject, $"{group}_{list.Count}", group == "tree" || group == "rock");
-                if (tpl != null)
+                if (list.Count >= 3) return;
+                for (int a = 0; a < v.Addressables.Count && list.Count < 3; a++)
                 {
-                    tpl.transform.SetParent(_templatesRoot.transform, false);
-                    list.Add(tpl);
+                    string addr = v.Addressables[a];
+                    if (string.IsNullOrEmpty(addr)) continue;
+                    bool dup = false;
+                    for (int j = 0; j < list.Count; j++) if (list[j].addr == addr) { dup = true; break; }
+                    if (!dup) list.Add((id, d, v, addr));
                 }
             }
-        }
 
-        private static GameObject BuildVisualPropTemplate(GameObject src, string name, bool addTrunkCollider)
-        {
-            GameObject root = new GameObject("PropTpl_" + name);
-            MeshFilter[] mfs = src.GetComponentsInChildren<MeshFilter>(false);
-            Matrix4x4 invRoot = src.transform.worldToLocalMatrix;
-            int added = 0;
-
-            for (int i = 0; i < mfs.Length; i++)
+            foreach (var kv in resViews)
             {
-                MeshFilter mf = mfs[i];
-                if (mf == null || mf.sharedMesh == null) continue;
-                MeshRenderer mr = mf.GetComponent<MeshRenderer>();
-                if (mr == null || !mr.enabled || mr.sharedMaterial == null) continue;
+                string id = kv.Key;
+                ResourceObjectView view = kv.Value;
+                if (view == null || view.Addressables == null || view.Addressables.Count == 0) continue;
+                if (!resDescs.TryGetValue(id, out ResourceObjectDescription desc) || desc == null) continue;
 
-                string n = mf.gameObject.name;
-                if (mf.gameObject.layer == LayerMask.NameToLayer("MiniMapObjects")) continue;
-                if (n.IndexOf("Fracture", StringComparison.OrdinalIgnoreCase) >= 0) continue;
-                if (n.IndexOf("Minimap", StringComparison.OrdinalIgnoreCase) >= 0) continue;
-                if (n.IndexOf("Icon", StringComparison.OrdinalIgnoreCase) >= 0) continue;
-                if (n.IndexOf("Outline", StringComparison.OrdinalIgnoreCase) >= 0) continue;
+                string low = id.ToLowerInvariant();
+                // Skip quest/event/seasonal/crater special props
+                if (low.Contains("quest") || low.Contains("event") || low.Contains("halloween") || low.Contains("ny_")
+                    || low.Contains("newyear") || low.Contains("christmas") || low.Contains("season") || low.Contains("spore")
+                    || low.Contains("tutorial") || low.Contains("coop") || low.Contains("sync") || low.Contains("clan"))
+                {
+                    continue;
+                }
 
-                GameObject part = new GameObject(n);
-                part.transform.SetParent(root.transform, false);
-                Matrix4x4 rel = invRoot * mf.transform.localToWorldMatrix;
-                part.transform.localPosition = rel.GetColumn(3);
-                part.transform.localRotation = rel.rotation;
-                part.transform.localScale = rel.lossyScale;
-                part.layer = mf.gameObject.layer;
-
-                part.AddComponent<MeshFilter>().sharedMesh = mf.sharedMesh;
-                MeshRenderer pmr = part.AddComponent<MeshRenderer>();
-                pmr.sharedMaterials = mr.sharedMaterials;
-                pmr.shadowCastingMode = mr.shadowCastingMode;
-                pmr.receiveShadows = mr.receiveShadows;
-                added++;
+                if (low.Contains("pine") || (low.Contains("tree") && !low.Contains("oak") && !low.Contains("ash") && !low.Contains("winter") && !low.Contains("snow") && !low.Contains("swamp") && !low.Contains("palm") && !low.Contains("dead") && !low.Contains("dry") && !low.Contains("burnt")))
+                {
+                    TryAdd("pine", id, desc, view);
+                }
+                else if (low.Contains("oak"))
+                {
+                    TryAdd("oak", id, desc, view);
+                }
+                else if ((low.Contains("winter") || low.Contains("snow")) && low.Contains("tree"))
+                {
+                    TryAdd("winter_tree", id, desc, view);
+                }
+                else if ((low.Contains("ash") || low.Contains("swamp")) && low.Contains("tree"))
+                {
+                    TryAdd("swamp_tree", id, desc, view);
+                }
+                else if (low.Contains("iron"))
+                {
+                    TryAdd("iron", id, desc, view);
+                }
+                else if (low.Contains("copper"))
+                {
+                    TryAdd("copper", id, desc, view);
+                }
+                else if (low.Contains("stone") || low.Contains("limestone") || low.Contains("rock"))
+                {
+                    TryAdd("stone", id, desc, view);
+                }
+                else if (low.Contains("berry") || low.Contains("bush"))
+                {
+                    TryAdd("berry", id, desc, view);
+                }
+                else if (low.Contains("wood") || low.Contains("log") || low.Contains("branch") || low.Contains("stick"))
+                {
+                    TryAdd("wood", id, desc, view);
+                }
+                else if (low.Contains("grass") || low.Contains("fiber") || low.Contains("hemp") || low.Contains("plant"))
+                {
+                    TryAdd("grass", id, desc, view);
+                }
             }
 
-            if (added == 0)
+            // Fire async Addressables loads for all selected biome resource prefabs in parallel!
+            var pendingLoads = new List<(string group, string id, ResourceObjectDescription desc, ResourceObjectView view, AsyncOperationHandle<GameObject> handle)>();
+            foreach (var kv in wanted)
             {
-                Destroy(root);
-                return null;
+                for (int i = 0; i < kv.Value.Count; i++)
+                {
+                    var item = kv.Value[i];
+                    try
+                    {
+                        AsyncOperationHandle<GameObject> h = Addressables.LoadAssetAsync<GameObject>(item.addr);
+                        _loadedPrefabHandles.Add(h);
+                        pendingLoads.Add((kv.Key, item.id, item.desc, item.view, h));
+                    }
+                    catch { }
+                }
             }
 
-            if (addTrunkCollider)
+            // Wait asynchronously (never blocks frame!) up to 3 seconds for prefabs to finish loading
+            float deadline = Time.realtimeSinceStartup + 3.0f;
+            while (IsActiveInBattle && Time.realtimeSinceStartup < deadline)
             {
-                CapsuleCollider cc = root.AddComponent<CapsuleCollider>();
-                cc.center = new Vector3(0f, 1.0f, 0f);
-                cc.radius = 0.45f;
-                cc.height = 2.0f;
+                bool allDone = true;
+                for (int i = 0; i < pendingLoads.Count; i++)
+                {
+                    if (!pendingLoads[i].handle.IsDone)
+                    {
+                        allDone = false;
+                        break;
+                    }
+                }
+                if (allDone) break;
+                yield return null;
             }
 
-            return root;
+            if (!IsActiveInBattle) yield break;
+
+            int loadedTotal = 0;
+            for (int i = 0; i < pendingLoads.Count; i++)
+            {
+                var p = pendingLoads[i];
+                if (!p.handle.IsDone || p.handle.Status != AsyncOperationStatus.Succeeded || p.handle.Result == null) continue;
+                if (p.handle.Result.GetComponent<LocationResourceController>() == null) continue;
+
+                if (!_resourcePrefabs.TryGetValue(p.group, out List<ResourcePrefabEntry> list))
+                {
+                    list = new List<ResourcePrefabEntry>(4);
+                    _resourcePrefabs[p.group] = list;
+                }
+                list.Add(new ResourcePrefabEntry
+                {
+                    ResourceId = p.id,
+                    Desc = p.desc,
+                    View = p.view,
+                    Prefab = p.handle.Result
+                });
+                loadedTotal++;
+            }
+
+            _prefabsReady = true;
+            Debug.Log($"[OpenWorldSeamless] Preloaded real LDOE resource prefabs: groups={_resourcePrefabs.Count} totalPrefabs={loadedTotal}");
+
+            // Queue any already-built cells so they immediately receive their real interactive biome resources!
+            foreach (StreamedCellEntry entry in _streamedCells.Values)
+            {
+                if (!entry.PendingUnload && !entry.ResourcesPopulated && entry.Blueprint.Barrier == BarrierType.None)
+                {
+                    _resourcePopulateQueue.Enqueue(entry);
+                }
+            }
+            _preloadCoroutine = null;
         }
 
         private void Enqueue3x3Around(GridCoord center)
@@ -370,11 +493,12 @@ namespace Assets.Core.Game.OpenWorld
             }
         }
 
-        private void UnloadCellsOutside3x3(GridCoord center)
+        private void ScheduleUnloadOutside3x3(GridCoord center)
         {
             List<GridCoord> toUnload = null;
-            foreach (GridCoord c in _streamedCells.Keys)
+            foreach (var kv in _streamedCells)
             {
+                GridCoord c = kv.Key;
                 if (Mathf.Abs(c.X - center.X) > 1 || Mathf.Abs(c.Y - center.Y) > 1)
                 {
                     if (toUnload == null) toUnload = new List<GridCoord>(4);
@@ -385,14 +509,116 @@ namespace Assets.Core.Game.OpenWorld
             if (toUnload == null) return;
             for (int i = 0; i < toUnload.Count; i++)
             {
-                UnloadCell(toUnload[i]);
+                GridCoord c = toUnload[i];
+                if (_streamedCells.TryGetValue(c, out StreamedCellEntry entry))
+                {
+                    _streamedCells.Remove(c);
+                    entry.PendingUnload = true;
+                    _unloadQueue.Enqueue(entry);
+                }
             }
         }
 
-        private void UnloadCell(GridCoord c)
+        private IEnumerator StreamWorkerRoutine()
         {
-            if (!_streamedCells.TryGetValue(c, out StreamedCellEntry entry)) return;
-            _streamedCells.Remove(c);
+            int mobTick = 0;
+            while (IsActiveInBattle)
+            {
+                bool didWork = false;
+
+                // 1. Build 1 terrain/grass cell per frame (lightweight mesh build)
+                if (_buildQueue.Count > 0)
+                {
+                    GridCoord coord = _buildQueue.Dequeue();
+                    _queuedSet.Remove(coord);
+
+                    GridCoord active = _runtime.Session.ActiveCell;
+                    if (coord != OriginCell
+                        && !_streamedCells.ContainsKey(coord)
+                        && Mathf.Abs(coord.X - active.X) <= 1
+                        && Mathf.Abs(coord.Y - active.Y) <= 1)
+                    {
+                        BuildStreamedCellTerrain(coord);
+                        didWork = true;
+                    }
+                }
+
+                // 2. Populate interactive real LDOE biome resources staggered at 6 per frame (zero stutter!)
+                if (!didWork && _prefabsReady && _resourcePopulateQueue.Count > 0)
+                {
+                    StreamedCellEntry entry = _resourcePopulateQueue.Dequeue();
+                    if (!entry.PendingUnload && !entry.ResourcesPopulated && entry.Root != null)
+                    {
+                        entry.ResourcesPopulated = true;
+                        yield return StartCoroutine(PopulateRealInteractiveResourcesRoutine(entry));
+                        didWork = true;
+                    }
+                }
+
+                // 3. Stagger ambient wild enemy spawning (1 mob every 3 frames -> zero crossing spike!)
+                if (!didWork && _mobSpawnQueue.Count > 0)
+                {
+                    mobTick++;
+                    if (mobTick >= 3)
+                    {
+                        mobTick = 0;
+                        PendingMobSpawn ms = _mobSpawnQueue.Dequeue();
+                        if (_streamedCells.TryGetValue(ms.Coord, out StreamedCellEntry entry) && !entry.PendingUnload)
+                        {
+                            try
+                            {
+                                CharacterModel mob = _activeBattle.Location.Characters.AddAvatar(
+                                    ms.AvatarId,
+                                    ms.WorldPos,
+                                    _activeBattle.Location,
+                                    _activeBattle.Manager.Player,
+                                    ms.YawDeg,
+                                    ms.Uid);
+                                if (mob != null) entry.SpawnedMobs.Add(mob);
+                            }
+                            catch { }
+                        }
+                        didWork = true;
+                    }
+                }
+
+                // 4. Stagger far-cell unloads (8 resources disposed per frame -> zero Destroy spike!)
+                if (!didWork && _unloadQueue.Count > 0)
+                {
+                    StreamedCellEntry doomed = _unloadQueue.Peek();
+                    if (StepUnloadCell(doomed, 8))
+                    {
+                        _unloadQueue.Dequeue();
+                    }
+                }
+
+                yield return null;
+            }
+        }
+
+        private bool StepUnloadCell(StreamedCellEntry entry, int resBudget)
+        {
+            if (entry == null) return true;
+
+            var objs = _activeBattle?.LocationController?.ObjectsCollection;
+            int removed = 0;
+            while (entry.SpawnedResources.Count > 0 && removed < resBudget)
+            {
+                int last = entry.SpawnedResources.Count - 1;
+                SpawnedResourcePair pair = entry.SpawnedResources[last];
+                entry.SpawnedResources.RemoveAt(last);
+                if (objs != null && pair.Model != null)
+                {
+                    objs.LocationResources.Remove(pair.Model);
+                    objs.RemoveFromMain(pair.Model);
+                }
+                if (pair.View != null)
+                {
+                    try { pair.View.Dispose(); } catch { }
+                }
+                removed++;
+            }
+            if (entry.SpawnedResources.Count > 0) return false;
 
             if (_activeBattle?.Location?.Characters != null)
             {
@@ -407,38 +633,24 @@ namespace Assets.Core.Game.OpenWorld
                     }
                     catch { }
                 }
+                entry.SpawnedMobs.Clear();
             }
 
             for (int i = 0; i < entry.OwnedMeshes.Count; i++)
             {
                 if (entry.OwnedMeshes[i] != null) Destroy(entry.OwnedMeshes[i]);
             }
-            if (entry.Root != null) Destroy(entry.Root);
-        }
+            entry.OwnedMeshes.Clear();
 
-        private IEnumerator StreamWorkerRoutine()
-        {
-            while (IsActiveInBattle)
+            if (entry.Root != null)
             {
-                if (_buildQueue.Count > 0)
-                {
-                    GridCoord coord = _buildQueue.Dequeue();
-                    _queuedSet.Remove(coord);
-
-                    GridCoord active = _runtime.Session.ActiveCell;
-                    if (coord != OriginCell
-                        && !_streamedCells.ContainsKey(coord)
-                        && Mathf.Abs(coord.X - active.X) <= 1
-                        && Mathf.Abs(coord.Y - active.Y) <= 1)
-                    {
-                        BuildStreamedCell(coord);
-                    }
-                }
-                yield return null;
+                Destroy(entry.Root);
+                entry.Root = null;
             }
+            return true;
         }
 
-        private void BuildStreamedCell(GridCoord coord)
+        private void BuildStreamedCellTerrain(GridCoord coord)
         {
             if (_activeBattle == null || _runtime?.Session == null || _streamRoot == null) return;
 
@@ -449,7 +661,13 @@ namespace Assets.Core.Game.OpenWorld
             root.transform.SetParent(_streamRoot.transform, false);
             root.transform.position = worldCenter;
 
-            StreamedCellEntry entry = new StreamedCellEntry { Coord = coord, Root = root };
+            StreamedCellEntry entry = new StreamedCellEntry
+            {
+                Coord = coord,
+                Blueprint = bp,
+                WorldCenter = worldCenter,
+                Root = root
+            };
 
             // 1. Real LDOE terrain mesh seamlessly aligned at Y = 0 with continuous world-space RiggedBillow noise
             BuildSeamlessTerrainMesh(bp, worldCenter, entry);
@@ -462,17 +680,188 @@ namespace Assets.Core.Game.OpenWorld
                 BuildSeamlessGrassMesh(bp, worldCenter, entry);
             }
 
-            // 3. Barrier geometry + physical blocking colliders OR live biome props
+            // 3. Physical blocking barrier OR queue dense real interactive LDOE biome resources
             if (bp.Barrier != BarrierType.None)
             {
                 BuildBarrierVisualsAndColliders(bp, entry);
+                entry.ResourcesPopulated = true;
             }
-            else
+            else if (_prefabsReady)
             {
-                PopulateRealBiomeProps(bp, entry);
+                _resourcePopulateQueue.Enqueue(entry);
             }
 
             _streamedCells[coord] = entry;
+        }
+
+        private IEnumerator PopulateRealInteractiveResourcesRoutine(StreamedCellEntry entry)
+        {
+            if (!IsActiveInBattle || entry == null || entry.PendingUnload || entry.Root == null) yield break;
+            if (_resourcePrefabs.Count == 0) yield break;
+
+            CellBlueprint bp = entry.Blueprint;
+            int targetCount = GetBiomeResourceDensity(bp);
+            float usableX = CellSpanX * 0.44f;
+            float usableZ = CellSpanZ * 0.44f;
+            var placed = new List<Vector2>(targetCount);
+            var objs = _activeBattle.LocationController?.ObjectsCollection;
+            int spawnedThisFrame = 0;
+
+            for (int i = 0; i < targetCount; i++)
+            {
+                if (!IsActiveInBattle || entry.PendingUnload || entry.Root == null) yield break;
+
+                int h = WorldGenerator64.HashCellSeed((ulong)bp.CellSeed, i, 73);
+                float rx = (((h & 1023) / 1023f) * 2f - 1f) * usableX;
+                float rz = ((((h >> 10) & 1023) / 1023f) * 2f - 1f) * usableZ;
+                if (bp.HasRoad && Mathf.Abs(rx) < 5.0f) continue;
+
+                // Prevent two trees/rocks overlapping on top of each other
+                bool tooClose = false;
+                for (int p = 0; p < placed.Count; p++)
+                {
+                    float dx = placed[p].x - rx;
+                    float dz = placed[p].y - rz;
+                    if (dx * dx + dz * dz < 11.5f) { tooClose = true; break; }
+                }
+                if (tooClose) continue;
+
+                ResourcePrefabEntry chosen = PickBiomeResourcePrefab(bp.Biome, bp.Danger, (h >> 20) & 255, i);
+                if (chosen.Prefab == null || chosen.Desc == null) continue;
+
+                placed.Add(new Vector2(rx, rz));
+                Vector3 worldPos = entry.WorldCenter + new Vector3(rx, 0f, rz);
+                float yaw = ((h >> 24) & 255) * (360f / 255f);
+                Vector2 scRange = chosen.View != null ? chosen.View.Scale : new Vector2(0.92f, 1.12f);
+                float sc = Mathf.Lerp(Mathf.Max(0.75f, scRange.x), Mathf.Max(0.95f, scRange.y), ((h >> 6) & 31) / 31f);
+
+                try
+                {
+                    var initNode = new Dictionary<string, object>(2)
+                    {
+                        ["position"] = new List<object> { worldPos.x, yaw, worldPos.z },
+                        ["amount"] = Mathf.Max(1, chosen.Desc.Health)
+                    };
+                    ResourceObjectModel model = new ResourceObjectModel(chosen.ResourceId, chosen.Desc, initNode);
+                    model.SetUId($"ow_res_{bp.Gx}_{bp.Gy}_{i}");
+
+                    GameObject go = Instantiate(chosen.Prefab, entry.Root.transform);
+                    go.name = $"OWRes_{chosen.ResourceId}_{i}";
+                    go.SetActive(true);
+
+                    LocationResourceController lrc = go.GetComponent<LocationResourceController>();
+                    if (lrc != null)
+                    {
+                        lrc.Init(_activeBattle.Manager, _activeBattle, null, model);
+                        lrc.SetPosition(worldPos, Quaternion.Euler(0f, yaw, 0f), Vector3.one * sc);
+                        if (lrc.Container?.ResourceRenderer != null) lrc.Container.ResourceRenderer.enabled = true;
+                        if (lrc.Container?.MiniMapIconLive != null) lrc.Container.MiniMapIconLive.SetActive(true);
+
+                        if (objs != null)
+                        {
+                            objs.LocationResources[model] = lrc;
+                            objs.AddToMain(model, lrc);
+                        }
+                        entry.SpawnedResources.Add(new SpawnedResourcePair { Model = model, View = lrc });
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[OpenWorldSeamless] Resource spawn warning ({chosen.ResourceId}): {ex.Message}");
+                }
+
+                spawnedThisFrame++;
+                if (spawnedThisFrame >= 6)
+                {
+                    spawnedThisFrame = 0;
+                    yield return null;
+                }
+            }
+        }
+
+        private static int GetBiomeResourceDensity(CellBlueprint bp)
+        {
+            switch (bp.Biome)
+            {
+                case BiomeType.PineForest:
+                    return bp.Danger == DangerTier.Red ? 44 : (bp.Danger == DangerTier.Yellow ? 40 : 36);
+                case BiomeType.OakForest:
+                case BiomeType.SnowyPine:
+                    return 38;
+                case BiomeType.LimestoneQuarry:
+                case BiomeType.CopperQuarry:
+                    return 36;
+                case BiomeType.AshSwamp:
+                    return 34;
+                case BiomeType.UrbanRuins:
+                    return 26;
+                default:
+                    return 30;
+            }
+        }
+
+        private ResourcePrefabEntry PickBiomeResourcePrefab(BiomeType biome, DangerTier danger, int roll256, int idx)
+        {
+            int pct = (roll256 * 100) / 256;
+            string group;
+            switch (biome)
+            {
+                case BiomeType.PineForest:
+                    group = pct < 56 ? "pine" : (pct < 70 ? "stone" : (pct < 82 ? "berry" : (pct < 92 ? "wood" : "grass")));
+                    break;
+                case BiomeType.OakForest:
+                    group = pct < 52 ? "oak" : (pct < 68 ? (danger == DangerTier.Green ? "stone" : "iron") : (pct < 80 ? "berry" : (pct < 90 ? "wood" : "grass")));
+                    break;
+                case BiomeType.SnowyPine:
+                    group = pct < 48 ? "winter_tree" : (pct < 62 ? "copper" : (pct < 74 ? "iron" : (pct < 84 ? "stone" : (pct < 92 ? "wood" : "berry"))));
+                    break;
+                case BiomeType.LimestoneQuarry:
+                    group = pct < 48 ? "stone" : (pct < 70 ? "iron" : (pct < 84 ? "pine" : (pct < 92 ? "wood" : "grass")));
+                    break;
+                case BiomeType.CopperQuarry:
+                    group = pct < 38 ? "copper" : (pct < 68 ? "stone" : (pct < 82 ? "iron" : (pct < 92 ? "winter_tree" : "wood")));
+                    break;
+                case BiomeType.AshSwamp:
+                    group = pct < 44 ? "swamp_tree" : (pct < 62 ? "berry" : (pct < 78 ? "wood" : (pct < 90 ? "stone" : "grass")));
+                    break;
+                case BiomeType.UrbanRuins:
+                    group = pct < 34 ? "stone" : (pct < 58 ? "iron" : (pct < 78 ? "wood" : (pct < 90 ? "pine" : "grass")));
+                    break;
+                default: // Meadow
+                    group = pct < 34 ? "pine" : (pct < 54 ? "stone" : (pct < 72 ? "berry" : (pct < 86 ? "wood" : "grass")));
+                    break;
+            }
+
+            if (TryGetPrefabFromGroup(group, idx, out ResourcePrefabEntry res)) return res;
+
+            // Clean fallback chain so no biome slot is ever left blank!
+            string[] fallbacks = group == "oak" || group == "winter_tree" || group == "swamp_tree"
+                ? new[] { "pine", "oak", "wood", "stone", "berry" }
+                : (group == "copper" || group == "iron"
+                    ? new[] { "iron", "stone", "pine", "wood" }
+                    : new[] { "pine", "stone", "berry", "wood", "grass" });
+
+            for (int i = 0; i < fallbacks.Length; i++)
+            {
+                if (TryGetPrefabFromGroup(fallbacks[i], idx, out res)) return res;
+            }
+
+            foreach (var list in _resourcePrefabs.Values)
+            {
+                if (list.Count > 0) return list[idx % list.Count];
+            }
+            return default;
+        }
+
+        private bool TryGetPrefabFromGroup(string group, int idx, out ResourcePrefabEntry entry)
+        {
+            if (_resourcePrefabs.TryGetValue(group, out List<ResourcePrefabEntry> list) && list.Count > 0)
+            {
+                entry = list[idx % list.Count];
+                return true;
+            }
+            entry = default;
+            return false;
         }
 
         private void BuildSeamlessTerrainMesh(CellBlueprint bp, Vector3 worldCenter, StreamedCellEntry entry)
@@ -498,8 +887,6 @@ namespace Assets.Core.Game.OpenWorld
 
             if (_groundMat != null && noiseData != null)
             {
-                // Exact continuous LDOE noise matching LocationControllerChunkTerrain.ColorizeGround
-                // with subtle biome channel bias inside the cell interior (smoothly fading to 0 at edges for invisible seams!)
                 float halfX = CellSpanX * 0.5f;
                 float halfZ = CellSpanZ * 0.5f;
                 for (int i = 0; i < verts.Length; i++)
@@ -519,7 +906,6 @@ namespace Assets.Core.Game.OpenWorld
                     float gF = Mathf.Clamp01(noise.y);
                     float bF = Mathf.Clamp01(noise.z);
 
-                    // Soft edge blend factor (0 at cell border -> 1 inside cell) so biome texture weights never pop at the seam!
                     float ex = 1f - Mathf.Clamp01((Mathf.Abs(verts[i].x) - halfX * 0.72f) / (halfX * 0.28f));
                     float ez = 1f - Mathf.Clamp01((Mathf.Abs(verts[i].z) - halfZ * 0.72f) / (halfZ * 0.28f));
                     float interior = ex * ez;
@@ -613,63 +999,8 @@ namespace Assets.Core.Game.OpenWorld
             }
         }
 
-        private void PopulateRealBiomeProps(CellBlueprint bp, StreamedCellEntry entry)
-        {
-            if (!_propTemplates.ContainsKey("tree") || !_propTemplates.ContainsKey("rock"))
-            {
-                HarvestLivePropTemplates(_activeBattle);
-            }
-            _propTemplates.TryGetValue("tree", out List<GameObject> trees);
-            _propTemplates.TryGetValue("rock", out List<GameObject> rocks);
-            _propTemplates.TryGetValue("bush", out List<GameObject> bushes);
-            _propTemplates.TryGetValue("log", out List<GameObject> logs);
-
-            bool hasRealTrees = trees != null && trees.Count > 0;
-            bool hasRealRocks = rocks != null && rocks.Count > 0;
-            bool hasRealBushes = bushes != null && bushes.Count > 0;
-
-            int propCount = bp.Biome == BiomeType.Meadow ? 18 : (bp.Biome == BiomeType.UrbanRuins ? 14 : 26);
-            float usableX = CellSpanX * 0.44f;
-            float usableZ = CellSpanZ * 0.44f;
-
-            for (int i = 0; i < propCount; i++)
-            {
-                int h = WorldGenerator64.HashCellSeed((ulong)bp.CellSeed, i, 73);
-                float rx = (((h & 1023) / 1023f) * 2f - 1f) * usableX;
-                float rz = ((((h >> 10) & 1023) / 1023f) * 2f - 1f) * usableZ;
-                if (bp.HasRoad && Mathf.Abs(rx) < 5.5f) continue;
-
-                GameObject tpl = null;
-                int pick = (h >> 20) & 15;
-                if (bp.Biome == BiomeType.LimestoneQuarry || bp.Biome == BiomeType.CopperQuarry)
-                {
-                    tpl = (pick < 11 && hasRealRocks) ? rocks[pick % rocks.Count]
-                        : (hasRealTrees ? trees[pick % trees.Count] : null);
-                }
-                else
-                {
-                    if (pick < 9 && hasRealTrees) tpl = trees[pick % trees.Count];
-                    else if (pick < 12 && hasRealRocks) tpl = rocks[pick % rocks.Count];
-                    else if (pick < 15 && hasRealBushes) tpl = bushes[pick % bushes.Count];
-                    else if (logs != null && logs.Count > 0) tpl = logs[pick % logs.Count];
-                    else if (hasRealTrees) tpl = trees[pick % trees.Count];
-                }
-
-                if (tpl == null) continue;
-
-                GameObject inst = Instantiate(tpl, entry.Root.transform);
-                inst.name = $"Prop_{i}";
-                inst.transform.localPosition = new Vector3(rx, 0f, rz);
-                inst.transform.localRotation = Quaternion.Euler(0f, ((h >> 24) & 255) * (360f / 255f), 0f);
-                float s = 0.88f + (((h >> 6) & 31) / 31f) * 0.28f;
-                inst.transform.localScale = Vector3.one * s;
-                inst.SetActive(true);
-            }
-        }
-
         private void BuildBarrierVisualsAndColliders(CellBlueprint bp, StreamedCellEntry entry)
         {
-            // Solid physical BoxCollider covering the entire impassable cell so CharacterController cannot enter
             GameObject colGo = new GameObject("BarrierCollider");
             colGo.transform.SetParent(entry.Root.transform, false);
             BoxCollider bc = colGo.AddComponent<BoxCollider>();
@@ -723,7 +1054,7 @@ namespace Assets.Core.Game.OpenWorld
             }
         }
 
-        private void SpawnAmbientWildEnemies(CellBlueprint bp, Vector3 worldCenter, StreamedCellEntry entry)
+        private void EnqueueAmbientWildEnemies(CellBlueprint bp, Vector3 worldCenter)
         {
             if (_activeBattle?.Location?.Characters == null || _activeBattle.Manager?.References?.Avatars == null) return;
             if (bp.Poi == PoiType.Home) return;
@@ -753,23 +1084,15 @@ namespace Assets.Core.Game.OpenWorld
                 int h = WorldGenerator64.HashCellSeed((ulong)bp.CellSeed, i, 199);
                 float ox = (((h & 255) / 255f) * 2f - 1f) * (CellSpanX * 0.34f);
                 float oz = ((((h >> 8) & 255) / 255f) * 2f - 1f) * (CellSpanZ * 0.34f);
-                Vector3 spawnPos = worldCenter + new Vector3(ox, 0f, oz);
 
-                try
+                _mobSpawnQueue.Enqueue(new PendingMobSpawn
                 {
-                    CharacterModel mob = _activeBattle.Location.Characters.AddAvatar(
-                        pickId,
-                        spawnPos,
-                        _activeBattle.Location,
-                        _activeBattle.Manager.Player,
-                        ((h >> 16) & 255) * (360f / 255f),
-                        $"ow_mob_{bp.Gx}_{bp.Gy}_{i}");
-                    if (mob != null)
-                    {
-                        entry.SpawnedMobs.Add(mob);
-                    }
-                }
-                catch { }
+                    Coord = bp.Coord,
+                    AvatarId = pickId,
+                    WorldPos = worldCenter + new Vector3(ox, 0f, oz),
+                    YawDeg = ((h >> 16) & 255) * (360f / 255f),
+                    Uid = $"ow_mob_{bp.Gx}_{bp.Gy}_{i}"
+                });
             }
         }
 
@@ -840,28 +1163,42 @@ namespace Assets.Core.Game.OpenWorld
 
         private void ClearAllStreamed()
         {
+            if (_preloadCoroutine != null) { StopCoroutine(_preloadCoroutine); _preloadCoroutine = null; }
             if (_workerCoroutine != null) { StopCoroutine(_workerCoroutine); _workerCoroutine = null; }
             if (_navMeshCoroutine != null) { StopCoroutine(_navMeshCoroutine); _navMeshCoroutine = null; }
 
             _buildQueue.Clear();
             _queuedSet.Clear();
+            _resourcePopulateQueue.Clear();
+            _mobSpawnQueue.Clear();
 
-            foreach (var entry in _streamedCells.Values)
+            while (_unloadQueue.Count > 0)
             {
-                for (int i = 0; i < entry.OwnedMeshes.Count; i++)
-                {
-                    if (entry.OwnedMeshes[i] != null) Destroy(entry.OwnedMeshes[i]);
-                }
-                if (entry.Root != null) Destroy(entry.Root);
+                StepUnloadCell(_unloadQueue.Dequeue(), int.MaxValue);
+            }
+
+            foreach (StreamedCellEntry entry in _streamedCells.Values)
+            {
+                StepUnloadCell(entry, int.MaxValue);
             }
             _streamedCells.Clear();
-            _propTemplates.Clear();
+            _resourcePrefabs.Clear();
+            _prefabsReady = false;
+
+            for (int i = 0; i < _loadedPrefabHandles.Count; i++)
+            {
+                try
+                {
+                    if (_loadedPrefabHandles[i].IsValid()) Addressables.Release(_loadedPrefabHandles[i]);
+                }
+                catch { }
+            }
+            _loadedPrefabHandles.Clear();
 
             if (_expandedNavMeshInstance.valid) _expandedNavMeshInstance.Remove();
             if (_expandedNavMeshData != null) { Destroy(_expandedNavMeshData); _expandedNavMeshData = null; }
             if (_streamRoot != null) { Destroy(_streamRoot); _streamRoot = null; }
 
-            _templatesRoot = null;
             _continuousGroundObj = null;
             _groundMat = null;
             _grassMat = null;

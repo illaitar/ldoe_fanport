@@ -22,7 +22,7 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
                 && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToPlan != null)
             {
                 var plan = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToPlan;
-                timeSec = (int)plan.RunSimTimeSec;
+                timeSec = (int)System.Math.Ceiling(plan.WalkRealTimeSec);
                 _timeLabel.text = timeSec > 0 ? TextHelper.ParsTime(timeSec) : string.Empty;
                 SetMovementActive(plan.Reachable);
                 return;
@@ -46,7 +46,7 @@ namespace Assets.Core.Game.Dialogs.GoToLocation.States.Movements
             {
                 var ow = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance;
                 var target = ow.PendingGoToCell.Value;
-                if (ow.ExecuteFastTravelToCell(target, useChopper: false, out _))
+                if (ow.StartMapTravel(target, global::Client.Core.OpenWorld.OpenWorldTravelMode.Walk, out _))
                 {
                     CallMovementStarted();
                 }

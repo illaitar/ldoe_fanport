@@ -57,7 +57,15 @@ namespace Assets.Core.Game.GlobalMap.MapUI.Buttons.GoInButton
                 Manager.SoundManager.PlaySound("sounds_interface_main_click");
                 if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled)
                 {
-                    global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.ReturnFromGlobalMapToActiveCell();
+                    var ow = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance;
+                    if (ow.IsAdditiveMapOverlayOpen)
+                    {
+                        ow.CloseAdditiveGlobalMapOverlay();
+                    }
+                    else
+                    {
+                        ow.ReturnFromGlobalMapToActiveCell();
+                    }
                     return;
                 }
                 _playerModelView.EnterLocation();
@@ -111,8 +119,10 @@ namespace Assets.Core.Game.GlobalMap.MapUI.Buttons.GoInButton
         {
             if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled)
             {
-                Vector3 owPos = global::Assets.Core.Game.OpenWorld.OpenWorldGlobalMapSceneAdapter.CellToWorld(
-                    global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.Session.ActiveCell, 0f) + new Vector3(0f, 0f, -2.5f);
+                var ow = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance;
+                Vector3 owPos = ow.ActiveGlobalMapAdapter != null
+                    ? ow.ActiveGlobalMapAdapter.CellToWorldOnTerrain(ow.Session.ActiveCell, 0f) + new Vector3(0f, 0f, -2.5f)
+                    : global::Assets.Core.Game.OpenWorld.OpenWorldGlobalMapSceneAdapter.CellToWorld(ow.Session.ActiveCell, 0f) + new Vector3(0f, 0f, -2.5f);
                 GoInContainer.FollowPoint.Follow(owPos);
                 return;
             }

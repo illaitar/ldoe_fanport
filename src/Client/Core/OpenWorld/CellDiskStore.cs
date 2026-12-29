@@ -155,6 +155,11 @@ namespace Client.Core.OpenWorld
 
         private static void WriteAtomic(string targetPath, string content)
         {
+            string dir = Path.GetDirectoryName(targetPath);
+            if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+            {
+                Directory.CreateDirectory(dir);
+            }
             string tmpPath = targetPath + ".tmp";
             File.WriteAllText(tmpPath, content);
             if (File.Exists(targetPath))

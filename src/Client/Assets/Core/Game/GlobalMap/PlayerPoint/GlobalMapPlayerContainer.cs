@@ -176,6 +176,42 @@ namespace Assets.Core.Game.GlobalMap.PlayerPoint
             _followPoint.Stop();
         }
 
+        public void SetOpenWorldPose(global::UnityEngine.Vector3 worldPos, bool isRide, bool flipLeft, bool showTimer, int remainingSeconds)
+        {
+            if (_root != null && !_root.activeSelf)
+            {
+                _root.SetActive(true);
+            }
+            if (!gameObject.activeSelf)
+            {
+                gameObject.SetActive(true);
+            }
+            _isMove = false;
+            _current3DPosition = worldPos;
+            if (_followPoint != null)
+            {
+                _followPoint.Follow(worldPos);
+            }
+            if (_iconTransfrom != null)
+            {
+                global::UnityEngine.Vector3 sc = global::UnityEngine.Vector3.one;
+                sc.x = flipLeft ? -1f : 1f;
+                _iconTransfrom.localScale = sc;
+            }
+            if (_manager != null && _icon != null)
+            {
+                UpdateIcon(isRide);
+            }
+            if (_timeLabel != null)
+            {
+                _timeLabel.enabled = showTimer && remainingSeconds > 0;
+                if (_timeLabel.enabled)
+                {
+                    _timeLabel.text = global::Utils.TextHelper.ParsTimeDigits(remainingSeconds, false);
+                }
+            }
+        }
+
         // PORTED_RVA: 0x483ef9c
         public GlobalMapPlayerContainer()
         {

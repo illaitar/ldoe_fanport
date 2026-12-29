@@ -1,12 +1,20 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading.Tasks;
 using Assets.Core.Any;
 using Assets.Core.Any.NotifyHud;
 using Assets.Core.Game.Battle;
 using Assets.Core.Game.Battle.Gui.MainUI.Buttons;
+using Assets.Core.Game.Battle.Gui.MainUI.Dpad;
+using Assets.Core.Game.Battle.InputModule;
+using Assets.Core.Game.Battle.LootObjects;
+using Assets.Core.Game.Dialogs;
+using Assets.Core.Game.Dialogs.OverlayDialogs;
 using Assets.Core.Game.GlobalMap;
 using Assets.Core.Game.GlobalMap.Models;
+using Assets.Core.GameCache;
 using Assets.Core.Manager;
 using Assets.Core.Models.Builder;
 using Assets.Core.Models.Builder.Building;
@@ -14,15 +22,43 @@ using Assets.Core.Models.Entity;
 using Assets.Core.Models.Location;
 using Assets.Core.Models.ResourceObjects;
 using Assets.Core.Models.Resources;
+using Assets.Core.Models.Scene.View;
 using Assets.Core.Models.Users;
 using Client.Core.OpenWorld;
 using Newtonsoft.Json;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.AI;
 using UnityEngine.InputSystem;
+using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.ResourceManagement.ResourceProviders;
+using UnityEngine.SceneManagement;
 
 namespace Assets.Core.Game.OpenWorld
 {
+    public sealed class OpenWorldMapTravelState
+    {
+        public GridCoord Start;
+        public GridCoord Target;
+        public OpenWorldTravelMode Mode;
+        public List<GridCoord> Path;
+        public float TotalRealSec;
+        public float RemainingRealSec;
+        public double SimTimeSec;
+        public int InitialRunEnergyCost;
+        public Vector3 CurrentWorldPos;
+        public bool FlipLeft;
+        public GridCoord LastRevealedCell;
+        public bool Completed;
+
+        public int GetRemainingBoostEnergyCost()
+        {
+            if (TotalRealSec <= 0.01f || InitialRunEnergyCost <= 0) return 1;
+            float frac = Mathf.Clamp01(RemainingRealSec / TotalRealSec);
+            return Mathf.Max(1, Mathf.CeilToInt(InitialRunEnergyCost * frac));
+        }
+    }
+
     public enum OpenWorldToastKind
     {
         Info = 0,
@@ -49,6 +85,37 @@ namespace Assets.Core.Game.OpenWorld
         public GridCoord OriginBattleCell { get; private set; }
         public GridCoord? PendingGoToCell { get; private set; }
         public FastTravelPlan PendingGoToPlan { get; private set; }
+        public OpenWorldMapTravelState ActiveMapTravel { get; private set; }
+        public bool IsMapTravelActive => ActiveMapTravel != null && !ActiveMapTravel.Completed;
+        public bool IsAdditiveMapOverlayOpen => _additiveMapController != null;
+        public bool IsMapChanneling => _mapChannelActive;
+        public float MapChannelProgress => _mapChannelActive && _mapChannelDuration > 0.01f ? Mathf.Clamp01(_mapChannelElapsed / _mapChannelDuration) : 0f;
+
+        // 5-second native white progress bar state for opening map over live Battle
+        public const float DefaultMapOpenChannelSeconds = 5.0f;
+        private bool _mapChannelActive;
+        private float _mapChannelElapsed;
+        private float _mapChannelDuration;
+        private Vector3 _mapChannelStartPos;
+        private double _mapChannelStartHp;
+        private LootChestProgressBarController _mapChannelBar;
+
+        // Live additive GlobalMap overlay state (Battle.unity continues running underneath!)
+        private bool _additiveMapLoading;
+        private bool _hasAdditiveMapHandle;
+        private AsyncOperationHandle<SceneInstance> _additiveMapHandle;
+        private Scene _additiveMapScene;
+        private GlobalMapController _additiveMapController;
+        private DialogsController _savedBattleDialogs;
+        private OverlayDialogsController _savedBattleOverlayDialogs;
+        private double _lastOverlayBattleHp = -1.0;
+        private float _lastUnderAttackAlertTime = -10f;
+
+        // Deferred zero-hitch save state for seamless cell crossings
+        private float _deferredSaveDueTime = -1f;
+        private GridCoord _deferredVisitedCell = new GridCoord(-1, -1);
+        private bool _deferredOriginDirty;
+        private Task _bgSaveTask;
 
         public void SetPendingGoToCell(GridCoord cell, FastTravelPlan plan)
         {
@@ -187,28 +254,392 @@ namespace Assets.Core.Game.OpenWorld
                 Session.AdvanceWorldTime(simDelta, playerLvl, caps.HasChopper, _playerHasRadioCache);
             }
 
+            // Update 5-second map channel progress bar (interrupts on movement, damage, death, or dialog)
+            UpdateMapChannelAction();
+
+            // Monitor live Battle HP while additive GlobalMap overlay is open (just like Inventory!)
+            MonitorLiveBattleUnderMapOverlay();
+
+            // Flush deferred seamless crossing save off the crossing frame (zero hitch!)
+            TickDeferredSave();
+
             // Keyboard shortcuts (safe when no text input is focused)
             Keyboard kb = Keyboard.current;
             if (kb != null)
             {
-                if (kb.mKey.wasPressedThisFrame && CurrentBattle != null)
+                bool anyDialog = Manager.ModelView?.DialogsModel != null && Manager.ModelView.DialogsModel.IsAnyDialogOpened;
+                if (kb.mKey.wasPressedThisFrame && CurrentBattle != null && !IsAdditiveMapOverlayOpen && !_additiveMapLoading && !anyDialog)
                 {
-                    ToggleMap();
+                    if (_mapChannelActive)
+                    {
+                        CancelMapChannelAction("Отменено");
+                    }
+                    else
+                    {
+                        StartMapChannelAction(DefaultMapOpenChannelSeconds);
+                    }
                 }
-                else if (kb.rKey.wasPressedThisFrame && CurrentBattle != null && !(IsMapOpenFunc != null && IsMapOpenFunc()))
+                else if (kb.rKey.wasPressedThisFrame && CurrentBattle != null && !IsAdditiveMapOverlayOpen && !(IsMapOpenFunc != null && IsMapOpenFunc()) && !anyDialog)
                 {
                     TriggerNativeRadioBroadcast();
                 }
             }
         }
 
+        public void StartMapChannelAction(float durationSec = DefaultMapOpenChannelSeconds)
+        {
+            if (CurrentBattle == null || CurrentBattle.Character == null || IsAdditiveMapOverlayOpen || _additiveMapLoading) return;
+            if (Manager.Player.GlobalMapMovement.CurrentLevel > 0)
+            {
+                ShowNativeNotification("Карта недоступна под землёй", OpenWorldToastKind.Barrier);
+                return;
+            }
+            double hp = CurrentBattle.Character.Stats["health"].GetAmount();
+            if (hp <= 0.0) return;
+
+            CancelMapChannelAction(null);
+
+            _mapChannelActive = true;
+            _mapChannelElapsed = 0f;
+            _mapChannelDuration = Mathf.Max(0.1f, durationSec);
+            _mapChannelStartPos = CurrentBattle.Character.Position;
+            _mapChannelStartHp = hp;
+
+            // Spawn LDOE's exact native white horizontal progress bar ("loot_progress_bar") above the survivor!
+            try
+            {
+                if (CurrentBattle.Characters != null
+                    && CurrentBattle.Characters.TryGetValue(CurrentBattle.Character, out var chCtrl)
+                    && chCtrl != null)
+                {
+                    _mapChannelBar = Manager.CacheManager.Take<LootChestProgressBarController>(CacheType.Object, "loot_progress_bar");
+                    if (_mapChannelBar != null)
+                    {
+                        _mapChannelBar.IsAutoDispose = false;
+                        _mapChannelBar.Init(Manager.CacheManager, Manager.TsNow, CurrentBattle.BattleUiController.MainCanvas, CurrentBattle.BattleUiController.MainCamera);
+                        _mapChannelBar.Show(new FollowTransformTarget(chCtrl.CharacterContainer.Transfrom, true), _mapChannelDuration, 1f, Vector3.up * 160f);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[OpenWorld64] loot_progress_bar warning: {ex.Message}");
+            }
+
+            ShowNativeNotification($"Открытие карты ({_mapChannelDuration:F0}с)...", OpenWorldToastKind.Info);
+            Debug.Log($"[OpenWorld64] Map channel started duration={_mapChannelDuration:F1}s hp={hp:F0}");
+        }
+
+        public void CancelMapChannelAction(string reasonRu)
+        {
+            if (!_mapChannelActive && _mapChannelBar == null) return;
+            _mapChannelActive = false;
+            _mapChannelElapsed = 0f;
+            if (_mapChannelBar != null)
+            {
+                try { _mapChannelBar.Dispose(); } catch { }
+                _mapChannelBar = null;
+            }
+            if (!string.IsNullOrEmpty(reasonRu))
+            {
+                ShowNativeNotification(reasonRu, OpenWorldToastKind.Barrier);
+            }
+        }
+
+        private void UpdateMapChannelAction()
+        {
+            if (!_mapChannelActive) return;
+            if (CurrentBattle == null || CurrentBattle.Character == null || IsAdditiveMapOverlayOpen)
+            {
+                CancelMapChannelAction(null);
+                return;
+            }
+
+            double curHp = CurrentBattle.Character.Stats["health"].GetAmount();
+            if (curHp <= 0.0)
+            {
+                CancelMapChannelAction(null);
+                return;
+            }
+            // Interrupt immediately if damaged while opening map!
+            if (curHp < _mapChannelStartHp - 0.01)
+            {
+                Debug.Log($"[OpenWorld64] Map channel interrupted by damage ({_mapChannelStartHp:F0} -> {curHp:F0})");
+                CancelMapChannelAction("Открытие карты прервано уроном!");
+                return;
+            }
+
+            // Interrupt if player starts moving
+            Vector3 curPos = CurrentBattle.Character.Position;
+            if ((curPos - _mapChannelStartPos).sqrMagnitude > 0.06f || CurrentBattle.Character.CurrentDpadSpeed > 0.05f)
+            {
+                Debug.Log("[OpenWorld64] Map channel interrupted by movement");
+                CancelMapChannelAction("Открытие карты отменено");
+                return;
+            }
+
+            // Interrupt if another dialog opened
+            if (Manager.ModelView?.DialogsModel != null && Manager.ModelView.DialogsModel.IsAnyDialogOpened)
+            {
+                CancelMapChannelAction(null);
+                return;
+            }
+
+            _mapChannelElapsed += Time.deltaTime;
+            if (_mapChannelElapsed >= _mapChannelDuration)
+            {
+                CancelMapChannelAction(null);
+                OpenAdditiveGlobalMapOverlay();
+            }
+        }
+
+        public void OpenAdditiveGlobalMapOverlay()
+        {
+            if (CurrentBattle == null || IsAdditiveMapOverlayOpen || _additiveMapLoading) return;
+            StartCoroutine(LoadAdditiveGlobalMapRoutine());
+        }
+
+        private IEnumerator LoadAdditiveGlobalMapRoutine()
+        {
+            _additiveMapLoading = true;
+            SaveActiveBattleCell(CurrentBattle);
+
+            _savedBattleDialogs = Manager.ModelView.DialogsModel.Dialogs;
+            _savedBattleOverlayDialogs = Manager.ModelView.DialogsModel.OverlayDialogs;
+            _lastOverlayBattleHp = CurrentBattle?.Character?.Stats["health"]?.GetAmount() ?? 100.0;
+
+            // Hide Battle HUD canvas & pause Dpad movement while keeping Battle.unity 100% LIVE (zombies/bots still attack!)
+            SetBattleUiVisibleForMapOverlay(false);
+
+            string sceneAddress = "GlobalMap";
+            if (Manager?.References?.SceneViews != null
+                && Manager.References.SceneViews.TryGetValue("global_map", out GameSceneView gmView)
+                && gmView?.MainScene != null
+                && !string.IsNullOrEmpty(gmView.MainScene.Name))
+            {
+                sceneAddress = gmView.MainScene.Name;
+            }
+
+            Debug.Log($"[OpenWorld64] Loading additive GlobalMap via Addressables key='{sceneAddress}'");
+            AsyncOperationHandle<SceneInstance> handle;
+            try
+            {
+                handle = Addressables.LoadSceneAsync(sceneAddress, LoadSceneMode.Additive, true, 100);
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[OpenWorld64] Addressables.LoadSceneAsync('{sceneAddress}') failed: {ex.Message}");
+                SetBattleUiVisibleForMapOverlay(true);
+                _additiveMapLoading = false;
+                yield break;
+            }
+
+            _additiveMapHandle = handle;
+            _hasAdditiveMapHandle = true;
+            while (!handle.IsDone)
+            {
+                yield return null;
+            }
+
+            if (handle.Status != AsyncOperationStatus.Succeeded || !handle.Result.Scene.IsValid())
+            {
+                Debug.LogError($"[OpenWorld64] Failed to load additive GlobalMap '{sceneAddress}': status={handle.Status} err={handle.OperationException}");
+                if (_hasAdditiveMapHandle)
+                {
+                    try { Addressables.Release(handle); } catch { }
+                    _hasAdditiveMapHandle = false;
+                }
+                SetBattleUiVisibleForMapOverlay(true);
+                _additiveMapLoading = false;
+                ShowNativeNotification("Не удалось загрузить глобальную карту", OpenWorldToastKind.Barrier);
+                yield break;
+            }
+
+            _additiveMapScene = handle.Result.Scene;
+
+            // If player died while scene was loading, immediately abort & unload!
+            if (CurrentBattle == null || CurrentBattle.Character == null || CurrentBattle.Character.Stats["health"].GetAmount() <= 0.0)
+            {
+                UnloadAdditiveMapSceneHandle();
+                SetBattleUiVisibleForMapOverlay(true);
+                _additiveMapLoading = false;
+                yield break;
+            }
+
+            GlobalMapController gmCtrl = null;
+            if (_additiveMapScene.IsValid())
+            {
+                foreach (GameObject root in _additiveMapScene.GetRootGameObjects())
+                {
+                    gmCtrl = root.GetComponentInChildren<GlobalMapController>(true);
+                    if (gmCtrl != null) break;
+                }
+            }
+
+            if (gmCtrl == null)
+            {
+                Debug.LogError("[OpenWorld64] Additive GlobalMap loaded but GlobalMapController not found!");
+                UnloadAdditiveMapSceneHandle();
+                SetBattleUiVisibleForMapOverlay(true);
+                _additiveMapLoading = false;
+                yield break;
+            }
+
+            _additiveMapController = gmCtrl;
+            Manager.Context.InputModel.StateMachine.SetState(InputState.GlobalMap);
+            gmCtrl.InitAsAdditiveOverlay(Manager);
+            _additiveMapLoading = false;
+            Debug.Log($"[OpenWorld64] Additive GlobalMap overlay opened over LIVE Battle.unity (scene='{_additiveMapScene.name}')");
+        }
+
+        private void UnloadAdditiveMapSceneHandle()
+        {
+            if (_hasAdditiveMapHandle)
+            {
+                AsyncOperationHandle<SceneInstance> h = _additiveMapHandle;
+                _hasAdditiveMapHandle = false;
+                _additiveMapScene = default;
+                try
+                {
+                    Addressables.UnloadSceneAsync(h, true);
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[OpenWorld64] Addressables.UnloadSceneAsync warning: {ex.Message}");
+                }
+            }
+            else if (_additiveMapScene.IsValid() && _additiveMapScene.isLoaded)
+            {
+                Scene s = _additiveMapScene;
+                _additiveMapScene = default;
+                SceneManager.UnloadSceneAsync(s);
+            }
+        }
+
+        public void OnAdditiveGlobalMapEntered(GlobalMapController gmCtrl)
+        {
+            EnsureSessionInitialized();
+            CurrentGlobalMap = gmCtrl;
+            if (gmCtrl == null || Session == null) return;
+            OpenWorldGlobalMapSceneAdapter adapter = gmCtrl.gameObject.GetComponent<OpenWorldGlobalMapSceneAdapter>()
+                ?? gmCtrl.gameObject.AddComponent<OpenWorldGlobalMapSceneAdapter>();
+            ActiveGlobalMapAdapter = adapter;
+            adapter.Init(this, gmCtrl, isAdditiveOverlay: true, worldOffsetY: -600f);
+        }
+
+        public void CloseAdditiveGlobalMapOverlay(bool skipRestoreBattleUi = false)
+        {
+            if (!_additiveMapLoading && _additiveMapController == null && !_hasAdditiveMapHandle && !_additiveMapScene.IsValid()) return;
+            _additiveMapLoading = false;
+
+            if (_additiveMapController != null)
+            {
+                try { _additiveMapController.DisposeAdditiveOverlay(); } catch (Exception ex) { Debug.LogWarning($"[OpenWorld64] DisposeAdditiveOverlay warning: {ex.Message}"); }
+                if (CurrentGlobalMap == _additiveMapController)
+                {
+                    CurrentGlobalMap = null;
+                    ActiveGlobalMapAdapter = null;
+                }
+                _additiveMapController = null;
+            }
+
+            UnloadAdditiveMapSceneHandle();
+
+            // Restore Battle's DialogsController, OverlayDialogs, InputState, HUD & lighting (ZERO reload!)
+            if (Manager?.ModelView?.DialogsModel != null)
+            {
+                if (_savedBattleDialogs != null) Manager.ModelView.DialogsModel.SetDialogs(_savedBattleDialogs);
+                if (_savedBattleOverlayDialogs != null) Manager.ModelView.DialogsModel.SetOverlayDialogs(_savedBattleOverlayDialogs);
+            }
+            _savedBattleDialogs = null;
+            _savedBattleOverlayDialogs = null;
+
+            if (!skipRestoreBattleUi && CurrentBattle != null)
+            {
+                SetBattleUiVisibleForMapOverlay(true);
+                Manager?.Context?.InputModel?.StateMachine?.SetState(InputState.Battle);
+                try { CurrentBattle.SunLightController?.SetFogEnabled(true); } catch { }
+            }
+
+            Debug.Log("[OpenWorld64] Closed additive GlobalMap overlay (returned cleanly to live Battle.unity)");
+        }
+
+        private void SetBattleUiVisibleForMapOverlay(bool visible)
+        {
+            if (CurrentBattle?.BattleUiController?.Container == null) return;
+            var ui = CurrentBattle.BattleUiController.Container;
+            if (ui.MainCanvas != null) ui.MainCanvas.enabled = visible;
+            if (ui.HudCanvas != null) ui.HudCanvas.enabled = visible;
+            try
+            {
+                var dpadEither = ui.MainUiController?.TryGetUiItem<DpadController>("dpad_controller");
+                if (dpadEither != null && dpadEither.IsRight && dpadEither.AsRight != null)
+                {
+                    dpadEither.AsRight.SetInteractable(visible);
+                    if (!visible) dpadEither.AsRight.SetEnabled(false);
+                    else dpadEither.AsRight.SetEnabled(true);
+                }
+            }
+            catch { }
+        }
+
+        private void MonitorLiveBattleUnderMapOverlay()
+        {
+            if (!IsAdditiveMapOverlayOpen || CurrentBattle?.Character == null) return;
+            double curHp = CurrentBattle.Character.Stats["health"].GetAmount();
+            if (curHp <= 0.0)
+            {
+                CloseAdditiveGlobalMapOverlay(skipRestoreBattleUi: false);
+                return;
+            }
+            if (_lastOverlayBattleHp > 0.0 && curHp < _lastOverlayBattleHp - 0.01)
+            {
+                if (Time.unscaledTime - _lastUnderAttackAlertTime > 1.5f)
+                {
+                    _lastUnderAttackAlertTime = Time.unscaledTime;
+                    ShowNativeNotification($"Вас атакуют! HP: {Mathf.CeilToInt((float)curHp)}", OpenWorldToastKind.Raid);
+                    try { Manager?.SoundManager?.PlaySound("sounds_character_damage"); } catch { }
+                }
+            }
+            _lastOverlayBattleHp = curHp;
+        }
+
+        public void OnPlayerDiedInBattle(BattleController battle)
+        {
+            CancelMapChannelAction(null);
+            if (IsAdditiveMapOverlayOpen || _additiveMapLoading)
+            {
+                Debug.Log("[OpenWorld64] Player died while viewing GlobalMap -> closing map overlay immediately!");
+                CloseAdditiveGlobalMapOverlay(skipRestoreBattleUi: false);
+            }
+        }
+
         public void ToggleMap()
         {
             if (Manager == null || Session == null) return;
+            if (IsAdditiveMapOverlayOpen)
+            {
+                CloseAdditiveGlobalMapOverlay();
+                return;
+            }
             if (CurrentGlobalMap != null)
             {
-                ReturnFromGlobalMapToActiveCell();
+                if (!IsMapTravelActive) ReturnFromGlobalMapToActiveCell();
                 return;
+            }
+            if (CurrentBattle != null)
+            {
+                StartMapChannelAction(DefaultMapOpenChannelSeconds);
+            }
+        }
+
+        public void SwitchDirectlyToStandaloneGlobalMap()
+        {
+            if (Manager == null || Session == null) return;
+            CancelMapChannelAction(null);
+            if (IsAdditiveMapOverlayOpen)
+            {
+                CloseAdditiveGlobalMapOverlay(skipRestoreBattleUi: true);
             }
             if (CurrentBattle != null)
             {
@@ -242,7 +673,7 @@ namespace Assets.Core.Game.OpenWorld
             OpenWorldGlobalMapSceneAdapter adapter = gmCtrl.gameObject.GetComponent<OpenWorldGlobalMapSceneAdapter>()
                 ?? gmCtrl.gameObject.AddComponent<OpenWorldGlobalMapSceneAdapter>();
             ActiveGlobalMapAdapter = adapter;
-            adapter.Init(this, gmCtrl);
+            adapter.Init(this, gmCtrl, isAdditiveOverlay: false, worldOffsetY: 0f);
         }
 
         public void OnGlobalMapDisposing(GlobalMapController gmCtrl)
@@ -408,17 +839,98 @@ namespace Assets.Core.Game.OpenWorld
         {
             if (Session == null || battle == null) return;
 
-            // Persist the origin cell cleanly if leaving it
-            if (prevCell == OriginBattleCell)
-            {
-                SaveActiveBattleCell(battle);
-            }
-
-            Session.EnterCell(nextCell);
+            // ZERO disk I/O & ZERO full LocationModel serialization on the border-crossing frame!
+            Session.EnterCellInMemoryOnly(nextCell);
             ShowNativeNotification(GetCellDisplayTitleRu(nextCell), OpenWorldToastKind.Info);
+
+            // Schedule background/debounced persistence 2.5s after crossing so crossing frame stays < 2ms!
+            _deferredVisitedCell = nextCell;
+            if (prevCell == OriginBattleCell) _deferredOriginDirty = true;
+            _deferredSaveDueTime = Time.unscaledTime + 2.5f;
 
             // Spawn any live persistent bots residing in nextCell at its actual world center!
             ActiveBotBridge?.SpawnBotsForSeamlessCell(battle, nextCell, nextWorldCenter);
+        }
+
+        private void TickDeferredSave()
+        {
+            if (_deferredSaveDueTime < 0f || Time.unscaledTime < _deferredSaveDueTime) return;
+            if (_bgSaveTask != null && !_bgSaveTask.IsCompleted) return;
+            _deferredSaveDueTime = -1f;
+
+            if (Session == null) return;
+            GridCoord visited = _deferredVisitedCell;
+            bool saveOrigin = _deferredOriginDirty;
+            _deferredVisitedCell = new GridCoord(-1, -1);
+            _deferredOriginDirty = false;
+
+            // Capture lightweight snapshot strings on main thread ONLY if origin cell was left, then write on background thread!
+            string rawLocJson = null;
+            string locTplId = null;
+            CellBuildingSummary summary = null;
+            float? wildRatio = null;
+            GridCoord originCoord = OriginBattleCell.IsValid ? OriginBattleCell : Session.ActiveCell;
+
+            if (saveOrigin && CurrentBattle?.Location != null && Manager.Player.GlobalMapMovement.CurrentLevel == 0)
+            {
+                try
+                {
+                    summary = ExtractBuildingSummary(CurrentBattle.Location);
+                    if (summary.HasRadio) _playerHasRadioCache = true;
+                    int totalRes = 0, aliveRes = 0;
+                    if (CurrentBattle.Location.ResourceObjects != null)
+                    {
+                        foreach (ResourceObjectModel ro in CurrentBattle.Location.ResourceObjects)
+                        {
+                            totalRes++;
+                            if (ro.Amount > 0) aliveRes++;
+                        }
+                    }
+                    if (totalRes > 0) wildRatio = (float)aliveRes / totalRes;
+                    global::Assets.Core.Any.JsonWriter jw = new global::Assets.Core.Any.JsonWriter(new global::Assets.Core.Any.CustomStringBuilder(65536));
+                    CurrentBattle.Location.Serialize(jw);
+                    rawLocJson = jw.GetString();
+                    locTplId = CurrentBattle.Location.Description?.Id;
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[OpenWorld64] Deferred serialize warning: {ex.Message}");
+                }
+            }
+
+            OpenWorldSession sessionRef = Session;
+            _bgSaveTask = Task.Run(() =>
+            {
+                try
+                {
+                    if (saveOrigin && !string.IsNullOrEmpty(rawLocJson))
+                    {
+                        CellBlueprint bp = sessionRef.World.GetCell(originCoord);
+                        CellSaveEnvelope env = sessionRef.Store.LoadCell(originCoord.X, originCoord.Y)
+                            ?? new CellSaveEnvelope { Gx = originCoord.X, Gy = originCoord.Y };
+                        env.LastVisitedWorldTimeSec = sessionRef.Meta.WorldTimeSec;
+                        env.BuildingSummary = summary ?? new CellBuildingSummary();
+                        env.HasPlayerBuildings = env.BuildingSummary.HasAnyPlayerBuilding || bp.Poi == PoiType.Home;
+                        if (wildRatio.HasValue) env.WildResourceRatio = wildRatio.Value;
+                        Dictionary<string, object> snap = JsonConvert.DeserializeObject<Dictionary<string, object>>(rawLocJson);
+                        if (snap != null)
+                        {
+                            snap["__ow_tpl"] = locTplId;
+                            env.NativeLocationSnapshot = snap;
+                        }
+                        sessionRef.Store.SaveCell(env);
+                        sessionRef.UpdatePlayerBuildingsInCell(originCoord, env.BuildingSummary);
+                    }
+                    if (visited.IsValid)
+                    {
+                        sessionRef.PersistCellVisitAndMeta(visited);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[OpenWorld64] Background save warning: {ex.Message}");
+                }
+            });
         }
 
         private void EnsureWildOutpostBuilderReady(BattleController battle)
@@ -448,6 +960,11 @@ namespace Assets.Core.Game.OpenWorld
 
         public void OnBattleDisposing(BattleController battle)
         {
+            CancelMapChannelAction(null);
+            if (IsAdditiveMapOverlayOpen)
+            {
+                CloseAdditiveGlobalMapOverlay(skipRestoreBattleUi: true);
+            }
             if (Session != null && battle != null && battle.Location != null)
             {
                 SaveActiveBattleCell(battle);
@@ -530,6 +1047,135 @@ namespace Assets.Core.Game.OpenWorld
 
             Debug.Log($"[OpenWorld64] Border transition {dir} -> {targetCoord} (mirroredSpawn={mirroredPos})");
             return false; // Let BattleController.LeaveLocation() execute NextLocation.Location cleanly!
+        }
+
+        public bool StartMapTravel(GridCoord target, OpenWorldTravelMode mode, out string failReasonRu)
+        {
+            failReasonRu = null;
+            if (Session == null || Manager == null)
+            {
+                failReasonRu = "Открытый мир не инициализирован";
+                return false;
+            }
+            if (target == Session.ActiveCell)
+            {
+                if (IsAdditiveMapOverlayOpen) CloseAdditiveGlobalMapOverlay();
+                else ReturnFromGlobalMapToActiveCell();
+                return true;
+            }
+
+            TravelCapabilities caps = GetTravelCapabilities();
+            FastTravelPlan plan = Session.PlanFastTravel(target, caps);
+            if (plan == null || !plan.Reachable)
+            {
+                failReasonRu = plan?.BlockedReasonRu ?? "Маршрут недоступен";
+                ShowNativeNotification(failReasonRu, OpenWorldToastKind.Barrier);
+                return false;
+            }
+
+            if (mode == OpenWorldTravelMode.Run)
+            {
+                if (caps.AvailableEnergy < plan.RunEnergyCost)
+                {
+                    failReasonRu = $"Недостаточно энергии ({caps.AvailableEnergy}/{plan.RunEnergyCost})";
+                    ShowNativeNotification(failReasonRu, OpenWorldToastKind.Barrier);
+                    return false;
+                }
+                DeductPlayerEnergy(plan.RunEnergyCost);
+            }
+            else if (mode == OpenWorldTravelMode.Ride)
+            {
+                if (!caps.HasChopper)
+                {
+                    failReasonRu = "Нужен собранный Чоппер";
+                    ShowNativeNotification(failReasonRu, OpenWorldToastKind.Barrier);
+                    return false;
+                }
+                if (caps.AvailableFuel < plan.ChopperFuelCost)
+                {
+                    failReasonRu = $"Недостаточно топлива ({caps.AvailableFuel}/{plan.ChopperFuelCost})";
+                    ShowNativeNotification(failReasonRu, OpenWorldToastKind.Barrier);
+                    return false;
+                }
+                DeductChopperFuel(plan.ChopperFuelCost);
+            }
+
+            float realDur = mode == OpenWorldTravelMode.Walk
+                ? (float)Math.Max(4.0, plan.WalkRealTimeSec)
+                : (mode == OpenWorldTravelMode.Ride
+                    ? Mathf.Clamp((float)plan.WeightedDistance * 0.35f, 1.0f, 2.0f)
+                    : Mathf.Clamp((float)plan.WeightedDistance * 0.50f, 1.2f, 2.6f));
+            double simDur = mode == OpenWorldTravelMode.Walk
+                ? plan.WalkSimTimeSec
+                : (mode == OpenWorldTravelMode.Ride ? plan.ChopperSimTimeSec : plan.RunSimTimeSec);
+
+            Vector3 startWorld = ActiveGlobalMapAdapter != null
+                ? ActiveGlobalMapAdapter.CellToWorldOnTerrain(Session.ActiveCell, 0.2f)
+                : OpenWorldGlobalMapSceneAdapter.CellToWorld(Session.ActiveCell, 0.2f);
+
+            ActiveMapTravel = new OpenWorldMapTravelState
+            {
+                Start = Session.ActiveCell,
+                Target = target,
+                Mode = mode,
+                Path = new List<GridCoord>(plan.Path),
+                TotalRealSec = realDur,
+                RemainingRealSec = realDur,
+                SimTimeSec = simDur,
+                InitialRunEnergyCost = plan.RunEnergyCost,
+                CurrentWorldPos = startWorld,
+                LastRevealedCell = Session.ActiveCell,
+                Completed = false
+            };
+
+            Debug.Log($"[OpenWorld64] StartMapTravel {Session.ActiveCell} -> {target} mode={mode} realDur={realDur:F1}s energy={plan.RunEnergyCost}");
+
+            // If triggered from live additive overlay over Battle.unity, leave Battle cleanly into standalone GlobalMap so the survivor travels on the road!
+            if (IsAdditiveMapOverlayOpen && CurrentBattle != null)
+            {
+                SwitchDirectlyToStandaloneGlobalMap();
+            }
+            return true;
+        }
+
+        public bool TryBoostActiveMapTravel()
+        {
+            if (ActiveMapTravel == null || ActiveMapTravel.Completed) return false;
+            if (ActiveMapTravel.Mode != OpenWorldTravelMode.Walk) return false;
+
+            int cost = ActiveMapTravel.GetRemainingBoostEnergyCost();
+            int avail = GetPlayerEnergy();
+            if (avail < cost)
+            {
+                ShowNativeNotification($"Недостаточно энергии ({avail}/{cost})", OpenWorldToastKind.Barrier);
+                return false;
+            }
+
+            DeductPlayerEnergy(cost);
+            ActiveMapTravel.Mode = OpenWorldTravelMode.Run;
+            float newRem = Mathf.Clamp(ActiveMapTravel.RemainingRealSec * 0.12f, 0.8f, 1.5f);
+            ActiveMapTravel.RemainingRealSec = newRem;
+            ShowNativeNotification($"Ускорено (-{cost} энергии)", OpenWorldToastKind.Info);
+            Debug.Log($"[OpenWorld64] Boosted walk travel -> {ActiveMapTravel.Target} cost={cost} rem={newRem:F1}s");
+            return true;
+        }
+
+        public void FinishActiveMapTravel()
+        {
+            if (ActiveMapTravel == null || ActiveMapTravel.Completed) return;
+            ActiveMapTravel.Completed = true;
+            GridCoord target = ActiveMapTravel.Target;
+            double simDur = ActiveMapTravel.SimTimeSec;
+            OpenWorldTravelMode mode = ActiveMapTravel.Mode;
+
+            TravelCapabilities caps = GetTravelCapabilities();
+            int playerLevel = GetPlayerLevel();
+            Session.CompleteMapTravel(target, simDur, playerLevel, caps.HasChopper, _playerHasRadioCache);
+            BindLocationToCell(target);
+
+            ActiveMapTravel = null;
+            ShowNativeNotification($"Прибыли: {GetCellDisplayTitleRu(target)}", OpenWorldToastKind.Discovery);
+            Debug.Log($"[OpenWorld64] Arrived at {target} via {mode}");
         }
 
         public bool ExecuteFastTravelToCell(GridCoord target, bool useChopper, out string failReasonRu)
@@ -631,6 +1277,9 @@ namespace Assets.Core.Game.OpenWorld
 
         public void SaveActiveBattleCell(BattleController battle)
         {
+            _deferredSaveDueTime = -1f;
+            _deferredOriginDirty = false;
+            _deferredVisitedCell = new GridCoord(-1, -1);
             if (Session == null || battle == null || battle.Location == null) return;
             if (Manager.Player.GlobalMapMovement.CurrentLevel > 0) return;
 

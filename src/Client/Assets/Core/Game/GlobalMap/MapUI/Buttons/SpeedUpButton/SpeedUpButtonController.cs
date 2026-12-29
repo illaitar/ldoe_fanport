@@ -61,6 +61,13 @@ namespace Assets.Core.Game.GlobalMap.MapUI.Buttons.SpeedUpButton
         // PORTED_RVA: 0x485339c
         private void OnClickBuy()
         {
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.IsMapTravelActive)
+            {
+                _manager.SoundManager.PlaySound("sounds_interface_main_click");
+                global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.TryBoostActiveMapTravel();
+                return;
+            }
             if (!_commandModel.IsEmpty)
             {
                 return;
@@ -141,6 +148,27 @@ namespace Assets.Core.Game.GlobalMap.MapUI.Buttons.SpeedUpButton
         // PORTED_RVA: 0x4853960
         private void UpdatePrice()
         {
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled)
+            {
+                var ow = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance;
+                var tr = ow.ActiveMapTravel;
+                bool showBoost = tr != null && tr.Mode == global::Client.Core.OpenWorld.OpenWorldTravelMode.Walk && tr.RemainingRealSec > 0.25f;
+                if (Container.CacheGameObject != null && Container.CacheGameObject.activeSelf != showBoost)
+                {
+                    Container.CacheGameObject.SetActive(showBoost);
+                }
+                if (showBoost)
+                {
+                    int cost = tr.GetRemainingBoostEnergyCost();
+                    Container.Text.text = cost.ToString();
+                    if (ow.ActiveGlobalMapAdapter != null)
+                    {
+                        UnityEngine.Vector3 destWorld = ow.ActiveGlobalMapAdapter.CellToWorldOnTerrain(tr.Target, 0.2f) + new UnityEngine.Vector3(0f, 0f, -2.0f);
+                        Container.FollowPoint.Follow(destWorld);
+                    }
+                }
+                return;
+            }
             if (_isActive)
             {
                 int num = _mapMovement.IsFreeRun(_mapMovement.GlobalMapLocationDescription)

@@ -7,6 +7,8 @@ namespace Client.Core.OpenWorld
     {
         public const double EnergyPerCell = 3.5;
         public const double RunSecondsPerCell = 180.0;
+        public const double WalkSimSecondsPerCell = 480.0;
+        public const double WalkRealSecondsPerCell = 12.0;
         public const double ChopperFuelPerCell = 1.2;
         public const double ChopperRoadDiscount = 0.7;
         public const double ChopperSecondsPerCell = 72.0;
@@ -15,15 +17,19 @@ namespace Client.Core.OpenWorld
         {
             if (!target.IsValid || meta == null) return false;
             if (allowDeepFog) return true;
-            if ((FogState)meta.Fog[target.ToIndex()] == FogState.Visited) return true;
+            if ((FogState)meta.Fog[target.ToIndex()] >= FogState.Scouted) return true;
 
-            // Orthogonally adjacent to any Visited cell (exploration frontier)
-            for (int d = 0; d < 4; d++)
+            // Any cell within Chebyshev radius 1 (all 8 neighbors, including diagonals!) of any Visited cell
+            for (int dy = -1; dy <= 1; dy++)
             {
-                GridCoord nb = target.Step((GridDirection)d);
-                if (nb.IsValid && (FogState)meta.Fog[nb.ToIndex()] == FogState.Visited)
+                for (int dx = -1; dx <= 1; dx++)
                 {
-                    return true;
+                    if (dx == 0 && dy == 0) continue;
+                    GridCoord nb = new GridCoord(target.X + dx, target.Y + dy);
+                    if (nb.IsValid && (FogState)meta.Fog[nb.ToIndex()] == FogState.Visited)
+                    {
+                        return true;
+                    }
                 }
             }
             return false;
@@ -224,6 +230,8 @@ namespace Client.Core.OpenWorld
             plan.OffroadDistance = Math.Max(0.0, totalDist - roadDist);
             plan.RunEnergyCost = (int)Math.Ceiling(totalDist * EnergyPerCell);
             plan.RunSimTimeSec = totalDist * RunSecondsPerCell;
+            plan.WalkSimTimeSec = totalDist * WalkSimSecondsPerCell;
+            plan.WalkRealTimeSec = Math.Max(3.0, totalDist * WalkRealSecondsPerCell);
             plan.ChopperFuelCost = (int)Math.Ceiling(ChopperFuelPerCell * (ChopperRoadDiscount * plan.RoadDistance + plan.OffroadDistance));
             plan.ChopperSimTimeSec = totalDist * ChopperSecondsPerCell;
             return plan;

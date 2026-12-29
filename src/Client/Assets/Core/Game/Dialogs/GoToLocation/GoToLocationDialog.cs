@@ -268,9 +268,29 @@ namespace Assets.Core.Game.Dialogs.GoToLocation
         // PORTED_RVA: 0x50048bc
         private void UpdateLocationState(GlobalMapLocationDescription mapPointDescription)
         {
-            mapPointDescription.Requirements.Check(Manager.Player, null, out string requirementId);
             _currentLocationState.Closed -= CloseDialog;
             _currentLocationState.Deactivate();
+            if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled
+                && global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance.PendingGoToCell.HasValue)
+            {
+                LocationRequirementDescription availReq = null;
+                if (_globalMapLocationRequirements?.LocationRequirements != null)
+                {
+                    foreach (var kv in _globalMapLocationRequirements.LocationRequirements)
+                    {
+                        if (kv.Value != null && kv.Value.Type == "available")
+                        {
+                            availReq = kv.Value;
+                            break;
+                        }
+                    }
+                }
+                _currentLocationState = new AvailableGoToState(Manager, _container, mapPointDescription, availReq);
+                _currentLocationState.Activate();
+                _currentLocationState.Closed += CloseDialog;
+                return;
+            }
+            mapPointDescription.Requirements.Check(Manager.Player, null, out string requirementId);
             LocationRequirementDescription requirement = _globalMapLocationRequirements.LocationRequirements[requirementId];
             _currentLocationState = FactoryManager.Factory.Build<IGoToLocationViewState>(
                 requirement.Type,

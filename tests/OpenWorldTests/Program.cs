@@ -125,6 +125,16 @@ namespace OpenWorldTests
                 OpenWorldSession s = new OpenWorldSession(tmpDir, 8842109UL);
                 Check(s.Store.MetaExists(), "world_meta.json written on init");
                 Check(s.CountVisitedCells() == 1, "Only Home cell visited on init");
+                int visibleInit = 0;
+                for (int i = 0; i < s.Meta.Fog.Length; i++)
+                    if (s.Meta.Fog[i] >= (byte)FogState.Scouted) visibleInit++;
+                Check(visibleInit == 9, "Radius-1 (3x3 = 9 cells) revealed around Home on init", $"got={visibleInit}");
+
+                // Deleting cells/ directory mid-run recovers cleanly on next SaveCell (auto-create dir)
+                string cellsDir = Path.Combine(tmpDir, "cells");
+                if (Directory.Exists(cellsDir)) Directory.Delete(cellsDir, true);
+                s.SaveMeta();
+                Check(s.Store.MetaExists(), "SaveMeta recovers cleanly when directory was wiped");
 
                 // Unvisited cell has no file on disk (lazy store!)
                 GridCoord wild = new GridCoord(s.World.HomeCell.X + 1, s.World.HomeCell.Y);
@@ -191,6 +201,13 @@ namespace OpenWorldTests
                 FastTravelPlan adjPlan = s.PlanFastTravel(adjCell, caps);
                 Check(adjPlan.Reachable && adjPlan.EligibleByFog && adjPlan.RunEnergyCost == 4,
                     "Frontier cell adjacent to Home eligible & costs ceil(3.5)=4 energy", $"cost={adjPlan.RunEnergyCost}");
+                Check(adjPlan.WalkRealTimeSec >= 10.0 && adjPlan.WalkSimTimeSec > adjPlan.RunSimTimeSec,
+                    "Free Walk mode computes valid walk timers", $"real={adjPlan.WalkRealTimeSec:F1}s sim={adjPlan.WalkSimTimeSec:F0}s");
+
+                // Diagonal neighbor (within radius-1) IS also eligible!
+                GridCoord diagCell = new GridCoord(s.World.HomeCell.X + 1, s.World.HomeCell.Y + 1);
+                FastTravelPlan diagPlan = s.PlanFastTravel(diagCell, caps);
+                Check(diagPlan.Reachable && diagPlan.EligibleByFog, "Diagonal radius-1 neighbor eligible for travel");
 
                 // East City blocked while Tower_town pass is locked
                 PoiRecord police = s.World.FindPoiById("poi_police");

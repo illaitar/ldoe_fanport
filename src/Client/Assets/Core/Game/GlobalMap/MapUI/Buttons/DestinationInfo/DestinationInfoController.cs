@@ -61,14 +61,24 @@ namespace Assets.Core.Game.GlobalMap.MapUI.Buttons.DestinationInfo
         }
 
         // PORTED_RVA: 0x4855078
-        private void UpdateView()
+        public void UpdateView()
         {
             if (global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.IsEnabled)
             {
                 var ow = global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance;
-                Container.NameLabel.text = ow.GetCellDisplayTitleRu(ow.Session.ActiveCell);
-                Container.DestinationLabel.gameObject.SetActive(false);
-                Container.LocationLabel.gameObject.SetActive(true);
+                var tr = ow.ActiveMapTravel;
+                if (tr != null && !tr.Completed)
+                {
+                    Container.NameLabel.text = ow.GetCellDisplayTitleRu(tr.Target);
+                    Container.DestinationLabel.gameObject.SetActive(true);
+                    Container.LocationLabel.gameObject.SetActive(false);
+                }
+                else
+                {
+                    Container.NameLabel.text = ow.GetCellDisplayTitleRu(ow.Session.ActiveCell);
+                    Container.DestinationLabel.gameObject.SetActive(false);
+                    Container.LocationLabel.gameObject.SetActive(true);
+                }
                 return;
             }
             GlobalMapDescription globalMapDescription = _globalMapMovement.GlobalMapDescription;

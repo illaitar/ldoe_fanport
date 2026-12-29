@@ -33,6 +33,8 @@ namespace Client.Core.OpenWorld
                 {
                     Meta.PlayerCell = World.HomeCell;
                 }
+                // Always ensure radius-1 neighbors around every Visited cell (and current cell) are revealed
+                EnsureRadius1AroundAllVisited();
             }
             else
             {
@@ -67,19 +69,36 @@ namespace Client.Core.OpenWorld
 
         public CellSaveEnvelope EnterCell(GridCoord target)
         {
-            CellSaveEnvelope env = EnterCellInternal(target, emitToast: true);
+            CellSaveEnvelope env = EnterCellInternal(target, emitToast: true, persistNow: true);
             SaveMeta();
             ActiveCellChanged?.Invoke(target);
             return env;
         }
 
-        private CellSaveEnvelope EnterCellInternal(GridCoord target, bool emitToast)
+        public void EnterCellInMemoryOnly(GridCoord target)
+        {
+            EnterCellInternal(target, emitToast: true, persistNow: false);
+            ActiveCellChanged?.Invoke(target);
+        }
+
+        public void PersistCellVisitAndMeta(GridCoord cellCoord)
+        {
+            if (!cellCoord.IsValid) return;
+            CellBlueprint bp = World.GetCell(cellCoord);
+            CellSaveEnvelope env = Store.LoadOrCreateCell(bp, Meta.WorldTimeSec);
+            env.LastVisitedWorldTimeSec = Meta.WorldTimeSec;
+            Store.SaveCell(env);
+            SaveMeta();
+        }
+
+        private CellSaveEnvelope EnterCellInternal(GridCoord target, bool emitToast, bool persistNow = true)
         {
             Meta.PlayerCell = target;
             CellBlueprint bp = World.GetCell(target);
             int idx = target.ToIndex();
             bool wasVisited = (FogState)Meta.Fog[idx] == FogState.Visited;
             Meta.Fog[idx] = (byte)FogState.Visited;
+            RevealRadius1Around(target);
 
             // Mark linked 2x2 POI footprint as discovered and emit toast
             if (bp.Poi != PoiType.None && bp.Poi != PoiType.Home && bp.Poi != PoiType.BotBase)
@@ -125,6 +144,11 @@ namespace Client.Core.OpenWorld
                 {
                     EmitNotification($"{pass.NameRu} {target}: {pass.RequirementLabelRu}");
                 }
+            }
+
+            if (!persistNow)
+            {
+                return null;
             }
 
             CellSaveEnvelope env = Store.LoadOrCreateCell(bp, Meta.WorldTimeSec);
@@ -188,6 +212,51 @@ namespace Client.Core.OpenWorld
 
             EnterCell(target);
             return true;
+        }
+
+        public void RevealRadius1Around(GridCoord center)
+        {
+            if (Meta?.Fog == null || !center.IsValid) return;
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    GridCoord nb = new GridCoord(center.X + dx, center.Y + dy);
+                    if (!nb.IsValid) continue;
+                    int idx = nb.ToIndex();
+                    if ((FogState)Meta.Fog[idx] < FogState.Scouted)
+                    {
+                        Meta.Fog[idx] = (byte)FogState.Scouted;
+                    }
+                }
+            }
+        }
+
+        public void EnsureRadius1AroundAllVisited()
+        {
+            if (Meta?.Fog == null) return;
+            List<GridCoord> visited = new List<GridCoord>();
+            for (int i = 0; i < Meta.Fog.Length; i++)
+            {
+                if ((FogState)Meta.Fog[i] == FogState.Visited)
+                {
+                    visited.Add(GridCoord.FromIndex(i));
+                }
+            }
+            for (int i = 0; i < visited.Count; i++)
+            {
+                RevealRadius1Around(visited[i]);
+            }
+            RevealRadius1Around(Meta.PlayerCell);
+        }
+
+        public void CompleteMapTravel(GridCoord target, double simTimeSec, int playerLevel, bool hasChopper, bool hasRadio)
+        {
+            if (simTimeSec > 0.0)
+            {
+                AdvanceWorldTime(simTimeSec, playerLevel, hasChopper, hasRadio);
+            }
+            EnterCell(target);
         }
 
         public bool UnlockWatchtowerPass(string passId)

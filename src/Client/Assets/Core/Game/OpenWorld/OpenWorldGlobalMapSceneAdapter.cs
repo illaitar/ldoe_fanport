@@ -1,39 +1,77 @@
 using System;
 using System.Collections.Generic;
 using Assets.Core.Any;
-using Assets.Core.Any.NotifyHud;
-using Assets.Core.Extensions;
 using Assets.Core.Game.Dialogs.Inventory.InventoryEventHandlers;
 using Assets.Core.Game.GlobalMap;
 using Assets.Core.Game.GlobalMap.Models;
 using Assets.Core.Manager.ModelViews;
 using Client.Core.OpenWorld;
-using Extensions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 
 namespace Assets.Core.Game.OpenWorld
 {
     /// <summary>
-    /// Transforms the real native GlobalMap.unity scene into the 64x64 Open World Grid Map
-    /// using ONLY original LDOE materials, cloned 3D LDOE models, original MapFogOfWar volumetric
-    /// cloud Fog of War (with clean circular clear-mask discs), and 100% original LDOE UI
-    /// (GoInButtonController, GoToLocationDialog, DestinationInfoController, EnergyBar, NotificationController).
+    /// Transforms the real native GlobalMap.unity scene (either standalone OR loaded additively over live Battle.unity)
+    /// into the rich 64x64 Open World 3D Grid Map:
+    /// - Sculpted 3D rolling relief with multi-biome LDOE ground blending (Grass/Sand, Rocky Stone/Urban Creep,
+    ///   Murky Swamp, Crisp Winter Snow, Water) using GlobalMapGround + GlobalMapGroundOnTop shaders.
+    /// - Organic winding cracked-asphalt highways & weathered dirt roads with strict on-road prop clearance
+    ///   (keeping trees & rocks growing naturally right up to the roadside).
+    /// - Dense full-scale 3D biome clusters (Pine, Oak, diverse Stone Quarries/Mines, Winter, Swamp),
+    ///   impassable alpine Mountain Ranges, fortified Sector-7 Concrete Wall with Watchtower gates, and all 3D POIs.
+    /// - Approved Variant 4 danger visualization: soft cartographic watercolor edge vignette + crisp thin dark grid.
+    /// - Fixed native MapPointPlayer survivor/chopper icon via FollowPoint + animated Walk/Run/Ride travel.
     /// </summary>
     public sealed class OpenWorldGlobalMapSceneAdapter : MonoBehaviour
     {
         public const float TileSize = 4.5f;
-        private const int FogOfWarLayer = 2; // MapFogOfWar.FogOfWarLayers = m_Bits 4 (1 << 2)
+        private const int FogOfWarLayer = 2;
+        private const int TerrainLayer = 26;
+        private const int PropLayer = 30;
+        private const int OverlayLayer = 0;
+        private const int SubDiv = 2; // 129x129 shared relief grid across 64x64 = silky smooth & fast!
         private const float HalfGrid = GridCoord.GridSize * 0.5f;
+        private const float MapPitchDeg = 49f;
+
+        private struct RoadSeg2D
+        {
+            public Vector2 A;
+            public Vector2 B;
+            public bool IsHighway;
+            public float CumDist;
+        }
+
+        private struct RoadPoint
+        {
+            public Vector2 Pos;
+            public Vector2 Perp;
+            public float CumDist;
+        }
+
+        private sealed class RoadPolyline
+        {
+            public readonly List<RoadPoint> Points = new List<RoadPoint>();
+            public bool IsHighway;
+        }
 
         private OpenWorldRuntime _runtime;
         private GlobalMapController _gmCtrl;
+        private Scene _ownerScene;
+        private bool _isAdditiveOverlay;
+        private float _worldOffsetY;
+
         private Transform _camSystem;
         private Camera _sceneCam;
+        private Camera _iconsCam;
         private Camera _cloudsCam;
+        private Light _mapSunLight;
+        private QualitySetterGlobalMap _qualitySetter;
+
         private GameObject _worldRoot;
         private GameObject _propsRoot;
         private GameObject _fogMasksRoot;
@@ -41,28 +79,37 @@ namespace Assets.Core.Game.OpenWorld
         private GameObject _templatesRoot;
         private MeshFilter _gridOverlayFilter;
         private MeshFilter _dynamicOverlayFilter;
-        private Material _lineMat;
-        private Material _transMat;
+        private Material _overlayMat;
 
         // Harvested native LDOE materials
         private Material _matGrass;
         private Material _matSnow;
         private Material _matSwamp;
-        private Material _matUrban;
+        private Material _matSwampOnTop;
+        private Material _matCreep;
         private Material _matWater;
         private Material _matWall;
-        private Material _matRoad;
-        private Mesh _fogCircleMesh;
+        private Material _matAsphalt;
+        private Material _matDirtDecalSrc;
         private Material _fogDiscMat;
 
-        // Harvested visual-only 3D LDOE templates
+        private readonly Dictionary<string, GameObject> _sceneObjsByName = new Dictionary<string, GameObject>(StringComparer.Ordinal);
         private readonly Dictionary<string, GameObject> _templates = new Dictionary<string, GameObject>(StringComparer.Ordinal);
+        private readonly List<UnityEngine.Object> _ownedAssets = new List<UnityEngine.Object>();
         private readonly HashSet<int> _spawnedPropCells = new HashSet<int>();
-        private int _lastFogDiscCount = -1;
+        private readonly HashSet<int> _spawnedWallCells = new HashSet<int>();
+        private readonly Dictionary<int, List<RoadSeg2D>> _roadSegmentsByCell = new Dictionary<int, List<RoadSeg2D>>();
+        private readonly List<RoadSeg2D> _allRoadSegments = new List<RoadSeg2D>(2048);
+        private readonly List<RoadPolyline> _roadPolylines = new List<RoadPolyline>(512);
+        private readonly Dictionary<int, List<Vector2>> _poiPadsByCell = new Dictionary<int, List<Vector2>>();
 
-        // Camera control (generous zoom range 16..185)
+        private float[,] _cellHeightOffset;
+        private int _lastFogDiscCount = -1;
+        private int _lastTravelOverlayStamp = -1;
+
+        // Camera control (North-Up, generous zoom 16..185)
         private Vector3 _camFocus;
-        private float _camDistance = 42f;
+        private float _camDistance = 54f;
         private bool _isDragging;
         private Vector2 _pressStartPos;
         private Vector2 _lastPointerPos;
@@ -70,6 +117,9 @@ namespace Assets.Core.Game.OpenWorld
         private GridCoord? _selectedCell;
         private FastTravelPlan _activePlan;
         private Selection<MapPoint> _owMapSelection;
+
+        public bool IsAdditiveOverlay => _isAdditiveOverlay;
+        public float WorldOffsetY => _worldOffsetY;
 
         public static Vector3 CellToWorld(int gx, int gy, float y = 0f)
         {
@@ -85,18 +135,51 @@ namespace Assets.Core.Game.OpenWorld
             return new GridCoord(gx, gy);
         }
 
-        public void Init(OpenWorldRuntime runtime, GlobalMapController gmCtrl)
+        public Vector3 CellToWorldOnTerrain(GridCoord c, float extraLift = 0f)
+        {
+            Vector3 p = CellToWorld(c, 0f);
+            p.y = SampleHeight(p.x, p.z) + _worldOffsetY + extraLift;
+            return p;
+        }
+
+        public Vector3 WorldPointOnTerrain(float wx, float wz, float extraLift = 0f)
+        {
+            return new Vector3(wx, SampleHeight(wx, wz) + _worldOffsetY + extraLift, wz);
+        }
+
+        public void Init(OpenWorldRuntime runtime, GlobalMapController gmCtrl, bool isAdditiveOverlay = false, float worldOffsetY = 0f)
         {
             _runtime = runtime;
             _gmCtrl = gmCtrl;
+            _isAdditiveOverlay = isAdditiveOverlay;
+            _worldOffsetY = worldOffsetY;
+            _ownerScene = gmCtrl != null ? gmCtrl.gameObject.scene : gameObject.scene;
             if (_runtime?.Session == null || _gmCtrl == null) return;
 
+            IndexSceneObjects(_ownerScene);
+
             _camSystem = _gmCtrl.GlobalMapUiController?.Container?.CameraSystemTransform;
-            MapFogOfWar initFow = UnityEngine.Object.FindFirstObjectByType<MapFogOfWar>();
+            MapFogOfWar initFow = FindComponentInScene<MapFogOfWar>(_ownerScene);
             _sceneCam = (initFow != null && initFow.ViewCamera != null)
                 ? initFow.ViewCamera
                 : (_camSystem != null ? _camSystem.Find("SceneCamera")?.GetComponent<Camera>() : null)
                   ?? _gmCtrl.GlobalMapUiController?.Container?.MapCamera;
+            _iconsCam = _gmCtrl.GlobalMapUiController?.Container?.MapCamera;
+            if (_camSystem != null)
+            {
+                Transform scTr = _camSystem.Find("SceneCamera");
+                if (scTr != null)
+                {
+                    _cloudsCam = scTr.Find("CloudsCamera")?.GetComponent<Camera>();
+                    if (_iconsCam == null || _iconsCam == _sceneCam)
+                    {
+                        _iconsCam = scTr.Find("IconsCamera")?.GetComponent<Camera>();
+                    }
+                }
+            }
+
+            _qualitySetter = FindComponentInScene<QualitySetterGlobalMap>(_ownerScene);
+            _mapSunLight = _qualitySetter != null ? _qualitySetter.SunLight : FindComponentInScene<Light>(_ownerScene);
             _owMapSelection = new Selection<MapPoint>();
 
             if (_gmCtrl.GlobalMapUiController?.Container?.MapCameraDrag != null)
@@ -104,21 +187,34 @@ namespace Assets.Core.Game.OpenWorld
                 _gmCtrl.GlobalMapUiController.Container.MapCameraDrag.enabled = false;
             }
 
-            CreateOverlayMaterials();
+            CreateOverlayMaterial();
             HarvestNativeAssetsAndTemplates();
             HideLegacyStaticGlobalMapAndAllLayer2Fog();
-            ConfigureCamerasAndClouds();
-            BuildTerrainGridMeshes();
-            BuildRoadAndWallMeshes();
+            ConfigureCamerasLightingAndClouds(initFow);
+
+            PrecomputeHeightsAndWindingRoads();
+            BuildSculptedMultiBiomeTerrain();
+            BuildWindingAsphaltRoads();
             BuildOverlayMeshes();
             RefreshFogAndProps();
-            PositionRealPlayerAndGoInButton();
+
+            // Position native MapPointPlayer icon & GoIn button cleanly via FollowPoint (NEVER touch PlayerPoint.transform.position!)
+            SyncPlayerIconAndGoInButton();
 
             CenterOnCell(_runtime.Session.ActiveCell);
             _selectedCell = _runtime.Session.ActiveCell;
             RebuildDynamicOverlay();
 
-            Debug.Log($"[OpenWorldMap1to1] Ready 64x64 native GlobalMap: templates={_templates.Count} fogMat={(_fogDiscMat != null)} clearCells={_lastFogDiscCount} props={_spawnedPropCells.Count}");
+            Debug.Log($"[OpenWorldMap1to1] Ready 64x64 v2 GlobalMap (additive={_isAdditiveOverlay}, offsetY={_worldOffsetY:F0}): templates={_templates.Count} roads={_allRoadSegments.Count} clearCells={_lastFogDiscCount} props={_spawnedPropCells.Count}");
+        }
+
+        private void OnDestroy()
+        {
+            for (int i = 0; i < _ownedAssets.Count; i++)
+            {
+                if (_ownedAssets[i] != null) Destroy(_ownedAssets[i]);
+            }
+            _ownedAssets.Clear();
         }
 
         public void SetZoomForDiagnostics(float distance)
@@ -129,7 +225,8 @@ namespace Assets.Core.Game.OpenWorld
 
         public void CenterOnCell(GridCoord coord)
         {
-            _camFocus = CellToWorld(coord, 0f);
+            Vector3 p = CellToWorldOnTerrain(coord, 0f);
+            _camFocus = new Vector3(p.x, _worldOffsetY, p.z);
             ClampCameraFocus();
             ApplyCameraTransform();
         }
@@ -155,30 +252,30 @@ namespace Assets.Core.Game.OpenWorld
             WorldDefinition world = _runtime.Session.World;
             WorldMetaSave meta = _runtime.Session.Meta;
 
-            // 1. Rebuild ONE combined Layer-2 FogOfWarZone clear-mask Mesh (1 draw call, avoids Unity Dynamic Batching corruption on Metal!)
             RebuildCombinedFogClearMesh(meta);
 
-            // 2. Lazily spawn real cloned 3D LDOE models ONLY for explored/scouted cells (nothing pokes through fog edge!)
+            bool wallChanged = false;
             for (int i = 0; i < meta.Fog.Length; i++)
             {
                 if (meta.Fog[i] < (byte)FogState.Scouted) continue;
+                GridCoord gc = GridCoord.FromIndex(i);
+                CellBlueprint bp = world.GetCell(gc);
+                if ((bp.Barrier == BarrierType.ConcreteWall || bp.Poi == PoiType.WatchtowerEast) && _spawnedWallCells.Add(i))
+                {
+                    wallChanged = true;
+                }
                 if (_spawnedPropCells.Add(i))
                 {
-                    SpawnCell3DModel(world.GetCell(GridCoord.FromIndex(i)), meta);
+                    SpawnCell3DModels(bp, meta);
                 }
             }
 
-            GridCoord home = world.HomeCell;
-            if (_spawnedPropCells.Add(home.ToIndex())) SpawnCell3DModel(world.GetCell(home), meta);
-            foreach (DynamicEventRecord ev in meta.ActiveEvents)
+            if (wallChanged)
             {
-                if (!ev.Cleared && ev.Cell.IsValid && meta.Fog[ev.Cell.ToIndex()] >= (byte)FogState.Scouted && _spawnedPropCells.Add(ev.Cell.ToIndex()))
-                {
-                    SpawnCell3DModel(world.GetCell(ev.Cell), meta);
-                }
+                RebuildConcreteWallMesh();
             }
 
-            RebuildStaticGridAndDangerOverlay();
+            RebuildStaticGridAndWatercolorOverlay();
             RebuildDynamicOverlay();
         }
 
@@ -189,12 +286,22 @@ namespace Assets.Core.Game.OpenWorld
             bool anyDialogOpen = _runtime.Manager?.ModelView?.DialogsModel != null
                 && _runtime.Manager.ModelView.DialogsModel.IsAnyDialogOpened;
 
+            // Update active animated Walk / Run / Ride travel along the path
+            UpdateActiveMapTravel(Time.unscaledDeltaTime);
+
             Keyboard kb = Keyboard.current;
             if (kb != null && !anyDialogOpen)
             {
-                if (kb.mKey.wasPressedThisFrame)
+                if (kb.mKey.wasPressedThisFrame || (_isAdditiveOverlay && kb.escapeKey.wasPressedThisFrame))
                 {
-                    _runtime.ReturnFromGlobalMapToActiveCell();
+                    if (_isAdditiveOverlay)
+                    {
+                        _runtime.CloseAdditiveGlobalMapOverlay();
+                    }
+                    else if (!_runtime.IsMapTravelActive)
+                    {
+                        _runtime.ReturnFromGlobalMapToActiveCell();
+                    }
                     return;
                 }
                 if (kb.spaceKey.wasPressedThisFrame)
@@ -266,32 +373,123 @@ namespace Assets.Core.Game.OpenWorld
         private void LateUpdate()
         {
             if (_runtime?.Session == null) return;
-            // Keep native survivor marker synced to ActiveCell on our 64x64 grid
-            if (_gmCtrl?.Container?.PlayerPoint != null)
+
+            // Keep GlobalMap shader globals intact when running additively over Battle.unity!
+            if (_isAdditiveOverlay)
             {
-                _gmCtrl.Container.PlayerPoint.transform.position = CellToWorld(_runtime.Session.ActiveCell, 0.05f);
+                ApplyGlobalMapShaderGlobals();
             }
+
+            SyncPlayerIconAndGoInButton();
             HideLegacyObjectPoolPoints();
         }
 
-        private void HideLegacyObjectPoolPoints()
+        private void UpdateActiveMapTravel(float dt)
         {
-            Transform pt = _gmCtrl?.ObjectPool?.CachedTransform;
-            if (pt == null)
+            var tr = _runtime.ActiveMapTravel;
+            if (tr == null || tr.Completed) return;
+
+            tr.RemainingRealSec = Mathf.Max(0f, tr.RemainingRealSec - dt);
+            float progress = tr.TotalRealSec > 0.01f ? Mathf.Clamp01(1f - tr.RemainingRealSec / tr.TotalRealSec) : 1f;
+
+            // Compute current world position & facing direction along the A* path
+            Vector3 curPos = EvaluateTravelPathWorldPos(tr, progress, out bool flipLeft, out GridCoord steppedCell);
+            tr.CurrentWorldPos = curPos;
+            tr.FlipLeft = flipLeft;
+
+            // Smoothly follow moving player if user isn't dragging the camera
+            if (!_isDragging)
             {
-                GameObject pool = GameObject.Find("ObjectPool");
-                if (pool != null) pt = pool.transform;
+                _camFocus = Vector3.Lerp(_camFocus, new Vector3(curPos.x, _worldOffsetY, curPos.z), Mathf.Clamp01(dt * 4.5f));
+                ClampCameraFocus();
             }
-            if (pt == null) return;
-            for (int i = 0; i < pt.childCount; i++)
+
+            // Progressively reveal radius-1 fog as the survivor crosses intermediate cells!
+            if (steppedCell.IsValid && steppedCell != tr.LastRevealedCell)
             {
-                GameObject ch = pt.GetChild(i).gameObject;
-                if (ch.activeSelf && (ch.name.IndexOf("Point", StringComparison.OrdinalIgnoreCase) >= 0
-                    || ch.name.IndexOf("Raid", StringComparison.OrdinalIgnoreCase) >= 0
-                    || ch.name.IndexOf("Horde", StringComparison.OrdinalIgnoreCase) >= 0
-                    || ch.name.IndexOf("Event", StringComparison.OrdinalIgnoreCase) >= 0))
+                tr.LastRevealedCell = steppedCell;
+                _runtime.Session.RevealRadius1Around(steppedCell);
+                RefreshFogAndProps();
+            }
+
+            int stamp = Mathf.FloorToInt(progress * 20f);
+            if (stamp != _lastTravelOverlayStamp)
+            {
+                _lastTravelOverlayStamp = stamp;
+                RebuildDynamicOverlay();
+            }
+
+            if (tr.RemainingRealSec <= 0f)
+            {
+                _runtime.FinishActiveMapTravel();
+                _selectedCell = _runtime.Session.ActiveCell;
+                _activePlan = null;
+                RefreshFogAndProps();
+                SyncPlayerIconAndGoInButton();
+                _gmCtrl?.GlobalMapUiController?.Container?.MainUiController?.Container?.DestinationInfoController?.UpdateView();
+                RebuildDynamicOverlay();
+            }
+        }
+
+        private Vector3 EvaluateTravelPathWorldPos(OpenWorldMapTravelState tr, float t, out bool flipLeft, out GridCoord steppedCell)
+        {
+            flipLeft = tr.FlipLeft;
+            steppedCell = tr.Start;
+            if (tr.Path == null || tr.Path.Count == 0)
+            {
+                return CellToWorldOnTerrain(tr.Target, 0.2f);
+            }
+            if (tr.Path.Count == 1)
+            {
+                steppedCell = tr.Path[0];
+                return CellToWorldOnTerrain(tr.Path[0], 0.2f);
+            }
+
+            float scaled = Mathf.Clamp01(t) * (tr.Path.Count - 1);
+            int seg = Mathf.Min(tr.Path.Count - 2, Mathf.FloorToInt(scaled));
+            float localT = scaled - seg;
+            GridCoord a = tr.Path[seg];
+            GridCoord b = tr.Path[seg + 1];
+            steppedCell = localT < 0.5f ? a : b;
+
+            Vector2 pa = EvalRoadCurveOrStraight(a, b, localT);
+            Vector2 pNext = EvalRoadCurveOrStraight(a, b, Mathf.Min(1f, localT + 0.05f));
+            float dx = pNext.x - pa.x;
+            if (Mathf.Abs(dx) > 0.001f) flipLeft = dx < 0f;
+            return WorldPointOnTerrain(pa.x, pa.y, 0.20f);
+        }
+
+        private void SyncPlayerIconAndGoInButton()
+        {
+            if (_runtime?.Session == null || _gmCtrl == null) return;
+            var tr = _runtime.ActiveMapTravel;
+            bool isMoving = tr != null && !tr.Completed;
+
+            Vector3 pWorld = isMoving
+                ? tr.CurrentWorldPos
+                : CellToWorldOnTerrain(_runtime.Session.ActiveCell, 0.20f);
+
+            // Drive native MapPointPlayer properly via SetOpenWorldPose (FollowPoint on UICanvas — NEVER overwrite transform.position!)
+            if (_gmCtrl.Container?.PlayerPoint != null)
+            {
+                bool isRide = isMoving && tr.Mode == OpenWorldTravelMode.Ride;
+                bool showTimer = isMoving && tr.Mode == OpenWorldTravelMode.Walk;
+                int remSec = isMoving ? Mathf.CeilToInt(tr.RemainingRealSec) : 0;
+                _gmCtrl.Container.PlayerPoint.SetOpenWorldPose(pWorld, isRide, isMoving && tr.FlipLeft, showTimer, remSec);
+            }
+
+            // Native "ВОЙТИ" button: visible when stationary, hidden while traveling
+            var goIn = _gmCtrl.GlobalMapUiController?.Container?.GoInButtonController;
+            if (goIn != null && goIn.GoInContainer != null)
+            {
+                bool showGoIn = !isMoving;
+                if (goIn.GoInContainer.Root != null && goIn.GoInContainer.Root.activeSelf != showGoIn)
                 {
-                    ch.SetActive(false);
+                    goIn.GoInContainer.Root.SetActive(showGoIn);
+                }
+                if (showGoIn)
+                {
+                    goIn.GoInContainer.FollowPoint.Follow(pWorld + new Vector3(0f, 0f, -2.5f));
                 }
             }
         }
@@ -299,8 +497,14 @@ namespace Assets.Core.Game.OpenWorld
         private void HandleCellClickAtScreenPos(Vector2 screenPos)
         {
             if (_sceneCam == null) return;
+            if (_runtime.IsMapTravelActive)
+            {
+                _runtime.ShowNativeNotification("Вы в пути — дождитесь прибытия или нажмите Ускорить", OpenWorldToastKind.Info);
+                return;
+            }
+
             Ray ray = _sceneCam.ScreenPointToRay(screenPos);
-            Plane groundPlane = new Plane(Vector3.up, Vector3.zero);
+            Plane groundPlane = new Plane(Vector3.up, new Vector3(0f, _worldOffsetY, 0f));
             if (!groundPlane.Raycast(ray, out float enter)) return;
             GridCoord picked = WorldToCell(ray.GetPoint(enter));
             if (!picked.IsValid) return;
@@ -349,7 +553,7 @@ namespace Assets.Core.Game.OpenWorld
             }
 
             _runtime.SetPendingGoToCell(target, plan);
-            MapPoint mapPoint = new MapPoint(gmDesc, CellToWorld(target, 0f));
+            MapPoint mapPoint = new MapPoint(gmDesc, CellToWorldOnTerrain(target, 0f));
             _owMapSelection.Item = mapPoint;
 
             Dictionary<string, object> dlgArgs = new Dictionary<string, object>
@@ -365,7 +569,7 @@ namespace Assets.Core.Game.OpenWorld
             float lim = HalfGrid * TileSize + 10f;
             _camFocus.x = Mathf.Clamp(_camFocus.x, -lim, lim);
             _camFocus.z = Mathf.Clamp(_camFocus.z, -lim, lim);
-            _camFocus.y = 0f;
+            _camFocus.y = _worldOffsetY;
         }
 
         private void ApplyCameraTransform()
@@ -373,29 +577,74 @@ namespace Assets.Core.Game.OpenWorld
             if (_camSystem != null)
             {
                 _camSystem.position = _camFocus;
+                _camSystem.rotation = Quaternion.identity;
             }
             if (_sceneCam != null)
             {
-                _sceneCam.transform.localPosition = new Vector3(0f, 0f, -_camDistance);
+                Quaternion pitchRot = Quaternion.Euler(MapPitchDeg, 0f, 0f);
+                _sceneCam.transform.localRotation = pitchRot;
+                _sceneCam.transform.localPosition = pitchRot * new Vector3(0f, 0f, -_camDistance);
             }
         }
 
-        private void CreateOverlayMaterials()
+        private void CreateOverlayMaterial()
         {
             Shader shader = Shader.Find("Hidden/Internal-Colored") ?? Shader.Find("Sprites/Default");
-            _lineMat = new Material(shader);
-            _lineMat.SetInt("_SrcBlend", (int)BlendMode.SrcAlpha);
-            _lineMat.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
-            _lineMat.SetInt("_Cull", (int)CullMode.Off);
-            _lineMat.SetInt("_ZWrite", 0);
+            _overlayMat = new Material(shader);
+            _overlayMat.SetInt("_SrcBlend", (int)BlendMode.SrcAlpha);
+            _overlayMat.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
+            _overlayMat.SetInt("_Cull", (int)CullMode.Off);
+            _overlayMat.SetInt("_ZWrite", 0);
+            _ownedAssets.Add(_overlayMat);
+        }
 
-            _transMat = new Material(shader);
-            _transMat.SetInt("_SrcBlend", (int)BlendMode.SrcAlpha);
-            _transMat.SetInt("_DstBlend", (int)BlendMode.OneMinusSrcAlpha);
-            _transMat.SetInt("_Cull", (int)CullMode.Off);
-            _transMat.SetInt("_ZWrite", 0);
+        private void IndexSceneObjects(Scene scene)
+        {
+            _sceneObjsByName.Clear();
+            if (!scene.IsValid()) return;
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                IndexRecursive(root.transform, "");
+            }
+        }
 
-            _fogCircleMesh = CreateUnitCircleMesh(36);
+        private void IndexRecursive(Transform tr, string parentPath)
+        {
+            string path = string.IsNullOrEmpty(parentPath) ? tr.name : (parentPath + "/" + tr.name);
+            _sceneObjsByName[path] = tr.gameObject;
+            if (!_sceneObjsByName.ContainsKey(tr.name))
+            {
+                _sceneObjsByName[tr.name] = tr.gameObject;
+            }
+            for (int i = 0; i < tr.childCount; i++)
+            {
+                IndexRecursive(tr.GetChild(i), path);
+            }
+        }
+
+        private GameObject FindObj(string pathOrName)
+        {
+            if (_sceneObjsByName.TryGetValue(pathOrName, out GameObject go)) return go;
+            return GameObject.Find(pathOrName);
+        }
+
+        private static T FindComponentInScene<T>(Scene scene) where T : Component
+        {
+            if (!scene.IsValid()) return UnityEngine.Object.FindFirstObjectByType<T>();
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                T c = root.GetComponentInChildren<T>(true);
+                if (c != null) return c;
+            }
+            return null;
+        }
+
+        private Material FindMat(string path)
+        {
+            GameObject go = FindObj(path);
+            if (go == null) return null;
+            Renderer r = go.GetComponent<Renderer>() ?? go.GetComponentInChildren<Renderer>(true);
+            return r != null ? r.sharedMaterial : null;
         }
 
         private void HarvestNativeAssetsAndTemplates()
@@ -404,106 +653,80 @@ namespace Assets.Core.Game.OpenWorld
             _templatesRoot.transform.SetParent(transform, false);
             _templatesRoot.SetActive(false);
 
-            _matGrass = FindMaterial("GlobalMap/Plane") ?? FindMaterial("Plane");
-            _matSnow = FindMaterial("GlobalMap/PlaneSnow") ?? FindMaterial("PlaneSnow") ?? _matGrass;
-            _matSwamp = FindMaterial("GlobalMap/PlaneSwamp") ?? FindMaterial("PlaneSwamp") ?? _matGrass;
-            _matUrban = FindMaterial("GlobalMap/PlaneCreep") ?? FindMaterial("PlaneCreep") ?? _matGrass;
-            _matWater = FindMaterial("GlobalMap/Water") ?? FindMaterial("Water") ?? _matGrass;
-            _matWall = FindMaterial("GlobalMap/WastelandWall") ?? FindMaterial("WastelandWall") ?? _matUrban;
-            // Never pick animated dashed Road/Run material; find static dirt/asphalt road or use clean matte dirt mesh
-            _matRoad = FindMaterialByName("GroundGlobalRoadGrunt") ?? FindMaterialByName("GroundGlobalRoad");
+            _matGrass = FindMat("GlobalMap/Plane") ?? FindMat("Plane");
+            _matSnow = FindMat("GlobalMap/PlaneSnow") ?? FindMat("PlaneSnow") ?? _matGrass;
+            _matSwamp = FindMat("GlobalMap/PlaneSwamp") ?? FindMat("PlaneSwamp") ?? _matGrass;
+            _matCreep = FindMat("GlobalMap/PlaneCreep") ?? FindMat("PlaneCreep") ?? _matGrass;
+            _matWater = FindMat("GlobalMap/Water") ?? FindMat("Water") ?? _matGrass;
+            _matWall = FindMat("GlobalMap/WastelandWall") ?? FindMat("WastelandWall") ?? _matCreep;
+            _matAsphalt = FindMat("globalMapTown/road") ?? FindMat("road");
+            _matDirtDecalSrc = FindMat("globalMapTown/grunt_road") ?? FindMat("grunt_road");
 
-            // Harvest FogOfWarZone material ONLY (we replace the capsule mesh with a clean procedural circle!)
-            GameObject fogStart = GameObject.Find("FogOfWar/DefaultZones/FogOfWarZone_Starting") ?? GameObject.Find("FogOfWarZone_Starting");
+            // Create silky-blended GlobalMapGroundOnTop Swamp overlay using authentic Swamp textures!
+            if (_matSwamp != null && _matCreep != null)
+            {
+                _matSwampOnTop = new Material(_matCreep);
+                Texture swCoast = _matSwamp.GetTexture("_Tex3");
+                Texture swMain = _matSwamp.GetTexture("_Tex4");
+                if (swCoast != null) _matSwampOnTop.SetTexture("_MainTex", swCoast);
+                if (swMain != null) _matSwampOnTop.SetTexture("_Tex2", swMain);
+                _matSwampOnTop.SetTextureScale("_Tex2", new Vector2(0.045f, 0.045f));
+                _ownedAssets.Add(_matSwampOnTop);
+            }
+
+            GameObject fogStart = FindObj("FogOfWar/DefaultZones/FogOfWarZone_Starting") ?? FindObj("FogOfWarZone_Starting");
             if (fogStart != null)
             {
                 MeshRenderer mr = fogStart.GetComponent<MeshRenderer>();
                 if (mr != null) _fogDiscMat = mr.sharedMaterial;
             }
 
-            HarvestVisualTemplate("home", "GlobalMapLocations/MainBase/Mesh", "MainBase");
-            HarvestVisualTemplate("pine_1", "GlobalMapLocations/Tier_0_Points/Trees_01_1", "Trees_01_1");
-            HarvestVisualTemplate("pine_2", "GlobalMapLocations/Tier_1_Points/Trees_01_2", "Trees_01_2");
-            HarvestVisualTemplate("pine_3", "GlobalMapLocations/Tier_1_Points/Trees_01_3", "Trees_01_3");
-            HarvestVisualTemplate("stone_1", "GlobalMapLocations/Tier_0_Points/Stones_01_5", "Stones_01_5");
-            HarvestVisualTemplate("stone_2", "GlobalMapLocations/Tier_1_Points/Stones_01_6", "Stones_01_6");
-            HarvestVisualTemplate("stone_3", "GlobalMapLocations/Tier_1_Points/Stones_01_7", "Stones_01_7");
-            HarvestVisualTemplate("oak", "GlobalMapLocations/Tier_2_Points/Trees_02_14", "Trees_02_14");
-            HarvestVisualTemplate("winter_1", "GlobalMapLocations/Tier_2_Points/Winter_Forest_normal", "Winter_Forest_normal");
-            HarvestVisualTemplate("winter_2", "GlobalMapLocations/Tier_2_Points/Winter_Forest_Hard", "Winter_Forest_Hard");
-            HarvestVisualTemplate("swamp_1", "GlobalMapLocations/Tier_3_Points/GlobalMap_Wild_Mire", "GlobalMap_Wild_Mire");
-            HarvestVisualTemplate("swamp_2", "GlobalMapLocations/Tier_3_Points/GlobalMap_Sunk_Forest", "GlobalMap_Sunk_Forest");
-            HarvestVisualTemplate("bunker_alpha", "GlobalMapLocations/Tier_1_Points/Shelter_01_8", "Shelter_01_8");
-            HarvestVisualTemplate("bunker_bravo", "GlobalMapLocations/Tier_1_Points/Shelter_02_19", "Shelter_02_19");
-            HarvestVisualTemplate("farm", "GlobalMapLocations/Tier_1_Points/Farm_01", "Farm_01");
-            HarvestVisualTemplate("motel", "GlobalMapLocations/Tier_1_Points/Motel", "Motel");
-            HarvestVisualTemplate("gas", "GlobalMapLocations/Tier_1_Points/New_Gas_Station_01", "New_Gas_Station_01");
-            HarvestVisualTemplate("police", "GlobalMapLocations/Town_Points/PoliceStation", "PoliceStation");
-            HarvestVisualTemplate("port", "GlobalMapLocations/Tier_1_Points/Port", "Port");
-            HarvestVisualTemplate("hub", "GlobalMapLocations/Town_Points/TransportHub", "TransportHub");
-            HarvestVisualTemplate("quarry", "GlobalMapLocations/Tier_1_Points/Quarry", "Quarry");
-            HarvestVisualTemplate("fishing", "GlobalMapLocations/Tier_1_Points/FishingPier", "FishingPier");
-            HarvestVisualTemplate("tower_east", "GlobalMapLocations/Tier_1_Points/Tower_town", "Tower_town");
-            HarvestVisualTemplate("tower_north", "GlobalMapLocations/Tier_1_Points/Tower_1", "Tower_1");
-            HarvestVisualTemplate("tower_west", "GlobalMapLocations/Tier_1_Points/GlobalMap_Swamp_TowerBoss", "GlobalMap_Swamp_TowerBoss");
-            HarvestVisualTemplate("tower_south", "GlobalMapLocations/Tier_1_Points/GlobalMap_WatchTower_Island", "GlobalMap_WatchTower_Island");
-            HarvestVisualTemplate("event", "GlobalMapLocations/Tier_2_Points/GlobalMap_Fall_BikeEvent", "GlobalMap_Fall_BikeEvent");
+            // Pure 3D biome templates (strip flat Dirt pads so trees & rocks stay full-scale!)
+            HarvestVisualTemplate("pine_1", "GlobalMapLocations/Tier_0_Points/Trees_01_1", stripDirt: true, targetSize: 4.3f);
+            HarvestVisualTemplate("pine_2", "GlobalMapLocations/Tier_1_Points/Trees_01_2", stripDirt: true, targetSize: 4.6f);
+            HarvestVisualTemplate("oak", "GlobalMapLocations/Tier_2_Points/Trees_02_14", stripDirt: true, targetSize: 4.4f);
+            HarvestVisualTemplate("stone_1", "GlobalMapLocations/Tier_0_Points/Stones_01_5", stripDirt: true, targetSize: 3.2f);
+            HarvestVisualTemplate("stone_2", "GlobalMapLocations/Tier_1_Points/Stones_01_6", stripDirt: true, targetSize: 3.7f);
+            HarvestVisualTemplate("stone_3", "GlobalMapLocations/Tier_1_Points/Stones_01_7", stripDirt: true, targetSize: 4.2f);
+            HarvestVisualTemplate("quarry", "Quarry_GlobalMap_Main", stripDirt: true, targetSize: 3.9f);
+            HarvestVisualTemplate("old_mine", "GlobalMap_OldMine_Main", stripDirt: true, targetSize: 3.8f);
+            HarvestVisualTemplate("cliff_rock", "GlobalMapLocations/Tier_1_Points/Stones_01_7", stripDirt: true, targetSize: 5.2f);
+            HarvestVisualTemplate("winter_1", "GlobalMapLocations/Tier_2_Points/Winter_Forest_normal", stripDirt: true, targetSize: 4.5f);
+            HarvestVisualTemplate("winter_2", "GlobalMapLocations/Tier_2_Points/Winter_Forest_Hard", stripDirt: true, targetSize: 4.7f);
+            HarvestVisualTemplate("swamp_1", "GlobalMapLocations/Tier_3_Points/GlobalMap_Wild_Mire", stripDirt: true, targetSize: 4.1f);
+            HarvestVisualTemplate("swamp_2", "GlobalMapLocations/Tier_3_Points/GlobalMap_Sunk_Forest", stripDirt: true, targetSize: 4.1f);
 
-            GameObject mtRoot = GameObject.Find("GlobalMap/Mountains");
-            if (mtRoot != null)
+            // Full 3D POI landmarks: strip flat Dirt skirts so MainBase/Bunker/Farm/Watchtower keep true scale & never sink!
+            HarvestVisualTemplate("home", "GlobalMapLocations/MainBase/Mesh", stripDirt: true, targetSize: 3.35f);
+            HarvestVisualTemplate("bunker_alpha", "GlobalMapLocations/Tier_1_Points/Shelter_01_8", stripDirt: true, targetSize: 3.70f);
+            HarvestVisualTemplate("bunker_bravo", "GlobalMapLocations/Tier_1_Points/Shelter_02_19", stripDirt: true, targetSize: 3.70f);
+            HarvestVisualTemplate("farm", "GlobalMapLocations/Tier_1_Points/Farm_01", stripDirt: true, targetSize: 3.75f);
+            HarvestVisualTemplate("motel", "GlobalMapLocations/Tier_1_Points/Motel", stripDirt: true, targetSize: 3.55f);
+            HarvestVisualTemplate("gas", "GlobalMapLocations/Tier_1_Points/New_Gas_Station_01", stripDirt: true, targetSize: 3.55f);
+            HarvestVisualTemplate("police", "GlobalMapLocations/Town_Points/PoliceStation", stripDirt: true, targetSize: 3.80f);
+            HarvestVisualTemplate("port", "GlobalMapLocations/Tier_1_Points/Port", stripDirt: true, targetSize: 4.10f);
+            HarvestVisualTemplate("hub", "GlobalMapLocations/Town_Points/TransportHub", stripDirt: true, targetSize: 4.10f);
+            HarvestVisualTemplate("fishing", "GlobalMapLocations/Tier_1_Points/FishingPier", stripDirt: true, targetSize: 3.50f);
+            HarvestVisualTemplate("tower_east", "GlobalMapLocations/Tier_1_Points/Tower_town", stripDirt: true, targetSize: 1.75f);
+            HarvestVisualTemplate("tower_north", "GlobalMapLocations/Tier_1_Points/Tower_1", stripDirt: true, targetSize: 1.75f);
+            HarvestVisualTemplate("tower_west", "GlobalMapLocations/Tier_1_Points/GlobalMap_Swamp_TowerBoss", stripDirt: true, targetSize: 2.20f);
+            HarvestVisualTemplate("tower_south", "GlobalMapLocations/Tier_1_Points/GlobalMap_WatchTower_Island", stripDirt: true, targetSize: 2.20f);
+            HarvestVisualTemplate("event", "GlobalMapLocations/Tier_2_Points/GlobalMap_Fall_BikeEvent", stripDirt: true, targetSize: 3.20f);
+        }
+
+        private void HarvestVisualTemplate(string key, string path, bool stripDirt, float targetSize)
+        {
+            GameObject src = FindObj(path);
+            if (src == null)
             {
-                int harvested = 0;
-                for (int i = 0; i < mtRoot.transform.childCount && harvested < 4; i++)
-                {
-                    Transform ch = mtRoot.transform.GetChild(i);
-                    string n = ch.name;
-                    string key = n.StartsWith("Mountain_01") ? "mt_0"
-                        : (n.StartsWith("Mountain_02") ? "mt_1"
-                        : (n.StartsWith("Mountain_03") ? "mt_2"
-                        : (n.StartsWith("Mountain_04") ? "mt_3" : null)));
-                    if (key != null && !_templates.ContainsKey(key))
-                    {
-                        CloneMeshTemplate(key, ch.gameObject);
-                        harvested++;
-                    }
-                }
+                string shortName = path.Substring(path.LastIndexOf('/') + 1);
+                src = FindObj(shortName);
             }
-        }
-
-        private static Material FindMaterial(string path)
-        {
-            GameObject go = GameObject.Find(path);
-            if (go == null) return null;
-            Renderer r = go.GetComponent<Renderer>() ?? go.GetComponentInChildren<Renderer>(true);
-            return r != null ? r.sharedMaterial : null;
-        }
-
-        private static Material FindMaterialByName(string matName)
-        {
-            Renderer[] all = UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-            for (int i = 0; i < all.Length; i++)
-            {
-                Material[] mats = all[i].sharedMaterials;
-                if (mats == null) continue;
-                for (int j = 0; j < mats.Length; j++)
-                {
-                    if (mats[j] != null && string.Equals(mats[j].name, matName, StringComparison.OrdinalIgnoreCase))
-                    {
-                        return mats[j];
-                    }
-                }
-            }
-            return null;
-        }
-
-        private void HarvestVisualTemplate(string key, string primaryPath, string fallbackName)
-        {
-            GameObject src = GameObject.Find(primaryPath) ?? GameObject.Find(fallbackName);
             if (src == null) return;
-            CloneMeshTemplate(key, src);
+            CloneMeshTemplate(key, src, stripDirt, targetSize);
         }
 
-        private void CloneMeshTemplate(string key, GameObject src)
+        private void CloneMeshTemplate(string key, GameObject src, bool stripDirt, float targetSize)
         {
             GameObject root = new GameObject("Tpl_" + key);
             root.transform.SetParent(_templatesRoot.transform, false);
@@ -529,21 +752,28 @@ namespace Assets.Core.Game.OpenWorld
                 if (n.IndexOf("Outline", StringComparison.OrdinalIgnoreCase) >= 0) continue;
                 if (n.IndexOf("ZombieAttack", StringComparison.OrdinalIgnoreCase) >= 0) continue;
                 if (n.IndexOf("Lines", StringComparison.OrdinalIgnoreCase) >= 0) continue;
+                if (n.Equals("Place", StringComparison.OrdinalIgnoreCase)) continue;
                 if (mf.GetComponent<TMP_Text>() != null) continue;
+                if (stripDirt && (n.IndexOf("Dirt", StringComparison.OrdinalIgnoreCase) >= 0
+                    || n.IndexOf("Sand", StringComparison.OrdinalIgnoreCase) >= 0
+                    || n.Equals("Snow", StringComparison.OrdinalIgnoreCase)))
+                {
+                    continue;
+                }
 
                 GameObject part = new GameObject(n);
+                part.layer = PropLayer;
                 part.transform.SetParent(root.transform, false);
                 Matrix4x4 rel = invRoot * mf.transform.localToWorldMatrix;
                 part.transform.localPosition = rel.GetColumn(3);
                 part.transform.localRotation = rel.rotation;
                 part.transform.localScale = rel.lossyScale;
 
-                MeshFilter pmf = part.AddComponent<MeshFilter>();
-                pmf.sharedMesh = mf.sharedMesh;
+                part.AddComponent<MeshFilter>().sharedMesh = mf.sharedMesh;
                 MeshRenderer pmr = part.AddComponent<MeshRenderer>();
                 pmr.sharedMaterials = mr.sharedMaterials;
-                pmr.shadowCastingMode = mr.shadowCastingMode;
-                pmr.receiveShadows = mr.receiveShadows;
+                pmr.shadowCastingMode = ShadowCastingMode.On;
+                pmr.receiveShadows = true;
 
                 Bounds localB = TransformBounds(rel, mf.sharedMesh.bounds);
                 if (!hasBounds) { combined = localB; hasBounds = true; }
@@ -557,9 +787,8 @@ namespace Assets.Core.Game.OpenWorld
             }
 
             Vector3 shift = new Vector3(-combined.center.x, -combined.min.y, -combined.center.z);
-            float maxFootprint = Mathf.Max(0.5f, Mathf.Max(combined.size.x, combined.size.z));
-            float normScale = (TileSize * 0.84f) / maxFootprint;
-            normScale = Mathf.Clamp(normScale, 0.25f, 1.35f);
+            float maxFootprint = Mathf.Max(0.25f, Mathf.Max(combined.size.x, combined.size.z));
+            float normScale = targetSize / maxFootprint;
 
             for (int i = 0; i < root.transform.childCount; i++)
             {
@@ -587,22 +816,13 @@ namespace Assets.Core.Game.OpenWorld
 
         private void HideLegacyStaticGlobalMapAndAllLayer2Fog()
         {
-            string[] rootsToHide =
-            {
-                "GlobalMap",
-                "GlobalMapLocations",
-                "Road",
-                "globalMapTown",
-                "WastelandClouds",
-                "GrassGenerator"
-            };
+            string[] rootsToHide = { "GlobalMap", "GlobalMapLocations", "Road", "globalMapTown", "WastelandClouds", "GrassGenerator" };
             for (int i = 0; i < rootsToHide.Length; i++)
             {
-                GameObject go = GameObject.Find(rootsToHide[i]);
+                GameObject go = FindObj(rootsToHide[i]);
                 if (go != null) go.SetActive(false);
             }
 
-            // Disable ALL legacy static point containers (eliminates lingering labels like "IceCola"!)
             if (_gmCtrl?.Container != null)
             {
                 if (_gmCtrl.Container.LocationPoints != null) _gmCtrl.Container.LocationPoints.gameObject.SetActive(false);
@@ -612,90 +832,438 @@ namespace Assets.Core.Game.OpenWorld
                 if (_gmCtrl.Container.RepeatablePoints != null) _gmCtrl.Container.RepeatablePoints.gameObject.SetActive(false);
             }
 
-            // Hide legacy static world-space TextMeshPro labels (e.g. opponent bases like "IceCola")
-            TextMeshPro[] worldLabels = UnityEngine.Object.FindObjectsByType<TextMeshPro>(FindObjectsSortMode.None);
-            for (int i = 0; i < worldLabels.Length; i++)
+            if (_ownerScene.IsValid())
             {
-                if (worldLabels[i] != null && worldLabels[i].gameObject.layer != 5)
+                foreach (GameObject root in _ownerScene.GetRootGameObjects())
                 {
-                    worldLabels[i].gameObject.SetActive(false);
+                    TextMeshPro[] worldLabels = root.GetComponentsInChildren<TextMeshPro>(true);
+                    for (int i = 0; i < worldLabels.Length; i++)
+                    {
+                        if (worldLabels[i] != null && worldLabels[i].gameObject.layer != 5)
+                        {
+                            worldLabels[i].gameObject.SetActive(false);
+                        }
+                    }
+
+                    Renderer[] allRenderers = root.GetComponentsInChildren<Renderer>(true);
+                    for (int i = 0; i < allRenderers.Length; i++)
+                    {
+                        Renderer r = allRenderers[i];
+                        if (r == null) continue;
+                        if (r.gameObject.layer == FogOfWarLayer)
+                        {
+                            r.enabled = false;
+                            r.gameObject.SetActive(false);
+                        }
+                        else if (r.gameObject.layer == 1 && r.gameObject.name != "Clouds" && r.gameObject.name != "DistortQuad")
+                        {
+                            r.enabled = false;
+                            r.gameObject.SetActive(false);
+                        }
+                    }
                 }
             }
 
-            // Disable EVERY pre-existing Layer-2 FogOfWarZone Renderer across the entire scene (zero stray strips/streaks!)
-            Renderer[] allRenderers = UnityEngine.Object.FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-            for (int i = 0; i < allRenderers.Length; i++)
-            {
-                Renderer r = allRenderers[i];
-                if (r != null && r.gameObject.layer == FogOfWarLayer)
-                {
-                    r.enabled = false;
-                    r.gameObject.SetActive(false);
-                }
-            }
-
-            // Hide legacy static raid points spawned inside ObjectPool (e.g. StartRaidPoint(Clone) red barn & watchtower!)
             HideLegacyObjectPoolPoints();
 
-            // Hide legacy static MapPointers (world-space arrows to old coords), but KEEP GoInButtonController ("ВОЙТИ") & DestinationInfoController!
             if (_gmCtrl.GlobalMapUiController?.Container?.MapPointersController != null)
             {
                 _gmCtrl.GlobalMapUiController.Container.MapPointersController.gameObject.SetActive(false);
             }
         }
 
-        private void ConfigureCamerasAndClouds()
+        private void HideLegacyObjectPoolPoints()
+        {
+            Transform pt = _gmCtrl?.ObjectPool?.CachedTransform;
+            if (pt == null) return;
+            for (int i = 0; i < pt.childCount; i++)
+            {
+                GameObject ch = pt.GetChild(i).gameObject;
+                if (ch.activeSelf && (ch.name.IndexOf("Point", StringComparison.OrdinalIgnoreCase) >= 0
+                    || ch.name.IndexOf("Raid", StringComparison.OrdinalIgnoreCase) >= 0
+                    || ch.name.IndexOf("Horde", StringComparison.OrdinalIgnoreCase) >= 0
+                    || ch.name.IndexOf("Event", StringComparison.OrdinalIgnoreCase) >= 0))
+                {
+                    ch.SetActive(false);
+                }
+            }
+        }
+
+        private void ConfigureCamerasLightingAndClouds(MapFogOfWar fow)
         {
             if (_sceneCam != null)
             {
                 _sceneCam.farClipPlane = 550f;
+                if (_isAdditiveOverlay) _sceneCam.depth = 30f;
             }
-            Camera iconsCam = _gmCtrl.GlobalMapUiController?.Container?.MapCamera;
-            if (iconsCam != null && iconsCam != _sceneCam)
+            if (_iconsCam != null && _iconsCam != _sceneCam)
             {
-                iconsCam.farClipPlane = 550f;
-                iconsCam.transform.localPosition = Vector3.zero;
+                _iconsCam.farClipPlane = 550f;
+                _iconsCam.transform.localPosition = Vector3.zero;
+                _iconsCam.transform.localRotation = Quaternion.identity;
+            }
+            if (_cloudsCam != null)
+            {
+                _cloudsCam.farClipPlane = 550f;
+                _cloudsCam.transform.localPosition = Vector3.zero;
+                _cloudsCam.transform.localRotation = Quaternion.identity;
+            }
+
+            if (_isAdditiveOverlay)
+            {
+                // Elevate GlobalMap UI cameras above Battle cameras & disable duplicate AudioListener / EventSystem
+                foreach (GameObject root in _ownerScene.GetRootGameObjects())
+                {
+                    foreach (Camera cam in root.GetComponentsInChildren<Camera>(true))
+                    {
+                        if (cam == _sceneCam || cam == _iconsCam || cam == _cloudsCam) continue;
+                        if (cam.name.Contains("UICamera")) cam.depth = 35f;
+                        else if (cam.name.Contains("UIPointsCamera")) cam.depth = 32f;
+                    }
+                    foreach (AudioListener al in root.GetComponentsInChildren<AudioListener>(true))
+                    {
+                        al.enabled = false;
+                    }
+                    foreach (EventSystem es in root.GetComponentsInChildren<EventSystem>(true))
+                    {
+                        es.enabled = false;
+                    }
+                }
             }
 
             if (_camSystem != null)
             {
+                // Keep Clouds' original camera-facing localRotation (Euler 35,0,0) — NEVER reset to identity!
                 Transform cloudsTr = _camSystem.Find("Clouds");
                 if (cloudsTr != null)
                 {
                     cloudsTr.localScale = new Vector3(600f, 600f, 600f);
                 }
-                Transform scTr = _camSystem.Find("SceneCamera");
-                if (scTr != null)
-                {
-                    Transform ccTr = scTr.Find("CloudsCamera");
-                    if (ccTr != null)
-                    {
-                        _cloudsCam = ccTr.GetComponent<Camera>();
-                        if (_cloudsCam != null) _cloudsCam.farClipPlane = 550f;
-                    }
-                }
             }
 
-            GameObject paper = GameObject.Find("Paper");
+            GameObject paper = FindObj("Paper");
             if (paper != null)
             {
-                paper.transform.position = new Vector3(0f, -1.2f, 0f);
+                paper.transform.position = new Vector3(0f, _worldOffsetY - 3.5f, 0f);
                 paper.transform.localScale = new Vector3(1600f, 1600f, 100f);
             }
 
-            MapFogOfWar fow = UnityEngine.Object.FindFirstObjectByType<MapFogOfWar>();
             if (fow != null)
             {
                 if (fow.DistortQuad != null)
                 {
-                    fow.DistortQuad.transform.position = Vector3.zero;
+                    fow.DistortQuad.transform.position = new Vector3(0f, _worldOffsetY, 0f);
                     fow.DistortQuad.transform.localScale = new Vector3(800f, 800f, 1f);
                 }
                 fow.enabled = true;
             }
+
+            ApplyGlobalMapShaderGlobals();
         }
 
-        private void BuildTerrainGridMeshes()
+        private void ApplyGlobalMapShaderGlobals()
+        {
+            Shader.DisableKeyword("FOGMASKDISABLED");
+            Shader.EnableKeyword("FOG");
+            Shader.EnableKeyword("ULTRA");
+            if (_qualitySetter != null)
+            {
+                if (_qualitySetter._cloudTexture != null)
+                {
+                    Shader.SetGlobalTexture("_CloudShadowTex", _qualitySetter._cloudTexture);
+                    Shader.SetGlobalVector("_CloudShadowTex_ST", _qualitySetter._cloudTileOffset);
+                }
+                Shader.SetGlobalColor("_FogColor", _qualitySetter.FogColor);
+                float diff = Mathf.Max(0.01f, _qualitySetter.FogDistance.y - _qualitySetter.FogDistance.x);
+                Shader.SetGlobalFloat("_FogParamZ", -1f / diff);
+                Shader.SetGlobalFloat("_FogParamW", _qualitySetter.FogDistance.y / diff);
+                Shader.SetGlobalFloat("_FarFogPower", 1f);
+            }
+            if (_mapSunLight != null)
+            {
+                Vector3 fwd = _mapSunLight.transform.forward;
+                Shader.SetGlobalVector("_SunLightData", new Vector4(-fwd.x, -fwd.y, -fwd.z, 0f));
+                Shader.SetGlobalColor("_SunLightColor", _mapSunLight.color * _mapSunLight.intensity);
+            }
+        }
+
+        private void PrecomputeHeightsAndWindingRoads()
+        {
+            WorldDefinition world = _runtime.Session.World;
+            int N = GridCoord.GridSize;
+            _cellHeightOffset = new float[N, N];
+            _roadSegmentsByCell.Clear();
+            _allRoadSegments.Clear();
+            _roadPolylines.Clear();
+            _poiPadsByCell.Clear();
+
+            for (int y = 0; y < N; y++)
+            {
+                for (int x = 0; x < N; x++)
+                {
+                    CellBlueprint bp = world.GetCell(x, y);
+                    if (bp.Barrier == BarrierType.MountainRidge || bp.Barrier == BarrierType.WorldEdge)
+                        _cellHeightOffset[x, y] = 2.25f;
+                    else if (bp.Barrier == BarrierType.OceanWater || bp.Barrier == BarrierType.SwampRiver || bp.Biome == BiomeType.Ocean)
+                        _cellHeightOffset[x, y] = -0.45f;
+                    else if (bp.Biome == BiomeType.AshSwamp)
+                        _cellHeightOffset[x, y] = -0.20f;
+                    else if (bp.Biome == BiomeType.LimestoneQuarry || bp.Biome == BiomeType.CopperQuarry)
+                        _cellHeightOffset[x, y] = 0.25f;
+                    else if (bp.Poi != PoiType.None || bp.HasRoad || bp.Barrier == BarrierType.ConcreteWall)
+                        _cellHeightOffset[x, y] = 0.0f;
+                    else
+                        _cellHeightOffset[x, y] = 0.08f;
+
+                    if (bp.Poi != PoiType.None && bp.PoiAnchor == bp.Coord)
+                    {
+                        Vector3 pc = CellToWorld(bp.Coord, 0f);
+                        bool isLarge = bp.Poi == PoiType.BunkerAlpha || bp.Poi == PoiType.BunkerBravo
+                            || bp.Poi == PoiType.Farm || bp.Poi == PoiType.PoliceStation
+                            || bp.Poi == PoiType.TransportHub || bp.Poi == PoiType.Port;
+                        if (isLarge) pc += new Vector3(TileSize * 0.5f, 0f, TileSize * 0.5f);
+                        RegisterPoiPad(bp.Coord, new Vector2(pc.x, pc.z));
+                    }
+
+                    if (!bp.HasRoad) continue;
+                    GridCoord a = bp.Coord;
+                    if ((bp.RoadMask & RoadEdgeFlags.East) != 0 && x + 1 < N)
+                        BuildWindingRoadEdge(world, a, new GridCoord(x + 1, y));
+                    if ((bp.RoadMask & RoadEdgeFlags.North) != 0 && y + 1 < N)
+                        BuildWindingRoadEdge(world, a, new GridCoord(x, y + 1));
+                }
+            }
+        }
+
+        private void RegisterPoiPad(GridCoord anchor, Vector2 centerXZ)
+        {
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    GridCoord nb = new GridCoord(anchor.X + dx, anchor.Y + dy);
+                    if (!nb.IsValid) continue;
+                    int idx = nb.ToIndex();
+                    if (!_poiPadsByCell.TryGetValue(idx, out List<Vector2> list))
+                    {
+                        list = new List<Vector2>(4);
+                        _poiPadsByCell[idx] = list;
+                    }
+                    list.Add(centerXZ);
+                }
+            }
+        }
+
+        private float DistToNearestPoi(float wx, float wz)
+        {
+            GridCoord c = WorldToCell(new Vector3(wx, 0f, wz));
+            if (!c.IsValid || !_poiPadsByCell.TryGetValue(c.ToIndex(), out List<Vector2> pads)) return 99f;
+            float md = 99f;
+            for (int i = 0; i < pads.Count; i++)
+            {
+                float dx = wx - pads[i].x, dz = wz - pads[i].y;
+                float d = Mathf.Sqrt(dx * dx + dz * dz);
+                if (d < md) md = d;
+            }
+            return md;
+        }
+
+        private Vector2 GetCellRoadAnchor(WorldDefinition world, GridCoord c)
+        {
+            Vector3 ctr = CellToWorld(c, 0f);
+            CellBlueprint bp = world.GetCell(c);
+            // Keep road anchors exact at POIs, Watchtower gates & concrete wall crossings so roads enter gates cleanly!
+            if (bp.Poi != PoiType.None || bp.IsWatchtowerPass || bp.Barrier != BarrierType.None)
+                return new Vector2(ctr.x, ctr.z);
+
+            int h = WorldGenerator64.HashCellSeed(world.Seed, c.X, c.Y);
+            float ox = (((h & 255) / 255f) * 2f - 1f) * 0.72f;
+            float oz = ((((h >> 8) & 255) / 255f) * 2f - 1f) * 0.72f;
+            return new Vector2(ctr.x + ox, ctr.z + oz);
+        }
+
+        private Vector2 EvalRoadCurveOrStraight(GridCoord a, GridCoord b, float t)
+        {
+            WorldDefinition world = _runtime.Session.World;
+            Vector2 p0 = GetCellRoadAnchor(world, a);
+            Vector2 p2 = GetCellRoadAnchor(world, b);
+            Vector2 dir = p2 - p0;
+            float len = dir.magnitude;
+            if (len < 0.01f) return p0;
+            Vector2 perp = new Vector2(-dir.y / len, dir.x / len);
+            int h = WorldGenerator64.HashCellSeed(world.Seed ^ 0x9E3779B9UL, a.X + b.X * 67, a.Y + b.Y * 131);
+            float bend = (((h & 511) / 511f) * 2f - 1f) * 1.15f;
+            // Dampen bend right next to gates/barriers
+            CellBlueprint bpa = world.GetCell(a);
+            CellBlueprint bpb = world.GetCell(b);
+            if (bpa.IsWatchtowerPass || bpb.IsWatchtowerPass) bend *= 0.25f;
+            Vector2 p1 = (p0 + p2) * 0.5f + perp * bend;
+
+            float u = 1f - t;
+            return u * u * p0 + 2f * u * t * p1 + t * t * p2;
+        }
+
+        private void BuildWindingRoadEdge(WorldDefinition world, GridCoord a, GridCoord b)
+        {
+            CellBlueprint bpa = world.GetCell(a);
+            CellBlueprint bpb = world.GetCell(b);
+            // Variant 3: main weathered asphalt highways connect Home/Watchtowers/Bunkers/City;
+            // side trails to Farm/Motel/Quarries render as soft noise-feathered dirt roads!
+            bool isHighway = bpa.Region == RegionId.EastCity || bpb.Region == RegionId.EastCity
+                || bpa.Poi == PoiType.Home || bpb.Poi == PoiType.Home
+                || bpa.IsWatchtowerPass || bpb.IsWatchtowerPass
+                || bpa.Poi == PoiType.BunkerAlpha || bpb.Poi == PoiType.BunkerAlpha
+                || bpa.Poi == PoiType.BunkerBravo || bpb.Poi == PoiType.BunkerBravo
+                || ((a.X == world.HomeCell.X && b.X == world.HomeCell.X) || (a.Y == world.HomeCell.Y && b.Y == world.HomeCell.Y));
+
+            const int steps = 8;
+            List<Vector2> raw = new List<Vector2>(steps + 1);
+            for (int s = 0; s <= steps; s++)
+            {
+                raw.Add(EvalRoadCurveOrStraight(a, b, s / (float)steps));
+            }
+
+            RoadPolyline poly = new RoadPolyline { IsHighway = isHighway };
+            float cumBase = ((a.X * 13 + a.Y * 29) & 63) * 0.41f;
+            float cum = cumBase;
+            for (int i = 0; i < raw.Count; i++)
+            {
+                if (i > 0) cum += Vector2.Distance(raw[i - 1], raw[i]);
+                Vector2 pPrev = raw[Mathf.Max(0, i - 1)];
+                Vector2 pNext = raw[Mathf.Min(raw.Count - 1, i + 1)];
+                Vector2 dir = pNext - pPrev;
+                if (dir.sqrMagnitude < 1e-6f) dir = Vector2.up;
+                else dir.Normalize();
+                poly.Points.Add(new RoadPoint { Pos = raw[i], Perp = new Vector2(-dir.y, dir.x), CumDist = cum });
+
+                if (i > 0)
+                {
+                    RoadSeg2D seg = new RoadSeg2D { A = raw[i - 1], B = raw[i], IsHighway = isHighway, CumDist = cum };
+                    _allRoadSegments.Add(seg);
+                    RegisterRoadSegInCell(a.ToIndex(), seg);
+                    RegisterRoadSegInCell(b.ToIndex(), seg);
+                }
+            }
+            _roadPolylines.Add(poly);
+        }
+
+        private void RegisterRoadSegInCell(int cellIdx, RoadSeg2D seg)
+        {
+            if (!_roadSegmentsByCell.TryGetValue(cellIdx, out List<RoadSeg2D> list))
+            {
+                list = new List<RoadSeg2D>(8);
+                _roadSegmentsByCell[cellIdx] = list;
+            }
+            list.Add(seg);
+        }
+
+        private float DistToWindingRoad(float wx, float wz)
+        {
+            GridCoord c = WorldToCell(new Vector3(wx, 0f, wz));
+            float minDist = 99f;
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    GridCoord nb = new GridCoord(c.X + dx, c.Y + dy);
+                    if (!nb.IsValid) continue;
+                    if (!_roadSegmentsByCell.TryGetValue(nb.ToIndex(), out List<RoadSeg2D> segs)) continue;
+                    for (int i = 0; i < segs.Count; i++)
+                    {
+                        float d = DistPointToSeg2D(wx, wz, segs[i].A.x, segs[i].A.y, segs[i].B.x, segs[i].B.y);
+                        if (d < minDist) minDist = d;
+                    }
+                }
+            }
+            return minDist;
+        }
+
+        private static float DistPointToSeg2D(float px, float pz, float ax, float az, float bx, float bz)
+        {
+            float vx = bx - ax, vz = bz - az;
+            float wx = px - ax, wz = pz - az;
+            float lenSq = vx * vx + vz * vz;
+            float t = lenSq > 1e-5f ? Mathf.Clamp01((wx * vx + wz * vz) / lenSq) : 0f;
+            float dx = px - (ax + vx * t);
+            float dz = pz - (az + vz * t);
+            return Mathf.Sqrt(dx * dx + dz * dz);
+        }
+
+        private float SampleBilinear(float wx, float wz, Func<int, int, float> cellVal)
+        {
+            int N = GridCoord.GridSize;
+            float fx = wx / TileSize + HalfGrid - 0.5f;
+            float fz = wz / TileSize + HalfGrid - 0.5f;
+            int x0 = Mathf.Clamp(Mathf.FloorToInt(fx), 0, N - 1);
+            int z0 = Mathf.Clamp(Mathf.FloorToInt(fz), 0, N - 1);
+            int x1 = Mathf.Clamp(x0 + 1, 0, N - 1);
+            int z1 = Mathf.Clamp(z0 + 1, 0, N - 1);
+            float tx = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(fx - x0));
+            float tz = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(fz - z0));
+            return Mathf.Lerp(
+                Mathf.Lerp(cellVal(x0, z0), cellVal(x1, z0), tx),
+                Mathf.Lerp(cellVal(x0, z1), cellVal(x1, z1), tx),
+                tz);
+        }
+
+        private float SampleHeight(float wx, float wz)
+        {
+            if (_cellHeightOffset == null) return 0f;
+            float n1 = Mathf.PerlinNoise(wx * 0.05f + 13.7f, wz * 0.05f + 7.3f);
+            float n2 = Mathf.PerlinNoise(wx * 0.13f + 41.1f, wz * 0.13f + 29.4f);
+            float hills = ((n1 * 0.72f + n2 * 0.28f) - 0.42f) * 0.85f;
+            float baseOffset = SampleBilinear(wx, wz, (x, y) => _cellHeightOffset[x, y]);
+
+            WorldDefinition world = _runtime.Session.World;
+            float mtnW = SampleBilinear(wx, wz, (x, y) =>
+            {
+                BarrierType bt = world.GetCell(x, y).Barrier;
+                return (bt == BarrierType.MountainRidge || bt == BarrierType.WorldEdge) ? 1f : 0f;
+            });
+            if (mtnW > 0.05f)
+            {
+                float crag = Mathf.Abs(Mathf.PerlinNoise(wx * 0.22f + 5f, wz * 0.22f + 9f) - 0.45f) * 2.2f;
+                hills += crag * mtnW;
+            }
+
+            float h = hills + baseOffset;
+
+            float roadDist = DistToWindingRoad(wx, wz);
+            float roadFlatten = 1f - Mathf.SmoothStep(0.35f, 1.15f, roadDist);
+            h = Mathf.Lerp(h, baseOffset * 0.20f, roadFlatten * 0.85f);
+
+            // Smoothly level flat foundation pad under EVERY POI (Home, Bunker, Farm, Motel, Watchtowers) -> zero sinking!
+            float poiDist = DistToNearestPoi(wx, wz);
+            float poiFlatten = 1f - Mathf.SmoothStep(1.45f, 2.75f, poiDist);
+            h = Mathf.Lerp(h, 0.05f, poiFlatten);
+
+            return h;
+        }
+
+        private float CellGrassAlpha(int gx, int gy)
+        {
+            CellBlueprint bp = _runtime.Session.World.GetCell(gx, gy);
+            if (bp.Barrier == BarrierType.MountainRidge || bp.Barrier == BarrierType.WorldEdge) return 0.0f;
+            if (bp.Barrier == BarrierType.ConcreteWall) return 0.05f;
+            if (bp.Poi == PoiType.Home) return 0.22f;
+            if (bp.Poi == PoiType.BunkerAlpha || bp.Poi == PoiType.BunkerBravo || bp.IsWatchtowerPass) return 0.10f;
+            if (bp.Poi == PoiType.Motel || bp.Poi == PoiType.GasStation || bp.Poi == PoiType.PoliceStation) return 0.18f;
+            if (bp.Poi == PoiType.Farm) return 0.42f;
+            switch (bp.Biome)
+            {
+                case BiomeType.LimestoneQuarry:
+                case BiomeType.CopperQuarry:
+                    return bp.Danger == DangerTier.Red ? 0.0f : (bp.Danger == DangerTier.Yellow ? 0.04f : 0.10f);
+                case BiomeType.UrbanRuins: return 0.05f;
+                case BiomeType.OakForest: return 0.36f;
+                case BiomeType.PineForest:
+                    return bp.Danger == DangerTier.Red ? 0.48f : (bp.Danger == DangerTier.Yellow ? 0.72f : 0.90f);
+                case BiomeType.Meadow: return 1.0f;
+                default: return 0.75f;
+            }
+        }
+
+        private void BuildSculptedMultiBiomeTerrain()
         {
             _worldRoot = new GameObject("_OW64GlobalMapWorld");
             _worldRoot.transform.SetParent(transform, false);
@@ -712,177 +1280,477 @@ namespace Assets.Core.Game.OpenWorld
             fogMr.shadowCastingMode = ShadowCastingMode.Off;
             fogMr.receiveShadows = false;
 
-            var buckets = new Dictionary<Material, (List<Vector3> v, List<Vector2> uv, List<int> t)>();
             WorldDefinition world = _runtime.Session.World;
 
-            for (int gy = 0; gy < GridCoord.GridSize; gy++)
-            {
-                for (int gx = 0; gx < GridCoord.GridSize; gx++)
+            // 1. Base Grass/Sand terrain with organic roadbed shoulder + POI sandy courtyard clearings
+            BuildTerrainLayerMesh(_matGrass, 0f, isOnTopShader: false,
+                (wx, wz) => 1f,
+                (wx, wz) =>
                 {
-                    CellBlueprint bp = world.GetCell(gx, gy);
-                    Material mat = PickTerrainMaterial(bp);
-                    if (mat == null) continue;
+                    float baseA = SampleBilinear(wx, wz, CellGrassAlpha);
+                    float rd = DistToWindingRoad(wx, wz);
+                    float noiseEdge = (Mathf.PerlinNoise(wx * 0.45f + 2f, wz * 0.45f + 5f) - 0.5f) * 0.50f;
+                    float roadCarve = 1f - Mathf.SmoothStep(0.36f, 1.30f + noiseEdge, rd);
+                    float a = Mathf.Lerp(baseA, 0.02f, roadCarve * 0.92f);
+                    float pd = DistToNearestPoi(wx, wz);
+                    float poiClearing = 1f - Mathf.SmoothStep(1.10f, 2.35f, pd);
+                    return Mathf.Lerp(a, 0.08f, poiClearing * 0.85f);
+                }, "TerrainBase");
 
-                    if (!buckets.TryGetValue(mat, out var b))
+            // 2. Rocky Stone & Urban Creep overlay (GlobalMapGroundOnTop: g = 1 - opacity!)
+            if (_matCreep != null && _matCreep != _matGrass)
+            {
+                BuildTerrainLayerMesh(_matCreep, 0.020f, isOnTopShader: true,
+                    (wx, wz) => SampleBilinear(wx, wz, (x, y) =>
                     {
-                        b = (new List<Vector3>(8192), new List<Vector2>(8192), new List<int>(12288));
-                        buckets[mat] = b;
-                    }
+                        CellBlueprint bp = world.GetCell(x, y);
+                        if (bp.Biome == BiomeType.UrbanRuins || bp.Barrier == BarrierType.ConcreteWall) return 1.0f;
+                        if (bp.Barrier == BarrierType.MountainRidge || bp.Barrier == BarrierType.WorldEdge) return 1.0f;
+                        if (bp.Biome == BiomeType.LimestoneQuarry || bp.Biome == BiomeType.CopperQuarry)
+                            return bp.Danger == DangerTier.Red ? 0.98f : (bp.Danger == DangerTier.Yellow ? 0.88f : 0.76f);
+                        if (bp.Poi == PoiType.BunkerAlpha || bp.Poi == PoiType.BunkerBravo) return 0.65f;
+                        return 0f;
+                    }),
+                    (wx, wz) => SampleBilinear(wx, wz, (x, y) =>
+                    {
+                        CellBlueprint bp = world.GetCell(x, y);
+                        if (bp.Biome == BiomeType.LimestoneQuarry && bp.Danger == DangerTier.Green) return 0.45f;
+                        if (bp.Biome == BiomeType.LimestoneQuarry && bp.Danger == DangerTier.Yellow) return 0.75f;
+                        return 1.0f;
+                    }), "TerrainRockyAndUrban");
+            }
 
-                    float x0 = (gx - HalfGrid) * TileSize;
-                    float z0 = (gy - HalfGrid) * TileSize;
+            // 3. Murky Swamp overlay (GlobalMapGroundOnTop clone with Swamp textures!)
+            if (_matSwampOnTop != null)
+            {
+                BuildTerrainLayerMesh(_matSwampOnTop, 0.026f, isOnTopShader: true,
+                    (wx, wz) => SampleBilinear(wx, wz, (x, y) => world.GetCell(x, y).Biome == BiomeType.AshSwamp ? 1.0f : 0f),
+                    (wx, wz) => 0.92f, "TerrainSwamp");
+            }
+
+            // 4. Winter Snow overlay (GlobalMapTerrainSnow)
+            if (_matSnow != null && _matSnow != _matGrass)
+            {
+                BuildTerrainLayerMesh(_matSnow, 0.034f, isOnTopShader: true,
+                    (wx, wz) => SampleBilinear(wx, wz, (x, y) =>
+                    {
+                        CellBlueprint bp = world.GetCell(x, y);
+                        if (bp.Biome == BiomeType.SnowyPine || bp.Biome == BiomeType.CopperQuarry) return 1.0f;
+                        if (bp.Barrier == BarrierType.MountainRidge && bp.Gy > 42) return 0.85f;
+                        return 0f;
+                    }),
+                    (wx, wz) => SampleBilinear(wx, wz, (x, y) => world.GetCell(x, y).Biome == BiomeType.SnowyPine ? 0.85f : 0.40f),
+                    "TerrainSnow");
+            }
+
+            // 5. Ocean & Swamp River Water plane
+            if (_matWater != null && _matWater != _matGrass)
+            {
+                BuildWaterCellsMesh();
+            }
+        }
+
+        private void BuildTerrainLayerMesh(Material mat, float yOffset, bool isOnTopShader, Func<float, float, float> opacityFunc, Func<float, float, float> mixFunc, string name)
+        {
+            if (mat == null) return;
+            int N = GridCoord.GridSize;
+            int vxCount = N * SubDiv + 1;
+            float halfW = N * TileSize * 0.5f;
+            float step = TileSize / SubDiv;
+
+            Vector3[] verts = new Vector3[vxCount * vxCount];
+            Color32[] cols = new Color32[verts.Length];
+            Vector2[] uvs = new Vector2[verts.Length];
+            List<int> tris = new List<int>((vxCount - 1) * (vxCount - 1) * 6);
+
+            for (int vz = 0; vz < vxCount; vz++)
+            {
+                float wz = -halfW + vz * step;
+                for (int vx = 0; vx < vxCount; vx++)
+                {
+                    float wx = -halfW + vx * step;
+                    float wy = SampleHeight(wx, wz) + _worldOffsetY + yOffset;
+                    float op = Mathf.Clamp01(opacityFunc(wx, wz));
+                    float mix = Mathf.Clamp01(mixFunc(wx, wz));
+                    int idx = vz * vxCount + vx;
+                    verts[idx] = new Vector3(wx, wy, wz);
+                    cols[idx] = isOnTopShader
+                        ? new Color32(255, (byte)((1f - op) * 255f), 255, (byte)(mix * 255f))
+                        : new Color32(255, 255, 255, (byte)(mix * 255f));
+                    uvs[idx] = new Vector2(wx, wz);
+                }
+            }
+
+            for (int vz = 0; vz < vxCount - 1; vz++)
+            {
+                for (int vx = 0; vx < vxCount - 1; vx++)
+                {
+                    int i00 = vz * vxCount + vx;
+                    int i10 = i00 + 1;
+                    int i01 = i00 + vxCount;
+                    int i11 = i01 + 1;
+                    if (isOnTopShader && cols[i00].g == 255 && cols[i10].g == 255 && cols[i01].g == 255 && cols[i11].g == 255)
+                        continue;
+                    tris.Add(i00); tris.Add(i01); tris.Add(i11);
+                    tris.Add(i00); tris.Add(i11); tris.Add(i10);
+                }
+            }
+
+            if (tris.Count == 0) return;
+            GameObject go = new GameObject(name);
+            go.layer = TerrainLayer;
+            go.transform.SetParent(_worldRoot.transform, false);
+            Mesh m = new Mesh { name = name };
+            if (verts.Length > 60000) m.indexFormat = IndexFormat.UInt32;
+            m.vertices = verts;
+            m.colors32 = cols;
+            m.uv = uvs;
+            m.SetTriangles(tris, 0);
+            m.RecalculateNormals();
+            m.RecalculateBounds();
+            _ownedAssets.Add(m);
+            go.AddComponent<MeshFilter>().sharedMesh = m;
+            MeshRenderer mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = mat;
+            mr.receiveShadows = true;
+            mr.shadowCastingMode = ShadowCastingMode.Off;
+        }
+
+        private void BuildWaterCellsMesh()
+        {
+            WorldDefinition world = _runtime.Session.World;
+            List<Vector3> v = new List<Vector3>(2048);
+            List<Vector2> uv = new List<Vector2>(2048);
+            List<int> t = new List<int>(3072);
+            float wy = _worldOffsetY - 0.14f;
+
+            for (int y = 0; y < GridCoord.GridSize; y++)
+            {
+                for (int x = 0; x < GridCoord.GridSize; x++)
+                {
+                    CellBlueprint bp = world.GetCell(x, y);
+                    if (bp.Biome != BiomeType.Ocean && bp.Barrier != BarrierType.OceanWater && bp.Barrier != BarrierType.SwampRiver)
+                        continue;
+                    float x0 = (x - HalfGrid) * TileSize;
+                    float z0 = (y - HalfGrid) * TileSize;
                     float x1 = x0 + TileSize;
                     float z1 = z0 + TileSize;
-                    float y = (bp.Biome == BiomeType.Ocean || bp.Barrier == BarrierType.OceanWater || bp.Barrier == BarrierType.SwampRiver) ? -0.06f : 0f;
-
-                    int idx = b.v.Count;
-                    b.v.Add(new Vector3(x0, y, z0));
-                    b.v.Add(new Vector3(x0, y, z1));
-                    b.v.Add(new Vector3(x1, y, z1));
-                    b.v.Add(new Vector3(x1, y, z0));
-
-                    b.uv.Add(new Vector2(x0, z0));
-                    b.uv.Add(new Vector2(x0, z1));
-                    b.uv.Add(new Vector2(x1, z1));
-                    b.uv.Add(new Vector2(x1, z0));
-
-                    b.t.Add(idx); b.t.Add(idx + 1); b.t.Add(idx + 2);
-                    b.t.Add(idx); b.t.Add(idx + 2); b.t.Add(idx + 3);
+                    int idx = v.Count;
+                    v.Add(new Vector3(x0, wy, z0)); v.Add(new Vector3(x0, wy, z1));
+                    v.Add(new Vector3(x1, wy, z1)); v.Add(new Vector3(x1, wy, z0));
+                    uv.Add(new Vector2(x0, z0)); uv.Add(new Vector2(x0, z1));
+                    uv.Add(new Vector2(x1, z1)); uv.Add(new Vector2(x1, z0));
+                    t.Add(idx); t.Add(idx + 1); t.Add(idx + 2);
+                    t.Add(idx); t.Add(idx + 2); t.Add(idx + 3);
                 }
             }
 
-            int bi = 0;
-            foreach (var kv in buckets)
+            if (v.Count == 0) return;
+            GameObject go = new GameObject("TerrainWater");
+            go.layer = TerrainLayer;
+            go.transform.SetParent(_worldRoot.transform, false);
+            Mesh m = new Mesh { name = "TerrainWater" };
+            if (v.Count > 60000) m.indexFormat = IndexFormat.UInt32;
+            m.SetVertices(v); m.SetUVs(0, uv); m.SetTriangles(t, 0);
+            m.RecalculateNormals(); m.RecalculateBounds();
+            _ownedAssets.Add(m);
+            go.AddComponent<MeshFilter>().sharedMesh = m;
+            MeshRenderer mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = _matWater;
+            mr.shadowCastingMode = ShadowCastingMode.Off;
+        }
+
+        private void BuildWindingAsphaltRoads()
+        {
+            if (_roadPolylines.Count == 0) return;
+
+            // Variant 3: Smart 3-tier GlobalMapDecalUV noise-masked road blending (zero sharp cuts!)
+            // Tier 1: Continuous noise-feathered dirt roadbed + winding dirt side-trails
+            // Tier 2: Shattered cracked asphalt slabs (bottom half of GlobalMapRoad.png)
+            // Tier 3: Intact striped highway core (top-left of GlobalMapRoad.png)
+            if (_matDirtDecalSrc != null)
             {
-                GameObject go = new GameObject($"TerrainBiome_{bi++}");
-                go.transform.SetParent(_worldRoot.transform, false);
-                Mesh m = new Mesh { name = go.name };
-                if (kv.Value.v.Count > 60000) m.indexFormat = IndexFormat.UInt32;
-                m.SetVertices(kv.Value.v);
-                m.SetUVs(0, kv.Value.uv);
-                m.SetTriangles(kv.Value.t, 0);
-                m.RecalculateNormals();
-                m.RecalculateBounds();
-                go.AddComponent<MeshFilter>().sharedMesh = m;
-                MeshRenderer mr = go.AddComponent<MeshRenderer>();
-                mr.sharedMaterial = kv.Key;
-                mr.receiveShadows = true;
-                mr.shadowCastingMode = ShadowCastingMode.Off;
+                const float maskTiling = 0.32f;
+                const float highwayHW = 0.64f;
+                const float dirtHW = 0.62f;
+                const float crackedFloor = 0.20f;
+                const float intactFloor = 0.42f;
+
+                Material matDirt = new Material(_matDirtDecalSrc);
+                matDirt.SetTextureScale("_Mask", new Vector2(maskTiling * 0.85f, maskTiling * 0.85f));
+                matDirt.renderQueue = 2010;
+                _ownedAssets.Add(matDirt);
+
+                Texture roadAtlas = _matAsphalt != null ? _matAsphalt.GetTexture("_MainTex") : null;
+                Material matCracked = new Material(_matDirtDecalSrc);
+                if (roadAtlas != null) matCracked.SetTexture("_MainTex", roadAtlas);
+                matCracked.SetTextureScale("_Mask", new Vector2(maskTiling, maskTiling));
+                matCracked.renderQueue = 2011;
+                _ownedAssets.Add(matCracked);
+
+                Material matIntact = new Material(_matDirtDecalSrc);
+                if (roadAtlas != null) matIntact.SetTexture("_MainTex", roadAtlas);
+                matIntact.SetTextureScale("_Mask", new Vector2(maskTiling * 1.15f, maskTiling * 1.15f));
+                matIntact.renderQueue = 2012;
+                _ownedAssets.Add(matIntact);
+
+                BuildDecalRibbonLayer("RoadTier1_DirtBed", matDirt, true, true, highwayHW * 1.28f, dirtHW * 1.24f, 0.042f, false, true,
+                    (pos, isHwy) =>
+                    {
+                        float poiFade = Mathf.SmoothStep(0.85f, 1.85f, DistToNearestPoi(pos.x, pos.y));
+                        if (!isHwy)
+                        {
+                            float n = Mathf.PerlinNoise(pos.x * 0.28f + 3.1f, pos.y * 0.28f + 9.4f);
+                            return Mathf.Lerp(0.55f, 0.90f, n) * poiFade;
+                        }
+                        return 0.88f * poiFade;
+                    });
+
+                BuildDecalRibbonLayer("RoadTier2_CrackedAsphalt", matCracked, true, false, highwayHW * 1.06f, dirtHW, 0.050f, true, false,
+                    (pos, isHwy) =>
+                    {
+                        float poiFade = Mathf.SmoothStep(1.05f, 2.15f, DistToNearestPoi(pos.x, pos.y));
+                        float n1 = Mathf.PerlinNoise(pos.x * 0.19f + 11.4f, pos.y * 0.19f + 4.7f);
+                        float n2 = Mathf.PerlinNoise(pos.x * 0.44f + 27.2f, pos.y * 0.44f + 18.9f);
+                        float wear = n1 * 0.72f + n2 * 0.28f;
+                        float op = Mathf.SmoothStep(crackedFloor - 0.12f, crackedFloor + 0.34f, wear);
+                        return Mathf.Lerp(0.18f, 0.96f, op) * poiFade;
+                    });
+
+                BuildDecalRibbonLayer("RoadTier3_IntactAsphalt", matIntact, true, false, highwayHW * 0.94f, dirtHW, 0.058f, false, false,
+                    (pos, isHwy) =>
+                    {
+                        float poiFade = Mathf.SmoothStep(1.25f, 2.35f, DistToNearestPoi(pos.x, pos.y));
+                        float n1 = Mathf.PerlinNoise(pos.x * 0.19f + 11.4f, pos.y * 0.19f + 4.7f);
+                        float n2 = Mathf.PerlinNoise(pos.x * 0.44f + 27.2f, pos.y * 0.44f + 18.9f);
+                        float wear = n1 * 0.72f + n2 * 0.28f;
+                        float op = Mathf.SmoothStep(intactFloor - 0.10f, intactFloor + 0.32f, wear);
+                        return op * 0.98f * poiFade;
+                    });
+                return;
             }
+
+            // Fallback if grunt_road decal material wasn't found in scene
+            if (_matAsphalt == null || _allRoadSegments.Count == 0) return;
+            List<Vector3> v = new List<Vector3>(_allRoadSegments.Count * 4);
+            List<Vector2> uv = new List<Vector2>(_allRoadSegments.Count * 4);
+            List<int> t = new List<int>(_allRoadSegments.Count * 6);
+            for (int i = 0; i < _allRoadSegments.Count; i++)
+            {
+                RoadSeg2D seg = _allRoadSegments[i];
+                if (!seg.IsHighway) continue;
+                Vector2 d = seg.B - seg.A;
+                float len = d.magnitude;
+                if (len < 0.02f) continue;
+                Vector2 dir = d / len;
+                Vector2 perp = new Vector2(-dir.y, dir.x);
+                Vector2 q0 = seg.A - perp * 0.54f, q1 = seg.A + perp * 0.54f, q2 = seg.B + perp * 0.54f, q3 = seg.B - perp * 0.54f;
+                int idx = v.Count;
+                v.Add(WorldPointOnTerrain(q0.x, q0.y, 0.065f));
+                v.Add(WorldPointOnTerrain(q1.x, q1.y, 0.065f));
+                v.Add(WorldPointOnTerrain(q2.x, q2.y, 0.065f));
+                v.Add(WorldPointOnTerrain(q3.x, q3.y, 0.065f));
+                float uSpan = Mathf.Clamp(len * 0.14f, 0.08f, 0.44f);
+                uv.Add(new Vector2(0.03f, 0.53f)); uv.Add(new Vector2(0.03f, 0.96f));
+                uv.Add(new Vector2(0.03f + uSpan, 0.96f)); uv.Add(new Vector2(0.03f + uSpan, 0.53f));
+                t.Add(idx); t.Add(idx + 1); t.Add(idx + 2);
+                t.Add(idx); t.Add(idx + 2); t.Add(idx + 3);
+            }
+            if (v.Count == 0) return;
+            GameObject go = new GameObject("OWWindingHighways");
+            go.layer = PropLayer;
+            go.transform.SetParent(_worldRoot.transform, false);
+            Mesh m = new Mesh { name = "OWWindingHighways" };
+            if (v.Count > 60000) m.indexFormat = IndexFormat.UInt32;
+            m.SetVertices(v); m.SetUVs(0, uv); m.SetTriangles(t, 0);
+            m.RecalculateNormals(); m.RecalculateBounds();
+            _ownedAssets.Add(m);
+            go.AddComponent<MeshFilter>().sharedMesh = m;
+            MeshRenderer mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = _matAsphalt; mr.receiveShadows = true; mr.shadowCastingMode = ShadowCastingMode.Off;
         }
 
-        private Material PickTerrainMaterial(CellBlueprint bp)
+        private void BuildDecalRibbonLayer(
+            string layerName,
+            Material mat,
+            bool includeHighways,
+            bool includeDirtTrails,
+            float highwayHalfWidth,
+            float dirtHalfWidth,
+            float yLift,
+            bool isAtlasCracked,
+            bool isDirtAtlas,
+            Func<Vector2, bool, float> centerOpacityEval)
         {
-            if (bp.Biome == BiomeType.Ocean || bp.Barrier == BarrierType.OceanWater || bp.Barrier == BarrierType.SwampRiver)
-                return _matWater;
-            if (bp.Biome == BiomeType.SnowyPine || bp.Biome == BiomeType.CopperQuarry)
-                return _matSnow;
-            if (bp.Biome == BiomeType.AshSwamp)
-                return _matSwamp;
-            if (bp.Biome == BiomeType.UrbanRuins)
-                return _matUrban;
-            return _matGrass;
+            List<Vector3> verts = new List<Vector3>(8192);
+            List<Color32> cols = new List<Color32>(8192);
+            List<Vector2> uvs = new List<Vector2>(8192);
+            List<int> tris = new List<int>(16384);
+
+            float[] crossPos = new[] { -1.0f, -0.52f, 0.52f, 1.0f };
+            float[] crossWeight = new[] { 0.0f, 1.0f, 1.0f, 0.0f };
+
+            for (int r = 0; r < _roadPolylines.Count; r++)
+            {
+                RoadPolyline route = _roadPolylines[r];
+                if (route.IsHighway && !includeHighways) continue;
+                if (!route.IsHighway && !includeDirtTrails) continue;
+                if (route.Points.Count < 2) continue;
+
+                float baseHW = route.IsHighway ? highwayHalfWidth : dirtHalfWidth;
+                int baseVert = verts.Count;
+
+                for (int i = 0; i < route.Points.Count; i++)
+                {
+                    RoadPoint rp = route.Points[i];
+                    float centerOp = Mathf.Clamp01(centerOpacityEval(rp.Pos, route.IsHighway));
+                    float wBreath = 0.88f + 0.24f * Mathf.PerlinNoise(rp.Pos.x * 0.35f + 5.5f, rp.Pos.y * 0.35f + 2.3f);
+                    float hw = baseHW * wBreath;
+
+                    float uAlong;
+                    if (isDirtAtlas)
+                    {
+                        uAlong = rp.CumDist * 0.28f;
+                    }
+                    else if (isAtlasCracked)
+                    {
+                        uAlong = 0.04f + Mathf.PingPong(rp.CumDist * 0.14f, 0.90f);
+                    }
+                    else
+                    {
+                        uAlong = 0.02f + Mathf.PingPong(rp.CumDist * 0.13f, 0.44f);
+                    }
+
+                    for (int k = 0; k < 4; k++)
+                    {
+                        Vector2 wp = rp.Pos + rp.Perp * (crossPos[k] * hw);
+                        verts.Add(WorldPointOnTerrain(wp.x, wp.y, yLift));
+
+                        float w = centerOp * crossWeight[k];
+                        byte rByte = (byte)Mathf.Clamp(Mathf.RoundToInt((1f - w) * 255f), 0, 255);
+                        cols.Add(new Color32(rByte, 255, 255, 255));
+
+                        float crossT = (crossPos[k] + 1f) * 0.5f;
+                        if (isDirtAtlas)
+                            uvs.Add(new Vector2(Mathf.Lerp(0.37f, 0.63f, crossT), uAlong));
+                        else if (isAtlasCracked)
+                            uvs.Add(new Vector2(uAlong, Mathf.Lerp(0.05f, 0.45f, crossT)));
+                        else
+                            uvs.Add(new Vector2(uAlong, Mathf.Lerp(0.55f, 0.94f, crossT)));
+                    }
+
+                    if (i > 0)
+                    {
+                        int rowPrev = baseVert + (i - 1) * 4;
+                        int rowCur = baseVert + i * 4;
+                        for (int s = 0; s < 3; s++)
+                        {
+                            int a = rowPrev + s;
+                            int b = rowPrev + s + 1;
+                            int c = rowCur + s + 1;
+                            int d = rowCur + s;
+                            tris.Add(a); tris.Add(b); tris.Add(c);
+                            tris.Add(a); tris.Add(c); tris.Add(d);
+                        }
+                    }
+                }
+            }
+
+            if (tris.Count == 0) return;
+            GameObject go = new GameObject(layerName);
+            go.layer = TerrainLayer;
+            go.transform.SetParent(_worldRoot.transform, false);
+            Mesh m = new Mesh { name = layerName };
+            if (verts.Count > 60000) m.indexFormat = IndexFormat.UInt32;
+            m.SetVertices(verts);
+            m.SetColors(cols);
+            m.SetUVs(0, uvs);
+            m.SetTriangles(tris, 0);
+            m.RecalculateNormals();
+            m.RecalculateBounds();
+            _ownedAssets.Add(m);
+            go.AddComponent<MeshFilter>().sharedMesh = m;
+            MeshRenderer mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = mat;
+            mr.receiveShadows = true;
+            mr.shadowCastingMode = ShadowCastingMode.Off;
         }
 
-        private void BuildRoadAndWallMeshes()
+        private GameObject _concreteWallGo;
+        private void RebuildConcreteWallMesh()
         {
+            if (_matWall == null || _runtime?.Session == null) return;
+            if (_concreteWallGo != null) Destroy(_concreteWallGo);
+
             WorldDefinition world = _runtime.Session.World;
-            List<Vector3> wv = new List<Vector3>(1024);
-            List<Vector2> wuv = new List<Vector2>(1024);
-            List<int> wt = new List<int>(1536);
+            List<Vector3> v = new List<Vector3>(2048);
+            List<Vector2> uv = new List<Vector2>(2048);
+            List<int> t = new List<int>(3072);
 
-            List<Vector3> rv = new List<Vector3>(4096);
-            List<Vector2> ruv = new List<Vector2>(4096);
-            List<int> rt = new List<int>(6144);
+            Rect concreteSideUv = new Rect(0.02f, 0.65f, 0.80f, 0.18f);
+            Rect darkTopUv = new Rect(0.02f, 0.85f, 0.80f, 0.13f);
+            Rect radPylonUv = new Rect(0.02f, 0.38f, 0.31f, 0.25f);
 
-            for (int gy = 0; gy < GridCoord.GridSize; gy++)
+            foreach (int cellIdx in _spawnedWallCells)
             {
-                for (int gx = 0; gx < GridCoord.GridSize; gx++)
+                GridCoord gc = GridCoord.FromIndex(cellIdx);
+                CellBlueprint bp = world.GetCell(gc);
+                Vector3 c = CellToWorldOnTerrain(gc, -0.15f);
+
+                if (bp.Barrier == BarrierType.ConcreteWall)
                 {
-                    CellBlueprint bp = world.GetCell(gx, gy);
-                    Vector3 c = CellToWorld(gx, gy, 0f);
-
-                    if (bp.Barrier == BarrierType.ConcreteWall)
-                    {
-                        AddTexturedBox(wv, wuv, wt, c + new Vector3(0f, 1.0f, 0f), new Vector3(1.1f, 2.0f, TileSize));
-                    }
-
-                    if (bp.HasRoad)
-                    {
-                        float rw = 0.45f;
-                        float half = TileSize * 0.5f;
-                        AddTexturedQuad(rv, ruv, rt,
-                            new Vector3(c.x - rw, 0.045f, c.z - rw),
-                            new Vector3(c.x - rw, 0.045f, c.z + rw),
-                            new Vector3(c.x + rw, 0.045f, c.z + rw),
-                            new Vector3(c.x + rw, 0.045f, c.z - rw));
-                        if ((bp.RoadMask & RoadEdgeFlags.North) != 0)
-                            AddTexturedQuad(rv, ruv, rt,
-                                new Vector3(c.x - rw, 0.045f, c.z), new Vector3(c.x - rw, 0.045f, c.z + half),
-                                new Vector3(c.x + rw, 0.045f, c.z + half), new Vector3(c.x + rw, 0.045f, c.z));
-                        if ((bp.RoadMask & RoadEdgeFlags.East) != 0)
-                            AddTexturedQuad(rv, ruv, rt,
-                                new Vector3(c.x, 0.045f, c.z - rw), new Vector3(c.x, 0.045f, c.z + rw),
-                                new Vector3(c.x + half, 0.045f, c.z + rw), new Vector3(c.x + half, 0.045f, c.z - rw));
-                        if ((bp.RoadMask & RoadEdgeFlags.South) != 0)
-                            AddTexturedQuad(rv, ruv, rt,
-                                new Vector3(c.x - rw, 0.045f, c.z - half), new Vector3(c.x - rw, 0.045f, c.z),
-                                new Vector3(c.x + rw, 0.045f, c.z), new Vector3(c.x + rw, 0.045f, c.z - half));
-                        if ((bp.RoadMask & RoadEdgeFlags.West) != 0)
-                            AddTexturedQuad(rv, ruv, rt,
-                                new Vector3(c.x - half, 0.045f, c.z - rw), new Vector3(c.x - half, 0.045f, c.z + rw),
-                                new Vector3(c.x, 0.045f, c.z + rw), new Vector3(c.x, 0.045f, c.z - rw));
-                    }
+                    AddAtlasBox(v, uv, t, new Vector3(c.x, c.y + 1.25f, c.z), new Vector3(1.15f, 2.5f, TileSize + 0.08f), concreteSideUv, darkTopUv);
+                    AddAtlasBox(v, uv, t, new Vector3(c.x, c.y + 1.45f, c.z - TileSize * 0.32f), new Vector3(1.75f, 2.9f, 0.85f), concreteSideUv, darkTopUv);
+                    AddAtlasBox(v, uv, t, new Vector3(c.x, c.y + 1.45f, c.z + TileSize * 0.32f), new Vector3(1.75f, 2.9f, 0.85f), concreteSideUv, darkTopUv);
+                    AddAtlasBox(v, uv, t, new Vector3(c.x, c.y + 2.65f, c.z), new Vector3(1.38f, 0.35f, TileSize + 0.08f), darkTopUv, darkTopUv);
+                }
+                else if (bp.Poi == PoiType.WatchtowerEast)
+                {
+                    AddAtlasBox(v, uv, t, new Vector3(c.x, c.y + 1.65f, c.z + 1.75f), new Vector3(1.85f, 3.3f, 1.05f), radPylonUv, darkTopUv);
+                    AddAtlasBox(v, uv, t, new Vector3(c.x, c.y + 1.65f, c.z - 1.75f), new Vector3(1.85f, 3.3f, 1.05f), radPylonUv, darkTopUv);
+                    AddAtlasBox(v, uv, t, new Vector3(c.x, c.y + 3.05f, c.z), new Vector3(1.35f, 0.55f, 4.4f), darkTopUv, darkTopUv);
                 }
             }
 
-            if (wv.Count > 0 && _matWall != null)
-            {
-                GameObject wallGo = new GameObject("EastHighwayConcreteWall");
-                wallGo.transform.SetParent(_worldRoot.transform, false);
-                Mesh wm = new Mesh { name = "OWConcreteWall" };
-                wm.SetVertices(wv); wm.SetUVs(0, wuv); wm.SetTriangles(wt, 0);
-                wm.RecalculateNormals(); wm.RecalculateBounds();
-                wallGo.AddComponent<MeshFilter>().sharedMesh = wm;
-                wallGo.AddComponent<MeshRenderer>().sharedMaterial = _matWall;
-            }
-
-            if (rv.Count > 0)
-            {
-                GameObject roadGo = new GameObject("OWRoadNetwork");
-                roadGo.transform.SetParent(_worldRoot.transform, false);
-                Mesh rm = new Mesh { name = "OWRoads" };
-                if (rv.Count > 60000) rm.indexFormat = IndexFormat.UInt32;
-                rm.SetVertices(rv); rm.SetUVs(0, ruv); rm.SetTriangles(rt, 0);
-                if (_matRoad == null)
-                {
-                    Color32 dirtCol = new Color32(102, 88, 66, 215);
-                    Color32[] rc = new Color32[rv.Count];
-                    for (int i = 0; i < rc.Length; i++) rc[i] = dirtCol;
-                    rm.SetColors(rc);
-                }
-                rm.RecalculateNormals(); rm.RecalculateBounds();
-                roadGo.AddComponent<MeshFilter>().sharedMesh = rm;
-                MeshRenderer rmr = roadGo.AddComponent<MeshRenderer>();
-                rmr.sharedMaterial = _matRoad != null ? _matRoad : _transMat;
-                rmr.shadowCastingMode = ShadowCastingMode.Off;
-            }
+            if (v.Count == 0) return;
+            _concreteWallGo = new GameObject("OWSector7ConcreteWall");
+            _concreteWallGo.layer = PropLayer;
+            _concreteWallGo.transform.SetParent(_worldRoot.transform, false);
+            Mesh m = new Mesh { name = "OWSector7Wall" };
+            if (v.Count > 60000) m.indexFormat = IndexFormat.UInt32;
+            m.SetVertices(v); m.SetUVs(0, uv); m.SetTriangles(t, 0);
+            m.RecalculateNormals(); m.RecalculateBounds();
+            _ownedAssets.Add(m);
+            _concreteWallGo.AddComponent<MeshFilter>().sharedMesh = m;
+            MeshRenderer mr = _concreteWallGo.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = _matWall;
+            mr.shadowCastingMode = ShadowCastingMode.On;
+            mr.receiveShadows = true;
         }
 
         private void BuildOverlayMeshes()
         {
-            GameObject gridGo = new GameObject("OWGridAndDangerLines");
+            GameObject gridGo = new GameObject("OWGridAndWatercolor");
+            gridGo.layer = OverlayLayer;
             gridGo.transform.SetParent(_worldRoot.transform, false);
             _gridOverlayFilter = gridGo.AddComponent<MeshFilter>();
-            gridGo.AddComponent<MeshRenderer>().sharedMaterial = _lineMat;
+            gridGo.AddComponent<MeshRenderer>().sharedMaterial = _overlayMat;
 
             GameObject dynGo = new GameObject("OWDynamicOverlay");
+            dynGo.layer = OverlayLayer;
             dynGo.transform.SetParent(_worldRoot.transform, false);
             _dynamicOverlayFilter = dynGo.AddComponent<MeshFilter>();
-            dynGo.AddComponent<MeshRenderer>().sharedMaterial = _transMat;
+            dynGo.AddComponent<MeshRenderer>().sharedMaterial = _overlayMat;
         }
 
-        private void RebuildStaticGridAndDangerOverlay()
+        private static Color32 DangerColor(DangerTier tier, byte alpha)
+        {
+            if (tier == DangerTier.Red) return new Color32(214, 62, 52, alpha);
+            if (tier == DangerTier.Yellow) return new Color32(236, 182, 46, alpha);
+            return new Color32(82, 196, 94, alpha);
+        }
+
+        private void RebuildStaticGridAndWatercolorOverlay()
         {
             if (_gridOverlayFilter == null || _runtime?.Session == null) return;
             if (_gridOverlayFilter.sharedMesh != null) Destroy(_gridOverlayFilter.sharedMesh);
@@ -893,29 +1761,35 @@ namespace Assets.Core.Game.OpenWorld
 
             WorldDefinition world = _runtime.Session.World;
             WorldMetaSave meta = _runtime.Session.Meta;
-            Color32 gridLineCol = new Color32(28, 30, 24, 52);
+            Color32 gridLineCol = new Color32(28, 32, 24, 100);
+            Color32 barrierGridCol = new Color32(30, 30, 28, 55);
+            float half = TileSize * 0.5f;
+            float inH = half * 0.62f;
 
             for (int i = 0; i < meta.Fog.Length; i++)
             {
                 if (meta.Fog[i] < (byte)FogState.Scouted) continue;
                 GridCoord c = GridCoord.FromIndex(i);
                 CellBlueprint bp = world.GetCell(c);
-                Vector3 center = CellToWorld(c, 0.055f);
+                Vector3 center = CellToWorld(c, 0f);
+                bool isBarrier = bp.Barrier != BarrierType.None;
 
-                AddColorFrame(verts, cols, tris, center.x, center.z, 0.055f, TileSize * 0.5f, 0.045f, gridLineCol);
+                // Clean thin dark grid line conforming to terrain relief
+                AddReliefFrame(verts, cols, tris, center.x, center.z, half, 0.055f, 0.13f, isBarrier ? barrierGridCol : gridLineCol);
 
-                if (bp.Barrier == BarrierType.None && bp.Poi == PoiType.None)
+                // Approved Variant 4: soft watercolor edge vignette fading to 0 toward cell center!
+                if (!isBarrier && bp.Poi == PoiType.None)
                 {
-                    Color32 rimCol = bp.Danger == DangerTier.Red
-                        ? new Color32(205, 52, 46, 110)
-                        : (bp.Danger == DangerTier.Yellow
-                            ? new Color32(224, 174, 42, 95)
-                            : new Color32(66, 168, 78, 70));
-                    AddColorFrame(verts, cols, tris, center.x, center.z, 0.065f, TileSize * 0.46f, 0.065f, rimCol);
+                    Color32 outerCol = DangerColor(bp.Danger, bp.Danger == DangerTier.Green ? (byte)62 : (byte)92);
+                    Color32 innerCol = DangerColor(bp.Danger, 0);
+                    AddGradientStrip(verts, cols, tris, center.x - half, center.z + half, center.x + half, center.z + half, center.x + inH, center.z + inH, center.x - inH, center.z + inH, 0.12f, outerCol, innerCol);
+                    AddGradientStrip(verts, cols, tris, center.x + half, center.z - half, center.x - half, center.z - half, center.x - inH, center.z - inH, center.x + inH, center.z - inH, 0.12f, outerCol, innerCol);
+                    AddGradientStrip(verts, cols, tris, center.x - half, center.z - half, center.x - half, center.z + half, center.x - inH, center.z + inH, center.x - inH, center.z - inH, 0.12f, outerCol, innerCol);
+                    AddGradientStrip(verts, cols, tris, center.x + half, center.z + half, center.x + half, center.z - half, center.x + inH, center.z - inH, center.x + inH, center.z + inH, 0.12f, outerCol, innerCol);
                 }
             }
 
-            Mesh m = new Mesh { name = "OWGridLines" };
+            Mesh m = new Mesh { name = "OWGridWatercolor" };
             if (verts.Count > 60000) m.indexFormat = IndexFormat.UInt32;
             m.SetVertices(verts);
             m.SetColors(cols);
@@ -933,26 +1807,39 @@ namespace Assets.Core.Game.OpenWorld
             List<Color32> cols = new List<Color32>(2048);
             List<int> tris = new List<int>(3072);
 
-            // Subtle dashed A* travel route when a reachable destination cell is selected
-            if (_activePlan != null && _activePlan.Reachable && _activePlan.Path != null && _activePlan.Path.Count >= 2)
+            // 1. Subtle glowing turquoise locator halo under player's current position
+            var tr = _runtime.ActiveMapTravel;
+            Vector3 pGround = (tr != null && !tr.Completed)
+                ? new Vector3(tr.CurrentWorldPos.x, tr.CurrentWorldPos.y - 0.02f, tr.CurrentWorldPos.z)
+                : CellToWorldOnTerrain(_runtime.Session.ActiveCell, 0.16f);
+            AddLocatorRing(verts, cols, tris, pGround, 1.15f, 1.44f, new Color32(82, 232, 210, 230));
+
+            // 2. Dashed A* travel path (either active travel OR selected plan preview)
+            List<GridCoord> routePath = (tr != null && !tr.Completed) ? tr.Path : (_activePlan != null && _activePlan.Reachable ? _activePlan.Path : null);
+            if (routePath != null && routePath.Count >= 2)
             {
-                Color32 pathCol = new Color32(236, 224, 176, 185);
-                for (int i = 0; i < _activePlan.Path.Count - 1; i++)
+                Color32 pathCol = new Color32(255, 246, 202, 230);
+                for (int i = 0; i < routePath.Count - 1; i++)
                 {
-                    Vector3 a = CellToWorld(_activePlan.Path[i], 0.14f);
-                    Vector3 bPos = CellToWorld(_activePlan.Path[i + 1], 0.14f);
-                    AddDashedRibbon(verts, cols, tris, a, bPos, 0.12f, pathCol);
+                    for (int d = 0; d < 4; d++)
+                    {
+                        float t0 = (d + 0.16f) / 4f;
+                        float t1 = (d + 0.72f) / 4f;
+                        Vector2 p0 = EvalRoadCurveOrStraight(routePath[i], routePath[i + 1], t0);
+                        Vector2 p1 = EvalRoadCurveOrStraight(routePath[i], routePath[i + 1], t1);
+                        AddReliefLine(verts, cols, tris, p0.x, p0.y, p1.x, p1.y, 0.15f, 0.22f, pathCol);
+                    }
                 }
             }
 
-            // Clean thin selection outline ONLY when selecting a different cell
-            if (_selectedCell.HasValue && _selectedCell.Value.IsValid && _selectedCell.Value != _runtime.Session.ActiveCell)
+            // 3. Clean selection outline when selecting a cell other than ActiveCell
+            GridCoord? highlight = (tr != null && !tr.Completed) ? (GridCoord?)tr.Target : _selectedCell;
+            if (highlight.HasValue && highlight.Value.IsValid && highlight.Value != _runtime.Session.ActiveCell)
             {
-                Vector3 sPos = CellToWorld(_selectedCell.Value, 0.16f);
-                Color32 selCol = (_activePlan != null && _activePlan.Reachable)
-                    ? new Color32(235, 222, 168, 200)
-                    : new Color32(215, 92, 62, 165);
-                AddColorFrame(verts, cols, tris, sPos.x, sPos.z, 0.16f, TileSize * 0.49f, 0.11f, selCol);
+                Vector3 sPos = CellToWorld(highlight.Value, 0f);
+                bool ok = (tr != null && !tr.Completed) || (_activePlan != null && _activePlan.Reachable);
+                Color32 selCol = ok ? new Color32(255, 244, 186, 235) : new Color32(215, 92, 62, 180);
+                AddReliefFrame(verts, cols, tris, sPos.x, sPos.z, TileSize * 0.485f, 0.12f, 0.20f, selCol);
             }
 
             Mesh m = new Mesh { name = "OWDynamicOverlay" };
@@ -975,14 +1862,11 @@ namespace Assets.Core.Game.OpenWorld
             if (count == _lastFogDiscCount) return;
             _lastFogDiscCount = count;
 
-            if (_fogMaskFilter.sharedMesh != null)
-            {
-                Destroy(_fogMaskFilter.sharedMesh);
-            }
+            if (_fogMaskFilter.sharedMesh != null) Destroy(_fogMaskFilter.sharedMesh);
 
             const int segments = 24;
             const float innerR = 0.68f;
-            float r = TileSize * 1.12f;
+            float r = TileSize * 1.15f;
             Color32 clearCol = new Color32(0, 0, 0, 255);
             Color32 fadeCol = new Color32(255, 255, 255, 255);
 
@@ -994,34 +1878,28 @@ namespace Assets.Core.Game.OpenWorld
             for (int idx = 0; idx < meta.Fog.Length; idx++)
             {
                 if (meta.Fog[idx] < (byte)FogState.Scouted) continue;
-                Vector3 center = CellToWorld(GridCoord.FromIndex(idx), 0.02f);
+                Vector3 center = CellToWorld(GridCoord.FromIndex(idx), _worldOffsetY + 0.05f);
                 int baseV = verts.Count;
 
                 verts.Add(center);
                 cols.Add(clearCol);
-
                 for (int s = 0; s < segments; s++)
                 {
                     float ang = (s / (float)segments) * Mathf.PI * 2f;
                     verts.Add(new Vector3(center.x + Mathf.Cos(ang) * r * innerR, center.y, center.z + Mathf.Sin(ang) * r * innerR));
                     cols.Add(clearCol);
                 }
-
                 for (int s = 0; s < segments; s++)
                 {
                     float ang = (s / (float)segments) * Mathf.PI * 2f;
                     verts.Add(new Vector3(center.x + Mathf.Cos(ang) * r, center.y, center.z + Mathf.Sin(ang) * r));
                     cols.Add(fadeCol);
                 }
-
                 for (int s = 0; s < segments; s++)
                 {
                     int next = (s + 1) % segments;
-                    int in0 = baseV + 1 + s;
-                    int in1 = baseV + 1 + next;
-                    int out0 = baseV + 1 + segments + s;
-                    int out1 = baseV + 1 + segments + next;
-
+                    int in0 = baseV + 1 + s, in1 = baseV + 1 + next;
+                    int out0 = baseV + 1 + segments + s, out1 = baseV + 1 + segments + next;
                     tris.Add(baseV); tris.Add(in1); tris.Add(in0);
                     tris.Add(in0); tris.Add(in1); tris.Add(out1);
                     tris.Add(in0); tris.Add(out1); tris.Add(out0);
@@ -1038,188 +1916,250 @@ namespace Assets.Core.Game.OpenWorld
             _fogMaskFilter.sharedMesh = m;
         }
 
-        private static Mesh CreateUnitCircleMesh(int segments)
-        {
-            // LDoE/GlobalMap/FogOfWarZone computes alpha = 1.0 - vertexColor.r!
-            // Center & inner ring (r <= 0.68): Color32(0,0,0,255) => alpha = 1.0 (fully cleared!)
-            // Outer feather ring (r = 1.0):   Color32(255,255,255,255) => alpha = 0.0 (soft cloud fade!)
-            Color32 clearCol = new Color32(0, 0, 0, 255);
-            Color32 fadeCol = new Color32(255, 255, 255, 255);
-            float innerR = 0.68f;
-
-            List<Vector3> verts = new List<Vector3>(1 + segments * 2);
-            List<Color32> cols = new List<Color32>(1 + segments * 2);
-            List<Vector2> uvs = new List<Vector2>(1 + segments * 2);
-            List<int> tris = new List<int>(segments * 9);
-
-            verts.Add(Vector3.zero);
-            cols.Add(clearCol);
-            uvs.Add(new Vector2(0.5f, 0.5f));
-
-            // Inner ring indices: 1 .. segments
-            for (int i = 0; i < segments; i++)
-            {
-                float ang = (i / (float)segments) * Mathf.PI * 2f;
-                float x = Mathf.Cos(ang) * innerR;
-                float z = Mathf.Sin(ang) * innerR;
-                verts.Add(new Vector3(x, 0f, z));
-                cols.Add(clearCol);
-                uvs.Add(new Vector2(0.5f + x * 0.5f, 0.5f + z * 0.5f));
-            }
-
-            // Outer feather ring indices: 1 + segments .. 2 * segments
-            for (int i = 0; i < segments; i++)
-            {
-                float ang = (i / (float)segments) * Mathf.PI * 2f;
-                float x = Mathf.Cos(ang);
-                float z = Mathf.Sin(ang);
-                verts.Add(new Vector3(x, 0f, z));
-                cols.Add(fadeCol);
-                uvs.Add(new Vector2(0.5f + x * 0.5f, 0.5f + z * 0.5f));
-            }
-
-            for (int i = 0; i < segments; i++)
-            {
-                int next = (i + 1) % segments;
-                int in0 = 1 + i;
-                int in1 = 1 + next;
-                int out0 = 1 + segments + i;
-                int out1 = 1 + segments + next;
-
-                // Inner solid circle (up-facing)
-                tris.Add(0); tris.Add(in1); tris.Add(in0);
-                // Outer radial feather quad (up-facing)
-                tris.Add(in0); tris.Add(in1); tris.Add(out1);
-                tris.Add(in0); tris.Add(out1); tris.Add(out0);
-            }
-
-            Mesh m = new Mesh { name = "OWFogUnitCircle" };
-            m.SetVertices(verts);
-            m.SetColors(cols);
-            m.SetUVs(0, uvs);
-            m.SetTriangles(tris, 0);
-            m.RecalculateNormals();
-            m.RecalculateBounds();
-            return m;
-        }
-
-        private void SpawnCell3DModel(CellBlueprint bp, WorldMetaSave meta)
+        private void SpawnCell3DModels(CellBlueprint bp, WorldMetaSave meta)
         {
             if (bp.Poi != PoiType.None && bp.PoiAnchor != bp.Coord) return;
+            if (bp.Barrier == BarrierType.ConcreteWall || bp.Barrier == BarrierType.OceanWater || bp.Barrier == BarrierType.SwampRiver) return;
 
-            string tplKey = PickTemplateKey(bp, meta);
-            if (string.IsNullOrEmpty(tplKey) || !_templates.TryGetValue(tplKey, out GameObject tpl)) return;
+            Vector3 center = CellToWorld(bp.Coord, 0f);
+            System.Random rng = new System.Random(bp.CellSeed ^ 0x2F6E2B1);
 
-            GameObject inst = Instantiate(tpl, _propsRoot.transform);
-            inst.name = $"Cell_{bp.Gx}_{bp.Gy}_{tplKey}";
-            inst.SetActive(true);
-
-            Vector3 pos = CellToWorld(bp.Coord, 0f);
-            float scaleMul = 1.0f;
-            bool isLargePoi = bp.Poi == PoiType.BunkerAlpha || bp.Poi == PoiType.BunkerBravo
-                || bp.Poi == PoiType.Farm || bp.Poi == PoiType.PoliceStation
-                || bp.Poi == PoiType.TransportHub || bp.Poi == PoiType.Port;
-            if (isLargePoi)
-            {
-                pos += new Vector3(TileSize * 0.5f, 0f, TileSize * 0.5f);
-                scaleMul = 1.75f;
-            }
-            else if (bp.Barrier == BarrierType.MountainRidge || bp.Barrier == BarrierType.WorldEdge)
-            {
-                scaleMul = 1.35f;
-            }
-
-            inst.transform.position = pos;
-            float yaw = bp.Poi != PoiType.None ? 0f : (((bp.CellSeed >> 4) & 3) * 90f);
-            inst.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
-            inst.transform.localScale = Vector3.one * scaleMul;
-        }
-
-        private string PickTemplateKey(CellBlueprint bp, WorldMetaSave meta)
-        {
+            // 1. Impassable Alpine Mountain Range
             if (bp.Barrier == BarrierType.MountainRidge || bp.Barrier == BarrierType.WorldEdge)
-                return $"mt_{Math.Abs(bp.CellSeed) % 4}";
-            if (bp.Barrier == BarrierType.ConcreteWall || bp.Barrier == BarrierType.OceanWater || bp.Barrier == BarrierType.SwampRiver)
-                return null;
-
-            DynamicEventRecord ev = DynamicEventService.FindActiveEventAt(meta, bp.Coord);
-            if (ev != null && _templates.ContainsKey("event")) return "event";
-
-            if (bp.Poi != PoiType.None)
             {
-                switch (bp.Poi)
+                for (int i = 0; i < 4; i++)
                 {
-                    case PoiType.Home: return "home";
-                    case PoiType.BunkerAlpha: return "bunker_alpha";
-                    case PoiType.BunkerBravo: return "bunker_bravo";
-                    case PoiType.Farm: return "farm";
-                    case PoiType.Motel: return "motel";
-                    case PoiType.GasStation: return "gas";
-                    case PoiType.PoliceStation: return "police";
-                    case PoiType.Port: return "port";
-                    case PoiType.TransportHub: return "hub";
-                    case PoiType.IslandQuarry: return "quarry";
-                    case PoiType.OldMine: return "quarry";
-                    case PoiType.FishingPier: return "fishing";
-                    case PoiType.Factory: return _templates.ContainsKey("hub") ? "hub" : "quarry";
-                    case PoiType.WatchtowerEast: return "tower_east";
-                    case PoiType.WatchtowerNorth: return "tower_north";
-                    case PoiType.WatchtowerSwamp: return "tower_west";
-                    case PoiType.WatchtowerIsland: return "tower_south";
-                    case PoiType.BotBase: return "home";
+                    float ox = ((i % 2 == 0 ? -0.26f : 0.26f) + ((float)rng.NextDouble() - 0.5f) * 0.20f) * TileSize;
+                    float oz = ((i < 2 ? -0.20f : 0.20f) + ((float)rng.NextDouble() - 0.5f) * 0.20f) * TileSize;
+                    Vector3 p = center + new Vector3(ox, 0f, oz);
+                    if (DistToWindingRoad(p.x, p.z) < 0.95f) continue;
+                    string mk = i % 2 == 0 ? "cliff_rock" : "stone_3";
+                    GameObject inst = SpawnProp(mk, p, (float)rng.NextDouble() * 360f, 1.0f);
+                    if (inst != null)
+                    {
+                        float w = 1.05f + (float)rng.NextDouble() * 0.45f;
+                        float h = 1.25f + (float)rng.NextDouble() * 0.55f;
+                        inst.transform.localScale = new Vector3(w, h, w);
+                    }
                 }
+                if (bp.Gy > 40)
+                {
+                    Vector3 fp = center + new Vector3(0f, 0f, -TileSize * 0.44f);
+                    if (DistToWindingRoad(fp.x, fp.z) >= 0.95f) SpawnProp("winter_1", fp, (float)rng.NextDouble() * 360f, 0.74f);
+                }
+                return;
             }
 
-            if (meta.PlayerOutpostCellIndices.Contains(bp.Coord.ToIndex()))
-                return "home";
+            // 2. Active Dynamic Event
+            DynamicEventRecord ev = DynamicEventService.FindActiveEventAt(meta, bp.Coord);
+            if (ev != null && _templates.ContainsKey("event"))
+            {
+                SpawnProp("event", center, 0f, 1.0f);
+                return;
+            }
+
+            // 3. Landmark POI or Player Outpost
+            if (bp.Poi != PoiType.None || meta.PlayerOutpostCellIndices.Contains(bp.Coord.ToIndex()))
+            {
+                string poiKey = PickPoiTemplateKey(bp);
+                if (!string.IsNullOrEmpty(poiKey))
+                {
+                    Vector3 poiPos = center;
+                    float sc = 1.0f;
+                    bool isLarge = bp.Poi == PoiType.BunkerAlpha || bp.Poi == PoiType.BunkerBravo
+                        || bp.Poi == PoiType.Farm || bp.Poi == PoiType.PoliceStation
+                        || bp.Poi == PoiType.TransportHub || bp.Poi == PoiType.Port;
+                    if (isLarge)
+                    {
+                        poiPos += new Vector3(TileSize * 0.5f, 0f, TileSize * 0.5f);
+                        sc = 1.45f;
+                    }
+                    else if (bp.Poi == PoiType.WatchtowerEast)
+                    {
+                        poiPos += new Vector3(-1.35f, 0f, 1.25f);
+                        sc = 0.92f;
+                    }
+                    else if (bp.Poi == PoiType.WatchtowerNorth)
+                    {
+                        poiPos += new Vector3(1.1f, 0f, -0.4f);
+                        sc = 0.95f;
+                    }
+                    SpawnPoiProp(poiKey, poiPos, 0f, sc);
+                }
+                return;
+            }
+
+            // 4. Dense Biome Clusters — strictly cleared ONLY when directly ON the winding road (dist < 0.86m),
+            //    keeping trees & boulders thriving right beside the road!
+            const float roadClearDist = 0.86f;
 
             switch (bp.Biome)
             {
                 case BiomeType.PineForest:
-                    return bp.Danger == DangerTier.Red ? "pine_3" : (bp.Danger == DangerTier.Yellow ? "pine_2" : "pine_1");
+                {
+                    int cnt = bp.Danger == DangerTier.Green ? 3 : (bp.Danger == DangerTier.Yellow ? 4 : 5);
+                    for (int i = 0; i < cnt; i++)
+                    {
+                        float ang = (i / (float)cnt) * Mathf.PI * 2f + (float)rng.NextDouble() * 0.7f;
+                        float rad = (i == 0 ? 0.08f : 0.25f + (float)rng.NextDouble() * 0.15f) * TileSize;
+                        Vector3 p = center + new Vector3(Mathf.Cos(ang) * rad, 0f, Mathf.Sin(ang) * rad);
+                        if (DistToWindingRoad(p.x, p.z) < roadClearDist) continue;
+                        string tk = (i % 2 == 0) ? "pine_1" : "pine_2";
+                        float sc = (0.85f + (float)rng.NextDouble() * 0.34f) * (bp.Danger == DangerTier.Red ? 1.12f : 1f);
+                        SpawnProp(tk, p, (float)rng.NextDouble() * 360f, sc);
+                    }
+                    break;
+                }
+                case BiomeType.OakForest:
+                {
+                    int cnt = bp.Danger == DangerTier.Red ? 4 : 3;
+                    for (int i = 0; i < cnt; i++)
+                    {
+                        float ang = (i / (float)cnt) * Mathf.PI * 2f + (float)rng.NextDouble() * 0.6f;
+                        float rad = (i == 0 ? 0.08f : 0.25f + (float)rng.NextDouble() * 0.14f) * TileSize;
+                        Vector3 p = center + new Vector3(Mathf.Cos(ang) * rad, 0f, Mathf.Sin(ang) * rad);
+                        if (DistToWindingRoad(p.x, p.z) < roadClearDist) continue;
+                        SpawnProp("oak", p, (float)rng.NextDouble() * 360f, 0.88f + (float)rng.NextDouble() * 0.30f);
+                    }
+                    break;
+                }
+                case BiomeType.SnowyPine:
+                {
+                    int cnt = bp.Danger == DangerTier.Red ? 4 : 3;
+                    for (int i = 0; i < cnt; i++)
+                    {
+                        float ang = (i / (float)cnt) * Mathf.PI * 2f + (float)rng.NextDouble() * 0.6f;
+                        float rad = (i == 0 ? 0.08f : 0.25f + (float)rng.NextDouble() * 0.14f) * TileSize;
+                        Vector3 p = center + new Vector3(Mathf.Cos(ang) * rad, 0f, Mathf.Sin(ang) * rad);
+                        if (DistToWindingRoad(p.x, p.z) < roadClearDist) continue;
+                        SpawnProp(i % 2 == 0 ? "winter_1" : "winter_2", p, (float)rng.NextDouble() * 360f, 0.88f + (float)rng.NextDouble() * 0.28f);
+                    }
+                    break;
+                }
                 case BiomeType.LimestoneQuarry:
-                    return bp.Danger == DangerTier.Red ? "stone_3" : (bp.Danger == DangerTier.Yellow ? "stone_2" : "stone_1");
-                case BiomeType.OakForest: return "oak";
-                case BiomeType.SnowyPine: return bp.Danger == DangerTier.Red ? "winter_2" : "winter_1";
-                case BiomeType.CopperQuarry: return "stone_3";
-                case BiomeType.AshSwamp: return bp.Danger == DangerTier.Red ? "swamp_2" : "swamp_1";
-                case BiomeType.UrbanRuins: return _templates.ContainsKey("motel") ? "motel" : "stone_2";
-                case BiomeType.Meadow: return (bp.CellSeed & 3) == 0 ? "pine_1" : null;
-                default: return null;
+                case BiomeType.CopperQuarry:
+                {
+                    int variant = Math.Abs(bp.Gx * 7 + bp.Gy * 13) % 4;
+                    if (variant == 0 && _templates.ContainsKey("quarry") && DistToWindingRoad(center.x, center.z) >= roadClearDist + 0.3f)
+                    {
+                        GameObject q = SpawnProp("quarry", center, (float)rng.NextDouble() * 360f, 0.85f);
+                        if (q != null) q.transform.localScale = new Vector3(0.95f, 0.85f + (float)rng.NextDouble() * 0.35f, 0.82f);
+                    }
+                    else if (variant == 1 && bp.Danger != DangerTier.Green && _templates.ContainsKey("old_mine") && DistToWindingRoad(center.x, center.z) >= roadClearDist + 0.3f)
+                    {
+                        SpawnProp("old_mine", center, (float)rng.NextDouble() * 360f, 0.82f);
+                    }
+
+                    int cnt = bp.Danger == DangerTier.Green ? 3 : (bp.Danger == DangerTier.Yellow ? 4 : 5);
+                    for (int i = 0; i < cnt; i++)
+                    {
+                        float ang = (i / (float)cnt) * Mathf.PI * 2f + (float)rng.NextDouble() * 0.9f;
+                        float rad = (i == 0 && variant > 1 ? 0.08f : 0.24f + (float)rng.NextDouble() * 0.16f) * TileSize;
+                        Vector3 p = center + new Vector3(Mathf.Cos(ang) * rad, 0f, Mathf.Sin(ang) * rad);
+                        if (DistToWindingRoad(p.x, p.z) < roadClearDist) continue;
+                        string sk = (i + bp.Gx + bp.Gy) % 3 == 0 ? "stone_3" : ((i + bp.Gx) % 2 == 0 ? "stone_2" : "stone_1");
+                        GameObject st = SpawnProp(sk, p, (float)rng.NextDouble() * 360f, 1.0f);
+                        if (st != null)
+                        {
+                            float sx = 0.72f + (float)rng.NextDouble() * 0.56f;
+                            float sy = 0.65f + (float)rng.NextDouble() * 0.82f;
+                            float sz = 0.72f + (float)rng.NextDouble() * 0.56f;
+                            st.transform.localScale = new Vector3(sx, sy, sz);
+                        }
+                    }
+                    if (bp.Danger != DangerTier.Red && rng.NextDouble() < 0.60)
+                    {
+                        Vector3 p = center + new Vector3(((float)rng.NextDouble() - 0.5f) * TileSize * 0.65f, 0f, ((float)rng.NextDouble() - 0.5f) * TileSize * 0.65f);
+                        if (DistToWindingRoad(p.x, p.z) >= roadClearDist)
+                            SpawnProp(bp.Biome == BiomeType.CopperQuarry ? "winter_1" : "pine_1", p, (float)rng.NextDouble() * 360f, 0.44f);
+                    }
+                    break;
+                }
+                case BiomeType.AshSwamp:
+                {
+                    if (DistToWindingRoad(center.x, center.z) >= roadClearDist)
+                        SpawnProp((bp.Gx + bp.Gy) % 2 == 0 ? "swamp_1" : "swamp_2", center, ((bp.Gx * 7 + bp.Gy) & 3) * 90f, 1.05f);
+                    break;
+                }
+                case BiomeType.UrbanRuins:
+                {
+                    if (DistToWindingRoad(center.x, center.z) >= roadClearDist + 0.25f)
+                    {
+                        string uk = (bp.Gx + bp.Gy) % 3 == 0 ? "police" : ((bp.Gx + bp.Gy) % 3 == 1 ? "motel" : "gas");
+                        SpawnProp(uk, center, ((bp.Gx * 3 + bp.Gy) & 3) * 90f, 0.82f);
+                    }
+                    break;
+                }
+                case BiomeType.Meadow:
+                {
+                    if (rng.NextDouble() < 0.35)
+                    {
+                        Vector3 p = center + new Vector3(((float)rng.NextDouble() - 0.5f) * TileSize * 0.55f, 0f, ((float)rng.NextDouble() - 0.5f) * TileSize * 0.55f);
+                        if (DistToWindingRoad(p.x, p.z) >= roadClearDist)
+                            SpawnProp("pine_1", p, (float)rng.NextDouble() * 360f, 0.48f);
+                    }
+                    break;
+                }
             }
         }
 
-        private void PositionRealPlayerAndGoInButton()
+        private string PickPoiTemplateKey(CellBlueprint bp)
         {
-            if (_runtime?.Session == null) return;
-            Vector3 pWorld = CellToWorld(_runtime.Session.ActiveCell, 0.05f);
-            if (_gmCtrl?.Container?.PlayerPoint != null)
+            switch (bp.Poi)
             {
-                _gmCtrl.Container.PlayerPoint.transform.position = pWorld;
-            }
-            // Keep LDOE's REAL native "ВОЙТИ" button active and floating right beneath the survivor!
-            var goIn = _gmCtrl?.GlobalMapUiController?.Container?.GoInButtonController;
-            if (goIn != null && goIn.GoInContainer != null)
-            {
-                goIn.gameObject.SetActive(true);
-                goIn.GoInContainer.Root.SetActive(true);
-                goIn.GoInContainer.FollowPoint.Follow(pWorld + new Vector3(0f, 0f, -2.5f));
+                case PoiType.Home: return "home";
+                case PoiType.BunkerAlpha: return "bunker_alpha";
+                case PoiType.BunkerBravo: return "bunker_bravo";
+                case PoiType.Farm: return "farm";
+                case PoiType.Motel: return "motel";
+                case PoiType.GasStation: return "gas";
+                case PoiType.PoliceStation: return "police";
+                case PoiType.Port: return "port";
+                case PoiType.TransportHub: return "hub";
+                case PoiType.IslandQuarry: return "quarry";
+                case PoiType.OldMine: return "old_mine";
+                case PoiType.FishingPier: return "fishing";
+                case PoiType.Factory: return _templates.ContainsKey("hub") ? "hub" : "quarry";
+                case PoiType.WatchtowerEast: return "tower_east";
+                case PoiType.WatchtowerNorth: return "tower_north";
+                case PoiType.WatchtowerSwamp: return "tower_west";
+                case PoiType.WatchtowerIsland: return "tower_south";
+                case PoiType.BotBase: return "home";
+                default: return "home";
             }
         }
 
-        private static void AddTexturedQuad(List<Vector3> v, List<Vector2> uv, List<int> t, Vector3 a, Vector3 b, Vector3 c, Vector3 d)
+        private GameObject SpawnProp(string key, Vector3 pos, float yaw, float scale)
         {
-            int idx = v.Count;
-            v.Add(a); v.Add(b); v.Add(c); v.Add(d);
-            uv.Add(new Vector2(a.x * 0.25f, a.z * 0.25f));
-            uv.Add(new Vector2(b.x * 0.25f, b.z * 0.25f));
-            uv.Add(new Vector2(c.x * 0.25f, c.z * 0.25f));
-            uv.Add(new Vector2(d.x * 0.25f, d.z * 0.25f));
-            t.Add(idx); t.Add(idx + 1); t.Add(idx + 2);
-            t.Add(idx); t.Add(idx + 2); t.Add(idx + 3);
+            if (!_templates.TryGetValue(key, out GameObject tpl)) return null;
+            GameObject inst = Instantiate(tpl, _propsRoot.transform);
+            pos.y = SampleHeight(pos.x, pos.z) + _worldOffsetY - 0.02f;
+            inst.transform.position = pos;
+            inst.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            inst.transform.localScale = Vector3.one * scale;
+            inst.SetActive(true);
+            return inst;
         }
 
-        private static void AddTexturedBox(List<Vector3> v, List<Vector2> uv, List<int> t, Vector3 center, Vector3 size)
+        private GameObject SpawnPoiProp(string key, Vector3 pos, float yaw, float scale)
+        {
+            if (!_templates.TryGetValue(key, out GameObject tpl)) return null;
+            GameObject inst = Instantiate(tpl, _propsRoot.transform);
+            float maxH = SampleHeight(pos.x, pos.z);
+            const float r = 1.0f;
+            maxH = Mathf.Max(maxH, SampleHeight(pos.x - r, pos.z - r));
+            maxH = Mathf.Max(maxH, SampleHeight(pos.x + r, pos.z - r));
+            maxH = Mathf.Max(maxH, SampleHeight(pos.x - r, pos.z + r));
+            maxH = Mathf.Max(maxH, SampleHeight(pos.x + r, pos.z + r));
+            pos.y = maxH + _worldOffsetY + 0.05f;
+            inst.transform.position = pos;
+            inst.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            inst.transform.localScale = Vector3.one * scale;
+            inst.SetActive(true);
+            return inst;
+        }
+
+        private static void AddAtlasBox(List<Vector3> v, List<Vector2> uv, List<int> t, Vector3 center, Vector3 size, Rect sideUv, Rect topUv)
         {
             float hx = size.x * 0.5f, hy = size.y * 0.5f, hz = size.z * 0.5f;
             Vector3 p000 = center + new Vector3(-hx, -hy, -hz);
@@ -1230,50 +2170,86 @@ namespace Assets.Core.Game.OpenWorld
             Vector3 p110 = center + new Vector3( hx,  hy, -hz);
             Vector3 p111 = center + new Vector3( hx,  hy,  hz);
             Vector3 p011 = center + new Vector3(-hx,  hy,  hz);
-            AddTexturedQuad(v, uv, t, p010, p011, p111, p110);
-            AddTexturedQuad(v, uv, t, p000, p010, p110, p100);
-            AddTexturedQuad(v, uv, t, p101, p111, p011, p001);
-            AddTexturedQuad(v, uv, t, p001, p011, p010, p000);
-            AddTexturedQuad(v, uv, t, p100, p110, p111, p101);
+
+            AddUvQuad(v, uv, t, p010, p011, p111, p110, topUv);
+            AddUvQuad(v, uv, t, p000, p010, p110, p100, sideUv);
+            AddUvQuad(v, uv, t, p101, p111, p011, p001, sideUv);
+            AddUvQuad(v, uv, t, p001, p011, p010, p000, sideUv);
+            AddUvQuad(v, uv, t, p100, p110, p111, p101, sideUv);
         }
 
-        private static void AddColorQuad(List<Vector3> v, List<Color32> c, List<int> t, Vector3 a, Vector3 b, Vector3 ptC, Vector3 d, Color32 col)
+        private static void AddUvQuad(List<Vector3> v, List<Vector2> uv, List<int> t, Vector3 a, Vector3 b, Vector3 c, Vector3 d, Rect r)
         {
             int idx = v.Count;
-            v.Add(a); v.Add(b); v.Add(ptC); v.Add(d);
-            c.Add(col); c.Add(col); c.Add(col); c.Add(col);
+            v.Add(a); v.Add(b); v.Add(c); v.Add(d);
+            uv.Add(new Vector2(r.xMin, r.yMin));
+            uv.Add(new Vector2(r.xMin, r.yMax));
+            uv.Add(new Vector2(r.xMax, r.yMax));
+            uv.Add(new Vector2(r.xMax, r.yMin));
             t.Add(idx); t.Add(idx + 1); t.Add(idx + 2);
             t.Add(idx); t.Add(idx + 2); t.Add(idx + 3);
         }
 
-        private static void AddColorFrame(List<Vector3> v, List<Color32> c, List<int> t, float cx, float cz, float y, float halfOuter, float thickness, Color32 col)
+        private void AddGradientStrip(List<Vector3> v, List<Color32> c, List<int> t,
+            float ox0, float oz0, float ox1, float oz1, float ix1, float iz1, float ix0, float iz0, float lift, Color32 oCol, Color32 iCol)
         {
-            float hi = halfOuter - thickness;
-            AddColorQuad(v, c, t, new Vector3(cx - halfOuter, y, cz + hi), new Vector3(cx - halfOuter, y, cz + halfOuter),
-                new Vector3(cx + halfOuter, y, cz + halfOuter), new Vector3(cx + halfOuter, y, cz + hi), col);
-            AddColorQuad(v, c, t, new Vector3(cx - halfOuter, y, cz - halfOuter), new Vector3(cx - halfOuter, y, cz - hi),
-                new Vector3(cx + halfOuter, y, cz - hi), new Vector3(cx + halfOuter, y, cz - halfOuter), col);
-            AddColorQuad(v, c, t, new Vector3(cx - halfOuter, y, cz - hi), new Vector3(cx - halfOuter, y, cz + hi),
-                new Vector3(cx - hi, y, cz + hi), new Vector3(cx - hi, y, cz - hi), col);
-            AddColorQuad(v, c, t, new Vector3(cx + hi, y, cz - hi), new Vector3(cx + hi, y, cz + hi),
-                new Vector3(cx + halfOuter, y, cz + hi), new Vector3(cx + halfOuter, y, cz - hi), col);
+            int idx = v.Count;
+            v.Add(WorldPointOnTerrain(ox0, oz0, lift));
+            v.Add(WorldPointOnTerrain(ox1, oz1, lift));
+            v.Add(WorldPointOnTerrain(ix1, iz1, lift));
+            v.Add(WorldPointOnTerrain(ix0, iz0, lift));
+            c.Add(oCol); c.Add(oCol); c.Add(iCol); c.Add(iCol);
+            t.Add(idx); t.Add(idx + 1); t.Add(idx + 2);
+            t.Add(idx); t.Add(idx + 2); t.Add(idx + 3);
         }
 
-        private static void AddDashedRibbon(List<Vector3> v, List<Color32> c, List<int> t, Vector3 a, Vector3 b, float halfW, Color32 col)
+        private void AddReliefFrame(List<Vector3> v, List<Color32> c, List<int> t, float cx, float cz, float half, float width, float lift, Color32 col)
         {
-            Vector3 d = b - a; d.y = 0f;
+            AddReliefLine(v, c, t, cx - half, cz + half, cx + half, cz + half, width, lift, col);
+            AddReliefLine(v, c, t, cx - half, cz - half, cx + half, cz - half, width, lift, col);
+            AddReliefLine(v, c, t, cx - half, cz - half, cx - half, cz + half, width, lift, col);
+            AddReliefLine(v, c, t, cx + half, cz - half, cx + half, cz + half, width, lift, col);
+        }
+
+        private void AddReliefLine(List<Vector3> v, List<Color32> c, List<int> t, float x0, float z0, float x1, float z1, float width, float lift, Color32 col)
+        {
+            Vector2 d = new Vector2(x1 - x0, z1 - z0);
             float len = d.magnitude;
-            if (len < 0.01f) return;
-            Vector3 dir = d / len;
-            Vector3 perp = new Vector3(-dir.z, 0f, dir.x) * halfW;
-            const int dashes = 4;
-            for (int i = 0; i < dashes; i++)
+            if (len < 0.001f) return;
+            Vector2 perp = new Vector2(-d.y / len, d.x / len) * (width * 0.5f);
+            const int segs = 2;
+            for (int s = 0; s < segs; s++)
             {
-                float t0 = (i + 0.15f) / dashes;
-                float t1 = (i + 0.72f) / dashes;
-                Vector3 p0 = Vector3.Lerp(a, b, t0);
-                Vector3 p1 = Vector3.Lerp(a, b, t1);
-                AddColorQuad(v, c, t, p0 - perp, p1 - perp, p1 + perp, p0 + perp, col);
+                float t0 = s / (float)segs;
+                float t1 = (s + 1) / (float)segs;
+                float ax = Mathf.Lerp(x0, x1, t0), az = Mathf.Lerp(z0, z1, t0);
+                float bx = Mathf.Lerp(x0, x1, t1), bz = Mathf.Lerp(z0, z1, t1);
+                int idx = v.Count;
+                v.Add(WorldPointOnTerrain(ax - perp.x, az - perp.y, lift));
+                v.Add(WorldPointOnTerrain(bx - perp.x, bz - perp.y, lift));
+                v.Add(WorldPointOnTerrain(bx + perp.x, bz + perp.y, lift));
+                v.Add(WorldPointOnTerrain(ax + perp.x, az + perp.y, lift));
+                c.Add(col); c.Add(col); c.Add(col); c.Add(col);
+                t.Add(idx); t.Add(idx + 1); t.Add(idx + 2);
+                t.Add(idx); t.Add(idx + 2); t.Add(idx + 3);
+            }
+        }
+
+        private static void AddLocatorRing(List<Vector3> v, List<Color32> c, List<int> t, Vector3 center, float rIn, float rOut, Color32 col)
+        {
+            const int segs = 32;
+            for (int i = 0; i < segs; i++)
+            {
+                float a0 = (i / (float)segs) * Mathf.PI * 2f;
+                float a1 = ((i + 1) / (float)segs) * Mathf.PI * 2f;
+                int idx = v.Count;
+                v.Add(center + new Vector3(Mathf.Cos(a0) * rIn, 0f, Mathf.Sin(a0) * rIn));
+                v.Add(center + new Vector3(Mathf.Cos(a0) * rOut, 0f, Mathf.Sin(a0) * rOut));
+                v.Add(center + new Vector3(Mathf.Cos(a1) * rOut, 0f, Mathf.Sin(a1) * rOut));
+                v.Add(center + new Vector3(Mathf.Cos(a1) * rIn, 0f, Mathf.Sin(a1) * rIn));
+                c.Add(col); c.Add(col); c.Add(col); c.Add(col);
+                t.Add(idx); t.Add(idx + 1); t.Add(idx + 2);
+                t.Add(idx); t.Add(idx + 2); t.Add(idx + 3);
             }
         }
     }

@@ -1042,6 +1042,7 @@ namespace Assets.Core.Game.Battle
 
         public void OnPlayerDead(CharacterModel character)
         {
+            global::Assets.Core.Game.OpenWorld.OpenWorldRuntime.Instance?.OnPlayerDiedInBattle(this);
             LeftOnlyOnePlayerCharacter();
             UnregisterFromSystems(character);
 
