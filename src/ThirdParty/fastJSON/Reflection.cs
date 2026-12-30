@@ -276,76 +276,93 @@ namespace fastJSON
                 return c();
             }
 
-            if (objtype.IsClass)
+            try
             {
-                DynamicMethod dynMethod = new DynamicMethod("_", objtype, null);
-                ILGenerator ilGen = dynMethod.GetILGenerator();
-                ilGen.Emit(OpCodes.Newobj, objtype.GetConstructor(Type.EmptyTypes));
-                ilGen.Emit(OpCodes.Ret);
-                c = (CreateObject)dynMethod.CreateDelegate(typeof(CreateObject));
-                _constrcache.Add(objtype, c);
+                if (objtype.IsClass)
+                {
+                    DynamicMethod dynMethod = new DynamicMethod("_", objtype, null);
+                    ILGenerator ilGen = dynMethod.GetILGenerator();
+                    ilGen.Emit(OpCodes.Newobj, objtype.GetConstructor(Type.EmptyTypes));
+                    ilGen.Emit(OpCodes.Ret);
+                    c = (CreateObject)dynMethod.CreateDelegate(typeof(CreateObject));
+                }
+                else
+                {
+                    DynamicMethod dynMethod = new DynamicMethod("_", typeof(object), null);
+                    ILGenerator ilGen = dynMethod.GetILGenerator();
+                    var lv = ilGen.DeclareLocal(objtype);
+                    ilGen.Emit(OpCodes.Ldloca_S, lv);
+                    ilGen.Emit(OpCodes.Initobj, objtype);
+                    ilGen.Emit(OpCodes.Ldloc_0);
+                    ilGen.Emit(OpCodes.Box, objtype);
+                    ilGen.Emit(OpCodes.Ret);
+                    c = (CreateObject)dynMethod.CreateDelegate(typeof(CreateObject));
+                }
             }
-            else
+            catch
             {
-                DynamicMethod dynMethod = new DynamicMethod("_", typeof(object), null);
-                ILGenerator ilGen = dynMethod.GetILGenerator();
-                var lv = ilGen.DeclareLocal(objtype);
-                ilGen.Emit(OpCodes.Ldloca_S, lv);
-                ilGen.Emit(OpCodes.Initobj, objtype);
-                ilGen.Emit(OpCodes.Ldloc_0);
-                ilGen.Emit(OpCodes.Box, objtype);
-                ilGen.Emit(OpCodes.Ret);
-                c = (CreateObject)dynMethod.CreateDelegate(typeof(CreateObject));
-                _constrcache.Add(objtype, c);
+                c = () => Activator.CreateInstance(objtype);
             }
 
+            _constrcache.Add(objtype, c);
             return c();
         }
 
         // PORTED_RVA: 0x958fc70
         internal static GenericSetter CreateSetField(Type type, FieldInfo fieldInfo)
         {
-            Type[] arguments = new Type[2];
-            arguments[0] = arguments[1] = typeof(object);
-            DynamicMethod dynamicSet = new DynamicMethod("_", typeof(object), arguments, type);
-            ILGenerator il = dynamicSet.GetILGenerator();
-            if (!type.IsClass)
+            try
             {
-                var lv = il.DeclareLocal(type);
-                il.Emit(OpCodes.Ldarg_0);
-                il.Emit(OpCodes.Unbox_Any, type);
-                il.Emit(OpCodes.Stloc_0);
-                il.Emit(OpCodes.Ldloca_S, lv);
-                il.Emit(OpCodes.Ldarg_1);
-                if (fieldInfo.FieldType.IsClass)
+                Type[] arguments = new Type[2];
+                arguments[0] = arguments[1] = typeof(object);
+                DynamicMethod dynamicSet = new DynamicMethod("_", typeof(object), arguments, type);
+                ILGenerator il = dynamicSet.GetILGenerator();
+                if (!type.IsClass)
                 {
-                    il.Emit(OpCodes.Castclass, fieldInfo.FieldType);
+                    var lv = il.DeclareLocal(type);
+                    il.Emit(OpCodes.Ldarg_0);
+                    il.Emit(OpCodes.Unbox_Any, type);
+                    il.Emit(OpCodes.Stloc_0);
+                    il.Emit(OpCodes.Ldloca_S, lv);
+                    il.Emit(OpCodes.Ldarg_1);
+                    if (fieldInfo.FieldType.IsClass)
+                    {
+                        il.Emit(OpCodes.Castclass, fieldInfo.FieldType);
+                    }
+                    else
+                    {
+                        il.Emit(OpCodes.Unbox_Any, fieldInfo.FieldType);
+                    }
+
+                    il.Emit(OpCodes.Stfld, fieldInfo);
+                    il.Emit(OpCodes.Ldloc_0);
+                    il.Emit(OpCodes.Box, type);
+                    il.Emit(OpCodes.Ret);
                 }
                 else
                 {
-                    il.Emit(OpCodes.Unbox_Any, fieldInfo.FieldType);
+                    il.Emit(OpCodes.Ldarg_0);
+                    il.Emit(OpCodes.Ldarg_1);
+                    if (fieldInfo.FieldType.IsValueType)
+                    {
+                        il.Emit(OpCodes.Unbox_Any, fieldInfo.FieldType);
+                    }
+
+                    il.Emit(OpCodes.Stfld, fieldInfo);
+                    il.Emit(OpCodes.Ldarg_0);
+                    il.Emit(OpCodes.Ret);
                 }
 
-                il.Emit(OpCodes.Stfld, fieldInfo);
-                il.Emit(OpCodes.Ldloc_0);
-                il.Emit(OpCodes.Box, type);
-                il.Emit(OpCodes.Ret);
+                return (GenericSetter)dynamicSet.CreateDelegate(typeof(GenericSetter));
             }
-            else
+            catch
             {
-                il.Emit(OpCodes.Ldarg_0);
-                il.Emit(OpCodes.Ldarg_1);
-                if (fieldInfo.FieldType.IsValueType)
+                return (target, value) =>
                 {
-                    il.Emit(OpCodes.Unbox_Any, fieldInfo.FieldType);
-                }
-
-                il.Emit(OpCodes.Stfld, fieldInfo);
-                il.Emit(OpCodes.Ldarg_0);
-                il.Emit(OpCodes.Ret);
+                    fieldInfo.SetValue(target, value);
+                    return target;
+                };
             }
-
-            return (GenericSetter)dynamicSet.CreateDelegate(typeof(GenericSetter));
         }
 
         // PORTED_RVA: 0x958f0fc
@@ -357,37 +374,19 @@ namespace fastJSON
                 return null;
             }
 
-            Type[] arguments = new Type[2];
-            arguments[0] = arguments[1] = typeof(object);
-            DynamicMethod setter = new DynamicMethod("_", typeof(object), arguments);
-            ILGenerator il = setter.GetILGenerator();
-            if (!type.IsClass)
+            try
             {
-                var lv = il.DeclareLocal(type);
-                il.Emit(OpCodes.Ldarg_0);
-                il.Emit(OpCodes.Unbox_Any, type);
-                il.Emit(OpCodes.Stloc_0);
-                il.Emit(OpCodes.Ldloca_S, lv);
-                il.Emit(OpCodes.Ldarg_1);
-                if (propertyInfo.PropertyType.IsClass)
+                Type[] arguments = new Type[2];
+                arguments[0] = arguments[1] = typeof(object);
+                DynamicMethod setter = new DynamicMethod("_", typeof(object), arguments);
+                ILGenerator il = setter.GetILGenerator();
+                if (!type.IsClass)
                 {
-                    il.Emit(OpCodes.Castclass, propertyInfo.PropertyType);
-                }
-                else
-                {
-                    il.Emit(OpCodes.Unbox_Any, propertyInfo.PropertyType);
-                }
-
-                il.EmitCall(OpCodes.Call, setMethod, null);
-                il.Emit(OpCodes.Ldloc_0);
-                il.Emit(OpCodes.Box, type);
-            }
-            else
-            {
-                if (!setMethod.IsStatic)
-                {
+                    var lv = il.DeclareLocal(type);
                     il.Emit(OpCodes.Ldarg_0);
-                    il.Emit(OpCodes.Castclass, propertyInfo.DeclaringType);
+                    il.Emit(OpCodes.Unbox_Any, type);
+                    il.Emit(OpCodes.Stloc_0);
+                    il.Emit(OpCodes.Ldloca_S, lv);
                     il.Emit(OpCodes.Ldarg_1);
                     if (propertyInfo.PropertyType.IsClass)
                     {
@@ -398,60 +397,96 @@ namespace fastJSON
                         il.Emit(OpCodes.Unbox_Any, propertyInfo.PropertyType);
                     }
 
-                    il.EmitCall(OpCodes.Callvirt, setMethod, null);
-                    il.Emit(OpCodes.Ldarg_0);
+                    il.EmitCall(OpCodes.Call, setMethod, null);
+                    il.Emit(OpCodes.Ldloc_0);
+                    il.Emit(OpCodes.Box, type);
                 }
                 else
                 {
-                    il.Emit(OpCodes.Ldarg_0);
-                    il.Emit(OpCodes.Ldarg_1);
-                    if (propertyInfo.PropertyType.IsClass)
+                    if (!setMethod.IsStatic)
                     {
-                        il.Emit(OpCodes.Castclass, propertyInfo.PropertyType);
+                        il.Emit(OpCodes.Ldarg_0);
+                        il.Emit(OpCodes.Castclass, propertyInfo.DeclaringType);
+                        il.Emit(OpCodes.Ldarg_1);
+                        if (propertyInfo.PropertyType.IsClass)
+                        {
+                            il.Emit(OpCodes.Castclass, propertyInfo.PropertyType);
+                        }
+                        else
+                        {
+                            il.Emit(OpCodes.Unbox_Any, propertyInfo.PropertyType);
+                        }
+
+                        il.EmitCall(OpCodes.Callvirt, setMethod, null);
+                        il.Emit(OpCodes.Ldarg_0);
                     }
                     else
                     {
-                        il.Emit(OpCodes.Unbox_Any, propertyInfo.PropertyType);
+                        il.Emit(OpCodes.Ldarg_0);
+                        il.Emit(OpCodes.Ldarg_1);
+                        if (propertyInfo.PropertyType.IsClass)
+                        {
+                            il.Emit(OpCodes.Castclass, propertyInfo.PropertyType);
+                        }
+                        else
+                        {
+                            il.Emit(OpCodes.Unbox_Any, propertyInfo.PropertyType);
+                        }
+
+                        il.Emit(OpCodes.Call, setMethod);
                     }
-
-                    il.Emit(OpCodes.Call, setMethod);
                 }
-            }
 
-            il.Emit(OpCodes.Ret);
-            return (GenericSetter)setter.CreateDelegate(typeof(GenericSetter));
+                il.Emit(OpCodes.Ret);
+                return (GenericSetter)setter.CreateDelegate(typeof(GenericSetter));
+            }
+            catch
+            {
+                return (target, value) =>
+                {
+                    setMethod.Invoke(setMethod.IsStatic ? null : target, new[] { value });
+                    return target;
+                };
+            }
         }
 
         // PORTED_RVA: 0x959018c
         internal static GenericGetter CreateGetField(Type type, FieldInfo fieldInfo)
         {
-            DynamicMethod dynamicGet = new DynamicMethod("_", typeof(object), new Type[] { typeof(object) }, type);
-            ILGenerator il = dynamicGet.GetILGenerator();
-            if (!type.IsClass)
+            try
             {
-                var lv = il.DeclareLocal(type);
-                il.Emit(OpCodes.Ldarg_0);
-                il.Emit(OpCodes.Unbox_Any, type);
-                il.Emit(OpCodes.Stloc_0);
-                il.Emit(OpCodes.Ldloca_S, lv);
-                il.Emit(OpCodes.Ldfld, fieldInfo);
-                if (fieldInfo.FieldType.IsValueType)
+                DynamicMethod dynamicGet = new DynamicMethod("_", typeof(object), new Type[] { typeof(object) }, type);
+                ILGenerator il = dynamicGet.GetILGenerator();
+                if (!type.IsClass)
                 {
-                    il.Emit(OpCodes.Box, fieldInfo.FieldType);
+                    var lv = il.DeclareLocal(type);
+                    il.Emit(OpCodes.Ldarg_0);
+                    il.Emit(OpCodes.Unbox_Any, type);
+                    il.Emit(OpCodes.Stloc_0);
+                    il.Emit(OpCodes.Ldloca_S, lv);
+                    il.Emit(OpCodes.Ldfld, fieldInfo);
+                    if (fieldInfo.FieldType.IsValueType)
+                    {
+                        il.Emit(OpCodes.Box, fieldInfo.FieldType);
+                    }
                 }
-            }
-            else
-            {
-                il.Emit(OpCodes.Ldarg_0);
-                il.Emit(OpCodes.Ldfld, fieldInfo);
-                if (fieldInfo.FieldType.IsValueType)
+                else
                 {
-                    il.Emit(OpCodes.Box, fieldInfo.FieldType);
+                    il.Emit(OpCodes.Ldarg_0);
+                    il.Emit(OpCodes.Ldfld, fieldInfo);
+                    if (fieldInfo.FieldType.IsValueType)
+                    {
+                        il.Emit(OpCodes.Box, fieldInfo.FieldType);
+                    }
                 }
-            }
 
-            il.Emit(OpCodes.Ret);
-            return (GenericGetter)dynamicGet.CreateDelegate(typeof(GenericGetter));
+                il.Emit(OpCodes.Ret);
+                return (GenericGetter)dynamicGet.CreateDelegate(typeof(GenericGetter));
+            }
+            catch
+            {
+                return target => fieldInfo.GetValue(target);
+            }
         }
 
         // PORTED_RVA: 0x958f7cc
@@ -463,42 +498,49 @@ namespace fastJSON
                 return null;
             }
 
-            DynamicMethod getter = new DynamicMethod("_", typeof(object), new Type[] { typeof(object) }, type);
-            ILGenerator il = getter.GetILGenerator();
-            if (!type.IsClass)
+            try
             {
-                var lv = il.DeclareLocal(type);
-                il.Emit(OpCodes.Ldarg_0);
-                il.Emit(OpCodes.Unbox_Any, type);
-                il.Emit(OpCodes.Stloc_0);
-                il.Emit(OpCodes.Ldloca_S, lv);
-                il.EmitCall(OpCodes.Call, getMethod, null);
-                if (propertyInfo.PropertyType.IsValueType)
+                DynamicMethod getter = new DynamicMethod("_", typeof(object), new Type[] { typeof(object) }, type);
+                ILGenerator il = getter.GetILGenerator();
+                if (!type.IsClass)
                 {
-                    il.Emit(OpCodes.Box, propertyInfo.PropertyType);
-                }
-            }
-            else
-            {
-                if (!getMethod.IsStatic)
-                {
+                    var lv = il.DeclareLocal(type);
                     il.Emit(OpCodes.Ldarg_0);
-                    il.Emit(OpCodes.Castclass, propertyInfo.DeclaringType);
-                    il.EmitCall(OpCodes.Callvirt, getMethod, null);
+                    il.Emit(OpCodes.Unbox_Any, type);
+                    il.Emit(OpCodes.Stloc_0);
+                    il.Emit(OpCodes.Ldloca_S, lv);
+                    il.EmitCall(OpCodes.Call, getMethod, null);
+                    if (propertyInfo.PropertyType.IsValueType)
+                    {
+                        il.Emit(OpCodes.Box, propertyInfo.PropertyType);
+                    }
                 }
                 else
                 {
-                    il.Emit(OpCodes.Call, getMethod);
+                    if (!getMethod.IsStatic)
+                    {
+                        il.Emit(OpCodes.Ldarg_0);
+                        il.Emit(OpCodes.Castclass, propertyInfo.DeclaringType);
+                        il.EmitCall(OpCodes.Callvirt, getMethod, null);
+                    }
+                    else
+                    {
+                        il.Emit(OpCodes.Call, getMethod);
+                    }
+
+                    if (propertyInfo.PropertyType.IsValueType)
+                    {
+                        il.Emit(OpCodes.Box, propertyInfo.PropertyType);
+                    }
                 }
 
-                if (propertyInfo.PropertyType.IsValueType)
-                {
-                    il.Emit(OpCodes.Box, propertyInfo.PropertyType);
-                }
+                il.Emit(OpCodes.Ret);
+                return (GenericGetter)getter.CreateDelegate(typeof(GenericGetter));
             }
-
-            il.Emit(OpCodes.Ret);
-            return (GenericGetter)getter.CreateDelegate(typeof(GenericGetter));
+            catch
+            {
+                return target => getMethod.Invoke(getMethod.IsStatic ? null : target, null);
+            }
         }
 
         // PORTED_RVA: 0x958da00

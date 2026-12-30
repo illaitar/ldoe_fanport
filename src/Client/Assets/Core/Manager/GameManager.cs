@@ -406,6 +406,11 @@ namespace Assets.Core.Manager
             else
             {
                 CrashlyticsManager.SetSystemLog("pause_game");
+                if (LoadCompleted)
+                {
+                    CryptoManager.FlushSaveSync();
+                    SyncGameManager?.SaveOfflineEnergy();
+                }
             }
 
             PauseResolver.Resolve(pause);
