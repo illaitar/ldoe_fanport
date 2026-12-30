@@ -62,6 +62,10 @@ namespace Client.Models
         // PORTED_RVA: 0x4a1ef00
         private void SetTag()
         {
+            if (_player?.Context?.SyncContext?.RequestManager?.BtlConnection?.UdpHost?.UdpUserWrapper == null)
+            {
+                return;
+            }
             CoopSyncHelper.SendMessage(
                 _player.Context.SyncContext.RequestManager,
                 new RegisterTagNoCooldownOnceMessage(_player.Name),

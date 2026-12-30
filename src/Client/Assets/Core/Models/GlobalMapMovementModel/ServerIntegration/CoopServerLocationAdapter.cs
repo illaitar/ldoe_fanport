@@ -27,6 +27,11 @@ namespace Assets.Core.Models.GlobalMapMovementModel.ServerIntegration
         // PORTED_RVA: 0x5dd171c
         public async IAwaiter<IEither<string, Unit>> EnterLocation(RequestManager requestManager)
         {
+            if (requestManager?.BtlConnection?.UdpHost?.UdpUserWrapper == null)
+            {
+                return new Right<string, Unit>(Unit.unit);
+            }
+
             int attempt = 0;
             while (true)
             {

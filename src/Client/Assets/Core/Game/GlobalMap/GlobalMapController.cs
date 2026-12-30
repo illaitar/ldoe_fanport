@@ -432,26 +432,34 @@ namespace Assets.Core.Game.GlobalMap
         private async void OnEnterLocation()
         {
             _playerModelView.SetEnteringLocationStatus(true);
-            GlobalMapMovement globalMapMovement = _manager.Player.GlobalMapMovement;
-            if (globalMapMovement.IsLocked)
+            try
+            {
+                GlobalMapMovement globalMapMovement = _manager.Player.GlobalMapMovement;
+                if (globalMapMovement.IsLocked)
+                {
+                    return;
+                }
+                IEither<string, Unit> result = await globalMapMovement.GlobalMapLocationDescription.ServerLocationAdapter.EnterLocation(_manager.RequestManager);
+                if (result.IsLeft)
+                {
+                    ShowMessageNotifyDialog notifyDialog = _manager.ModelView.DialogsModel.OverlayDialogs.Get<ShowMessageNotifyDialog>("show_message_notify");
+                    notifyDialog.Setup("enter_location_server_error");
+                    notifyDialog.Show();
+                    return;
+                }
+                _enterAction?.Dispose();
+                _enterAction = FactoryManager.Factory.Build<IEnterAction>(globalMapMovement.GlobalMapLocationDescription.EnterAction, _manager);
+                _enterAction.Do();
+                globalMapMovement.EnterLocation();
+            }
+            catch (global::System.Exception ex)
+            {
+                global::UnityEngine.Debug.LogException(ex);
+            }
+            finally
             {
                 _playerModelView.SetEnteringLocationStatus(false);
-                return;
             }
-            IEither<string, Unit> result = await globalMapMovement.GlobalMapLocationDescription.ServerLocationAdapter.EnterLocation(_manager.RequestManager);
-            if (result.IsLeft)
-            {
-                _playerModelView.SetEnteringLocationStatus(false);
-                ShowMessageNotifyDialog notifyDialog = _manager.ModelView.DialogsModel.OverlayDialogs.Get<ShowMessageNotifyDialog>("show_message_notify");
-                notifyDialog.Setup("enter_location_server_error");
-                notifyDialog.Show();
-                return;
-            }
-            _enterAction?.Dispose();
-            _enterAction = FactoryManager.Factory.Build<IEnterAction>(globalMapMovement.GlobalMapLocationDescription.EnterAction, _manager);
-            _enterAction.Do();
-            globalMapMovement.EnterLocation();
-            _playerModelView.SetEnteringLocationStatus(false);
         }
 
         // PORTED_RVA: 0x482f8e0

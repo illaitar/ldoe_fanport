@@ -44,6 +44,13 @@ public static class LdoeFixesVerifier
     private static int _fogMaxBluePixels;
     private static int _fogMinRedPixels = int.MaxValue;
 
+    private static bool _bunkerTested;
+    private static bool _bunkerEntered;
+    private static string _bunkerTargetId = "";
+    private static string _bunkerLoadedLevel = "";
+    private static string _coopLocationsFound = "";
+    private static bool _bunkerEnteringFlagAfter = true;
+
     static LdoeFixesVerifier()
     {
         EditorApplication.update += OnEditorUpdate;
@@ -85,6 +92,12 @@ public static class LdoeFixesVerifier
             _fogMinBluePixels = int.MaxValue;
             _fogMaxBluePixels = 0;
             _fogMinRedPixels = int.MaxValue;
+            _bunkerTested = false;
+            _bunkerEntered = false;
+            _bunkerTargetId = "";
+            _bunkerLoadedLevel = "";
+            _coopLocationsFound = "";
+            _bunkerEnteringFlagAfter = true;
             _log.Clear();
             Application.logMessageReceived += OnLog;
             _log.AppendLine("[FixesVerifier] Entered PlayMode");
@@ -242,7 +255,13 @@ public static class LdoeFixesVerifier
             if (_fogSampleIdx >= FogSampleTimes.Length)
             {
                 _fogDone = true;
-                if (_botsDone)
+                if (!_bunkerTested)
+                {
+                    _stage = 6;
+                    _stageTime = elapsed;
+                    TriggerBunkerAlfaEnter(gm);
+                }
+                else if (_botsDone)
                 {
                     _stage = 4;
                     EditorApplication.isPlaying = false;
@@ -253,6 +272,36 @@ public static class LdoeFixesVerifier
                     _stageTime = elapsed;
                     gsm.GetType().GetMethod("SwitchLevel", BindingFlags.Public | BindingFlags.Instance)?.Invoke(gsm, new object[] { "battle", null });
                 }
+            }
+        }
+        else if (_stage == 6)
+        {
+            if (curSceneId == "battle")
+            {
+                object curLoc = GetMember(GetMember(gm, "LocationsManager"), "Current");
+                string locId = GetMember(GetMember(curLoc, "Description"), "Id") as string
+                    ?? GetMember(curLoc, "Id") as string
+                    ?? "";
+                _bunkerLoadedLevel = locId;
+                _bunkerEntered = !string.IsNullOrEmpty(locId);
+                _log.AppendLine($"[BUNKER_ENTER] Loaded battle scene! level='{_bunkerLoadedLevel}' at {elapsed:F1}s");
+                if (!_botsDone)
+                {
+                    _stage = 1;
+                    _stageTime = elapsed;
+                    SpawnTestBots(gm);
+                }
+                else
+                {
+                    _stage = 4;
+                    EditorApplication.isPlaying = false;
+                }
+            }
+            else if (elapsed - _stageTime > 12.0)
+            {
+                _log.AppendLine($"[BUNKER_ENTER] FAILED: still on scene='{curSceneId}' after 12s");
+                _stage = 4;
+                EditorApplication.isPlaying = false;
             }
         }
         else if (_stage == 5 && curSceneId == "battle")
@@ -469,6 +518,72 @@ public static class LdoeFixesVerifier
         UnityEngine.Object.DestroyImmediate(tex);
     }
 
+    private static void TriggerBunkerAlfaEnter(object gm)
+    {
+        _bunkerTested = true;
+        object movement = GetMember(GetMember(gm, "Player"), "GlobalMapMovement");
+        object gmDesc = GetMember(movement, "GlobalMapDescription");
+        object locsObj = GetMember(gmDesc, "Locations");
+        var coopIds = new System.Collections.Generic.List<string>();
+        object bunkerDesc = null;
+        if (locsObj is System.Collections.IDictionary dict)
+        {
+            foreach (System.Collections.DictionaryEntry kv in dict)
+            {
+                string id = kv.Key as string ?? "";
+                object desc = kv.Value;
+                object adapter = GetMember(desc, "ServerLocationAdapter");
+                if (adapter != null && adapter.GetType().Name.Contains("Coop"))
+                {
+                    coopIds.Add(id);
+                    bool isBunkerAlfa = id == "Shelter_01_8"
+                        || (id.IndexOf("bunker", StringComparison.OrdinalIgnoreCase) >= 0 && id.IndexOf("bravo", StringComparison.OrdinalIgnoreCase) < 0);
+                    if (bunkerDesc == null || isBunkerAlfa)
+                    {
+                        bunkerDesc = desc;
+                        _bunkerTargetId = id;
+                    }
+                }
+            }
+        }
+        _coopLocationsFound = string.Join(",", coopIds);
+        _log.AppendLine($"[COOP_LOCS] count={coopIds.Count} ids=[{_coopLocationsFound}] target='{_bunkerTargetId}'");
+        if (bunkerDesc == null)
+        {
+            _log.AppendLine("[BUNKER_ENTER] No coop-adapter location found");
+            return;
+        }
+
+        MethodInfo setLoc = null;
+        foreach (MethodInfo m in movement.GetType().GetMethods(BindingFlags.Public | BindingFlags.Instance))
+        {
+            if (m.Name == "SetLocation")
+            {
+                ParameterInfo[] ps = m.GetParameters();
+                if (ps.Length == 3 && ps[1].ParameterType == typeof(int))
+                {
+                    setLoc = m;
+                    break;
+                }
+            }
+        }
+        setLoc?.Invoke(movement, new object[] { bunkerDesc, 0, string.Empty });
+
+        Type gmcType = Type.GetType("Assets.Core.Game.GlobalMap.GlobalMapController, Client");
+        UnityEngine.Object gmc = gmcType != null ? UnityEngine.Object.FindFirstObjectByType(gmcType) : null;
+        if (gmc == null)
+        {
+            _log.AppendLine("[BUNKER_ENTER] GlobalMapController not found");
+            return;
+        }
+        object pmv = GetMember(gmc, "_playerModelView");
+        MethodInfo onEnter = gmcType.GetMethod("OnEnterLocation", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance);
+        _log.AppendLine($"[BUNKER_ENTER] Invoking GlobalMapController.OnEnterLocation() for '{_bunkerTargetId}'");
+        onEnter?.Invoke(gmc, null);
+        _bunkerEnteringFlagAfter = pmv != null && (bool)(GetMember(pmv, "IsEnteringLocation") ?? true);
+        _log.AppendLine($"[BUNKER_ENTER] Post-invoke IsEnteringLocation={_bunkerEnteringFlagAfter}");
+    }
+
     private static void WriteReportAndExit()
     {
         if (File.Exists(SentinelPath)) File.Delete(SentinelPath);
@@ -481,7 +596,8 @@ public static class LdoeFixesVerifier
         bool bot1Pass = _bot1MaxMove > 2.0f && hpLost > 0.0;
         bool bot2Pass = _bot2MaxMove > 1.5f;
         bool fogPass = _fogTexPersistent && _fogMinBluePixels > 50 && _fogMinRedPixels > 50;
-        bool allPass = _exceptionCount == 0 && _errorCount == 0 && bot1Pass && bot2Pass && fogPass && logOk;
+        bool bunkerPass = _bunkerTested && _bunkerEntered && !_bunkerEnteringFlagAfter;
+        bool allPass = _exceptionCount == 0 && _errorCount == 0 && bot1Pass && bot2Pass && fogPass && bunkerPass && logOk;
 
         _log.AppendLine("============================================================");
         _log.AppendLine($"SUMMARY: {(allPass ? "ALL_PASS" : "FAILED")}");
@@ -489,6 +605,7 @@ public static class LdoeFixesVerifier
         _log.AppendLine($"  Bot1(AttackPlayerBehaviour): pass={bot1Pass} moved={_bot1MaxMove:F2}m minDist={_bot1MinDistToPlayer:F2}m hpLost={hpLost:F0}");
         _log.AppendLine($"  Bot2(StateMachine): pass={bot2Pass} moved={_bot2MaxMove:F2}m node={_bot2LastNode}");
         _log.AppendLine($"  FogOfWar: pass={fogPass} persistent={_fogTexPersistent} bluePx=[{_fogMinBluePixels}..{_fogMaxBluePixels}] minRedPx={_fogMinRedPixels}");
+        _log.AppendLine($"  BunkerEnter(CoopAdapter): pass={bunkerPass} target={_bunkerTargetId} loaded={_bunkerLoadedLevel} enteringFlagAfter={_bunkerEnteringFlagAfter} coopLocs=[{_coopLocationsFound}]");
         _log.AppendLine($"  FileLogger: pass={logOk} path={logFile} bytes={(logOk ? new FileInfo(logFile).Length : 0)}");
         File.WriteAllText(ReportPath, _log.ToString());
         Debug.Log("[FixesVerifier] " + (allPass ? "ALL_PASS" : "FAILED"));
