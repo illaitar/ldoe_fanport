@@ -1042,8 +1042,8 @@ namespace Assets.Core.Game.Battle.Character
         // PORTED_RVA: 0x4baffec
         private IEnumerator CharacterSetStartPosition(bool updatePosition)
         {
-            yield return new WaitForEndOfFrame();
-            yield return new WaitForEndOfFrame();
+            yield return Application.isBatchMode ? null : new WaitForEndOfFrame();
+            yield return Application.isBatchMode ? null : new WaitForEndOfFrame();
             SetStartPosition(updatePosition);
         }
 

@@ -211,6 +211,7 @@ namespace Assets.Core.Game.Battle
             CallInited();
             CallInitCompleted();
             _asyncInitCompleted = true;
+            global::Assets.Core.Game.Battle.ArcDrones.NativeDroneCoordinator.AttachToBattle(this);
         }
 
         private void PrewarmLocationShaderVariants()
@@ -1360,6 +1361,7 @@ namespace Assets.Core.Game.Battle
 
         public override void Dispose()
         {
+            global::Assets.Core.Game.Battle.ArcDrones.NativeDroneCoordinator.DetachFromBattle(this);
             DisposeLongLivedSubscriptions();
             if (!InitedController || !_asyncInitCompleted)
             {

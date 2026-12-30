@@ -25,6 +25,10 @@ namespace Assets.Core.Ecs.System
         // PORTED_RVA: 0x5b629a4
         protected override void Update(CharacterModel item, double deltaTime)
         {
+            if (global::Assets.Core.Game.Battle.ArcDrones.NativeDroneCoordinator.HandlesAi(item))
+            {
+                return;
+            }
             if (_player.IsAlive() || item.Behaviour.RunOnPlayerDeath)
             {
                 item.Behaviour.Update(deltaTime, _player, _location, item, _battleContexts[item]);

@@ -1,0 +1,408 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+[InitializeOnLoad]
+public static class LdoeNativeDroneVerifier
+{
+    private const string SentinelPath = "/tmp/ldoe_native_drones_verify.flag";
+    private const string ArtifactDir = "/Users/nik/.gemini/antigravity/brain/d6d717cb-4834-4892-a4d6-4eeebf6854af";
+    private const string ReportPath = ArtifactDir + "/native_drones_verify_report.txt";
+
+    private static bool _active;
+    private static int _stage;
+    private static double _stageStart;
+    private static Stopwatch _sw;
+    private static bool _confirmedCust;
+    private static bool _switchedFromGlobal;
+    private static int _exceptions;
+    private static int _errors;
+    private static readonly StringBuilder _log = new StringBuilder();
+
+    private static Component _scout;
+    private static Component _crab;
+    private static object _battle;
+
+    private static readonly List<Vector3> _scoutHullPosSamples = new List<Vector3>();
+    private static readonly List<Vector3> _scoutHullEulerSamples = new List<Vector3>();
+    private static int _playerHpBeforeCombat;
+    private static bool _chkSpawned;
+    private static bool _chkFlightJitter;
+    private static bool _chkCrabIk;
+    private static bool _chkHitAndSquadAlert;
+    private static bool _chkDroneDamagedPlayer;
+    private static bool _chkScoutCrashDeath;
+
+    static LdoeNativeDroneVerifier()
+    {
+        EditorApplication.update += OnUpdate;
+        EditorApplication.playModeStateChanged += OnPlayModeChanged;
+    }
+
+    [MenuItem("LDOE/ARC Drones/Verify Native Drones in Base_01 (PlayMode)")]
+    public static void RunVerification()
+    {
+        File.WriteAllText(SentinelPath, DateTime.UtcNow.ToString("O"));
+        EditorSceneManager.OpenScene("Assets/Scenes/Start.unity", OpenSceneMode.Single);
+        EditorApplication.isPlaying = true;
+    }
+
+    private static void OnPlayModeChanged(PlayModeStateChange state)
+    {
+        if (state == PlayModeStateChange.EnteredPlayMode && File.Exists(SentinelPath))
+        {
+            _active = true;
+            _stage = 0;
+            _stageStart = 0;
+            _sw = Stopwatch.StartNew();
+            _confirmedCust = false;
+            _switchedFromGlobal = false;
+            _exceptions = 0;
+            _errors = 0;
+            _scout = null;
+            _crab = null;
+            _battle = null;
+            _scoutHullPosSamples.Clear();
+            _scoutHullEulerSamples.Clear();
+            _chkSpawned = _chkFlightJitter = _chkCrabIk = _chkHitAndSquadAlert = _chkDroneDamagedPlayer = _chkScoutCrashDeath = false;
+            _log.Clear();
+            Application.logMessageReceived += OnLog;
+            _log.AppendLine("=== LDOE NATIVE DRONES IN STARTING LOCATIONS VERIFICATION ===");
+        }
+        else if (state == PlayModeStateChange.ExitingPlayMode && _active)
+        {
+            Application.logMessageReceived -= OnLog;
+            _active = false;
+            if (File.Exists(SentinelPath)) File.Delete(SentinelPath);
+        }
+    }
+
+    private static void OnLog(string cond, string stack, LogType type)
+    {
+        if (stack != null && stack.Contains("UnityEditor.Search.SearchDatabase")) return;
+        if (type == LogType.Exception) { _exceptions++; _log.AppendLine("[EXC] " + cond); }
+        else if (type == LogType.Error) { _errors++; _log.AppendLine("[ERR] " + cond); }
+    }
+
+    private static object GetMember(object obj, string name)
+    {
+        if (obj == null) return null;
+        const BindingFlags f = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly;
+        for (Type t = obj.GetType(); t != null; t = t.BaseType)
+        {
+            var p = t.GetProperty(name, f);
+            if (p != null) return p.GetValue(obj);
+            var fld = t.GetField(name, f);
+            if (fld != null) return fld.GetValue(obj);
+        }
+        return null;
+    }
+
+    private static void InvokeHit(object targetModel, int damage, Vector3 srcPos, object attackerModel, int hitSourceVal)
+    {
+        if (targetModel == null) return;
+        Type elemType = Type.GetType("Assets.Core.Models.ElementalDamageRules.BaseElementalAttackDescription, Client");
+        object elemInst = elemType?.GetProperty("Instance", BindingFlags.Public | BindingFlags.Static)?.GetValue(null);
+        Type hsType = Type.GetType("Assets.Core.Models.Characters.HitSource, Client");
+        object hsVal = Enum.ToObject(hsType, hitSourceVal);
+        var hitMethod = targetModel.GetType().GetMethods(BindingFlags.Public | BindingFlags.Instance)
+            .FirstOrDefault(m => m.Name == "Hit" && m.GetParameters().Length >= 7);
+        if (hitMethod == null) return;
+        var ps = hitMethod.GetParameters();
+        object[] args = new object[ps.Length];
+        args[0] = damage;
+        args[1] = srcPos;
+        args[2] = elemInst;
+        args[3] = null;
+        args[4] = 0;
+        args[5] = attackerModel;
+        args[6] = hsVal;
+        for (int i = 7; i < ps.Length; i++)
+            args[i] = ps[i].HasDefaultValue ? ps[i].DefaultValue : null;
+        hitMethod.Invoke(targetModel, args);
+    }
+
+    private static void OnUpdate()
+    {
+        if (!_active || !EditorApplication.isPlaying) return;
+        double now = _sw.Elapsed.TotalSeconds;
+        if (now > 90.0)
+        {
+            _log.AppendLine("[TIMEOUT] Aborted after 90s at stage " + _stage);
+            Finish(false);
+            return;
+        }
+
+        Type gmType = Type.GetType("Assets.Core.Manager.GameManager, Client");
+        object gm = gmType?.GetField("Instance", BindingFlags.Public | BindingFlags.Static)?.GetValue(null);
+        if (gm == null) return;
+
+        if (!_confirmedCust)
+        {
+            object mdmv = GetMember(GetMember(gm, "ModelView"), "ModalDialogModelView");
+            if ((GetMember(mdmv, "CurrentDialogId") as string) == "customization")
+            {
+                object dCtrl = GetMember(mdmv, "Dialogs");
+                if (GetMember(dCtrl, "IsDialogShowing") is bool showing && showing) return;
+                _confirmedCust = true;
+                object dlg = GetMember(dCtrl, "CurrentDialog");
+                dlg?.GetType().GetMethod("OnConfirmButtonClick", BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.Instance)?.Invoke(dlg, null);
+                return;
+            }
+        }
+
+        bool loadCompleted = (bool)(GetMember(gm, "LoadCompleted") ?? false);
+        object gsm = GetMember(gm, "GameSceneManager");
+        bool gsmLoading = gsm != null && (bool)(GetMember(gsm, "IsLoading") ?? false);
+        object curScene = GetMember(gsm, "CurrentScene");
+        string curSceneId = GetMember(GetMember(curScene, "View"), "Id") as string;
+
+        if (_stage == 0 && loadCompleted && !gsmLoading && curSceneId == "global_map" && !_switchedFromGlobal)
+        {
+            _switchedFromGlobal = true;
+            gsm.GetType().GetMethod("SwitchLevel")?.Invoke(gsm, new object[] { "battle", null });
+            return;
+        }
+
+        if (_stage == 0 && loadCompleted && !gsmLoading && curSceneId == "battle")
+        {
+            _battle = curScene.GetType().GetMethod("GetSceneController")?.Invoke(curScene, null);
+            bool working = _battle != null && (bool)(GetMember(_battle, "IsSystemsWorking") ?? false);
+            if (working)
+            {
+                _stage = 1;
+                _stageStart = now;
+                object loc = GetMember(_battle, "Location");
+                string locId = GetMember(loc, "Id") as string;
+                _log.AppendLine($"[BOOT] Entered native LDOE Battle location='{locId}' at {now:F2}s");
+            }
+            return;
+        }
+
+        if (_stage == 1 && now - _stageStart >= 1.5)
+        {
+            Type coordType = Type.GetType("Assets.Core.Game.Battle.ArcDrones.NativeDroneCoordinator, Client");
+            var agentsObj = coordType?.GetProperty("ActiveAgents", BindingFlags.Public | BindingFlags.Static)?.GetValue(null) as IEnumerable;
+            int cnt = 0;
+            if (agentsObj != null)
+            {
+                foreach (object a in agentsObj)
+                {
+                    cnt++;
+                    string arch = GetMember(a, "Archetype")?.ToString();
+                    if (arch == "FlyingScout") _scout = a as Component;
+                    else if (arch == "ProceduralCrab") _crab = a as Component;
+                }
+            }
+            _chkSpawned = _scout != null && _crab != null;
+            object scoutModel = GetMember(_scout, "Model");
+            object crabModel = GetMember(_crab, "Model");
+            _log.AppendLine($"[SPAWN] ActiveAgents={cnt} Scout={_scout != null} Crab={_crab != null} ScoutPos={GetMember(scoutModel, "Position")} CrabPos={GetMember(crabModel, "Position")}");
+            if (!_chkSpawned)
+            {
+                Finish(false);
+                return;
+            }
+            _stage = 2;
+            _stageStart = now;
+        }
+        else if (_stage == 2)
+        {
+            object flightAnim = GetMember(_scout, "FlightAnim");
+            Transform hullPivot = GetMember(flightAnim, "HullPivot") as Transform;
+            if (hullPivot != null)
+            {
+                _scoutHullPosSamples.Add(hullPivot.localPosition);
+                _scoutHullEulerSamples.Add(hullPivot.localEulerAngles);
+            }
+
+            if (now - _stageStart >= 2.2)
+            {
+                float posSpan = ComputePositionSpan(_scoutHullPosSamples);
+                float rotSpan = ComputeAngleSpan(_scoutHullEulerSamples);
+                float avgAlt = _scoutHullPosSamples.Count > 0 ? _scoutHullPosSamples.Average(v => v.y) : 0f;
+                object crabRig = GetMember(_crab, "CrabRig");
+                int crabSteps = crabRig != null ? Convert.ToInt32(GetMember(crabRig, "TotalStepsTaken") ?? 0) : 0;
+
+                _chkFlightJitter = avgAlt > 1.35f && posSpan > 0.03f && rotSpan > 1.5f;
+                _chkCrabIk = crabSteps >= 2;
+                _log.AppendLine($"[ANIM] ScoutAvgAlt={avgAlt:F2}m PosJitterSpan={posSpan:F3}m RotJitterSpan={rotSpan:F2}deg JitterOk={_chkFlightJitter} | CrabSteps={crabSteps} IkOk={_chkCrabIk}");
+
+                Vector3 scoutWPos = (Vector3)(GetMember(_scout, "VisualWorldPosition") ?? Vector3.zero);
+                Vector3 crabWPos = (Vector3)(GetMember(_crab, "VisualWorldPosition") ?? Vector3.zero);
+                CaptureDefaultMainCam("native_drone_00_base01_native_cam.png");
+                CaptureLookAt(scoutWPos + Vector3.up * 0.9f, new Vector3(-7.0f, 7.5f, -7.0f), "native_drone_01_base01_scout.png");
+                CaptureLookAt(crabWPos + Vector3.up * 0.4f, new Vector3(-6.0f, 6.5f, -6.0f), "native_drone_02_base01_crab.png");
+
+                object player = GetMember(_battle, "Character");
+                object scoutModel = GetMember(_scout, "Model");
+                // Ensure player has comfortable HP for combat verification without dying mid-test
+                try
+                {
+                    object stats = GetMember(player, "Stats");
+                    var idxProp = stats?.GetType().GetProperty("Item");
+                    object hpRes = idxProp?.GetValue(stats, new object[] { "health" });
+                    hpRes?.GetType().GetMethod("SetAmount")?.Invoke(hpRes, new object[] { 100.0 });
+                }
+                catch { }
+                _playerHpBeforeCombat = Convert.ToInt32(GetMember(player, "Health") ?? 100);
+
+                Vector3 scoutPos = (Vector3)(GetMember(scoutModel, "Position") ?? scoutWPos);
+                Vector3 engagePos = scoutPos + new Vector3(5.2f, 0f, 1.5f);
+                object locCtrl = GetMember(_battle, "LocationController");
+                if (locCtrl != null)
+                {
+                    var gndM = locCtrl.GetType().GetMethod("TryPutOnTheGround", new[] { typeof(Vector3) });
+                    if (gndM != null) engagePos = (Vector3)gndM.Invoke(locCtrl, new object[] { engagePos });
+                }
+                var setPosM = player.GetType().GetMethod("SetPosition", new[] { typeof(Vector3), typeof(bool), typeof(bool), typeof(bool) });
+                setPosM?.Invoke(player, new object[] { engagePos, true, true, true });
+
+                int hpBefore = Convert.ToInt32(GetMember(scoutModel, "Health") ?? 0);
+                InvokeHit(scoutModel, 12, engagePos, player, 8 /* HitSource.Player */);
+                int hpAfter = Convert.ToInt32(GetMember(scoutModel, "Health") ?? 0);
+                int hitsRecv = Convert.ToInt32(GetMember(_scout, "HitsReceived") ?? 0);
+                string sState = GetMember(_scout, "AiState")?.ToString();
+                string cState = GetMember(_crab, "AiState")?.ToString();
+                _chkHitAndSquadAlert = hpAfter < hpBefore && hitsRecv >= 1 &&
+                                       (sState == "Combat" || sState == "AimTelegraph") &&
+                                       cState != "Patrol";
+                _log.AppendLine($"[COMBAT_INIT] ScoutHP {hpBefore}->{hpAfter} Hits={hitsRecv} ScoutState={sState} CrabState={cState} Ok={_chkHitAndSquadAlert}");
+
+                _stage = 3;
+                _stageStart = now;
+            }
+        }
+        else if (_stage == 3 && now - _stageStart >= 3.2)
+        {
+            object player = GetMember(_battle, "Character");
+            int playerHpNow = Convert.ToInt32(GetMember(player, "Health") ?? 100);
+            int sAtk = Convert.ToInt32(GetMember(_scout, "AttacksDelivered") ?? 0);
+            int cAtk = Convert.ToInt32(GetMember(_crab, "AttacksDelivered") ?? 0);
+            _chkDroneDamagedPlayer = (sAtk + cAtk) >= 1 && playerHpNow < _playerHpBeforeCombat;
+            _log.AppendLine($"[COMBAT_FIGHT] PlayerHP {_playerHpBeforeCombat}->{playerHpNow} ScoutAtk={sAtk} CrabAtk={cAtk} Ok={_chkDroneDamagedPlayer}");
+
+            Vector3 pPos = (Vector3)(GetMember(player, "Position") ?? Vector3.zero);
+            Vector3 sPos = (Vector3)(GetMember(_scout, "VisualWorldPosition") ?? pPos);
+            Vector3 mid = (sPos + pPos) * 0.5f;
+            CaptureLookAt(mid + Vector3.up * 0.8f, new Vector3(-8.5f, 9.5f, -8.5f), "native_drone_03_base01_combat.png");
+
+            object scoutModel = GetMember(_scout, "Model");
+            InvokeHit(scoutModel, 500, pPos, player, 8);
+            _stage = 4;
+            _stageStart = now;
+        }
+        else if (_stage == 4 && now - _stageStart >= 1.3)
+        {
+            object scoutModel = GetMember(_scout, "Model");
+            object flightAnim = GetMember(_scout, "FlightAnim");
+            bool isDead = (bool)(GetMember(scoutModel, "IsDead") ?? false);
+            string sState = GetMember(_scout, "AiState")?.ToString();
+            float crashAlt = flightAnim != null ? Convert.ToSingle(GetMember(flightAnim, "CurrentVisualAltitude") ?? 99f) : 99f;
+            _chkScoutCrashDeath = isDead && sState == "Dead" && crashAlt <= 0.30f;
+            _log.AppendLine($"[DEATH] ScoutDead={isDead} State={sState} CrashAlt={crashAlt:F2}m Ok={_chkScoutCrashDeath}");
+
+            Vector3 sPos = (Vector3)(GetMember(_scout, "VisualWorldPosition") ?? Vector3.zero);
+            CaptureLookAt(sPos + Vector3.up * 0.3f, new Vector3(-5.5f, 6.0f, -5.5f), "native_drone_04_base01_crashed.png");
+
+            bool allPass = _exceptions == 0 && _errors == 0 &&
+                           _chkSpawned && _chkFlightJitter && _chkCrabIk &&
+                           _chkHitAndSquadAlert && _chkDroneDamagedPlayer && _chkScoutCrashDeath;
+            Finish(allPass);
+        }
+    }
+
+    private static float ComputePositionSpan(List<Vector3> pts)
+    {
+        if (pts.Count < 2) return 0f;
+        Vector3 min = pts[0], max = pts[0];
+        for (int i = 1; i < pts.Count; i++) { min = Vector3.Min(min, pts[i]); max = Vector3.Max(max, pts[i]); }
+        return (max - min).magnitude;
+    }
+
+    private static float ComputeAngleSpan(List<Vector3> eulers)
+    {
+        if (eulers.Count < 2) return 0f;
+        float minX = 999f, maxX = -999f, minZ = 999f, maxZ = -999f;
+        for (int i = 0; i < eulers.Count; i++)
+        {
+            float x = Mathf.DeltaAngle(0f, eulers[i].x);
+            float z = Mathf.DeltaAngle(0f, eulers[i].z);
+            if (x < minX) minX = x; if (x > maxX) maxX = x;
+            if (z < minZ) minZ = z; if (z > maxZ) maxZ = z;
+        }
+        return (maxX - minX) + (maxZ - minZ);
+    }
+
+    private static void CaptureDefaultMainCam(string fileName)
+    {
+        object camSys = GetMember(_battle, "CameraSystemController");
+        Camera cam = (GetMember(camSys, "LocationCamera") as Camera) ?? Camera.main;
+        if (cam == null) return;
+        var prevRt = cam.targetTexture;
+        var rt = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
+        cam.targetTexture = rt;
+        cam.Render();
+        RenderTexture.active = rt;
+        var tex = new Texture2D(1280, 720, TextureFormat.RGB24, false);
+        tex.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0);
+        tex.Apply();
+        cam.targetTexture = prevRt;
+        RenderTexture.active = null;
+        rt.Release();
+        UnityEngine.Object.DestroyImmediate(rt);
+        File.WriteAllBytes(Path.Combine(ArtifactDir, fileName), tex.EncodeToPNG());
+        UnityEngine.Object.DestroyImmediate(tex);
+    }
+
+    private static void CaptureLookAt(Vector3 focus, Vector3 offset, string fileName)
+    {
+        object camSys = GetMember(_battle, "CameraSystemController");
+        Camera cam = (GetMember(camSys, "LocationCamera") as Camera) ?? Camera.main;
+        if (cam == null) return;
+        Vector3 prevPos = cam.transform.position;
+        Quaternion prevRot = cam.transform.rotation;
+        var prevRt = cam.targetTexture;
+
+        var rt = new RenderTexture(1280, 720, 24, RenderTextureFormat.ARGB32);
+        cam.transform.position = focus + offset;
+        cam.transform.LookAt(focus);
+        cam.targetTexture = rt;
+        cam.Render();
+        RenderTexture.active = rt;
+        var tex = new Texture2D(1280, 720, TextureFormat.RGB24, false);
+        tex.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0);
+        tex.Apply();
+
+        cam.targetTexture = prevRt;
+        cam.transform.position = prevPos;
+        cam.transform.rotation = prevRot;
+        RenderTexture.active = null;
+        rt.Release();
+        UnityEngine.Object.DestroyImmediate(rt);
+        File.WriteAllBytes(Path.Combine(ArtifactDir, fileName), tex.EncodeToPNG());
+        UnityEngine.Object.DestroyImmediate(tex);
+    }
+
+    private static void Finish(bool allPass)
+    {
+        _log.AppendLine();
+        _log.AppendLine($"SUMMARY: {(allPass ? "ALL_PASS" : "FAILED")}");
+        _log.AppendLine($"Exceptions={_exceptions} Errors={_errors}");
+        _log.AppendLine($"Spawned={_chkSpawned} FlightJitter={_chkFlightJitter} CrabIK={_chkCrabIk} HitAndSquadAlert={_chkHitAndSquadAlert} DroneDamagedPlayer={_chkDroneDamagedPlayer} ScoutCrashDeath={_chkScoutCrashDeath}");
+        File.WriteAllText(ReportPath, _log.ToString());
+        if (File.Exists(SentinelPath)) File.Delete(SentinelPath);
+        _active = false;
+        Application.logMessageReceived -= OnLog;
+        int exitCode = allPass ? 0 : 1;
+        EditorApplication.delayCall += () => EditorApplication.Exit(exitCode);
+    }
+}
