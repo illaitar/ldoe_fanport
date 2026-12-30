@@ -337,10 +337,7 @@ namespace Assets.Core.Game.Battle.Builder
         // PORTED_RVA: 0x4bf4d50
         private void OnSelectedUI(Selection<UiState> self, UiState olditem, UiState newitem)
         {
-            if (newitem != UiState.Builder)
-            {
-                ChangeBuilderMode(false);
-            }
+            ChangeBuilderMode(newitem == UiState.Builder);
         }
 
         // PORTED_RVA: 0x4bf5454
@@ -596,17 +593,23 @@ namespace Assets.Core.Game.Battle.Builder
         // PORTED_RVA: 0x4bf7758
         private void OnSwipe(TouchControllerGesture gesture)
         {
-            if (!_canDragCamera || TouchController.IsFingerOverUIElement(gesture.FingerId))
+            if (!TouchController.IsAnyFingerOverUIElement())
             {
-                _swipeVector = Vector2.zero;
-                return;
+                if (_canDragCamera)
+                {
+                    _swipeVector = gesture.SwipeVector / Screen.height;
+                }
             }
-            _swipeVector = gesture.SwipeVector;
+            else
+            {
+                _canDragCamera = false;
+            }
         }
 
         // PORTED_RVA: 0x4bf77f4
         private void OnSwipeEnd(TouchControllerGesture gesture)
         {
+            _canDragCamera = true;
             _swipeVector = Vector2.zero;
         }
 
@@ -618,39 +621,65 @@ namespace Assets.Core.Game.Battle.Builder
                 return;
             }
 
-            if (HasDraft)
+            if (gesture.TouchInfo != null && gesture.TouchInfo.StartedOverUI)
             {
                 return;
             }
 
-            StructureType selectionType = GetSelectionType();
-            StructureType raycastType = GetRaycastType();
-            BuilderSelector selector = ScreenSelection(gesture.Position, selectionType, raycastType, true);
-            if (!selector.DirectCoords.HasValue)
-            {
-                return;
-            }
+            bool useOriginalGridType = _draftStructureController != null
+                && _draftStructureController.StructureView.StructureType == StructureType.WallDecor;
 
-            BuilderCellCoords coords = selector.DirectCoords.Value;
-            BuilderGrid grid = _grids[selector.Type];
-            if (HasMovedStructure)
+            BuilderSelector selector = ScreenSelection(gesture.Position, GetSelectionType(), GetRaycastType(), useOriginalGridType);
+
+            switch (selector.Type)
             {
-                if (selector.Type != _movedSourceStructureController.StructureView.StructureType)
-                {
-                    return;
-                }
-                if (grid.CheckAvailable(coords, true, _movedSourceCoords))
-                {
-                    MoveDraft(coords);
-                }
-            }
-            else if (grid.GridContainsElement(coords))
-            {
-                SelectStructure(coords, grid);
-            }
-            else
-            {
-                DeselectStructure();
+                case StructureType.None:
+                    DeselectStructure(true);
+                    if (selector.DirectCoords.HasValue)
+                    {
+                        _startCoords = selector.DirectCoords;
+                        if (_draftStructureController != null)
+                        {
+                            _selectCoords = _startCoords.Value;
+                            MoveDraft(_selectCoords);
+                        }
+                    }
+                    break;
+                case StructureType.Foundation:
+                    if (selector.DirectCoords.HasValue)
+                    {
+                        _selectCoords = selector.DirectCoords.Value;
+                        SelectStructure(_selectCoords, BuilderGridFoundation);
+                        SetFollowPosition(_selectCoords, BuilderGridFoundation);
+                    }
+                    break;
+                case StructureType.Wall:
+                    if (selector.DirectCoords.HasValue)
+                    {
+                        _selectCoords = selector.DirectCoords.Value;
+                        SelectStructure(_selectCoords, BuilderGridWall);
+                        SetFollowPosition(_selectCoords, BuilderGridWall);
+                    }
+                    break;
+                case StructureType.Furniture:
+                    if (selector.DirectCoords.HasValue)
+                    {
+                        _selectCoords = selector.DirectCoords.Value;
+                        SelectStructure(_selectCoords, BuilderGridFurniture);
+                        SetFollowPosition(_selectCoords, BuilderGridFurniture);
+                    }
+                    break;
+                case StructureType.WallDecor:
+                    if (selector.DirectCoords.HasValue)
+                    {
+                        _selectCoords = selector.DirectCoords.Value;
+                        if (!MoveDraft(_selectCoords))
+                        {
+                            SelectStructure(_selectCoords, BuilderGridWallDecor);
+                            SetFollowPosition(_selectCoords, BuilderGridWallDecor);
+                        }
+                    }
+                    break;
             }
 
             BuilderItemSelected?.Invoke(selector);
@@ -873,25 +902,38 @@ namespace Assets.Core.Game.Battle.Builder
             _delayBuilder = null;
         }
 
+        private static BuilderStructureControllerBase ResolveStructureController(Collider collider)
+        {
+            if (collider == null)
+            {
+                return null;
+            }
+            BuilderCollider builderCollider = collider.GetComponent<BuilderCollider>();
+            if (builderCollider != null && builderCollider.Controller != null)
+            {
+                return builderCollider.Controller;
+            }
+            return collider.GetComponentInParent<BuilderStructureControllerBase>();
+        }
+
         // PORTED_RVA: 0x4bf7cd0
         private BuilderSelector ScreenSelection(Vector2 screenPosition, StructureType gridType, StructureType raycastType = 0, bool useOriginalGridType = false)
         {
-            if (raycastType == 0)
-            {
-                raycastType = gridType;
-            }
-
             RaycastHit? hit = ScreenRaycast(screenPosition, raycastType);
-            if (CheckToSelect(hit))
+            if (hit.HasValue && CheckToSelect(hit))
             {
-                BuilderStructureControllerBase controller = hit.Value.collider.GetComponentInParent<BuilderStructureControllerBase>();
+                BuilderStructureControllerBase controller = ResolveStructureController(hit.Value.collider);
                 if (controller != null)
                 {
-                    StructureType resolvedType = useOriginalGridType ? controller.StructureView.StructureType : gridType;
-                    BuilderGrid grid = _grids[resolvedType];
-                    BuilderCellCoords directCoords = grid.GetGridCellCoords(controller.transform.position);
-                    BuilderCellCoords? freeCoords = grid.GetFreeCellCoords(directCoords);
-                    return new BuilderSelector(resolvedType, directCoords, freeCoords);
+                    StructureType resolvedType = useOriginalGridType ? gridType : controller.StructureView.StructureType;
+                    if (_grids.TryGetValue(resolvedType, out BuilderGrid grid))
+                    {
+                        BuilderCellCoords cellCoords = grid.GetGridCellCoords(controller.Container.UseTransform.position);
+                        bool needCheckFreeSpace = gridType == StructureType.WallDecor && _draftStructureController != null;
+                        BuilderCellCoords? directCoords = grid.GetDirectCellCoords(cellCoords, needCheckFreeSpace, _movedSourceCoords);
+                        BuilderCellCoords? freeCoords = grid.GetFreeCellCoords(cellCoords);
+                        return new BuilderSelector(resolvedType, directCoords, freeCoords);
+                    }
                 }
             }
 
@@ -906,13 +948,18 @@ namespace Assets.Core.Game.Battle.Builder
                 return false;
             }
 
-            BuilderStructureControllerBase structure = resultHit.Value.collider.GetComponentInParent<BuilderStructureControllerBase>();
-            if (structure == null)
+            BuilderStructureControllerBase structure = ResolveStructureController(resultHit.Value.collider);
+            if (structure == null || structure.Building == null || structure.Building.Description == null)
             {
                 return false;
             }
 
-            return !CheckBuildingFilterContainsItem(structure.StructureView.Id);
+            if (_buildingFilterList == null || _buildingFilterList.Count == 0)
+            {
+                return true;
+            }
+
+            return _buildingFilterList.Contains(structure.Building.Description.Id);
         }
 
         // PORTED_RVA: 0x4bfa02c
@@ -924,16 +971,16 @@ namespace Assets.Core.Game.Battle.Builder
         // PORTED_RVA: 0x4bf9ef0
         private BuilderSelector ScreenToGroundPlane(Vector2 screenPosition, StructureType gridType)
         {
-            Vector3 groundPoint = GetScreenPointOnGround(screenPosition);
-            BuilderGrid grid = _grids[gridType];
-            BuilderCellCoords directCoords = grid.GetGridCellCoords(groundPoint);
-            if (!grid.CheckCellCoordsInBorders(directCoords))
+            if ((int)gridType < 2 || !_grids.TryGetValue(gridType, out BuilderGrid grid))
             {
-                return default;
+                return new BuilderSelector(StructureType.None, null, null);
             }
 
-            BuilderCellCoords? freeCoords = grid.GetFreeCellCoords(directCoords);
-            return new BuilderSelector(gridType, directCoords, freeCoords);
+            Vector3 groundPoint = GetScreenPointOnGround(screenPosition);
+            BuilderCellCoords cellCoords = grid.GetGridCellCoords(groundPoint);
+            BuilderCellCoords? directCoords = grid.GetDirectCellCoords(cellCoords, true, _movedSourceCoords);
+            BuilderCellCoords? freeCoords = grid.GetFreeCellCoords(cellCoords);
+            return new BuilderSelector(StructureType.None, directCoords, freeCoords);
         }
 
         // PORTED_RVA: 0x4bfa084
@@ -1020,28 +1067,25 @@ namespace Assets.Core.Game.Battle.Builder
                 return _draftStructureController.StructureView.StructureType;
             }
 
-            if (_builderTabSelection?.Item != null && _builderTabSelection.Item.Description.Id == "foundation")
+            if (_selectedStructureController != null)
             {
-                return StructureType.Foundation;
+                return _selectedStructureController.StructureView.StructureType;
             }
 
-            return StructureType.Furniture;
+            return StructureType.None;
         }
 
         // PORTED_RVA: 0x4bf7c3c
         private StructureType GetRaycastType()
         {
-            if (_draftStructureController != null)
+            if (_draftStructureController == null)
             {
-                return _draftStructureController.StructureView.StructureType;
+                return StructureType.All;
             }
 
-            if (_builderTabSelection?.Item != null && _builderTabSelection.Item.Description.Id == "wall")
-            {
-                return StructureType.Wall;
-            }
-
-            return StructureType.None;
+            return _draftStructureController.StructureView.StructureType == StructureType.WallDecor
+                ? StructureType.Wall
+                : StructureType.None;
         }
 
         // PORTED_RVA: 0x4bf95f8
@@ -1921,16 +1965,23 @@ namespace Assets.Core.Game.Battle.Builder
         // PORTED_RVA: 0x4bf9a98
         private RaycastHit? ScreenRaycast(Vector2 screenPosition, StructureType raycastType)
         {
+            if (raycastType == StructureType.None)
+            {
+                return null;
+            }
+
             Ray ray = BattleController.CameraSystemController.LocationCamera.ScreenPointToRay(screenPosition);
-            RaycastHit[] hits = Physics.RaycastAll(ray, 100f, _builderLayerMask);
+            RaycastHit[] hits = Physics.RaycastAll(ray, float.MaxValue, _builderLayerMask);
             RaycastHit? bestHit = null;
             float bestDist = float.MaxValue;
 
             for (int i = 0; i < hits.Length; i++)
             {
                 RaycastHit hit = hits[i];
-                BuilderStructureControllerBase structure = hit.collider.GetComponentInParent<BuilderStructureControllerBase>();
-                if (structure != null && structure.StructureView.StructureType == raycastType && hit.distance < bestDist)
+                BuilderStructureControllerBase structure = ResolveStructureController(hit.collider);
+                if (structure != null
+                    && (raycastType == StructureType.All || structure.StructureView.StructureType == raycastType)
+                    && hit.distance < bestDist)
                 {
                     bestDist = hit.distance;
                     bestHit = hit;
@@ -2059,6 +2110,11 @@ namespace Assets.Core.Game.Battle.Builder
                     return await CompleteFoundationBuild(structureView, gradeIndex, selectCoords, builderModel);
                 case StructureType.Wall:
                     return await CompleteWallBuild(structureView, gradeIndex, selectCoords, builderModel);
+                case StructureType.Furniture:
+                {
+                    var furnitureResult = await CompleteFurnitureBuildingInModel(structureView, rotateIndex, selectCoords);
+                    return (furnitureResult.Item1, furnitureResult.Item2, default);
+                }
                 case StructureType.WallDecor:
                     return await CompleteWallDecorBuild(structureView, selectCoords, builderModel);
                 default:

@@ -458,7 +458,7 @@ namespace Assets.Core.Game.Battle.Touch
             _defaultTouch = new TouchInfo(0, Vector2.zero, false);
             _touchInfos = new Dictionary<int, TouchInfo>();
             _inputTouchesKeeper = new InputTouchesKeeper();
-            _swipeMinimalDistance = 0.01f;
+            _swipeMinimalDistance = Application.isMobilePlatform ? 0.025f : 0.01f;
             _distanceFromHeight = true;
         }
 
