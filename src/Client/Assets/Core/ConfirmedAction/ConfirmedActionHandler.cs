@@ -72,6 +72,12 @@ namespace Assets.Core.ConfirmedAction
             global::Framework.Legacy.Core.Either.IEither<global::Framework.Legacy.Core.Value.IValue, global::Framework.Legacy.Core.Value.IValue> result = global::Models.Extensions.ValueExtensions.Consts.EmptyLeft;
             try
             {
+                if (_requestManager?.BtlConnection?.UdpHost?.UdpUserWrapper == null)
+                {
+                    return new global::Framework.Legacy.Core.Either.Left<global::Framework.Legacy.Core.Value.IValue, global::Framework.Legacy.Core.Value.IValue>(
+                        new global::Framework.Legacy.Core.Value.StringValue("offline"));
+                }
+
                 while (result.IsLeft)
                 {
                     result = await global::Client.Helpers.CoopSyncHelper.SendMessage(_requestManager, confirmationMessage, global::Client.Helpers.CoopSyncHelper.MessageTarget.User);

@@ -48,6 +48,10 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Reward
             {
                 return;
             }
+            if (GameManager.Instance?.RequestManager?.BtlConnection?.UdpHost?.UdpUserWrapper == null)
+            {
+                return;
+            }
             int attempt = 0;
             string version = Guid.NewGuid().ToString();
             GetResourceCausedByCoopLimitMessage message = new GetResourceCausedByCoopLimitMessage(

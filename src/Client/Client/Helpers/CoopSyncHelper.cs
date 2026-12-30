@@ -188,15 +188,23 @@ namespace Client.Helpers
         // PORTED_RVA: 0x4eb6430
         public static global::Framework.Legacy.Core.Awaiter.IAwaiter<global::Framework.Legacy.Core.Either.IEither<global::Framework.Legacy.Core.Value.IValue, global::Framework.Legacy.Core.Value.IValue>> SendMessage(global::Assets.Core.Manager.GameManager manager, global::Framework.Legacy.Core.Message.IMessage message, global::Client.Helpers.CoopSyncHelper.MessageTarget target)
         {
-            return SendMessage(manager.RequestManager, message, target);
+            return SendMessage(manager?.RequestManager, message, target);
         }
 
         // PORTED_RVA: 0x4eb6444
         public static async global::Framework.Legacy.Core.Awaiter.IAwaiter<global::Framework.Legacy.Core.Either.IEither<global::Framework.Legacy.Core.Value.IValue, global::Framework.Legacy.Core.Value.IValue>> SendMessage(global::Assets.Core.Manager.RequestManager requestManager, global::Framework.Legacy.Core.Message.IMessage message, global::Client.Helpers.CoopSyncHelper.MessageTarget target)
         {
-            global::LdoeClient.Network.IUdpWrapper wrapper = target == global::Client.Helpers.CoopSyncHelper.MessageTarget.User
-                ? requestManager.BtlConnection.UdpHost.UdpUserWrapper
-                : requestManager.BtlConnection.UdpHost.UdpBattleWrapper;
+            var udpHost = requestManager?.BtlConnection?.UdpHost;
+            global::LdoeClient.Network.IUdpWrapper wrapper = udpHost == null
+                ? null
+                : (target == global::Client.Helpers.CoopSyncHelper.MessageTarget.User
+                    ? udpHost.UdpUserWrapper
+                    : udpHost.UdpBattleWrapper);
+            if (wrapper == null)
+            {
+                return new global::Framework.Legacy.Core.Either.Left<global::Framework.Legacy.Core.Value.IValue, global::Framework.Legacy.Core.Value.IValue>(
+                    new global::Framework.Legacy.Core.Value.StringValue("offline"));
+            }
             global::LdoeClient.Callbacks.AsyncCallbacks callbacks = new global::LdoeClient.Callbacks.AsyncCallbacks();
             wrapper.SendMessage(message, callbacks);
             global::Framework.Legacy.Core.Either.IEither<global::Framework.Legacy.Core.Value.IValue, global::Framework.Legacy.Core.Value.IValue> result = await callbacks.GetResultAsync();
