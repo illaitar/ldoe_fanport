@@ -42,6 +42,7 @@ namespace Assets.Core.Game.Battle.ArcDrones
 
         public int AttacksDelivered { get; private set; }
         public int HitsReceived { get; private set; }
+        public bool UsingAi3dModel { get; private set; }
         public Vector3 VisualWorldPosition =>
             _rigRoot != null ? _rigRoot.transform.position :
             (LdoeController != null && LdoeController.CharacterContainer != null && LdoeController.CharacterContainer.Transfrom != null
@@ -170,11 +171,32 @@ namespace Assets.Core.Game.Battle.ArcDrones
 
         private void BuildMinimalProceduralRig()
         {
-            EnsureMaterials();
             Transform parent = LdoeController.CharacterContainer != null && LdoeController.CharacterContainer.Transfrom != null
                 ? LdoeController.CharacterContainer.Transfrom
                 : transform;
 
+            string resPath = Archetype == NativeDroneArchetype.FlyingScout
+                ? "ArcDrones/ArcDrone1_Visual"
+                : "ArcDrones/ArcCrab1_Visual";
+
+            GameObject prefab = Resources.Load<GameObject>(resPath);
+            if (prefab != null)
+            {
+                _rigRoot = UnityEngine.Object.Instantiate(prefab, parent, false);
+                _rigRoot.name = Archetype == NativeDroneArchetype.FlyingScout ? "NativeArcDrone_ScoutRig" : "NativeArcDrone_CrabRig";
+                _rigRoot.transform.localPosition = Vector3.zero;
+                _rigRoot.transform.localRotation = Quaternion.identity;
+                UsingAi3dModel = true;
+
+                if (Archetype == NativeDroneArchetype.FlyingScout)
+                    BindAi3dFlyingRig(_rigRoot);
+                else
+                    BindAi3dCrabRig(_rigRoot);
+                return;
+            }
+
+            // Fallback only if Resources prefab is missing
+            EnsureMaterials();
             _rigRoot = new GameObject(Archetype == NativeDroneArchetype.FlyingScout ? "NativeArcDrone_ScoutRig" : "NativeArcDrone_CrabRig");
             _rigRoot.transform.SetParent(parent, false);
             _rigRoot.transform.localPosition = Vector3.zero;
@@ -184,6 +206,70 @@ namespace Assets.Core.Game.Battle.ArcDrones
                 BuildMinimalFlyingRig(_rigRoot);
             else
                 BuildMinimalCrabRig(_rigRoot);
+        }
+
+        private void BindAi3dFlyingRig(GameObject root)
+        {
+            Transform hullPivot = root.transform.Find("HullPivot");
+            if (hullPivot == null) hullPivot = root.transform;
+
+            List<Transform> rotors = new List<Transform>(4);
+            for (int i = 0; i < 4; i++)
+            {
+                Transform r = hullPivot.Find("RotorDisc_" + i);
+                if (r != null) rotors.Add(r);
+            }
+            Transform eye = hullPivot.Find("EyeGimbal");
+
+            FlightAnim = root.AddComponent<NativeDroneFlightAnim>();
+            FlightAnim.HullPivot = hullPivot;
+            FlightAnim.RotorDiscs = rotors.ToArray();
+            FlightAnim.SensorGimbal = eye;
+            FlightAnim.HoverAltitude = 1.75f;
+        }
+
+        private void BindAi3dCrabRig(GameObject root)
+        {
+            Transform chassisPivot = root.transform.Find("ChassisPivot");
+            if (chassisPivot == null) chassisPivot = root.transform;
+
+            string[] legNames = { "Leg_FL", "Leg_FR", "Leg_RL", "Leg_RR" };
+            int[] groups = { 0, 1, 1, 0 };
+            Vector3[] restFeet =
+            {
+                new Vector3(-0.98f, 0f,  0.76f),
+                new Vector3( 0.98f, 0f,  0.76f),
+                new Vector3(-0.98f, 0f, -0.76f),
+                new Vector3( 0.98f, 0f, -0.76f),
+            };
+
+            NativeCrabProceduralRig.LegSlot[] slots = new NativeCrabProceduralRig.LegSlot[4];
+            for (int i = 0; i < 4; i++)
+            {
+                string ln = legNames[i];
+                Transform hip = chassisPivot.Find(ln + "_Hip");
+                Transform coxa = hip != null ? hip.Find(ln + "_CoxaPivot") : null;
+                Transform femur = coxa != null ? coxa.Find(ln + "_FemurPivot") : null;
+                Transform tibia = femur != null ? femur.Find(ln + "_TibiaPivot") : null;
+
+                slots[i] = new NativeCrabProceduralRig.LegSlot
+                {
+                    HipSocket = hip,
+                    Coxa = coxa,
+                    Femur = femur,
+                    Tibia = tibia,
+                    RestOffsetLocal = restFeet[i],
+                    GaitGroup = groups[i]
+                };
+            }
+
+            CrabRig = root.AddComponent<NativeCrabProceduralRig>();
+            CrabRig.ChassisPivot = chassisPivot;
+            CrabRig.Legs = slots;
+            CrabRig.FemurLength = 0.55f;
+            CrabRig.TibiaLength = 0.72f;
+            CrabRig.NominalRideHeight = 0.56f;
+            CrabRig.InitializeFeet();
         }
 
         private void BuildMinimalFlyingRig(GameObject root)

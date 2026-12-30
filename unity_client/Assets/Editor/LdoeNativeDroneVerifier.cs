@@ -50,6 +50,7 @@ public static class LdoeNativeDroneVerifier
     [MenuItem("LDOE/ARC Drones/Verify Native Drones in Base_01 (PlayMode)")]
     public static void RunVerification()
     {
+        LdoeNativeDroneAssetBuilder.BuildNativeDronePrefabs();
         File.WriteAllText(SentinelPath, DateTime.UtcNow.ToString("O"));
         EditorSceneManager.OpenScene("Assets/Scenes/Start.unity", OpenSceneMode.Single);
         EditorApplication.isPlaying = true;
@@ -202,10 +203,12 @@ public static class LdoeNativeDroneVerifier
                     else if (arch == "ProceduralCrab") _crab = a as Component;
                 }
             }
-            _chkSpawned = _scout != null && _crab != null;
+            bool scoutAi3d = (bool)(GetMember(_scout, "UsingAi3dModel") ?? false);
+            bool crabAi3d = (bool)(GetMember(_crab, "UsingAi3dModel") ?? false);
+            _chkSpawned = _scout != null && _crab != null && scoutAi3d && crabAi3d;
             object scoutModel = GetMember(_scout, "Model");
             object crabModel = GetMember(_crab, "Model");
-            _log.AppendLine($"[SPAWN] ActiveAgents={cnt} Scout={_scout != null} Crab={_crab != null} ScoutPos={GetMember(scoutModel, "Position")} CrabPos={GetMember(crabModel, "Position")}");
+            _log.AppendLine($"[SPAWN] ActiveAgents={cnt} Scout={_scout != null}(AI3D={scoutAi3d}) Crab={_crab != null}(AI3D={crabAi3d}) ScoutPos={GetMember(scoutModel, "Position")} CrabPos={GetMember(crabModel, "Position")}");
             if (!_chkSpawned)
             {
                 Finish(false);
