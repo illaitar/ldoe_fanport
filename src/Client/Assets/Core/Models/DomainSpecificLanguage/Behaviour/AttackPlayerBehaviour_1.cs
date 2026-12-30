@@ -66,26 +66,30 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour
             _battleContext = battleContext;
 
             float charTargetDist = Vector3.Distance(_character.Position, _playerCharacter.Position);
-            if (CheckPlayerDetected(distance, _character) && health.GetAmount() > 0.0 && _character.States["default"].Activated)
+            if (CheckPlayerDetected(charTargetDist, _character) && health.GetAmount() > 0.0)
             {
-                float rangeWithOffset = attackRange + 0.3f;
-                if (distance >= rangeWithOffset)
+                if (_character.States["default"].Activated)
                 {
-                    ActualProperty<Bounds> bounds = _playerCharacter.GetProperty<ActualProperty<Bounds>>("bounds");
-                    Vector3 delta = _character.Position - _playerCharacter.Position;
-                    float mag = delta.magnitude;
-                    float t = (float)(((double)mag - rangeWithOffset) / mag);
-                    Vector3 point = delta * t + _playerCharacter.Position;
-                    if (!bounds.Value.Contains(point))
+                    float rangeWithOffset = attackRange + 0.3f;
+                    if (distance >= rangeWithOffset)
                     {
-                        ILocationAction moveAction = GetMoveAction(player, battleContext);
-                        moveAction.OnComplete += ActionOnCompleted;
-                        location.Actions.AddAction(moveAction);
-                        return;
+                        ActualProperty<Bounds> bounds = _playerCharacter.GetProperty<ActualProperty<Bounds>>("bounds");
+                        Vector3 delta = _character.Position - _playerCharacter.Position;
+                        float mag = delta.magnitude;
+                        float t = (float)(((double)mag - rangeWithOffset) / mag);
+                        Vector3 point = delta * t + _playerCharacter.Position;
+                        if (!bounds.Value.Contains(point))
+                        {
+                            ILocationAction moveAction = GetMoveAction(player, battleContext);
+                            moveAction.OnComplete += ActionOnCompleted;
+                            location.Actions.AddAction(moveAction);
+                            return;
+                        }
                     }
+
+                    MakeAttackAction(_character, _playerCharacter, _player);
                 }
 
-                MakeAttackAction(_character, _playerCharacter, _player);
                 return;
             }
 
@@ -109,7 +113,9 @@ namespace Assets.Core.Models.DomainSpecificLanguage.Behaviour
         private void ActionOnCompleted(ILocationAction action)
         {
             action.OnComplete -= ActionOnCompleted;
-            if (((AIFollowTargetLocationAction)action).Followed)
+            bool followed = (action is FollowAbstractLocationAction follow && follow.Followed) ||
+                            (action is HDFollowAbstractLocationAction hdFollow && hdFollow.Followed);
+            if (followed)
             {
                 MakeAttackAction(_character, _playerCharacter, _player);
             }

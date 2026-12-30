@@ -131,6 +131,14 @@ namespace Assets.Core.Any
                 uiCam.cullingMask |= uiPointsCam.cullingMask;
                 uiPointsCam.enabled = false;
                 stack.Remove(uiPointsCam);
+                CameraDrag[] drags = UnityEngine.Object.FindObjectsByType<CameraDrag>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                for (int i = 0; i < drags.Length; i++)
+                {
+                    if (drags[i] != null && drags[i].PointsCamera == uiPointsCam)
+                    {
+                        drags[i].PointsCamera = null;
+                    }
+                }
             }
 
             // Merge identical perspective CloudsCamera into IconsCamera on GlobalMap (-1 full URP pass/frame)
