@@ -147,7 +147,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions
             _avatarDescription = Character.AvatarDescription;
             _weaponStack = Character.WeaponStack as WeaponInventoryStack;
             WeaponAttackArguments = StatsCalculatorHelper.GetWeaponAttackArguments(Character, Target);
-            WeaponAttackArguments.AddDouble("danger_level", _weaponDescription.Danger.Generate(_player));
+            WeaponAttackArguments.AddDouble("danger_level", _weaponDescription.Danger.Generate(_player, WeaponAttackArguments));
             _cancelState = Character.States["cancel_action"];
             _cancelState.Changed += OnCancelChanged;
         }
@@ -499,7 +499,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions
         protected int HitTargetBehaviour(CharacterModel target, Vector3 sourcePosition, WeaponDescription weaponDescription, int hitState, bool critical, bool needSelfReward = true)
         {
             WeaponAttackArguments.Set("target", target);
-            WeaponAttackArguments.Set("cleanliness_penalty", weaponDescription.CleanlinessPenalty.Generate(Character));
+            WeaponAttackArguments.Set("cleanliness_penalty", weaponDescription.CleanlinessPenalty.Generate(_player));
             int damage = CalculateDamage(weaponDescription, target, critical);
             WeaponAttackArguments.Set("damage", damage);
             weaponDescription.TargetReward.Award(target, WeaponAttackArguments);

@@ -79,7 +79,7 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions
             CastCompleted = false;
             _weaponDescription = _context.References.Weapons[description.WeaponId];
             WeaponAttackArguments = StatsCalculatorHelper.GetWeaponAttackArguments(Character, Target);
-            WeaponAttackArguments.Set("danger_level", _weaponDescription.Danger.Generate(_player));
+            WeaponAttackArguments.Set("danger_level", _weaponDescription.Danger.Generate(_player, WeaponAttackArguments));
         }
 
         // PORTED_RVA: 0x813e518
