@@ -109,13 +109,6 @@ namespace Assets.Core.Game.Battle.Location.Generation
             }
             if (_dissolveRenderer != null)
             {
-                if (_materialPropertyBlock == null)
-                {
-                    _materialPropertyBlock = new MaterialPropertyBlock();
-                }
-                _dissolveRenderer.GetPropertyBlock(_materialPropertyBlock);
-                _materialPropertyBlock.SetFloat(DissolveProperty, 0f);
-                _dissolveRenderer.SetPropertyBlock(_materialPropertyBlock);
                 _dissolveRendererShadowCastingMode = _dissolveRenderer.shadowCastingMode;
             }
             foreach (PhysicalCollisionController physicalCollisionController in Container.PhysicalCollisionControllers)
@@ -135,6 +128,7 @@ namespace Assets.Core.Game.Battle.Location.Generation
             ControllerTag = "resource";
             UpdateBounds();
             IsInitialized = true;
+            enabled = _dissolved;
         }
 
         // PORTED_RVA: 0x4ad3cf0
@@ -167,6 +161,7 @@ namespace Assets.Core.Game.Battle.Location.Generation
             _isDisolve = false;
             _dissolved = false;
             _isDissolveOverride = false;
+            enabled = false;
             _dissolveTimer = 0f;
             _dissolveElapsedTime = 0f;
             _isDissolveRendererShadowDisabled = false;
@@ -288,6 +283,7 @@ namespace Assets.Core.Game.Battle.Location.Generation
         private void SetDissolved(bool dissolved)
         {
             _dissolved = dissolved;
+            enabled = dissolved;
             if (dissolved)
             {
                 _dissolveElapsedTime = 0f;
@@ -369,9 +365,18 @@ namespace Assets.Core.Game.Battle.Location.Generation
         // PORTED_RVA: 0x4ad4d64
         private void SetDissolveValue(float value)
         {
-            if (_dissolveRenderer == null || _materialPropertyBlock == null)
+            if (_dissolveRenderer == null)
             {
                 return;
+            }
+            if (value <= 0f)
+            {
+                _dissolveRenderer.SetPropertyBlock(null);
+                return;
+            }
+            if (_materialPropertyBlock == null)
+            {
+                _materialPropertyBlock = new MaterialPropertyBlock();
             }
             _dissolveRenderer.GetPropertyBlock(_materialPropertyBlock);
             _materialPropertyBlock.SetFloat(DissolveProperty, value);

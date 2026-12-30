@@ -46,6 +46,14 @@ namespace Assets.Core.Any
         // PORTED_RVA: 0x5328838
         public bool IsPlaying => _currentSfx.HasValue && _currentSfx.Value.HasParticle && _currentSfx.Value.ParticleSystem.isPlaying;
 
+        private void Awake()
+        {
+            if (!AutoDestruction || !_currentSfx.HasValue)
+            {
+                enabled = false;
+            }
+        }
+
         // PORTED_RVA: 0x5328994
         public virtual async void Play(Transform parentTransform = null)
         {
@@ -78,6 +86,10 @@ namespace Assets.Core.Any
             }
 
             _destructionDelayTimer = DestructionDelay;
+            if (AutoDestruction)
+            {
+                enabled = true;
+            }
         }
 
         // PORTED_RVA: 0x5328a54
@@ -122,11 +134,16 @@ namespace Assets.Core.Any
                     _destructionDelayTimer -= Time.deltaTime;
                 }
             }
+            else
+            {
+                enabled = false;
+            }
         }
 
         // PORTED_RVA: 0x5328f14
         public virtual void Stop(float time = 0f)
         {
+            enabled = false;
             foreach (SfxObject sfx in _usedStillAliveSfxs.Values.Where(sfx => sfx.Root != null))
             {
                 Destroy(sfx.Root, time);

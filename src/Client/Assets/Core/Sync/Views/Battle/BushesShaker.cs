@@ -5,6 +5,12 @@ namespace Assets.Core.Sync.Views.Battle
 {
     public class BushesShaker
     {
+        private static readonly int MainTexId = global::UnityEngine.Shader.PropertyToID("_MainTex");
+        private static readonly int StepTexStId = global::UnityEngine.Shader.PropertyToID("_StepTex_ST");
+        private static readonly int StepTexId = global::UnityEngine.Shader.PropertyToID("_StepTex");
+        private static readonly int GrassTintColorId = global::UnityEngine.Shader.PropertyToID("_GrassTintColor");
+        private static readonly int LocationSizeId = global::UnityEngine.Shader.PropertyToID("_LocationSize");
+
         // PORTED_RVA: 0x54b1fdc
         public BushesShaker()
         {
@@ -82,10 +88,9 @@ namespace Assets.Core.Sync.Views.Battle
             grassMaterial.SetVector("_LocationSize", locationSize);
         }
 
-        // PORTED_RVA: 0x54b1a64
-        public void SetCharactersSinglePlayer(global::System.Collections.Generic.IReadOnlyList<global::Assets.Core.Models.Characters.CharacterModel> characters, global::System.ValueTuple<int, int>[] hashes, global::UnityEngine.Vector2 locationSize, ref global::UnityEngine.RenderTexture renderTexture, ref global::UnityEngine.Material grassMaterial, ref global::UnityEngine.Material stepMaterial, ref global::UnityEngine.Color grassMultiplyColor)
+        public void UpdateStepTextureSinglePlayer(global::System.Collections.Generic.IReadOnlyList<global::Assets.Core.Models.Characters.CharacterModel> characters, global::System.ValueTuple<int, int>[] hashes, global::UnityEngine.Vector2 locationSize, ref global::UnityEngine.RenderTexture renderTexture, ref global::UnityEngine.Material stepMaterial)
         {
-            if (grassMaterial == null)
+            if (renderTexture == null || stepMaterial == null || hashes == null)
             {
                 return;
             }
@@ -128,15 +133,34 @@ namespace Assets.Core.Sync.Views.Battle
                 stepMaterial.SetVector(posId, new global::UnityEngine.Vector4(x1, z1, x2, z2));
                 stepMaterial.SetVector(speedId, new global::UnityEngine.Vector2(s1, s2));
             }
-            stepMaterial.SetTexture("_MainTex", renderTexture);
-            stepMaterial.SetVector("_StepTex_ST", new global::UnityEngine.Vector4(locationSize.x, locationSize.y, locationSize.x * 0.5f, locationSize.y * 0.5f));
+            stepMaterial.SetTexture(MainTexId, renderTexture);
+            stepMaterial.SetVector(StepTexStId, new global::UnityEngine.Vector4(locationSize.x, locationSize.y, locationSize.x * 0.5f, locationSize.y * 0.5f));
             var temporary = global::UnityEngine.RenderTexture.GetTemporary(renderTexture.width, renderTexture.height);
             global::UnityEngine.Graphics.Blit(renderTexture, temporary, stepMaterial);
             global::UnityEngine.Graphics.Blit(temporary, renderTexture);
             global::UnityEngine.RenderTexture.ReleaseTemporary(temporary);
-            grassMaterial.SetTexture("_StepTex", renderTexture);
-            grassMaterial.SetColor("_GrassTintColor", grassMultiplyColor);
-            grassMaterial.SetVector("_LocationSize", locationSize);
+        }
+
+        public void BindGrassMaterial(global::UnityEngine.Material grassMaterial, global::UnityEngine.RenderTexture renderTexture, global::UnityEngine.Vector2 locationSize, ref global::UnityEngine.Color grassMultiplyColor)
+        {
+            if (grassMaterial == null)
+            {
+                return;
+            }
+            grassMaterial.SetTexture(StepTexId, renderTexture);
+            grassMaterial.SetColor(GrassTintColorId, grassMultiplyColor);
+            grassMaterial.SetVector(LocationSizeId, locationSize);
+        }
+
+        // PORTED_RVA: 0x54b1a64
+        public void SetCharactersSinglePlayer(global::System.Collections.Generic.IReadOnlyList<global::Assets.Core.Models.Characters.CharacterModel> characters, global::System.ValueTuple<int, int>[] hashes, global::UnityEngine.Vector2 locationSize, ref global::UnityEngine.RenderTexture renderTexture, ref global::UnityEngine.Material grassMaterial, ref global::UnityEngine.Material stepMaterial, ref global::UnityEngine.Color grassMultiplyColor)
+        {
+            if (grassMaterial == null)
+            {
+                return;
+            }
+            UpdateStepTextureSinglePlayer(characters, hashes, locationSize, ref renderTexture, ref stepMaterial);
+            BindGrassMaterial(grassMaterial, renderTexture, locationSize, ref grassMultiplyColor);
         }
     }
 }

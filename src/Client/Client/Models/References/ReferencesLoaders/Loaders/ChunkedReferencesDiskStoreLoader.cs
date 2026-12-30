@@ -41,6 +41,15 @@ namespace Client.Models.References.ReferencesLoaders.Loaders
             }
         }
 
+        public static void ReleaseStartupCaches()
+        {
+            if (_currentStore != null)
+            {
+                _currentStore.OptimizeForLocationsOnly();
+                _currentStore.ClearProxyBoxCaches();
+            }
+        }
+
         // PORTED_RVA: 0x4b41df8
         private static void EnsureDiskCache(byte[] encryptedBytes, string decompressedPath, string indexPath)
         {
@@ -83,7 +92,7 @@ namespace Client.Models.References.ReferencesLoaders.Loaders
                     }
                     else
                     {
-                        repositories[key] = store.LoadRoot(key);
+                        repositories[key] = store.CreateLazySingleRootNode(key);
                     }
                 }
             }

@@ -37,6 +37,11 @@ namespace Assets.Core.Game.Battle.Gui.Tooltips
             _expiringTimerTextLabel.text = string.Empty;
             _uiCamera = uiCamera;
             _parentCanvasRectTransform = parentCanvasRect;
+            if (_canvasGroup != null)
+            {
+                _canvasGroup.alpha = 0f;
+            }
+            gameObject.SetActive(false);
         }
 
         // PORTED_RVA: 0x7f9d694
@@ -44,12 +49,17 @@ namespace Assets.Core.Game.Battle.Gui.Tooltips
         public void Show(global::UnityEngine.Vector2 position, global::Assets.Core.Game.Battle.Gui.Tooltips.ITooltipParams parameters)
         {
             Params = parameters;
+            gameObject.SetActive(true);
             _timer.StartTimer(global::Assets.Core.Game.Battle.Gui.Tooltip.TooltipManager.ShowDelay, () => ShowImmediate(position, parameters));
         }
 
         // PORTED_RVA: 0x7f9d7b0
         public void ShowImmediate(global::UnityEngine.Vector2 position, global::Assets.Core.Game.Battle.Gui.Tooltips.ITooltipParams parameters)
         {
+            if (!gameObject.activeSelf)
+            {
+                gameObject.SetActive(true);
+            }
             global::Assets.Core.Game.Battle.Gui.Tooltips.ITooltipConfig config = parameters.TooltipConfig != null ? parameters.TooltipConfig : _tooltipConfig;
             _tooltipRectCalculationController.Init(config);
             _canvasGroup.alpha = 1f;
@@ -73,6 +83,7 @@ namespace Assets.Core.Game.Battle.Gui.Tooltips
             _expiringTimerTextLabel.text = string.Empty;
             _canvasGroup.alpha = 0f;
             _timer.Stop();
+            gameObject.SetActive(false);
         }
 
         // PORTED_RVA: 0x7f9da8c

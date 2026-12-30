@@ -427,12 +427,12 @@ namespace Assets.Core.Manager
             {
                 _devToDevDeviceId = "ldoe_ui_test";
             }
-            else
+            else if (string.IsNullOrEmpty(_devToDevDeviceId))
             {
-                DTDAnalytics.GetDeviceId(deviceId => { _devToDevDeviceId = deviceId; });
+                _devToDevDeviceId = "offline_local_device";
             }
 
-            bool hasDeviceId = await WaitForDeviceId();
+            bool hasDeviceId = IsDeviceIdCorrect();
             if (Options.TestDTDHashId.enabled)
             {
                 _devToDevDeviceIdHash = Options.TestDTDHashId.value;

@@ -4,11 +4,14 @@ using Assets.Core.Manager;
 using Assets.Core.Models.Location;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace Assets.Core.Game.Battle.Location.MiniMap
 {
     public class MiniMapRenderer : ControllerBase
     {
+        private const float MinimapRenderIntervalSeconds = 0.05f;
+        private const float MinimapForceMoveDistanceSqr = 4f;
         public Camera Camera;
         public MeshRenderer RadarRenderer;
         public Transform CameraStand;
@@ -32,6 +35,11 @@ namespace Assets.Core.Game.Battle.Location.MiniMap
         private GameManager _manager;
         private readonly BundleLoader _loader = new BundleLoader("");
         private static readonly int MainTex = Shader.PropertyToID("_MainTex");
+        private bool _drawEnabled;
+        private bool _needsRender = true;
+        private float _lastRenderTime = -10f;
+        private Vector3 _lastRenderedPos;
+        private float _lastRenderedRadius = -1f;
 
         // PORTED_RVA: 0x4ac7054
         public void Init(GameManager manager, Transform characterTransform, ILocationSizeData sizeData, Transform locationTransform, bool showGreenZone)
@@ -74,24 +82,46 @@ namespace Assets.Core.Game.Battle.Location.MiniMap
         // PORTED_RVA: 0x4ac8034
         private void OnDrawOnlyUpperUi()
         {
-            Camera.enabled = false;
+            _drawEnabled = false;
+            if (Camera != null)
+            {
+                Camera.enabled = false;
+            }
         }
 
         // PORTED_RVA: 0x4ac8050
         private void OnDrawAll()
         {
-            Camera.enabled = true;
+            _drawEnabled = true;
+            _needsRender = true;
         }
 
         // PORTED_RVA: 0x4ac806c
         public void SetupRenderer(MeshRenderer radarRenderer)
         {
             RadarRenderer = radarRenderer;
-            _renderTexture = new RenderTexture(RenderTextureResolution, RenderTextureResolution, 1);
+            _renderTexture = new RenderTexture(RenderTextureResolution, RenderTextureResolution, 16);
             _renderTexture.format = RenderTextureFormat.ARGB32;
+            _renderTexture.antiAliasing = 1;
+            _renderTexture.useMipMap = false;
+            _renderTexture.autoGenerateMips = false;
             _renderTexture.name = "MinimapTexture";
             Camera.targetTexture = _renderTexture;
-            Camera.enabled = _manager.ModelView.UiFrameModelView.DrawAll;
+            Camera.allowMSAA = false;
+            Camera.allowHDR = false;
+            Camera.useOcclusionCulling = false;
+            if (Camera.TryGetComponent<UniversalAdditionalCameraData>(out UniversalAdditionalCameraData uacd))
+            {
+                uacd.renderShadows = false;
+                uacd.renderPostProcessing = false;
+                uacd.requiresDepthOption = CameraOverrideOption.Off;
+                uacd.requiresColorOption = CameraOverrideOption.Off;
+                uacd.antialiasing = AntialiasingMode.None;
+            }
+            _drawEnabled = _manager.ModelView.UiFrameModelView.DrawAll;
+            _needsRender = true;
+            _lastRenderTime = -10f;
+            Camera.enabled = false;
             if (_radarPropertyBlock == null)
             {
                 _radarPropertyBlock = new MaterialPropertyBlock();
@@ -104,22 +134,27 @@ namespace Assets.Core.Game.Battle.Location.MiniMap
         // PORTED_RVA: 0x4ac823c
         public void LateUpdate()
         {
-            if (!InitedController)
+            if (!InitedController || !_drawEnabled || Camera == null || _renderTexture == null)
+            {
+                return;
+            }
+            Vector3 targetPos = FollowCharacter
+                ? (_characterCachedTransform != null ? _characterCachedTransform.position : CameraStand.position)
+                : FollowPosition;
+            float now = Time.unscaledTime;
+            bool radiusChanged = !Mathf.Approximately(_lastRenderedRadius, Radius);
+            bool forceMove = (targetPos - _lastRenderedPos).sqrMagnitude >= MinimapForceMoveDistanceSqr;
+            if (!_needsRender && !radiusChanged && !forceMove && (now - _lastRenderTime) < MinimapRenderIntervalSeconds)
             {
                 return;
             }
             Camera.orthographicSize = Radius;
-            if (FollowCharacter)
-            {
-                if (_characterCachedTransform != null)
-                {
-                    CameraStand.position = _characterCachedTransform.position;
-                }
-            }
-            else
-            {
-                CameraStand.position = FollowPosition;
-            }
+            CameraStand.position = targetPos;
+            Camera.Render();
+            _needsRender = false;
+            _lastRenderTime = now;
+            _lastRenderedPos = targetPos;
+            _lastRenderedRadius = Radius;
         }
 
         // PORTED_RVA: 0x4ac7450

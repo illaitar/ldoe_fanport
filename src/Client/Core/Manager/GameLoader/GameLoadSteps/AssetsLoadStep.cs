@@ -13,6 +13,7 @@ namespace Core.Manager.GameLoader.GameLoadSteps
         protected override async void OnLoad()
         {
             global::Client.Manager.Analytics.FirebaseAnalytics.FirebaseAnalyticsManager.LogEvent("start_game");
+            LoadReferencesStep.StartBackgroundPreload();
             global::UnityEngine.TextAsset textAsset = await new global::Assets.Core.Any.Addressable.BundleLoader(string.Empty).GetAsync<global::UnityEngine.TextAsset>("base_data");
             if (textAsset == null)
             {
@@ -22,7 +23,9 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                 return;
             }
 
-            _context.BaseRawData = (global::System.Collections.Generic.IDictionary<string, object>)global::fastJSON.JSON.Parse(textAsset.text);
+            string jsonText = textAsset.text;
+            _context.BaseRawData = await global::System.Threading.Tasks.Task.Run(
+                () => (global::System.Collections.Generic.IDictionary<string, object>)global::fastJSON.JSON.Parse(jsonText));
             CallCompleted();
         }
     }

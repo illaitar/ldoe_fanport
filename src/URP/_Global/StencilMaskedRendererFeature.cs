@@ -2,6 +2,7 @@
 #pragma warning disable 0067, 0108, 0114, 0169, 0414, 0649, 0809, 1591
 
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
@@ -47,10 +48,12 @@ public class StencilMaskedRendererFeature : ScriptableRendererFeature
     private const string DisableXRayKeyword = "DISABLE_XRAY";
     public StencilSettings settings = new StencilSettings();
     private StencilMaskedPass m_StencilPass;
+    private readonly Dictionary<int, bool> m_CameraTagCache = new Dictionary<int, bool>(16);
 
     // PORTED_RVA: 0x9e6b798
     public override void Create()
     {
+        m_CameraTagCache.Clear();
         m_StencilPass = new StencilMaskedPass(settings);
         m_StencilPass.renderPassEvent = settings.renderPassEvent;
     }
@@ -63,22 +66,37 @@ public class StencilMaskedRendererFeature : ScriptableRendererFeature
             return;
         }
 
+        Camera cam = renderingData.cameraData.camera;
+        if (cam == null || (cam.cullingMask & settings.layerMask.value) == 0)
+        {
+            return;
+        }
+
         if (renderingData.cameraData.cameraType != CameraType.SceneView)
         {
-            if (settings.allowedCameraTags == null || renderingData.cameraData.camera == null)
+            if (settings.allowedCameraTags == null || settings.allowedCameraTags.Length == 0)
             {
                 return;
             }
 
-            string tag = renderingData.cameraData.camera.tag;
-            bool matched = false;
-            for (int i = 0; i < settings.allowedCameraTags.Length; i++)
+            int camId = cam.GetInstanceID();
+            if (!m_CameraTagCache.TryGetValue(camId, out bool matched))
             {
-                if (tag == settings.allowedCameraTags[i])
+                string tag = cam.tag;
+                matched = false;
+                for (int i = 0; i < settings.allowedCameraTags.Length; i++)
                 {
-                    matched = true;
-                    break;
+                    if (string.Equals(tag, settings.allowedCameraTags[i], StringComparison.Ordinal))
+                    {
+                        matched = true;
+                        break;
+                    }
                 }
+                if (m_CameraTagCache.Count > 64)
+                {
+                    m_CameraTagCache.Clear();
+                }
+                m_CameraTagCache[camId] = matched;
             }
             if (!matched)
             {

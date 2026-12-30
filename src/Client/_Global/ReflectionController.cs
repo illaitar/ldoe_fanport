@@ -65,6 +65,12 @@ public class ReflectionController : MonoBehaviour
     private Color32 _nightColor;
     private Color _color;
     private Color _tempAmbientColor;
+    private Color _lastSentAmbient;
+    private bool _hasSentAmbient;
+    private float _nextReflectionRenderTime;
+    private Vector3 _lastReflCamPos;
+    private bool _hasRenderedReflection;
+    private const float ReflectionRefreshInterval = 1f / 30f;
     private GameManager _gameManager;
     private bool _isRendering;
     private readonly Plane[] _reflectionFrustumPlanes;
@@ -119,10 +125,6 @@ public class ReflectionController : MonoBehaviour
         _heightFogReflection = heightFogReflection;
         _viewCamera = GetComponent<Camera>();
         _reflectionRoot = reflectionRoot;
-        if (!_initTexture && NeedInitTexture(_gameManager))
-        {
-            InitTexture();
-        }
         RenderPipelineManager.beginCameraRendering -= OnBeginCameraRendering;
         RenderPipelineManager.beginCameraRendering += OnBeginCameraRendering;
         _init = true;
@@ -530,10 +532,17 @@ public class ReflectionController : MonoBehaviour
         _reflectionCameraData = camera.GetUniversalAdditionalCameraData();
         camera.renderingPath = RenderingPath.Forward;
         camera.useOcclusionCulling = false;
+        camera.allowHDR = false;
+        camera.allowMSAA = false;
         camera.depth = -100f;
-        camera.cullingMask = ~(1 << 4) & ~IgnoreLayers.value;
+        camera.cullingMask = ~(1 << 4) & ~(1 << 5) & ~IgnoreLayers.value;
         camera.enabled = false;
         _reflectionCameraData.renderShadows = false;
+        _reflectionCameraData.renderPostProcessing = false;
+        _reflectionCameraData.requiresDepthOption = CameraOverrideOption.Off;
+        _reflectionCameraData.requiresColorOption = CameraOverrideOption.Off;
+        _reflectionCameraData.antialiasing = AntialiasingMode.None;
+        _reflectionCameraData.stopNaN = false;
         return camera;
     }
 
@@ -551,13 +560,25 @@ public class ReflectionController : MonoBehaviour
         UpdateColor();
         if (NeedInitTexture(_gameManager))
         {
-            if (!_initTexture)
-            {
-                InitTexture();
-            }
             if (cam.cullingMask != 0 && NeedRenderReflections(cam))
             {
-                RenderReflections(context, cam);
+                if (!_initTexture)
+                {
+                    InitTexture();
+                }
+                float now = Time.unscaledTime;
+                Vector3 camPos = cam.transform.position;
+                bool shouldRefresh = !_hasRenderedReflection ||
+                                     now >= _nextReflectionRenderTime ||
+                                     (camPos - _lastReflCamPos).sqrMagnitude > 4f;
+                if (shouldRefresh)
+                {
+                    _hasRenderedReflection = true;
+                    _nextReflectionRenderTime = now + ReflectionRefreshInterval;
+                    _lastReflCamPos = camPos;
+                    ReflectionCamera.cullingMask = cam.cullingMask & ~(1 << 4) & ~(1 << 5) & ~IgnoreLayers.value;
+                    RenderReflections(context, cam);
+                }
             }
         }
         else
@@ -593,9 +614,8 @@ public class ReflectionController : MonoBehaviour
             case LdoePlatform.Mobile:
             case LdoePlatform.Support:
             case LdoePlatform.UITest:
-                return isUltra;
             case LdoePlatform.Pc:
-                return isHigh || isUltra;
+                return isUltra;
             default:
                 throw new ArgumentOutOfRangeException();
         }
@@ -654,6 +674,8 @@ public class ReflectionController : MonoBehaviour
         _reflectionMaterials.Clear();
         _terrainPuddleBounds.Clear();
         _init = false;
+        _hasRenderedReflection = false;
+        _hasSentAmbient = false;
     }
 
     // PORTED_RVA: 0x44bfe14
@@ -676,11 +698,16 @@ public class ReflectionController : MonoBehaviour
         {
             _color = RenderSettings.ambientLight;
         }
-        if (ReflectionCamera != null)
+        if (!_hasSentAmbient || _color != _lastSentAmbient)
         {
-            ReflectionCamera.backgroundColor = _color;
+            _hasSentAmbient = true;
+            _lastSentAmbient = _color;
+            if (ReflectionCamera != null)
+            {
+                ReflectionCamera.backgroundColor = _color;
+            }
+            Shader.SetGlobalColor(ReflectionAmbientID, _color);
         }
-        Shader.SetGlobalColor(ReflectionAmbientID, _color);
     }
 
     // PORTED_RVA: 0x44c00c0

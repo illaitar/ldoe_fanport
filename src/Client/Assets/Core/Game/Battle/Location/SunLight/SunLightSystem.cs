@@ -68,6 +68,10 @@ namespace Assets.Core.Game.Battle.Location.SunLight
         private bool _hasOriginalShadowDistance;
         private float _focusRadius;
         private const float ShadowDistanceUpdateThreshold = 1f;
+        private bool _hasCachedFogUniforms;
+        private float _cachedFogScale;
+        private global::UnityEngine.Vector2 _cachedFogDistance;
+        private global::UnityEngine.Color _cachedFogColor;
 
         // PORTED_RVA: 0x4b8e700
         // PORTED_RVA: 0x4b8e708
@@ -204,6 +208,19 @@ namespace Assets.Core.Game.Battle.Location.SunLight
         // PORTED_RVA: 0x4b8bf24
         public void SetFogDistanceScale(float fogDistanceScale)
         {
+            global::UnityEngine.Color fogColor = _isManualFogColor ? _fogColor : global::UnityEngine.RenderSettings.ambientSkyColor;
+            if (_hasCachedFogUniforms &&
+                global::UnityEngine.Mathf.Abs(_cachedFogScale - fogDistanceScale) < 1e-4f &&
+                _cachedFogDistance == _fogDistance &&
+                _cachedFogColor == fogColor)
+            {
+                return;
+            }
+            _hasCachedFogUniforms = true;
+            _cachedFogScale = fogDistanceScale;
+            _cachedFogDistance = _fogDistance;
+            _cachedFogColor = fogColor;
+
             float near = _fogDistance.x * fogDistanceScale;
             float far = _fogDistance.y * fogDistanceScale;
             int paramZId = _shaderFogParamZID != 0 ? _shaderFogParamZID : global::UnityEngine.Shader.PropertyToID("_FogParamZ");
@@ -211,7 +228,7 @@ namespace Assets.Core.Game.Battle.Location.SunLight
             float range = far - near;
             global::UnityEngine.Shader.SetGlobalFloat(paramZId, -1f / range);
             global::UnityEngine.Shader.SetGlobalFloat(paramWId, far / range);
-            global::UnityEngine.Shader.SetGlobalColor(_shaderFogColorID, _isManualFogColor ? _fogColor : global::UnityEngine.RenderSettings.ambientSkyColor);
+            global::UnityEngine.Shader.SetGlobalColor(_shaderFogColorID, fogColor);
         }
 
         // PORTED_RVA: 0x4b8efc4

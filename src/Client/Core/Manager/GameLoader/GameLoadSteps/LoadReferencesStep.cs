@@ -4,6 +4,79 @@ namespace Core.Manager.GameLoader.GameLoadSteps
     {
         private global::Assets.Core.Sync.Controllers.ISyncReferencesLoader _syncReferencesLoader;
 
+        private static global::System.Threading.Tasks.Task<(
+            global::Framework.Legacy.Core.Factories.IRegisterFactories factories,
+            global::Framework.Legacy.Core.References.IReferences syncRefs,
+            bool reposOk,
+            global::System.Collections.Generic.IDictionary<string, object> repos,
+            string reposErr)> _preloadTask;
+
+        public static void StartBackgroundPreload()
+        {
+            if (_preloadTask != null)
+            {
+                return;
+            }
+            string streamingPath = global::UnityEngine.Application.streamingAssetsPath;
+            _preloadTask = global::System.Threading.Tasks.Task.Run(() => PreloadAllOnBackground(streamingPath));
+        }
+
+        private static (
+            global::Framework.Legacy.Core.Factories.IRegisterFactories factories,
+            global::Framework.Legacy.Core.References.IReferences syncRefs,
+            bool reposOk,
+            global::System.Collections.Generic.IDictionary<string, object> repos,
+            string reposErr) PreloadAllOnBackground(string streamingPath)
+        {
+            string syncPath = global::System.IO.Path.Combine(streamingPath, "refs", "f879ece59a14fb148ba68fd84ff6b6d8.bytes");
+            string refsDir = global::System.IO.Path.Combine(streamingPath, "refs");
+            string decPath = global::System.IO.Path.Combine(refsDir, "ba639bf1d655ab47edd76b26087c113e.refs.dec");
+            string idxPath = global::System.IO.Path.Combine(refsDir, "ba639bf1d655ab47edd76b26087c113e.refs.idx");
+
+            global::System.Threading.Tasks.Task<(global::Framework.Legacy.Core.Factories.IRegisterFactories, global::Framework.Legacy.Core.References.IReferences)> syncTask =
+                global::System.Threading.Tasks.Task.Run(() =>
+                {
+                    global::Framework.Legacy.Core.Factories.IRegisterFactories f = new global::Framework.Legacy.Core.Factories.Factories();
+                    global::Framework.Legacy.Core.Configs.IConfigs c = new global::Framework.Legacy.Core.Configs.Configs(
+                        f,
+                        new global::Framework.Legacy.Core.Config.IConfig[]
+                        {
+                            new global::Framework.Legacy.Utility.Config.UtilityConfig(
+                                new global::Framework.Legacy.Utility.SubConfig.ISubConfig[]
+                                {
+                                    new global::Framework.Legacy.Utility.SubConfig.BaseUtilityConfig(),
+                                    new global::Assets.Core.Sync.Configs.UnityUtilityConfig()
+                                }),
+                            new global::Framework.Legacy.Ecs.Config.EcsConfig(
+                                new global::Framework.Legacy.Ecs.SubConfig.ISubConfig[]
+                                {
+                                    new global::Framework.Legacy.Ecs.SubConfig.BaseEcsConfig(),
+                                    new global::Models.SubConfig.GameEcsConfig(),
+                                    new global::Framework.Legacy.Resource.SubConfig.ResourceConfig()
+                                }),
+                            new global::Assets.Core.Sync.Configs.ClientConfig()
+                        });
+                    c.Init();
+                    return (f, LoadBundledSyncReferences(f, syncPath));
+                });
+
+            bool ok = global::Client.Models.References.ReferencesLoaders.Loaders.ChunkedReferencesDiskStoreLoader.TryBuildRepositoriesFromDiskStore(
+                null,
+                decPath,
+                idxPath,
+                out global::System.Collections.Generic.IDictionary<string, object> r,
+                out bool _,
+                out string e,
+                "bundled streaming references");
+            if (ok && r != null)
+            {
+                ApplyLegacyModeOverrides(r);
+            }
+
+            (global::Framework.Legacy.Core.Factories.IRegisterFactories factories, global::Framework.Legacy.Core.References.IReferences syncRefs) = syncTask.GetAwaiter().GetResult();
+            return (factories, syncRefs, ok, r, e);
+        }
+
         public override string StepId => "load_references";
         public override string StepDescription => "Подгружаем справочники";
 
@@ -14,44 +87,36 @@ namespace Core.Manager.GameLoader.GameLoadSteps
 
         protected override async void OnLoad()
         {
-            global::Framework.Legacy.Core.Factories.IRegisterFactories factories = new global::Framework.Legacy.Core.Factories.Factories();
-            global::Framework.Legacy.Core.Configs.IConfigs configs = new global::Framework.Legacy.Core.Configs.Configs(
-                factories,
-                new global::Framework.Legacy.Core.Config.IConfig[]
-                {
-                    new global::Framework.Legacy.Utility.Config.UtilityConfig(
-                        new global::Framework.Legacy.Utility.SubConfig.ISubConfig[]
-                        {
-                            new global::Framework.Legacy.Utility.SubConfig.BaseUtilityConfig(),
-                            new global::Assets.Core.Sync.Configs.UnityUtilityConfig()
-                        }),
-                    new global::Framework.Legacy.Ecs.Config.EcsConfig(
-                        new global::Framework.Legacy.Ecs.SubConfig.ISubConfig[]
-                        {
-                            new global::Framework.Legacy.Ecs.SubConfig.BaseEcsConfig(),
-                            new global::Models.SubConfig.GameEcsConfig(),
-                            new global::Framework.Legacy.Resource.SubConfig.ResourceConfig()
-                        }),
-                    new global::Assets.Core.Sync.Configs.ClientConfig()
-                });
-            configs.Init();
+            StartBackgroundPreload();
+            var preload = _preloadTask;
+            _preloadTask = null;
 
-            // DISABLED_SCOPE: offline mode loads authentic SyncReferences + Single References directly from bundled StreamingAssets/refs
-            global::Framework.Legacy.Core.References.IReferences syncReferences = LoadBundledSyncReferences(factories);
-            global::Framework.Legacy.Core.Either.IEither<string, global::System.ValueTuple<global::Client.Models.References.References, int>> clientResult =
-                await LoadBundledClientReferences(syncReferences);
+            global::Client.Models.References.ReferencesAssetsContainer container =
+                await global::Client.Models.References.ReferencesLoaders.Loaders.ReferencesHelper.LoadAssetsReferencesContainer();
 
-            if (clientResult.IsLeft)
+            (global::Framework.Legacy.Core.Factories.IRegisterFactories factories,
+             global::Framework.Legacy.Core.References.IReferences syncReferences,
+             bool reposOk,
+             global::System.Collections.Generic.IDictionary<string, object> repositories,
+             string reposErr) = await preload;
+            if (!reposOk || repositories == null)
             {
-                string error = clientResult.AsLeft;
+                string error = reposErr ?? "disk_store_load_failed";
                 global::UnityEngine.Debug.LogError("[" + StepId + "] Single references loading failed: " + error);
                 _manager.ModalDialogsManager.ShowNotifyAndQuitDialogWithError(
                     global::SA_Extensions_String.GetFirst(error, 30).Replace("_", " "));
                 return;
             }
 
-            global::Client.Models.References.References references = clientResult.AsRight.Item1;
+            global::Client.Models.References.References references =
+                await global::Client.Models.References.ReferencesLoaders.Loaders.ReferencesHelper.FillReferences(
+                    new global::Client.Models.References.References(syncReferences),
+                    _context,
+                    repositories,
+                    container);
+
             references.WarmUp();
+            global::Client.Models.References.ReferencesLoaders.Loaders.ChunkedReferencesDiskStoreLoader.ReleaseStartupCaches();
             _context.References = references;
             _manager.InputController.SetGamepadSettings(references.GamepadSettings);
             _manager.GraphicsQualityController.ApplyDefault(references.DefaultGraphicsQuality);
@@ -69,12 +134,9 @@ namespace Core.Manager.GameLoader.GameLoadSteps
         }
 
         private static global::Framework.Legacy.Core.References.IReferences LoadBundledSyncReferences(
-            global::Framework.Legacy.Core.Factories.IRegisterFactories factories)
+            global::Framework.Legacy.Core.Factories.IRegisterFactories factories,
+            string syncPath)
         {
-            string syncPath = global::System.IO.Path.Combine(
-                global::UnityEngine.Application.streamingAssetsPath,
-                "refs",
-                "f879ece59a14fb148ba68fd84ff6b6d8.bytes");
             if (!global::System.IO.File.Exists(syncPath))
             {
                 global::UnityEngine.Debug.LogError("[LoadReferencesStep] Missing bundled SyncReferences: " + syncPath);
@@ -84,7 +146,7 @@ namespace Core.Manager.GameLoader.GameLoadSteps
             byte[] decompressed;
             using (global::System.IO.FileStream fs = global::System.IO.File.OpenRead(syncPath))
             using (global::System.IO.Compression.GZipStream gz = new global::System.IO.Compression.GZipStream(fs, global::System.IO.Compression.CompressionMode.Decompress))
-            using (global::System.IO.MemoryStream ms = new global::System.IO.MemoryStream())
+            using (global::System.IO.MemoryStream ms = new global::System.IO.MemoryStream(2 * 1024 * 1024))
             {
                 gz.CopyTo(ms);
                 decompressed = ms.ToArray();
@@ -137,6 +199,66 @@ namespace Core.Manager.GameLoader.GameLoadSteps
             PatchLegacyGlobalMap(repositories);
             PatchAntiMonetizationAndTimers(repositories);
             global::UnityEngine.Debug.Log("[LoadReferencesStep] Applied Classic Legacy + Non-P2W overrides (TrophyRoad/shop/daily-login/ads removed, wild home base, level+resource blueprints, 4x faster workbenches/travel, open global map).");
+        }
+
+        private static global::System.Collections.Generic.IDictionary<string, object> MaterializeSectionShallow(
+            global::System.Collections.Generic.IDictionary<string, object> repositories,
+            string key)
+        {
+            if (!repositories.TryGetValue(key, out object raw) || raw == null)
+            {
+                return null;
+            }
+            if (raw is global::Client.Models.References.ILazyDiskSection existingLazy)
+            {
+                return existingLazy;
+            }
+            if (raw is global::Client.Models.References.ILazySingleRootNode singleRoot &&
+                key != "daily_login" && key != "rfm_offers")
+            {
+                global::Client.Models.References.ILazyDiskSection lazySec = singleRoot.CreateDiskLazySection();
+                if (lazySec != null)
+                {
+                    repositories[key] = lazySec;
+                    return lazySec;
+                }
+            }
+            if (raw is global::Client.Models.References.ILazyRepositoryNode lazyNode)
+            {
+                raw = lazyNode.Materialize();
+            }
+            if (raw is global::System.Func<global::System.Collections.Generic.IDictionary<string, object>> loader)
+            {
+                raw = loader();
+            }
+            if (raw is global::System.Collections.Generic.IDictionary<string, object> src)
+            {
+                global::System.Collections.Generic.Dictionary<string, object> copy =
+                    new global::System.Collections.Generic.Dictionary<string, object>(src.Count, global::System.StringComparer.Ordinal);
+                foreach (global::System.Collections.Generic.KeyValuePair<string, object> kvp in src)
+                {
+                    copy[kvp.Key] = kvp.Value;
+                }
+                repositories[key] = copy;
+                return copy;
+            }
+            return null;
+        }
+
+        private static global::System.Collections.Generic.Dictionary<string, object> MaterializeMutableEntry(
+            global::System.Collections.Generic.IDictionary<string, object> section,
+            string entryKey)
+        {
+            if (section == null || !section.TryGetValue(entryKey, out object raw) || raw == null)
+            {
+                return null;
+            }
+            if (CloneValue(raw) is global::System.Collections.Generic.Dictionary<string, object> copy)
+            {
+                section[entryKey] = copy;
+                return copy;
+            }
+            return null;
         }
 
         private static global::System.Collections.Generic.Dictionary<string, object> MaterializeSection(
@@ -715,11 +837,11 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                 };
             }
 
-            global::System.Collections.Generic.Dictionary<string, object> builderFurnitures = MaterializeSection(repositories, "builder_furnitures");
+            global::System.Collections.Generic.IDictionary<string, object> builderFurnitures = MaterializeSectionShallow(repositories, "builder_furnitures");
             if (builderFurnitures != null)
             {
-                if (builderFurnitures.TryGetValue("furniture_chest_4", out object chestDescObj)
-                    && chestDescObj is global::System.Collections.Generic.Dictionary<string, object> chestDesc)
+                global::System.Collections.Generic.Dictionary<string, object> chestDesc = MaterializeMutableEntry(builderFurnitures, "furniture_chest_4");
+                if (chestDesc != null)
                 {
                     chestDesc["build_requirement"] = MakeDict("type", "level", "level", 2L);
                 }
@@ -727,15 +849,15 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                 string[] starterWorkbenches = new[] { "workbench_bonfire", "workbench_gardenbed", "workbench_watercatcher" };
                 for (int i = 0; i < starterWorkbenches.Length; i++)
                 {
-                    if (builderFurnitures.TryGetValue(starterWorkbenches[i], out object wbObj)
-                        && wbObj is global::System.Collections.Generic.Dictionary<string, object> wbDesc)
+                    global::System.Collections.Generic.Dictionary<string, object> wbDesc = MaterializeMutableEntry(builderFurnitures, starterWorkbenches[i]);
+                    if (wbDesc != null)
                     {
                         wbDesc["build_requirement"] = MakeDict("type", "true");
                     }
                 }
             }
 
-            global::System.Collections.Generic.Dictionary<string, object> builderGrades = MaterializeSection(repositories, "builder_grades");
+            global::System.Collections.Generic.IDictionary<string, object> builderGrades = MaterializeSectionShallow(repositories, "builder_grades");
             if (builderGrades != null)
             {
                 string[] freeWoodGrades = new[]
@@ -748,15 +870,15 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                 };
                 for (int i = 0; i < freeWoodGrades.Length; i++)
                 {
-                    if (builderGrades.TryGetValue(freeWoodGrades[i], out object gradeObj)
-                        && gradeObj is global::System.Collections.Generic.Dictionary<string, object> gradeDesc)
+                    global::System.Collections.Generic.Dictionary<string, object> gradeDesc = MaterializeMutableEntry(builderGrades, freeWoodGrades[i]);
+                    if (gradeDesc != null)
                     {
                         gradeDesc["build_requirement"] = MakeDict("type", "true");
                     }
                 }
             }
 
-            global::System.Collections.Generic.Dictionary<string, object> gradeViews = MaterializeSection(repositories, "grade_views");
+            global::System.Collections.Generic.IDictionary<string, object> gradeViews = MaterializeSectionShallow(repositories, "grade_views");
             if (gradeViews != null)
             {
                 string[] freeWoodViews = new[]
@@ -768,8 +890,8 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                 };
                 for (int i = 0; i < freeWoodViews.Length; i++)
                 {
-                    if (gradeViews.TryGetValue(freeWoodViews[i], out object gvObj)
-                        && gvObj is global::System.Collections.Generic.Dictionary<string, object> gvDesc)
+                    global::System.Collections.Generic.Dictionary<string, object> gvDesc = MaterializeMutableEntry(gradeViews, freeWoodViews[i]);
+                    if (gvDesc != null)
                     {
                         gvDesc["builder_requirement"] = MakeDict("type", "true");
                     }
@@ -871,7 +993,7 @@ namespace Core.Manager.GameLoader.GameLoadSteps
             }
 
             // Disable Settlement (NewBase) and Mercenary Expeditions completely
-            global::System.Collections.Generic.Dictionary<string, object> allReqs = MaterializeSection(repositories, "requirements");
+            global::System.Collections.Generic.IDictionary<string, object> allReqs = MaterializeSectionShallow(repositories, "requirements");
             if (allReqs != null)
             {
                 allReqs["tier_settlement"] = MakeDict("type", "false");
@@ -932,14 +1054,14 @@ namespace Core.Manager.GameLoader.GameLoadSteps
         private static void PatchAntiMonetizationAndTimers(global::System.Collections.Generic.IDictionary<string, object> repositories)
         {
             // Disable Daily Login auto-popup
-            global::System.Collections.Generic.Dictionary<string, object> dailyLogin = MaterializeSection(repositories, "daily_login");
+            global::System.Collections.Generic.IDictionary<string, object> dailyLogin = MaterializeSectionShallow(repositories, "daily_login");
             if (dailyLogin != null)
             {
                 dailyLogin["additional_global_map_auto_show_dialog_requirement"] = MakeDict("type", "false");
             }
 
             // Disable RFM shop/gacha offers
-            global::System.Collections.Generic.Dictionary<string, object> rfmOffers = MaterializeSection(repositories, "rfm_offers");
+            global::System.Collections.Generic.IDictionary<string, object> rfmOffers = MaterializeSectionShallow(repositories, "rfm_offers");
             if (rfmOffers != null)
             {
                 rfmOffers["rfm_available_requirement"] = MakeDict("type", "false");
@@ -1027,7 +1149,7 @@ namespace Core.Manager.GameLoader.GameLoadSteps
             }
 
             // Speed up dog puppy growth 4x (24h -> 6h)
-            global::System.Collections.Generic.Dictionary<string, object> amounts = MaterializeSection(repositories, "amounts");
+            global::System.Collections.Generic.IDictionary<string, object> amounts = MaterializeSectionShallow(repositories, "amounts");
             if (amounts != null && amounts.ContainsKey("growth_points_speed_amount"))
             {
                 amounts["growth_points_speed_amount"] = MakeDict("type", "single", "amount", 4.0);

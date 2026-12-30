@@ -15,8 +15,8 @@ namespace Assets.Core.Game.Start
     {
         [SerializeField]
         private VisualTreeAsset _visualTreeAsset;
-        private const float _defaultWaitSceneLoadTime = 0.5f;
-        private const float _maxShowAnimationWait = 1f;
+        private const float _defaultWaitSceneLoadTime = 0.05f;
+        private const float _maxShowAnimationWait = 0.15f;
         protected float Progress;
         protected float CurrentProgress;
         protected GameManager Manager;

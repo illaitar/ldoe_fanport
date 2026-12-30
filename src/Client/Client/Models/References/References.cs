@@ -425,22 +425,22 @@ namespace Client.Models.References
             _context = context;
             _repositories = repositories;
             Names.AddRange(_repositories.TryGetNode("names").GetStringList("names"));
-            Amounts = CreateInjectedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Amount.AmountContainer.IAmountContainer>(GetNode("amounts", true));
-            Prices = CreateInjectedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Price.PriceContainer.IPriceContainer>(GetNode("prices", true));
-            Rewards = CreateInjectedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Reward.RewardContainer.IRewardContainer>(GetNode("rewards", true));
-            RewardWithChoiceTemplates = CreateDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Reward.RewardWithChoiceTemplateDescription>(GetNode("reward_with_choice_templates", true));
-            FrozenRewards = CreateDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Reward.FrozenRewards.FrozenRewardDescription>(GetNode("frozen_rewards", true));
-            VirtualRewardViews = CreateDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Reward.VirtualRewards.VirtualRewardViewDescription>(GetNode("virtual_rewards_view", true));
-            Requirements = CreateInjectedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Requirement.RequirementContainer.IRequirementContainer>(GetNode("requirements", true));
-            GpgsAchievements = CreateDescriptions<global::Assets.Core.Manager.GpgsAchievements.GpgsAchievementDescription>(GetNode("gpgs_achievements", true));
+            Amounts = CreateInjectedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Amount.AmountContainer.IAmountContainer>(GetLazySection("amounts", true));
+            Prices = CreateInjectedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Price.PriceContainer.IPriceContainer>(GetLazySection("prices", true));
+            Rewards = CreateInjectedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Reward.RewardContainer.IRewardContainer>(GetLazySection("rewards", true));
+            RewardWithChoiceTemplates = CreateDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Reward.RewardWithChoiceTemplateDescription>(GetLazySection("reward_with_choice_templates", true));
+            FrozenRewards = CreateDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Reward.FrozenRewards.FrozenRewardDescription>(GetLazySection("frozen_rewards", true));
+            VirtualRewardViews = CreateDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Reward.VirtualRewards.VirtualRewardViewDescription>(GetLazySection("virtual_rewards_view", true));
+            Requirements = CreateInjectedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Requirement.RequirementContainer.IRequirementContainer>(GetLazySection("requirements", true));
+            GpgsAchievements = CreateDescriptions<global::Assets.Core.Manager.GpgsAchievements.GpgsAchievementDescription>(GetLazySection("gpgs_achievements", true));
             IDictionary<string, object> gpgsGameStatsNode = GetNode("gpgs_game_stats", true);
             GpgsGameStatsSettings = new global::Assets.Core.Manager.GpgsGameStats.GpgsGameStatsSettings(gpgsGameStatsNode.TryGetNode("settings"));
             GpgsGameStatEvents = CreateDescriptions<global::Assets.Core.Manager.GpgsGameStats.GpgsGameStatEventDescription>(gpgsGameStatsNode.TryGetNode("events"));
-            Actions = CreateInjectedDescriptions<global::Assets.Core.Models.Actions.IActionDescription>(GetNode("actions", true));
+            Actions = CreateInjectedDescriptions<global::Assets.Core.Models.Actions.IActionDescription>(GetLazySection("actions", true));
             Actions.Merge(CreateTypedDescriptions<global::Assets.Core.Models.Actions.AdsActionDescription, global::Assets.Core.Models.Actions.IActionDescription>(GetNode("ads_actions", true)));
-            ShopActionDescriptions = CreateInjectedDescriptions<global::Assets.Core.Models.Actions.ShopActionDescription>(GetNode("shop_actions", true));
-            InventoriesGetters = CreateInjectedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Reward.CommonStackReward.InventoriesGetter.IInventoriesGetterContainer>(GetNode("inventories_getters", true));
-            LocationObjectComponents = CreateTypedDescriptions<global::Assets.Core.Models.Users.ObjectComponents.IObjectComponentDescription>(GetNode("location_object_components", true));
+            ShopActionDescriptions = CreateInjectedDescriptions<global::Assets.Core.Models.Actions.ShopActionDescription>(GetLazySection("shop_actions", true));
+            InventoriesGetters = CreateInjectedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.Reward.CommonStackReward.InventoriesGetter.IInventoriesGetterContainer>(GetLazySection("inventories_getters", true));
+            LocationObjectComponents = CreateTypedDescriptions<global::Assets.Core.Models.Users.ObjectComponents.IObjectComponentDescription>(GetLazySection("location_object_components", true));
             Tips = new global::Assets.Core.Game.Start.Tips(GetNode("tips_view", true));
             SceneViews = CreateTypedDescriptions<global::Assets.Core.Models.Scene.View.GameSceneView>(GetNode("scene_views", true));
             SceneUnloadResolvers = CreateTypedDescriptions<global::Assets.Core.Game.Scenes.SceneUnloadResolver>(GetNode("scene_unload_resolvers", true));
@@ -448,8 +448,8 @@ namespace Client.Models.References
             VideoViews = new global::Assets.Core.Models.Video.VideoViews(GetNode("video_views", true));
             FurnitureCatsDescription = new global::Assets.Core.Game.Battle.Cats.FurnitureCatsDescription(GetNode("furniture_cats", true));
             FishRewardsCalculationDescription = new global::Assets.Core.Models.FishingFacilities.FishRewards.FishRewardsCalculationDescription(GetNode("fish_rewards_calculation", true));
-            ContentViews = new global::Assets.Core.Models.Content.ContentViews(GetNode("content_view", true));
-            InventoryStackViews = new global::Assets.Core.Models.InventoryModels.InventoryStack.View.InventoryStackViews(GetNode("inventory_stack_view", true));
+            ContentViews = new global::Assets.Core.Models.Content.ContentViews(GetLazySection("content_view", true));
+            InventoryStackViews = new global::Assets.Core.Models.InventoryModels.InventoryStack.View.InventoryStackViews(GetLazySection("inventory_stack_view", true));
             InventoryViews = new global::Assets.Core.Models.InventoryModels.Inventory.View.InventoryViews(GetNode("inventories_view", true));
             LootObjectViews = CreateTypedDescriptions<global::Assets.Core.Models.LootObjects.Views.LootObjectView>(GetNode("loot_object_views", true));
             DragBoxObjectViews = new global::Assets.Core.Models.DragBoxObjects.Views.DragBoxObjectViews(GetNode("drag_box_object_views", true));
@@ -458,69 +458,69 @@ namespace Client.Models.References
             GradesViews = new global::Assets.Core.Models.Builder.Building.Views.StructureViews(GetNode("grade_views", true));
             FurnitureViews = new global::Assets.Core.Models.Builder.Building.Views.StructureViews(GetNode("furniture_views", true));
             CollectionViews = new global::Assets.Core.Models.Builder.Building.Views.CollectionViews(GetNode("collection_views", true));
-            LocationDecorObjectViews = CreateTypedDescriptions<global::Assets.Core.Models.DecorObjects.Views.LocationDecorObjectView>(GetNode("location_decor_object_views", true));
-            RandomDecorViews = CreateDescriptions<global::Assets.Core.Models.DecorObjects.Views.RandomDecorView>(GetNode("random_decor_views", true));
+            LocationDecorObjectViews = CreateTypedDescriptions<global::Assets.Core.Models.DecorObjects.Views.LocationDecorObjectView>(GetLazySection("location_decor_object_views", true));
+            RandomDecorViews = CreateDescriptions<global::Assets.Core.Models.DecorObjects.Views.RandomDecorView>(GetLazySection("random_decor_views", true));
             HordeViews = new global::Assets.Core.Models.Horde.View.HordeViews(GetNode("horde_views", true));
-            LocationEventActions = CreateInjectedDescriptions<global::Assets.Core.Models.LocationEventAction.Container.ILocationEventActionDescriptionContainer>(GetNode("location_event_actions", true));
-            LocationEvents = CreateInjectedDescriptions<global::Assets.Core.Models.LocationEvent.Container.ILocationEventDescriptionContainer>(GetNode("location_events", true));
-            BunkerObjectViews = CreateDescriptions<global::Assets.Core.Models.Generator.ObjectPriceViews>(GetNode("bunker_object_views", true));
+            LocationEventActions = CreateInjectedDescriptions<global::Assets.Core.Models.LocationEventAction.Container.ILocationEventActionDescriptionContainer>(GetLazySection("location_event_actions", true));
+            LocationEvents = CreateInjectedDescriptions<global::Assets.Core.Models.LocationEvent.Container.ILocationEventDescriptionContainer>(GetLazySection("location_events", true));
+            BunkerObjectViews = CreateDescriptions<global::Assets.Core.Models.Generator.ObjectPriceViews>(GetLazySection("bunker_object_views", true));
             PointOfInterestSpawnScenarios = new global::Assets.Core.Models.Location.PointOfInterestSpawnScenariosDescription(GetNode("point_of_interest_spawn_scenarios", true));
-            SpawnerPools = CreateDescriptions(GetNode("spawner_pools", true), (string key, IDictionary<string, object> node) => new global::Assets.Core.Models.Location.Spawners.SpawnerPoolBookDescription(key, node));
+            SpawnerPools = CreateDescriptions(GetLazySection("spawner_pools", true), (string key, IDictionary<string, object> node) => new global::Assets.Core.Models.Location.Spawners.SpawnerPoolBookDescription(key, node));
             IDictionary<string, object> locationsNode = GetNode("locations", true);
             Locations = CreateLazyDescriptions(locationsNode, (string id, IDictionary<string, object> rawData) => FactoryManager.Factory.SimpleBuild<LocationDescription>(id, rawData));
             LocationLites = CreateLazyDescriptions(locationsNode, (string id, IDictionary<string, object> rawData) => LocationLiteDescription.Create(id, rawData));
-            LocationStructureDescriptions = CreateDescriptions<global::Assets.Core.Models.Location.LocationStructureDescription>(GetNode("location_structures", true));
+            LocationStructureDescriptions = CreateDescriptions<global::Assets.Core.Models.Location.LocationStructureDescription>(GetLazySection("location_structures", true));
             LocationStructureSettingsDescription = new global::Assets.Core.Models.Location.LocationStructureSettingsDescription(GetNode("location_structure_settings", true));
-            ResourceDescriptions = CreateTypedDescriptions<global::Assets.Core.Models.Resources.Description.IResourceDescription>(GetNode("resources", true));
-            Weapons = CreateDescriptions<global::Assets.Core.Models.Weapon.WeaponDescription>(GetNode("weapons", true));
-            Tools = CreateDescriptions<global::Assets.Core.Models.Tool.ToolDescription>(GetNode("tools", true));
-            FishingRods = CreateDescriptions<global::Assets.Core.Models.Tool.FishingRodDescription>(GetNode("fishing_rods", true));
-            Items = CreateTypedDescriptions<global::Assets.Core.Models.Items.ItemDescription>(GetNode("items", true));
-            Avatars = CreateDescriptions<global::Assets.Core.Models.Avatar.AvatarDescription>(GetNode("avatars", true));
+            ResourceDescriptions = CreateTypedDescriptions<global::Assets.Core.Models.Resources.Description.IResourceDescription>(GetLazySection("resources", true));
+            Weapons = CreateDescriptions<global::Assets.Core.Models.Weapon.WeaponDescription>(GetLazySection("weapons", true));
+            Tools = CreateDescriptions<global::Assets.Core.Models.Tool.ToolDescription>(GetLazySection("tools", true));
+            FishingRods = CreateDescriptions<global::Assets.Core.Models.Tool.FishingRodDescription>(GetLazySection("fishing_rods", true));
+            Items = CreateTypedDescriptions<global::Assets.Core.Models.Items.ItemDescription>(GetLazySection("items", true));
+            Avatars = CreateDescriptions<global::Assets.Core.Models.Avatar.AvatarDescription>(GetLazySection("avatars", true));
             Researches = CreateDescriptions<global::Assets.Core.Models.Research.ResearchDescription>(GetNode("researches", true));
             Recipes = CreateDescriptions<global::Assets.Core.Models.Recipe.RecipeDescription>(GetNode("recipes", true));
-            ButtonModelStates = CreateTypedDescriptions<global::Assets.Core.Manager.ModelViews.ButtonModelState>(GetNode("button_model_states", true));
-            ButtonDescriptions = CreateDescriptions<global::Assets.Core.Game.Battle.Gui.MainUI.Buttons.ButtonDescription>(GetNode("buttons_view", true));
-            ButtonModelViews = CreateTypedDescriptions<global::Assets.Core.Manager.ModelViews.ButtonViewModelDescription>(GetNode("button_model_views", true));
-            Raids = CreateDescriptions<global::Assets.Core.Models.Builder.RaidGraph.RaidDescription>(GetNode("raids", true));
-            RaidBreakPrices = CreateDescriptions<global::Assets.Core.Models.Builder.RaidGraph.RaidBreakPriceDescription>(GetNode("raid_break_prices", true));
-            SellableBuilderPlots = CreateDescriptions<global::Assets.Core.Models.Builder.Grid.SellableBuilderPlotDescription>(GetNode("sellable_builder_plots", true));
-            LocationActions = CreateTypedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.LocationActions.Descriptions.LocationActionDescriptionBase>(GetNode("location_actions", true));
-            LocationActionsView = CreateTypedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.LocationActions.Views.ViewDescriptions.LocationActionViewDescriptionBase>(GetNode("location_actions_view", true));
-            LocationObjectDescriptions = CreateTypedDescriptions<global::Assets.Core.Models.Users.LocationObject.LocationObjectDescription>(GetNode("location_objects", true));
-            LocationActionResolversDescriptions = CreateTypedDescriptions<global::Assets.Core.Models.Users.LocationObject.ILocationActionResolver>(GetNode("location_object_action_resolvers", true));
-            MinigameViews = CreateTypedDescriptions<global::Assets.Core.Models.Minigames.Views.MinigameViewDescription>(GetNode("minigame_views", true));
-            Minigames = CreateTypedDescriptions<global::Assets.Core.Models.Minigames.MinigameDescription>(GetNode("minigames", true));
-            Inventories = CreateDescriptions<global::Assets.Core.Models.InventoryModels.Inventory.InventoryDescription>(GetNode("inventories", true));
-            InventoriesBlackList = CreateDescriptions<global::Assets.Core.Models.InventoryModels.Inventory.InventoryBlackListDescription>(GetNode("inventories_black_list", true));
-            InventoryStacks = CreateTypedDescriptions<InventoryStackDescription>(GetNode("inventory_stacks", true));
+            ButtonModelStates = CreateTypedDescriptions<global::Assets.Core.Manager.ModelViews.ButtonModelState>(GetLazySection("button_model_states", true));
+            ButtonDescriptions = CreateDescriptions<global::Assets.Core.Game.Battle.Gui.MainUI.Buttons.ButtonDescription>(GetLazySection("buttons_view", true));
+            ButtonModelViews = CreateTypedDescriptions<global::Assets.Core.Manager.ModelViews.ButtonViewModelDescription>(GetLazySection("button_model_views", true));
+            Raids = CreateDescriptions<global::Assets.Core.Models.Builder.RaidGraph.RaidDescription>(GetLazySection("raids", true));
+            RaidBreakPrices = CreateDescriptions<global::Assets.Core.Models.Builder.RaidGraph.RaidBreakPriceDescription>(GetLazySection("raid_break_prices", true));
+            SellableBuilderPlots = CreateDescriptions<global::Assets.Core.Models.Builder.Grid.SellableBuilderPlotDescription>(GetLazySection("sellable_builder_plots", true));
+            LocationActions = CreateTypedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.LocationActions.Descriptions.LocationActionDescriptionBase>(GetLazySection("location_actions", true));
+            LocationActionsView = CreateTypedDescriptions<global::Assets.Core.Models.DomainSpecificLanguage.LocationActions.Views.ViewDescriptions.LocationActionViewDescriptionBase>(GetLazySection("location_actions_view", true));
+            LocationObjectDescriptions = CreateTypedDescriptions<global::Assets.Core.Models.Users.LocationObject.LocationObjectDescription>(GetLazySection("location_objects", true));
+            LocationActionResolversDescriptions = CreateTypedDescriptions<global::Assets.Core.Models.Users.LocationObject.ILocationActionResolver>(GetLazySection("location_object_action_resolvers", true));
+            MinigameViews = CreateTypedDescriptions<global::Assets.Core.Models.Minigames.Views.MinigameViewDescription>(GetLazySection("minigame_views", true));
+            Minigames = CreateTypedDescriptions<global::Assets.Core.Models.Minigames.MinigameDescription>(GetLazySection("minigames", true));
+            Inventories = CreateDescriptions<global::Assets.Core.Models.InventoryModels.Inventory.InventoryDescription>(GetLazySection("inventories", true));
+            InventoriesBlackList = CreateDescriptions<global::Assets.Core.Models.InventoryModels.Inventory.InventoryBlackListDescription>(GetLazySection("inventories_black_list", true));
+            InventoryStacks = CreateTypedDescriptions<InventoryStackDescription>(GetLazySection("inventory_stacks", true));
             ServerAssociatedStacks = new global::Assets.Core.Models.InventoryModels.InventoryStack.ServerAssociatedStacks(GetNode("server_associated_stacks", true));
             GlobalMaps = CreateDescriptions<global::Assets.Core.Game.GlobalMap.Models.GlobalMapDescription>(GetNode("global_maps", true));
-            Traps = CreateTypedDescriptions<global::Assets.Core.Models.Traps.TrapDescription>(GetNode("traps", true));
-            TrapsView = CreateTypedDescriptions<global::Assets.Core.Models.Traps.View.TrapViewDescription>(GetNode("traps_view", true));
-            Grades = CreateTypedDescriptions<global::Assets.Core.Models.Builder.Grade.IGradeDescription>(GetNode("builder_grades", true));
-            BuildingUpgraders = CreateTypedDescriptions<global::Client.Models.Builder.Building.UpgradeResolvers.IBuildingUpgraderDescription>(GetNode("building_upgraders", true));
-            BuilderFoundaments = CreateInjectedDescriptions<global::Assets.Core.Models.Builder.Building.IGradableBuildingDescription>(GetNode("builder_foundaments", true));
-            BuilderWalls = CreateInjectedDescriptions<global::Assets.Core.Models.Builder.Building.IGradableBuildingDescription>(GetNode("builder_walls", true));
-            BuilderSupply = CreateInjectedDescriptions<global::Assets.Core.Models.Builder.Building.ISupplyGradableBuildingDescription>(GetNode("builder_supply", true));
-            BuilderFurnitures = CreateTypedDescriptions<global::Assets.Core.Models.Builder.Building.IFurnitureBuildingDescription>(GetNode("builder_furnitures", true));
+            Traps = CreateTypedDescriptions<global::Assets.Core.Models.Traps.TrapDescription>(GetLazySection("traps", true));
+            TrapsView = CreateTypedDescriptions<global::Assets.Core.Models.Traps.View.TrapViewDescription>(GetLazySection("traps_view", true));
+            Grades = CreateTypedDescriptions<global::Assets.Core.Models.Builder.Grade.IGradeDescription>(GetLazySection("builder_grades", true));
+            BuildingUpgraders = CreateTypedDescriptions<global::Client.Models.Builder.Building.UpgradeResolvers.IBuildingUpgraderDescription>(GetLazySection("building_upgraders", true));
+            BuilderFoundaments = CreateInjectedDescriptions<global::Assets.Core.Models.Builder.Building.IGradableBuildingDescription>(GetLazySection("builder_foundaments", true));
+            BuilderWalls = CreateInjectedDescriptions<global::Assets.Core.Models.Builder.Building.IGradableBuildingDescription>(GetLazySection("builder_walls", true));
+            BuilderSupply = CreateInjectedDescriptions<global::Assets.Core.Models.Builder.Building.ISupplyGradableBuildingDescription>(GetLazySection("builder_supply", true));
+            BuilderFurnitures = CreateTypedDescriptions<global::Assets.Core.Models.Builder.Building.IFurnitureBuildingDescription>(GetLazySection("builder_furnitures", true));
             BuilderFurniturePools = CreateFurniturePools(GetNode("builder_furniture_pools", true));
-            BuilderGrids = CreateTypedDescriptions<global::Assets.Core.Models.Builder.Grid.IBuilderGridDescription>(GetNode("builder_grids", true));
-            WorkbenchSkipTimers = CreateTypedDescriptions<global::Assets.Core.Models.Builder.Workbench.WorkbenchSkipTimerDescription.IWorkbenchSkipTimerDescription>(GetNode("workbench_skip_timers", true));
-            WorkbenchRecipes = CreateTypedDescriptions<global::Assets.Core.Models.Builder.Workbench.IWorkbenchRecipeDescription>(GetNode("workbench_recipes", true));
+            BuilderGrids = CreateTypedDescriptions<global::Assets.Core.Models.Builder.Grid.IBuilderGridDescription>(GetLazySection("builder_grids", true));
+            WorkbenchSkipTimers = CreateTypedDescriptions<global::Assets.Core.Models.Builder.Workbench.WorkbenchSkipTimerDescription.IWorkbenchSkipTimerDescription>(GetLazySection("workbench_skip_timers", true));
+            WorkbenchRecipes = CreateTypedDescriptions<global::Assets.Core.Models.Builder.Workbench.IWorkbenchRecipeDescription>(GetLazySection("workbench_recipes", true));
             CookingRules = new global::Assets.Core.Models.Builder.CookingWorkbench.CookingRulesDescription(GetNode("cooking_rules", true));
             Workbenches = CreateTypedDescriptions<global::Assets.Core.Models.Builder.Workbench.IWorkbenchDescription>(GetNode("workbenches", true));
-            PlayerWorkbenches = CreateDescriptions<global::Assets.Core.Models.PlayerInventories.PlayerWorkbenchDescription>(GetNode("player_workbenches", true));
+            PlayerWorkbenches = CreateDescriptions<global::Assets.Core.Models.PlayerInventories.PlayerWorkbenchDescription>(GetLazySection("player_workbenches", true));
             DailyLogin = new global::Assets.Core.Models.DailyLogin.DailyLoginDescription("daily_login", GetNode("daily_login", true));
-            BuilderCollections = CreateTypedDescriptions<global::Assets.Core.Models.Builder.Collections.IBuildingCollectionDescription>(GetNode("builder_collections", true));
-            BuilderCategories = CreateTypedDescriptions<global::Assets.Core.Models.Builder.BuilderCategories.Descriptions.IBuilderCategoryDescription>(GetNode("builder_categories", true));
-            PlayerCollections = CreateInjectedDescriptions<global::Assets.Core.Models.Builder.Collections.IBuildingCollectionDescription>(GetNode("player_collections", true));
-            Hordes = CreateInjectedDescriptions<global::Assets.Core.Models.Horde.IHordeDescription>(GetNode("hordes", true));
-            TraderRecipes = CreateInjectedDescriptions<global::Assets.Core.Models.Trader.ITraderRecipeDescription>(GetNode("trader_recipes", true));
-            Traders = CreateInjectedDescriptions<global::Assets.Core.Models.Trader.ITraderDescription>(GetNode("traders", true));
-            Effects = CreateTypedDescriptions<global::Assets.Core.Models.Effect.IEffectDescription>(GetNode("effects", true));
-            EffectViews = CreateTypedDescriptions<global::Assets.Core.Models.Effect.Views.ViewDescriptions.IEffectViewDescription>(GetNode("effect_views", true));
-            States = CreateTypedDescriptions<global::Assets.Core.Models.State.IStateDescription>(GetNode("states", true));
+            BuilderCollections = CreateTypedDescriptions<global::Assets.Core.Models.Builder.Collections.IBuildingCollectionDescription>(GetLazySection("builder_collections", true));
+            BuilderCategories = CreateTypedDescriptions<global::Assets.Core.Models.Builder.BuilderCategories.Descriptions.IBuilderCategoryDescription>(GetLazySection("builder_categories", true));
+            PlayerCollections = CreateInjectedDescriptions<global::Assets.Core.Models.Builder.Collections.IBuildingCollectionDescription>(GetLazySection("player_collections", true));
+            Hordes = CreateInjectedDescriptions<global::Assets.Core.Models.Horde.IHordeDescription>(GetLazySection("hordes", true));
+            TraderRecipes = CreateInjectedDescriptions<global::Assets.Core.Models.Trader.ITraderRecipeDescription>(GetLazySection("trader_recipes", true));
+            Traders = CreateInjectedDescriptions<global::Assets.Core.Models.Trader.ITraderDescription>(GetLazySection("traders", true));
+            Effects = CreateTypedDescriptions<global::Assets.Core.Models.Effect.IEffectDescription>(GetLazySection("effects", true));
+            EffectViews = CreateTypedDescriptions<global::Assets.Core.Models.Effect.Views.ViewDescriptions.IEffectViewDescription>(GetLazySection("effect_views", true));
+            States = CreateTypedDescriptions<global::Assets.Core.Models.State.IStateDescription>(GetLazySection("states", true));
             // DISABLED_SCOPE: RFM disabled
             Rfm = new Descriptions<global::Assets.Core.Models.Rfm.RfmDescription>();
             RfmOffers = null;
@@ -532,50 +532,50 @@ namespace Client.Models.References
             BehaviourTreeNodes = new LazyMaterializedDictionary<global::Assets.Core.Models.DomainSpecificLanguage.Behaviour.TreeNode.Container.IBehaviourTreeNodeDescriptionContainer>(GetNode("behaviour_tree_nodes", true), (string key, IDictionary<string, object> rawData) => FactoryManager.Factory.SimpleBuild<global::Assets.Core.Models.DomainSpecificLanguage.Behaviour.TreeNode.Container.IBehaviourTreeNodeDescriptionContainer>(key, rawData));
             ExternalBehaviourNodes = new LazyMaterializedDictionary<global::Assets.Core.Models.DomainSpecificLanguage.Behaviour.Node.IBehaviourNodeDescription>(GetNode("external_behaviour_nodes", true), (string key, IDictionary<string, object> rawData) => FactoryManager.Factory.Build<global::Assets.Core.Models.DomainSpecificLanguage.Behaviour.Node.IBehaviourNodeDescription>(rawData.GetString("type", ""), key, rawData));
             BehaviourTreeConditions = new LazyMaterializedDictionary<global::Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition.Container.IBehaviourNodeConditionDescriptionContainer>(GetNode("behaviour_tree_conditions", true), (string key, IDictionary<string, object> rawData) => FactoryManager.Factory.SimpleBuild<global::Assets.Core.Models.DomainSpecificLanguage.Behaviour.NodeCondition.Container.IBehaviourNodeConditionDescriptionContainer>(key, rawData));
-            Healers = CreateInjectedDescriptions<global::Assets.Core.Models.Healer.IHealerDescription>(GetNode("healers", true));
+            Healers = CreateInjectedDescriptions<global::Assets.Core.Models.Healer.IHealerDescription>(GetLazySection("healers", true));
             // DISABLED_SCOPE: Shop gachas/boxes/abonements disabled
-            ShopGachasDescriptions = CreateDescriptions<global::Assets.Core.Models.Shop.ShopGacha.ShopGachaDescription>(GetNode("shop_gachas", true));
+            ShopGachasDescriptions = CreateDescriptions<global::Assets.Core.Models.Shop.ShopGacha.ShopGachaDescription>(GetLazySection("shop_gachas", true));
             ShopDotaGachasDescriptions = new Descriptions<global::Assets.Core.Models.Shop.ShopGacha.IShopDotaGachaDescription>();
             ShopPoolGachasDescriptions = new Descriptions<global::Assets.Core.Models.Shop.ShopGacha.ShopPoolGachaDescription>();
             ShopSelectItemsPackDescriptions = new Descriptions<global::Assets.Core.Models.Shop.ShopGacha.ShopSelectItemsPackDescription>();
-            RandomModelsDescription = CreateDescriptions<global::Assets.Core.Models.Randoms.RandomModelsDescription>(GetNode("randoms", true));
+            RandomModelsDescription = CreateDescriptions<global::Assets.Core.Models.Randoms.RandomModelsDescription>(GetLazySection("randoms", true));
             ShopInboxItemsDescription = new global::Assets.Core.Models.Shop.ShopInboxItem.ShopInboxItemsDescription("0", GetNode("inbox_items", true));
             ShopCumulativeBoxDescriptions = new Descriptions<global::Assets.Core.Models.Shop.ShopCumulativeBox.ShopCumulativeBoxDescription>();
             ShopDefferedSetDescriptions = new Descriptions<global::Assets.Core.Models.Shop.ShopDefferedSet.ShopDefferedSetDescription>();
             ShopAbonementsDescriptions = new Descriptions<global::Assets.Core.Models.Shop.ShopAbonement.IShopAbonementDescription>();
-            LocationObjectCheckers = CreateTypedDescriptions<global::Assets.Core.Models.Users.LocationObjectChecker.ILocationObjectChecker>(GetNode("location_object_checkers", true));
-            Versions = CreateDescriptions<global::Assets.Core.Models.Versions.VersionDescription>(GetNode("versions", true));
-            PlayerInventoryDescriptions = CreateDescriptions<global::Assets.Core.Models.PlayerInventories.PlayerInventoryDescription>(GetNode("player_inventories", true));
+            LocationObjectCheckers = CreateTypedDescriptions<global::Assets.Core.Models.Users.LocationObjectChecker.ILocationObjectChecker>(GetLazySection("location_object_checkers", true));
+            Versions = CreateDescriptions<global::Assets.Core.Models.Versions.VersionDescription>(GetLazySection("versions", true));
+            PlayerInventoryDescriptions = CreateDescriptions<global::Assets.Core.Models.PlayerInventories.PlayerInventoryDescription>(GetLazySection("player_inventories", true));
             DeathAnimationViews = new global::Assets.Core.Models.Avatar.View.DeathAnimationViews(GetNode("death_animation_views", true));
-            AvatarsView = CreateDescriptions<global::Assets.Core.Models.Avatar.View.AvatarViewDescription>(GetNode("avatars_view", true));
-            WorkbenchesView = CreateTypedDescriptions<global::Assets.Core.Models.Builder.Workbench.View.IWorkbenchView>(GetNode("workbenches_view", true));
+            AvatarsView = CreateDescriptions<global::Assets.Core.Models.Avatar.View.AvatarViewDescription>(GetLazySection("avatars_view", true));
+            WorkbenchesView = CreateTypedDescriptions<global::Assets.Core.Models.Builder.Workbench.View.IWorkbenchView>(GetLazySection("workbenches_view", true));
             RecipesView = CreateDescriptions<global::Assets.Core.Models.Recipe.RecipeViewDescription>(GetNode("recipes_view", true));
-            ToolsView = CreateDescriptions<global::Assets.Core.Models.Tool.ToolViewDescription>(GetNode("tools_view", true));
-            LocationsView = CreateDescriptions<global::Assets.Core.Models.Location.LocationViewDescription>(GetNode("locations_view", true));
-            AutopassingLocationViews = CreateDescriptions<global::Assets.Core.Models.Location.AutoPassingLocationViewDescription>(GetNode("autopassing_location_views", true));
-            GlobalMapsView = CreateDescriptions<global::Assets.Core.Game.GlobalMap.Models.GlobalMapViewDescription>(GetNode("global_maps_view", true));
-            HealerViews = CreateDescriptions<global::Assets.Core.Models.Healer.View.HealerView>(GetNode("healer_views", true));
-            AvatarDeathAnimationViews = CreateTypedDescriptions<global::Assets.Core.Models.Avatar.View.AvatarDeathAnimations.AvatarDeathAnimationsViewDescription>(GetNode("death_animation_associations", true));
+            ToolsView = CreateDescriptions<global::Assets.Core.Models.Tool.ToolViewDescription>(GetLazySection("tools_view", true));
+            LocationsView = CreateDescriptions<global::Assets.Core.Models.Location.LocationViewDescription>(GetLazySection("locations_view", true));
+            AutopassingLocationViews = CreateDescriptions<global::Assets.Core.Models.Location.AutoPassingLocationViewDescription>(GetLazySection("autopassing_location_views", true));
+            GlobalMapsView = CreateDescriptions<global::Assets.Core.Game.GlobalMap.Models.GlobalMapViewDescription>(GetLazySection("global_maps_view", true));
+            HealerViews = CreateDescriptions<global::Assets.Core.Models.Healer.View.HealerView>(GetLazySection("healer_views", true));
+            AvatarDeathAnimationViews = CreateTypedDescriptions<global::Assets.Core.Models.Avatar.View.AvatarDeathAnimations.AvatarDeathAnimationsViewDescription>(GetLazySection("death_animation_associations", true));
             // DISABLED_SCOPE: Shop packs/views disabled (ResourceViewDescriptions kept real)
             ShopPacks = new Descriptions<global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase>();
             ShopSales = new Descriptions<global::Assets.Core.Game.Shop.Views.Packs.IShopSaleDescription>();
             RfmPatchedPacks = new Descriptions<global::Assets.Core.Game.Shop.Views.Packs.ShopPackViewDescriptionBase>();
-            ShopViews = CreateTypedDescriptions<global::Assets.Core.Game.Shop.Views.ShopViewDescription>(GetNode("shop_view", true));
+            ShopViews = CreateTypedDescriptions<global::Assets.Core.Game.Shop.Views.ShopViewDescription>(GetLazySection("shop_view", true));
             TransportViews = new global::Assets.Core.Models.Transport.View.TransportViews(GetNode("transport_views", true));
             LocationTriggerObjectViews = new global::Assets.Core.Game.Battle.Location.Generation.LocationTriggerObjectViews(GetNode("location_trigger_views", true));
-            ResourceViewDescriptions = CreateDescriptions<global::Assets.Core.Game.Shop.ResourceViewDescriptions.ResourceViewDescription>(GetNode("resources_view", true));
-            ServerResourceViewDescriptions = CreateDescriptions<global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription>(GetNode("server_resources_view", true));
-            ShopGachasViewDescriptions = CreateDescriptions<global::Assets.Core.Game.Shop.Views.Gacha.ShopGachaViewDescription>(GetNode("shop_gachas_views", true));
+            ResourceViewDescriptions = CreateDescriptions<global::Assets.Core.Game.Shop.ResourceViewDescriptions.ResourceViewDescription>(GetLazySection("resources_view", true));
+            ServerResourceViewDescriptions = CreateDescriptions<global::Assets.Core.Game.Shop.ResourceViewDescriptions.ServerResourceViewDescription>(GetLazySection("server_resources_view", true));
+            ShopGachasViewDescriptions = CreateDescriptions<global::Assets.Core.Game.Shop.Views.Gacha.ShopGachaViewDescription>(GetLazySection("shop_gachas_views", true));
             ShopDotaGachasViewDescriptions = new Descriptions<global::Assets.Core.Game.Shop.Views.Gacha.ShopDotaGachaViewDescription>();
             ShopPoolGachasViewDescriptions = new Descriptions<global::Assets.Core.Game.Shop.Views.Gacha.ShopPoolGachaViewDescription>();
             ShopSelectItemsPackViewDescriptions = new Descriptions<global::Assets.Core.Game.Shop.Views.Gacha.ShopSelectItemsPackViewDescription>();
-            ShopInboxItemsViewDescriptions = CreateDescriptions<global::Assets.Core.Models.Shop.View.ShopInboxItemViewDescription>(GetNode("inbox_items_view", true));
+            ShopInboxItemsViewDescriptions = CreateDescriptions<global::Assets.Core.Models.Shop.View.ShopInboxItemViewDescription>(GetLazySection("inbox_items_view", true));
             ShopMysteryBoxViewDescriptions = new Descriptions<global::Assets.Core.Game.Shop.Views.MysteryBoxes.IMysteryBoxViewDescription>();
             ShopCumulativeBoxesViewDescriptions = new Descriptions<global::Assets.Core.Game.Shop.Views.CumulativeBoxes.ShopCumulativeBoxViewDescription>();
             ShopDefferedSetsViewDescriptions = new Descriptions<global::Assets.Core.Game.Shop.Views.ShopDefferedSetViewDescription>();
             ShopAbonementViewDescriptions = new Descriptions<global::Assets.Core.Game.Shop.Views.Abonement.SeasonLineAbonementViewDescription>();
             SyncCharacterViewDescriptions = new Descriptions<global::Assets.Core.Models.Sync.SyncCharacterViewDescription>();
-            LocationObjectsViews = CreateTypedDescriptions<global::Assets.Core.Models.Users.LocationObject.View.LocationObjectViewDescription>(GetNode("location_objects_view", true));
+            LocationObjectsViews = CreateTypedDescriptions<global::Assets.Core.Models.Users.LocationObject.View.LocationObjectViewDescription>(GetLazySection("location_objects_view", true));
             SyncSpellViewDescriptions = new Descriptions<global::Assets.Core.Sync.Controllers.Battle.Spells.SyncSpellViewDescription>();
             SyncAnimationsViewDescription = new Descriptions<global::Assets.Core.Sync.Controllers.Battle.Spells.SyncAnimationsViewDescription>();
             SyncInventoryItemViewDescriptions = new Descriptions<global::Assets.Core.Models.Sync.SyncInventoryItemViewDescription>();
@@ -586,16 +586,16 @@ namespace Client.Models.References
             SyncInventoryViews = null;
             ClanBadwords = GetNode("badwords", true).GetHashSetString("clan");
             StackToResourceExchanges = CreateDescriptionsTypedDescriptions<global::Assets.Core.Models.StackToResourceConverters.IStackToResourceExchange>(GetNode("stack_to_resource_converters", true));
-            PetColors = CreateDescriptions<global::Assets.Core.Models.PetColor.PetColorDescription>(GetNode("pet_colors", true));
-            ResourceObjects = CreateDescriptions<global::Assets.Core.Models.ResourceObjects.ResourceObjectDescription>(GetNode("resource_objects", true));
-            LootObjects = CreateDescriptions<global::Assets.Core.Models.LootObjects.LootObjectDescription>(GetNode("loot_objects", true));
+            PetColors = CreateDescriptions<global::Assets.Core.Models.PetColor.PetColorDescription>(GetLazySection("pet_colors", true));
+            ResourceObjects = CreateDescriptions<global::Assets.Core.Models.ResourceObjects.ResourceObjectDescription>(GetLazySection("resource_objects", true));
+            LootObjects = CreateDescriptions<global::Assets.Core.Models.LootObjects.LootObjectDescription>(GetLazySection("loot_objects", true));
             StackPrices = GetNode("stack_prices", true).ToFloatDictionary();
-            StackDropLists = CreateDescriptions(GetNode("stack_drop_lists", true), (string key, IDictionary<string, object> node) => new global::Assets.Core.Models.Loot.StackDropListDescription(key, node));
-            LootPools = CreateDescriptions(GetNode("loot_pools", true), (string key, IDictionary<string, object> node) => new global::Assets.Core.Models.Loot.LootPoolDescription(key, node));
-            DragBoxes = CreateDescriptions<global::Assets.Core.Models.DragBoxObjects.DragBoxObjectDescription>(GetNode("drag_box_objects", true));
-            PetColorsView = CreateDescriptions<global::Assets.Core.Models.PetColor.View.PetColorViewDescription>(GetNode("pet_colors_view", true));
-            PetFeedItems = CreateDescriptions<global::Assets.Core.Models.PetFeedItem.PetFeedItemDescription>(GetNode("pet_feed_items", true));
-            PetPerks = CreateDescriptions<global::Assets.Core.Models.PetPerks.PetPerkDescription>(GetNode("pet_perks", true));
+            StackDropLists = CreateDescriptions(GetLazySection("stack_drop_lists", true), (string key, IDictionary<string, object> node) => new global::Assets.Core.Models.Loot.StackDropListDescription(key, node));
+            LootPools = CreateDescriptions(GetLazySection("loot_pools", true), (string key, IDictionary<string, object> node) => new global::Assets.Core.Models.Loot.LootPoolDescription(key, node));
+            DragBoxes = CreateDescriptions<global::Assets.Core.Models.DragBoxObjects.DragBoxObjectDescription>(GetLazySection("drag_box_objects", true));
+            PetColorsView = CreateDescriptions<global::Assets.Core.Models.PetColor.View.PetColorViewDescription>(GetLazySection("pet_colors_view", true));
+            PetFeedItems = CreateDescriptions<global::Assets.Core.Models.PetFeedItem.PetFeedItemDescription>(GetLazySection("pet_feed_items", true));
+            PetPerks = CreateDescriptions<global::Assets.Core.Models.PetPerks.PetPerkDescription>(GetLazySection("pet_perks", true));
             PetNamesView = new global::Assets.Core.Models.PetNames.PetNamesViewDescription(GetNode("pet_names_view", true));
             RecyclingView = new global::Assets.Core.Game.Dialogs.Inventory.Recycling.View.RecyclingViewDescription(GetNode("recycling_view", true));
             BioreactorView = new global::Assets.Core.Game.Dialogs.Inventory.Bioreactor.View.BioreactorViewDescription(GetNode("bioreactor_view", true));
@@ -619,14 +619,14 @@ namespace Client.Models.References
             LocationSoundDescriptions = CreateDescriptions<global::Assets.Core.Game.Battle.Location.Sounds.LocationSoundDescription>(GetNode("location_sound_effect_views", true));
             Stats = CreateTypedDescriptions<global::Assets.Core.Models.Resources.Description.IResourceDescription>(GetNode("stats", true));
             StatsViewDescriptions = CreateDescriptions<global::Assets.Core.Game.Shop.ResourceViewDescriptions.ResourceViewDescription>(GetNode("stats_view", true));
-            Gifts = CreateInjectedDescriptions<global::Assets.Core.Models.Actions.IActionDescription>(GetNode("gifts", true));
-            Quests = CreateTypedDescriptions<global::Assets.Core.Models.QuestsNew.QuestDescription>(GetNode("quests", true));
-            FurnitureSpecializationViews = CreateDescriptions<global::Assets.Core.Game.Dialogs.FurnitureSpecializationDialog.FurnitureSpecializationDescription>(GetNode("furniture_specialization_views", true));
+            Gifts = CreateInjectedDescriptions<global::Assets.Core.Models.Actions.IActionDescription>(GetLazySection("gifts", true));
+            Quests = CreateTypedDescriptions<global::Assets.Core.Models.QuestsNew.QuestDescription>(GetLazySection("quests", true));
+            FurnitureSpecializationViews = CreateDescriptions<global::Assets.Core.Game.Dialogs.FurnitureSpecializationDialog.FurnitureSpecializationDescription>(GetLazySection("furniture_specialization_views", true));
             Migrations = RawNodeDetacher.DetachRawNode(GetNode("migrations", true));
-            Notifications = CreateTypedDescriptions<global::Assets.Core.Manager.Notifications.INotificationDescription>(GetNode("notifications", true));
+            Notifications = CreateTypedDescriptions<global::Assets.Core.Manager.Notifications.INotificationDescription>(GetLazySection("notifications", true));
             Analytics = new global::Assets.Core.Manager.AnalyticsDescription(GetNode("analytics", true));
             AppsFlyerRules = new global::Assets.Core.Manager.AppsFlyerRulesDescription(GetNode("apps_flyer_rules", true));
-            InitAnalytics = CreateDescriptions<global::Client.Manager.Analytics.InitAnalyticsEventParameterDescriptions.InitAnalyticsDescription>(GetNode("init_analytics", true));
+            InitAnalytics = CreateDescriptions<global::Client.Manager.Analytics.InitAnalyticsEventParameterDescriptions.InitAnalyticsDescription>(GetLazySection("init_analytics", true));
             PlayerNode = RawNodeDetacher.DetachRawNode(GetNode("player", true));
             WeaponModulesTooltipRarityViewDescription = new global::Assets.Core.Game.Battle.Gui.Tooltip.WeaponModulesTooltipRarityViewDescription(ContentViews["weapon_module_rarity_color_set"].ParamsNode);
             DogBreeds = new global::Assets.Core.Models.Pets.Breeds.DogBreeds(GetNode("dog_breeds", true));
@@ -643,10 +643,10 @@ namespace Client.Models.References
             // DISABLED_SCOPE: Sync location/battle/craft/mailbox/seasons/shop/coop tables disabled
             SyncLocationViewDescriptions = new Descriptions<global::Assets.Core.Models.Sync.SyncLocationViewDescription>();
             SyncBattleViewDescriptions = new Descriptions<global::Assets.Core.Models.Sync.SyncBattleViewDescription>();
-            LocationComponentDescriptions = CreateTypedDescriptions<global::Assets.Core.Models.Location.ComponentBehaviours.LocationComponents.Descriptions.ILocationComponentDescription>(GetNode("location_components", true));
-            LocationBehaviours = CreateTypedDescriptions<global::Assets.Core.Models.Location.ComponentBehaviours.LocationBehaviours.Descriptions.ILocationBehaviourDescription>(GetNode("location_behaviours", true));
-            LocationComponentViewDescriptions = CreateTypedDescriptions<global::Assets.Core.Models.Location.ComponentBehaviours.LocationComponentsView.Descriptions.ILocationComponentViewDescription>(GetNode("location_view_components", true));
-            LocationViewBehaviours = CreateTypedDescriptions<global::Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours.Descriptions.ILocationBehaviourViewDescription>(GetNode("location_view_behaviours", true));
+            LocationComponentDescriptions = CreateTypedDescriptions<global::Assets.Core.Models.Location.ComponentBehaviours.LocationComponents.Descriptions.ILocationComponentDescription>(GetLazySection("location_components", true));
+            LocationBehaviours = CreateTypedDescriptions<global::Assets.Core.Models.Location.ComponentBehaviours.LocationBehaviours.Descriptions.ILocationBehaviourDescription>(GetLazySection("location_behaviours", true));
+            LocationComponentViewDescriptions = CreateTypedDescriptions<global::Assets.Core.Models.Location.ComponentBehaviours.LocationComponentsView.Descriptions.ILocationComponentViewDescription>(GetLazySection("location_view_components", true));
+            LocationViewBehaviours = CreateTypedDescriptions<global::Assets.Core.Models.Location.ComponentBehaviours.LocationViewBehaviours.Descriptions.ILocationBehaviourViewDescription>(GetLazySection("location_view_behaviours", true));
             TutorialScenario = CreateDescriptions<global::Assets.Core.Game.Battle.BehaviourTreeDescription>(GetNode("tutorial_scenario", true));
             SettlerJobs = new global::Assets.Core.Models.Location.SettlerJobs.SettlerJobs(GetNode("settler_jobs", true));
             SyncCraftRecipeViewDescriptions = new Descriptions<global::Assets.Core.Models.Sync.SyncCraftRecipeViewDescription>();
@@ -767,7 +767,7 @@ namespace Client.Models.References
             CurveReferences = referencesAssetsContainer.CurveReferences;
             TransportAssetsContainer = referencesAssetsContainer.TransportAssetsContainer;
             MinimapMeshesSO = referencesAssetsContainer.MinimapMeshesSO;
-            LocationSpawnScenarios = CreateDescriptions<global::Assets.Core.Models.Location.LocationSpawnScenario>(GetNode("location_spawn_scenarios", true));
+            LocationSpawnScenarios = CreateDescriptions<global::Assets.Core.Models.Location.LocationSpawnScenario>(GetLazySection("location_spawn_scenarios", true));
             SubscriptionsDescription = null;
             SubscriptionsViewDescription = null;
             ExternalOfferPaymentDescriptions = new Descriptions<global::Assets.Core.Game.Shop.Views.Payment.OfferPaymentDescription>();
@@ -888,6 +888,10 @@ namespace Client.Models.References
         // PORTED_RVA: 0x680b634
         private global::Assets.Core.Models.Description.Descriptions<T> CreateDescriptions<T>(global::System.Collections.Generic.IDictionary<string, object> descrNode, global::System.Func<string, global::System.Collections.Generic.IDictionary<string, object>, T> builder)
         {
+            if (descrNode is ILazyDiskSection lazySection)
+            {
+                return new Descriptions<T>(lazySection, builder);
+            }
             Descriptions<T> descriptions = new Descriptions<T>(descrNode.Count);
             foreach (string key in descrNode.Keys)
             {
@@ -898,6 +902,10 @@ namespace Client.Models.References
         // PORTED_RVA: 0x680ab94
         private global::Assets.Core.Models.Description.Descriptions<T> CreateDescriptions<T>(global::System.Collections.Generic.IDictionary<string, object> descrNode) where T : global::Assets.Core.Models.Description.IDescription
         {
+            if (descrNode is ILazyDiskSection lazySection)
+            {
+                return new Descriptions<T>(lazySection, (string key, IDictionary<string, object> node) => FactoryManager.Factory.SimpleBuild<T>(key, node));
+            }
             Descriptions<T> descriptions = new Descriptions<T>();
             foreach (string key in descrNode.Keys)
             {
@@ -931,6 +939,10 @@ namespace Client.Models.References
         // PORTED_RVA: 0x680c6b4
         private global::Assets.Core.Models.Description.Descriptions<T> CreateInjectedDescriptions<T>(global::System.Collections.Generic.IDictionary<string, object> descrNode)
         {
+            if (descrNode is ILazyDiskSection lazySection)
+            {
+                return new Descriptions<T>(lazySection, (string key, IDictionary<string, object> node) => FactoryManager.Factory.SimpleBuild<T>(key, node));
+            }
             Descriptions<T> descriptions = new Descriptions<T>();
             foreach (string key in descrNode.Keys)
             {
@@ -972,6 +984,10 @@ namespace Client.Models.References
         // PORTED_RVA: 0x680d228
         private global::Assets.Core.Models.Description.Descriptions<T> CreateTypedDescriptions<T>(global::System.Collections.Generic.IDictionary<string, object> descrNode) where T : global::Assets.Core.Models.Description.IDescription
         {
+            if (descrNode is ILazyDiskSection lazySection)
+            {
+                return new Descriptions<T>(lazySection, (string key, IDictionary<string, object> node) => FactoryManager.Factory.Build<T>(node.GetString("type", ""), key, node));
+            }
             Descriptions<T> descriptions = new Descriptions<T>();
             foreach (string key in descrNode.Keys)
             {
@@ -984,6 +1000,10 @@ namespace Client.Models.References
         // PORTED_RVA: 0x680dd70
         private global::Assets.Core.Models.Description.Descriptions<U> CreateTypedDescriptions<T, U>(global::System.Collections.Generic.IDictionary<string, object> descrNode) where T : global::Assets.Core.Models.Description.IDescription, U
         {
+            if (descrNode is ILazyDiskSection lazySection)
+            {
+                return new Descriptions<U>(lazySection, (string key, IDictionary<string, object> node) => FactoryManager.Factory.Build<T>(node.GetString("type", ""), key, node));
+            }
             Descriptions<U> descriptions = new Descriptions<U>();
             foreach (string key in descrNode.Keys)
             {
@@ -1030,6 +1050,34 @@ namespace Client.Models.References
                 });
         }
         // PORTED_RVA: 0x4b384ac
+        private global::System.Collections.Generic.IDictionary<string, object> GetLazySection(string key, bool delete = false)
+        {
+            object raw = _repositories[key];
+            if (raw is ILazySingleRootNode singleRoot)
+            {
+                ILazyDiskSection sec = singleRoot.CreateDiskLazySection();
+                raw = sec != null ? (object)sec : singleRoot.Materialize();
+            }
+            else if (raw is ILazyRepositoryNode lazyNode)
+            {
+                raw = lazyNode.Materialize();
+            }
+            if (raw is Func<IDictionary<string, object>> loader)
+            {
+                raw = loader();
+            }
+            IDictionary<string, object> result = (IDictionary<string, object>)raw;
+            if (delete)
+            {
+                _repositories.Remove(key);
+            }
+            else
+            {
+                _repositories[key] = raw;
+            }
+            return result;
+        }
+
         private global::System.Collections.Generic.IDictionary<string, object> GetNode(string key, bool delete = false)
         {
             object raw = _repositories[key];

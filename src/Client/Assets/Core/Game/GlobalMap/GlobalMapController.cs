@@ -346,13 +346,16 @@ namespace Assets.Core.Game.GlobalMap
         // PORTED_RVA: 0x482ebcc
         private IEnumerator InitCompleted()
         {
-            yield return new WaitForSeconds(0.1f);
             ShowMap();
+            global::Assets.Core.Any.RuntimeStaticBatcher.OptimizeGlobalMapScene(gameObject.scene);
+            global::Assets.Core.Any.RuntimeStaticBatcher.OptimizeOverlayCameras(GlobalMapUiController.Container.MapCamera);
+            global::Assets.Core.Any.RuntimeStaticBatcher.OptimizeUiCanvases();
             // DISABLED_SCOPE: Shop scene disabled offline, do not wait for IsShopInited
             _manager.ModelView.ShopModelView.ResetShop();
             _autoPassingMonitorController = new AutoPassingMonitorController(_manager);
             _autoPassingMonitorController.Init();
             TsNowSynchronization.SyncTsNow(_manager);
+            yield break;
         }
 
         // PORTED_RVA: 0x482ec40
@@ -501,6 +504,8 @@ namespace Assets.Core.Game.GlobalMap
         {
             UiController.MainCanvas.enabled = true;
             UiController.MainCamera.enabled = true;
+            global::Assets.Core.Any.RuntimeStaticBatcher.OptimizeOverlayCameras(GlobalMapUiController.Container.MapCamera);
+            global::Assets.Core.Any.RuntimeStaticBatcher.OptimizeUiCanvases();
         }
 
         // PORTED_RVA: 0x482fcc4

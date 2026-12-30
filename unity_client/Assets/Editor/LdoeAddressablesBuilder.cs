@@ -404,6 +404,7 @@ public static class LdoeAddressablesBuilder
     [MenuItem("LDOE/4. Fast Rebuild macOS Player (Reuse Built Addressables)")]
     public static void RebuildMacOSPlayerOnly()
     {
+        OptimizeUrpAssetsForMetal();
         PlayerSettings.productName = "Last Day on Earth";
         EditorUserBuildSettings.SetPlatformSettings("OSXUniversal", "Architecture", "ARM64");
 
@@ -633,6 +634,7 @@ public static class LdoeAddressablesBuilder
 
     private static void ConfigureiOSPlayerSettings()
     {
+        OptimizeUrpAssetsForMetal();
         PlayerSettings.productName = "Last Day on Earth";
         PlayerSettings.companyName = "Illaitar";
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, "com.illaitar.ldoe");
@@ -663,6 +665,38 @@ public static class LdoeAddressablesBuilder
         if (iconTex != null)
         {
             PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { iconTex }, IconKind.Any);
+        }
+    }
+
+    [MenuItem("LDOE/9. Optimize URP Assets for Apple Metal")]
+    public static void OptimizeUrpAssetsForMetal()
+    {
+        string monoDir = Path.Combine(Application.dataPath, "MonoBehaviour");
+        if (!Directory.Exists(monoDir))
+        {
+            return;
+        }
+        bool anyChanged = false;
+        foreach (string path in Directory.GetFiles(monoDir, "URPAsset*.asset"))
+        {
+            string text = File.ReadAllText(path);
+            string updated = Path.GetFileName(path).Contains("Renderer")
+                ? text.Replace("m_UseNativeRenderPass: 0", "m_UseNativeRenderPass: 1")
+                : text
+                    .Replace("m_StoreActionsOptimization: 0", "m_StoreActionsOptimization: 1")
+                    .Replace("m_SupportsLightCookies: 1", "m_SupportsLightCookies: 0")
+                    .Replace("m_SupportDataDrivenLensFlare: 1", "m_SupportDataDrivenLensFlare: 0")
+                    .Replace("m_SupportScreenSpaceLensFlare: 1", "m_SupportScreenSpaceLensFlare: 0")
+                    .Replace("m_SupportsHDR: 1", "m_SupportsHDR: 0");
+            if (updated != text)
+            {
+                File.WriteAllText(path, updated);
+                anyChanged = true;
+            }
+        }
+        if (anyChanged)
+        {
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
         }
     }
 

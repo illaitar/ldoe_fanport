@@ -215,6 +215,8 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
             InitSnowEffects();
             InitCameras(BattleController.CameraSystemController);
             Streaming.FillImmediate();
+            RuntimeStaticBatcher.OptimizeBattleRenderers(LocationContainer.LocationTransform);
+            RuntimeStaticBatcher.OptimizeUiCanvases();
             LocationContainer.ReflectionController?.RefreshReflectionObjects();
             Attach();
             Manager.GameEventsManager?.TriggerEvent(new LocationEnteredEventData(Description.Id));

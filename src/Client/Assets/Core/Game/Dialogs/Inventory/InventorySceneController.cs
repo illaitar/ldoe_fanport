@@ -56,7 +56,6 @@ namespace Assets.Core.Game.Dialogs.Inventory
             SetupCamera();
             _manager.ScreenResolutionScaler.Register(_dialogsCanvasScaler);
             InitInventoryUiController();
-            InitDialogs();
             _manager.ModelView.DialogsModel.Dialogs.AddExternalDialogs(_dialogs);
             OnInited?.Invoke();
         }
@@ -98,6 +97,10 @@ namespace Assets.Core.Game.Dialogs.Inventory
         {
             foreach (var dialog in _dialogs)
             {
+                if (!dialog.InitedController)
+                {
+                    continue;
+                }
                 if (dialog.IsShow)
                 {
                     dialog.Hide();

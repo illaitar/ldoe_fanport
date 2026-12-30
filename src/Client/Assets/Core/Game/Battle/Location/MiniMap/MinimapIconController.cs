@@ -27,6 +27,7 @@ namespace Assets.Core.Game.Battle.Location.MiniMap
         private const float DepthScale = 1f;
         private bool _inited;
         private bool _freezed;
+        private bool _disabledForFreeze;
         private int _layerOrderIndex = -1;
         private static int _buzyCounter;
         private static readonly Queue<int> _freeSlots = new Queue<int>(50);
@@ -46,6 +47,7 @@ namespace Assets.Core.Game.Battle.Location.MiniMap
         public void Init()
         {
             _freezed = false;
+            _disabledForFreeze = false;
             _cachedTransform = transform;
             _selfGameObject = gameObject;
             _selfGameObject.TryGetComponent(out MeshFilter);
@@ -70,6 +72,16 @@ namespace Assets.Core.Game.Battle.Location.MiniMap
                 _cachedTransform.rotation = Quaternion.Euler(0f, Angle, 0f);
             }
             _inited = true;
+            if (!AutoUpdate || !FixedAngle)
+            {
+                _freezed = true;
+                _disabledForFreeze = true;
+                enabled = false;
+            }
+            else if (!enabled)
+            {
+                enabled = true;
+            }
         }
 
         // PORTED_RVA: 0x4ac892c
@@ -110,6 +122,8 @@ namespace Assets.Core.Game.Battle.Location.MiniMap
             if (!AutoUpdate || !FixedAngle)
             {
                 _freezed = true;
+                _disabledForFreeze = true;
+                enabled = false;
                 return;
             }
             _cachedTransform.rotation = Quaternion.Euler(0f, Angle, 0f);
@@ -136,6 +150,11 @@ namespace Assets.Core.Game.Battle.Location.MiniMap
         // PORTED_RVA: 0x4ac8e44
         private void OnEnable()
         {
+            if (_disabledForFreeze)
+            {
+                _disabledForFreeze = false;
+                return;
+            }
             if (AutoInit && _freezed)
             {
                 Init();
@@ -145,6 +164,11 @@ namespace Assets.Core.Game.Battle.Location.MiniMap
         // PORTED_RVA: 0x4ac8e5c
         private void OnDisable()
         {
+            if (_disabledForFreeze && gameObject.activeInHierarchy)
+            {
+                return;
+            }
+            _disabledForFreeze = false;
             ResetLayerOrder();
             if (!_freezed)
             {

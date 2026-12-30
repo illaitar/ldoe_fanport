@@ -216,6 +216,170 @@ namespace Client.Models.References.ReferencesLoaders.Helpers
             }
         }
 
+        private sealed class LazySingleRootNode : ILazySingleRootNode
+        {
+            private readonly ReferencesDiskStore _store;
+            private readonly string _topLevelKey;
+
+            public LazySingleRootNode(ReferencesDiskStore store, string topLevelKey)
+            {
+                _store = store;
+                _topLevelKey = topLevelKey;
+            }
+
+            public IDictionary<string, object> Materialize()
+            {
+                return _store.LoadRoot(_topLevelKey) as IDictionary<string, object> ?? EmptyRaw.Default;
+            }
+
+            public ILazyDiskSection CreateDiskLazySection()
+            {
+                return _store.CreateDiskLazySection(_topLevelKey);
+            }
+        }
+
+        private sealed class DiskLazySection : ILazyDiskSection
+        {
+            private readonly ReferencesDiskStore _store;
+            private readonly Dictionary<string, long> _offsets;
+            private Dictionary<string, object> _overrides;
+
+            public DiskLazySection(ReferencesDiskStore store, Dictionary<string, long> offsets)
+            {
+                _store = store;
+                _offsets = offsets;
+            }
+
+            public bool TryMaterializeChild(string key, out IDictionary<string, object> value)
+            {
+                if (_overrides != null && _overrides.TryGetValue(key, out object ov))
+                {
+                    value = ov as IDictionary<string, object> ?? EmptyRaw.Default;
+                    return true;
+                }
+                if (_offsets.TryGetValue(key, out long offset))
+                {
+                    value = _store.ReadValueAt(offset) as IDictionary<string, object> ?? EmptyRaw.Default;
+                    return true;
+                }
+                value = null;
+                return false;
+            }
+
+            public bool ContainsChildKey(string key)
+            {
+                return (_overrides != null && _overrides.ContainsKey(key)) || _offsets.ContainsKey(key);
+            }
+
+            public ICollection<string> ChildKeys
+            {
+                get
+                {
+                    if (_overrides == null || _overrides.Count == 0)
+                    {
+                        return _offsets.Keys;
+                    }
+                    List<string> keys = new List<string>(_offsets.Count + _overrides.Count);
+                    foreach (string k in _offsets.Keys) keys.Add(k);
+                    foreach (string k in _overrides.Keys)
+                    {
+                        if (!_offsets.ContainsKey(k)) keys.Add(k);
+                    }
+                    return keys;
+                }
+            }
+
+            public int ChildCount
+            {
+                get
+                {
+                    if (_overrides == null || _overrides.Count == 0)
+                    {
+                        return _offsets.Count;
+                    }
+                    int c = _offsets.Count;
+                    foreach (string k in _overrides.Keys)
+                    {
+                        if (!_offsets.ContainsKey(k)) c++;
+                    }
+                    return c;
+                }
+            }
+
+            public int Count => ChildCount;
+            public bool IsReadOnly => false;
+            public ICollection<string> Keys => ChildKeys;
+
+            public ICollection<object> Values
+            {
+                get
+                {
+                    List<object> list = new List<object>(Count);
+                    foreach (string k in Keys) list.Add(this[k]);
+                    return list;
+                }
+            }
+
+            public object this[string key]
+            {
+                get
+                {
+                    if (TryGetValue(key, out object v)) return v;
+                    return null;
+                }
+                set
+                {
+                    if (_overrides == null) _overrides = new Dictionary<string, object>(StringComparer.Ordinal);
+                    _overrides[key] = value;
+                }
+            }
+
+            public bool ContainsKey(string key) => ContainsChildKey(key);
+
+            public bool TryGetValue(string key, out object value)
+            {
+                if (_overrides != null && _overrides.TryGetValue(key, out value))
+                {
+                    return true;
+                }
+                if (_offsets.TryGetValue(key, out long offset))
+                {
+                    value = _store.ReadValueAt(offset);
+                    return true;
+                }
+                value = null;
+                return false;
+            }
+
+            public void Add(string key, object value) => this[key] = value;
+
+            public bool Remove(string key)
+            {
+                bool r1 = _overrides != null && _overrides.Remove(key);
+                bool r2 = _offsets.Remove(key);
+                return r1 || r2;
+            }
+
+            public void Clear()
+            {
+                _overrides?.Clear();
+                _offsets.Clear();
+            }
+
+            public void Add(KeyValuePair<string, object> item) => this[item.Key] = item.Value;
+            public bool Contains(KeyValuePair<string, object> item) => TryGetValue(item.Key, out object v) && Equals(v, item.Value);
+            public void CopyTo(KeyValuePair<string, object>[] array, int arrayIndex)
+            {
+                foreach (var kv in this) array[arrayIndex++] = kv;
+            }
+            public bool Remove(KeyValuePair<string, object> item) => Remove(item.Key);
+            public IEnumerator<KeyValuePair<string, object>> GetEnumerator()
+            {
+                foreach (string k in Keys) yield return new KeyValuePair<string, object>(k, this[k]);
+            }
+            IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        }
+
         private sealed class CompactDict : IDictionary<string, object>, ICollection<KeyValuePair<string, object>>, IEnumerable<KeyValuePair<string, object>>, IEnumerable
         {
             private string[] _keys;
@@ -591,6 +755,111 @@ namespace Client.Models.References.ReferencesLoaders.Helpers
             return false;
         }
 
+        public ILazySingleRootNode CreateLazySingleRootNode(string topLevelKey)
+        {
+            return new LazySingleRootNode(this, topLevelKey);
+        }
+
+        public ILazyDiskSection CreateDiskLazySection(string topLevelKey)
+        {
+            if (!_rootIndex.TryGetValue(topLevelKey, out (long start, long end) range))
+            {
+                return null;
+            }
+            long lenLong = range.end - range.start;
+            if (lenLong <= 5 || lenLong > int.MaxValue)
+            {
+                return null;
+            }
+            int len = (int)lenLong;
+            bool rented = len <= 524288;
+            byte[] buf = rented ? ArrayPool<byte>.Shared.Rent(len) : new byte[len];
+            try
+            {
+                lock (_dataStreamLock)
+                {
+                    if (_dataStream == null)
+                    {
+                        throw new ObjectDisposedException("ReferencesDiskStore");
+                    }
+                    _dataStream.Seek(range.start, SeekOrigin.Begin);
+                    int total = 0;
+                    while (total < len)
+                    {
+                        int read = _dataStream.Read(buf, total, len - total);
+                        if (read <= 0)
+                        {
+                            return null;
+                        }
+                        total += read;
+                    }
+                }
+
+                if (buf[0] != 0)
+                {
+                    return null;
+                }
+                int count = BitConverter.ToInt32(buf, 1);
+                int pos = 5;
+                Dictionary<string, long> offsets = new Dictionary<string, long>(count, StringComparer.Ordinal);
+                string[] strings = _rawCollections.Strings;
+                for (int i = 0; i < count; i++)
+                {
+                    if (buf[pos] != 2 || buf[pos + 1] != 5)
+                    {
+                        return null;
+                    }
+                    int strIdx = BitConverter.ToInt32(buf, pos + 2);
+                    pos += 6;
+                    string key = strings[strIdx] ?? string.Empty;
+                    offsets[key] = range.start + pos;
+                    SkipRawValue(buf, ref pos);
+                }
+                return new DiskLazySection(this, offsets);
+            }
+            finally
+            {
+                if (rented)
+                {
+                    ArrayPool<byte>.Shared.Return(buf, false);
+                }
+            }
+        }
+
+        private static void SkipRawValue(byte[] buf, ref int pos)
+        {
+            byte typeId = buf[pos++];
+            switch (typeId)
+            {
+                case 0:
+                {
+                    int count = BitConverter.ToInt32(buf, pos);
+                    pos += 4;
+                    for (int i = 0; i < count; i++)
+                    {
+                        pos += 6;
+                        SkipRawValue(buf, ref pos);
+                    }
+                    break;
+                }
+                case 1:
+                {
+                    int count = BitConverter.ToInt32(buf, pos);
+                    pos += 4;
+                    for (int i = 0; i < count; i++)
+                    {
+                        SkipRawValue(buf, ref pos);
+                    }
+                    break;
+                }
+                case 2:
+                    pos += 5;
+                    break;
+                default:
+                    throw new InvalidDataException("Unknown typeId " + typeId);
+            }
+        }
+
         // PORTED_RVA: 0x4c5f3fc
         public IDictionary<string, object> LoadRootAsDict(string topLevelKey)
         {
@@ -709,6 +978,10 @@ namespace Client.Models.References.ReferencesLoaders.Helpers
         // PORTED_RVA: 0x680eb38
         private static object GetOrCreateBox<T>(T[] values, object[] boxes, int index) where T : struct
         {
+            if (boxes == null)
+            {
+                return values[index];
+            }
             object boxed = boxes[index];
             if (boxed != null)
             {
@@ -827,11 +1100,11 @@ namespace Client.Models.References.ReferencesLoaders.Helpers
         // PORTED_RVA: 0x4c6051c
         public void ClearProxyBoxCaches()
         {
-            Array.Clear(_rawCollections.IntBoxes, 0, _rawCollections.IntBoxes.Length);
-            Array.Clear(_rawCollections.LongBoxes, 0, _rawCollections.LongBoxes.Length);
-            Array.Clear(_rawCollections.FloatBoxes, 0, _rawCollections.FloatBoxes.Length);
-            Array.Clear(_rawCollections.DoubleBoxes, 0, _rawCollections.DoubleBoxes.Length);
-            Array.Clear(_rawCollections.BoolBoxes, 0, _rawCollections.BoolBoxes.Length);
+            _rawCollections.IntBoxes = null;
+            _rawCollections.LongBoxes = null;
+            _rawCollections.FloatBoxes = null;
+            _rawCollections.DoubleBoxes = null;
+            _rawCollections.BoolBoxes = null;
         }
 
         // PORTED_RVA: 0x4c5df10

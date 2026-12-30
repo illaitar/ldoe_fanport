@@ -122,6 +122,7 @@ namespace Assets.Core.Game.Battle.CameraSystem
             UpdateCameraView();
             UpdateAudioListenerPosition();
             _loadingCamera.AttachToStack(LocationCamera);
+            global::Assets.Core.Any.RuntimeStaticBatcher.OptimizeOverlayCameras(LocationCamera);
             OriginSpeedModifier = 10f;
             Inited = true;
             TargetCameraDistance = _cameraParams.DefaultDistance > 0f ? _cameraParams.DefaultDistance : 25f;
@@ -206,16 +207,28 @@ namespace Assets.Core.Game.Battle.CameraSystem
             global::UnityEngine.Vector3 currentPosition = Transform.position;
             float sqrDistance = (currentPosition - targetPosition).sqrMagnitude;
             _cameraModelView.SetIsOnTargetPosition(sqrDistance < 0.001f);
-            Transform.position = _cameraModelView.SmoothFollow
+            global::UnityEngine.Vector3 nextPos = _cameraModelView.SmoothFollow
                 ? global::UnityEngine.Vector3.Lerp(currentPosition, targetPosition, CalculateLerpValue(sqrDistance, currentSpeedModifier))
                 : targetPosition;
+            if ((nextPos - currentPosition).sqrMagnitude > 1e-8f)
+            {
+                Transform.position = nextPos;
+            }
             UpdateShake();
-            Transform.rotation = global::UnityEngine.Quaternion.Slerp(
-                Transform.rotation,
-                global::UnityEngine.Quaternion.Euler(activeCameraParams.AngleX, activeCameraParams.AngleY, 0f),
-                activeCameraParams.ZoomSpeedModifier * global::UnityEngine.Time.deltaTime);
+            global::UnityEngine.Quaternion targetRot = global::UnityEngine.Quaternion.Euler(activeCameraParams.AngleX, activeCameraParams.AngleY, 0f);
+            if (global::UnityEngine.Quaternion.Angle(Transform.rotation, targetRot) > 0.001f)
+            {
+                Transform.rotation = global::UnityEngine.Quaternion.Slerp(
+                    Transform.rotation,
+                    targetRot,
+                    activeCameraParams.ZoomSpeedModifier * global::UnityEngine.Time.deltaTime);
+            }
             float zPosition = CalcCameraZPosition(currentSpeedModifier, activeCameraParams);
-            CameraTransform.localPosition = new global::UnityEngine.Vector3(0f, 0f, zPosition) + _shakeShift;
+            global::UnityEngine.Vector3 nextCamLocalPos = new global::UnityEngine.Vector3(0f, 0f, zPosition) + _shakeShift;
+            if ((nextCamLocalPos - CameraTransform.localPosition).sqrMagnitude > 1e-8f)
+            {
+                CameraTransform.localPosition = nextCamLocalPos;
+            }
             UpdateFog();
             global::UnityEngine.Vector3 flatTargetPos = new global::UnityEngine.Vector3(targetPosition.x, 0f, targetPosition.z);
             if (_oldPos != flatTargetPos)

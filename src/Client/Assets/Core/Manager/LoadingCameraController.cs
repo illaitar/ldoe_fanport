@@ -19,7 +19,13 @@ namespace Assets.Core.Manager
             {
                 return;
             }
-            _camera.GetUniversalAdditionalCameraData().renderType = CameraRenderType.Overlay;
+            UniversalAdditionalCameraData loadingData = _camera.GetUniversalAdditionalCameraData();
+            loadingData.renderType = CameraRenderType.Overlay;
+            loadingData.renderShadows = false;
+            loadingData.requiresDepthOption = CameraOverrideOption.Off;
+            loadingData.requiresColorOption = CameraOverrideOption.Off;
+            _camera.allowHDR = false;
+            _camera.allowMSAA = false;
             UniversalAdditionalCameraData baseData = camera.GetUniversalAdditionalCameraData();
             if (!baseData.cameraStack.Contains(_camera))
             {
@@ -31,6 +37,10 @@ namespace Assets.Core.Manager
                 _attachedBases[_camera] = bases;
             }
             bases.Add(camera);
+            if (_hideCounter <= 0)
+            {
+                _camera.enabled = false;
+            }
         }
 
         public void DetachFromStack(Camera camera)
@@ -75,6 +85,15 @@ namespace Assets.Core.Manager
             {
                 _camera.enabled = false;
                 _hideCounter = 0;
+            }
+        }
+
+        public void ForceHide()
+        {
+            _hideCounter = 0;
+            if (_camera != null)
+            {
+                _camera.enabled = false;
             }
         }
 

@@ -14,8 +14,11 @@ namespace Assets.Core.Manager.GameLoop
             _context = context;
         }
 
+        internal static long UpdateTicks;
+
         public void Update()
         {
+            long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
             _manager.GameSessionManager.Update();
             _manager.RequestManager.Update();
             _manager.CryptoManager.Update();
@@ -27,11 +30,13 @@ namespace Assets.Core.Manager.GameLoop
 
             if (!_manager.LoadCompleted)
             {
+                UpdateTicks += System.Diagnostics.Stopwatch.GetTimestamp() - t0;
                 return;
             }
             // DISABLED_SCOPE: offline mode runs local simulation without live BTL server socket
             if (_manager.BanController.IsBanned)
             {
+                UpdateTicks += System.Diagnostics.Stopwatch.GetTimestamp() - t0;
                 return;
             }
 
@@ -44,6 +49,7 @@ namespace Assets.Core.Manager.GameLoop
                 double after = _context.TsNow.Now;
                 _context.Engine.Update(Math.Min(after - before, deltaTime));
             }
+            UpdateTicks += System.Diagnostics.Stopwatch.GetTimestamp() - t0;
         }
     }
 }

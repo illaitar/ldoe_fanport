@@ -139,27 +139,31 @@ namespace Assets.Core.Manager
                 yield return Saving();
             }
 
-            yield return GarbageCollect();
-
-            AsyncOperationHandle<SceneInstance> cleanSceneHandle = Addressables.LoadSceneAsync("clean_scene", LoadSceneMode.Additive, true, 100);
-            yield return cleanSceneHandle;
-            yield return Addressables.UnloadSceneAsync(cleanSceneHandle, true);
-
             LightmapSettings.lightmaps = Array.Empty<LightmapData>();
 
+            bool lowMemory = SystemRequirementHelper.LowMemory();
             _manager.LoadManager.GetLoader(LoaderType.Other).ReleaseAll();
-            _manager.LoadManager.GetLoader(LoaderType.Music).ReleaseAll();
-            _manager.LoadManager.GetLoader(LoaderType.Audio).ReleaseAll();
-            _manager.LoadManager.GetLoader(LoaderType.Sfx).ReleaseAll();
-            _manager.LoadManager.GetLoader(LoaderType.Shaders).ReleaseAll();
-            _manager.LoadManager.GetLoader(LoaderType.Character).ReleaseAll();
-            _manager.LoadManager.GetLoader(LoaderType.Builder).ReleaseAll();
             _manager.LoadManager.GetLoader(LoaderType.Generators).ReleaseAll();
             _manager.LoadManager.GetLoader(LoaderType.Shop).ReleaseOnlyUnused();
             _manager.LoadManager.GetLoader(LoaderType.DynamicSprites).ReleaseOnlyUnused();
+            if (lowMemory || string.IsNullOrEmpty(sceneId))
+            {
+                _manager.LoadManager.GetLoader(LoaderType.Music).ReleaseAll();
+                _manager.LoadManager.GetLoader(LoaderType.Audio).ReleaseAll();
+                _manager.LoadManager.GetLoader(LoaderType.Sfx).ReleaseAll();
+                _manager.LoadManager.GetLoader(LoaderType.Shaders).ReleaseAll();
+                _manager.LoadManager.GetLoader(LoaderType.Character).ReleaseAll();
+                _manager.LoadManager.GetLoader(LoaderType.Builder).ReleaseAll();
+            }
 
-            yield return GarbageCollect();
-            yield return UnloadUnusedAssetsAndCollect("SwitchLevelLowPerformance.ReleaseAll");
+            if (prevScene != null)
+            {
+                yield return UnloadUnusedAssets("SwitchLevelLowPerformance.ReleaseAll");
+                if (lowMemory)
+                {
+                    yield return GarbageCollect();
+                }
+            }
 
             if (string.IsNullOrEmpty(sceneId))
             {
@@ -208,23 +212,22 @@ namespace Assets.Core.Manager
                 LogSwitchLevelPhase(watch, null);
             }
 
-            AsyncOperationHandle<SceneInstance> cleanSceneHandle = Addressables.LoadSceneAsync("clean_scene", LoadSceneMode.Additive, true, 100);
-            yield return cleanSceneHandle;
-            yield return Addressables.UnloadSceneAsync(cleanSceneHandle, true);
-
             LightmapSettings.lightmaps = Array.Empty<LightmapData>();
             LogSwitchLevelPhase(watch, null);
 
             _manager.LoadManager.GetLoader(LoaderType.Other).ReleaseAll();
-            _manager.LoadManager.GetLoader(LoaderType.Music).ReleaseAll();
-            _manager.LoadManager.GetLoader(LoaderType.Audio).ReleaseAll();
-            _manager.LoadManager.GetLoader(LoaderType.Sfx).ReleaseAll();
-            _manager.LoadManager.GetLoader(LoaderType.Shaders).ReleaseAll();
             _manager.LoadManager.GetLoader(LoaderType.Shop).ReleaseOnlyUnused();
             _manager.LoadManager.GetLoader(LoaderType.DynamicSprites).ReleaseOnlyUnused();
-            _manager.LoadManager.GetLoader(LoaderType.Character).ReleaseAll();
-            _manager.LoadManager.GetLoader(LoaderType.Builder).ReleaseAll();
             _manager.LoadManager.GetLoader(LoaderType.Generators).ReleaseAll();
+            if (string.IsNullOrEmpty(sceneId))
+            {
+                _manager.LoadManager.GetLoader(LoaderType.Music).ReleaseAll();
+                _manager.LoadManager.GetLoader(LoaderType.Audio).ReleaseAll();
+                _manager.LoadManager.GetLoader(LoaderType.Sfx).ReleaseAll();
+                _manager.LoadManager.GetLoader(LoaderType.Shaders).ReleaseAll();
+                _manager.LoadManager.GetLoader(LoaderType.Character).ReleaseAll();
+                _manager.LoadManager.GetLoader(LoaderType.Builder).ReleaseAll();
+            }
             LogSwitchLevelPhase(watch, null);
 
             if (string.IsNullOrEmpty(sceneId))
@@ -297,10 +300,8 @@ namespace Assets.Core.Manager
 
         private IEnumerator ShowCompleteRoutine(RequestScene requestScene)
         {
-            if (Platform.CurrentEnvironment == Platform.Environment.Runtime)
+            if (Platform.CurrentEnvironment == Platform.Environment.Runtime && SystemRequirementHelper.LowMemory())
             {
-                yield return GarbageCollect();
-                yield return UnloadUnusedAssets("ShowCompleteRoutine");
                 yield return GarbageCollect();
             }
             else

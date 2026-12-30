@@ -22,8 +22,6 @@ namespace Core.Manager.GameLoader.GameLoadSteps
 
         private global::System.Collections.IEnumerator LoadCoroutine()
         {
-            yield return WaitGC();
-
             _context.Engine = new global::Assets.Core.Ecs.Engine.Engine();
             _context.EntityContext = new global::Assets.Core.Models.Entity.EntityContext(
                 _manager.TransactionManager,
@@ -67,16 +65,13 @@ namespace Core.Manager.GameLoader.GameLoadSteps
             yield return _manager.AnalyticsManager.Init(_manager, _context.PlayerMigratedData.TryGetNode("analytics"));
 
             _context.PlayerMigratedData.Remove("analytics");
-            yield return WaitGC();
 
             yield return _manager.PlayersManager.Init(_manager, playerNode).WaitByRoutine();
 
             _context.PlayerMigratedData.Remove("player");
-            yield return WaitGC();
 
             _manager.LocationsManager.Init(_manager, _context.PlayerMigratedData.TryGetNode("locations"));
             _context.PlayerMigratedData.Remove("locations");
-            yield return WaitGC();
 
             _manager.Engine.Add(_context.EntityContext.TutorialScenarioModelView.System);
             _context.EntityContext.TutorialScenarioModelView.Attach();
@@ -85,7 +80,6 @@ namespace Core.Manager.GameLoader.GameLoadSteps
             _manager.CryptoManager.SetSaveManagers();
             _manager.CacheManager.Init(_manager);
             _manager.TransactionManager.Init(_manager);
-            yield return WaitGC();
 
             _manager.DialogsManager.Init(_manager);
             yield return _manager.DialogsManager.InitProcess.WaitByRoutine();
@@ -95,11 +89,11 @@ namespace Core.Manager.GameLoader.GameLoadSteps
             _manager.AnalyticsManager.OnEngineLoad();
             _manager.AnalyticsManager.SendPlayerInventory();
             // DISABLED_SCOPE: RFM / remote ServerCommandController skipped in offline mode
-            yield return WaitGC();
 
             _manager.LocalCommandModelController.Activate();
             ClearRawData();
             FreezeSaveIfConfigDataMismatch();
+            yield return WaitGC();
 
             _manager.Engine.Add((global::Assets.Core.Ecs.System.ISystem)_manager.ModelView.Timers);
             _manager.Engine.Add(_manager.EntityContext.GlobalTimersModelView.System);

@@ -30,6 +30,10 @@ public static class CombineManager
     // PORTED_RVA: 0x44a6104
     private static void OnBeginCameraRendering(global::UnityEngine.Rendering.ScriptableRenderContext context, global::UnityEngine.Camera cam)
     {
+        if (_waitingRenderers.Count == 0 && _renderers.Count == 0)
+        {
+            return;
+        }
         int frameCount = global::UnityEngine.Time.frameCount;
         if (frameCount != _prevFrameCount)
         {

@@ -84,7 +84,6 @@ public sealed class SecondPassRendererFeature : ScriptableRendererFeature
                 builder.UseRendererList(rendererList);
                 builder.SetRenderAttachment(resourceData.activeColorTexture, 0, AccessFlags.Write);
                 builder.SetRenderAttachmentDepth(resourceData.activeDepthTexture, AccessFlags.Write);
-                builder.AllowPassCulling(false);
                 builder.SetRenderFunc<PassData>((PassData data, RasterGraphContext context) =>
                 {
                     context.cmd.DrawRendererList(data.rendererList);
@@ -108,6 +107,11 @@ public sealed class SecondPassRendererFeature : ScriptableRendererFeature
     {
         CameraType cameraType = renderingData.cameraData.cameraType;
         if (cameraType != CameraType.Game && cameraType != CameraType.SceneView)
+        {
+            return;
+        }
+        Camera cam = renderingData.cameraData.camera;
+        if (cam == null || (cam.cullingMask & settings.layerMask.value) == 0)
         {
             return;
         }

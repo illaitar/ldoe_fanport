@@ -94,11 +94,20 @@ namespace Assets.Core.Game.GlobalMap.GlobalMapPoint
             }
         }
 
+        private void Awake()
+        {
+            if (!_timerRunning)
+            {
+                enabled = false;
+            }
+        }
+
         // PORTED_RVA: 0x4857794
         public void SetTimer(double targetTs)
         {
             _timerTs = targetTs;
             _timerRunning = true;
+            enabled = true;
             InnerUpdate();
         }
 
@@ -146,6 +155,7 @@ namespace Assets.Core.Game.GlobalMap.GlobalMapPoint
         {
             if (!_timerRunning)
             {
+                enabled = false;
                 return;
             }
             double num = _timerTs - GameManager.Instance.TsNow.Now;
@@ -157,6 +167,7 @@ namespace Assets.Core.Game.GlobalMap.GlobalMapPoint
             {
                 _timerTs = 0.0;
                 _timerRunning = false;
+                enabled = false;
                 return;
             }
             long num2 = (long)num;

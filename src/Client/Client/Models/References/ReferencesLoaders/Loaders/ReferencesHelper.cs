@@ -58,8 +58,6 @@ namespace Client.Models.References.ReferencesLoaders.Loaders
         {
             references.CreateReference(context, repositories, container);
             await Task.Yield();
-            GC.Collect(2);
-            await Task.Yield();
             return references;
         }
 

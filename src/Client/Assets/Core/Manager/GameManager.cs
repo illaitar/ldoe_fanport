@@ -335,6 +335,17 @@ namespace Assets.Core.Manager
 
         private static void OnLowMemory()
         {
+            GameManager inst = Instance;
+            if (inst == null || inst.LoadManager == null)
+            {
+                return;
+            }
+            inst.LoadManager.GetLoader(LoaderType.Shop)?.ReleaseOnlyUnused();
+            inst.LoadManager.GetLoader(LoaderType.DynamicSprites)?.ReleaseOnlyUnused();
+            inst.LoadManager.GetLoader(LoaderType.Music)?.ReleaseOnlyUnused();
+            inst.LoadManager.GetLoader(LoaderType.Audio)?.ReleaseOnlyUnused();
+            inst.LoadManager.GetLoader(LoaderType.Sfx)?.ReleaseOnlyUnused();
+            Resources.UnloadUnusedAssets();
         }
 
         private void OnGameLoadComplete()
@@ -345,6 +356,7 @@ namespace Assets.Core.Manager
 
         public void ReportLoadingScreenHidden()
         {
+            UnloadSplashScreen();
             _gameLoader.ReportLoadingScreenHidden();
         }
 

@@ -89,6 +89,14 @@ namespace Assets.Core.Game.GlobalMap.GlobalMapPoint
             return Math.Max(0.0, _endTs - tsNow.Now);
         }
 
+        private void Awake()
+        {
+            if (GetType() == typeof(GlobalMapEventPointContainer))
+            {
+                enabled = false;
+            }
+        }
+
         // PORTED_RVA: 0x4856f28
         private void Update()
         {

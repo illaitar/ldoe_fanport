@@ -23,6 +23,12 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
         private global::UnityEngine.Material _stepMaterial;
         private int _bushesShakersCountMax;
         private float _bushesShakingRadiusSqr;
+        private bool _materialsBound;
+        private float _lastUpdateTime = -10f;
+        private float _lastMotionTime = 0f;
+        private int _lastPositionsHash;
+        private const float UpdateIntervalSeconds = 0.05f;
+        private const float IdleSettleSeconds = 1.5f;
 
         // PORTED_RVA: 0x4b20c4c
         public HidingObjectsController()
@@ -51,17 +57,52 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
             float radius = locationViewDescription.HidingObjectsSettings.BushesShakingRadius;
             _bushesShakingRadiusSqr = radius * radius;
             _hashes = _bushesShaker.GenerateHashes(_bushesShakersCountMax);
+            _materialsBound = false;
+            _lastUpdateTime = -10f;
+            _lastMotionTime = Time.unscaledTime;
+            _lastPositionsHash = 0;
         }
 
         // PORTED_RVA: 0x4b209f4
         private void SwingBushes()
         {
-            _hidingObjects.GetCharactersCollection(_bushesShakersCountMax, _bushesShakingRadiusSqr, _characters);
-            for (int i = 0; i < _materials.Count; i++)
+            if (_materials.Count == 0)
             {
-                Material material = _materials[i];
-                _bushesShaker.SetCharactersSinglePlayer(_characters, _hashes, _locationSize, ref _renderTexture, ref material, ref _stepMaterial, ref _grassMultiplyColor);
-                _materials[i] = material;
+                return;
+            }
+            float now = Time.unscaledTime;
+            if (_materialsBound && (now - _lastUpdateTime) < UpdateIntervalSeconds)
+            {
+                return;
+            }
+            _lastUpdateTime = now;
+
+            _hidingObjects.GetCharactersCollection(_bushesShakersCountMax, _bushesShakingRadiusSqr, _characters);
+            int hash = _characters.Count;
+            for (int i = 0; i < _characters.Count; i++)
+            {
+                Vector3 pos = _characters[i].Position;
+                hash = (hash * 397) ^ Mathf.RoundToInt(pos.x * 20f);
+                hash = (hash * 397) ^ Mathf.RoundToInt(pos.z * 20f);
+            }
+            if (hash != _lastPositionsHash || !_materialsBound)
+            {
+                _lastPositionsHash = hash;
+                _lastMotionTime = now;
+            }
+            else if ((now - _lastMotionTime) > IdleSettleSeconds)
+            {
+                return;
+            }
+
+            _bushesShaker.UpdateStepTextureSinglePlayer(_characters, _hashes, _locationSize, ref _renderTexture, ref _stepMaterial);
+            if (!_materialsBound)
+            {
+                for (int i = 0; i < _materials.Count; i++)
+                {
+                    _bushesShaker.BindGrassMaterial(_materials[i], _renderTexture, _locationSize, ref _grassMultiplyColor);
+                }
+                _materialsBound = true;
             }
         }
 

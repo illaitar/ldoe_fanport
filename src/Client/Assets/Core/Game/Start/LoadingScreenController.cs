@@ -88,7 +88,7 @@ namespace Assets.Core.Game.Start
             }
 
             LoadingScreenRoot.SetActive(View, false);
-            _loadingScreenController.Hide();
+            _loadingScreenController.ForceHide();
             OnHidden();
         }
 

@@ -39,8 +39,9 @@ namespace Assets.Core.Game.Battle
         public float prewarmFoV = 170f;
         public float prewarmFarPlane = 200f;
         private Camera _mainCamera;
-        private readonly Dictionary<PrewarmRendererKind, Dictionary<Shader, HashSet<string>>> _warmedMaterials = new Dictionary<PrewarmRendererKind, Dictionary<Shader, HashSet<string>>>();
-        private readonly HashSet<string> _warmedShaderVariants = new HashSet<string>();
+        private static readonly Dictionary<PrewarmRendererKind, Dictionary<Shader, HashSet<string>>> _warmedMaterials = new Dictionary<PrewarmRendererKind, Dictionary<Shader, HashSet<string>>>();
+        private static readonly HashSet<string> _warmedShaderVariants = new HashSet<string>();
+        private static bool _fovPrewarmed;
         private readonly string[] allowedShaderPrefixes = new string[]
         {
             "LDoE/VertexLit",
@@ -68,8 +69,9 @@ namespace Assets.Core.Game.Battle
                 SetCamera();
             }
 
-            if (!extraLargeLocation)
+            if (!extraLargeLocation && !_fovPrewarmed)
             {
+                _fovPrewarmed = true;
                 yield return PreWarmByFOV();
             }
 
@@ -217,8 +219,11 @@ namespace Assets.Core.Game.Battle
                     }
                 }
 
-                RenderPrewarmObjects(rootGo.transform);
-                await AsyncExtensions.WaitForFrames(1);
+                if (currentProxyIndex > 0)
+                {
+                    RenderPrewarmObjects(rootGo.transform);
+                    await AsyncExtensions.WaitForFrames(1);
+                }
             }
             finally
             {
@@ -652,22 +657,6 @@ namespace Assets.Core.Game.Battle
                 return string.Format("{0}|mode:{1}", baseKey, (int)particleRenderer.renderMode);
             }
 
-            if (renderer is SkinnedMeshRenderer skinnedMeshRenderer)
-            {
-                Mesh sharedMesh = skinnedMeshRenderer.sharedMesh;
-                int meshId = sharedMesh != null ? sharedMesh.GetInstanceID() : 0;
-                return string.Format("{0}|mesh:{1}", baseKey, meshId);
-            }
-
-            if (renderer is MeshRenderer)
-            {
-                MeshFilter meshFilter = renderer.GetComponent<MeshFilter>();
-                int? meshId = meshFilter != null && meshFilter.sharedMesh != null
-                    ? (int?)meshFilter.sharedMesh.GetInstanceID()
-                    : null;
-                return string.Format("{0}|mesh:{1}", baseKey, meshId ?? 0);
-            }
-
             return baseKey;
         }
 
@@ -748,6 +737,9 @@ namespace Assets.Core.Game.Battle
         private static void ResetStatics()
         {
             Current = null;
+            _warmedMaterials.Clear();
+            _warmedShaderVariants.Clear();
+            _fovPrewarmed = false;
         }
 
         // PORTED_RVA: 0x4a10f18

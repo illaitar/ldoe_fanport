@@ -103,7 +103,16 @@ namespace Assets.Core.Game.Dialogs
 
             foreach (DialogController dialog in _cachedDialogs.Values)
             {
-                dialog.SetDialogsController(this);
+                if (dialog != null)
+                {
+                    dialog.SetDialogsController(this);
+                }
+            }
+
+            if (preloadDialogsId == "start_preload_dialogs")
+            {
+                _showAwaiter.Complete(Unit.unit);
+                return Unit.unit;
             }
 
             IEnumerable<string> preloadIds = _gameManager.References.PreloadDialogsViewsDescription[preloadDialogsId]
@@ -159,7 +168,10 @@ namespace Assets.Core.Game.Dialogs
         {
             foreach (DialogController dialog in _cachedDialogs.Values.ToList())
             {
-                await dialog.Warmup();
+                if (dialog != null && dialog.InitedController)
+                {
+                    await dialog.Warmup();
+                }
             }
 
             return Unit.unit;

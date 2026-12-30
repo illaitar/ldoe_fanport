@@ -61,7 +61,7 @@ namespace URP
         // PORTED_RVA: 0x9e6beb0
         private void OnBeginCamera(ScriptableRenderContext context, Camera camera)
         {
-            if (!settings.enableOverride)
+            if (!settings.enableOverride || camera == null || camera.cullingMask == 0)
             {
                 return;
             }
@@ -77,13 +77,21 @@ namespace URP
                 return;
             }
 
+            if (camera.TryGetComponent<UniversalAdditionalCameraData>(out UniversalAdditionalCameraData uacd))
+            {
+                if (uacd.renderType == CameraRenderType.Overlay || !uacd.renderShadows)
+                {
+                    return;
+                }
+            }
+
             _urpAsset = QualitySettings.renderPipeline as UniversalRenderPipelineAsset;
             if (_urpAsset == null)
             {
                 _urpAsset = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
             }
 
-            if (_urpAsset != null)
+            if (_urpAsset != null && !Mathf.Approximately(_urpAsset.shadowDistance, settings.shadowDistance))
             {
                 _originalDistance = _urpAsset.shadowDistance;
                 _urpAsset.shadowDistance = settings.shadowDistance;

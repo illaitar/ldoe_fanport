@@ -12,9 +12,21 @@ namespace Assets.Core.Any
         private Canvas _canvas;
         private Camera _camera;
         private float _heightTarget;
+        private Vector3 _lastTargetPos;
+        private Vector3 _lastCamPos;
+        private Quaternion _lastCamRot;
+        private bool _hasLastPos;
         // PORTED_RVA: 0x531b778
         private static FollowEmptyTarget _emptyTarget = new FollowEmptyTarget();
         private IFollowTarget _followTarget = _emptyTarget;
+
+        private void Awake()
+        {
+            if (!_isFollowing)
+            {
+                enabled = false;
+            }
+        }
 
         // PORTED_RVA: 0x531b35c
         public void Init(Canvas canvas, Camera targetCamera)
@@ -35,6 +47,8 @@ namespace Assets.Core.Any
             _followTarget = followTarget;
             _heightTarget = heightTarget;
             _isFollowing = true;
+            _hasLastPos = false;
+            enabled = true;
             UpdatePosition();
         }
 
@@ -42,6 +56,8 @@ namespace Assets.Core.Any
         public void StopFollow()
         {
             _isFollowing = false;
+            _hasLastPos = false;
+            enabled = false;
             _followTarget.DisposeIfNeeded();
             _followTarget = _emptyTarget;
         }
@@ -49,10 +65,12 @@ namespace Assets.Core.Any
         // PORTED_RVA: 0x531b6f4
         private void LateUpdate()
         {
-            if (_isFollowing)
+            if (!_isFollowing)
             {
-                UpdatePosition();
+                enabled = false;
+                return;
             }
+            UpdatePosition();
         }
 
         // PORTED_RVA: 0x531b4c8
@@ -60,6 +78,23 @@ namespace Assets.Core.Any
         {
             Vector3 position = _followTarget.GetPosition();
             position.y += _heightTarget;
+            if (_camera != null)
+            {
+                Transform camTr = _camera.transform;
+                Vector3 camPos = camTr.position;
+                Quaternion camRot = camTr.rotation;
+                if (_hasLastPos &&
+                    (position - _lastTargetPos).sqrMagnitude < 1e-6f &&
+                    (camPos - _lastCamPos).sqrMagnitude < 1e-6f &&
+                    Quaternion.Dot(camRot, _lastCamRot) > 0.999999f)
+                {
+                    return;
+                }
+                _lastTargetPos = position;
+                _lastCamPos = camPos;
+                _lastCamRot = camRot;
+                _hasLastPos = true;
+            }
             CachedTransform.position = _canvas.PositionFromTransfToRectTransf(position, _camera);
             Vector3 localPosition = CachedTransform.localPosition;
             CachedTransform.localPosition = new Vector3(localPosition.x, localPosition.y, 1000f);
