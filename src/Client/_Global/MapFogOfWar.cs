@@ -15,17 +15,19 @@ public class MapFogOfWar : global::UnityEngine.MonoBehaviour
     private global::UnityEngine.GameObject _fogCameraGO;
     private global::UnityEngine.Camera _fogCamera;
     private global::UnityEngine.RenderTexture _fogTexture;
+    private global::UnityEngine.RenderTexture _fogUndistortTexture;
     private global::UnityEngine.Matrix4x4 _fogMatrix;
+    private global::UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest _undistortRequest;
+    private global::UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest _distortRequest;
     private bool _isRendering;
     private bool _hasRenderedFog;
     private global::UnityEngine.Vector3 _lastFogCamPos;
     private global::UnityEngine.Quaternion _lastFogCamRot;
     private float _lastFogCamFov;
     private float _lastFogRenderTime;
-    private const float FogFovMargin = 10f;
-    private const float FogPosThresholdSqr = 2.25f;
-    private const float FogRotThresholdDeg = 1.0f;
-    private const float FogMaxRefreshInterval = 0.35f;
+    private const float FogPosThresholdSqr = 0.0001f;
+    private const float FogRotThresholdDeg = 0.05f;
+    private const float FogStationaryRefreshInterval = 0.033f;
     private readonly global::UnityEngine.Matrix4x4 _shadowSpaceMatrix = new global::UnityEngine.Matrix4x4(
         new global::UnityEngine.Vector4(0.5f, 0f, 0f, 0f),
         new global::UnityEngine.Vector4(0f, 0.5f, 0f, 0f),
@@ -88,12 +90,29 @@ public class MapFogOfWar : global::UnityEngine.MonoBehaviour
     // PORTED_RVA: 0x44b9c24
     private void AllocateTexture()
     {
-        _fogTexture = new global::UnityEngine.RenderTexture(ViewCamera.pixelWidth >> Downsample, ViewCamera.pixelHeight >> Downsample, 16);
-        _fogTexture.name = "MapFogOfWar.AllocateTexture";
-        _fogTexture.antiAliasing = 1;
-        _fogTexture.filterMode = global::UnityEngine.FilterMode.Bilinear;
-        _fogTexture.useMipMap = false;
-        _fogTexture.autoGenerateMips = false;
+        int w = global::UnityEngine.Mathf.Max(1, ViewCamera.pixelWidth >> Downsample);
+        int h = global::UnityEngine.Mathf.Max(1, ViewCamera.pixelHeight >> Downsample);
+        _fogTexture = CreateFogRenderTexture(w, h, "MapFogOfWar.AllocateTexture");
+        _fogUndistortTexture = CreateFogRenderTexture(w, h, "MapFogOfWar.UndistortTexture");
+        _undistortRequest = new global::UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest
+        {
+            destination = _fogUndistortTexture
+        };
+        _distortRequest = new global::UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest
+        {
+            destination = _fogTexture
+        };
+    }
+
+    private static global::UnityEngine.RenderTexture CreateFogRenderTexture(int width, int height, string name)
+    {
+        var rt = new global::UnityEngine.RenderTexture(width, height, 16);
+        rt.name = name;
+        rt.antiAliasing = 1;
+        rt.filterMode = global::UnityEngine.FilterMode.Bilinear;
+        rt.useMipMap = false;
+        rt.autoGenerateMips = false;
+        return rt;
     }
 
     // PORTED_RVA: 0x44b9d28
@@ -109,7 +128,11 @@ public class MapFogOfWar : global::UnityEngine.MonoBehaviour
             Init();
         }
 
-        bool sizeChanged = _fogTexture.width != (ViewCamera.pixelWidth >> Downsample) || _fogTexture.height != (ViewCamera.pixelHeight >> Downsample);
+        int targetW = global::UnityEngine.Mathf.Max(1, ViewCamera.pixelWidth >> Downsample);
+        int targetH = global::UnityEngine.Mathf.Max(1, ViewCamera.pixelHeight >> Downsample);
+        bool sizeChanged = _fogTexture == null || _fogUndistortTexture == null ||
+                           _fogTexture.width != targetW || _fogTexture.height != targetH ||
+                           _fogUndistortTexture.width != targetW || _fogUndistortTexture.height != targetH;
         if (sizeChanged)
         {
             AllocateNewTexture();
@@ -122,11 +145,16 @@ public class MapFogOfWar : global::UnityEngine.MonoBehaviour
         float now = global::UnityEngine.Time.unscaledTime;
 
         if (_hasRenderedFog &&
+            _fogTexture.IsCreated() &&
+            _fogUndistortTexture.IsCreated() &&
             (camPos - _lastFogCamPos).sqrMagnitude < FogPosThresholdSqr &&
             global::UnityEngine.Quaternion.Angle(camRot, _lastFogCamRot) < FogRotThresholdDeg &&
-            global::UnityEngine.Mathf.Abs(camFov - _lastFogCamFov) < 0.05f &&
-            (now - _lastFogRenderTime) < FogMaxRefreshInterval)
+            global::UnityEngine.Mathf.Abs(camFov - _lastFogCamFov) < 0.01f &&
+            (now - _lastFogRenderTime) < FogStationaryRefreshInterval)
         {
+            global::UnityEngine.Shader.SetGlobalMatrix(_fogMatrixID, _fogMatrix);
+            global::UnityEngine.Shader.SetGlobalTexture(_fogTempTextureID, _fogUndistortTexture);
+            global::UnityEngine.Shader.SetGlobalTexture(_fogTextureID, _fogTexture);
             return;
         }
 
@@ -134,27 +162,26 @@ public class MapFogOfWar : global::UnityEngine.MonoBehaviour
         _fogCamera.transform.rotation = camRot;
         _fogCamera.nearClipPlane = cam.nearClipPlane;
         _fogCamera.farClipPlane = cam.farClipPlane;
-        _fogCamera.fieldOfView = camFov + FogFovMargin;
+        _fogCamera.fieldOfView = camFov;
 
         _fogMatrix = _shadowSpaceMatrix * _fogCamera.projectionMatrix * _fogCamera.worldToCameraMatrix;
         global::UnityEngine.Shader.SetGlobalMatrix(_fogMatrixID, _fogMatrix);
         _fogCamera.cullingMask = FogOfWarLayers;
 
-        global::UnityEngine.RenderTexture tempRT = global::UnityEngine.RenderTexture.GetTemporary(_fogTexture.width, _fogTexture.height, 16);
-        tempRT.name = "MapFogOfWar.OnPreCullCustom";
-        _fogCamera.targetTexture = tempRT;
+        _fogCamera.targetTexture = _fogUndistortTexture;
+        _undistortRequest.destination = _fogUndistortTexture;
         _isRendering = true;
 
-        var request = new global::UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest();
-        global::UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(_fogCamera, request);
+        global::UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(_fogCamera, _undistortRequest);
 
-        global::UnityEngine.Shader.SetGlobalTexture(_fogTempTextureID, tempRT);
+        global::UnityEngine.Shader.SetGlobalTexture(_fogTempTextureID, _fogUndistortTexture);
         if (DistortQuad != null)
         {
             DistortQuad.SetActive(true);
             _fogCamera.cullingMask = 1 << 17;
             _fogCamera.targetTexture = _fogTexture;
-            global::UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(_fogCamera, request);
+            _distortRequest.destination = _fogTexture;
+            global::UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(_fogCamera, _distortRequest);
             DistortQuad.SetActive(false);
         }
 
@@ -164,7 +191,6 @@ public class MapFogOfWar : global::UnityEngine.MonoBehaviour
         _lastFogCamRot = camRot;
         _lastFogCamFov = camFov;
         _lastFogRenderTime = now;
-        global::UnityEngine.RenderTexture.ReleaseTemporary(tempRT);
         global::UnityEngine.Shader.SetGlobalTexture(_fogTextureID, _fogTexture);
     }
 
@@ -178,12 +204,28 @@ public class MapFogOfWar : global::UnityEngine.MonoBehaviour
     private void AllocateNewTexture()
     {
         _fogCamera.targetTexture = null;
-        global::UnityEngine.Object.DestroyImmediate(_fogTexture);
-        _fogTexture = new global::UnityEngine.RenderTexture(ViewCamera.pixelWidth >> Downsample, ViewCamera.pixelHeight >> Downsample, 16);
-        _fogTexture.name = "MapFogOfWar.AllocateNewTexture";
-        _fogTexture.filterMode = global::UnityEngine.FilterMode.Bilinear;
-        _fogTexture.useMipMap = false;
-        _fogTexture.autoGenerateMips = false;
+        if (_fogTexture != null)
+        {
+            global::UnityEngine.Object.DestroyImmediate(_fogTexture);
+        }
+        if (_fogUndistortTexture != null)
+        {
+            global::UnityEngine.Object.DestroyImmediate(_fogUndistortTexture);
+        }
+        int w = global::UnityEngine.Mathf.Max(1, ViewCamera.pixelWidth >> Downsample);
+        int h = global::UnityEngine.Mathf.Max(1, ViewCamera.pixelHeight >> Downsample);
+        _fogTexture = CreateFogRenderTexture(w, h, "MapFogOfWar.AllocateNewTexture");
+        _fogUndistortTexture = CreateFogRenderTexture(w, h, "MapFogOfWar.UndistortTexture");
+        if (_undistortRequest == null)
+        {
+            _undistortRequest = new global::UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest();
+        }
+        if (_distortRequest == null)
+        {
+            _distortRequest = new global::UnityEngine.Rendering.Universal.UniversalRenderPipeline.SingleCameraRequest();
+        }
+        _undistortRequest.destination = _fogUndistortTexture;
+        _distortRequest.destination = _fogTexture;
         _fogCamera.targetTexture = _fogTexture;
     }
 
@@ -235,7 +277,10 @@ public class MapFogOfWar : global::UnityEngine.MonoBehaviour
 
         DestroyObject(_fogCameraGO);
         DestroyObject(_fogTexture);
+        DestroyObject(_fogUndistortTexture);
         _fogTexture = null;
+        _fogUndistortTexture = null;
+        _hasRenderedFog = false;
     }
 
     // PORTED_RVA: 0x44ba748
