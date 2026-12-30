@@ -236,8 +236,9 @@ public static class LdoeNativeDroneVerifier
 
             if (arenaSpawned)
             {
-                Vector3 arenaCenter = (Vector3)(GetMember(arenaObj, "ArenaCenter") ?? Vector3.zero);
-                CaptureLookAt(arenaCenter + Vector3.up * 0.8f, new Vector3(-16.0f, 20.5f, -16.0f), "native_drone_07_industrial_arena.png");
+                Vector3 bldgCenter = (Vector3)(GetMember(arenaObj, "BuildingCenter") ?? Vector3.zero);
+                CaptureLookAt(bldgCenter + Vector3.up * 1.2f, new Vector3(18.5f, 17.5f, -18.5f), "native_drone_07_industrial_arena.png");
+                CaptureLookAt(bldgCenter + Vector3.up * 1.5f, new Vector3(11.8f, 10.6f, -11.8f), "native_drone_07d_modular_closeup.png");
             }
             object playerObj = GetMember(_battle, "Character");
             if (playerObj != null)
@@ -456,14 +457,14 @@ public static class LdoeNativeDroneVerifier
                 Vector3 perp = lineDir.sqrMagnitude > 0.01f ? new Vector3(-lineDir.z, 0f, lineDir.x).normalized : Vector3.right;
                 CaptureLookAt((pMid + sMid) * 0.5f + Vector3.up * 0.9f, perp * 5.2f + Vector3.up * 8.5f, "native_drone_08_turret_fire_action.png");
             }
-            if (now - _stageStart < 4.0) return;
+            if (now - _stageStart < 4.5) return;
 
             object player = GetMember(_battle, "Character");
             int playerHpNow = Convert.ToInt32(GetMember(player, "Health") ?? 100);
             int sAtk = Convert.ToInt32(GetMember(_scout, "AttacksDelivered") ?? 0);
             int cAtk = Convert.ToInt32(GetMember(_crab, "AttacksDelivered") ?? 0);
             int tShots = Convert.ToInt32(GetMember(_scout, "TurretShotsFired") ?? 0);
-            _chkDroneDamagedPlayer = (sAtk + cAtk) >= 1 && tShots >= 2 && playerHpNow < _playerHpBeforeCombat;
+            _chkDroneDamagedPlayer = (sAtk + cAtk) >= 2 && tShots >= 1 && playerHpNow < _playerHpBeforeCombat;
             _log.AppendLine($"[COMBAT_FIGHT] PlayerHP {_playerHpBeforeCombat}->{playerHpNow} ScoutAtk={sAtk} TurretShots={tShots} CrabAtk={cAtk} Ok={_chkDroneDamagedPlayer}");
 
             Vector3 pPos = (Vector3)(GetMember(player, "Position") ?? Vector3.zero);
@@ -501,7 +502,7 @@ public static class LdoeNativeDroneVerifier
             if (arenaObj != null)
             {
                 Vector3 bCenter = (Vector3)(GetMember(arenaObj, "BuildingCenter") ?? Vector3.zero);
-                CaptureLookAt(bCenter + Vector3.up * 0.8f, new Vector3(-9.5f, 11.5f, -9.5f), "native_drone_09_building_interior_shelter.png");
+                CaptureLookAt(bCenter + Vector3.up * 0.9f, new Vector3(8.5f, 10.2f, -9.2f), "native_drone_09_building_interior_shelter.png");
             }
 
             object player = GetMember(_battle, "Character");

@@ -100,12 +100,12 @@ namespace Assets.Core.Game.Battle.ArcDrones
 
             BuildingNoFlyBounds = new Bounds(
                 new Vector3(BuildingCenter.x, 2.2f, BuildingCenter.z),
-                new Vector3(8.8f, 6.0f, 7.6f));
+                new Vector3(9.8f, 6.0f, 7.4f));
             BuildingInnerBounds = new Bounds(
                 new Vector3(BuildingCenter.x, 1.5f, BuildingCenter.z),
-                new Vector3(7.8f, 4.0f, 6.6f));
-            SouthDoorwayOutside = new Vector3(BuildingCenter.x, 0f, BuildingCenter.z - 5.4f);
-            EastDoorwayOutside = new Vector3(BuildingCenter.x + 6.0f, 0f, BuildingCenter.z);
+                new Vector3(9.0f, 4.0f, 6.6f));
+            SouthDoorwayOutside = new Vector3(BuildingCenter.x - 1.2f, 0f, BuildingCenter.z - 5.2f);
+            EastDoorwayOutside = new Vector3(BuildingCenter.x + 6.4f, 0f, BuildingCenter.z);
 
             // 5. Spawn 3 Tall Reinforced Concrete Blast Walls (5.8m x 3.8m) as clean tactical cover lanes
             GameObject wallPrefab = Resources.Load<GameObject>("ArcDrones/Arena/Prop_TallConcreteWall");

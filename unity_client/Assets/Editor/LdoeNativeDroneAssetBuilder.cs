@@ -11,6 +11,8 @@ public static class LdoeNativeDroneAssetBuilder
     private const string CrabDir = ResRoot + "/ArcCrab1";
     private const string VfxDir = ResRoot + "/Vfx";
     private const string ArenaDir = ResRoot + "/Arena";
+    private const string ModularKitDir = ResRoot + "/ModularKit";
+    private const string ModularPrefabsDir = ModularKitDir + "/Prefabs";
 
     private const string LdoeFireSheetPath = "Assets/Content/Models/SFX/Fire/Mats/fire4.png";
     private const string LdoeSmokeSheetPath = "Assets/Content/Models/SFX/Fire/Mats/smoke1.png";
@@ -30,6 +32,7 @@ public static class LdoeNativeDroneAssetBuilder
 
         if (!Directory.Exists(VfxDir)) Directory.CreateDirectory(VfxDir);
         if (!Directory.Exists(ArenaDir)) Directory.CreateDirectory(ArenaDir);
+        if (!Directory.Exists(ModularPrefabsDir)) Directory.CreateDirectory(ModularPrefabsDir);
 
         Material charredMat = BuildSolidMat($"{ResRoot}/ArcDebris_CharredInterior.mat", new Color(0.06f, 0.055f, 0.052f, 1f), 0.35f, 0.14f);
         charredMat.SetFloat("_Cull", 0f);
@@ -1150,117 +1153,357 @@ public static class LdoeNativeDroneAssetBuilder
             gBox.size = new Vector3(80f, 1f, 80f);
 
             // Concrete compound perimeter boundary walls (36m x 32m enclosed industrial test facility!)
-            const float PW = 36f, PD = 32f, PH = 3.2f, PT = 0.60f;
-            CreateWallSegment(yard.transform, "Perimeter_North", new Vector3(0f, PH * 0.5f, PD * 0.5f), new Vector3(PW + PT, PH, PT), wallConcMat, steelMat, hazardMat);
-            CreateWallSegment(yard.transform, "Perimeter_South", new Vector3(0f, PH * 0.5f, -PD * 0.5f), new Vector3(PW + PT, PH, PT), wallConcMat, steelMat, hazardMat);
-            CreateWallSegment(yard.transform, "Perimeter_West", new Vector3(-PW * 0.5f, PH * 0.5f, 0f), new Vector3(PT, PH, PD), wallConcMat, steelMat, hazardMat);
-            CreateWallSegment(yard.transform, "Perimeter_East", new Vector3(PW * 0.5f, PH * 0.5f, 0f), new Vector3(PT, PH, PD), wallConcMat, steelMat, hazardMat);
+            Material matWalls = BuildModularSheetMat("KitSheet_Walls");
+            Material matStruct = BuildModularSheetMat("KitSheet_Structure");
+            Material matRoof = BuildModularSheetMat("KitSheet_RoofProps");
+            Material matTact = BuildModularSheetMat("KitSheet_TacticalInterior");
+
+            var modPrefabs = BuildModularKitPiecePrefabs(matWalls, matStruct, matRoof, matTact);
+
+            const float PW = 36f, PD = 32f, PH = 3.8f, PT = 0.90f;
+            if (modPrefabs.TryGetValue("Mod_BlastWall_Section", out GameObject perimWallPrefab) && perimWallPrefab != null)
+            {
+                // Tile real beveled modular T-wall barriers around the 36m x 32m compound perimeter!
+                for (int i = 0; i < 6; i++)
+                {
+                    float px = -14.5f + i * 5.80f;
+                    PlaceModularPiece(yard.transform, perimWallPrefab, $"Perim_N_{i}", new Vector3(px, 0f, PD * 0.5f), 0f);
+                    PlaceModularPiece(yard.transform, perimWallPrefab, $"Perim_S_{i}", new Vector3(px, 0f, -PD * 0.5f), 180f);
+                }
+                for (int i = 0; i < 5; i++)
+                {
+                    float pz = -11.6f + i * 5.80f;
+                    PlaceModularPiece(yard.transform, perimWallPrefab, $"Perim_W_{i}", new Vector3(-PW * 0.5f, 0f, pz), -90f);
+                    PlaceModularPiece(yard.transform, perimWallPrefab, $"Perim_E_{i}", new Vector3(PW * 0.5f, 0f, pz), 90f);
+                }
+                AddLdoeObstacle(yard.transform, "PerimObs_N", new Vector3(0f, PH * 0.5f, PD * 0.5f), new Vector3(PW + PT, PH + 0.6f, PT));
+                AddLdoeObstacle(yard.transform, "PerimObs_S", new Vector3(0f, PH * 0.5f, -PD * 0.5f), new Vector3(PW + PT, PH + 0.6f, PT));
+                AddLdoeObstacle(yard.transform, "PerimObs_W", new Vector3(-PW * 0.5f, PH * 0.5f, 0f), new Vector3(PT, PH + 0.6f, PD));
+                AddLdoeObstacle(yard.transform, "PerimObs_E", new Vector3(PW * 0.5f, PH * 0.5f, 0f), new Vector3(PT, PH + 0.6f, PD));
+            }
+            else
+            {
+                CreateWallSegment(yard.transform, "Perimeter_North", new Vector3(0f, PH * 0.5f, PD * 0.5f), new Vector3(PW + PT, PH, PT), wallConcMat, steelMat, hazardMat);
+                CreateWallSegment(yard.transform, "Perimeter_South", new Vector3(0f, PH * 0.5f, -PD * 0.5f), new Vector3(PW + PT, PH, PT), wallConcMat, steelMat, hazardMat);
+                CreateWallSegment(yard.transform, "Perimeter_West", new Vector3(-PW * 0.5f, PH * 0.5f, 0f), new Vector3(PT, PH, PD), wallConcMat, steelMat, hazardMat);
+                CreateWallSegment(yard.transform, "Perimeter_East", new Vector3(PW * 0.5f, PH * 0.5f, 0f), new Vector3(PT, PH, PD), wallConcMat, steelMat, hazardMat);
+            }
 
             PrefabUtility.SaveAsPrefabAsset(yard, $"{ArenaDir}/IndustrialYard_Ground.prefab");
             UnityEngine.Object.DestroyImmediate(yard);
+
+            // 4. Prop_TallConcreteWall.prefab (Built from legal Blender modular precast T-wall barrier!)
+            BuildModularTallBlastWallPrefab(modPrefabs);
+
+            // 5. Prop_ConcreteBoxBuilding.prefab (4x3 = 9.6m x 7.2m fully modular industrial building with cutaway RoofGroup!)
+            BuildModularIndustrialBuildingPrefab(modPrefabs);
+        }
+    }
+
+    private static Material BuildModularSheetMat(string sheetName)
+    {
+        string albPath = $"{ModularKitDir}/{sheetName}_Albedo.png";
+        string nrmPath = $"{ModularKitDir}/{sheetName}_Normal.png";
+        string msPath = $"{ModularKitDir}/{sheetName}_MetallicSmoothness.png";
+        string aoPath = $"{ModularKitDir}/{sheetName}_AO.png";
+        string matPath = $"{ModularKitDir}/Mat_{sheetName}.mat";
+
+        if (File.Exists(albPath)) ConfigureTex(albPath, TextureImporterType.Default, true, 2048, alphaIsTransparency: false, wrap: TextureWrapMode.Clamp);
+        if (File.Exists(nrmPath)) ConfigureTex(nrmPath, TextureImporterType.NormalMap, false, 2048, alphaIsTransparency: false, wrap: TextureWrapMode.Clamp);
+        if (File.Exists(msPath)) ConfigureTex(msPath, TextureImporterType.Default, false, 2048, alphaIsTransparency: false, wrap: TextureWrapMode.Clamp);
+        if (File.Exists(aoPath)) ConfigureTex(aoPath, TextureImporterType.Default, false, 2048, alphaIsTransparency: false, wrap: TextureWrapMode.Clamp);
+
+        Shader sh = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
+        Material m = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+        if (m == null) { m = new Material(sh); AssetDatabase.CreateAsset(m, matPath); }
+        else m.shader = sh;
+
+        Texture2D alb = AssetDatabase.LoadAssetAtPath<Texture2D>(albPath);
+        Texture2D nrm = AssetDatabase.LoadAssetAtPath<Texture2D>(nrmPath);
+        Texture2D ms = AssetDatabase.LoadAssetAtPath<Texture2D>(msPath);
+        Texture2D ao = AssetDatabase.LoadAssetAtPath<Texture2D>(aoPath);
+
+        if (alb != null) { m.SetTexture("_BaseMap", alb); m.SetTexture("_MainTex", alb); }
+        // Warm sunlit dusty-taupe tint calibrated to match LDOE Base_01 ground & lighting palette
+        bool isRoofSheet = string.Equals(sheetName, "KitSheet_RoofProps", System.StringComparison.OrdinalIgnoreCase);
+        Color baseTint = isRoofSheet ? new Color(0.80f, 0.78f, 0.74f, 1f) : new Color(0.71f, 0.69f, 0.64f, 1f);
+        m.SetColor("_BaseColor", baseTint);
+        m.SetColor("_Color", baseTint);
+
+        if (nrm != null)
+        {
+            m.SetTexture("_BumpMap", nrm);
+            m.SetFloat("_BumpScale", 1.0f);
+            m.EnableKeyword("_NORMALMAP");
+        }
+        if (ms != null)
+        {
+            m.SetTexture("_MetallicGlossMap", ms);
+            m.SetFloat("_Metallic", 1.0f);
+            m.SetFloat("_Smoothness", 1.0f);
+            m.SetFloat("_SmoothnessTextureChannel", 0f);
+            m.EnableKeyword("_METALLICSPECGLOSSMAP");
+        }
+        if (ao != null)
+        {
+            m.SetTexture("_OcclusionMap", ao);
+            m.SetFloat("_OcclusionStrength", 0.88f);
+            m.EnableKeyword("_OCCLUSIONMAP");
         }
 
-        // 4. Prop_TallConcreteWall.prefab (5.8m wide x 3.8m tall reinforced industrial concrete blast wall)
+        m.SetFloat("_Surface", 0f);
+        m.SetFloat("_Cull", 2f);
+        m.SetFloat("_EnvironmentReflections", 1f);
+        m.SetFloat("_SpecularHighlights", 1f);
+        EditorUtility.SetDirty(m);
+        return m;
+    }
+
+    private static System.Collections.Generic.Dictionary<string, GameObject> BuildModularKitPiecePrefabs(
+        Material matWalls, Material matStruct, Material matRoof, Material matTact)
+    {
+        var map = new System.Collections.Generic.Dictionary<string, GameObject>();
+        (string name, Material mat)[] specs =
         {
-            GameObject wall = new GameObject("Prop_TallConcreteWall");
-            wall.layer = 0;
+            ("Mod_Wall_Solid", matWalls),
+            ("Mod_Wall_Window", matWalls),
+            ("Mod_Wall_DoorPortal", matWalls),
+            ("Mod_Column_Corner", matStruct),
+            ("Mod_Column_Mid", matStruct),
+            ("Mod_Floor_Tile", matStruct),
+            ("Mod_Roof_Parapet", matStruct),
+            ("Mod_Roof_Panel", matRoof),
+            ("Mod_Roof_Skylight", matRoof),
+            ("Mod_Roof_HVAC", matRoof),
+            ("Mod_Exterior_Ladder", matRoof),
+            ("Mod_BlastWall_Section", matTact),
+            ("Mod_Interior_Workbench", matTact),
+        };
 
-            // Footing plinth, main tall wall panel, top concrete coping cap
-            CreatePropPart(wall.transform, "PlinthBase", new Vector3(0f, 0.18f, 0f), new Vector3(5.95f, 0.36f, 0.84f), steelMat);
-            CreatePropPart(wall.transform, "MainConcreteSlab", new Vector3(0f, 1.98f, 0f), new Vector3(5.80f, 3.28f, 0.56f), wallConcMat);
-            CreatePropPart(wall.transform, "TopCopingCap", new Vector3(0f, 3.70f, 0f), new Vector3(5.96f, 0.24f, 0.72f), wallConcMat);
-            CreatePropPart(wall.transform, "HazardBand", new Vector3(0f, 0.52f, 0f), new Vector3(5.84f, 0.12f, 0.60f), hazardMat);
-
-            // 3 vertical reinforced steel-flanged concrete buttress pilasters
-            float[] px = { -2.65f, 0f, 2.65f };
-            for (int i = 0; i < px.Length; i++)
+        for (int i = 0; i < specs.Length; i++)
+        {
+            string fbxPath = $"{ModularKitDir}/{specs[i].name}.fbx";
+            if (!File.Exists(fbxPath))
             {
-                CreatePropPart(wall.transform, $"Pilaster_{i}", new Vector3(px[i], 1.90f, 0f), new Vector3(0.42f, 3.68f, 0.82f), wallConcMat);
-                CreatePropPart(wall.transform, $"SteelFlange_{i}", new Vector3(px[i], 1.90f, 0f), new Vector3(0.18f, 3.55f, 0.90f), steelMat);
+                Debug.LogWarning("[ModularKit] Missing FBX: " + fbxPath);
+                continue;
             }
-            // Horizontal steel reinforcement brace beam across upper wall
-            CreatePropPart(wall.transform, "UpperSteelBeam", new Vector3(0f, 2.95f, 0f), new Vector3(5.76f, 0.16f, 0.68f), steelMat);
+            ConfigureFbx(fbxPath);
+            GameObject fbx = AssetDatabase.LoadAssetAtPath<GameObject>(fbxPath);
+            if (fbx == null) continue;
 
-            AddLdoeObstacle(wall.transform, "Obstacle", new Vector3(0f, 2.1f, 0f), new Vector3(5.95f, 4.4f, 0.92f));
-            PrefabUtility.SaveAsPrefabAsset(wall, $"{ArenaDir}/Prop_TallConcreteWall.prefab");
-            UnityEngine.Object.DestroyImmediate(wall);
+            GameObject inst = (GameObject)PrefabUtility.InstantiatePrefab(fbx);
+            PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            inst.name = specs[i].name;
+            inst.layer = 0;
+            foreach (Transform t in inst.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = 0;
+            ApplyMatRecursive(inst, specs[i].mat);
+
+            if (specs[i].name == "Mod_Wall_DoorPortal")
+            {
+                var mf = inst.GetComponentInChildren<MeshFilter>(true);
+                if (mf != null && mf.sharedMesh != null)
+                {
+                    Bounds b = mf.sharedMesh.bounds;
+                    Debug.Log($"[ModularKit] Mod_Wall_DoorPortal bounds: min={b.min} max={b.max}");
+                }
+            }
+
+            string prefabPath = $"{ModularPrefabsDir}/{specs[i].name}.prefab";
+            GameObject saved = PrefabUtility.SaveAsPrefabAsset(inst, prefabPath);
+            UnityEngine.Object.DestroyImmediate(inst);
+            map[specs[i].name] = saved;
         }
+        return map;
+    }
 
-        // 5. Prop_ConcreteBoxBuilding.prefab (8.6m x 7.4m concrete box bunker, height 3.8m, 2 wide open doorways: South & East!)
+    private static GameObject PlaceModularPiece(Transform parent, GameObject piecePrefab, string name, Vector3 localPos, float yawDeg)
+    {
+        if (piecePrefab == null) return null;
+        GameObject go = (GameObject)PrefabUtility.InstantiatePrefab(piecePrefab);
+        PrefabUtility.UnpackPrefabInstance(go, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+        go.name = name;
+        go.layer = 0;
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = localPos;
+        go.transform.localRotation = Quaternion.Euler(0f, yawDeg, 0f);
+        go.transform.localScale = Vector3.one;
+        return go;
+    }
+
+    private static void BuildModularTallBlastWallPrefab(System.Collections.Generic.Dictionary<string, GameObject> kit)
+    {
+        GameObject wall = new GameObject("Prop_TallConcreteWall");
+        wall.layer = 0;
+        if (kit.TryGetValue("Mod_BlastWall_Section", out GameObject piece) && piece != null)
         {
-            GameObject bldg = new GameObject("Prop_ConcreteBoxBuilding");
-            bldg.layer = 0;
-
-            const float W = 8.6f;   // X span: -4.3 .. +4.3
-            const float D = 7.4f;   // Z span: -3.7 .. +3.7
-            const float H = 3.8f;   // Tall enough that flying drone (y=1.75m) can never clear or enter!
-            const float T = 0.52f;  // Wall thickness
-            const float DoorW = 2.4f;
-            const float DoorH = 2.45f;
-
-            // Poured concrete interior floor + exterior threshold ramps at both doorways
-            CreatePropPart(bldg.transform, "InteriorFloor", new Vector3(0f, 0.04f, 0f), new Vector3(W - 0.1f, 0.08f, D - 0.1f), interiorFloorMat, castShadow: false);
-            CreatePropPart(bldg.transform, "SouthThreshold", new Vector3(0f, 0.03f, -D * 0.5f - 0.25f), new Vector3(DoorW + 0.4f, 0.06f, 0.9f), wallConcMat, castShadow: false);
-            CreatePropPart(bldg.transform, "EastThreshold", new Vector3(W * 0.5f + 0.25f, 0.03f, 0f), new Vector3(0.9f, 0.06f, DoorW + 0.4f), wallConcMat, castShadow: false);
-
-            // Solid North wall (z = +3.7)
-            CreateWallSegment(bldg.transform, "Wall_North", new Vector3(0f, H * 0.5f, D * 0.5f - T * 0.5f), new Vector3(W, H, T), wallConcMat, steelMat, hazardMat);
-            // Solid West wall (x = -4.3)
-            CreateWallSegment(bldg.transform, "Wall_West", new Vector3(-W * 0.5f + T * 0.5f, H * 0.5f, 0f), new Vector3(T, H, D - T * 2f), wallConcMat, steelMat, hazardMat);
-
-            // South wall with centered 2.4m wide doorway (z = -3.7)
-            float sSegW = (W - DoorW) * 0.5f;
-            CreateWallSegment(bldg.transform, "Wall_SouthLeft", new Vector3(-(DoorW * 0.5f + sSegW * 0.5f), H * 0.5f, -D * 0.5f + T * 0.5f), new Vector3(sSegW, H, T), wallConcMat, steelMat, hazardMat);
-            CreateWallSegment(bldg.transform, "Wall_SouthRight", new Vector3(DoorW * 0.5f + sSegW * 0.5f, H * 0.5f, -D * 0.5f + T * 0.5f), new Vector3(sSegW, H, T), wallConcMat, steelMat, hazardMat);
-            // Overhead doorway header + rusted steel doorframe (South)
-            CreatePropPart(bldg.transform, "SouthDoorHeader", new Vector3(0f, DoorH + (H - DoorH) * 0.5f, -D * 0.5f + T * 0.5f), new Vector3(DoorW + 0.12f, H - DoorH, T), wallConcMat);
-            CreatePropPart(bldg.transform, "SouthDoorLintel", new Vector3(0f, DoorH + 0.08f, -D * 0.5f + T * 0.5f), new Vector3(DoorW + 0.36f, 0.22f, T + 0.14f), steelMat);
-            CreatePropPart(bldg.transform, "SouthDoorJambL", new Vector3(-DoorW * 0.5f - 0.07f, DoorH * 0.5f, -D * 0.5f + T * 0.5f), new Vector3(0.16f, DoorH, T + 0.12f), steelMat);
-            CreatePropPart(bldg.transform, "SouthDoorJambR", new Vector3(DoorW * 0.5f + 0.07f, DoorH * 0.5f, -D * 0.5f + T * 0.5f), new Vector3(0.16f, DoorH, T + 0.12f), steelMat);
-
-            // East wall with centered 2.4m wide doorway (x = +4.3)
-            float eSegD = (D - T * 2f - DoorW) * 0.5f;
-            CreateWallSegment(bldg.transform, "Wall_EastNorth", new Vector3(W * 0.5f - T * 0.5f, H * 0.5f, DoorW * 0.5f + eSegD * 0.5f), new Vector3(T, H, eSegD), wallConcMat, steelMat, hazardMat);
-            CreateWallSegment(bldg.transform, "Wall_EastSouth", new Vector3(W * 0.5f - T * 0.5f, H * 0.5f, -(DoorW * 0.5f + eSegD * 0.5f)), new Vector3(T, H, eSegD), wallConcMat, steelMat, hazardMat);
-            // Overhead doorway header + rusted steel doorframe (East)
-            CreatePropPart(bldg.transform, "EastDoorHeader", new Vector3(W * 0.5f - T * 0.5f, DoorH + (H - DoorH) * 0.5f, 0f), new Vector3(T, H - DoorH, DoorW + 0.12f), wallConcMat);
-            CreatePropPart(bldg.transform, "EastDoorLintel", new Vector3(W * 0.5f - T * 0.5f, DoorH + 0.08f, 0f), new Vector3(T + 0.14f, 0.22f, DoorW + 0.36f), steelMat);
-            CreatePropPart(bldg.transform, "EastDoorJambN", new Vector3(W * 0.5f - T * 0.5f, DoorH * 0.5f, DoorW * 0.5f + 0.07f), new Vector3(T + 0.12f, DoorH, 0.16f), steelMat);
-            CreatePropPart(bldg.transform, "EastDoorJambS", new Vector3(W * 0.5f - T * 0.5f, DoorH * 0.5f, -DoorW * 0.5f - 0.07f), new Vector3(T + 0.12f, DoorH, 0.16f), steelMat);
-
-            // 4 Heavy Concrete Corner Buttress Columns
-            Vector3[] corners = {
-                new Vector3(-W * 0.5f + 0.15f, H * 0.5f, -D * 0.5f + 0.15f),
-                new Vector3( W * 0.5f - 0.15f, H * 0.5f, -D * 0.5f + 0.15f),
-                new Vector3(-W * 0.5f + 0.15f, H * 0.5f,  D * 0.5f - 0.15f),
-                new Vector3( W * 0.5f - 0.15f, H * 0.5f,  D * 0.5f - 0.15f)
-            };
-            for (int i = 0; i < corners.Length; i++)
-                CreatePropPart(bldg.transform, $"CornerColumn_{i}", corners[i], new Vector3(0.76f, H + 0.16f, 0.76f), wallConcMat);
-
-            // Interior industrial concrete support pillar / crate cover inside North-West corner (leaves huge walking room around both doorways!)
-            CreatePropPart(bldg.transform, "InteriorCoverBlock", new Vector3(-1.85f, 0.65f, 1.35f), new Vector3(1.55f, 1.25f, 0.95f), wallConcMat);
-            CreatePropPart(bldg.transform, "InteriorCoverTrim", new Vector3(-1.85f, 1.30f, 1.35f), new Vector3(1.62f, 0.10f, 1.02f), steelMat);
-            AddLdoeObstacle(bldg.transform, "Obstacle_InteriorCover", new Vector3(-1.85f, 0.70f, 1.35f), new Vector3(1.65f, 1.45f, 1.05f));
-
-            // Cutaway RoofGroup (hides cleanly when player steps inside either doorway so interior view is crystal clear!)
-            var roofGroup = new GameObject("RoofGroup");
-            roofGroup.layer = 0;
-            roofGroup.transform.SetParent(bldg.transform, false);
-            CreatePropPart(roofGroup.transform, "RoofSlab", new Vector3(0f, H + 0.14f, 0f), new Vector3(W + 0.30f, 0.28f, D + 0.30f), roofMat);
-            // Perimeter roof parapet lip
-            CreatePropPart(roofGroup.transform, "ParapetN", new Vector3(0f, H + 0.44f, D * 0.5f), new Vector3(W + 0.34f, 0.36f, 0.30f), wallConcMat);
-            CreatePropPart(roofGroup.transform, "ParapetS", new Vector3(0f, H + 0.44f, -D * 0.5f), new Vector3(W + 0.34f, 0.36f, 0.30f), wallConcMat);
-            CreatePropPart(roofGroup.transform, "ParapetW", new Vector3(-W * 0.5f, H + 0.44f, 0f), new Vector3(0.30f, 0.36f, D), wallConcMat);
-            CreatePropPart(roofGroup.transform, "ParapetE", new Vector3(W * 0.5f, H + 0.44f, 0f), new Vector3(0.30f, 0.36f, D), wallConcMat);
-            // Rooftop industrial HVAC/ventilation unit & pipes
-            CreatePropPart(roofGroup.transform, "RoofVentBox", new Vector3(-1.9f, H + 0.68f, 1.4f), new Vector3(2.0f, 0.82f, 1.5f), steelMat);
-            CreatePropPart(roofGroup.transform, "RoofVentDuct", new Vector3(-0.3f, H + 0.48f, 1.4f), new Vector3(1.6f, 0.38f, 0.42f), steelMat);
-            CreatePropPart(roofGroup.transform, "RoofHatch", new Vector3(2.1f, H + 0.38f, -1.6f), new Vector3(1.3f, 0.20f, 1.3f), steelMat);
-
-            PrefabUtility.SaveAsPrefabAsset(bldg, $"{ArenaDir}/Prop_ConcreteBoxBuilding.prefab");
-            UnityEngine.Object.DestroyImmediate(bldg);
+            PlaceModularPiece(wall.transform, piece, "BlastWall_Mesh", Vector3.zero, 0f);
         }
+        AddLdoeObstacle(wall.transform, "Obstacle", new Vector3(0f, 2.0f, 0f), new Vector3(5.96f, 4.2f, 1.04f));
+        PrefabUtility.SaveAsPrefabAsset(wall, $"{ArenaDir}/Prop_TallConcreteWall.prefab");
+        UnityEngine.Object.DestroyImmediate(wall);
+    }
+
+    private static void BuildModularIndustrialBuildingPrefab(System.Collections.Generic.Dictionary<string, GameObject> kit)
+    {
+        GameObject bldg = new GameObject("Prop_ConcreteBoxBuilding");
+        bldg.layer = 0;
+
+        // 4 x 3 Modular Grid (BAY = 2.40m => 9.60m wide X x 7.20m deep Z, H = 3.60m)
+        const float BAY = 2.40f;
+        const float H = 3.60f;
+        const float T = 0.42f;
+        const float HX = 4.80f;
+        const float HZ = 3.60f;
+
+        float[] bxList = { -3.60f, -1.20f, 1.20f, 3.60f };
+        float[] bzList = { -2.40f, 0.00f, 2.40f };
+
+        // Detect outward local Z axis of Mod_Wall_DoorPortal (canopy sticks out ~1.1m on outward face!)
+        float outwardSign = 1f;
+        if (kit.TryGetValue("Mod_Wall_DoorPortal", out GameObject dp) && dp != null)
+        {
+            var mf = dp.GetComponentInChildren<MeshFilter>(true);
+            if (mf != null && mf.sharedMesh != null)
+            {
+                Bounds b = mf.sharedMesh.bounds;
+                outwardSign = (Mathf.Abs(b.max.z) >= Mathf.Abs(b.min.z)) ? 1f : -1f;
+            }
+        }
+        // If outward is +Z: North=0, South=180, East=+90, West=-90; if outward is -Z: North=180, South=0, East=-90, West=+90
+        float yawNorth = outwardSign > 0f ? 0f : 180f;
+        float yawSouth = outwardSign > 0f ? 180f : 0f;
+        float yawEast = outwardSign > 0f ? 90f : -90f;
+        float yawWest = outwardSign > 0f ? -90f : 90f;
+
+        // 1. Modular Interior Tiled Concrete Floor (4 x 3 bays)
+        var floorGroup = new GameObject("FloorGroup");
+        floorGroup.layer = 0;
+        floorGroup.transform.SetParent(bldg.transform, false);
+        GameObject floorTile = kit.ContainsKey("Mod_Floor_Tile") ? kit["Mod_Floor_Tile"] : null;
+        for (int ix = 0; ix < bxList.Length; ix++)
+            for (int iz = 0; iz < bzList.Length; iz++)
+                PlaceModularPiece(floorGroup.transform, floorTile, $"Floor_{ix}_{iz}", new Vector3(bxList[ix], 0f, bzList[iz]), 0f);
+
+        // 2. Modular Perimeter Walls (South & East have wide walk-in DoorPortals with propped blast doors & canopies!)
+        var wallsGroup = new GameObject("WallsGroup");
+        wallsGroup.layer = 0;
+        wallsGroup.transform.SetParent(bldg.transform, false);
+        GameObject wSolid = kit.ContainsKey("Mod_Wall_Solid") ? kit["Mod_Wall_Solid"] : null;
+        GameObject wWin = kit.ContainsKey("Mod_Wall_Window") ? kit["Mod_Wall_Window"] : null;
+        GameObject wDoor = kit.ContainsKey("Mod_Wall_DoorPortal") ? kit["Mod_Wall_DoorPortal"] : null;
+
+        // South facade (z = -3.60): [Window, DoorPortal (x=-1.20), Window, Solid]
+        GameObject[] southBays = { wWin, wDoor, wWin, wSolid };
+        for (int i = 0; i < 4; i++)
+            PlaceModularPiece(wallsGroup.transform, southBays[i], $"Wall_South_{i}", new Vector3(bxList[i], 0f, -HZ), yawSouth);
+
+        // North facade (z = +3.60): [Solid, Window, Window, Solid]
+        GameObject[] northBays = { wSolid, wWin, wWin, wSolid };
+        for (int i = 0; i < 4; i++)
+            PlaceModularPiece(wallsGroup.transform, northBays[i], $"Wall_North_{i}", new Vector3(bxList[i], 0f, HZ), yawNorth);
+
+        // East facade (x = +4.80): [Solid, DoorPortal (z=0.00), Window]
+        GameObject[] eastBays = { wSolid, wDoor, wWin };
+        for (int i = 0; i < 3; i++)
+            PlaceModularPiece(wallsGroup.transform, eastBays[i], $"Wall_East_{i}", new Vector3(HX, 0f, bzList[i]), yawEast);
+
+        // West facade (x = -4.80): [Window, Solid, Solid]
+        GameObject[] westBays = { wWin, wSolid, wSolid };
+        for (int i = 0; i < 3; i++)
+            PlaceModularPiece(wallsGroup.transform, westBays[i], $"Wall_West_{i}", new Vector3(-HX, 0f, bzList[i]), yawWest);
+
+        // 3. Structural Corner & Mid Pilaster Columns (seamlessly frame every 2.40m modular bay!)
+        GameObject colCorner = kit.ContainsKey("Mod_Column_Corner") ? kit["Mod_Column_Corner"] : null;
+        GameObject colMid = kit.ContainsKey("Mod_Column_Mid") ? kit["Mod_Column_Mid"] : null;
+        Vector3[] cornerPos = {
+            new Vector3(-HX, 0f, -HZ), new Vector3(HX, 0f, -HZ),
+            new Vector3(-HX, 0f,  HZ), new Vector3(HX, 0f,  HZ)
+        };
+        for (int i = 0; i < cornerPos.Length; i++)
+            PlaceModularPiece(wallsGroup.transform, colCorner, $"CornerCol_{i}", cornerPos[i], 0f);
+
+        float[] midX = { -2.40f, 0.00f, 2.40f };
+        for (int i = 0; i < midX.Length; i++)
+        {
+            PlaceModularPiece(wallsGroup.transform, colMid, $"MidCol_S_{i}", new Vector3(midX[i], 0f, -HZ), yawSouth);
+            PlaceModularPiece(wallsGroup.transform, colMid, $"MidCol_N_{i}", new Vector3(midX[i], 0f, HZ), yawNorth);
+        }
+        float[] midZ = { -1.20f, 1.20f };
+        for (int i = 0; i < midZ.Length; i++)
+        {
+            PlaceModularPiece(wallsGroup.transform, colMid, $"MidCol_E_{i}", new Vector3(HX, 0f, midZ[i]), yawEast);
+            PlaceModularPiece(wallsGroup.transform, colMid, $"MidCol_W_{i}", new Vector3(-HX, 0f, midZ[i]), yawWest);
+        }
+
+        // Exterior Gooseneck Steel Access Ladder bolted flush against East wall South bay
+        if (kit.TryGetValue("Mod_Exterior_Ladder", out GameObject ladderPrefab) && ladderPrefab != null)
+            PlaceModularPiece(wallsGroup.transform, ladderPrefab, "ExteriorLadder", new Vector3(HX + T * 0.5f + 0.21f, 0f, -2.40f), yawEast);
+
+        // 4. Modular Interior Industrial Workshop Equipment (NW corner, clean walking lanes around both doorways!)
+        if (kit.TryGetValue("Mod_Interior_Workbench", out GameObject wbPrefab) && wbPrefab != null)
+        {
+            PlaceModularPiece(bldg.transform, wbPrefab, "Interior_Workbench", new Vector3(-2.60f, 0.06f, 2.45f), yawSouth);
+            AddLdoeObstacle(bldg.transform, "Obstacle_InteriorWorkbench", new Vector3(-2.60f, 0.78f, 2.45f), new Vector3(2.22f, 1.55f, 1.26f));
+        }
+
+        // Subtle warm industrial interior ceiling lamp (illuminates shop floor when RoofGroup cuts away)
+        var intLightGo = new GameObject("InteriorWorkLight");
+        intLightGo.layer = 0;
+        intLightGo.transform.SetParent(bldg.transform, false);
+        intLightGo.transform.localPosition = new Vector3(0.0f, 3.05f, 0.2f);
+        var il = intLightGo.AddComponent<Light>();
+        il.type = LightType.Point;
+        il.color = new Color(1.0f, 0.86f, 0.65f, 1f);
+        il.intensity = 1.25f;
+        il.range = 8.8f;
+        il.shadows = LightShadows.None;
+
+        // 5. Exact Layer 9: Obstacle + NavMeshObstacle Wall Colliders (both 2.04m doorways 100% open & walkable!)
+        const float colH = H + 0.6f;
+        const float colT = T + 0.16f;
+        // North wall (solid continuous)
+        AddLdoeObstacle(bldg.transform, "Obs_North", new Vector3(0f, colH * 0.5f, HZ), new Vector3(HX * 2f + colT, colH, colT));
+        // West wall (solid continuous)
+        AddLdoeObstacle(bldg.transform, "Obs_West", new Vector3(-HX, colH * 0.5f, 0f), new Vector3(colT, colH, HZ * 2f));
+        // South wall (DoorPortal centered at x = -1.20f, clear opening [-2.22 .. -0.18])
+        AddLdoeObstacle(bldg.transform, "Obs_SouthLeft", new Vector3(-3.60f, colH * 0.5f, -HZ), new Vector3(BAY + 0.22f, colH, colT));
+        AddLdoeObstacle(bldg.transform, "Obs_SouthRight", new Vector3(2.40f, colH * 0.5f, -HZ), new Vector3(BAY * 2f + 0.22f, colH, colT));
+        // East wall (DoorPortal centered at z = 0.00f, clear opening [-1.02 .. +1.02])
+        AddLdoeObstacle(bldg.transform, "Obs_EastSouth", new Vector3(HX, colH * 0.5f, -2.40f), new Vector3(colT, colH, BAY + 0.22f));
+        AddLdoeObstacle(bldg.transform, "Obs_EastNorth", new Vector3(HX, colH * 0.5f, 2.40f), new Vector3(colT, colH, BAY + 0.22f));
+
+        // 6. Modular Cutaway RoofGroup (hides cleanly when player steps inside either doorway!)
+        var roofGroup = new GameObject("RoofGroup");
+        roofGroup.layer = 0;
+        roofGroup.transform.SetParent(bldg.transform, false);
+
+        GameObject rPanel = kit.ContainsKey("Mod_Roof_Panel") ? kit["Mod_Roof_Panel"] : null;
+        GameObject rParapet = kit.ContainsKey("Mod_Roof_Parapet") ? kit["Mod_Roof_Parapet"] : null;
+        GameObject rSkylight = kit.ContainsKey("Mod_Roof_Skylight") ? kit["Mod_Roof_Skylight"] : null;
+        GameObject rHvac = kit.ContainsKey("Mod_Roof_HVAC") ? kit["Mod_Roof_HVAC"] : null;
+
+        for (int ix = 0; ix < bxList.Length; ix++)
+            for (int iz = 0; iz < bzList.Length; iz++)
+                PlaceModularPiece(roofGroup.transform, rPanel, $"RoofPanel_{ix}_{iz}", new Vector3(bxList[ix], H, bzList[iz]), 0f);
+
+        for (int i = 0; i < 4; i++)
+        {
+            PlaceModularPiece(roofGroup.transform, rParapet, $"Parapet_S_{i}", new Vector3(bxList[i], H, -HZ), yawSouth);
+            PlaceModularPiece(roofGroup.transform, rParapet, $"Parapet_N_{i}", new Vector3(bxList[i], H, HZ), yawNorth);
+        }
+        for (int i = 0; i < 3; i++)
+        {
+            PlaceModularPiece(roofGroup.transform, rParapet, $"Parapet_E_{i}", new Vector3(HX, H, bzList[i]), yawEast);
+            PlaceModularPiece(roofGroup.transform, rParapet, $"Parapet_W_{i}", new Vector3(-HX, H, bzList[i]), yawWest);
+        }
+
+        // Gable industrial skylight monitor (East-center) & HVAC chiller + duct + hatch (West-North, zero overlap!)
+        PlaceModularPiece(roofGroup.transform, rSkylight, "Roof_Skylight", new Vector3(1.65f, H + 0.25f, 0.25f), 0f);
+        PlaceModularPiece(roofGroup.transform, rHvac, "Roof_HVAC", new Vector3(-2.55f, H + 0.25f, 1.35f), 0f);
+
+        PrefabUtility.SaveAsPrefabAsset(bldg, $"{ArenaDir}/Prop_ConcreteBoxBuilding.prefab");
+        UnityEngine.Object.DestroyImmediate(bldg);
     }
 
     private static void CreateWallSegment(Transform parent, string name, Vector3 pos, Vector3 size, Material concMat, Material steelMat, Material hazardMat)
