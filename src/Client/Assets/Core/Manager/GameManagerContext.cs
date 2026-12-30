@@ -50,7 +50,7 @@ namespace Assets.Core.Manager
 
         private static ITsNow CreateTsNow()
         {
-            return new TsNow(DateTime.UtcNow.TotalSeconds(), 180.0);
+            return new TsNow(DateTime.UtcNow.TotalSeconds(), double.PositiveInfinity);
         }
     }
 }

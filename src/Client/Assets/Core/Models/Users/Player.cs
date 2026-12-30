@@ -627,7 +627,12 @@ namespace Assets.Core.Models.Users
             }
             Versions = AddProperty("versions", new VersionsModel(References.Versions, _initNode.TryGetNode("versions")));
             Resources = AddProperty("resources", new ResourceCollection(References.ResourceDescriptions.Select(resourceDescription => resourceDescription.Value.BuildResource(this, _initNode.TryGetNode("resources")))));
-            BoolFlags = AddProperty("bool_flags", new global::Assets.Core.Models.BoolFlags.BoolFlags(References.BoolFlags["0"], _initNode.GetHashSetString("bool_flags")));
+            HashSet<string> initialBoolFlags = _initNode.GetHashSetString("bool_flags");
+            foreach (string legacyFlag in global::Core.Manager.GameLoader.GameLoadSteps.LoadReferencesStep.LegacyDefaultBoolFlags)
+            {
+                initialBoolFlags.Add(legacyFlag);
+            }
+            BoolFlags = AddProperty("bool_flags", new global::Assets.Core.Models.BoolFlags.BoolFlags(References.BoolFlags["0"], initialBoolFlags));
             IDictionary<string, object> characterNode = _initEmptyCharacter
                 ? new Dictionary<string, object>()
                 : _initNode.TryGetNode("character");

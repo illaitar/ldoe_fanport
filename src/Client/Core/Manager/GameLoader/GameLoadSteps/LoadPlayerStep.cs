@@ -34,7 +34,7 @@ namespace Core.Manager.GameLoader.GameLoadSteps
         private void InitServerTs(double serverTs)
         {
             _manager.RequestManager.OnUpdateServerTs -= InitServerTs;
-            _context.TsNow.UpdateInitProperties(serverTs, _context.ConnectionInfo.LagTs);
+            _context.TsNow.UpdateInitProperties(serverTs, double.PositiveInfinity);
             _manager.GameSceneManager.Init(_manager);
             _manager.SoundManager.Init(_manager);
             _manager.RequestManager.StartUpdateTs(_context.TsNow);

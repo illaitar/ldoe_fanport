@@ -41,6 +41,12 @@ namespace Assets.Core.Models.TsNow
         // PORTED_RVA: 0x5b8050c
         public void Update(double dt)
         {
+            if (double.IsPositiveInfinity(_maxAberration))
+            {
+                SetNow(_now + dt);
+                _serverTime = _now;
+                return;
+            }
             if (_now <= _serverTime + _maxAberration)
             {
                 SetNow(_now + dt);
