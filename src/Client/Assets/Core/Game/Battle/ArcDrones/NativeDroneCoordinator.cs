@@ -151,13 +151,18 @@ namespace Assets.Core.Game.Battle.ArcDrones
                 Vector3 homePos = cm.Position;
                 if (isHome)
                 {
-                    // Keep safe distance (~11-14m from player spawn) so starter player isn't aggroed before moving
+                    // Keep safe distance (~9.5..12.8m from player) biased toward Base_01 interior so both drones
+                    // stay outside spawn aggro, inside CharactersCulling active radius, and off the map border.
                     float distSq = (cm.Position - playerPos).sqrMagnitude;
-                    if (distSq < 10.5f * 10.5f || distSq > 22f * 22f)
+                    if (distSq < 9.2f * 9.2f || distSq > 12.8f * 12.8f)
                     {
-                        Vector3 desired = i == 0
-                            ? new Vector3(playerPos.x - 11.5f, playerPos.y, playerPos.z - 3.5f)
-                            : new Vector3(playerPos.x + 12.0f, playerPos.y, playerPos.z - 7.5f);
+                        Vector3 inward = new Vector3(-20f - playerPos.x, 0f, -20f - playerPos.z);
+                        inward = inward.sqrMagnitude > 1f ? inward.normalized : new Vector3(0.7f, 0f, -0.7f).normalized;
+                        Vector3 side = new Vector3(-inward.z, 0f, inward.x);
+                        Vector3 offset = i == 0
+                            ? inward * 7.8f + side * 6.4f
+                            : inward * 7.8f - side * 6.4f;
+                        Vector3 desired = playerPos + offset;
                         if (battle.LocationController != null)
                             desired = battle.LocationController.TryPutOnTheGround(desired);
                         cm.SetPosition(desired, sendEvent: true, strictConfirm: true, adjustYPosition: true);

@@ -1,10 +1,15 @@
 using System;
 using System.Collections.Generic;
+using Assets.Core.Factory;
 using Assets.Core.Game.Battle.Character;
 using Assets.Core.Models.Characters;
 using Assets.Core.Models.ElementalDamageRules;
+using Assets.Core.Models.InventoryModels;
+using Assets.Core.Models.InventoryModels.InventoryCell;
+using Assets.Core.Models.InventoryModels.InventoryStack;
 using Assets.Core.Models.State;
 using Assets.Core.Models.Weapon;
+using Extensions;
 using UnityEngine;
 using UnityEngine.Rendering;
 using LdoeCharCtrl = Assets.Core.Game.Battle.Character.CharacterController;
@@ -46,9 +51,37 @@ namespace Assets.Core.Game.Battle.ArcDrones
         public int SpawnedDebrisCount => _debrisScatter != null ? _debrisScatter.PieceCount : 0;
         public float DebrisSpreadMeters => _debrisScatter != null ? _debrisScatter.ComputeSpreadMeters() : 0f;
         public Vector3 DebrisCentroid => _debrisScatter != null ? _debrisScatter.ComputeCentroid() : VisualWorldPosition;
-        public bool DebrisSettled => _debrisScatter != null && _debrisScatter.AllSettled;
+        public bool DebrisSettled => (_debrisScatter == null || _debrisScatter.AllSettled) && (_wreckCarcass == null || _wreckCarcass.Settled);
         public float DebrisMaxY => _debrisScatter != null ? _debrisScatter.ComputeMaxY() : VisualWorldPosition.y;
         public float DebrisMinY => _debrisScatter != null ? _debrisScatter.ComputeMinY() : VisualWorldPosition.y;
+        public Vector3 WreckCarcassPosition => _wreckCarcass != null ? _wreckCarcass.transform.position : VisualWorldPosition;
+        public bool IsCarcassBurning => _wreckCarcass != null && _wreckCarcass.IsBurning;
+        public bool IsLootableCorpse =>
+            Model != null && Model.IsDead &&
+            Model.Inventories != null && !Model.Inventories.IsEmpty() &&
+            LdoeController != null && LdoeController.CharacterContainer != null &&
+            LdoeController.CharacterContainer.UseMarckController != null &&
+            LdoeController.CharacterContainer.UseMarckController.CheckUse();
+        public int LootItemCount
+        {
+            get
+            {
+                if (Model == null || Model.Inventories == null) return 0;
+                int n = 0;
+                foreach (IInventoryStack s in Model.Inventories.Stacks)
+                    if (s != null) n++;
+                return n;
+            }
+        }
+        public float WreckDistanceToLootSpot
+        {
+            get
+            {
+                Vector3 lootPos = GetLootAnchorWorldPos();
+                Vector3 wPos = WreckCarcassPosition;
+                return FlatDist(lootPos, wPos);
+            }
+        }
         public Vector3 VisualWorldPosition =>
             _rigRoot != null ? _rigRoot.transform.position :
             (LdoeController != null && LdoeController.CharacterContainer != null && LdoeController.CharacterContainer.Transfrom != null
@@ -59,8 +92,11 @@ namespace Assets.Core.Game.Battle.ArcDrones
         private GameObject _rigRoot;
         private GameObject _debrisRoot;
         private NativeDroneDebrisScatter _debrisScatter;
+        private GameObject _wreckRoot;
+        private NativeDroneWreckCarcass _wreckCarcass;
         private Vector3 _lastHitDir = Vector3.forward;
         private readonly List<Renderer> _hiddenZombieRenderers = new List<Renderer>(16);
+        private static readonly HashSet<CharacterModel> _lootSeededModels = new HashSet<CharacterModel>();
 
         private Vector3 _homePos;
         private Vector3[] _patrolWaypoints;
@@ -97,9 +133,16 @@ namespace Assets.Core.Game.Battle.ArcDrones
                 ctrl.SetStartPosition(true);
             HideNativeZombieVisuals();
             BuildMinimalProceduralRig();
+            SeedRoboticLoot();
 
             Model.OnHit += HandleNativeHit;
             Model.Died += HandleNativeDied;
+
+            if (Model.IsDead || LdoeController.IsDead)
+            {
+                AiState = NativeDroneAiState.Dead;
+                SpawnGuttedBurningWreck(instantSettled: true);
+            }
         }
 
         private void OnDestroy()
@@ -113,6 +156,61 @@ namespace Assets.Core.Game.Battle.ArcDrones
                 Destroy(_rigRoot);
             if (_debrisRoot != null)
                 Destroy(_debrisRoot);
+            if (_wreckRoot != null)
+                Destroy(_wreckRoot);
+        }
+
+        private void SeedRoboticLoot()
+        {
+            if (Model == null || Model.IsDead || Model.Inventories == null || Model.Context == null || Model.Context.References == null)
+                return;
+            if (!_lootSeededModels.Add(Model))
+                return;
+
+            try
+            {
+                foreach (IInventoryCell cell in Model.Inventories.Cells)
+                {
+                    if (cell != null && !cell.IsEmpty())
+                        cell.Clear();
+                }
+
+                string[] lootIds = Archetype == NativeDroneArchetype.FlyingScout
+                    ? new[] { "resource_metalscraps", "wire", "transistor", "rubber_parts" }
+                    : new[] { "resource_metalscraps", "rubber_parts", "wire", "transistor" };
+                int[] counts = Archetype == NativeDroneArchetype.FlyingScout
+                    ? new[] { UnityEngine.Random.Range(2, 5), UnityEngine.Random.Range(1, 3), 1, 1 }
+                    : new[] { UnityEngine.Random.Range(3, 6), UnityEngine.Random.Range(1, 3), UnityEngine.Random.Range(1, 3), 1 };
+
+                var stacksRef = Model.Context.References.InventoryStacks;
+                for (int i = 0; i < lootIds.Length; i++)
+                {
+                    if (!stacksRef.TryGetValue(lootIds[i], out InventoryStackDescription desc) || desc == null)
+                        continue;
+                    IInventoryStack stack = FactoryManager.Factory.Build<IInventoryStack>(desc.Type, desc.Id, desc, EmptyRaw.Default);
+                    if (stack != null)
+                    {
+                        stack.SetAmount(counts[i]);
+                        Model.Inventories.Add(stack);
+                    }
+                }
+            }
+            catch (Exception)
+            {
+                // Preserve native zombie drop if references lack custom stack IDs
+            }
+        }
+
+        private Vector3 GetLootAnchorWorldPos()
+        {
+            if (LdoeController != null && LdoeController.CharacterContainer != null)
+            {
+                if (LdoeController.CharacterContainer.UseMarckController != null)
+                    return LdoeController.CharacterContainer.UseMarckController.transform.position;
+                Transform useT = LdoeController.GetUseTransform();
+                if (useT != null) return useT.position;
+            }
+            return Model != null ? Model.Position : VisualWorldPosition;
         }
 
         private void BuildPatrolLoop(Vector3 origin)
@@ -453,12 +551,43 @@ namespace Assets.Core.Game.Battle.ArcDrones
             if (CrabRig != null)
                 CrabRig.SetState(NativeCrabAnimState.Dead);
 
-            ShatterIntoPhysicalDebris();
+            EnsureDeadLootNotEmpty();
+            SpawnGuttedBurningWreck(instantSettled: false);
         }
 
-        private void ShatterIntoPhysicalDebris()
+        private void EnsureDeadLootNotEmpty()
         {
-            if (_debrisRoot != null) return;
+            if (Model == null || Model.Inventories == null || !Model.Inventories.IsEmpty()) return;
+            try
+            {
+                var refs = Model.Context?.References;
+                if (refs == null) return;
+                if (refs.InventoryStacks.TryGetValue("resource_metalscraps", out InventoryStackDescription desc) && desc != null)
+                {
+                    IInventoryStack s = FactoryManager.Factory.Build<IInventoryStack>(desc.Type, desc.Id, desc, EmptyRaw.Default);
+                    s?.SetAmount(3);
+                    if (s != null) Model.Inventories.Add(s);
+                }
+            }
+            catch (Exception) { }
+        }
+
+        private bool IsCarcassPartName(string partName)
+        {
+            if (Archetype == NativeDroneArchetype.FlyingScout)
+            {
+                // Cut off TopCeramicShell, NoseSensor, RotorLeft, RotorRight -> keep gutted CoreChassis + 1 bent RotorTail!
+                return string.Equals(partName, "Part_CoreChassis", StringComparison.OrdinalIgnoreCase) ||
+                       string.Equals(partName, "Part_RotorTail", StringComparison.OrdinalIgnoreCase);
+            }
+            // Cut off TopArmor + CyanCore -> keep gutted charred CoreFrame + NoseVisor!
+            return string.Equals(partName, "CrabPart_CoreFrame", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(partName, "CrabPart_NoseVisor", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private void SpawnGuttedBurningWreck(bool instantSettled)
+        {
+            if (_wreckRoot != null) return;
 
             Transform origin = Archetype == NativeDroneArchetype.FlyingScout
                 ? (FlightAnim != null && FlightAnim.HullPivot != null ? FlightAnim.HullPivot : (_rigRoot != null ? _rigRoot.transform : transform))
@@ -467,14 +596,24 @@ namespace Assets.Core.Game.Battle.ArcDrones
             Vector3 blastCenter = origin.position;
             Quaternion blastRot = origin.rotation;
             float baseGroundY = VisualWorldPosition.y;
-            const int renderLayer = 0; // LDOE LocationCamera renders Default layer (0); parent CharacterTransform uses non-rendered physics layer!
+            const int renderLayer = 0; // LDOE LocationCamera renders Default layer (0)
 
-            _debrisRoot = new GameObject(Archetype == NativeDroneArchetype.FlyingScout ? "ArcDrone_Debris" : "ArcCrab_Debris");
-            _debrisRoot.layer = renderLayer;
-            _debrisScatter = _debrisRoot.AddComponent<NativeDroneDebrisScatter>();
-            _debrisScatter.Init(baseGroundY, _battle != null ? _battle.LocationController : null);
+            // 1. Create the lootable gutted & burning carcass ("тушка") anchored onto LDOE's native loot spot!
+            _wreckRoot = new GameObject(Archetype == NativeDroneArchetype.FlyingScout ? "ArcDrone_LootableWreck" : "ArcCrab_LootableWreck");
+            _wreckRoot.layer = renderLayer;
+            _wreckRoot.transform.position = blastCenter;
+            _wreckRoot.transform.rotation = blastRot;
 
-            // 1. For Crab, detach live articulated IK legs + snap alternating shins off at knee!
+            if (!instantSettled)
+            {
+                _debrisRoot = new GameObject(Archetype == NativeDroneArchetype.FlyingScout ? "ArcDrone_CutDebris" : "ArcCrab_CutDebris");
+                _debrisRoot.layer = renderLayer;
+                _debrisScatter = _debrisRoot.AddComponent<NativeDroneDebrisScatter>();
+                _debrisScatter.Init(baseGroundY, _battle != null ? _battle.LocationController : null);
+            }
+
+            // 2. For Crab: cut off 3 articulated IK legs + 2 snapped shins as flying debris; keep 1 charred crumpled leg on carcass!
+            Material charredLegMat = Resources.Load<Material>("ArcDrones/ArcCrab1_LegCharred");
             if (CrabRig != null && CrabRig.Legs != null)
             {
                 CrabRig.enabled = false;
@@ -482,19 +621,43 @@ namespace Assets.Core.Game.Battle.ArcDrones
                 {
                     NativeCrabProceduralRig.LegSlot slot = CrabRig.Legs[i];
                     if (slot == null || slot.Coxa == null) continue;
+
+                    if (i == 2) // Leg_RL stays attached to the gutted crab carcass as a charred dead crumpled leg
+                    {
+                        slot.Coxa.SetParent(_wreckRoot.transform, true);
+                        SetLayerRecursive(slot.Coxa.gameObject, renderLayer);
+                        if (charredLegMat != null)
+                        {
+                            foreach (MeshRenderer mr in slot.Coxa.GetComponentsInChildren<MeshRenderer>(true))
+                                mr.sharedMaterial = charredLegMat;
+                        }
+                        continue;
+                    }
+
+                    if (instantSettled)
+                    {
+                        slot.Coxa.gameObject.SetActive(false);
+                        continue;
+                    }
+
                     if ((i == 0 || i == 3) && slot.Tibia != null)
                     {
                         slot.Tibia.SetParent(_debrisRoot.transform, true);
                         SetLayerRecursive(slot.Tibia.gameObject, renderLayer);
-                        _debrisScatter.RegisterPiece(slot.Tibia, blastCenter, _lastHitDir, 2.5f, 2.4f, 0.055f, layFlatOnGround: true);
+                        _debrisScatter.RegisterPiece(slot.Tibia, blastCenter, _lastHitDir, 2.05f, 2.25f, 0.055f, layFlatOnGround: true);
                     }
                     slot.Coxa.SetParent(_debrisRoot.transform, true);
                     SetLayerRecursive(slot.Coxa.gameObject, renderLayer);
-                    _debrisScatter.RegisterPiece(slot.Coxa, blastCenter, _lastHitDir, 2.1f, 2.0f, 0.07f, layFlatOnGround: true);
+                    if (i == 0 && charredLegMat != null)
+                    {
+                        foreach (MeshRenderer mr in slot.Coxa.GetComponentsInChildren<MeshRenderer>(true))
+                            mr.sharedMaterial = charredLegMat;
+                    }
+                    _debrisScatter.RegisterPiece(slot.Coxa, blastCenter, _lastHitDir, 1.80f, 1.95f, 0.07f, layFlatOnGround: true);
                 }
             }
 
-            // 2. Spawn pre-sliced AI3D fractured hull/carapace pieces at exact world pose!
+            // 3. Split pre-sliced AI3D fractured prefab into (A) gutted charred carcass parts vs (B) cut-off flying debris!
             string fracPath = Archetype == NativeDroneArchetype.FlyingScout
                 ? "ArcDrones/ArcDrone1_Fractured"
                 : "ArcDrones/ArcCrab1_Fractured";
@@ -502,32 +665,42 @@ namespace Assets.Core.Game.Battle.ArcDrones
 
             if (fracPrefab != null)
             {
-                GameObject fracInst = UnityEngine.Object.Instantiate(fracPrefab, blastCenter, blastRot, _debrisRoot.transform);
+                GameObject fracInst = UnityEngine.Object.Instantiate(fracPrefab, blastCenter, blastRot, _wreckRoot.transform);
                 SetLayerRecursive(fracInst, renderLayer);
-                // Collect direct mesh piece transforms before re-parenting
-                List<Transform> pieces = new List<Transform>();
+
+                List<Transform> allPieces = new List<Transform>();
                 MeshRenderer[] mrs = fracInst.GetComponentsInChildren<MeshRenderer>(true);
                 for (int i = 0; i < mrs.Length; i++)
                 {
-                    if (mrs[i] != null && !pieces.Contains(mrs[i].transform))
-                        pieces.Add(mrs[i].transform);
+                    if (mrs[i] != null && !allPieces.Contains(mrs[i].transform))
+                        allPieces.Add(mrs[i].transform);
                 }
 
-                float radialSpeed = Archetype == NativeDroneArchetype.FlyingScout ? 2.4f : 2.2f;
-                float upPop = Archetype == NativeDroneArchetype.FlyingScout ? 2.1f : 2.6f;
-                for (int i = 0; i < pieces.Count; i++)
+                float radialSpeed = Archetype == NativeDroneArchetype.FlyingScout ? 1.95f : 1.85f;
+                float upPop = Archetype == NativeDroneArchetype.FlyingScout ? 1.95f : 2.35f;
+
+                for (int i = 0; i < allPieces.Count; i++)
                 {
-                    Transform p = pieces[i];
-                    p.SetParent(_debrisRoot.transform, true);
-                    SetLayerRecursive(p.gameObject, renderLayer);
-                    // Compute local visual half-height so piece rests cleanly on grass with crisp contact shadow
-                    MeshRenderer mr = p.GetComponent<MeshRenderer>();
-                    float halfH = mr != null ? Mathf.Clamp(mr.bounds.extents.y * 0.42f, 0.045f, 0.14f) : 0.07f;
-                    _debrisScatter.RegisterPiece(p, blastCenter, _lastHitDir, radialSpeed, upPop, halfH, layFlatOnGround: false);
+                    Transform p = allPieces[i];
+                    if (IsCarcassPartName(p.name))
+                    {
+                        // Keep attached to the lootable gutted carcass!
+                        p.SetParent(_wreckRoot.transform, true);
+                        SetLayerRecursive(p.gameObject, renderLayer);
+                    }
+                    else if (!instantSettled && _debrisScatter != null)
+                    {
+                        // Cut off and blast away!
+                        p.SetParent(_debrisRoot.transform, true);
+                        SetLayerRecursive(p.gameObject, renderLayer);
+                        MeshRenderer mr = p.GetComponent<MeshRenderer>();
+                        float halfH = mr != null ? Mathf.Clamp(mr.bounds.extents.y * 0.42f, 0.045f, 0.14f) : 0.07f;
+                        _debrisScatter.RegisterPiece(p, blastCenter, _lastHitDir, radialSpeed, upPop, halfH, layFlatOnGround: false);
+                    }
                 }
                 UnityEngine.Object.Destroy(fracInst);
 
-                // Hide intact hull / carapace renderers cleanly now that fractured chunks replaced them!
+                // Hide intact rig renderers cleanly now that the gutted carcass + blown-off parts replaced them!
                 if (_rigRoot != null)
                 {
                     foreach (Renderer r in _rigRoot.GetComponentsInChildren<Renderer>(true))
@@ -535,6 +708,27 @@ namespace Assets.Core.Game.Battle.ArcDrones
                 }
                 if (FlightAnim != null) FlightAnim.enabled = false;
             }
+
+            // 4. Attach LDOE-native burning fire + black smoke + ground scorch mark right inside the ripped-open carcass cavity!
+            GameObject firePrefab = Resources.Load<GameObject>("ArcDrones/ArcWreck_FireVfx");
+            GameObject fireInst = null;
+            if (firePrefab != null)
+            {
+                fireInst = UnityEngine.Object.Instantiate(firePrefab, _wreckRoot.transform, false);
+                fireInst.name = "WreckFireVfx";
+                fireInst.transform.localPosition = Vector3.zero;
+                fireInst.transform.localRotation = Quaternion.identity;
+                SetLayerRecursive(fireInst, renderLayer);
+            }
+
+            _wreckCarcass = _wreckRoot.AddComponent<NativeDroneWreckCarcass>();
+            _wreckCarcass.Init(
+                this,
+                baseGroundY,
+                _battle != null ? _battle.LocationController : null,
+                fireInst,
+                Archetype == NativeDroneArchetype.FlyingScout,
+                instantSettled);
         }
 
         private static void SetLayerRecursive(GameObject go, int layer)
@@ -565,6 +759,8 @@ namespace Assets.Core.Game.Battle.ArcDrones
             {
                 if (AiState != NativeDroneAiState.Dead)
                     HandleNativeDied(Model);
+                if (_wreckCarcass != null)
+                    _wreckCarcass.SyncLootAnchor(GetLootAnchorWorldPos(), Model.Inventories != null && !Model.Inventories.IsEmpty());
                 return;
             }
 
@@ -1064,6 +1260,187 @@ namespace Assets.Core.Game.Battle.ArcDrones
             }
 
             if (!anyActive) _allSettled = true;
+        }
+    }
+
+    /// <summary>
+    /// Controls the lootable, gutted, charred ARC carcass ("тушка") that crashes straight onto LDOE's
+    /// native green loot ring, burns with native LDOE fire/smoke/embers from its torn-open chassis cavity,
+    /// and gently dims down to smoldering smoke once looted dry.
+    /// </summary>
+    public sealed class NativeDroneWreckCarcass : MonoBehaviour
+    {
+        private NativeDroneAgent _agent;
+        private Location.Generation.LocationTerrain.LocationController _locCtrl;
+        private float _fallbackGroundY;
+        private float _restHeight;
+        private float _velY;
+        private int _bounces;
+        private Quaternion _crashedTargetRot;
+        private GameObject _fireRoot;
+        private ParticleSystem _flamesPs;
+        private ParticleSystem _smokePs;
+        private ParticleSystem _embersPs;
+        private Light _fireLight;
+        private Transform _scorchQuad;
+        private float _flickerSeed;
+        private bool _hasLoot = true;
+        private bool _dimmed;
+
+        public bool Settled { get; private set; }
+        public bool IsBurning => _flamesPs != null && _flamesPs.isPlaying && _flamesPs.particleCount > 0;
+
+        public void Init(
+            NativeDroneAgent agent,
+            float fallbackGroundY,
+            Location.Generation.LocationTerrain.LocationController locCtrl,
+            GameObject fireRoot,
+            bool isFlyingScout,
+            bool instantSettled)
+        {
+            _agent = agent;
+            _fallbackGroundY = fallbackGroundY;
+            _locCtrl = locCtrl;
+            _fireRoot = fireRoot;
+            _restHeight = isFlyingScout ? 0.25f : 0.20f;
+            _flickerSeed = UnityEngine.Random.Range(0f, 100f);
+
+            float yaw = transform.eulerAngles.y;
+            float tiltPitch = isFlyingScout ? UnityEngine.Random.Range(14f, 22f) : UnityEngine.Random.Range(10f, 16f);
+            float tiltRoll = (UnityEngine.Random.value > 0.5f ? 1f : -1f) * UnityEngine.Random.Range(12f, 20f);
+            _crashedTargetRot = Quaternion.Euler(tiltPitch, yaw, tiltRoll);
+
+            if (_fireRoot != null)
+            {
+                Transform f = _fireRoot.transform.Find("Flames");
+                Transform s = _fireRoot.transform.Find("BlackSmoke");
+                Transform e = _fireRoot.transform.Find("HotEmbers");
+                Transform l = _fireRoot.transform.Find("FireLight");
+                _scorchQuad = _fireRoot.transform.Find("ScorchGroundQuad");
+                if (f != null) _flamesPs = f.GetComponent<ParticleSystem>();
+                if (s != null) _smokePs = s.GetComponent<ParticleSystem>();
+                if (e != null) _embersPs = e.GetComponent<ParticleSystem>();
+                if (l != null) _fireLight = l.GetComponent<Light>();
+                if (_flamesPs != null) _flamesPs.Play(true);
+                if (_smokePs != null) _smokePs.Play(true);
+                if (_embersPs != null) _embersPs.Play(true);
+            }
+
+            if (instantSettled)
+            {
+                Vector3 p = transform.position;
+                p.y = SampleGroundY(p) + _restHeight;
+                transform.position = p;
+                transform.rotation = _crashedTargetRot;
+                Settled = true;
+                AlignFireUpright();
+            }
+            else
+            {
+                _velY = isFlyingScout ? -0.8f : 0.6f;
+            }
+        }
+
+        public void SyncLootAnchor(Vector3 lootWorldPos, bool hasLoot)
+        {
+            _hasLoot = hasLoot;
+            if (_agent == null) return;
+            // Smoothly keep the wrecked carcass centered inside LDOE's native green loot circle (x, z)
+            Vector3 p = transform.position;
+            float dx = lootWorldPos.x - p.x;
+            float dz = lootWorldPos.z - p.z;
+            if (dx * dx + dz * dz > 0.0004f)
+            {
+                float k = 1f - Mathf.Exp(-10f * Mathf.Clamp(Time.deltaTime, 0.001f, 0.05f));
+                p.x += dx * k;
+                p.z += dz * k;
+                transform.position = p;
+            }
+        }
+
+        private float SampleGroundY(Vector3 pos)
+        {
+            Vector3 probe = new Vector3(pos.x, _fallbackGroundY, pos.z);
+            if (_locCtrl != null)
+            {
+                Vector3 g = _locCtrl.TryPutOnTheGround(probe);
+                return g.y;
+            }
+            return _fallbackGroundY;
+        }
+
+        private void AlignFireUpright()
+        {
+            if (_fireRoot == null) return;
+            // Keep fire & smoke plumes rising straight up in world space regardless of carcass crash tilt
+            _fireRoot.transform.rotation = Quaternion.identity;
+            if (_scorchQuad != null)
+            {
+                float gy = SampleGroundY(transform.position);
+                _scorchQuad.position = new Vector3(transform.position.x, gy + 0.025f, transform.position.z);
+                _scorchQuad.rotation = Quaternion.Euler(90f, transform.eulerAngles.y, 0f);
+            }
+        }
+
+        private void Update()
+        {
+            float dt = Mathf.Clamp(Time.deltaTime, 0.001f, 0.04f);
+
+            if (!Settled)
+            {
+                _velY -= 18.5f * dt;
+                Vector3 p = transform.position;
+                p.y += _velY * dt;
+                transform.rotation = Quaternion.Slerp(transform.rotation, _crashedTargetRot, 1f - Mathf.Exp(-7.5f * dt));
+
+                float floorY = SampleGroundY(p) + _restHeight;
+                if (p.y <= floorY)
+                {
+                    p.y = floorY;
+                    if (Mathf.Abs(_velY) > 1.1f && _bounces < 1)
+                    {
+                        _velY = -_velY * 0.18f;
+                        _bounces++;
+                    }
+                    else
+                    {
+                        _velY = 0f;
+                        transform.rotation = _crashedTargetRot;
+                        Settled = true;
+                    }
+                }
+                transform.position = p;
+            }
+
+            AlignFireUpright();
+
+            // Flicker warm orange firelight & smoothly calm tall flames to smoldering smoke once looted dry
+            if (!_hasLoot && !_dimmed)
+            {
+                _dimmed = true;
+                if (_flamesPs != null)
+                {
+                    var em = _flamesPs.emission;
+                    em.rateOverTime = 2.5f;
+                }
+                if (_smokePs != null)
+                {
+                    var em = _smokePs.emission;
+                    em.rateOverTime = 3.5f;
+                }
+                if (_embersPs != null)
+                {
+                    var em = _embersPs.emission;
+                    em.rateOverTime = 1.5f;
+                }
+            }
+
+            if (_fireLight != null)
+            {
+                float t = Time.time * 9.5f + _flickerSeed;
+                float flicker = 0.80f + 0.22f * Mathf.PerlinNoise(t, _flickerSeed) + 0.12f * Mathf.Sin(t * 2.3f);
+                _fireLight.intensity = (_dimmed ? 0.45f : 1.85f) * flicker;
+            }
         }
     }
 }

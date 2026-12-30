@@ -326,24 +326,37 @@ public static class LdoeNativeDroneVerifier
             float scoutSpread = Convert.ToSingle(GetMember(_scout, "DebrisSpreadMeters") ?? 0f);
             float scoutMinY = Convert.ToSingle(GetMember(_scout, "DebrisMinY") ?? 0f);
             float scoutMaxY = Convert.ToSingle(GetMember(_scout, "DebrisMaxY") ?? 99f);
+            bool scoutLootable = (bool)(GetMember(_scout, "IsLootableCorpse") ?? false);
+            int scoutLootItems = Convert.ToInt32(GetMember(_scout, "LootItemCount") ?? 0);
+            float scoutWreckDist = Convert.ToSingle(GetMember(_scout, "WreckDistanceToLootSpot") ?? 99f);
+            bool scoutBurning = (bool)(GetMember(_scout, "IsCarcassBurning") ?? false);
+
             int crabDebris = Convert.ToInt32(GetMember(_crab, "SpawnedDebrisCount") ?? 0);
             float crabSpread = Convert.ToSingle(GetMember(_crab, "DebrisSpreadMeters") ?? 0f);
             float crabMinY = Convert.ToSingle(GetMember(_crab, "DebrisMinY") ?? 0f);
             float crabMaxY = Convert.ToSingle(GetMember(_crab, "DebrisMaxY") ?? 99f);
+            bool crabLootable = (bool)(GetMember(_crab, "IsLootableCorpse") ?? false);
+            int crabLootItems = Convert.ToInt32(GetMember(_crab, "LootItemCount") ?? 0);
+            float crabWreckDist = Convert.ToSingle(GetMember(_crab, "WreckDistanceToLootSpot") ?? 99f);
+            bool crabBurning = (bool)(GetMember(_crab, "IsCarcassBurning") ?? false);
+
             Vector3 scoutBase = (Vector3)(GetMember(_scout, "VisualWorldPosition") ?? Vector3.zero);
             Vector3 crabBase = (Vector3)(GetMember(_crab, "VisualWorldPosition") ?? Vector3.zero);
             bool groundedOk = scoutMaxY <= scoutBase.y + 0.35f && crabMaxY <= crabBase.y + 0.35f;
+            bool lootAndFireOk = scoutLootable && scoutLootItems >= 1 && scoutWreckDist <= 0.45f && scoutBurning &&
+                                 crabLootable && crabLootItems >= 1 && crabWreckDist <= 0.45f && crabBurning;
 
             _chkScoutCrashDeath = isDead && crabDead && sState == "Dead" &&
-                                  scoutDebris >= 5 && scoutSpread >= 1.0f &&
-                                  crabDebris >= 8 && crabSpread >= 1.0f &&
-                                  groundedOk;
-            _log.AppendLine($"[SHATTER] ScoutDead={isDead} Debris={scoutDebris} Spread={scoutSpread:F2}m Y=[{scoutMinY:F2}..{scoutMaxY:F2}] Settled={scoutSettled} | CrabDead={crabDead} Debris={crabDebris} Spread={crabSpread:F2}m Y=[{crabMinY:F2}..{crabMaxY:F2}] Settled={crabSettled} GroundedOk={groundedOk} Ok={_chkScoutCrashDeath}");
+                                  scoutDebris >= 4 && scoutSpread >= 1.0f &&
+                                  crabDebris >= 7 && crabSpread >= 1.0f &&
+                                  groundedOk && lootAndFireOk;
+            _log.AppendLine($"[SHATTER] ScoutDead={isDead} CutParts={scoutDebris} Spread={scoutSpread:F2}m Y=[{scoutMinY:F2}..{scoutMaxY:F2}] Lootable={scoutLootable}(Items={scoutLootItems}) WreckDist={scoutWreckDist:F2}m Burn={scoutBurning} | CrabDead={crabDead} CutParts={crabDebris} Spread={crabSpread:F2}m Y=[{crabMinY:F2}..{crabMaxY:F2}] Lootable={crabLootable}(Items={crabLootItems}) WreckDist={crabWreckDist:F2}m Burn={crabBurning} GroundedOk={groundedOk} Ok={_chkScoutCrashDeath}");
 
-            Vector3 sPos = (Vector3)(GetMember(_scout, "DebrisCentroid") ?? Vector3.zero);
-            Vector3 cPos = (Vector3)(GetMember(_crab, "DebrisCentroid") ?? Vector3.zero);
-            CaptureLookAt(sPos + Vector3.up * 0.1f, new Vector3(-5.8f, 6.8f, -5.8f), "native_drone_04_base01_crashed.png");
-            CaptureLookAt(cPos + Vector3.up * 0.1f, new Vector3(-6.2f, 7.2f, -6.2f), "native_drone_05_base01_crab_shattered.png");
+            Vector3 sWreck = (Vector3)(GetMember(_scout, "WreckCarcassPosition") ?? Vector3.zero);
+            Vector3 cWreck = (Vector3)(GetMember(_crab, "WreckCarcassPosition") ?? Vector3.zero);
+            CaptureLookAt(sWreck + Vector3.up * 0.2f, new Vector3(-5.8f, 6.8f, -5.8f), "native_drone_04_base01_crashed.png");
+            CaptureLookAt(cWreck + Vector3.up * 0.2f, new Vector3(-6.0f, 7.0f, -6.0f), "native_drone_05_base01_crab_shattered.png");
+            CaptureLookAt(sWreck + Vector3.up * 0.25f, new Vector3(-3.0f, 3.6f, -3.0f), "native_drone_06_base01_scout_wreck_closeup.png");
 
             bool allPass = _exceptions == 0 && _errors == 0 &&
                            _chkSpawned && _chkFlightJitter && _chkCrabIk &&
