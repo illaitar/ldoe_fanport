@@ -128,8 +128,9 @@ namespace Assets.Core.Game.Battle.ArcDrones
             if (HullPivot != null)
             {
                 HullPivot.localPosition = new Vector3(jx, targetAlt, jz);
+                float aimPitchBias = _state == NativeFlightState.AimLock ? 8.5f : 0f;
                 Quaternion desired = Quaternion.Euler(
-                    velPitch + jPitch + _hitTiltOffset.x,
+                    velPitch + aimPitchBias + jPitch + _hitTiltOffset.x,
                     jYaw,
                     velRoll + jRoll + _hitTiltOffset.z);
                 HullPivot.localRotation = Quaternion.Slerp(HullPivot.localRotation, desired, dt * TiltResponsiveness);

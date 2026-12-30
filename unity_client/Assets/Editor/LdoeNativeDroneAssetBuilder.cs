@@ -1,6 +1,7 @@
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.Rendering;
 
 public static class LdoeNativeDroneAssetBuilder
@@ -9,10 +10,18 @@ public static class LdoeNativeDroneAssetBuilder
     private const string DroneDir = ResRoot + "/ArcDrone1";
     private const string CrabDir = ResRoot + "/ArcCrab1";
     private const string VfxDir = ResRoot + "/Vfx";
+    private const string ArenaDir = ResRoot + "/Arena";
 
     private const string LdoeFireSheetPath = "Assets/Content/Models/SFX/Fire/Mats/fire4.png";
     private const string LdoeSmokeSheetPath = "Assets/Content/Models/SFX/Fire/Mats/smoke1.png";
     private const string LdoeSparkTexPath = "Assets/Content/Models/SFX/Fire/Mats/spark1.jpg";
+    private const string LdoeMuzzleFlashTexPath = "Assets/Content/Models/SFX/MuzzlFlash/Mats/MuzzleFlash1.png";
+    private const string LdoeBulletTexPath = "Assets/Content/Models/SFX/MuzzlFlash/Mats/bullet.jpg";
+
+    private const string LdoeAsphaltTexPath = "Assets/Texture2D/Factory_Asphalt_2_Diffuse.png";
+    private const string LdoeConcreteFloorTexPath = "Assets/Texture2D/Factory_Concrete_Floor_Diffuse.png";
+    private const string LdoeConcreteWallTexPath = "Assets/Content/Models/Cellars/InteriorDecor/mats/cellars_bunker_home_concrete_wall_tex.png";
+    private const string LdoeAsphaltCrackTexPath = "Assets/Texture2D/Factory_Asphalt_Diffuse.png";
 
     [MenuItem("LDOE/ARC Drones/Build High-Detail AI3D Visual Prefabs")]
     public static void BuildNativeDronePrefabs()
@@ -20,6 +29,7 @@ public static class LdoeNativeDroneAssetBuilder
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
 
         if (!Directory.Exists(VfxDir)) Directory.CreateDirectory(VfxDir);
+        if (!Directory.Exists(ArenaDir)) Directory.CreateDirectory(ArenaDir);
 
         Material charredMat = BuildSolidMat($"{ResRoot}/ArcDebris_CharredInterior.mat", new Color(0.06f, 0.055f, 0.052f, 1f), 0.35f, 0.14f);
         charredMat.SetFloat("_Cull", 0f);
@@ -28,10 +38,12 @@ public static class LdoeNativeDroneAssetBuilder
         BuildDroneVisualPrefab(charredMat);
         BuildCrabVisualPrefab(charredMat);
         BuildWreckFireVfxPrefab();
+        BuildTurretFireVfxPrefabs();
+        BuildIndustrialArenaPrefabs();
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-        Debug.Log("[LdoeNativeDroneAssetBuilder] Built ArcDrone1/ArcCrab1 intact, charred fractured/wreck, and native-LDOE burning VFX prefabs.");
+        Debug.Log("[LdoeNativeDroneAssetBuilder] Built ArcDrone1/ArcCrab1 intact, charred wreck, burning VFX, LDOE turret fire VFX, and industrial concrete arena prefabs.");
     }
 
     private static void BuildFracturedPrefab(
@@ -82,7 +94,7 @@ public static class LdoeNativeDroneAssetBuilder
         UnityEngine.Object.DestroyImmediate(inst);
     }
 
-    private static void ConfigureTex(string path, TextureImporterType type, bool srgb, int maxSize, bool alphaIsTransparency = false)
+    private static void ConfigureTex(string path, TextureImporterType type, bool srgb, int maxSize, bool alphaIsTransparency = false, TextureWrapMode wrap = TextureWrapMode.Repeat)
     {
         var imp = AssetImporter.GetAtPath(path) as TextureImporter;
         if (imp == null) return;
@@ -92,6 +104,7 @@ public static class LdoeNativeDroneAssetBuilder
         imp.mipmapEnabled = true;
         imp.anisoLevel = 4;
         imp.alphaIsTransparency = alphaIsTransparency;
+        imp.wrapMode = wrap;
         var ios = imp.GetPlatformTextureSettings("iPhone");
         ios.overridden = true;
         ios.maxTextureSize = maxSize;
@@ -148,11 +161,57 @@ public static class LdoeNativeDroneAssetBuilder
         return v;
     }
 
-    /// <summary>
-    /// Bakes organic blast-scorched / soot-blackened Albedo and roughened MetallicSmoothness PNGs
-    /// directly from the intact 1K AI3D textures so damaged hulls and cut-off chunks visibly show
-    /// real burnt-black patches alongside recognizable surviving weathered paint.
-    /// </summary>
+    private static Color SampleBilinear(Color32[] px, int w, int h, float u, float v)
+    {
+        u = u - Mathf.Floor(u);
+        v = v - Mathf.Floor(v);
+        int x = Mathf.Clamp((int)(u * (w - 1)), 0, w - 1);
+        int y = Mathf.Clamp((int)(v * (h - 1)), 0, h - 1);
+        Color32 c = px[y * w + x];
+        return new Color(c.r / 255f, c.g / 255f, c.b / 255f, c.a / 255f);
+    }
+
+    private static void SaveSobelNormalMap(Color32[] albedoPx, int w, int h, string outPath, float strength)
+    {
+        float[] lum = new float[w * h];
+        for (int i = 0; i < lum.Length; i++)
+            lum[i] = (albedoPx[i].r * 0.299f + albedoPx[i].g * 0.587f + albedoPx[i].b * 0.114f) / 255f;
+
+        Color32[] nrm = new Color32[w * h];
+        for (int y = 0; y < h; y++)
+        {
+            int ym = (y - 1 + h) % h;
+            int yp = (y + 1) % h;
+            for (int x = 0; x < w; x++)
+            {
+                int xm = (x - 1 + w) % w;
+                int xp = (x + 1) % w;
+
+                float tl = lum[yp * w + xm], t = lum[yp * w + x], tr = lum[yp * w + xp];
+                float l = lum[y * w + xm], r = lum[y * w + xp];
+                float bl = lum[ym * w + xm], b = lum[ym * w + x], br = lum[ym * w + xp];
+
+                float dx = ((tr + 2f * r + br) - (tl + 2f * l + bl)) * strength;
+                float dy = ((tl + 2f * t + tr) - (bl + 2f * b + br)) * strength;
+                Vector3 n = new Vector3(-dx, -dy, 1f).normalized;
+
+                nrm[y * w + x] = new Color32(
+                    (byte)Mathf.Clamp(Mathf.RoundToInt((n.x * 0.5f + 0.5f) * 255f), 0, 255),
+                    (byte)Mathf.Clamp(Mathf.RoundToInt((n.y * 0.5f + 0.5f) * 255f), 0, 255),
+                    (byte)Mathf.Clamp(Mathf.RoundToInt((n.z * 0.5f + 0.5f) * 255f), 0, 255),
+                    255);
+            }
+        }
+
+        Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false, true);
+        tex.SetPixels32(nrm);
+        tex.Apply();
+        File.WriteAllBytes(outPath, tex.EncodeToPNG());
+        UnityEngine.Object.DestroyImmediate(tex);
+        AssetDatabase.ImportAsset(outPath, ImportAssetOptions.ForceSynchronousImport);
+        ConfigureTex(outPath, TextureImporterType.NormalMap, false, 1024);
+    }
+
     private static void BakeCharredTextures(
         string srcAlbPath,
         string srcMsPath,
@@ -171,8 +230,6 @@ public static class LdoeNativeDroneAssetBuilder
         Texture2D readableMs = !string.IsNullOrEmpty(srcMsPath) ? LoadReadablePng(srcMsPath, linear: true) : null;
         Color32[] msPx = readableMs != null ? readableMs.GetPixels32() : null;
 
-        // Sharp, high-contrast organic burn patches: unburnt surviving paint stays crisp weathered LDOE olive-white,
-        // while ~50% (wreck) / ~30% (debris) is painted unmistakable jet-black charred soot with singed brown rims!
         float threshold = Mathf.Lerp(0.58f, 0.44f, Mathf.Clamp01(charCoverage));
 
         for (int y = 0; y < h; y++)
@@ -187,7 +244,6 @@ public static class LdoeNativeDroneAssetBuilder
                 float g = c.g / 255f;
                 float b = c.b / 255f;
 
-                // Extinguish bright glowing cyan power-cell areas on wrecked crab
                 if (extinguishCyan && b > r * 1.25f && g > r * 1.15f && (b + g) > 0.60f)
                 {
                     r = 0.04f;
@@ -195,7 +251,6 @@ public static class LdoeNativeDroneAssetBuilder
                     b = 0.05f;
                 }
 
-                // Multi-scale organic blast-scorch patches (domain-warped fBm for jagged realistic soot blotches)
                 float wx = (Mathf.PerlinNoise(u * 5.5f + seed * 3.1f, v * 5.5f + seed * 1.7f) - 0.5f) * 0.24f;
                 float wy = (Mathf.PerlinNoise(u * 5.5f + seed * 7.9f, v * 5.5f + seed * 4.3f) - 0.5f) * 0.24f;
                 float nBig = FbmNoise((u + wx) * 4.8f, (v + wy) * 4.8f, seed);
@@ -203,16 +258,13 @@ public static class LdoeNativeDroneAssetBuilder
                 float nFine = Mathf.PerlinNoise(u * 38f + seed * 3.3f, v * 38f + seed * 2.1f);
                 float mask = nBig * 0.72f + nMed * 0.20f + nFine * 0.08f;
 
-                // Crisp jet-black scorched patches + narrow warm singed rim, leaving unburnt areas clean & readable!
                 float blackMask = SmoothEdge(threshold, threshold + 0.06f, mask);
                 float singeMask = SmoothEdge(threshold - 0.07f, threshold + 0.015f, mask) * (1f - blackMask);
 
-                // Warm burnt-umber singe halo at the border of each black patch
                 r = Mathf.Lerp(r, r * 0.30f + 0.03f, singeMask);
                 g = Mathf.Lerp(g, g * 0.20f + 0.015f, singeMask);
                 b = Mathf.Lerp(b, b * 0.14f + 0.008f, singeMask);
 
-                // Bold jet-black charred soot paint (#070606..#110F0E)
                 float sootGrain = 0.022f + nFine * 0.028f;
                 r = Mathf.Lerp(r, sootGrain, blackMask);
                 g = Mathf.Lerp(g, sootGrain * 0.95f, blackMask);
@@ -290,7 +342,6 @@ public static class LdoeNativeDroneAssetBuilder
         var ao = AssetDatabase.LoadAssetAtPath<Texture2D>(aoP);
         if (ao != null) { m.SetTexture("_OcclusionMap", ao); m.EnableKeyword("_OCCLUSIONMAP"); }
 
-        // Weathered LDOE military olive-khaki tone (grounded, matte, zero sterile glare!)
         m.SetColor("_BaseColor", new Color(0.72f * scorchMul, 0.74f * scorchMul, 0.65f * scorchMul, 1f));
         m.SetFloat("_BumpScale", 0.58f);
         m.SetFloat("_Metallic", 1.0f);
@@ -299,6 +350,56 @@ public static class LdoeNativeDroneAssetBuilder
         m.SetFloat("_WorkflowMode", 1.0f);
         m.SetFloat("_Cull", doubleSided ? 0f : 2f);
         if (doubleSided) m.doubleSidedGI = true;
+        m.enableInstancing = true;
+        EditorUtility.SetDirty(m);
+        return m;
+    }
+
+    private static Material BuildTexturedLitMat(string matPath, string albP, string nrmP, Color tint, float metallic, float smooth, bool transparent = false, float bumpScale = 0.75f, Vector2 tiling = default)
+    {
+        Shader sh = Shader.Find("Universal Render Pipeline/Lit");
+        Material m = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+        if (m == null) { m = new Material(sh); AssetDatabase.CreateAsset(m, matPath); }
+        else m.shader = sh;
+
+        var alb = AssetDatabase.LoadAssetAtPath<Texture2D>(albP);
+        if (alb != null) m.SetTexture("_BaseMap", alb);
+        if (!string.IsNullOrEmpty(nrmP))
+        {
+            var nrm = AssetDatabase.LoadAssetAtPath<Texture2D>(nrmP);
+            if (nrm != null) { m.SetTexture("_BumpMap", nrm); m.EnableKeyword("_NORMALMAP"); m.SetFloat("_BumpScale", bumpScale); }
+        }
+        if (tiling.sqrMagnitude > 0.001f)
+        {
+            m.SetTextureScale("_BaseMap", tiling);
+            m.SetTextureScale("_BumpMap", tiling);
+        }
+
+        m.SetColor("_BaseColor", tint);
+        m.SetFloat("_Metallic", metallic);
+        m.SetFloat("_Smoothness", smooth);
+        m.SetFloat("_WorkflowMode", 1.0f);
+
+        if (transparent)
+        {
+            m.SetFloat("_Surface", 1f);
+            m.SetFloat("_Blend", 0f);
+            m.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+            m.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+            m.SetFloat("_ZWrite", 0f);
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.renderQueue = 2460;
+        }
+        else
+        {
+            m.SetFloat("_Surface", 0f);
+            m.SetFloat("_SrcBlend", (float)BlendMode.One);
+            m.SetFloat("_DstBlend", (float)BlendMode.Zero);
+            m.SetFloat("_ZWrite", 1f);
+            m.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.renderQueue = 2000;
+        }
+
         m.enableInstancing = true;
         EditorUtility.SetDirty(m);
         return m;
@@ -360,7 +461,6 @@ public static class LdoeNativeDroneAssetBuilder
         Material wreckMat = BuildLdoeWeatheredPbrMat($"{DroneDir}/ArcDrone1_WreckCharredPBR.mat", wreckAlb, srcNrm, wreckMs, srcAo, doubleSided: true, scorchMul: 1.0f, smoothness: 0.22f);
         Material rotorMat = BuildRotorBlurMat($"{DroneDir}/ArcDrone1_RotorBlur.mat");
 
-        // CoreChassis + RotorTail form the gutted burning carcass; TopCeramicShell, NoseSensor, RotorLeft, RotorRight are cut off!
         BuildFracturedPrefab(
             $"{DroneDir}/ArcDrone1_Fractured.fbx",
             $"{ResRoot}/ArcDrone1_Fractured.prefab",
@@ -380,7 +480,6 @@ public static class LdoeNativeDroneAssetBuilder
         meshInst.transform.SetParent(hullPivot.transform, false);
         ApplyMatRecursive(meshInst, hullMat);
 
-        // Exact 0.0mm aligned tri-rotor centers inside ArcDrone1 shrouded ducts
         Vector3[] rotorOffsets = {
             new Vector3( 0.573f, 0.121f,  0.231f),
             new Vector3(-0.562f, 0.116f,  0.235f),
@@ -399,9 +498,10 @@ public static class LdoeNativeDroneAssetBuilder
             mr.shadowCastingMode = ShadowCastingMode.Off;
         }
 
+        // Exact under-nose gun muzzle tip for LDOE turret fire VFX & tracer spawn
         var eye = new GameObject("EyeGimbal");
         eye.transform.SetParent(hullPivot.transform, false);
-        eye.transform.localPosition = new Vector3(0f, -0.05f, 0.65f);
+        eye.transform.localPosition = new Vector3(0f, -0.16f, 0.72f);
 
         PrefabUtility.SaveAsPrefabAsset(root, $"{ResRoot}/ArcDrone1_Visual.prefab");
         UnityEngine.Object.DestroyImmediate(root);
@@ -433,7 +533,6 @@ public static class LdoeNativeDroneAssetBuilder
         Material crabDebrisMat = BuildLdoeWeatheredPbrMat($"{CrabDir}/ArcCrab1_DebrisPBR.mat", debrisAlb, srcNrm, srcMs, srcAo, doubleSided: true, scorchMul: 1.0f, smoothness: 0.28f);
         Material crabWreckMat = BuildLdoeWeatheredPbrMat($"{CrabDir}/ArcCrab1_WreckCharredPBR.mat", wreckAlb, srcNrm, wreckMs, srcAo, doubleSided: true, scorchMul: 1.0f, smoothness: 0.22f);
 
-        // CoreFrame + NoseVisor stay as the gutted burning crab hull; TopArmor + CyanCore are cut off & blown away!
         BuildFracturedPrefab(
             $"{CrabDir}/ArcCrab1_Fractured.fbx",
             $"{ResRoot}/ArcCrab1_Fractured.prefab",
@@ -506,7 +605,6 @@ public static class LdoeNativeDroneAssetBuilder
 
     private static void BuildWreckFireVfxPrefab()
     {
-        // 1. Bake alpha-channeled dark oil smoke sheet from native LDOE smoke1.png (3x2 flipbook)
         string darkSmokePath = $"{VfxDir}/ArcWreck_DarkSmokeSheet.png";
         Texture2D src = LoadReadablePng(LdoeSmokeSheetPath, linear: false);
         if (src != null)
@@ -530,7 +628,6 @@ public static class LdoeNativeDroneAssetBuilder
             ConfigureTex(darkSmokePath, TextureImporterType.Default, true, 512, alphaIsTransparency: true);
         }
 
-        // 2. Bake organic soot ground scorch decal (128x128)
         string scorchPath = $"{VfxDir}/ArcWreck_ScorchDecal.png";
         {
             const int s = 128;
@@ -557,17 +654,14 @@ public static class LdoeNativeDroneAssetBuilder
             ConfigureTex(scorchPath, TextureImporterType.Default, true, 256, alphaIsTransparency: true);
         }
 
-        // 3. Build URP Particles/Unlit materials using LDOE's authentic fire4, dark smoke & spark1
         Material fireMat = BuildParticleMat($"{VfxDir}/ArcWreck_FireMat.mat", LdoeFireSheetPath, additive: true, new Color(1.0f, 0.92f, 0.78f, 1f), 3001);
         Material smokeMat = BuildParticleMat($"{VfxDir}/ArcWreck_SmokeMat.mat", darkSmokePath, additive: false, new Color(0.20f, 0.19f, 0.18f, 0.88f), 3000);
         Material emberMat = BuildParticleMat($"{VfxDir}/ArcWreck_EmberMat.mat", LdoeSparkTexPath, additive: true, new Color(1.0f, 0.72f, 0.25f, 1f), 3002);
         Material scorchMat = BuildAlphaQuadMat($"{VfxDir}/ArcWreck_ScorchDecal.mat", scorchPath);
 
-        // 4. Assemble ArcWreck_FireVfx.prefab (Layer 0 Default)
         GameObject root = new GameObject("ArcWreck_FireVfx");
         root.layer = 0;
 
-        // 4a. Flames (4x4 animated LDOE fire4 flipbook pouring out of the gutted chassis cavity)
         var flamesGo = new GameObject("Flames");
         flamesGo.layer = 0;
         flamesGo.transform.SetParent(root.transform, false);
@@ -610,7 +704,6 @@ public static class LdoeNativeDroneAssetBuilder
         renF.sharedMaterial = fireMat;
         renF.renderMode = ParticleSystemRenderMode.Billboard;
 
-        // 4b. Dark Charcoal Oil Smoke Plume (3x2 animated LDOE smoke1 flipbook)
         var smokeGo = new GameObject("BlackSmoke");
         smokeGo.layer = 0;
         smokeGo.transform.SetParent(root.transform, false);
@@ -661,7 +754,6 @@ public static class LdoeNativeDroneAssetBuilder
         renS.sharedMaterial = smokeMat;
         renS.renderMode = ParticleSystemRenderMode.Billboard;
 
-        // 4c. Hot Rising Embers (native LDOE spark1)
         var embersGo = new GameObject("HotEmbers");
         embersGo.layer = 0;
         embersGo.transform.SetParent(root.transform, false);
@@ -698,7 +790,6 @@ public static class LdoeNativeDroneAssetBuilder
         renE.sharedMaterial = emberMat;
         renE.renderMode = ParticleSystemRenderMode.Billboard;
 
-        // 4d. Subtle Flickering Warm Fire Light (no shadow cost)
         var lightGo = new GameObject("FireLight");
         lightGo.layer = 0;
         lightGo.transform.SetParent(root.transform, false);
@@ -710,7 +801,6 @@ public static class LdoeNativeDroneAssetBuilder
         pl.intensity = 1.8f;
         pl.shadows = LightShadows.None;
 
-        // 4e. Ground Soot Scorch Mark Quad
         var scorchGo = GameObject.CreatePrimitive(PrimitiveType.Quad);
         scorchGo.name = "ScorchGroundQuad";
         scorchGo.layer = 0;
@@ -726,6 +816,506 @@ public static class LdoeNativeDroneAssetBuilder
 
         PrefabUtility.SaveAsPrefabAsset(root, $"{ResRoot}/ArcWreck_FireVfx.prefab");
         UnityEngine.Object.DestroyImmediate(root);
+    }
+
+    private static void BuildTurretFireVfxPrefabs()
+    {
+        Material muzzleMat = BuildParticleMat($"{VfxDir}/ArcTurret_MuzzleFlashMat.mat", LdoeMuzzleFlashTexPath, additive: true, new Color(1.0f, 0.88f, 0.56f, 1f), 3010);
+        Material bulletMat = BuildParticleMat($"{VfxDir}/ArcTurret_BulletMat.mat", LdoeBulletTexPath, additive: true, new Color(1.0f, 0.82f, 0.40f, 1f), 3011);
+        Material sparkMat = BuildParticleMat($"{VfxDir}/ArcTurret_SparkMat.mat", LdoeSparkTexPath, additive: true, new Color(1.0f, 0.78f, 0.30f, 1f), 3012);
+
+        // 1. LDOE-style 3D crossed turret muzzle flash + ejected brass sparks + muzzle flash light
+        GameObject mfRoot = new GameObject("ArcDrone1_TurretFireVfx");
+        mfRoot.layer = 0;
+
+        GameObject flashMesh = new GameObject("FlashQuads");
+        flashMesh.layer = 0;
+        flashMesh.transform.SetParent(mfRoot.transform, false);
+        CreateVfxQuad(flashMesh.transform, "FlashH", new Vector3(0f, 0f, 0.32f), new Vector3(0f, 90f, 0f), new Vector3(0.75f, 0.48f, 1f), muzzleMat);
+        CreateVfxQuad(flashMesh.transform, "FlashV", new Vector3(0f, 0f, 0.32f), new Vector3(90f, 90f, 0f), new Vector3(0.75f, 0.48f, 1f), muzzleMat);
+        CreateVfxQuad(flashMesh.transform, "FlashFront", new Vector3(0f, 0f, 0.14f), Vector3.zero, new Vector3(0.54f, 0.54f, 1f), muzzleMat);
+
+        var spGo = new GameObject("MuzzleSparks");
+        spGo.layer = 0;
+        spGo.transform.SetParent(mfRoot.transform, false);
+        var ps = spGo.AddComponent<ParticleSystem>();
+        var main = ps.main;
+        main.loop = false;
+        main.playOnAwake = false;
+        main.duration = 0.25f;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(0.14f, 0.32f);
+        main.startSpeed = new ParticleSystem.MinMaxCurve(2.5f, 5.5f);
+        main.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.11f);
+        main.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 0.92f, 0.55f, 1f), new Color(1f, 0.52f, 0.12f, 1f));
+        main.gravityModifier = 0.75f;
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.maxParticles = 32;
+        var em = ps.emission;
+        em.rateOverTime = 0f;
+        em.SetBursts(new[] { new ParticleSystem.Burst(0f, 7) });
+        var sh = ps.shape;
+        sh.shapeType = ParticleSystemShapeType.Cone;
+        sh.angle = 26f;
+        sh.radius = 0.04f;
+        var ren = spGo.GetComponent<ParticleSystemRenderer>();
+        ren.sharedMaterial = sparkMat;
+        ren.renderMode = ParticleSystemRenderMode.Stretch;
+        ren.velocityScale = 0.05f;
+        ren.lengthScale = 1.6f;
+
+        var lightGo = new GameObject("MuzzleLight");
+        lightGo.layer = 0;
+        lightGo.transform.SetParent(mfRoot.transform, false);
+        lightGo.transform.localPosition = new Vector3(0f, 0f, 0.25f);
+        var pl = lightGo.AddComponent<Light>();
+        pl.type = LightType.Point;
+        pl.color = new Color(1f, 0.68f, 0.24f, 1f);
+        pl.range = 4.5f;
+        pl.intensity = 3.2f;
+        pl.shadows = LightShadows.None;
+        lightGo.SetActive(false);
+        flashMesh.SetActive(false);
+
+        PrefabUtility.SaveAsPrefabAsset(mfRoot, $"{ResRoot}/ArcDrone1_TurretFireVfx.prefab");
+        UnityEngine.Object.DestroyImmediate(mfRoot);
+
+        // 2. High-speed fiery turret bullet tracer (tapered LDOE bullet streak)
+        string tracerTexPath = $"{VfxDir}/ArcTurret_TracerStreak.png";
+        {
+            const int tw = 128, th = 32;
+            Texture2D t = new Texture2D(tw, th, TextureFormat.RGBA32, false, false);
+            Color32[] px = new Color32[tw * th];
+            for (int y = 0; y < th; y++)
+            {
+                float ny = (y / (float)(th - 1)) * 2f - 1f;
+                float ry = Mathf.Clamp01(1f - Mathf.Abs(ny));
+                float coreY = Mathf.Pow(ry, 2.2f);
+                for (int x = 0; x < tw; x++)
+                {
+                    float u = x / (float)(tw - 1); // 0 = tail, 1 = nose
+                    float lenFade = SmoothEdge(0.0f, 0.72f, u) * (1f - SmoothEdge(0.86f, 1.0f, u));
+                    float v = coreY * lenFade;
+                    float hot = Mathf.Pow(ry, 4.5f) * SmoothEdge(0.45f, 0.90f, u) * (1f - SmoothEdge(0.90f, 1.0f, u));
+                    byte r = (byte)Mathf.Clamp(Mathf.RoundToInt((v * 1.0f + hot * 0.4f) * 255f), 0, 255);
+                    byte g = (byte)Mathf.Clamp(Mathf.RoundToInt((v * 0.62f + hot * 0.55f) * 255f), 0, 255);
+                    byte b = (byte)Mathf.Clamp(Mathf.RoundToInt((v * 0.16f + hot * 0.50f) * 255f), 0, 255);
+                    byte a = (byte)Mathf.Clamp(Mathf.RoundToInt(v * 255f), 0, 255);
+                    px[y * tw + x] = new Color32(r, g, b, a);
+                }
+            }
+            t.SetPixels32(px);
+            t.Apply();
+            File.WriteAllBytes(tracerTexPath, t.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(t);
+            AssetDatabase.ImportAsset(tracerTexPath, ImportAssetOptions.ForceSynchronousImport);
+            ConfigureTex(tracerTexPath, TextureImporterType.Default, true, 128, alphaIsTransparency: true, wrap: TextureWrapMode.Clamp);
+        }
+        Material tracerMat = BuildParticleMat($"{VfxDir}/ArcTurret_BulletMat.mat", tracerTexPath, additive: true, new Color(1.0f, 0.92f, 0.62f, 1f), 3011);
+
+        GameObject bRoot = new GameObject("ArcDrone1_TurretBullet");
+        bRoot.layer = 0;
+        CreateVfxQuad(bRoot.transform, "TracerH", Vector3.zero, new Vector3(0f, 90f, 0f), new Vector3(1.35f, 0.12f, 1f), tracerMat);
+        CreateVfxQuad(bRoot.transform, "TracerV", Vector3.zero, new Vector3(90f, 90f, 0f), new Vector3(1.35f, 0.12f, 1f), tracerMat);
+        PrefabUtility.SaveAsPrefabAsset(bRoot, $"{ResRoot}/ArcDrone1_TurretBullet.prefab");
+        UnityEngine.Object.DestroyImmediate(bRoot);
+
+        // 3. Concrete wall / target bullet impact sparks
+        GameObject impRoot = new GameObject("ArcDrone1_WallImpactSparks");
+        impRoot.layer = 0;
+        var ips = impRoot.AddComponent<ParticleSystem>();
+        var im = ips.main;
+        im.loop = false;
+        im.playOnAwake = true;
+        im.duration = 0.35f;
+        im.startLifetime = new ParticleSystem.MinMaxCurve(0.14f, 0.30f);
+        im.startSpeed = new ParticleSystem.MinMaxCurve(2.2f, 6.0f);
+        im.startSize = new ParticleSystem.MinMaxCurve(0.05f, 0.12f);
+        im.startColor = new ParticleSystem.MinMaxGradient(new Color(1f, 0.92f, 0.55f, 1f), new Color(1f, 0.45f, 0.10f, 1f));
+        im.gravityModifier = 0.9f;
+        im.simulationSpace = ParticleSystemSimulationSpace.World;
+        im.stopAction = ParticleSystemStopAction.Destroy;
+        var iem = ips.emission;
+        iem.rateOverTime = 0f;
+        iem.SetBursts(new[] { new ParticleSystem.Burst(0f, 10) });
+        var ish = ips.shape;
+        ish.shapeType = ParticleSystemShapeType.Hemisphere;
+        ish.radius = 0.06f;
+        var iren = impRoot.GetComponent<ParticleSystemRenderer>();
+        iren.sharedMaterial = sparkMat;
+        iren.renderMode = ParticleSystemRenderMode.Stretch;
+        iren.velocityScale = 0.04f;
+        iren.lengthScale = 1.8f;
+        PrefabUtility.SaveAsPrefabAsset(impRoot, $"{ResRoot}/ArcDrone1_WallImpactSparks.prefab");
+        UnityEngine.Object.DestroyImmediate(impRoot);
+    }
+
+    private static void CreateVfxQuad(Transform parent, string name, Vector3 pos, Vector3 euler, Vector3 scale, Material mat)
+    {
+        var q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        q.name = name;
+        q.layer = 0;
+        UnityEngine.Object.DestroyImmediate(q.GetComponent<Collider>());
+        q.transform.SetParent(parent, false);
+        q.transform.localPosition = pos;
+        q.transform.localEulerAngles = euler;
+        q.transform.localScale = scale;
+        var mr = q.GetComponent<MeshRenderer>();
+        mr.sharedMaterial = mat;
+        mr.shadowCastingMode = ShadowCastingMode.Off;
+        mr.receiveShadows = false;
+    }
+
+    private static void BuildIndustrialArenaPrefabs()
+    {
+        // 1. Bake 1K Industrial Courtyard Floor (cracked asphalt + poured concrete bay slabs + expansion joints + soft feathered edge!)
+        string yardAlbPath = $"{ArenaDir}/IndustrialYard_Floor_1K.png";
+        string yardNrmPath = $"{ArenaDir}/IndustrialYard_Floor_Normal_1K.png";
+        {
+            Texture2D tAsph = LoadReadablePng(LdoeAsphaltTexPath);
+            Texture2D tConc = LoadReadablePng(LdoeConcreteFloorTexPath);
+            Texture2D tCrack = LoadReadablePng(LdoeAsphaltCrackTexPath);
+            Color32[] pAsph = tAsph != null ? tAsph.GetPixels32() : null;
+            Color32[] pConc = tConc != null ? tConc.GetPixels32() : null;
+            Color32[] pCrack = tCrack != null ? tCrack.GetPixels32() : null;
+
+            const int sz = 1024;
+            Color32[] outPx = new Color32[sz * sz];
+            for (int y = 0; y < sz; y++)
+            {
+                float v = (float)y / (sz - 1);
+                for (int x = 0; x < sz; x++)
+                {
+                    float u = (float)x / (sz - 1);
+                    Color asph = pAsph != null ? SampleBilinear(pAsph, tAsph.width, tAsph.height, u * 5f, v * 5f) : new Color(0.28f, 0.29f, 0.30f);
+                    Color conc = pConc != null ? SampleBilinear(pConc, tConc.width, tConc.height, u * 6f, v * 6f) : new Color(0.45f, 0.44f, 0.42f);
+                    Color crack = pCrack != null ? SampleBilinear(pCrack, tCrack.width, tCrack.height, (u * 0.55f) % 0.55f, v * 3f) : asph;
+
+                    // Mix asphalt apron with large weathered concrete loading bays
+                    float bayNoise = FbmNoise(u * 3.8f, v * 3.8f, 3.3f);
+                    float inConcreteBay = SmoothEdge(0.18f, 0.22f, u) * (1f - SmoothEdge(0.78f, 0.82f, u)) *
+                                          SmoothEdge(0.18f, 0.22f, v) * (1f - SmoothEdge(0.78f, 0.82f, v));
+                    Color col = Color.Lerp(Color.Lerp(asph, crack, 0.45f), conc * 0.86f, inConcreteBay * 0.78f + SmoothEdge(0.48f, 0.62f, bayNoise) * 0.25f);
+
+                    // Concrete slab expansion joints (subtle dark seams every 1/8th)
+                    float gx = Mathf.Abs(Mathf.Repeat(u * 8f, 1f) - 0.5f);
+                    float gy = Mathf.Abs(Mathf.Repeat(v * 8f, 1f) - 0.5f);
+                    float seam = Mathf.Max(SmoothEdge(0.486f, 0.496f, gx), SmoothEdge(0.486f, 0.496f, gy)) * inConcreteBay;
+                    col *= (1f - seam * 0.36f);
+
+                    // Subtle weathered oil stains & grime
+                    float oil = SmoothEdge(0.56f, 0.66f, FbmNoise(u * 9.2f, v * 9.2f, 8.7f));
+                    col *= (1f - oil * 0.32f);
+
+                    // Faded yellow industrial bay perimeter line inside the concrete apron
+                    float onStripeX = (Mathf.Abs(u - 0.22f) < 0.007f || Mathf.Abs(u - 0.78f) < 0.007f) && (v > 0.22f && v < 0.78f) ? 1f : 0f;
+                    float onStripeY = (Mathf.Abs(v - 0.22f) < 0.007f || Mathf.Abs(v - 0.78f) < 0.007f) && (u > 0.22f && u < 0.78f) ? 1f : 0f;
+                    float stripe = Mathf.Max(onStripeX, onStripeY) * (1f - oil * 0.6f) * (0.55f + 0.45f * Mathf.PerlinNoise(u * 40f, v * 40f));
+                    col = Color.Lerp(col, new Color(0.58f, 0.46f, 0.14f), stripe * 0.65f);
+
+                    // Solid opaque concrete & asphalt industrial compound floor (standalone location, zero Base_01 grass!)
+                    outPx[y * sz + x] = new Color32(
+                        (byte)Mathf.Clamp(Mathf.RoundToInt(col.r * 255f), 0, 255),
+                        (byte)Mathf.Clamp(Mathf.RoundToInt(col.g * 255f), 0, 255),
+                        (byte)Mathf.Clamp(Mathf.RoundToInt(col.b * 255f), 0, 255),
+                        255);
+                }
+            }
+
+            Texture2D outTex = new Texture2D(sz, sz, TextureFormat.RGBA32, false, false);
+            outTex.SetPixels32(outPx);
+            outTex.Apply();
+            File.WriteAllBytes(yardAlbPath, outTex.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(outTex);
+            AssetDatabase.ImportAsset(yardAlbPath, ImportAssetOptions.ForceSynchronousImport);
+            ConfigureTex(yardAlbPath, TextureImporterType.Default, true, 1024, alphaIsTransparency: false, wrap: TextureWrapMode.Repeat);
+            SaveSobelNormalMap(outPx, sz, sz, yardNrmPath, 2.2f);
+
+            if (tAsph != null) UnityEngine.Object.DestroyImmediate(tAsph);
+            if (tConc != null) UnityEngine.Object.DestroyImmediate(tConc);
+            if (tCrack != null) UnityEngine.Object.DestroyImmediate(tCrack);
+        }
+
+        // 2. Bake 1K Weathered Industrial Concrete Wall Texture + Normal Map (vertical grime, formwork seams, tie-rod holes!)
+        string wallAlbPath = $"{ArenaDir}/IndustrialConcrete_Wall_1K.png";
+        string wallNrmPath = $"{ArenaDir}/IndustrialConcrete_Wall_Normal_1K.png";
+        {
+            Texture2D tWall = LoadReadablePng(LdoeConcreteWallTexPath);
+            Texture2D tConc = LoadReadablePng(LdoeConcreteFloorTexPath);
+            Color32[] pWall = tWall != null ? tWall.GetPixels32() : null;
+            Color32[] pConc = tConc != null ? tConc.GetPixels32() : null;
+
+            const int sz = 512;
+            Color32[] outPx = new Color32[sz * sz];
+            for (int y = 0; y < sz; y++)
+            {
+                float v = (float)y / (sz - 1); // 0 = bottom, 1 = top
+                for (int x = 0; x < sz; x++)
+                {
+                    float u = (float)x / (sz - 1);
+                    Color cBase = pConc != null ? SampleBilinear(pConc, tConc.width, tConc.height, u * 2.5f, v * 2.0f) : new Color(0.50f, 0.49f, 0.46f);
+                    Color cWall = pWall != null ? SampleBilinear(pWall, tWall.width, tWall.height, 0.22f + u * 0.72f, 0.14f + v * 0.65f) : cBase;
+                    Color col = Color.Lerp(cBase, cWall, 0.55f);
+
+                    // Ground dampness & mud splatter along bottom 22% + rain streaks down from top parapet
+                    float grimeNoise = FbmNoise(u * 8f, v * 4f, 4.4f);
+                    float bottomGrime = (1f - SmoothEdge(0.0f, 0.24f + grimeNoise * 0.10f, v));
+                    float topStreak = SmoothEdge(0.76f - grimeNoise * 0.18f, 1.0f, v) * SmoothEdge(0.45f, 0.65f, Mathf.PerlinNoise(u * 26f, v * 2.5f));
+                    col = Color.Lerp(col, col * new Color(0.45f, 0.43f, 0.38f), bottomGrime * 0.75f);
+                    col *= (1f - topStreak * 0.28f);
+
+                    // Concrete formwork panel grooves (horizontal & vertical seams)
+                    float seamH = SmoothEdge(0.482f, 0.495f, Mathf.Abs(Mathf.Repeat(v * 3f, 1f) - 0.5f));
+                    float seamV = SmoothEdge(0.486f, 0.496f, Mathf.Abs(Mathf.Repeat(u * 4f, 1f) - 0.5f));
+                    float seam = Mathf.Max(seamH, seamV);
+                    col *= (1f - seam * 0.32f);
+
+                    // Formwork tie-rod bolt holes
+                    float rx = Mathf.Repeat(u * 4f, 1f) - 0.5f;
+                    float ry = Mathf.Repeat(v * 3f, 1f) - 0.5f;
+                    float bolt = 1f - SmoothEdge(0.025f, 0.048f, Mathf.Sqrt(rx * rx + ry * ry));
+                    col *= (1f - bolt * 0.55f);
+
+                    // Subtle weathered industrial grey-olive tone matching LDOE lighting
+                    col = new Color(col.r * 0.94f, col.g * 0.94f, col.b * 0.90f, 1f);
+                    outPx[y * sz + x] = new Color32(
+                        (byte)Mathf.Clamp(Mathf.RoundToInt(col.r * 255f), 0, 255),
+                        (byte)Mathf.Clamp(Mathf.RoundToInt(col.g * 255f), 0, 255),
+                        (byte)Mathf.Clamp(Mathf.RoundToInt(col.b * 255f), 0, 255),
+                        255);
+                }
+            }
+
+            Texture2D outTex = new Texture2D(sz, sz, TextureFormat.RGBA32, false, false);
+            outTex.SetPixels32(outPx);
+            outTex.Apply();
+            File.WriteAllBytes(wallAlbPath, outTex.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(outTex);
+            AssetDatabase.ImportAsset(wallAlbPath, ImportAssetOptions.ForceSynchronousImport);
+            ConfigureTex(wallAlbPath, TextureImporterType.Default, true, 512);
+            SaveSobelNormalMap(outPx, sz, sz, wallNrmPath, 2.5f);
+
+            if (tWall != null) UnityEngine.Object.DestroyImmediate(tWall);
+            if (tConc != null) UnityEngine.Object.DestroyImmediate(tConc);
+        }
+
+        Material yardFloorMat = BuildTexturedLitMat($"{ArenaDir}/IndustrialYard_Floor.mat", yardAlbPath, yardNrmPath, new Color(0.86f, 0.87f, 0.84f, 1f), 0.04f, 0.16f, transparent: false, bumpScale: 0.75f);
+        Material outerAsphaltMat = BuildTexturedLitMat($"{ArenaDir}/IndustrialYard_OuterAsphalt.mat", LdoeAsphaltTexPath, yardNrmPath, new Color(0.72f, 0.74f, 0.72f, 1f), 0.04f, 0.15f, transparent: false, bumpScale: 0.65f, tiling: new Vector2(14f, 14f));
+        Material wallConcMat = BuildTexturedLitMat($"{ArenaDir}/IndustrialConcrete_Wall.mat", wallAlbPath, wallNrmPath, new Color(0.84f, 0.84f, 0.80f, 1f), 0.05f, 0.18f, transparent: false, bumpScale: 0.85f);
+        Material interiorFloorMat = BuildTexturedLitMat($"{ArenaDir}/IndustrialConcrete_InteriorFloor.mat", LdoeConcreteFloorTexPath, wallNrmPath, new Color(0.68f, 0.69f, 0.66f, 1f), 0.06f, 0.22f, transparent: false, bumpScale: 0.45f, tiling: new Vector2(3f, 3f));
+        Material roofMat = BuildTexturedLitMat($"{ArenaDir}/IndustrialConcrete_Roof.mat", LdoeAsphaltTexPath, wallNrmPath, new Color(0.54f, 0.55f, 0.53f, 1f), 0.08f, 0.18f, transparent: false, bumpScale: 0.65f, tiling: new Vector2(2f, 2f));
+        Material steelMat = BuildSolidMat($"{ArenaDir}/IndustrialSteel_Rusted.mat", new Color(0.20f, 0.21f, 0.20f, 1f), 0.72f, 0.30f);
+        Material hazardMat = BuildSolidMat($"{ArenaDir}/IndustrialHazard_Yellow.mat", new Color(0.66f, 0.50f, 0.14f, 1f), 0.10f, 0.22f);
+
+        // 3. IndustrialYard_Ground.prefab (Full standalone 76m x 76m asphalt apron + 38m x 34m concrete slab compound + Ground collider + Perimeter walls!)
+        {
+            GameObject yard = new GameObject("IndustrialYard_Ground");
+            yard.layer = 0;
+
+            // Outer 76m x 76m seamless industrial cracked asphalt ground (no grass/void visible anywhere at max zoom)
+            var outer = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            outer.name = "OuterAsphaltGround";
+            outer.layer = 0;
+            UnityEngine.Object.DestroyImmediate(outer.GetComponent<Collider>());
+            outer.transform.SetParent(yard.transform, false);
+            outer.transform.localPosition = new Vector3(0f, -0.01f, 0f);
+            outer.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            outer.transform.localScale = new Vector3(76f, 76f, 1f);
+            var omr = outer.GetComponent<MeshRenderer>();
+            omr.sharedMaterial = outerAsphaltMat;
+            omr.shadowCastingMode = ShadowCastingMode.Off;
+            omr.receiveShadows = true;
+
+            // Inner 36m x 32m weathered poured concrete slab compound with expansion joints & faded yellow bay lines
+            var q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            q.name = "YardSurface";
+            q.layer = 0;
+            UnityEngine.Object.DestroyImmediate(q.GetComponent<Collider>());
+            q.transform.SetParent(yard.transform, false);
+            q.transform.localPosition = new Vector3(0f, 0.005f, 0f);
+            q.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            q.transform.localScale = new Vector3(36f, 32f, 1f);
+            var mr = q.GetComponent<MeshRenderer>();
+            mr.sharedMaterial = yardFloorMat;
+            mr.shadowCastingMode = ShadowCastingMode.Off;
+            mr.receiveShadows = true;
+
+            // Solid Ground layer collider (Layer 14: Ground) so grounding/raycasts work identically to native LDOE locations
+            int groundLayer = LayerMask.NameToLayer("Ground");
+            if (groundLayer < 0) groundLayer = 14;
+            var gColGo = new GameObject("GroundCollider");
+            gColGo.layer = groundLayer;
+            gColGo.transform.SetParent(yard.transform, false);
+            gColGo.transform.localPosition = new Vector3(0f, -0.5f, 0f);
+            var gBox = gColGo.AddComponent<BoxCollider>();
+            gBox.size = new Vector3(80f, 1f, 80f);
+
+            // Concrete compound perimeter boundary walls (36m x 32m enclosed industrial test facility!)
+            const float PW = 36f, PD = 32f, PH = 3.2f, PT = 0.60f;
+            CreateWallSegment(yard.transform, "Perimeter_North", new Vector3(0f, PH * 0.5f, PD * 0.5f), new Vector3(PW + PT, PH, PT), wallConcMat, steelMat, hazardMat);
+            CreateWallSegment(yard.transform, "Perimeter_South", new Vector3(0f, PH * 0.5f, -PD * 0.5f), new Vector3(PW + PT, PH, PT), wallConcMat, steelMat, hazardMat);
+            CreateWallSegment(yard.transform, "Perimeter_West", new Vector3(-PW * 0.5f, PH * 0.5f, 0f), new Vector3(PT, PH, PD), wallConcMat, steelMat, hazardMat);
+            CreateWallSegment(yard.transform, "Perimeter_East", new Vector3(PW * 0.5f, PH * 0.5f, 0f), new Vector3(PT, PH, PD), wallConcMat, steelMat, hazardMat);
+
+            PrefabUtility.SaveAsPrefabAsset(yard, $"{ArenaDir}/IndustrialYard_Ground.prefab");
+            UnityEngine.Object.DestroyImmediate(yard);
+        }
+
+        // 4. Prop_TallConcreteWall.prefab (5.8m wide x 3.8m tall reinforced industrial concrete blast wall)
+        {
+            GameObject wall = new GameObject("Prop_TallConcreteWall");
+            wall.layer = 0;
+
+            // Footing plinth, main tall wall panel, top concrete coping cap
+            CreatePropPart(wall.transform, "PlinthBase", new Vector3(0f, 0.18f, 0f), new Vector3(5.95f, 0.36f, 0.84f), steelMat);
+            CreatePropPart(wall.transform, "MainConcreteSlab", new Vector3(0f, 1.98f, 0f), new Vector3(5.80f, 3.28f, 0.56f), wallConcMat);
+            CreatePropPart(wall.transform, "TopCopingCap", new Vector3(0f, 3.70f, 0f), new Vector3(5.96f, 0.24f, 0.72f), wallConcMat);
+            CreatePropPart(wall.transform, "HazardBand", new Vector3(0f, 0.52f, 0f), new Vector3(5.84f, 0.12f, 0.60f), hazardMat);
+
+            // 3 vertical reinforced steel-flanged concrete buttress pilasters
+            float[] px = { -2.65f, 0f, 2.65f };
+            for (int i = 0; i < px.Length; i++)
+            {
+                CreatePropPart(wall.transform, $"Pilaster_{i}", new Vector3(px[i], 1.90f, 0f), new Vector3(0.42f, 3.68f, 0.82f), wallConcMat);
+                CreatePropPart(wall.transform, $"SteelFlange_{i}", new Vector3(px[i], 1.90f, 0f), new Vector3(0.18f, 3.55f, 0.90f), steelMat);
+            }
+            // Horizontal steel reinforcement brace beam across upper wall
+            CreatePropPart(wall.transform, "UpperSteelBeam", new Vector3(0f, 2.95f, 0f), new Vector3(5.76f, 0.16f, 0.68f), steelMat);
+
+            AddLdoeObstacle(wall.transform, "Obstacle", new Vector3(0f, 2.1f, 0f), new Vector3(5.95f, 4.4f, 0.92f));
+            PrefabUtility.SaveAsPrefabAsset(wall, $"{ArenaDir}/Prop_TallConcreteWall.prefab");
+            UnityEngine.Object.DestroyImmediate(wall);
+        }
+
+        // 5. Prop_ConcreteBoxBuilding.prefab (8.6m x 7.4m concrete box bunker, height 3.8m, 2 wide open doorways: South & East!)
+        {
+            GameObject bldg = new GameObject("Prop_ConcreteBoxBuilding");
+            bldg.layer = 0;
+
+            const float W = 8.6f;   // X span: -4.3 .. +4.3
+            const float D = 7.4f;   // Z span: -3.7 .. +3.7
+            const float H = 3.8f;   // Tall enough that flying drone (y=1.75m) can never clear or enter!
+            const float T = 0.52f;  // Wall thickness
+            const float DoorW = 2.4f;
+            const float DoorH = 2.45f;
+
+            // Poured concrete interior floor + exterior threshold ramps at both doorways
+            CreatePropPart(bldg.transform, "InteriorFloor", new Vector3(0f, 0.04f, 0f), new Vector3(W - 0.1f, 0.08f, D - 0.1f), interiorFloorMat, castShadow: false);
+            CreatePropPart(bldg.transform, "SouthThreshold", new Vector3(0f, 0.03f, -D * 0.5f - 0.25f), new Vector3(DoorW + 0.4f, 0.06f, 0.9f), wallConcMat, castShadow: false);
+            CreatePropPart(bldg.transform, "EastThreshold", new Vector3(W * 0.5f + 0.25f, 0.03f, 0f), new Vector3(0.9f, 0.06f, DoorW + 0.4f), wallConcMat, castShadow: false);
+
+            // Solid North wall (z = +3.7)
+            CreateWallSegment(bldg.transform, "Wall_North", new Vector3(0f, H * 0.5f, D * 0.5f - T * 0.5f), new Vector3(W, H, T), wallConcMat, steelMat, hazardMat);
+            // Solid West wall (x = -4.3)
+            CreateWallSegment(bldg.transform, "Wall_West", new Vector3(-W * 0.5f + T * 0.5f, H * 0.5f, 0f), new Vector3(T, H, D - T * 2f), wallConcMat, steelMat, hazardMat);
+
+            // South wall with centered 2.4m wide doorway (z = -3.7)
+            float sSegW = (W - DoorW) * 0.5f;
+            CreateWallSegment(bldg.transform, "Wall_SouthLeft", new Vector3(-(DoorW * 0.5f + sSegW * 0.5f), H * 0.5f, -D * 0.5f + T * 0.5f), new Vector3(sSegW, H, T), wallConcMat, steelMat, hazardMat);
+            CreateWallSegment(bldg.transform, "Wall_SouthRight", new Vector3(DoorW * 0.5f + sSegW * 0.5f, H * 0.5f, -D * 0.5f + T * 0.5f), new Vector3(sSegW, H, T), wallConcMat, steelMat, hazardMat);
+            // Overhead doorway header + rusted steel doorframe (South)
+            CreatePropPart(bldg.transform, "SouthDoorHeader", new Vector3(0f, DoorH + (H - DoorH) * 0.5f, -D * 0.5f + T * 0.5f), new Vector3(DoorW + 0.12f, H - DoorH, T), wallConcMat);
+            CreatePropPart(bldg.transform, "SouthDoorLintel", new Vector3(0f, DoorH + 0.08f, -D * 0.5f + T * 0.5f), new Vector3(DoorW + 0.36f, 0.22f, T + 0.14f), steelMat);
+            CreatePropPart(bldg.transform, "SouthDoorJambL", new Vector3(-DoorW * 0.5f - 0.07f, DoorH * 0.5f, -D * 0.5f + T * 0.5f), new Vector3(0.16f, DoorH, T + 0.12f), steelMat);
+            CreatePropPart(bldg.transform, "SouthDoorJambR", new Vector3(DoorW * 0.5f + 0.07f, DoorH * 0.5f, -D * 0.5f + T * 0.5f), new Vector3(0.16f, DoorH, T + 0.12f), steelMat);
+
+            // East wall with centered 2.4m wide doorway (x = +4.3)
+            float eSegD = (D - T * 2f - DoorW) * 0.5f;
+            CreateWallSegment(bldg.transform, "Wall_EastNorth", new Vector3(W * 0.5f - T * 0.5f, H * 0.5f, DoorW * 0.5f + eSegD * 0.5f), new Vector3(T, H, eSegD), wallConcMat, steelMat, hazardMat);
+            CreateWallSegment(bldg.transform, "Wall_EastSouth", new Vector3(W * 0.5f - T * 0.5f, H * 0.5f, -(DoorW * 0.5f + eSegD * 0.5f)), new Vector3(T, H, eSegD), wallConcMat, steelMat, hazardMat);
+            // Overhead doorway header + rusted steel doorframe (East)
+            CreatePropPart(bldg.transform, "EastDoorHeader", new Vector3(W * 0.5f - T * 0.5f, DoorH + (H - DoorH) * 0.5f, 0f), new Vector3(T, H - DoorH, DoorW + 0.12f), wallConcMat);
+            CreatePropPart(bldg.transform, "EastDoorLintel", new Vector3(W * 0.5f - T * 0.5f, DoorH + 0.08f, 0f), new Vector3(T + 0.14f, 0.22f, DoorW + 0.36f), steelMat);
+            CreatePropPart(bldg.transform, "EastDoorJambN", new Vector3(W * 0.5f - T * 0.5f, DoorH * 0.5f, DoorW * 0.5f + 0.07f), new Vector3(T + 0.12f, DoorH, 0.16f), steelMat);
+            CreatePropPart(bldg.transform, "EastDoorJambS", new Vector3(W * 0.5f - T * 0.5f, DoorH * 0.5f, -DoorW * 0.5f - 0.07f), new Vector3(T + 0.12f, DoorH, 0.16f), steelMat);
+
+            // 4 Heavy Concrete Corner Buttress Columns
+            Vector3[] corners = {
+                new Vector3(-W * 0.5f + 0.15f, H * 0.5f, -D * 0.5f + 0.15f),
+                new Vector3( W * 0.5f - 0.15f, H * 0.5f, -D * 0.5f + 0.15f),
+                new Vector3(-W * 0.5f + 0.15f, H * 0.5f,  D * 0.5f - 0.15f),
+                new Vector3( W * 0.5f - 0.15f, H * 0.5f,  D * 0.5f - 0.15f)
+            };
+            for (int i = 0; i < corners.Length; i++)
+                CreatePropPart(bldg.transform, $"CornerColumn_{i}", corners[i], new Vector3(0.76f, H + 0.16f, 0.76f), wallConcMat);
+
+            // Interior industrial concrete support pillar / crate cover inside North-West corner (leaves huge walking room around both doorways!)
+            CreatePropPart(bldg.transform, "InteriorCoverBlock", new Vector3(-1.85f, 0.65f, 1.35f), new Vector3(1.55f, 1.25f, 0.95f), wallConcMat);
+            CreatePropPart(bldg.transform, "InteriorCoverTrim", new Vector3(-1.85f, 1.30f, 1.35f), new Vector3(1.62f, 0.10f, 1.02f), steelMat);
+            AddLdoeObstacle(bldg.transform, "Obstacle_InteriorCover", new Vector3(-1.85f, 0.70f, 1.35f), new Vector3(1.65f, 1.45f, 1.05f));
+
+            // Cutaway RoofGroup (hides cleanly when player steps inside either doorway so interior view is crystal clear!)
+            var roofGroup = new GameObject("RoofGroup");
+            roofGroup.layer = 0;
+            roofGroup.transform.SetParent(bldg.transform, false);
+            CreatePropPart(roofGroup.transform, "RoofSlab", new Vector3(0f, H + 0.14f, 0f), new Vector3(W + 0.30f, 0.28f, D + 0.30f), roofMat);
+            // Perimeter roof parapet lip
+            CreatePropPart(roofGroup.transform, "ParapetN", new Vector3(0f, H + 0.44f, D * 0.5f), new Vector3(W + 0.34f, 0.36f, 0.30f), wallConcMat);
+            CreatePropPart(roofGroup.transform, "ParapetS", new Vector3(0f, H + 0.44f, -D * 0.5f), new Vector3(W + 0.34f, 0.36f, 0.30f), wallConcMat);
+            CreatePropPart(roofGroup.transform, "ParapetW", new Vector3(-W * 0.5f, H + 0.44f, 0f), new Vector3(0.30f, 0.36f, D), wallConcMat);
+            CreatePropPart(roofGroup.transform, "ParapetE", new Vector3(W * 0.5f, H + 0.44f, 0f), new Vector3(0.30f, 0.36f, D), wallConcMat);
+            // Rooftop industrial HVAC/ventilation unit & pipes
+            CreatePropPart(roofGroup.transform, "RoofVentBox", new Vector3(-1.9f, H + 0.68f, 1.4f), new Vector3(2.0f, 0.82f, 1.5f), steelMat);
+            CreatePropPart(roofGroup.transform, "RoofVentDuct", new Vector3(-0.3f, H + 0.48f, 1.4f), new Vector3(1.6f, 0.38f, 0.42f), steelMat);
+            CreatePropPart(roofGroup.transform, "RoofHatch", new Vector3(2.1f, H + 0.38f, -1.6f), new Vector3(1.3f, 0.20f, 1.3f), steelMat);
+
+            PrefabUtility.SaveAsPrefabAsset(bldg, $"{ArenaDir}/Prop_ConcreteBoxBuilding.prefab");
+            UnityEngine.Object.DestroyImmediate(bldg);
+        }
+    }
+
+    private static void CreateWallSegment(Transform parent, string name, Vector3 pos, Vector3 size, Material concMat, Material steelMat, Material hazardMat)
+    {
+        var seg = new GameObject(name);
+        seg.layer = 0;
+        seg.transform.SetParent(parent, false);
+        seg.transform.localPosition = pos;
+
+        CreatePropPart(seg.transform, "Slab", Vector3.zero, size, concMat);
+        // Dark steel footing plinth along wall base
+        CreatePropPart(seg.transform, "Plinth", new Vector3(0f, -size.y * 0.5f + 0.16f, 0f), new Vector3(size.x + 0.08f, 0.32f, size.z + 0.08f), steelMat);
+        // Subtle hazard band near lower section
+        CreatePropPart(seg.transform, "Trim", new Vector3(0f, -size.y * 0.5f + 0.44f, 0f), new Vector3(size.x + 0.04f, 0.09f, size.z + 0.04f), hazardMat);
+
+        AddLdoeObstacle(seg.transform, "Obstacle", Vector3.zero, new Vector3(size.x + 0.14f, size.y + 0.6f, size.z + 0.14f));
+    }
+
+    private static GameObject CreatePropPart(Transform parent, string name, Vector3 localPos, Vector3 localScale, Material mat, bool castShadow = true)
+    {
+        var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        go.name = name;
+        go.layer = 0;
+        UnityEngine.Object.DestroyImmediate(go.GetComponent<Collider>());
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = localPos;
+        go.transform.localScale = localScale;
+        var mr = go.GetComponent<MeshRenderer>();
+        if (mr != null)
+        {
+            mr.sharedMaterial = mat;
+            mr.shadowCastingMode = castShadow ? ShadowCastingMode.On : ShadowCastingMode.Off;
+            mr.receiveShadows = true;
+        }
+        return go;
+    }
+
+    private static void AddLdoeObstacle(Transform parent, string name, Vector3 localPos, Vector3 boxSize)
+    {
+        int obsLayer = LayerMask.NameToLayer("Obstacle");
+        if (obsLayer < 0) obsLayer = 9;
+        var go = new GameObject(name);
+        go.layer = obsLayer;
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = localPos;
+
+        var box = go.AddComponent<BoxCollider>();
+        box.size = boxSize;
+        box.center = Vector3.zero;
+
+        var nav = go.AddComponent<NavMeshObstacle>();
+        nav.shape = NavMeshObstacleShape.Box;
+        nav.size = boxSize;
+        nav.carving = true;
+        nav.carveOnlyStationary = true;
     }
 
     private static Material BuildParticleMat(string matPath, string texPath, bool additive, Color tint, int queue)

@@ -46,6 +46,10 @@ namespace Assets.Core.Game.Battle.ArcDrones
         public NativeCrabProceduralRig CrabRig { get; private set; }
 
         public int AttacksDelivered { get; private set; }
+        public int TurretShotsFired { get; private set; }
+        public int WallBlockedShots { get; private set; }
+        public int NoFlyViolations { get; private set; }
+        public bool TurretAudioLoaded => _turretFire != null && _turretFire.HasTurretAudio;
         public int HitsReceived { get; private set; }
         public bool UsingAi3dModel { get; private set; }
         public int SpawnedDebrisCount => _debrisScatter != null ? _debrisScatter.PieceCount : 0;
@@ -94,6 +98,8 @@ namespace Assets.Core.Game.Battle.ArcDrones
         private NativeDroneDebrisScatter _debrisScatter;
         private GameObject _wreckRoot;
         private NativeDroneWreckCarcass _wreckCarcass;
+        private NativeDroneTurretFireController _turretFire;
+        private int _obstacleLayerMask;
         private Vector3 _lastHitDir = Vector3.forward;
         private readonly List<Renderer> _hiddenZombieRenderers = new List<Renderer>(16);
         private static readonly HashSet<CharacterModel> _lootSeededModels = new HashSet<CharacterModel>();
@@ -127,6 +133,8 @@ namespace Assets.Core.Game.Battle.ArcDrones
             _homePos = homePos;
             _lastProgressPos = homePos;
             _strafeSign = UnityEngine.Random.value > 0.5f ? 1f : -1f;
+            int obsLayer = LayerMask.NameToLayer("Obstacle");
+            _obstacleLayerMask = obsLayer >= 0 ? (1 << obsLayer) : (1 << 9);
 
             BuildPatrolLoop(homePos);
             if (!ctrl.StartPositionIsSet)
@@ -336,6 +344,10 @@ namespace Assets.Core.Game.Battle.ArcDrones
             FlightAnim.RotorDiscs = rotors.ToArray();
             FlightAnim.SensorGimbal = eye;
             FlightAnim.HoverAltitude = 1.75f;
+
+            Transform muzzleParent = eye != null ? eye : hullPivot;
+            _turretFire = root.AddComponent<NativeDroneTurretFireController>();
+            _turretFire.Init(muzzleParent);
         }
 
         private void BindAi3dCrabRig(GameObject root)
@@ -533,6 +545,8 @@ namespace Assets.Core.Game.Battle.ArcDrones
                 FlightAnim.ApplyHitKick(_lastHitDir, 1.15f);
             if (CrabRig != null)
                 CrabRig.ApplyRecoil(_lastHitDir * 2.2f);
+            if (_turretFire != null)
+                _turretFire.PlayDamageSound();
 
             if (AiState != NativeDroneAiState.Dead)
             {
@@ -550,6 +564,8 @@ namespace Assets.Core.Game.Battle.ArcDrones
                 FlightAnim.SetState(NativeFlightState.DeadCrash, Vector3.zero, false);
             if (CrabRig != null)
                 CrabRig.SetState(NativeCrabAnimState.Dead);
+            if (_turretFire != null)
+                _turretFire.PlayDeathSoundAt(VisualWorldPosition);
 
             EnsureDeadLootNotEmpty();
             SpawnGuttedBurningWreck(instantSettled: false);
@@ -850,15 +866,37 @@ namespace Assets.Core.Game.Battle.ArcDrones
         private bool CanDetectPlayer(Vector3 myPos, Vector3 playerPos, float dist, bool sneaking)
         {
             float closeRadius = sneaking ? 2.4f : 4.6f;
-            float coneRadius = sneaking ? 5.0f : (Archetype == NativeDroneArchetype.FlyingScout ? 11.2f : 9.2f);
-            if (dist <= closeRadius) return true;
+            float coneRadius = sneaking ? 5.0f : (Archetype == NativeDroneArchetype.FlyingScout ? 12.2f : 9.6f);
             if (dist > coneRadius) return false;
+
+            if (!HasLineOfSightTo(playerPos + Vector3.up * 1.15f, out _))
+                return false;
+
+            if (dist <= closeRadius) return true;
 
             Vector3 fwd = Quaternion.Euler(0f, Model.Rotation.y, 0f) * Vector3.forward;
             Vector3 toP = new Vector3(playerPos.x - myPos.x, 0f, playerPos.z - myPos.z).normalized;
             float dot = Vector3.Dot(fwd, toP);
             float minDot = sneaking ? 0.55f : 0.20f;
             return dot >= minDot;
+        }
+
+        private Vector3 GetMuzzleWorldPosition()
+        {
+            if (_turretFire != null && _turretFire.MuzzleTransform != null)
+                return _turretFire.MuzzleTransform.position;
+            if (FlightAnim != null && FlightAnim.SensorGimbal != null)
+                return FlightAnim.SensorGimbal.position;
+            Vector3 basePos = Model != null ? Model.Position : VisualWorldPosition;
+            return basePos + Vector3.up * (Archetype == NativeDroneArchetype.FlyingScout ? 1.60f : 0.72f);
+        }
+
+        private bool HasLineOfSightTo(Vector3 targetWorldPoint, out RaycastHit obstacleHit)
+        {
+            Vector3 origin = GetMuzzleWorldPosition();
+            if (Physics.Linecast(origin, targetWorldPoint, out obstacleHit, _obstacleLayerMask, QueryTriggerInteraction.Ignore))
+                return false;
+            return true;
         }
 
         private void TickPatrol(Vector3 myPos, float dt)
@@ -882,14 +920,16 @@ namespace Assets.Core.Game.Battle.ArcDrones
         private void TickFlyingScoutCombat(Vector3 myPos, CharacterModel player, Vector3 playerPos, float dist, float dt)
         {
             FacePoint(myPos, playerPos);
+            Vector3 playerChest = playerPos + Vector3.up * 1.15f;
+            bool hasLos = HasLineOfSightTo(playerChest, out _);
+            bool playerIndoors = NativeIndustrialTestArena.IsPointInNoFlyZone(playerPos, 0.0f);
 
             if (AiState == NativeDroneAiState.AimTelegraph)
             {
                 _telegraphTimer -= dt;
-                // Slow micro-drift while locking aim
                 Vector3 toP = FlatDir(myPos, playerPos);
                 Vector3 strafe = new Vector3(-toP.z, 0f, toP.x) * _strafeSign;
-                MoveByDelta(myPos, strafe * (0.95f * dt));
+                MoveByDelta(myPos, strafe * (0.75f * dt));
 
                 if (_telegraphTimer <= 0f)
                 {
@@ -898,22 +938,20 @@ namespace Assets.Core.Game.Battle.ArcDrones
                         _burstGapTimer -= dt;
                         if (_burstGapTimer <= 0f)
                         {
-                            DeliverDroneHit(player, 6);
-                            if (FlightAnim != null) FlightAnim.ApplyFireRecoil();
+                            FireTurretRoundAtPlayer(player, playerChest);
                             _burstShotsLeft--;
-                            _burstGapTimer = 0.22f;
+                            _burstGapTimer = 0.13f;
                         }
                     }
                     else
                     {
                         AiState = NativeDroneAiState.Combat;
-                        _attackCooldown = 2.35f;
+                        _attackCooldown = 2.05f;
                     }
                 }
                 return;
             }
 
-            // Tactical standoff orbit: keeps 5.0..6.8m range and strafes continuously
             _strafeFlipTimer -= dt;
             if (_strafeFlipTimer <= 0f)
             {
@@ -921,17 +959,29 @@ namespace Assets.Core.Game.Battle.ArcDrones
                 _strafeFlipTimer = UnityEngine.Random.Range(2.4f, 4.4f);
             }
 
-            Vector3 dirToP = FlatDir(myPos, playerPos);
-            Vector3 tangent = new Vector3(-dirToP.z, 0f, dirToP.x) * _strafeSign;
-            float radialWeight = 0f;
-            if (dist > 6.8f) radialWeight = 0.85f;
-            else if (dist < 4.5f) radialWeight = -0.85f;
-
-            Vector3 moveDir = (tangent * 0.92f + dirToP * radialWeight).normalized;
             Vector3 prevPos = myPos;
-            MoveByDelta(myPos, moveDir * (3.65f * dt));
+            if (playerIndoors && NativeIndustrialTestArena.Active != null && !hasLos)
+            {
+                Vector3 southDoor = NativeIndustrialTestArena.Active.SouthDoorwayOutside;
+                Vector3 eastDoor = NativeIndustrialTestArena.Active.EastDoorwayOutside;
+                Vector3 vantage = FlatDist(myPos, southDoor) <= FlatDist(myPos, eastDoor) ? southDoor : eastDoor;
+                Vector3 toVantage = FlatDir(myPos, vantage);
+                Vector3 sway = new Vector3(-toVantage.z, 0f, toVantage.x) * (_strafeSign * 0.45f);
+                MoveByDelta(myPos, (toVantage + sway).normalized * (3.45f * dt));
+            }
+            else
+            {
+                Vector3 dirToP = FlatDir(myPos, playerPos);
+                Vector3 tangent = new Vector3(-dirToP.z, 0f, dirToP.x) * _strafeSign;
+                float radialWeight = 0f;
+                if (!hasLos) radialWeight = 0.20f;
+                else if (dist > 7.2f) radialWeight = 0.85f;
+                else if (dist < 4.8f) radialWeight = -0.85f;
 
-            // Flip orbit direction if blocked by a tree/rock/wall
+                Vector3 moveDir = (tangent * 0.94f + dirToP * radialWeight).normalized;
+                MoveByDelta(myPos, moveDir * (3.65f * dt));
+            }
+
             if (FlatDist(prevPos, Model.Position) < 0.015f)
             {
                 _stuckTimer += dt;
@@ -946,13 +996,40 @@ namespace Assets.Core.Game.Battle.ArcDrones
                 _stuckTimer = 0f;
             }
 
-            if (_attackCooldown <= 0f && dist <= 9.5f)
+            if (_attackCooldown <= 0f && dist <= 11.0f && hasLos)
             {
                 AiState = NativeDroneAiState.AimTelegraph;
-                _telegraphTimer = 0.45f;
-                _burstShotsLeft = 2;
+                _telegraphTimer = 0.36f;
+                _burstShotsLeft = 4;
                 _burstGapTimer = 0f;
             }
+        }
+
+        private void FireTurretRoundAtPlayer(CharacterModel player, Vector3 playerChest)
+        {
+            Vector3 muzzle = GetMuzzleWorldPosition();
+            Vector3 aimPoint = playerChest + new Vector3(
+                UnityEngine.Random.Range(-0.18f, 0.18f),
+                UnityEngine.Random.Range(-0.12f, 0.12f),
+                UnityEngine.Random.Range(-0.18f, 0.18f));
+
+            bool hitWall = Physics.Linecast(muzzle, aimPoint, out RaycastHit wallHit, _obstacleLayerMask, QueryTriggerInteraction.Ignore);
+            Vector3 impactPoint = hitWall ? wallHit.point : aimPoint;
+            Vector3 impactNormal = hitWall ? wallHit.normal : (muzzle - aimPoint).normalized;
+
+            TurretShotsFired++;
+            if (_turretFire != null)
+                _turretFire.PlayShotVisualsAndSound(muzzle, impactPoint, impactNormal, hitWall);
+            if (FlightAnim != null)
+                FlightAnim.ApplyFireRecoil();
+
+            if (hitWall)
+            {
+                WallBlockedShots++;
+                return;
+            }
+
+            DeliverDroneHit(player, 5);
         }
 
         private void TickCrabCombat(Vector3 myPos, CharacterModel player, Vector3 playerPos, float dist, float dt)
@@ -1032,7 +1109,45 @@ namespace Assets.Core.Game.Battle.ArcDrones
 
         private void MoveByDelta(Vector3 from, Vector3 delta)
         {
+            float dist = new Vector2(delta.x, delta.z).magnitude;
+            if (dist < 1e-5f) return;
+
             Vector3 next = new Vector3(from.x + delta.x, from.y, from.z + delta.z);
+
+            // 1. Solid tall walls & building walls (Layer 9: Obstacle) physically block BOTH drones!
+            float probeY = Archetype == NativeDroneArchetype.FlyingScout ? 1.65f : 0.65f;
+            float radius = Archetype == NativeDroneArchetype.FlyingScout ? 0.72f : 0.52f;
+            Vector3 flatDir = new Vector3(delta.x, 0f, delta.z) / dist;
+            Vector3 castOrigin = new Vector3(from.x, from.y + probeY, from.z);
+
+            if (Physics.SphereCast(castOrigin, radius, flatDir, out RaycastHit hit, dist + 0.14f, _obstacleLayerMask, QueryTriggerInteraction.Ignore))
+            {
+                Vector3 n = new Vector3(hit.normal.x, 0f, hit.normal.z);
+                if (n.sqrMagnitude > 1e-4f)
+                {
+                    n.Normalize();
+                    Vector3 slide = delta - n * Vector3.Dot(delta, n);
+                    float slideDist = new Vector2(slide.x, slide.z).magnitude;
+                    if (slideDist > 1e-4f && !Physics.SphereCast(castOrigin, radius, new Vector3(slide.x, 0f, slide.z) / slideDist, out _, slideDist + 0.12f, _obstacleLayerMask, QueryTriggerInteraction.Ignore))
+                        next = new Vector3(from.x + slide.x, from.y, from.z + slide.z);
+                    else
+                        next = from;
+                }
+                else
+                {
+                    next = from;
+                }
+            }
+
+            // 2. Hard No-Fly Zone: Flying Scout can NEVER fly inside the Concrete Box Building (even through doorways!)
+            if (Archetype == NativeDroneArchetype.FlyingScout)
+            {
+                if (NativeIndustrialTestArena.IsPointInNoFlyZone(next, 0.90f))
+                    next = NativeIndustrialTestArena.ClampOutOfNoFlyZone(from, next, 0.90f);
+                if (NativeIndustrialTestArena.IsPointInNoFlyZone(next, 0.0f))
+                    NoFlyViolations++;
+            }
+
             Model.SetPosition(next, sendEvent: true, strictConfirm: false, adjustYPosition: true);
         }
 
@@ -1440,6 +1555,166 @@ namespace Assets.Core.Game.Battle.ArcDrones
                 float t = Time.time * 9.5f + _flickerSeed;
                 float flicker = 0.80f + 0.22f * Mathf.PerlinNoise(t, _flickerSeed) + 0.12f * Mathf.Sin(t * 2.3f);
                 _fireLight.intensity = (_dimmed ? 0.45f : 1.85f) * flicker;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Plays authentic LDOE Bunker Turret firing visuals (3D crossed MuzzleFlash1, sparks, muzzle point flash,
+    /// high-speed bullet tracer streaks, wall impact sparks) and genuine LDOE bunker turret audio clips.
+    /// </summary>
+    public sealed class NativeDroneTurretFireController : MonoBehaviour
+    {
+        public Transform MuzzleTransform { get; private set; }
+        public bool HasTurretAudio => _fireClip != null;
+
+        private GameObject _flashQuads;
+        private Light _muzzleLight;
+        private ParticleSystem _muzzleSparks;
+        private GameObject _bulletPrefab;
+        private GameObject _impactSparksPrefab;
+
+        private AudioSource _audio;
+        private AudioClip _fireClip;
+        private AudioClip _damageClip;
+        private AudioClip _deathClip;
+
+        private float _flashTimer;
+        private float _lastDamageSfxTime;
+
+        public void Init(Transform muzzleParent)
+        {
+            MuzzleTransform = muzzleParent != null ? muzzleParent : transform;
+
+            GameObject vfxPrefab = Resources.Load<GameObject>("ArcDrones/ArcDrone1_TurretFireVfx");
+            if (vfxPrefab != null)
+            {
+                GameObject inst = UnityEngine.Object.Instantiate(vfxPrefab, MuzzleTransform, false);
+                inst.name = "TurretMuzzleVfx";
+                inst.transform.localPosition = Vector3.zero;
+                inst.transform.localRotation = Quaternion.identity;
+                Transform fq = inst.transform.Find("FlashQuads");
+                Transform ml = inst.transform.Find("MuzzleLight");
+                Transform sp = inst.transform.Find("MuzzleSparks");
+                if (fq != null) { _flashQuads = fq.gameObject; _flashQuads.SetActive(false); }
+                if (ml != null) { _muzzleLight = ml.GetComponent<Light>(); ml.gameObject.SetActive(false); }
+                if (sp != null) _muzzleSparks = sp.GetComponent<ParticleSystem>();
+            }
+
+            _bulletPrefab = Resources.Load<GameObject>("ArcDrones/ArcDrone1_TurretBullet");
+            _impactSparksPrefab = Resources.Load<GameObject>("ArcDrones/ArcDrone1_WallImpactSparks");
+
+            _fireClip = Resources.Load<AudioClip>("ArcDrones/Audio/sounds_other_bunker_turret_fire");
+            _damageClip = Resources.Load<AudioClip>("ArcDrones/Audio/sounds_other_bunker_turret_damage");
+            _deathClip = Resources.Load<AudioClip>("ArcDrones/Audio/sounds_other_bunker_turret_death");
+
+            _audio = MuzzleTransform.gameObject.AddComponent<AudioSource>();
+            _audio.playOnAwake = false;
+            _audio.spatialBlend = 0.72f;
+            _audio.minDistance = 4f;
+            _audio.maxDistance = 30f;
+            _audio.rolloffMode = AudioRolloffMode.Linear;
+            _audio.volume = 0.85f;
+        }
+
+        public void PlayShotVisualsAndSound(Vector3 muzzlePos, Vector3 targetPos, Vector3 hitNormal, bool hitWall)
+        {
+            Vector3 shotDir = (targetPos - muzzlePos);
+            float dist = shotDir.magnitude;
+            if (dist < 0.05f) return;
+            shotDir /= dist;
+
+            if (MuzzleTransform != null)
+                MuzzleTransform.rotation = Quaternion.LookRotation(shotDir, Vector3.up);
+
+            if (_flashQuads != null)
+            {
+                _flashQuads.SetActive(true);
+                _flashQuads.transform.localEulerAngles = new Vector3(0f, 0f, UnityEngine.Random.Range(0f, 360f));
+                float sc = UnityEngine.Random.Range(0.85f, 1.25f);
+                _flashQuads.transform.localScale = new Vector3(sc, sc, sc);
+            }
+            if (_muzzleLight != null) _muzzleLight.gameObject.SetActive(true);
+            if (_muzzleSparks != null) _muzzleSparks.Play(true);
+            _flashTimer = 0.065f;
+
+            if (_bulletPrefab != null)
+            {
+                GameObject tracerGo = UnityEngine.Object.Instantiate(_bulletPrefab, muzzlePos, Quaternion.LookRotation(shotDir, Vector3.up));
+                var tracer = tracerGo.AddComponent<NativeTurretBulletTracer>();
+                tracer.Launch(muzzlePos, targetPos, hitNormal, hitWall ? _impactSparksPrefab : null);
+            }
+
+            if (_audio != null && _fireClip != null)
+            {
+                _audio.pitch = UnityEngine.Random.Range(0.95f, 1.07f);
+                _audio.PlayOneShot(_fireClip, 0.88f);
+            }
+        }
+
+        public void PlayDamageSound()
+        {
+            if (_audio == null || _damageClip == null) return;
+            if (Time.time - _lastDamageSfxTime < 0.14f) return;
+            _lastDamageSfxTime = Time.time;
+            _audio.pitch = UnityEngine.Random.Range(0.94f, 1.08f);
+            _audio.PlayOneShot(_damageClip, 0.72f);
+        }
+
+        public void PlayDeathSoundAt(Vector3 worldPos)
+        {
+            if (_deathClip != null)
+                AudioSource.PlayClipAtPoint(_deathClip, worldPos, 0.92f);
+        }
+
+        private void Update()
+        {
+            if (_flashTimer > 0f)
+            {
+                _flashTimer -= Time.deltaTime;
+                if (_flashTimer <= 0f)
+                {
+                    if (_flashQuads != null) _flashQuads.SetActive(false);
+                    if (_muzzleLight != null) _muzzleLight.gameObject.SetActive(false);
+                }
+            }
+        }
+    }
+
+    public sealed class NativeTurretBulletTracer : MonoBehaviour
+    {
+        private Vector3 _end;
+        private Vector3 _normal;
+        private GameObject _impactPrefab;
+        private float _speed = 56f;
+        private float _life;
+        private float _maxLife;
+
+        public void Launch(Vector3 start, Vector3 end, Vector3 normal, GameObject impactPrefab)
+        {
+            _end = end;
+            _normal = normal;
+            _impactPrefab = impactPrefab;
+            float dist = Vector3.Distance(start, end);
+            _maxLife = Mathf.Clamp(dist / _speed, 0.04f, 0.35f);
+            transform.position = start;
+            if (dist > 0.01f)
+                transform.rotation = Quaternion.LookRotation((end - start) / dist, Vector3.up);
+        }
+
+        private void Update()
+        {
+            float dt = Time.deltaTime;
+            _life += dt;
+            transform.position += transform.forward * (_speed * dt);
+            if (_life >= _maxLife)
+            {
+                if (_impactPrefab != null)
+                {
+                    Quaternion rot = _normal.sqrMagnitude > 1e-4f ? Quaternion.LookRotation(_normal) : Quaternion.identity;
+                    UnityEngine.Object.Instantiate(_impactPrefab, _end, rot);
+                }
+                Destroy(gameObject);
             }
         }
     }
