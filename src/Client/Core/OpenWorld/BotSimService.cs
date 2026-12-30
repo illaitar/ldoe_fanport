@@ -5,12 +5,14 @@ namespace Client.Core.OpenWorld
 {
     public static class BotSimService
     {
-        public const double TickIntervalSec = 600.0; // 10 in-game minutes
-        public const double StarterGracePeriodSec = 3.0 * 86400.0; // 3 in-game days
+        public const double TickIntervalSec = 600.0;
+        public const double StarterGracePeriodSec = 3.0 * 86400.0;
         public const double RaidCooldownPerBaseSec = 3.0 * 86400.0;
         public const double BotRespawnDelaySec = 48.0 * 3600.0;
-        public const double BotStepIntervalSec = 1200.0; // 20 in-game minutes per grid cell
-        public const int MaxCatchupTicksPerCall = 4500; // Up to 31 in-game days in one batch
+        public const double BotStepIntervalSec = 1200.0;
+        public const double BotChopperRoadStepIntervalSec = 600.0;
+        public const double BotChopperOffroadStepIntervalSec = 840.0;
+        public const int MaxCatchupTicksPerCall = 4500;
 
         public static void AdvanceSimulation(
             WorldDefinition world,
@@ -48,6 +50,44 @@ namespace Client.Core.OpenWorld
             return list;
         }
 
+        public static void AdjustBotReputation(WorldMetaSave meta, string botId, int delta)
+        {
+            BotProfile bot = FindBot(meta, botId);
+            if (bot == null) return;
+            bot.ReputationWithPlayer = Math.Max(-100, Math.Min(100, bot.ReputationWithPlayer + delta));
+            if (delta < 0 && bot.ReputationWithPlayer <= -40)
+            {
+                bot.GrudgeAgainstPlayer = Math.Min(5, bot.GrudgeAgainstPlayer + 1);
+            }
+            else if (delta > 0 && bot.ReputationWithPlayer >= 20 && bot.GrudgeAgainstPlayer > 0)
+            {
+                bot.GrudgeAgainstPlayer = Math.Max(0, bot.GrudgeAgainstPlayer - 1);
+            }
+        }
+
+        public static void RecordBotBarter(WorldMetaSave meta, string botId)
+        {
+            BotProfile bot = FindBot(meta, botId);
+            if (bot == null || meta == null) return;
+            bot.TimesTradedWithPlayer++;
+            bot.LastBarterTimeSec = meta.WorldTimeSec;
+            AdjustBotReputation(meta, botId, +15);
+            bot.LastActivitySummaryRu = "Торговал с вами";
+        }
+
+        public static string GetDispositionLabelRu(BotDisposition d)
+        {
+            switch (d)
+            {
+                case BotDisposition.Friendly: return "Дружелюбный";
+                case BotDisposition.Neutral: return "Нейтральный";
+                case BotDisposition.Cautious: return "Осторожный";
+                case BotDisposition.Hostile: return "Враждебный";
+                case BotDisposition.Vendetta: return "Вендетта";
+                default: return "Нейтральный";
+            }
+        }
+
         public static void OnBotKilledByPlayer(WorldMetaSave meta, string botId)
         {
             BotProfile bot = FindBot(meta, botId);
@@ -56,9 +96,12 @@ namespace Client.Core.OpenWorld
             bot.RespawnReadyTimeSec = meta.WorldTimeSec + BotRespawnDelaySec;
             bot.CurrentGoal = BotGoal.Recovering;
             bot.CarriedLoot.Clear();
+            bot.TimesKilledByPlayer++;
             bot.GrudgeAgainstPlayer = Math.Min(5, bot.GrudgeAgainstPlayer + 2);
+            bot.ReputationWithPlayer = Math.Max(-100, bot.ReputationWithPlayer - 45);
             bot.CurrentCell = bot.HomeCell;
             bot.TargetCell = bot.HomeCell;
+            bot.LastActivitySummaryRu = "Восстанавливается на базе после боя";
         }
 
         public static void OnBotFledToNeighbor(WorldDefinition world, WorldMetaSave meta, string botId, GridDirection fleeDir)
@@ -73,6 +116,8 @@ namespace Client.Core.OpenWorld
             bot.CurrentGoal = BotGoal.ReturnHome;
             bot.TargetCell = bot.HomeCell;
             bot.GrudgeAgainstPlayer = Math.Min(5, bot.GrudgeAgainstPlayer + 1);
+            bot.ReputationWithPlayer = Math.Max(-100, bot.ReputationWithPlayer - 20);
+            bot.LastActivitySummaryRu = "Отступает на базу с добычей";
         }
 
         public static BotProfile FindBot(WorldMetaSave meta, string botId)
@@ -99,7 +144,6 @@ namespace Client.Core.OpenWorld
             {
                 BotProfile bot = meta.Bots[i];
 
-                // Respawn check
                 if (bot.CurrentHp <= 0f)
                 {
                     if (simNow >= bot.RespawnReadyTimeSec)
@@ -110,18 +154,21 @@ namespace Client.Core.OpenWorld
                         bot.CurrentGoal = BotGoal.IdleAtBase;
                         bot.GearTier = Math.Max(1, bot.GearTier - 1);
                         bot.WeaponId = WorldGenerator64.PickWeaponForTier(bot.GearTier, bot.Archetype);
-                        bot.BandagesCount = 3;
+                        bot.SecondaryWeaponId = WorldGenerator64.PickSecondaryMeleeForTier(bot.GearTier);
+                        bot.AmmoCount = bot.GearTier >= 2 ? 16 : 0;
+                        bot.BandagesCount = 3 + bot.GearTier;
+                        bot.MedkitsCount = bot.GearTier >= 2 ? 1 : 0;
+                        bot.GrenadesCount = bot.GearTier >= 3 ? 1 : 0;
+                        bot.LastActivitySummaryRu = "Вернулся в строй";
                     }
                     continue;
                 }
 
-                // Slowly regenerate HP while resting at home
                 if (bot.CurrentCell == bot.HomeCell && bot.CurrentHp < bot.MaxHp)
                 {
-                    bot.CurrentHp = Math.Min(bot.MaxHp, bot.CurrentHp + 15f);
+                    bot.CurrentHp = Math.Min(bot.MaxHp, bot.CurrentHp + 18f);
                 }
 
-                // Do not teleport a bot off the player's currently occupied live cell while player is inside
                 if (bot.CurrentCell == meta.PlayerCell && bot.CurrentGoal != BotGoal.RaidTarget)
                 {
                     continue;
@@ -132,26 +179,104 @@ namespace Client.Core.OpenWorld
                     ChooseNextGoal(world, meta, store, bot, simNow, playerLevel, playerHasRadio, onNotify);
                 }
 
-                // Advance movement toward TargetCell
                 if (bot.CurrentCell != bot.TargetCell && simNow >= bot.NextMoveTimeSec)
                 {
-                    bot.CurrentCell = StepToward(world, bot.CurrentCell, bot.TargetCell);
-                    bot.NextMoveTimeSec = simNow + BotStepIntervalSec;
+                    GridCoord nextStep = StepToward(world, bot, bot.CurrentCell, bot.TargetCell);
+                    bot.CurrentCell = nextStep;
+                    bool onRoad = world.GetCell(nextStep).HasRoad;
+                    double stepInterval = bot.HasChopper
+                        ? (onRoad ? BotChopperRoadStepIntervalSec : BotChopperOffroadStepIntervalSec)
+                        : BotStepIntervalSec;
+                    bot.NextMoveTimeSec = simNow + stepInterval;
 
-                    // Update active raid warning position if raiding
                     UpdateRaidWarningPosition(meta, bot, simNow, playerHasRadio, onNotify);
-
-                    // Passive scouting: if bot steps into Home or any Player Outpost, record it!
                     TryScoutPlayerBase(world, meta, store, bot, simNow);
                 }
 
                 if (bot.CurrentCell == bot.TargetCell)
                 {
-                    ResolveGoalAtTarget(world, meta, store, bot, simNow, onNotify, onLiveRaidArrival);
+                    ResolveGoalAtTarget(world, meta, store, bot, simNow, playerHasRadio, onNotify, onLiveRaidArrival);
                 }
             }
 
+            ResolveInterBotEncounters(world, meta, simNow, playerHasRadio, onNotify);
             meta.ActiveRaids.RemoveAll(r => r.Resolved);
+        }
+
+        private static void ResolveInterBotEncounters(
+            WorldDefinition world,
+            WorldMetaSave meta,
+            double simNow,
+            bool playerHasRadio,
+            Action<string> onNotify)
+        {
+            for (int i = 0; i < meta.Bots.Count; i++)
+            {
+                BotProfile a = meta.Bots[i];
+                if (!a.IsAlive(simNow) || a.CurrentCell == meta.PlayerCell || a.CurrentCell == a.HomeCell) continue;
+
+                for (int j = i + 1; j < meta.Bots.Count; j++)
+                {
+                    BotProfile b = meta.Bots[j];
+                    if (!b.IsAlive(simNow) || b.CurrentCell != a.CurrentCell || b.CurrentCell == b.HomeCell) continue;
+
+                    DynamicEventRecord evHere = DynamicEventService.FindActiveEventAt(meta, a.CurrentCell);
+                    bool hostileEncounter = a.Archetype == BotArchetype.Raider
+                        || b.Archetype == BotArchetype.Raider
+                        || evHere != null;
+                    if (!hostileEncounter) continue;
+
+                    int hash = Math.Abs(WorldGenerator64.HashCellSeed(meta.Seed ^ 0xB07F16UL, (int)(simNow / TickIntervalSec), i * 31 + j));
+                    double scoreA = a.RaidPower + a.CurrentHp * 0.6 + (hash % 45);
+                    double scoreB = b.RaidPower + b.CurrentHp * 0.6 + ((hash / 7) % 45);
+                    BotProfile winner = scoreA >= scoreB ? a : b;
+                    BotProfile loser = scoreA >= scoreB ? b : a;
+
+                    winner.InterBotWins++;
+                    winner.WealthScore = Math.Min(15000, winner.WealthScore + 65);
+                    winner.CurrentHp = Math.Max(25f, winner.CurrentHp - 28f);
+                    winner.LastActivitySummaryRu = $"Победил {loser.DisplayName} в стычке";
+
+                    int lootCount = Math.Max(1, loser.CarriedLoot.Count / 2);
+                    for (int k = 0; k < lootCount && loser.CarriedLoot.Count > 0; k++)
+                    {
+                        BotItemStack stolen = loser.CarriedLoot[0];
+                        loser.CarriedLoot.RemoveAt(0);
+                        RaidResolver.AddOrMergeStack(winner.CarriedLoot, stolen.ItemId, stolen.Amount);
+                    }
+
+                    bool loserEscapes = loser.HasChopper || (hash % 100) < 45;
+                    if (loserEscapes)
+                    {
+                        loser.CurrentHp = Math.Max(15f, loser.MaxHp * 0.22f);
+                        loser.CurrentGoal = BotGoal.ReturnHome;
+                        loser.TargetCell = loser.HomeCell;
+                        loser.LastActivitySummaryRu = $"Еле ушёл от {winner.DisplayName}";
+                    }
+                    else
+                    {
+                        loser.CurrentHp = 0f;
+                        loser.RespawnReadyTimeSec = simNow + BotRespawnDelaySec;
+                        loser.CurrentGoal = BotGoal.Recovering;
+                        loser.CarriedLoot.Clear();
+                        loser.CurrentCell = loser.HomeCell;
+                        loser.TargetCell = loser.HomeCell;
+                        loser.LastActivitySummaryRu = $"Погиб в стычке с {winner.DisplayName}";
+                    }
+
+                    if (evHere != null)
+                    {
+                        evHere.ContestedByBotId = winner.BotId;
+                        evHere.ContestedByBotName = winner.DisplayName;
+                    }
+
+                    if (playerHasRadio && a.CurrentCell.ChebyshevDistance(meta.PlayerCell) <= 14 && (hash % 100) < 35)
+                    {
+                        onNotify?.Invoke($"Радио: перестрелка в {a.CurrentCell} — {winner.DisplayName} одолел {loser.DisplayName}");
+                    }
+                    break;
+                }
+            }
         }
 
         private static void ChooseNextGoal(
@@ -164,17 +289,18 @@ namespace Client.Core.OpenWorld
             bool playerHasRadio,
             Action<string> onNotify)
         {
-            // Check if a Rust-style raid on a known player base/outpost is justified
             BotKnownBase raidTarget = SelectPlayerRaidTarget(world, meta, store, bot, simNow, playerLevel);
             if (raidTarget != null)
             {
                 bot.CurrentGoal = BotGoal.RaidTarget;
                 bot.TargetCell = raidTarget.Cell;
                 bot.LastRaidLaunchTimeSec = simNow;
+                bot.LastActivitySummaryRu = $"Вышел в рейд на {raidTarget.Cell}";
                 meta.TotalRaidsLaunched++;
 
                 int dist = Math.Max(1, bot.CurrentCell.ChebyshevDistance(raidTarget.Cell));
-                double eta = simNow + dist * BotStepIntervalSec;
+                double stepSec = bot.HasChopper ? BotChopperOffroadStepIntervalSec : BotStepIntervalSec;
+                double eta = simNow + dist * stepSec;
                 RaidWarningRecord warn = new RaidWarningRecord
                 {
                     RaidId = $"raid_{meta.TotalRaidsLaunched:D4}",
@@ -200,23 +326,40 @@ namespace Client.Core.OpenWorld
 
             int h = Math.Abs(WorldGenerator64.HashCellSeed(meta.Seed ^ (ulong)bot.BotId.GetHashCode(), (int)(simNow / TickIntervalSec), bot.Level));
 
-            // Contest active Airdrop if nearby
-            if (bot.Archetype == BotArchetype.BunkerHunter || bot.Archetype == BotArchetype.Raider)
+            // Contest active dynamic events (especially BunkerHunters, Raiders, and Chopper owners!)
+            int eventRange = bot.HasChopper ? 24 : 14;
+            bool likesEvents = bot.Archetype == BotArchetype.BunkerHunter
+                || bot.Archetype == BotArchetype.Raider
+                || (bot.Archetype == BotArchetype.Scavenger && (h % 100) < 40);
+            if (likesEvents && meta.ActiveEvents.Count > 0)
             {
+                DynamicEventRecord bestEv = null;
+                int bestDist = int.MaxValue;
                 for (int i = 0; i < meta.ActiveEvents.Count; i++)
                 {
                     DynamicEventRecord ev = meta.ActiveEvents[i];
-                    if (!ev.Cleared && ev.Cell.ChebyshevDistance(bot.HomeCell) <= 12)
+                    if (ev.Cleared || ev.BotLootedFraction >= 0.65f) continue;
+                    if (ev.RequiresBoat && !bot.HasBoat) continue;
+                    if (ev.Region == RegionId.WestSwamp && !bot.HasAtv) continue;
+                    int d = ev.Cell.ChebyshevDistance(bot.HomeCell);
+                    if (d <= eventRange && d < bestDist)
                     {
-                        bot.CurrentGoal = BotGoal.LootPoiOrEvent;
-                        bot.TargetCell = ev.Cell;
-                        return;
+                        bestDist = d;
+                        bestEv = ev;
                     }
+                }
+                if (bestEv != null)
+                {
+                    bot.CurrentGoal = BotGoal.LootPoiOrEvent;
+                    bot.TargetCell = bestEv.Cell;
+                    bot.LastActivitySummaryRu = $"Идёт к событию «{bestEv.NameRu}»";
+                    bot.NextMoveTimeSec = simNow + (bot.HasChopper ? BotChopperOffroadStepIntervalSec : BotStepIntervalSec);
+                    return;
                 }
             }
 
-            // Raiders and BunkerHunters scout wider; Scavengers/Builders farm nearby
-            int radius = (bot.Archetype == BotArchetype.Raider || bot.Archetype == BotArchetype.BunkerHunter) ? 10 : 5;
+            int radius = (bot.Archetype == BotArchetype.Raider || bot.Archetype == BotArchetype.BunkerHunter) ? 11 : 6;
+            if (bot.HasChopper) radius += 4;
             bool shouldScout = (bot.Archetype == BotArchetype.Raider && (h % 100) < 55) || (h % 100) < 25;
 
             GridCoord? dest = PickRegionalCell(world, bot.HomeCell, bot.HomeRegion, radius, h);
@@ -224,7 +367,8 @@ namespace Client.Core.OpenWorld
             {
                 bot.CurrentGoal = shouldScout ? BotGoal.ScoutMap : BotGoal.FarmResources;
                 bot.TargetCell = dest.Value;
-                bot.NextMoveTimeSec = simNow + BotStepIntervalSec;
+                bot.LastActivitySummaryRu = shouldScout ? "Разведует окрестности" : "Собирает ресурсы";
+                bot.NextMoveTimeSec = simNow + (bot.HasChopper ? BotChopperOffroadStepIntervalSec : BotStepIntervalSec);
             }
         }
 
@@ -236,7 +380,8 @@ namespace Client.Core.OpenWorld
             double simNow,
             int playerLevel)
         {
-            if (bot.Archetype != BotArchetype.Raider && bot.GrudgeAgainstPlayer <= 0) return null;
+            if (bot.ReputationWithPlayer >= 15 && bot.GrudgeAgainstPlayer <= 0) return null;
+            if (bot.Archetype != BotArchetype.Raider && bot.GrudgeAgainstPlayer <= 0 && bot.Disposition < BotDisposition.Hostile) return null;
             if (simNow - bot.LastRaidLaunchTimeSec < 2.0 * 86400.0) return null;
             if (bot.KnownPlayerBases.Count == 0) return null;
 
@@ -269,7 +414,7 @@ namespace Client.Core.OpenWorld
                 int effectivePower = bot.RaidPower + bot.GrudgeAgainstPlayer * 30;
                 if (effectivePower <= defense * 0.7) continue;
 
-                int priority = wealth - defense + bot.GrudgeAgainstPlayer * 100;
+                int priority = wealth - defense + bot.GrudgeAgainstPlayer * 100 - bot.ReputationWithPlayer;
                 if (priority > bestPriority)
                 {
                     bestPriority = priority;
@@ -319,6 +464,7 @@ namespace Client.Core.OpenWorld
             CellDiskStore store,
             BotProfile bot,
             double simNow,
+            bool playerHasRadio,
             Action<string> onNotify,
             Action<RaidWarningRecord> onLiveRaidArrival)
         {
@@ -326,18 +472,40 @@ namespace Client.Core.OpenWorld
             {
                 CellBlueprint bp = world.GetCell(bot.CurrentCell);
                 int yieldMult = Math.Max(1, (int)bp.Danger);
-                RaidResolver.AddOrMergeStack(bot.CarriedLoot, bp.Biome == BiomeType.LimestoneQuarry ? "resource_iron_1" : "resource_wood_1", 6 * yieldMult);
-                if (bot.CurrentGoal == BotGoal.LootPoiOrEvent)
+                string primaryRes = PickBiomeResourceItem(bp.Biome);
+                RaidResolver.AddOrMergeStack(bot.CarriedLoot, primaryRes, 6 * yieldMult);
+
+                DynamicEventRecord ev = DynamicEventService.FindActiveEventAt(meta, bot.CurrentCell);
+                if (bot.CurrentGoal == BotGoal.LootPoiOrEvent && ev != null && !ev.Cleared)
+                {
+                    bool firstContender = string.IsNullOrEmpty(ev.ContestedByBotId);
+                    ev.ContestedByBotId = bot.BotId;
+                    ev.ContestedByBotName = bot.DisplayName;
+                    ev.BotLootedFraction = Math.Min(0.65f, ev.BotLootedFraction + 0.30f);
+                    bot.EventsWonCount++;
+                    bot.LastActivitySummaryRu = $"Обыскал «{ev.NameRu}»";
+
+                    RaidResolver.AddOrMergeStack(bot.CarriedLoot, "aid_kit", 1 + yieldMult / 2);
+                    RaidResolver.AddOrMergeStack(bot.CarriedLoot, PickEventRareItem(ev.Type), 1);
+                    bot.WealthScore += 75 * yieldMult;
+
+                    if (playerHasRadio && firstContender)
+                    {
+                        onNotify?.Invoke($"Радио: {bot.DisplayName} замечен у события «{ev.NameRu}» {ev.Cell}!");
+                    }
+                }
+                else if (bot.CurrentGoal == BotGoal.LootPoiOrEvent)
                 {
                     RaidResolver.AddOrMergeStack(bot.CarriedLoot, "bandage", 2 * yieldMult);
+                    RaidResolver.AddOrMergeStack(bot.CarriedLoot, "screws", 3 * yieldMult);
                     bot.WealthScore += 45 * yieldMult;
                 }
                 else
                 {
-                    bot.WealthScore += 18 * yieldMult;
+                    RaidResolver.AddOrMergeStack(bot.CarriedLoot, bp.Danger >= DangerTier.Yellow ? "screws" : "stone", 4 * yieldMult);
+                    bot.WealthScore += 20 * yieldMult;
                 }
 
-                // Cap wealth/level cleanly so 30-day sims never run away
                 bot.WealthScore = Math.Min(15000, bot.WealthScore);
                 if (bot.Level < 99 && (bot.WealthScore / 150) > bot.Level)
                 {
@@ -398,9 +566,14 @@ namespace Client.Core.OpenWorld
             }
             bot.CarriedLoot.Clear();
 
-            // Natural progression capped cleanly (no infinite growth)
             int targetWallTier = Math.Min(4, 1 + bot.WealthScore / 600);
-            if (targetWallTier > bot.BaseWallTier) bot.BaseWallTier = targetWallTier;
+            if (targetWallTier > bot.BaseWallTier)
+            {
+                bot.BaseWallTier = targetWallTier;
+                WorldGenerator64.GetBotBaseTemplate(bot.BaseWallTier, out string gmId, out string locId);
+                bp.GlobalMapLocationId = gmId;
+                bp.LocationTemplateId = locId;
+            }
 
             int targetFloors = Math.Min(36, 9 + bot.WealthScore / 120);
             if (targetFloors > bot.BaseFloorCount) bot.BaseFloorCount = targetFloors;
@@ -414,6 +587,22 @@ namespace Client.Core.OpenWorld
             int targetTurrets = Math.Min(3, bot.WealthScore / 1200);
             if (targetTurrets > bot.TurretCount) bot.TurretCount = targetTurrets;
 
+            if (!bot.HasChopper && (bot.WealthScore >= 550 || bot.Level >= 18))
+            {
+                bot.HasChopper = true;
+                bot.LastActivitySummaryRu = "Собрал Чоппер";
+            }
+            if (!bot.HasBoat && (bot.WealthScore >= 1400 || bot.Level >= 34))
+            {
+                bot.HasBoat = true;
+                bot.LastActivitySummaryRu = "Собрал Лодку";
+            }
+            if (!bot.HasAtv && (bot.WealthScore >= 2800 || bot.Level >= 50))
+            {
+                bot.HasAtv = true;
+                bot.LastActivitySummaryRu = "Собрал Вездеход";
+            }
+
             int targetGear = Math.Min(4, 1 + bot.Level / 15);
             if (targetGear > bot.GearTier)
             {
@@ -421,9 +610,18 @@ namespace Client.Core.OpenWorld
                 bot.MaxHp = 100f + bot.GearTier * 15f;
                 bot.CurrentHp = bot.MaxHp;
                 bot.WeaponId = WorldGenerator64.PickWeaponForTier(bot.GearTier, bot.Archetype);
+                bot.SecondaryWeaponId = WorldGenerator64.PickSecondaryMeleeForTier(bot.GearTier);
                 bot.ArmorSetId = $"armor_tier_{bot.GearTier}";
             }
+
+            if (string.IsNullOrEmpty(bot.SecondaryWeaponId))
+            {
+                bot.SecondaryWeaponId = WorldGenerator64.PickSecondaryMeleeForTier(bot.GearTier);
+            }
+            bot.AmmoCount = Math.Max(bot.AmmoCount, bot.GearTier >= 2 ? 12 + bot.GearTier * 8 : 0);
             bot.BandagesCount = Math.Min(12, Math.Max(bot.BandagesCount, 3 + bot.GearTier * 2));
+            bot.MedkitsCount = Math.Min(6, Math.Max(bot.MedkitsCount, bot.GearTier >= 2 ? bot.GearTier : 0));
+            bot.GrenadesCount = Math.Min(4, Math.Max(bot.GrenadesCount, bot.GearTier >= 3 ? (bot.Archetype == BotArchetype.Raider ? 2 : 1) : 0));
 
             baseEnv.BuildingSummary.FoundationCount = bot.BaseFloorCount;
             baseEnv.BuildingSummary.WallCount = Math.Max(8, bot.BaseFloorCount / 2);
@@ -438,6 +636,46 @@ namespace Client.Core.OpenWorld
             store.SaveCell(baseEnv);
         }
 
+        private static string PickBiomeResourceItem(BiomeType biome)
+        {
+            switch (biome)
+            {
+                case BiomeType.LimestoneQuarry: return "resource_ore_1";
+                case BiomeType.CopperQuarry: return "resource_copper_ore";
+                case BiomeType.OakForest: return "resource_wood_2";
+                case BiomeType.AshSwamp: return "resource_wood_3";
+                case BiomeType.UrbanRuins: return "screws";
+                case BiomeType.RockyIsland: return "resource_quartz";
+                default: return "wood";
+            }
+        }
+
+        private static string PickEventRareItem(DynamicEventType type)
+        {
+            switch (type)
+            {
+                case DynamicEventType.RestStop:
+                case DynamicEventType.WinterBikeEvent:
+                    return "resource_gasoline";
+                case DynamicEventType.Junkyard:
+                    return "engine_parts";
+                case DynamicEventType.Convoy:
+                    return "rifle_m16";
+                case DynamicEventType.Shipwreck:
+                    return "boat_pump";
+                case DynamicEventType.OakClearing:
+                    return "resource_plank_2";
+                case DynamicEventType.FishingPond:
+                    return "food_jerky";
+                case DynamicEventType.HuntersCamp:
+                    return "resource_leather";
+                case DynamicEventType.Dealer:
+                    return "car_battery";
+                default:
+                    return "aid_kit";
+            }
+        }
+
         private static void UpdateRaidWarningPosition(
             WorldMetaSave meta, BotProfile bot, double simNow, bool playerHasRadio, Action<string> onNotify)
         {
@@ -447,7 +685,8 @@ namespace Client.Core.OpenWorld
                 if (r.Resolved || r.BotId != bot.BotId) continue;
                 r.CurrentCell = bot.CurrentCell;
                 int rem = Math.Max(0, bot.CurrentCell.ChebyshevDistance(r.TargetCell));
-                r.EtaWorldTimeSec = simNow + rem * BotStepIntervalSec;
+                double stepSec = bot.HasChopper ? BotChopperOffroadStepIntervalSec : BotStepIntervalSec;
+                r.EtaWorldTimeSec = simNow + rem * stepSec;
                 if (playerHasRadio && !r.AnnouncedOnRadio && (r.EtaWorldTimeSec - simNow) <= 2.0 * 3600.0)
                 {
                     r.AnnouncedOnRadio = true;
@@ -457,7 +696,7 @@ namespace Client.Core.OpenWorld
             }
         }
 
-        private static GridCoord StepToward(WorldDefinition world, GridCoord cur, GridCoord target)
+        private static GridCoord StepToward(WorldDefinition world, BotProfile bot, GridCoord cur, GridCoord target)
         {
             int dx = Math.Sign(target.X - cur.X);
             int dy = Math.Sign(target.Y - cur.Y);
@@ -467,15 +706,24 @@ namespace Client.Core.OpenWorld
                 new GridCoord(cur.X + dx, cur.Y),
                 new GridCoord(cur.X, cur.Y + dy)
             };
+            GridCoord best = default;
+            double bestCost = double.MaxValue;
             for (int i = 0; i < tries.Length; i++)
             {
                 if (tries[i] == cur || !tries[i].IsValid) continue;
-                if (world.GetCell(tries[i]).Barrier == BarrierType.None || tries[i] == target)
+                CellBlueprint bp = world.GetCell(tries[i]);
+                bool passable = bp.Barrier == BarrierType.None
+                    || tries[i] == target
+                    || (bp.Barrier == BarrierType.OceanWater && bot.HasBoat);
+                if (!passable) continue;
+                double cost = tries[i].EuclideanDistance(target) - (bot.HasChopper && bp.HasRoad ? 0.35 : 0.0);
+                if (cost < bestCost)
                 {
-                    return tries[i];
+                    bestCost = cost;
+                    best = tries[i];
                 }
             }
-            return target;
+            return best.IsValid ? best : target;
         }
 
         private static GridCoord? PickRegionalCell(WorldDefinition world, GridCoord origin, RegionId region, int radius, int hash)

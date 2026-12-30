@@ -19,7 +19,10 @@ using Assets.Core.Manager;
 using Assets.Core.Models.Builder;
 using Assets.Core.Models.Builder.Building;
 using Assets.Core.Models.Entity;
+using Assets.Core.Models.InventoryModels;
+using Assets.Core.Models.InventoryModels.InventoryStack;
 using Assets.Core.Models.Location;
+using Assets.Core.Models.LootObjects;
 using Assets.Core.Models.ResourceObjects;
 using Assets.Core.Models.Resources;
 using Assets.Core.Models.Scene.View;
@@ -146,7 +149,23 @@ namespace Assets.Core.Game.OpenWorld
         public string GetCellDisplayTitleRu(GridCoord coord)
         {
             if (Session == null || !coord.IsValid) return coord.ToString();
+            DynamicEventRecord ev = DynamicEventService.FindActiveEventAt(Session.Meta, coord);
+            if (ev != null)
+            {
+                double remHours = Math.Max(0.5, (ev.ExpireWorldTimeSec - Session.Meta.WorldTimeSec) / 3600.0);
+                string contested = !string.IsNullOrEmpty(ev.ContestedByBotName) ? $" · {ev.ContestedByBotName}" : string.Empty;
+                return $"{coord} · {ev.NameRu} ({remHours:F0}ч{contested})";
+            }
             CellBlueprint bp = Session.World.GetCell(coord);
+            if (bp.Poi == PoiType.BotBase && !string.IsNullOrEmpty(bp.BotOwnerId))
+            {
+                BotProfile bot = BotSimService.FindBot(Session.Meta, bp.BotOwnerId);
+                if (bot != null)
+                {
+                    string disp = BotSimService.GetDispositionLabelRu(bot.Disposition);
+                    return $"{coord} · База {bot.DisplayName} (ур.{bot.Level}, T{bot.BaseWallTier}, {disp})";
+                }
+            }
             string name = !string.IsNullOrEmpty(bp.PoiNameRu) ? bp.PoiNameRu : BiomeToRu(bp.Biome);
             return $"{coord} · {name}";
         }
@@ -265,7 +284,7 @@ namespace Assets.Core.Game.OpenWorld
                 _simAccumSec = 0f;
                 int playerLvl = GetPlayerLevel();
                 TravelCapabilities caps = GetTravelCapabilities();
-                Session.AdvanceWorldTime(simDelta, playerLvl, caps.HasChopper, _playerHasRadioCache);
+                Session.AdvanceWorldTime(simDelta, playerLvl, caps.HasChopper, _playerHasRadioCache, caps.HasBoat, caps.HasAtv);
             }
 
             // Update 5-second map channel progress bar (interrupts on movement, damage, death, or dialog)
@@ -1037,6 +1056,9 @@ namespace Assets.Core.Game.OpenWorld
             // Apply gradual absence wild-resource ratio to fresh wild cells if partially harvested
             ApplySavedWildResourceRatio(battle);
 
+            // Hydrate live 3D Bot Base chests with the bot's persistent BaseVaultLoot (including stolen player loot!)
+            PopulateBotBaseVaultContainers(battle);
+
             ShowNativeNotification(GetCellDisplayTitleRu(Session.ActiveCell), OpenWorldToastKind.Info);
             OnBattleEnteredExt?.Invoke(battle);
 
@@ -1391,7 +1413,7 @@ namespace Assets.Core.Game.OpenWorld
 
             TravelCapabilities caps = GetTravelCapabilities();
             int playerLevel = GetPlayerLevel();
-            Session.CompleteMapTravel(target, simDur, playerLevel, caps.HasChopper, _playerHasRadioCache);
+            Session.CompleteMapTravel(target, simDur, playerLevel, caps.HasChopper, _playerHasRadioCache, caps.HasBoat, caps.HasAtv);
             BindLocationToCell(target);
 
             ActiveMapTravel = null;
@@ -1535,6 +1557,12 @@ namespace Assets.Core.Game.OpenWorld
                     env.WildResourceRatio = (float)aliveRes / totalRes;
                 }
 
+                // If this cell is a persistent Bot Base, sync remaining chest contents back into bot.BaseVaultLoot!
+                if (bp.Poi == PoiType.BotBase && !string.IsNullOrEmpty(bp.BotOwnerId))
+                {
+                    SyncBotBaseVaultFromContainers(battle, bp.BotOwnerId, env);
+                }
+
                 // Serialize full native LocationModel state via LDOE's exact JsonWriter
                 global::Assets.Core.Any.JsonWriter jw = new global::Assets.Core.Any.JsonWriter(new global::Assets.Core.Any.CustomStringBuilder(65536));
                 battle.Location.Serialize(jw);
@@ -1673,6 +1701,16 @@ namespace Assets.Core.Game.OpenWorld
             {
                 return ev.GlobalMapLocationId;
             }
+            // Bot Base dynamically matches its live BaseWallTier (enemy_01..04)
+            if (bp.Poi == PoiType.BotBase && !string.IsNullOrEmpty(bp.BotOwnerId))
+            {
+                BotProfile owner = BotSimService.FindBot(Session.Meta, bp.BotOwnerId);
+                if (owner != null)
+                {
+                    WorldGenerator64.GetBotBaseTemplate(owner.BaseWallTier, out string botGmId, out _);
+                    if (gmLocs.ContainsKey(botGmId)) return botGmId;
+                }
+            }
             if (!string.IsNullOrEmpty(bp.GlobalMapLocationId) && gmLocs.ContainsKey(bp.GlobalMapLocationId))
             {
                 return bp.GlobalMapLocationId;
@@ -1687,11 +1725,140 @@ namespace Assets.Core.Game.OpenWorld
             {
                 return evDesc;
             }
+            if (bp.Poi == PoiType.BotBase && !string.IsNullOrEmpty(bp.BotOwnerId))
+            {
+                BotProfile owner = BotSimService.FindBot(Session.Meta, bp.BotOwnerId);
+                if (owner != null)
+                {
+                    WorldGenerator64.GetBotBaseTemplate(owner.BaseWallTier, out _, out string botLocId);
+                    if (Manager.References.Locations.TryGetValue(botLocId, out LocationDescription botDesc))
+                    {
+                        return botDesc;
+                    }
+                }
+            }
             if (!string.IsNullOrEmpty(bp.LocationTemplateId) && Manager.References.Locations.TryGetValue(bp.LocationTemplateId, out LocationDescription tplDesc))
             {
                 return tplDesc;
             }
             return mapLocDesc != null && mapLocDesc.Levels.Count > 0 ? mapLocDesc.Levels[0] : null;
+        }
+
+        private List<IInventories> CollectLocationLootContainers(LocationModel loc)
+        {
+            List<IInventories> containers = new List<IInventories>();
+            if (loc == null) return containers;
+            if (loc.BuilderModel?.Furnitures != null)
+            {
+                foreach (IFurnitureBuilding f in loc.BuilderModel.Furnitures.Values)
+                {
+                    if (f is IContainerFurnitureBuilding cfb && cfb.Inventories != null && cfb.Inventories.CellsCount() > 0)
+                    {
+                        containers.Add(cfb.Inventories);
+                    }
+                }
+            }
+            if (loc.LootObjects != null)
+            {
+                foreach (LootObjectModel lo in loc.LootObjects)
+                {
+                    if (lo != null && lo.Inventories != null && lo.Inventories.CellsCount() > 0)
+                    {
+                        containers.Add(lo.Inventories);
+                    }
+                }
+            }
+            return containers;
+        }
+
+        private void PopulateBotBaseVaultContainers(BattleController battle)
+        {
+            if (Session == null || battle?.Location == null) return;
+            CellBlueprint bp = Session.ActiveBlueprint;
+            if (bp.Poi != PoiType.BotBase || string.IsNullOrEmpty(bp.BotOwnerId)) return;
+
+            BotProfile owner = BotSimService.FindBot(Session.Meta, bp.BotOwnerId);
+            if (owner == null || owner.BaseVaultLoot == null || owner.BaseVaultLoot.Count == 0) return;
+
+            List<IInventories> containers = CollectLocationLootContainers(battle.Location);
+            if (containers.Count == 0) return;
+
+            // Count what is already inside containers so we only inject missing/new vault stacks (never duplicate!)
+            Dictionary<string, int> existingCounts = new Dictionary<string, int>(StringComparer.Ordinal);
+            for (int c = 0; c < containers.Count; c++)
+            {
+                foreach (IInventoryStack st in containers[c].Stacks)
+                {
+                    if (st == null || st.IsEmpty() || string.IsNullOrEmpty(st.Id)) continue;
+                    existingCounts.TryGetValue(st.Id, out int cur);
+                    existingCounts[st.Id] = cur + st.GetAmount();
+                }
+            }
+
+            int injected = 0;
+            int cursor = 0;
+            for (int i = 0; i < owner.BaseVaultLoot.Count; i++)
+            {
+                BotItemStack vaultItem = owner.BaseVaultLoot[i];
+                if (vaultItem == null || vaultItem.Amount <= 0 || string.IsNullOrEmpty(vaultItem.ItemId)) continue;
+                if (!Manager.References.InventoryStacks.ContainsKey(vaultItem.ItemId)) continue;
+
+                existingCounts.TryGetValue(vaultItem.ItemId, out int already);
+                int toAdd = vaultItem.Amount - already;
+                if (toAdd <= 0) continue;
+
+                int remaining = toAdd;
+                for (int tries = 0; tries < containers.Count && remaining > 0; tries++)
+                {
+                    IInventories inv = containers[(cursor + tries) % containers.Count];
+                    int chunk = Math.Min(remaining, 20);
+                    try
+                    {
+                        IInventoryStack stack = Manager.References.BuildInventoryStack(
+                            vaultItem.ItemId, new Dictionary<string, object> { ["id"] = vaultItem.ItemId, ["amount"] = chunk });
+                        if (stack != null && inv.CanPlace(stack))
+                        {
+                            inv.Add(stack);
+                            remaining -= chunk;
+                            injected++;
+                        }
+                    }
+                    catch { }
+                }
+                cursor = (cursor + 1) % containers.Count;
+            }
+
+            if (injected > 0)
+            {
+                Debug.Log($"[OpenWorld64] Hydrated BotBase {owner.DisplayName} ({bp.Coord}) with {injected} vault stacks across {containers.Count} containers");
+            }
+        }
+
+        private void SyncBotBaseVaultFromContainers(BattleController battle, string botOwnerId, CellSaveEnvelope env)
+        {
+            if (Session == null || battle?.Location == null || string.IsNullOrEmpty(botOwnerId)) return;
+            BotProfile owner = BotSimService.FindBot(Session.Meta, botOwnerId);
+            if (owner == null) return;
+
+            List<IInventories> containers = CollectLocationLootContainers(battle.Location);
+            if (containers.Count == 0) return;
+
+            List<BotItemStack> remainingVault = new List<BotItemStack>();
+            for (int c = 0; c < containers.Count; c++)
+            {
+                foreach (IInventoryStack st in containers[c].Stacks)
+                {
+                    if (st == null || st.IsEmpty() || string.IsNullOrEmpty(st.Id)) continue;
+                    RaidResolver.AddOrMergeStack(remainingVault, st.Id, st.GetAmount());
+                }
+            }
+
+            owner.BaseVaultLoot = remainingVault;
+            if (env != null)
+            {
+                env.StoredLoot = new List<BotItemStack>(remainingVault);
+            }
+            Session.SaveMeta();
         }
 
         public TravelCapabilities GetTravelCapabilities()

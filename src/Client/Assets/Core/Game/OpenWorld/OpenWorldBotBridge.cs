@@ -35,12 +35,29 @@ namespace Assets.Core.Game.OpenWorld
             if (_runtime?.Session == null || battle?.Location == null) return;
             if (_runtime.Manager.Player.GlobalMapMovement.CurrentLevel > 0) return;
 
-            SpawnBotsForSeamlessCell(battle, _runtime.Session.ActiveCell, Vector3.zero);
+            GridCoord activeCell = _runtime.Session.ActiveCell;
+            SpawnBotsForSeamlessCell(battle, activeCell, Vector3.zero);
+
+            // If player invaded a BotBase and owner is home or within 2 cells, summon owner to defend!
+            CellBlueprint bp = _runtime.Session.World.GetCell(activeCell);
+            if (bp.Poi == PoiType.BotBase && !string.IsNullOrEmpty(bp.BotOwnerId))
+            {
+                BotProfile owner = BotSimService.FindBot(_runtime.Session.Meta, bp.BotOwnerId);
+                if (owner != null
+                    && owner.IsAlive(_runtime.Session.Meta.WorldTimeSec)
+                    && owner.CurrentCell.ChebyshevDistance(owner.HomeCell) <= 2
+                    && _spawnedBotIdsInBattle.Add(owner.BotId))
+                {
+                    owner.CurrentCell = owner.HomeCell;
+                    StartCoroutine(SpawnPersistentBotRoutine(battle, owner, isRaidMode: false, Vector3.zero, activeCell, isBaseDefender: true));
+                }
+            }
         }
 
         public void SpawnBotsForSeamlessCell(BattleController battle, GridCoord cell, Vector3 cellWorldCenter)
         {
             if (_runtime?.Session == null || battle?.Location == null) return;
+            CellBlueprint bp = _runtime.Session.World.GetCell(cell);
             List<BotProfile> botsHere = BotSimService.GetAliveBotsInCell(_runtime.Session.Meta, cell);
             for (int i = 0; i < botsHere.Count; i++)
             {
@@ -48,7 +65,8 @@ namespace Assets.Core.Game.OpenWorld
                 if (!_spawnedBotIdsInBattle.Add(bot.BotId)) continue;
                 bool isRaidingHere = bot.CurrentGoal == BotGoal.RaidTarget && bot.TargetCell == cell;
                 if (cell == _runtime.Session.World.HomeCell && !isRaidingHere) continue;
-                StartCoroutine(SpawnPersistentBotRoutine(battle, bot, isRaidingHere, cellWorldCenter, cell));
+                bool isDefendingBase = bp.Poi == PoiType.BotBase && bp.BotOwnerId == bot.BotId;
+                StartCoroutine(SpawnPersistentBotRoutine(battle, bot, isRaidingHere, cellWorldCenter, cell, isDefendingBase));
             }
         }
 
@@ -60,7 +78,7 @@ namespace Assets.Core.Game.OpenWorld
             Vector3 center = _runtime.ActiveStreamer != null && _runtime.ActiveStreamer.IsActiveInBattle
                 ? _runtime.ActiveStreamer.CellToBattleWorld(_runtime.Session.ActiveCell)
                 : Vector3.zero;
-            StartCoroutine(SpawnPersistentBotRoutine(_runtime.CurrentBattle, raider, isRaidMode: true, center, _runtime.Session.ActiveCell));
+            StartCoroutine(SpawnPersistentBotRoutine(_runtime.CurrentBattle, raider, isRaidMode: true, center, _runtime.Session.ActiveCell, isBaseDefender: false));
         }
 
         public void ForceSpawnBotForDiagnostics(BattleController battle, BotProfile bot, bool isRaidMode)
@@ -69,10 +87,16 @@ namespace Assets.Core.Game.OpenWorld
             Vector3 center = _runtime.ActiveStreamer != null && _runtime.ActiveStreamer.IsActiveInBattle
                 ? _runtime.ActiveStreamer.CellToBattleWorld(_runtime.Session.ActiveCell)
                 : Vector3.zero;
-            StartCoroutine(SpawnPersistentBotRoutine(battle, bot, isRaidMode, center, _runtime.Session.ActiveCell));
+            StartCoroutine(SpawnPersistentBotRoutine(battle, bot, isRaidMode, center, _runtime.Session.ActiveCell, isBaseDefender: false));
         }
 
-        private IEnumerator SpawnPersistentBotRoutine(BattleController battle, BotProfile bot, bool isRaidMode, Vector3 cellWorldCenter, GridCoord cell)
+        private IEnumerator SpawnPersistentBotRoutine(
+            BattleController battle,
+            BotProfile bot,
+            bool isRaidMode,
+            Vector3 cellWorldCenter,
+            GridCoord cell,
+            bool isBaseDefender)
         {
             if (battle == null || battle.Location == null || battle.Character == null) yield break;
 
@@ -81,7 +105,7 @@ namespace Assets.Core.Game.OpenWorld
 
             Vector3 pPos = battle.Character.Position;
             float angle = ((bot.BotId.GetHashCode() & 255) / 255f) * Mathf.PI * 2f;
-            float radius = isRaidMode ? 14f : 10f;
+            float radius = isRaidMode ? 14f : (isBaseDefender ? 9f : 10f);
             Vector3 desired = pPos + new Vector3(Mathf.Cos(angle) * radius, 0f, Mathf.Sin(angle) * radius);
             desired.x = Mathf.Clamp(desired.x, cellWorldCenter.x - 28f, cellWorldCenter.x + 28f);
             desired.z = Mathf.Clamp(desired.z, cellWorldCenter.z - 28f, cellWorldCenter.z + 28f);
@@ -103,9 +127,17 @@ namespace Assets.Core.Game.OpenWorld
 
             if (spawned == null) yield break;
 
-            // Populate real carried loot into the spawned bot's inventory so looting corpse yields their real items!
+            bot.TimesMetPlayer++;
+
+            // Populate real carried loot & weapon into the spawned bot's inventory
             try
             {
+                if (!string.IsNullOrEmpty(bot.WeaponId) && battle.Manager.References.InventoryStacks.ContainsKey(bot.WeaponId))
+                {
+                    IInventoryStack wStack = battle.Manager.References.BuildInventoryStack(
+                        bot.WeaponId, new Dictionary<string, object> { ["id"] = bot.WeaponId, ["amount"] = 1 });
+                    spawned.Inventories.Add(wStack);
+                }
                 for (int i = 0; i < bot.CarriedLoot.Count && i < 6; i++)
                 {
                     BotItemStack st = bot.CarriedLoot[i];
@@ -123,7 +155,6 @@ namespace Assets.Core.Game.OpenWorld
             }
             catch { }
 
-            // Wait up to 3 seconds for LocationCharactersController to spawn the 3D view
             float startWait = Time.unscaledTime;
             CharacterController ctrl = null;
             while (Time.unscaledTime - startWait < 3.0f)
@@ -145,19 +176,29 @@ namespace Assets.Core.Game.OpenWorld
             }
 
             BotTacticalAiController ai = ctrl.gameObject.GetComponent<BotTacticalAiController>() ?? ctrl.gameObject.AddComponent<BotTacticalAiController>();
-            ai.Init(_runtime, battle, ctrl, bot, isRaidMode, cellWorldCenter, cell);
+            ai.Init(_runtime, battle, ctrl, bot, isRaidMode, cellWorldCenter, cell, isBaseDefender);
             _activeBotControllers.Add(ai);
 
-            string tagRu = isRaidMode ? "РЕЙДЕР" : bot.Archetype.ToString();
-            string msg = $"В локации замечен выживший: {bot.DisplayName} (ур. {bot.Level}, {tagRu})";
-            _runtime.ShowNativeNotification(msg, isRaidMode ? OpenWorldToastKind.Raid : OpenWorldToastKind.Info, alsoFollowPopup: true);
+            string dispRu = isRaidMode ? "РЕЙДЕР"
+                : (isBaseDefender ? "ХОЗЯИН БАЗЫ" : BotSimService.GetDispositionLabelRu(bot.Disposition));
+            string msg = $"В локации выживший: {bot.DisplayName} (ур. {bot.Level}, {dispRu})";
+            _runtime.ShowNativeNotification(
+                msg,
+                (isRaidMode || isBaseDefender || bot.Disposition >= BotDisposition.Hostile) ? OpenWorldToastKind.Raid : OpenWorldToastKind.Info,
+                alsoFollowPopup: true);
             try
             {
-                string line = isRaidMode ? "Эта база теперь моя!" : "Стой! Не подходи!";
-                battle.BattleUiController?.Speech(ctrl.CachedTransform, NotifyHudType.Bad, NotifyHudPriority.Great, line, 2.8f, 2.2f, false);
+                string line;
+                NotifyHudType speechType;
+                if (isRaidMode) { line = "Эта база теперь моя!"; speechType = NotifyHudType.Bad; }
+                else if (isBaseDefender) { line = "Вон с моей базы!"; speechType = NotifyHudType.Bad; }
+                else if (bot.Disposition >= BotDisposition.Hostile) { line = "Стой! Отдай лут!"; speechType = NotifyHudType.Bad; }
+                else if (bot.Disposition == BotDisposition.Cautious) { line = "Держи дистанцию... [T] обмен"; speechType = NotifyHudType.Neutral; }
+                else { line = "Эй, не стреляй! Поторгуем? [T]"; speechType = NotifyHudType.Good; }
+                battle.BattleUiController?.Speech(ctrl.CachedTransform, speechType, NotifyHudPriority.Great, line, 2.8f, 2.2f, false);
             }
             catch { }
-            Debug.Log($"[OpenWorldBotBridge] Spawned live persistent bot {bot.DisplayName} ({avatarId}) at {desired} hp={bot.CurrentHp:F0}/{bot.MaxHp:F0} raid={isRaidMode}");
+            Debug.Log($"[OpenWorldBotBridge] Spawned live persistent bot {bot.DisplayName} ({avatarId}) at {desired} hp={bot.CurrentHp:F0}/{bot.MaxHp:F0} disp={bot.Disposition} raid={isRaidMode} def={isBaseDefender}");
         }
 
         private void OnBattleDisposing(BattleController battle)
@@ -177,11 +218,26 @@ namespace Assets.Core.Game.OpenWorld
         private static string PickNativeAvatarId(BotProfile bot, BattleController battle)
         {
             var avatars = battle.Manager.References.Avatars;
-            string[] preferred = bot.Archetype == BotArchetype.Raider
-                ? new[] { "home_raider_1", "home_raider_2", "bot_new", "bot_gather" }
-                : (bot.Archetype == BotArchetype.BunkerHunter
-                    ? new[] { "home_raider_3", "bot_new", "bot_gather" }
-                    : new[] { "bot_gather", "bot_new", "home_raider_1" });
+            int idx = Math.Abs(bot.BotId.GetHashCode());
+            string[] preferred;
+            if (bot.Archetype == BotArchetype.Raider)
+            {
+                preferred = bot.GearTier >= 3
+                    ? new[] { $"player_bot_hard_{(idx % 5) + 1}", "home_raider_1", "home_raider_2", "bot_new", "bot_gather" }
+                    : new[] { "home_raider_1", "home_raider_2", $"player_bot_easy_{(idx % 7) + 1}", "bot_new" };
+            }
+            else if (bot.Archetype == BotArchetype.BunkerHunter)
+            {
+                preferred = new[] { $"player_bot_hard_{(idx % 5) + 1}", "home_raider_3", "bot_new", "bot_gather" };
+            }
+            else if (bot.Disposition == BotDisposition.Friendly)
+            {
+                preferred = new[] { "friendly_raider", "bot_gather", $"player_bot_easy_{(idx % 7) + 1}", "bot_new" };
+            }
+            else
+            {
+                preferred = new[] { $"player_bot_easy_{(idx % 7) + 1}", "bot_gather", "bot_new", "home_raider_1" };
+            }
 
             for (int i = 0; i < preferred.Length; i++)
             {

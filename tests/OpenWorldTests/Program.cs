@@ -30,7 +30,9 @@ namespace OpenWorldTests
             TestDiskStorePersistenceAndRegen();
             TestPathfinderBarriersAndCosts();
             TestRadioBearingAndEvents();
+            TestAll11DynamicEventsAndMultiRegion();
             TestBotSim30DaysAndRustRaids();
+            TestSmartBotsDiplomacyEventsAndBases();
 
             Console.WriteLine($"\n=== SUMMARY: {_passed} passed, {_failed} failed ===");
             return _failed == 0 ? 0 : 1;
@@ -309,9 +311,9 @@ namespace OpenWorldTests
                     },
                     new List<BotItemStack>
                     {
-                        new BotItemStack("ak47", 1),
-                        new BotItemStack("resource_steel_bar", 15),
-                        new BotItemStack("medkit", 10)
+                        new BotItemStack("rifle_ak47", 1),
+                        new BotItemStack("resource_bar_2", 15),
+                        new BotItemStack("aid_kit", 10)
                     });
 
                 // Move player back to Home so raid resolves offline and transfers loot to raider base!
@@ -355,7 +357,7 @@ namespace OpenWorldTests
 
                 // Verify stolen items physically landed in raider's persistent base cell on disk!
                 CellSaveEnvelope raiderBaseEnv = s.Store.LoadCell(raider.HomeCell.X, raider.HomeCell.Y);
-                bool hasStolenAk = raiderBaseEnv != null && raiderBaseEnv.StoredLoot.Exists(x => x.ItemId == "ak47");
+                bool hasStolenAk = raiderBaseEnv != null && raiderBaseEnv.StoredLoot.Exists(x => x.ItemId == "rifle_ak47");
                 Check(hasStolenAk, "Stolen AK-47 physically deposited in raider's persistent base cell for counter-raid");
 
                 // Verify heavily defended turret+spike base repels offline raid!
@@ -374,7 +376,7 @@ namespace OpenWorldTests
                         SpikeCount = 8,
                         TurretCount = 3
                     },
-                    StoredLoot = new List<BotItemStack> { new BotItemStack("c4", 5) }
+                    StoredLoot = new List<BotItemStack> { new BotItemStack("c4_explosive", 5) }
                 };
                 raider.CurrentHp = raider.MaxHp;
                 RaidLogEntry fortressRes = RaidResolver.ResolveOfflineRaid(raider, fortress, raiderBaseEnv, s.Meta.WorldTimeSec);
@@ -402,6 +404,165 @@ namespace OpenWorldTests
                 CellDiskStore.ApplyAbsenceRegen(reloadedH, wildBp, s.Meta.WorldTimeSec + 8.0 * CellDiskStore.SecondsPerInGameDay);
                 Check(reloadedH.HarvestedNodeIndices.Count == 0,
                     "Absence regen fully restores harvested nodes after 5+ in-game days");
+            }
+            finally
+            {
+                if (Directory.Exists(tmpDir)) Directory.Delete(tmpDir, true);
+            }
+        }
+
+        private static void TestAll11DynamicEventsAndMultiRegion()
+        {
+            // 1. Verify all 11 real LDOE event metadata mappings (Dealer -> real Trader_21/trader!)
+            DynamicEventType[] allTypes = (DynamicEventType[])Enum.GetValues(typeof(DynamicEventType));
+            Check(allTypes.Length == 11, "DynamicEventType has all 11 real LDOE events", $"count={allTypes.Length}");
+
+            DynamicEventService.GetEventMetadata(DynamicEventType.Dealer, RegionId.CentralValley, 1,
+                out string dealerName, out string dealerGm, out string dealerTpl, out _, out _, out _);
+            Check(dealerGm == "Trader_21" && dealerTpl == "trader",
+                "Dealer maps to real Trader_21 / trader (not airdrop)", $"{dealerGm}/{dealerTpl} ({dealerName})");
+
+            DynamicEventService.GetEventMetadata(DynamicEventType.FishingPond, RegionId.CentralValley, 1, out _, out string fSumGm, out string fSumTpl, out _, out _, out _);
+            DynamicEventService.GetEventMetadata(DynamicEventType.FishingPond, RegionId.NorthOakWinter, 1, out _, out string fWinGm, out string fWinTpl, out _, out _, out _);
+            DynamicEventService.GetEventMetadata(DynamicEventType.FishingPond, RegionId.SouthIslands, 1, out _, out string fIslGm, out string fIslTpl, out _, out bool fIslBoat, out _);
+            Check(fSumGm == "FishingPondSummer" && fWinGm == "FishingPondWinter" && fIslGm == "FishingPondIsland" && fIslBoat,
+                "FishingPond resolves all 3 regional variants cleanly", $"{fSumTpl}, {fWinTpl}, {fIslTpl}");
+
+            bool allMetaValid = true;
+            foreach (DynamicEventType et in allTypes)
+            {
+                DynamicEventService.GetEventMetadata(et, RegionId.CentralValley, 3, out string nm, out string gmId, out string tplId, out _, out _, out double life);
+                if (string.IsNullOrEmpty(nm) || string.IsNullOrEmpty(gmId) || string.IsNullOrEmpty(tplId) || life <= 0.0)
+                    allMetaValid = false;
+            }
+            Check(allMetaValid, "All 11 dynamic event types return valid Russian names, GM IDs, templates, and lifetimes");
+
+            // 2. Multi-region spawning across 25 days with all regions & vehicles unlocked
+            string tmpDir = Path.Combine(Path.GetTempPath(), "ldoe_ow_ev11_" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                OpenWorldSession s = new OpenWorldSession(tmpDir, 8842109UL);
+                s.UnlockWatchtowerPass(WorldGenerator64.PassEastId);
+                s.UnlockWatchtowerPass(WorldGenerator64.PassNorthId);
+                s.UnlockWatchtowerPass(WorldGenerator64.PassSwampId);
+
+                HashSet<DynamicEventType> seenTypes = new HashSet<DynamicEventType>();
+                HashSet<RegionId> seenRegions = new HashSet<RegionId>();
+                int maxConcurrent = 0;
+                int invalidPlacements = 0;
+
+                for (int step = 0; step < 120; step++)
+                {
+                    s.AdvanceWorldTime(4.5 * 3600.0, playerLevel: 60, hasChopper: true, hasRadio: true, hasBoat: true, hasAtv: true);
+                    if (s.Meta.ActiveEvents.Count > maxConcurrent) maxConcurrent = s.Meta.ActiveEvents.Count;
+                    foreach (DynamicEventRecord ev in s.Meta.ActiveEvents)
+                    {
+                        seenTypes.Add(ev.Type);
+                        seenRegions.Add(ev.Region);
+                        CellBlueprint bp = s.World.GetCell(ev.Cell);
+                        if (bp.Barrier != BarrierType.None || bp.Poi != PoiType.None || !string.IsNullOrEmpty(bp.BotOwnerId))
+                            invalidPlacements++;
+                    }
+                }
+
+                Check(maxConcurrent >= 3 && maxConcurrent <= DynamicEventService.MaxActiveEvents,
+                    "Up to 5 concurrent dynamic events spawn smoothly", $"maxConcurrent={maxConcurrent}");
+                Check(seenTypes.Count >= 8,
+                    "Diverse catalog of real LDOE dynamic events spawns across unlocked world", $"uniqueTypes={seenTypes.Count}/11");
+                Check(seenRegions.Count >= 3,
+                    "Dynamic events spawn across multiple unlocked regions", $"regions={seenRegions.Count}");
+                Check(invalidPlacements == 0,
+                    "Zero events overlap barriers, POIs, or bot bases", $"invalid={invalidPlacements}");
+            }
+            finally
+            {
+                if (Directory.Exists(tmpDir)) Directory.Delete(tmpDir, true);
+            }
+        }
+
+        private static void TestSmartBotsDiplomacyEventsAndBases()
+        {
+            string tmpDir = Path.Combine(Path.GetTempPath(), "ldoe_ow_smartbot_" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                OpenWorldSession s = new OpenWorldSession(tmpDir, 8842109UL);
+
+                // 1. Verify all 16 bot bases use real enemy_01..04 templates & real weapon IDs
+                int badTemplates = 0;
+                int badWeapons = 0;
+                HashSet<string> validWeapons = new HashSet<string>
+                {
+                    "crowbar", "cleaver", "lead_pipe", "machete", "sawblade", "glock", "shotgun", "rifle_m16", "rifle_ak47", "rifle_svd"
+                };
+                foreach (BotProfile b in s.Meta.Bots)
+                {
+                    CellBlueprint homeBp = s.World.GetCell(b.HomeCell);
+                    if (homeBp.LocationTemplateId == "home" || !homeBp.LocationTemplateId.StartsWith("enemy_0"))
+                        badTemplates++;
+                    if (!validWeapons.Contains(b.WeaponId) || !validWeapons.Contains(b.SecondaryWeaponId))
+                        badWeapons++;
+                }
+                Check(badTemplates == 0, "All 16 BotBase cells use real 3D enemy_01..04 templates (never 'home')", $"bad={badTemplates}");
+                Check(badWeapons == 0, "All 16 bots equipped with verified real primary & secondary melee weapons", $"bad={badWeapons}");
+
+                WorldGenerator64.GetBotBaseTemplate(1, out string g1, out string l1);
+                WorldGenerator64.GetBotBaseTemplate(2, out string g2, out string l2);
+                WorldGenerator64.GetBotBaseTemplate(3, out string g3, out string l3);
+                WorldGenerator64.GetBotBaseTemplate(4, out string g4, out string l4);
+                Check(l1 == "enemy_01" && l2 == "enemy_02" && l3 == "enemy_03" && l4 == "enemy_04" && g4 == "Enemy_Base_02_59",
+                    "BaseWallTier 1..4 maps accurately to enemy_01..04", $"{g1}/{l1}, {g2}/{l2}, {g3}/{l3}, {g4}/{l4}");
+
+                // 2. Verify diplomacy, barter, and reputation transitions
+                BotProfile scav = s.Meta.Bots.Find(b => b.Archetype == BotArchetype.Scavenger);
+                BotProfile raider = s.Meta.Bots.Find(b => b.Archetype == BotArchetype.Raider);
+                Check(scav != null && scav.Disposition == BotDisposition.Neutral && raider != null && raider.Disposition == BotDisposition.Hostile,
+                    "Initial dispositions match archetypes (Scavenger=Neutral, Raider=Hostile)",
+                    $"scav={scav?.Disposition}({scav?.ReputationWithPlayer}) raider={raider?.Disposition}({raider?.ReputationWithPlayer})");
+
+                BotSimService.RecordBotBarter(s.Meta, scav.BotId);
+                Check(scav.TimesTradedWithPlayer == 1 && scav.Disposition == BotDisposition.Friendly,
+                    "Field barter raises Scavenger to Friendly & increments trade counter",
+                    $"trades={scav.TimesTradedWithPlayer} rep={scav.ReputationWithPlayer} disp={scav.Disposition}");
+
+                BotSimService.AdjustBotReputation(s.Meta, raider.BotId, -40);
+                Check(raider.Disposition == BotDisposition.Vendetta,
+                    "Heavy hostility flips Raider to Vendetta", $"rep={raider.ReputationWithPlayer} disp={raider.Disposition}");
+
+                // 3. Simulate 30 days with events & radio: verify vehicle unlocks, event contesting, inter-bot fights, and dynamic base template upgrades!
+                s.UnlockWatchtowerPass(WorldGenerator64.PassEastId);
+                s.UnlockWatchtowerPass(WorldGenerator64.PassNorthId);
+                int eventContestsSeen = 0;
+                int radioEventSightings = 0;
+                s.NotificationEmitted += m => { if (m.Contains("замечен у события")) radioEventSightings++; };
+
+                for (int day = 0; day < 30; day++)
+                {
+                    s.AdvanceWorldTime(86400.0, playerLevel: 50, hasChopper: true, hasRadio: true, hasBoat: true, hasAtv: true);
+                    foreach (DynamicEventRecord ev in s.Meta.ActiveEvents)
+                    {
+                        if (!string.IsNullOrEmpty(ev.ContestedByBotId)) eventContestsSeen++;
+                    }
+                }
+
+                int chopperBots = 0, boatBots = 0, eventWinners = 0, interBotFights = 0, upgradedBaseTemplates = 0;
+                foreach (BotProfile b in s.Meta.Bots)
+                {
+                    if (b.HasChopper) chopperBots++;
+                    if (b.HasBoat) boatBots++;
+                    eventWinners += b.EventsWonCount;
+                    interBotFights += b.InterBotWins;
+                    if (b.BaseWallTier >= 2 && s.World.GetCell(b.HomeCell).LocationTemplateId != "enemy_01")
+                        upgradedBaseTemplates++;
+                }
+
+                Check(chopperBots >= 8, "Bots unlock Choppers over 30-day progression", $"choppers={chopperBots}/16");
+                Check(boatBots >= 4, "High-wealth bots unlock Boats over 30-day progression", $"boats={boatBots}/16");
+                Check(eventWinners >= 1 || eventContestsSeen >= 1,
+                    "Rival bots actively contest dynamic map events", $"wins={eventWinners} contests={eventContestsSeen} radioSightings={radioEventSightings}");
+                Check(interBotFights >= 1,
+                    "Bots engage in persistent inter-bot skirmishes on the 64x64 map", $"interBotWins={interBotFights}");
+                Check(upgradedBaseTemplates >= 8,
+                    "Upgrading bot BaseWallTier dynamically upgrades cell template to enemy_02..04", $"upgraded={upgradedBaseTemplates}/16");
             }
             finally
             {

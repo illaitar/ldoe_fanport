@@ -110,9 +110,13 @@ namespace Assets.Core.Game.Battle.Location.Generation.LocationTerrain
                 return false;
             }
             LocationCharactersController charactersController = _locationController.BattleController.LocationCharactersController;
-            if (action.Owner is CharacterModel ownerCharacter && charactersController.IsCharacterScheduledOrAlreadyCulled(ownerCharacter))
+            if (action.Owner is CharacterModel ownerCharacter)
             {
-                return false;
+                if (charactersController.IsCharacterScheduledOrAlreadyCulled(ownerCharacter)
+                    || !_locationController.BattleController.Characters.ContainsKey(ownerCharacter))
+                {
+                    return false;
+                }
             }
             if (action.Target is CharacterModel targetCharacter)
             {

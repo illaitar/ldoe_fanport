@@ -78,7 +78,7 @@ namespace Client.Core.OpenWorld
                     int salvageStacks = Math.Min(4, summary.ChestCount);
                     for (int i = 0; i < salvageStacks; i++)
                     {
-                        string itemId = i == 0 ? "resource_iron_1" : (i == 1 ? "resource_plank_1" : "bandage");
+                        string itemId = i == 0 ? "resource_bar_1" : (i == 1 ? "resource_plank_1" : (i == 2 ? "screws" : "bandage"));
                         AddOrMergeStack(raider.BaseVaultLoot, itemId, 8);
                         if (raiderBaseCell != null)
                         {

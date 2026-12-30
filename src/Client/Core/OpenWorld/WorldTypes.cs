@@ -105,6 +105,15 @@ namespace Client.Core.OpenWorld
         Raider = 3
     }
 
+    public enum BotDisposition : byte
+    {
+        Friendly = 0,
+        Neutral = 1,
+        Cautious = 2,
+        Hostile = 3,
+        Vendetta = 4
+    }
+
     public enum BotGoal : byte
     {
         IdleAtBase = 0,
@@ -121,7 +130,14 @@ namespace Client.Core.OpenWorld
         Airdrop = 0,
         Dealer = 1,
         PlaneCrash = 2,
-        RestStop = 3
+        RestStop = 3,
+        Convoy = 4,
+        Junkyard = 5,
+        OakClearing = 6,
+        FishingPond = 7,
+        Shipwreck = 8,
+        WinterBikeEvent = 9,
+        HuntersCamp = 10
     }
 
     [Serializable]
@@ -277,12 +293,18 @@ namespace Client.Core.OpenWorld
         public string EventId;
         public DynamicEventType Type;
         public string NameRu;
+        public RegionId Region;
         public GridCoord Cell;
         public string GlobalMapLocationId;
         public string LocationTemplateId;
         public double SpawnWorldTimeSec;
         public double ExpireWorldTimeSec;
         public bool Cleared;
+        public string ContestedByBotId;
+        public string ContestedByBotName;
+        public float BotLootedFraction;
+        public bool RequiresChopper;
+        public bool RequiresBoat;
     }
 
     public sealed class RaidWarningRecord
@@ -349,8 +371,23 @@ namespace Client.Core.OpenWorld
         public float CurrentHp;
         public float MaxHp;
         public string WeaponId;
+        public string SecondaryWeaponId;
         public string ArmorSetId;
+        public int AmmoCount;
+        public int GrenadesCount;
         public int BandagesCount;
+        public int MedkitsCount;
+        public bool HasChopper;
+        public bool HasBoat;
+        public bool HasAtv;
+        public int ReputationWithPlayer;
+        public int TimesMetPlayer;
+        public int TimesTradedWithPlayer;
+        public int TimesKilledByPlayer;
+        public int EventsWonCount;
+        public int InterBotWins;
+        public double LastBarterTimeSec = -999999.0;
+        public string LastActivitySummaryRu;
         public int WealthScore;
         public int BaseWallTier;
         public int BaseFloorCount;
@@ -367,7 +404,24 @@ namespace Client.Core.OpenWorld
         public List<BotKnownBase> KnownPlayerBases = new List<BotKnownBase>();
 
         public bool IsAlive(double nowSec) => CurrentHp > 0f && nowSec >= RespawnReadyTimeSec;
-        public int RaidPower => 70 + Level * 6 + GearTier * 35 + (Archetype == BotArchetype.Raider ? 55 : 0);
+
+        public BotDisposition Disposition
+        {
+            get
+            {
+                if (GrudgeAgainstPlayer >= 3 || ReputationWithPlayer <= -70) return BotDisposition.Vendetta;
+                if (ReputationWithPlayer <= -35) return BotDisposition.Hostile;
+                if (ReputationWithPlayer < -10) return BotDisposition.Cautious;
+                if (ReputationWithPlayer >= 30) return BotDisposition.Friendly;
+                return BotDisposition.Neutral;
+            }
+        }
+
+        public int RaidPower => 70 + Level * 6 + GearTier * 35
+            + (Archetype == BotArchetype.Raider ? 55 : 0)
+            + (HasChopper ? 20 : 0)
+            + GrenadesCount * 15
+            + (Disposition == BotDisposition.Vendetta ? 40 : 0);
     }
 
     public sealed class WorldMetaSave

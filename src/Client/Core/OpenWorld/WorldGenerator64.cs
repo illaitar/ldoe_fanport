@@ -754,6 +754,12 @@ namespace Client.Core.OpenWorld
                 GridCoord home = pool[rng.Range(0, pool.Count)];
                 placedBotHomes.Add(home);
 
+                int baseTier = spec.Region == RegionId.CentralValley ? 1
+                    : (spec.Region == RegionId.EastCity ? 2 : 3);
+                int startLevel = baseTier * 8 + rng.Range(1, 7);
+                int baseWallTier = spec.Arch == BotArchetype.Builder ? Math.Min(3, baseTier + 1) : baseTier;
+                GetBotBaseTemplate(baseWallTier, out string botBaseGmId, out string botBaseLocId);
+
                 string botId = $"bot_{i + 1:D2}_{spec.Name.ToLowerInvariant()}";
                 CellBlueprint cell = world.GetCell(home);
                 cell.Poi = PoiType.BotBase;
@@ -761,12 +767,31 @@ namespace Client.Core.OpenWorld
                 cell.PoiFootprintSize = 1;
                 cell.PoiNameRu = $"База: {spec.Name}";
                 cell.BotOwnerId = botId;
-                cell.GlobalMapLocationId = (i % 3 == 0) ? "Enemy_Base_01_9" : (i % 3 == 1 ? "Enemy_Base_01_10" : "Enemy_Base_01_11");
-                cell.LocationTemplateId = "home";
+                cell.GlobalMapLocationId = botBaseGmId;
+                cell.LocationTemplateId = botBaseLocId;
 
-                int baseTier = spec.Region == RegionId.CentralValley ? 1
-                    : (spec.Region == RegionId.EastCity ? 2 : 3);
-                int startLevel = baseTier * 8 + rng.Range(1, 7);
+                int initRep = spec.Arch == BotArchetype.Scavenger ? 15
+                    : (spec.Arch == BotArchetype.Builder ? 5
+                        : (spec.Arch == BotArchetype.BunkerHunter ? -5 : -45));
+
+                List<BotItemStack> vault = new List<BotItemStack>
+                {
+                    new BotItemStack("wood", 20 * baseTier),
+                    new BotItemStack("resource_bar_1", 8 * baseTier),
+                    new BotItemStack("screws", 6 * baseTier),
+                    new BotItemStack("bandage", 5 * baseTier)
+                };
+                if (baseTier >= 2)
+                {
+                    vault.Add(new BotItemStack("aid_kit", 2 * baseTier));
+                    vault.Add(new BotItemStack("engine_parts", baseTier));
+                    vault.Add(new BotItemStack("resource_gasoline", 4 * baseTier));
+                }
+                if (baseTier >= 3)
+                {
+                    vault.Add(new BotItemStack("resource_bar_2", 4));
+                    vault.Add(new BotItemStack("grenade", 2));
+                }
 
                 BotProfile bot = new BotProfile
                 {
@@ -783,33 +808,72 @@ namespace Client.Core.OpenWorld
                     MaxHp = 100f + baseTier * 15f,
                     CurrentHp = 100f + baseTier * 15f,
                     WeaponId = PickWeaponForTier(baseTier, spec.Arch),
+                    SecondaryWeaponId = PickSecondaryMeleeForTier(baseTier),
                     ArmorSetId = $"armor_tier_{baseTier}",
+                    AmmoCount = baseTier >= 2 ? (12 + baseTier * 8) : 0,
+                    GrenadesCount = baseTier >= 3 ? (spec.Arch == BotArchetype.Raider ? 2 : 1) : 0,
                     BandagesCount = 3 + baseTier * 2,
+                    MedkitsCount = baseTier >= 2 ? baseTier : 0,
+                    HasChopper = baseTier >= 3 || (spec.Arch == BotArchetype.Raider && baseTier >= 2),
+                    HasBoat = spec.Region == RegionId.SouthIslands,
+                    HasAtv = spec.Region == RegionId.WestSwamp,
+                    ReputationWithPlayer = initRep,
+                    LastActivitySummaryRu = "Укрепляет лагерь",
                     WealthScore = 120 + baseTier * 100,
-                    BaseWallTier = spec.Arch == BotArchetype.Builder ? Math.Min(3, baseTier + 1) : baseTier,
+                    BaseWallTier = baseWallTier,
                     BaseFloorCount = 9 + baseTier * 4,
                     BaseChestCount = 2 + baseTier,
                     BaseWorkbenchCount = 1 + baseTier,
                     SpikeCount = spec.Arch == BotArchetype.Builder ? 4 : baseTier,
                     TurretCount = baseTier >= 3 ? 1 : 0,
-                    BaseVaultLoot = new List<BotItemStack>
-                    {
-                        new BotItemStack("resource_wood_1", 20 * baseTier),
-                        new BotItemStack("resource_iron_1", 10 * baseTier),
-                        new BotItemStack("bandage", 5 * baseTier)
-                    }
+                    BaseVaultLoot = vault
                 };
 
                 world.InitialBots.Add(bot);
             }
         }
 
+        public static void GetBotBaseTemplate(int wallTier, out string gmId, out string locId)
+        {
+            if (wallTier >= 4)
+            {
+                gmId = "Enemy_Base_02_59";
+                locId = "enemy_04";
+            }
+            else if (wallTier == 3)
+            {
+                gmId = "Enemy_Base_01_9";
+                locId = "enemy_03";
+            }
+            else if (wallTier == 2)
+            {
+                gmId = "Enemy_Base_01_11";
+                locId = "enemy_02";
+            }
+            else
+            {
+                gmId = "Enemy_Base_01_10";
+                locId = "enemy_01";
+            }
+        }
+
         public static string PickWeaponForTier(int tier, BotArchetype arch)
         {
-            if (tier <= 1) return arch == BotArchetype.Raider ? "machete" : "crowbar";
-            if (tier == 2) return arch == BotArchetype.Scavenger ? "machete" : "glock";
-            if (tier == 3) return arch == BotArchetype.Builder ? "shotgun" : "m16";
-            return "ak47";
+            if (tier <= 1) return arch == BotArchetype.Raider ? "machete" : (arch == BotArchetype.BunkerHunter ? "lead_pipe" : "crowbar");
+            if (tier == 2) return arch == BotArchetype.Scavenger ? "machete" : (arch == BotArchetype.Builder ? "sawblade" : "glock");
+            if (tier == 3) return arch == BotArchetype.Builder ? "shotgun" : (arch == BotArchetype.Scavenger ? "glock" : "rifle_m16");
+            if (arch == BotArchetype.BunkerHunter) return "rifle_svd";
+            if (arch == BotArchetype.Builder) return "shotgun";
+            if (arch == BotArchetype.Scavenger) return "rifle_m16";
+            return "rifle_ak47";
+        }
+
+        public static string PickSecondaryMeleeForTier(int tier)
+        {
+            if (tier <= 1) return "crowbar";
+            if (tier == 2) return "cleaver";
+            if (tier == 3) return "machete";
+            return "sawblade";
         }
 
         private static void FinalizeCellTemplatesAndElevation(WorldDefinition world, ulong seed)

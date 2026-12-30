@@ -198,7 +198,7 @@ namespace Client.Core.OpenWorld
                     failReasonRu = $"Недостаточно топлива ({caps.AvailableFuel}/{plan.ChopperFuelCost})";
                     return false;
                 }
-                AdvanceWorldTime(plan.ChopperSimTimeSec, playerLevel, caps.HasChopper, playerHasRadio);
+                AdvanceWorldTime(plan.ChopperSimTimeSec, playerLevel, caps.HasChopper, playerHasRadio, caps.HasBoat, caps.HasAtv);
             }
             else
             {
@@ -207,7 +207,7 @@ namespace Client.Core.OpenWorld
                     failReasonRu = $"Недостаточно энергии ({caps.AvailableEnergy}/{plan.RunEnergyCost})";
                     return false;
                 }
-                AdvanceWorldTime(plan.RunSimTimeSec, playerLevel, caps != null && caps.HasChopper, playerHasRadio);
+                AdvanceWorldTime(plan.RunSimTimeSec, playerLevel, caps != null && caps.HasChopper, playerHasRadio, caps != null && caps.HasBoat, caps != null && caps.HasAtv);
             }
 
             EnterCell(target);
@@ -250,11 +250,11 @@ namespace Client.Core.OpenWorld
             RevealRadius1Around(Meta.PlayerCell);
         }
 
-        public void CompleteMapTravel(GridCoord target, double simTimeSec, int playerLevel, bool hasChopper, bool hasRadio)
+        public void CompleteMapTravel(GridCoord target, double simTimeSec, int playerLevel, bool hasChopper, bool hasRadio, bool hasBoat = false, bool hasAtv = false)
         {
             if (simTimeSec > 0.0)
             {
-                AdvanceWorldTime(simTimeSec, playerLevel, hasChopper, hasRadio);
+                AdvanceWorldTime(simTimeSec, playerLevel, hasChopper, hasRadio, hasBoat, hasAtv);
             }
             EnterCell(target);
         }
@@ -321,9 +321,14 @@ namespace Client.Core.OpenWorld
 
         public void AdvanceWorldTime(double deltaSimSec, int playerLevel, bool hasChopper, bool hasRadio)
         {
+            AdvanceWorldTime(deltaSimSec, playerLevel, hasChopper, hasRadio, hasBoat: false, hasAtv: false);
+        }
+
+        public void AdvanceWorldTime(double deltaSimSec, int playerLevel, bool hasChopper, bool hasRadio, bool hasBoat, bool hasAtv)
+        {
             if (deltaSimSec <= 0.0) return;
             Meta.WorldTimeSec += deltaSimSec;
-            DynamicEventService.TickEvents(World, Meta, hasChopper, EmitNotification);
+            DynamicEventService.TickEvents(World, Meta, playerLevel, hasChopper, hasBoat, hasAtv, EmitNotification);
             BotSimService.AdvanceSimulation(World, Meta, Store, playerLevel, hasRadio, EmitNotification, r => LiveRaidArrived?.Invoke(r));
             SaveMeta();
         }

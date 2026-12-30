@@ -136,7 +136,8 @@ namespace Core.Manager.GameLoader.GameLoadSteps
             PatchLegacyFurnitureViews(repositories, researchLevels);
             PatchLegacyGlobalMap(repositories);
             PatchAntiMonetizationAndTimers(repositories);
-            global::UnityEngine.Debug.Log("[LoadReferencesStep] Applied Classic Legacy + Non-P2W overrides (TrophyRoad/shop/daily-login/ads removed, wild home base, level+resource blueprints, 4x faster workbenches/travel, open global map).");
+            PatchTier34ProgressionAndDrops(repositories);
+            global::UnityEngine.Debug.Log("[LoadReferencesStep] Applied Classic Legacy + Non-P2W + Tier III-IV overrides (TrophyRoad/shop/daily-login/ads/Settlement softlocks removed, rebalanced collections/drops, 4x faster workbenches/travel, open global map).");
         }
 
         private static global::System.Collections.Generic.Dictionary<string, object> MaterializeSection(
@@ -1095,6 +1096,360 @@ namespace Core.Manager.GameLoader.GameLoadSteps
             if (amounts != null && amounts.ContainsKey("growth_points_speed_amount"))
             {
                 amounts["growth_points_speed_amount"] = MakeDict("type", "single", "amount", 4.0);
+            }
+        }
+
+        public static void PatchTier34ProgressionAndDrops(global::System.Collections.Generic.IDictionary<string, object> repositories)
+        {
+            if (repositories == null)
+            {
+                return;
+            }
+
+            global::System.Collections.Generic.Dictionary<string, object> recipes = MaterializeSection(repositories, "recipes");
+            global::System.Collections.Generic.Dictionary<string, object> furnitures = MaterializeSection(repositories, "builder_furnitures");
+            global::System.Collections.Generic.Dictionary<string, object> playerCollections = MaterializeSection(repositories, "player_collections");
+            global::System.Collections.Generic.Dictionary<string, object> builderCollections = MaterializeSection(repositories, "builder_collections");
+            global::System.Collections.Generic.Dictionary<string, object> dropLists = MaterializeSection(repositories, "stack_drop_lists");
+
+            global::System.Collections.Generic.Dictionary<string, object> droneDockPlaceStacks = MakeDict(
+                "resource_bar_2", 6L,
+                "resource_aluminium_plate", 10L,
+                "resource_plastic", 12L,
+                "wire", 15L,
+                "rubber_parts", 15L);
+            ReplaceRecipeAndFurnitureStacks(recipes, furnitures, "recipe_buildingsite_drone_dock_station", "buildingsite_drone_dock_station", droneDockPlaceStacks);
+
+            global::System.Collections.Generic.Dictionary<string, object> droneTablePlaceStacks = MakeDict(
+                "resource_bar_1", 12L,
+                "resource_iron_plate", 10L,
+                "resource_plank_2", 15L,
+                "junk_wrench", 4L,
+                "screws", 15L,
+                "resource_adhesive", 15L);
+            ReplaceRecipeAndFurnitureStacks(recipes, furnitures, "recipe_buildingsite_drone_table", "buildingsite_drone_table", droneTablePlaceStacks);
+
+            global::System.Collections.Generic.Dictionary<string, object> boatMotorStacks = MakeDict(
+                "engine_parts", 5L,
+                "boat_screw", 2L,
+                "resource_plastic", 10L,
+                "junk_wrench", 4L,
+                "resource_filter", 5L,
+                "rubber_parts", 10L);
+            ReplaceRecipeAndFurnitureStacks(recipes, null, "recipe_speedboat_motor", null, boatMotorStacks);
+
+            if (playerCollections != null)
+            {
+                PatchPlayerCollection(
+                    playerCollections,
+                    "drone_dock_station_collection",
+                    MakeDict(
+                        "transistor", 15L,
+                        "resource_electronicparts", 10L,
+                        "wire", 20L,
+                        "resource_aluminium_wire", 15L,
+                        "car_battery", 3L,
+                        "drone_controller", 3L,
+                        "hydraulic_parts", 4L,
+                        "resource_plastic", 15L,
+                        "resource_fiberglass", 15L,
+                        "duct_tape", 20L),
+                    "drone_dock_station_collection_player_finish_reward");
+
+                PatchPlayerCollection(
+                    playerCollections,
+                    "drone_table_collection",
+                    MakeDict(
+                        "resource_lens", 5L,
+                        "thermal_sensor", 2L,
+                        "resource_iron_plate", 15L,
+                        "resource_bar_2", 10L,
+                        "resource_gear", 10L,
+                        "resource_adhesive", 15L,
+                        "resource_copper_bar", 15L,
+                        "resource_electronicparts", 15L,
+                        "microcircuit", 4L,
+                        "resource_rubber", 20L),
+                    "drone_table_collection_player_finish_reward");
+
+                PatchPlayerCollection(
+                    playerCollections,
+                    "tower_island_lighthouse_collection",
+                    MakeDict(
+                        "resource_concrete", 20L,
+                        "resource_glass", 15L,
+                        "resource_plank_2", 15L,
+                        "resource_stoneblock", 25L,
+                        "resource_fiberglass", 10L,
+                        "resource_steel_plate", 8L),
+                    null);
+            }
+
+            if (builderCollections != null)
+            {
+                PatchBuilderCollectionStacks(builderCollections, "collection_chopper", MakeDict(
+                    "screws", 15L,
+                    "bearings", 8L,
+                    "rubber_parts", 12L,
+                    "resource_metalscraps", 15L,
+                    "engine_parts", 8L,
+                    "wire", 10L,
+                    "chopper_wheel", 2L,
+                    "chopper_fork", 1L,
+                    "chopper_gastank", 1L,
+                    "backpack_8", 2L));
+
+                PatchBuilderCollectionStacks(builderCollections, "collection_watch_tower_generator", MakeDict(
+                    "resource_iron_plate", 8L,
+                    "duct_tape", 20L,
+                    "resource_gasoline", 5L,
+                    "screws", 20L,
+                    "rubber_parts", 10L,
+                    "bearings", 10L));
+
+                PatchBuilderCollectionStacks(builderCollections, "collection_acid_bath", MakeDict(
+                    "resource_aluminium_plate", 10L,
+                    "wire", 20L,
+                    "resource_filter", 10L,
+                    "screws", 30L,
+                    "resource_gear", 6L,
+                    "rubber_parts", 15L,
+                    "resource_steel_plate", 10L,
+                    "microcircuit", 3L,
+                    "engine_parts", 8L,
+                    "resource_aluminium_bar", 10L));
+
+                PatchBuilderCollectionStacks(builderCollections, "collection_speedboat", MakeDict(
+                    "resource_aluminium_plate", 15L,
+                    "resource_rubber", 15L,
+                    "speedboat_motor", 1L,
+                    "resource_plank_2", 12L,
+                    "resource_gasoline", 10L,
+                    "resource_steel_plate", 8L,
+                    "boat_pump", 4L,
+                    "resource_plastic", 15L,
+                    "resource_carbon", 8L,
+                    "resource_weaponparts", 10L));
+
+                PatchBuilderCollectionStacks(builderCollections, "collection_atv", MakeDict(
+                    "resource_rubber", 40L,
+                    "resource_filter", 25L,
+                    "engine_parts", 25L,
+                    "resource_gear", 25L,
+                    "atv_wheel", 6L,
+                    "gas_bottle", 8L,
+                    "resource_carbon", 25L,
+                    "resource_steel_plate", 30L,
+                    "atv_transmission", 3L,
+                    "car_battery", 10L));
+
+                PatchBuilderCollectionStacks(builderCollections, "turret_grade_1", MakeDict(
+                    "resource_weaponparts", 4L,
+                    "turret_parts", 8L,
+                    "wire", 15L,
+                    "rubber_parts", 10L,
+                    "screws", 15L,
+                    "resource_aluminium_bar", 5L,
+                    "thermal_sensor", 1L,
+                    "minigun", 1L,
+                    "resource_iron_plate", 10L,
+                    "junk_wrench", 4L));
+
+                PatchBuilderCollectionStacks(builderCollections, "turret_grade_2", MakeDict(
+                    "resource_weaponparts", 10L,
+                    "microcircuit", 1L,
+                    "turret_parts", 15L,
+                    "wire", 20L,
+                    "resource_steel_plate", 4L,
+                    "resource_aluminium_bar", 8L));
+
+                PatchBuilderCollectionStacks(builderCollections, "turret_grade_3", MakeDict(
+                    "resource_weaponparts", 15L,
+                    "turret_parts", 20L,
+                    "resource_bar_2", 4L,
+                    "thermal_sensor", 2L,
+                    "microcircuit", 2L,
+                    "wire", 20L));
+            }
+
+            if (dropLists != null)
+            {
+                AddDropEntry(dropLists, "mechanic_parts", "chopper_wheel", 1L, 1L, 1L);
+                AddDropEntry(dropLists, "mechanic_parts", "chopper_fork", 1L, 1L, 1L);
+                AddDropEntry(dropLists, "mechanic_parts", "chopper_gastank", 1L, 1L, 1L);
+                AddDropEntry(dropLists, "mechanic_parts", "car_battery", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "mechanic_parts", "hydraulic_parts", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "mechanic_parts", "resource_rubber", 3L, 2L, 2L);
+                AddDropEntry(dropLists, "mechanic_parts", "bearings", 3L, 2L, 2L);
+                AddDropEntry(dropLists, "mechanic_parts", "turret_parts", 2L, 2L, 2L);
+
+                AddDropEntry(dropLists, "useful_parts", "microcircuit", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "useful_parts", "thermal_sensor", 1L, 1L, 1L);
+                AddDropEntry(dropLists, "useful_parts", "drone_controller", 1L, 1L, 1L);
+                AddDropEntry(dropLists, "useful_parts", "resource_carbon", 2L, 2L, 2L);
+                AddDropEntry(dropLists, "useful_parts", "resource_fiberglass", 2L, 2L, 2L);
+                AddDropEntry(dropLists, "useful_parts", "resource_electronicparts", 2L, 1L, 2L);
+
+                AddDropEntry(dropLists, "big_chest_droplist", "chopper_wheel", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "big_chest_droplist", "chopper_fork", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "big_chest_droplist", "chopper_gastank", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "big_chest_droplist", "boat_pump", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "big_chest_droplist", "boat_screw", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "big_chest_droplist", "car_battery", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "big_chest_droplist", "resource_rubber", 3L, 3L, 2L);
+                AddDropEntry(dropLists, "big_chest_droplist", "resource_concrete", 2L, 3L, 2L);
+                AddDropEntry(dropLists, "big_chest_droplist", "resource_fiberglass", 2L, 2L, 2L);
+
+                AddDropEntry(dropLists, "big_chest_t2_droplist", "boat_pump", 2L, 1L, 2L);
+                AddDropEntry(dropLists, "big_chest_t2_droplist", "boat_screw", 2L, 1L, 2L);
+                AddDropEntry(dropLists, "big_chest_t2_droplist", "atv_wheel", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "big_chest_t2_droplist", "car_battery", 3L, 1L, 2L);
+                AddDropEntry(dropLists, "big_chest_t2_droplist", "hydraulic_parts", 2L, 1L, 2L);
+                AddDropEntry(dropLists, "big_chest_t2_droplist", "microcircuit", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "big_chest_t2_droplist", "thermal_sensor", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "big_chest_t2_droplist", "resource_carbon", 3L, 3L, 2L);
+                AddDropEntry(dropLists, "big_chest_t2_droplist", "resource_fiberglass", 3L, 3L, 2L);
+                AddDropEntry(dropLists, "big_chest_t2_droplist", "resource_concrete", 3L, 4L, 2L);
+
+                AddDropEntry(dropLists, "big_chest_t3_droplist", "atv_transmission", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "big_chest_t3_droplist", "atv_wheel", 3L, 1L, 2L);
+                AddDropEntry(dropLists, "big_chest_t3_droplist", "drone_controller", 3L, 1L, 2L);
+                AddDropEntry(dropLists, "big_chest_t3_droplist", "hydraulic_parts", 3L, 1L, 2L);
+                AddDropEntry(dropLists, "big_chest_t3_droplist", "microcircuit", 3L, 1L, 2L);
+                AddDropEntry(dropLists, "big_chest_t3_droplist", "thermal_sensor", 3L, 1L, 2L);
+                AddDropEntry(dropLists, "big_chest_t3_droplist", "car_battery", 3L, 1L, 2L);
+                AddDropEntry(dropLists, "big_chest_t3_droplist", "gas_bottle", 3L, 2L, 2L);
+                AddDropEntry(dropLists, "big_chest_t3_droplist", "c4_explosive", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "big_chest_t3_droplist", "minigun", 1L, 1L, 1L);
+
+                AddDropEntry(dropLists, "island_resources", "boat_pump", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "island_resources", "boat_screw", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "island_resources", "resource_concrete", 3L, 3L, 2L);
+                AddDropEntry(dropLists, "island_resources", "resource_fiberglass", 3L, 3L, 2L);
+
+                AddDropEntry(dropLists, "winter_resources", "thermal_sensor", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "winter_resources", "car_battery", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "winter_resources", "atv_wheel", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "winter_resources", "resource_carbon", 3L, 2L, 2L);
+
+                AddDropEntry(dropLists, "swamp_resources", "atv_transmission", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "swamp_resources", "drone_controller", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "swamp_resources", "hydraulic_parts", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "swamp_resources", "microcircuit", 2L, 1L, 1L);
+                AddDropEntry(dropLists, "swamp_resources", "gas_bottle", 2L, 2L, 2L);
+                AddDropEntry(dropLists, "swamp_resources", "resource_rubber", 3L, 3L, 2L);
+            }
+        }
+
+        private static void ReplaceRecipeAndFurnitureStacks(
+            global::System.Collections.Generic.Dictionary<string, object> recipes,
+            global::System.Collections.Generic.Dictionary<string, object> furnitures,
+            string recipeId,
+            string furnitureId,
+            global::System.Collections.Generic.Dictionary<string, object> newStacks)
+        {
+            if (recipes != null && !string.IsNullOrEmpty(recipeId)
+                && recipes.TryGetValue(recipeId, out object recObj)
+                && recObj is global::System.Collections.Generic.Dictionary<string, object> rec)
+            {
+                if (rec.TryGetValue("price", out object priceObj)
+                    && priceObj is global::System.Collections.Generic.Dictionary<string, object> price)
+                {
+                    price["stacks"] = CloneDict(newStacks);
+                }
+                if (rec.TryGetValue("requirement", out object reqObj))
+                {
+                    ReplacePriceStacksInRequirement(reqObj, newStacks);
+                }
+            }
+
+            if (furnitures != null && !string.IsNullOrEmpty(furnitureId)
+                && furnitures.TryGetValue(furnitureId, out object bfObj)
+                && bfObj is global::System.Collections.Generic.Dictionary<string, object> bf
+                && bf.TryGetValue("build_price", out object bpObj)
+                && bpObj is global::System.Collections.Generic.Dictionary<string, object> bp
+                && bp.TryGetValue("composite_stacks_price", out object cspObj)
+                && cspObj is global::System.Collections.Generic.Dictionary<string, object> csp)
+            {
+                csp["stacks"] = CloneDict(newStacks);
+            }
+        }
+
+        private static void ReplacePriceStacksInRequirement(
+            object reqNode,
+            global::System.Collections.Generic.Dictionary<string, object> newStacks)
+        {
+            if (reqNode is global::System.Collections.Generic.Dictionary<string, object> dict)
+            {
+                if (dict.ContainsKey("price_stacks"))
+                {
+                    dict["price_stacks"] = CloneDict(newStacks);
+                }
+                if (dict.TryGetValue("requirements", out object listObj)
+                    && listObj is global::System.Collections.Generic.List<object> list)
+                {
+                    for (int i = 0; i < list.Count; i++)
+                    {
+                        ReplacePriceStacksInRequirement(list[i], newStacks);
+                    }
+                }
+            }
+        }
+
+        private static void PatchPlayerCollection(
+            global::System.Collections.Generic.Dictionary<string, object> playerCollections,
+            string collectionId,
+            global::System.Collections.Generic.Dictionary<string, object> newCollections,
+            string externalFinishRewardId)
+        {
+            if (!playerCollections.TryGetValue(collectionId, out object colObj)
+                || !(colObj is global::System.Collections.Generic.Dictionary<string, object> col))
+            {
+                return;
+            }
+            col["requirement"] = MakeDict("type", "true");
+            col["collections"] = CloneDict(newCollections);
+            if (!string.IsNullOrEmpty(externalFinishRewardId))
+            {
+                col["reward"] = MakeDict("type", "external", "id", externalFinishRewardId);
+            }
+        }
+
+        private static void PatchBuilderCollectionStacks(
+            global::System.Collections.Generic.Dictionary<string, object> builderCollections,
+            string collectionId,
+            global::System.Collections.Generic.Dictionary<string, object> newCollections)
+        {
+            if (!builderCollections.TryGetValue(collectionId, out object colObj)
+                || !(colObj is global::System.Collections.Generic.Dictionary<string, object> col))
+            {
+                return;
+            }
+            col["collections"] = CloneDict(newCollections);
+            if (col.ContainsKey("complete_shop_pack_id"))
+            {
+                col.Remove("complete_shop_pack_id");
+            }
+        }
+
+        private static void AddDropEntry(
+            global::System.Collections.Generic.Dictionary<string, object> dropLists,
+            string dropListId,
+            string itemId,
+            long weight,
+            long amount,
+            long maxCount)
+        {
+            if (!dropLists.TryGetValue(dropListId, out object dlObj)
+                || !(dlObj is global::System.Collections.Generic.Dictionary<string, object> dl)
+                || !dl.TryGetValue("entries", out object entObj)
+                || !(entObj is global::System.Collections.Generic.Dictionary<string, object> entries))
+            {
+                return;
+            }
+            if (!entries.ContainsKey(itemId))
+            {
+                entries[itemId] = MakeDict("weight", weight, "amount", amount, "max_count", maxCount);
             }
         }
 

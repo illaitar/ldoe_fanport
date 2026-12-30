@@ -74,6 +74,7 @@ namespace Assets.Core.Game.OpenWorld
 
         private GameObject _worldRoot;
         private GameObject _propsRoot;
+        private GameObject _eventsRoot;
         private GameObject _fogMasksRoot;
         private MeshFilter _fogMaskFilter;
         private GameObject _templatesRoot;
@@ -106,6 +107,7 @@ namespace Assets.Core.Game.OpenWorld
         private float[,] _cellHeightOffset;
         private int _lastFogDiscCount = -1;
         private int _lastTravelOverlayStamp = -1;
+        private string _lastEventsSignature = string.Empty;
 
         // Camera control (North-Up, generous zoom 16..185)
         private Vector3 _camFocus;
@@ -275,6 +277,7 @@ namespace Assets.Core.Game.OpenWorld
                 RebuildConcreteWallMesh();
             }
 
+            RefreshDynamicEventProps(meta);
             RebuildStaticGridAndWatercolorOverlay();
             RebuildDynamicOverlay();
         }
@@ -711,7 +714,16 @@ namespace Assets.Core.Game.OpenWorld
             HarvestVisualTemplate("tower_north", "GlobalMapLocations/Tier_1_Points/Tower_1", stripDirt: true, targetSize: 1.75f);
             HarvestVisualTemplate("tower_west", "GlobalMapLocations/Tier_1_Points/GlobalMap_Swamp_TowerBoss", stripDirt: true, targetSize: 2.20f);
             HarvestVisualTemplate("tower_south", "GlobalMapLocations/Tier_1_Points/GlobalMap_WatchTower_Island", stripDirt: true, targetSize: 2.20f);
+            HarvestVisualTemplate("bot_base", "GlobalMapLocations/Tier_1_5_Points/NewBase", stripDirt: true, targetSize: 3.15f);
             HarvestVisualTemplate("event", "GlobalMapLocations/Tier_2_Points/GlobalMap_Fall_BikeEvent", stripDirt: true, targetSize: 3.20f);
+            HarvestVisualTemplate("ev_bike_fall", "GlobalMapLocations/Tier_2_Points/GlobalMap_Fall_BikeEvent", stripDirt: true, targetSize: 3.20f);
+            HarvestVisualTemplate("ev_bike_summer", "GlobalMapLocations/Town_Points/GlobalMap_Summer_BikeEvent", stripDirt: true, targetSize: 3.25f);
+            HarvestVisualTemplate("ev_bike_winter", "GlobalMapLocations/Tier_2_Points/GlobalMap_Winter_BikeEvent", stripDirt: true, targetSize: 3.25f);
+            HarvestVisualTemplate("ev_oak", "GlobalMapLocations/Tier_2_Points/Trees_02_14", stripDirt: true, targetSize: 4.10f);
+            HarvestVisualTemplate("ev_fishing", "GlobalMapLocations/Tier_1_Points/FishingPier", stripDirt: true, targetSize: 3.40f);
+            HarvestVisualTemplate("ev_ship", "GlobalMapLocations/Upper_Sea_Points/GlobalMap_DeadIsland", stripDirt: true, targetSize: 3.60f);
+            HarvestVisualTemplate("ev_camp", "GlobalMapLocations/Tier_1_Points/Boss_12", stripDirt: true, targetSize: 3.30f);
+            HarvestVisualTemplate("ev_airdrop", "GlobalMapLocations/Tier_1_Points/Shelter_01_60", stripDirt: true, targetSize: 3.10f);
         }
 
         private void HarvestVisualTemplate(string key, string path, bool stripDirt, float targetSize)
@@ -1270,6 +1282,9 @@ namespace Assets.Core.Game.OpenWorld
 
             _propsRoot = new GameObject("_OW64Props");
             _propsRoot.transform.SetParent(_worldRoot.transform, false);
+
+            _eventsRoot = new GameObject("_OW64Events");
+            _eventsRoot.transform.SetParent(_worldRoot.transform, false);
 
             _fogMasksRoot = new GameObject("_OW64FogClearMasks");
             _fogMasksRoot.layer = FogOfWarLayer;
@@ -1842,6 +1857,23 @@ namespace Assets.Core.Game.OpenWorld
                 AddReliefFrame(verts, cols, tris, sPos.x, sPos.z, TileSize * 0.485f, 0.12f, 0.20f, selCol);
             }
 
+            // 4. Active Dynamic Event rings (golden beacon, crimson if contested by a rival bot)
+            WorldMetaSave meta = _runtime.Session.Meta;
+            if (meta?.ActiveEvents != null)
+            {
+                for (int i = 0; i < meta.ActiveEvents.Count; i++)
+                {
+                    DynamicEventRecord ev = meta.ActiveEvents[i];
+                    if (ev.Cleared || meta.WorldTimeSec >= ev.ExpireWorldTimeSec || !ev.Cell.IsValid) continue;
+                    if (meta.Fog[ev.Cell.ToIndex()] < (byte)FogState.Scouted) continue;
+                    Vector3 evCenter = CellToWorldOnTerrain(ev.Cell, 0.18f);
+                    Color32 ringCol = !string.IsNullOrEmpty(ev.ContestedByBotId)
+                        ? new Color32(236, 78, 56, 225)
+                        : new Color32(252, 208, 68, 225);
+                    AddLocatorRing(verts, cols, tris, evCenter, 1.55f, 1.88f, ringCol);
+                }
+            }
+
             Mesh m = new Mesh { name = "OWDynamicOverlay" };
             m.SetVertices(verts);
             m.SetColors(cols);
@@ -1950,15 +1982,7 @@ namespace Assets.Core.Game.OpenWorld
                 return;
             }
 
-            // 2. Active Dynamic Event
-            DynamicEventRecord ev = DynamicEventService.FindActiveEventAt(meta, bp.Coord);
-            if (ev != null && _templates.ContainsKey("event"))
-            {
-                SpawnProp("event", center, 0f, 1.0f);
-                return;
-            }
-
-            // 3. Landmark POI or Player Outpost
+            // 2. Landmark POI or Player Outpost (active events render in dynamic _eventsRoot)
             if (bp.Poi != PoiType.None || meta.PlayerOutpostCellIndices.Contains(bp.Coord.ToIndex()))
             {
                 string poiKey = PickPoiTemplateKey(bp);
@@ -2124,9 +2148,76 @@ namespace Assets.Core.Game.OpenWorld
                 case PoiType.WatchtowerNorth: return "tower_north";
                 case PoiType.WatchtowerSwamp: return "tower_west";
                 case PoiType.WatchtowerIsland: return "tower_south";
-                case PoiType.BotBase: return "home";
+                case PoiType.BotBase: return _templates.ContainsKey("bot_base") ? "bot_base" : "home";
                 default: return "home";
             }
+        }
+
+        private void RefreshDynamicEventProps(WorldMetaSave meta)
+        {
+            if (_eventsRoot == null || meta?.ActiveEvents == null) return;
+
+            System.Text.StringBuilder sb = new System.Text.StringBuilder(128);
+            for (int i = 0; i < meta.ActiveEvents.Count; i++)
+            {
+                DynamicEventRecord ev = meta.ActiveEvents[i];
+                if (ev.Cleared || meta.WorldTimeSec >= ev.ExpireWorldTimeSec || !ev.Cell.IsValid) continue;
+                if (meta.Fog[ev.Cell.ToIndex()] < (byte)FogState.Scouted) continue;
+                sb.Append(ev.EventId).Append('@').Append(ev.Cell.X).Append(',').Append(ev.Cell.Y).Append(';');
+            }
+            string sig = sb.ToString();
+            if (sig == _lastEventsSignature) return;
+            _lastEventsSignature = sig;
+
+            for (int i = _eventsRoot.transform.childCount - 1; i >= 0; i--)
+            {
+                Destroy(_eventsRoot.transform.GetChild(i).gameObject);
+            }
+
+            for (int i = 0; i < meta.ActiveEvents.Count; i++)
+            {
+                DynamicEventRecord ev = meta.ActiveEvents[i];
+                if (ev.Cleared || meta.WorldTimeSec >= ev.ExpireWorldTimeSec || !ev.Cell.IsValid) continue;
+                if (meta.Fog[ev.Cell.ToIndex()] < (byte)FogState.Scouted) continue;
+                string key = PickEventTemplateKey(ev.Type);
+                if (string.IsNullOrEmpty(key) || !_templates.TryGetValue(key, out GameObject tpl)) continue;
+                Vector3 pos = CellToWorld(ev.Cell, 0f);
+                pos.y = SampleHeight(pos.x, pos.z) + _worldOffsetY + 0.08f;
+                GameObject inst = Instantiate(tpl, _eventsRoot.transform);
+                inst.name = "Ev_" + ev.EventId;
+                inst.transform.position = pos;
+                inst.transform.rotation = Quaternion.identity;
+                inst.transform.localScale = Vector3.one * 1.02f;
+                inst.SetActive(true);
+            }
+        }
+
+        private string PickEventTemplateKey(DynamicEventType type)
+        {
+            switch (type)
+            {
+                case DynamicEventType.RestStop: return PickFirstExistingTemplate("ev_bike_fall", "event");
+                case DynamicEventType.Convoy:
+                case DynamicEventType.Junkyard: return PickFirstExistingTemplate("ev_bike_summer", "ev_bike_fall", "event");
+                case DynamicEventType.WinterBikeEvent: return PickFirstExistingTemplate("ev_bike_winter", "ev_bike_fall", "event");
+                case DynamicEventType.OakClearing: return PickFirstExistingTemplate("ev_oak", "oak", "event");
+                case DynamicEventType.FishingPond: return PickFirstExistingTemplate("ev_fishing", "fishing", "event");
+                case DynamicEventType.Shipwreck: return PickFirstExistingTemplate("ev_ship", "port", "event");
+                case DynamicEventType.Dealer:
+                case DynamicEventType.HuntersCamp: return PickFirstExistingTemplate("ev_camp", "motel", "event");
+                case DynamicEventType.PlaneCrash:
+                case DynamicEventType.Airdrop:
+                default: return PickFirstExistingTemplate("ev_airdrop", "event");
+            }
+        }
+
+        private string PickFirstExistingTemplate(params string[] keys)
+        {
+            for (int i = 0; i < keys.Length; i++)
+            {
+                if (_templates.ContainsKey(keys[i])) return keys[i];
+            }
+            return null;
         }
 
         private GameObject SpawnProp(string key, Vector3 pos, float yaw, float scale)
