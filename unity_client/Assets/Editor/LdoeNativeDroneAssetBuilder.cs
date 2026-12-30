@@ -14,12 +14,45 @@ public static class LdoeNativeDroneAssetBuilder
     {
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
 
-        BuildDroneVisualPrefab();
-        BuildCrabVisualPrefab();
+        Material charredMat = BuildSolidMat($"{ResRoot}/ArcDebris_CharredInterior.mat", new Color(0.09f, 0.085f, 0.08f, 1f), 0.55f, 0.28f);
+        charredMat.SetFloat("_Cull", 0f);
+        EditorUtility.SetDirty(charredMat);
+
+        BuildDroneVisualPrefab(charredMat);
+        BuildCrabVisualPrefab(charredMat);
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-        Debug.Log("[LdoeNativeDroneAssetBuilder] Built ArcDrone1_Visual & ArcCrab1_Visual in Resources/ArcDrones.");
+        Debug.Log("[LdoeNativeDroneAssetBuilder] Built ArcDrone1_Visual/Fractured & ArcCrab1_Visual/Fractured in Resources/ArcDrones.");
+    }
+
+    private static void BuildFracturedPrefab(string fbxPath, string prefabPath, Material exteriorMat, Material charredMat)
+    {
+        if (!File.Exists(fbxPath)) return;
+        ConfigureFbx(fbxPath);
+        var fbx = AssetDatabase.LoadAssetAtPath<GameObject>(fbxPath);
+        if (fbx == null) return;
+
+        var inst = (GameObject)PrefabUtility.InstantiatePrefab(fbx);
+        PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+        inst.name = Path.GetFileNameWithoutExtension(prefabPath);
+
+        foreach (var mr in inst.GetComponentsInChildren<MeshRenderer>(true))
+        {
+            var mf = mr.GetComponent<MeshFilter>();
+            int subCount = (mf != null && mf.sharedMesh != null) ? mf.sharedMesh.subMeshCount : 1;
+            var mats = new Material[Mathf.Max(1, subCount)];
+            mats[0] = exteriorMat;
+            for (int i = 1; i < mats.Length; i++) mats[i] = charredMat;
+            mr.sharedMaterials = mats;
+            mr.shadowCastingMode = ShadowCastingMode.On;
+            mr.receiveShadows = true;
+        }
+        foreach (var c in inst.GetComponentsInChildren<Collider>(true))
+            UnityEngine.Object.DestroyImmediate(c);
+
+        PrefabUtility.SaveAsPrefabAsset(inst, prefabPath);
+        UnityEngine.Object.DestroyImmediate(inst);
     }
 
     private static void ConfigureTex(string path, TextureImporterType type, bool srgb, int maxSize)
@@ -54,7 +87,7 @@ public static class LdoeNativeDroneAssetBuilder
         imp.SaveAndReimport();
     }
 
-    private static Material BuildLdoeWeatheredPbrMat(string matPath, string texDir, string prefix)
+    private static Material BuildLdoeWeatheredPbrMat(string matPath, string texDir, string prefix, bool doubleSided = false, float scorchMul = 1.0f)
     {
         string albP = $"{texDir}/{prefix}_Albedo_1K.png";
         string nrmP = $"{texDir}/{prefix}_Normal_1K.png";
@@ -81,12 +114,14 @@ public static class LdoeNativeDroneAssetBuilder
         if (ao != null) { m.SetTexture("_OcclusionMap", ao); m.EnableKeyword("_OCCLUSIONMAP"); }
 
         // Weathered LDOE military olive-khaki tone (grounded, matte, zero sterile glare!)
-        m.SetColor("_BaseColor", new Color(0.72f, 0.74f, 0.65f, 1f));
+        m.SetColor("_BaseColor", new Color(0.72f * scorchMul, 0.74f * scorchMul, 0.65f * scorchMul, 1f));
         m.SetFloat("_BumpScale", 0.58f);
         m.SetFloat("_Metallic", 1.0f);
-        m.SetFloat("_Smoothness", 0.34f);
+        m.SetFloat("_Smoothness", doubleSided ? 0.26f : 0.34f);
         m.SetFloat("_OcclusionStrength", 0.72f);
         m.SetFloat("_WorkflowMode", 1.0f);
+        m.SetFloat("_Cull", doubleSided ? 0f : 2f);
+        if (doubleSided) m.doubleSidedGI = true;
         m.enableInstancing = true;
         EditorUtility.SetDirty(m);
         return m;
@@ -124,14 +159,17 @@ public static class LdoeNativeDroneAssetBuilder
         return m;
     }
 
-    private static void BuildDroneVisualPrefab()
+    private static void BuildDroneVisualPrefab(Material charredMat)
     {
         string fbxPath = $"{DroneDir}/ArcDrone1_LOD0.fbx";
         if (!File.Exists(fbxPath)) return;
         ConfigureFbx(fbxPath);
 
         Material hullMat = BuildLdoeWeatheredPbrMat($"{DroneDir}/ArcDrone1_LdoePBR.mat", $"{DroneDir}/Textures_1K", "ArcDrone1");
+        Material debrisMat = BuildLdoeWeatheredPbrMat($"{DroneDir}/ArcDrone1_DebrisPBR.mat", $"{DroneDir}/Textures_1K", "ArcDrone1", doubleSided: true, scorchMul: 0.86f);
         Material rotorMat = BuildRotorBlurMat($"{DroneDir}/ArcDrone1_RotorBlur.mat");
+
+        BuildFracturedPrefab($"{DroneDir}/ArcDrone1_Fractured.fbx", $"{ResRoot}/ArcDrone1_Fractured.prefab", debrisMat, charredMat);
 
         GameObject root = new GameObject("ArcDrone1_Visual");
         GameObject hullPivot = new GameObject("HullPivot");
@@ -171,7 +209,7 @@ public static class LdoeNativeDroneAssetBuilder
         UnityEngine.Object.DestroyImmediate(root);
     }
 
-    private static void BuildCrabVisualPrefab()
+    private static void BuildCrabVisualPrefab(Material charredMat)
     {
         string fbxPath = $"{CrabDir}/ArcCrab1_LOD0.fbx";
         if (!File.Exists(fbxPath)) return;
@@ -181,6 +219,8 @@ public static class LdoeNativeDroneAssetBuilder
         ConfigureFbx($"{CrabDir}/CrabLeg_Tibia.fbx");
 
         Material chassisMat = BuildLdoeWeatheredPbrMat($"{CrabDir}/ArcCrab1_LdoePBR.mat", $"{CrabDir}/Textures_1K", "ArcCrab1");
+        Material crabDebrisMat = BuildLdoeWeatheredPbrMat($"{CrabDir}/ArcCrab1_DebrisPBR.mat", $"{CrabDir}/Textures_1K", "ArcCrab1", doubleSided: true, scorchMul: 0.86f);
+        BuildFracturedPrefab($"{CrabDir}/ArcCrab1_Fractured.fbx", $"{ResRoot}/ArcCrab1_Fractured.prefab", crabDebrisMat, charredMat);
         Material legSteelMat = BuildSolidMat($"{CrabDir}/ArcCrab1_LegSteel.mat", new Color(0.22f, 0.24f, 0.23f, 1f), 0.62f, 0.36f);
         Material legArmorMat = BuildSolidMat($"{CrabDir}/ArcCrab1_LegOliveArmor.mat", new Color(0.52f, 0.54f, 0.46f, 1f), 0.18f, 0.34f);
 

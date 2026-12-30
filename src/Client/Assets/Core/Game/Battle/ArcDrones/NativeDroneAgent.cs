@@ -43,6 +43,12 @@ namespace Assets.Core.Game.Battle.ArcDrones
         public int AttacksDelivered { get; private set; }
         public int HitsReceived { get; private set; }
         public bool UsingAi3dModel { get; private set; }
+        public int SpawnedDebrisCount => _debrisScatter != null ? _debrisScatter.PieceCount : 0;
+        public float DebrisSpreadMeters => _debrisScatter != null ? _debrisScatter.ComputeSpreadMeters() : 0f;
+        public Vector3 DebrisCentroid => _debrisScatter != null ? _debrisScatter.ComputeCentroid() : VisualWorldPosition;
+        public bool DebrisSettled => _debrisScatter != null && _debrisScatter.AllSettled;
+        public float DebrisMaxY => _debrisScatter != null ? _debrisScatter.ComputeMaxY() : VisualWorldPosition.y;
+        public float DebrisMinY => _debrisScatter != null ? _debrisScatter.ComputeMinY() : VisualWorldPosition.y;
         public Vector3 VisualWorldPosition =>
             _rigRoot != null ? _rigRoot.transform.position :
             (LdoeController != null && LdoeController.CharacterContainer != null && LdoeController.CharacterContainer.Transfrom != null
@@ -51,6 +57,9 @@ namespace Assets.Core.Game.Battle.ArcDrones
 
         private BattleController _battle;
         private GameObject _rigRoot;
+        private GameObject _debrisRoot;
+        private NativeDroneDebrisScatter _debrisScatter;
+        private Vector3 _lastHitDir = Vector3.forward;
         private readonly List<Renderer> _hiddenZombieRenderers = new List<Renderer>(16);
 
         private Vector3 _homePos;
@@ -102,6 +111,8 @@ namespace Assets.Core.Game.Battle.ArcDrones
             }
             if (_rigRoot != null)
                 Destroy(_rigRoot);
+            if (_debrisRoot != null)
+                Destroy(_debrisRoot);
         }
 
         private void BuildPatrolLoop(Vector3 origin)
@@ -186,6 +197,7 @@ namespace Assets.Core.Game.Battle.ArcDrones
                 _rigRoot.name = Archetype == NativeDroneArchetype.FlyingScout ? "NativeArcDrone_ScoutRig" : "NativeArcDrone_CrabRig";
                 _rigRoot.transform.localPosition = Vector3.zero;
                 _rigRoot.transform.localRotation = Quaternion.identity;
+                SetLayerRecursive(_rigRoot, 0);
                 UsingAi3dModel = true;
 
                 if (Archetype == NativeDroneArchetype.FlyingScout)
@@ -417,11 +429,12 @@ namespace Assets.Core.Game.Battle.ArcDrones
             hitDir.y = 0f;
             if (hitDir.sqrMagnitude < 1e-4f)
                 hitDir = _rigRoot != null ? -_rigRoot.transform.forward : -transform.forward;
+            _lastHitDir = hitDir.normalized;
 
             if (FlightAnim != null)
-                FlightAnim.ApplyHitKick(hitDir.normalized, 1.15f);
+                FlightAnim.ApplyHitKick(_lastHitDir, 1.15f);
             if (CrabRig != null)
-                CrabRig.ApplyRecoil(hitDir.normalized * 2.2f);
+                CrabRig.ApplyRecoil(_lastHitDir * 2.2f);
 
             if (AiState != NativeDroneAiState.Dead)
             {
@@ -433,11 +446,104 @@ namespace Assets.Core.Game.Battle.ArcDrones
 
         private void HandleNativeDied(CharacterModel character)
         {
+            if (AiState == NativeDroneAiState.Dead) return;
             AiState = NativeDroneAiState.Dead;
             if (FlightAnim != null)
                 FlightAnim.SetState(NativeFlightState.DeadCrash, Vector3.zero, false);
             if (CrabRig != null)
                 CrabRig.SetState(NativeCrabAnimState.Dead);
+
+            ShatterIntoPhysicalDebris();
+        }
+
+        private void ShatterIntoPhysicalDebris()
+        {
+            if (_debrisRoot != null) return;
+
+            Transform origin = Archetype == NativeDroneArchetype.FlyingScout
+                ? (FlightAnim != null && FlightAnim.HullPivot != null ? FlightAnim.HullPivot : (_rigRoot != null ? _rigRoot.transform : transform))
+                : (CrabRig != null && CrabRig.ChassisPivot != null ? CrabRig.ChassisPivot : (_rigRoot != null ? _rigRoot.transform : transform));
+
+            Vector3 blastCenter = origin.position;
+            Quaternion blastRot = origin.rotation;
+            float baseGroundY = VisualWorldPosition.y;
+            const int renderLayer = 0; // LDOE LocationCamera renders Default layer (0); parent CharacterTransform uses non-rendered physics layer!
+
+            _debrisRoot = new GameObject(Archetype == NativeDroneArchetype.FlyingScout ? "ArcDrone_Debris" : "ArcCrab_Debris");
+            _debrisRoot.layer = renderLayer;
+            _debrisScatter = _debrisRoot.AddComponent<NativeDroneDebrisScatter>();
+            _debrisScatter.Init(baseGroundY, _battle != null ? _battle.LocationController : null);
+
+            // 1. For Crab, detach live articulated IK legs + snap alternating shins off at knee!
+            if (CrabRig != null && CrabRig.Legs != null)
+            {
+                CrabRig.enabled = false;
+                for (int i = 0; i < CrabRig.Legs.Length; i++)
+                {
+                    NativeCrabProceduralRig.LegSlot slot = CrabRig.Legs[i];
+                    if (slot == null || slot.Coxa == null) continue;
+                    if ((i == 0 || i == 3) && slot.Tibia != null)
+                    {
+                        slot.Tibia.SetParent(_debrisRoot.transform, true);
+                        SetLayerRecursive(slot.Tibia.gameObject, renderLayer);
+                        _debrisScatter.RegisterPiece(slot.Tibia, blastCenter, _lastHitDir, 2.5f, 2.4f, 0.055f, layFlatOnGround: true);
+                    }
+                    slot.Coxa.SetParent(_debrisRoot.transform, true);
+                    SetLayerRecursive(slot.Coxa.gameObject, renderLayer);
+                    _debrisScatter.RegisterPiece(slot.Coxa, blastCenter, _lastHitDir, 2.1f, 2.0f, 0.07f, layFlatOnGround: true);
+                }
+            }
+
+            // 2. Spawn pre-sliced AI3D fractured hull/carapace pieces at exact world pose!
+            string fracPath = Archetype == NativeDroneArchetype.FlyingScout
+                ? "ArcDrones/ArcDrone1_Fractured"
+                : "ArcDrones/ArcCrab1_Fractured";
+            GameObject fracPrefab = Resources.Load<GameObject>(fracPath);
+
+            if (fracPrefab != null)
+            {
+                GameObject fracInst = UnityEngine.Object.Instantiate(fracPrefab, blastCenter, blastRot, _debrisRoot.transform);
+                SetLayerRecursive(fracInst, renderLayer);
+                // Collect direct mesh piece transforms before re-parenting
+                List<Transform> pieces = new List<Transform>();
+                MeshRenderer[] mrs = fracInst.GetComponentsInChildren<MeshRenderer>(true);
+                for (int i = 0; i < mrs.Length; i++)
+                {
+                    if (mrs[i] != null && !pieces.Contains(mrs[i].transform))
+                        pieces.Add(mrs[i].transform);
+                }
+
+                float radialSpeed = Archetype == NativeDroneArchetype.FlyingScout ? 2.4f : 2.2f;
+                float upPop = Archetype == NativeDroneArchetype.FlyingScout ? 2.1f : 2.6f;
+                for (int i = 0; i < pieces.Count; i++)
+                {
+                    Transform p = pieces[i];
+                    p.SetParent(_debrisRoot.transform, true);
+                    SetLayerRecursive(p.gameObject, renderLayer);
+                    // Compute local visual half-height so piece rests cleanly on grass with crisp contact shadow
+                    MeshRenderer mr = p.GetComponent<MeshRenderer>();
+                    float halfH = mr != null ? Mathf.Clamp(mr.bounds.extents.y * 0.42f, 0.045f, 0.14f) : 0.07f;
+                    _debrisScatter.RegisterPiece(p, blastCenter, _lastHitDir, radialSpeed, upPop, halfH, layFlatOnGround: false);
+                }
+                UnityEngine.Object.Destroy(fracInst);
+
+                // Hide intact hull / carapace renderers cleanly now that fractured chunks replaced them!
+                if (_rigRoot != null)
+                {
+                    foreach (Renderer r in _rigRoot.GetComponentsInChildren<Renderer>(true))
+                        r.enabled = false;
+                }
+                if (FlightAnim != null) FlightAnim.enabled = false;
+            }
+        }
+
+        private static void SetLayerRecursive(GameObject go, int layer)
+        {
+            if (go == null) return;
+            go.layer = layer;
+            Transform t = go.transform;
+            for (int i = 0; i < t.childCount; i++)
+                SetLayerRecursive(t.GetChild(i).gameObject, layer);
         }
 
         public void OnSquadAlert(Vector3 playerPos)
@@ -755,6 +861,209 @@ namespace Assets.Core.Game.Battle.ArcDrones
             float dx = a.x - b.x;
             float dz = a.z - b.z;
             return Mathf.Sqrt(dx * dx + dz * dz);
+        }
+    }
+
+    /// <summary>
+    /// Lightweight deterministic physical scatter solver for shattered ARC debris parts.
+    /// Flies radially with upward blast pop, 3D angular tumble, real LDOE terrain bounce &amp; sliding friction,
+    /// then sleeps cleanly on the ground at 0 CPU cost without snagging the player's CharacterController.
+    /// </summary>
+    public sealed class NativeDroneDebrisScatter : MonoBehaviour
+    {
+        private sealed class PieceState
+        {
+            public Transform Tr;
+            public Vector3 Vel;
+            public Vector3 AngVelDeg;
+            public float HalfHeight;
+            public float GroundY;
+            public int Bounces;
+            public bool LayFlatOnGround;
+            public bool Settled;
+        }
+
+        private readonly List<PieceState> _pieces = new List<PieceState>(12);
+        private float _fallbackGroundY;
+        private Location.Generation.LocationTerrain.LocationController _locCtrl;
+        private bool _allSettled;
+
+        public int PieceCount => _pieces.Count;
+        public bool AllSettled => _allSettled;
+
+        public void Init(float fallbackGroundY, Location.Generation.LocationTerrain.LocationController locCtrl)
+        {
+            _fallbackGroundY = fallbackGroundY;
+            _locCtrl = locCtrl;
+        }
+
+        public void RegisterPiece(Transform piece, Vector3 blastCenter, Vector3 hitDir, float radialSpeed, float upSpeed, float halfHeight, bool layFlatOnGround = false)
+        {
+            if (piece == null) return;
+            Vector3 outDir = piece.position - blastCenter;
+            outDir.y = 0f;
+            if (outDir.sqrMagnitude < 0.002f)
+            {
+                float ang = (_pieces.Count * 1.17f) + UnityEngine.Random.Range(-0.35f, 0.35f);
+                outDir = new Vector3(Mathf.Cos(ang), 0f, Mathf.Sin(ang));
+            }
+            else
+            {
+                outDir.Normalize();
+            }
+
+            Vector3 spread = (outDir * UnityEngine.Random.Range(0.75f, 1.35f) + hitDir * 0.35f);
+            spread.y = 0f;
+            if (spread.sqrMagnitude < 0.01f) spread = outDir;
+            spread.Normalize();
+
+            Vector3 vel = spread * (radialSpeed * UnityEngine.Random.Range(0.68f, 1.22f));
+            vel.y = upSpeed * UnityEngine.Random.Range(0.65f, 1.25f);
+
+            Vector3 angVel = new Vector3(
+                UnityEngine.Random.Range(-360f, 360f),
+                UnityEngine.Random.Range(-380f, 380f),
+                UnityEngine.Random.Range(-360f, 360f));
+
+            _pieces.Add(new PieceState
+            {
+                Tr = piece,
+                Vel = vel,
+                AngVelDeg = angVel,
+                HalfHeight = halfHeight,
+                GroundY = SampleGroundY(piece.position),
+                LayFlatOnGround = layFlatOnGround
+            });
+            _allSettled = false;
+        }
+
+        public Vector3 ComputeCentroid()
+        {
+            if (_pieces.Count == 0) return transform.position;
+            Vector3 sum = Vector3.zero;
+            int cnt = 0;
+            for (int i = 0; i < _pieces.Count; i++)
+            {
+                if (_pieces[i].Tr != null) { sum += _pieces[i].Tr.position; cnt++; }
+            }
+            return cnt > 0 ? sum / cnt : transform.position;
+        }
+
+        public float ComputeMaxY()
+        {
+            if (_pieces.Count == 0) return _fallbackGroundY;
+            float maxY = float.NegativeInfinity;
+            for (int i = 0; i < _pieces.Count; i++)
+            {
+                if (_pieces[i].Tr != null && _pieces[i].Tr.position.y > maxY)
+                    maxY = _pieces[i].Tr.position.y;
+            }
+            return float.IsNegativeInfinity(maxY) ? _fallbackGroundY : maxY;
+        }
+
+        public float ComputeMinY()
+        {
+            if (_pieces.Count == 0) return _fallbackGroundY;
+            float minY = float.PositiveInfinity;
+            for (int i = 0; i < _pieces.Count; i++)
+            {
+                if (_pieces[i].Tr != null && _pieces[i].Tr.position.y < minY)
+                    minY = _pieces[i].Tr.position.y;
+            }
+            return float.IsPositiveInfinity(minY) ? _fallbackGroundY : minY;
+        }
+
+        public float ComputeSpreadMeters()
+        {
+            if (_pieces.Count < 2) return 0f;
+            Vector3 min = _pieces[0].Tr != null ? _pieces[0].Tr.position : Vector3.zero;
+            Vector3 max = min;
+            for (int i = 1; i < _pieces.Count; i++)
+            {
+                if (_pieces[i].Tr == null) continue;
+                Vector3 p = _pieces[i].Tr.position;
+                min = Vector3.Min(min, p);
+                max = Vector3.Max(max, p);
+            }
+            return new Vector2(max.x - min.x, max.z - min.z).magnitude;
+        }
+
+        private float SampleGroundY(Vector3 pos)
+        {
+            // IMPORTANT: In Flat locations (home, forest, rocks), LocationGrounding.TryPutOnTheGround
+            // returns `pos` unchanged! Always seed `y` with `_fallbackGroundY` so pieces land on
+            // real terrain (y≈0) instead of freezing at their mid-air spawn altitude.
+            Vector3 probe = new Vector3(pos.x, _fallbackGroundY, pos.z);
+            if (_locCtrl != null)
+            {
+                Vector3 g = _locCtrl.TryPutOnTheGround(probe);
+                return g.y;
+            }
+            return _fallbackGroundY;
+        }
+
+        private void Update()
+        {
+            if (_allSettled || _pieces.Count == 0) return;
+            float dt = Mathf.Clamp(Time.deltaTime, 0.001f, 0.04f);
+            bool anyActive = false;
+
+            for (int i = 0; i < _pieces.Count; i++)
+            {
+                PieceState p = _pieces[i];
+                if (p.Settled || p.Tr == null) continue;
+
+                p.Vel.y -= 16.5f * dt;
+                Vector3 next = p.Tr.position + p.Vel * dt;
+                p.Tr.Rotate(p.AngVelDeg * dt, Space.World);
+
+                float floorY = p.GroundY + p.HalfHeight;
+                if (next.y <= floorY)
+                {
+                    p.GroundY = SampleGroundY(next);
+                    floorY = p.GroundY + p.HalfHeight;
+                }
+
+                if (next.y <= floorY)
+                {
+                    next.y = floorY;
+                    if (Mathf.Abs(p.Vel.y) > 0.72f && p.Bounces < 3)
+                    {
+                        p.Vel.y = -p.Vel.y * 0.32f;
+                        p.Vel.x *= 0.62f;
+                        p.Vel.z *= 0.62f;
+                        p.AngVelDeg *= 0.48f;
+                        p.Bounces++;
+                    }
+                    else
+                    {
+                        p.Vel.y = 0f;
+                        float damp = Mathf.Exp(-8.5f * dt);
+                        p.Vel.x *= damp;
+                        p.Vel.z *= damp;
+                        p.AngVelDeg *= Mathf.Exp(-10.5f * dt);
+
+                        // Gently lay long detached legs horizontally on the grass instead of sticking upright
+                        if (p.LayFlatOnGround)
+                        {
+                            Vector3 e = p.Tr.eulerAngles;
+                            float yaw = e.y;
+                            Quaternion flatRot = Quaternion.Euler(0f, yaw, 90f);
+                            p.Tr.rotation = Quaternion.Slerp(p.Tr.rotation, flatRot, 1f - Mathf.Exp(-10f * dt));
+                        }
+
+                        if (p.Vel.x * p.Vel.x + p.Vel.z * p.Vel.z < 0.004f && p.AngVelDeg.sqrMagnitude < 12f)
+                        {
+                            p.Settled = true;
+                        }
+                    }
+                }
+
+                p.Tr.position = next;
+                if (!p.Settled) anyActive = true;
+            }
+
+            if (!anyActive) _allSettled = true;
         }
     }
 }

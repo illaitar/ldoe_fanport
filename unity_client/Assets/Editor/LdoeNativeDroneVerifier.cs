@@ -300,21 +300,50 @@ public static class LdoeNativeDroneVerifier
 
             object scoutModel = GetMember(_scout, "Model");
             InvokeHit(scoutModel, 500, pPos, player, 8);
+            object crabModel = GetMember(_crab, "Model");
+            InvokeHit(crabModel, 500, pPos, player, 8);
             _stage = 4;
             _stageStart = now;
         }
-        else if (_stage == 4 && now - _stageStart >= 1.3)
+        else if (_stage == 4 && now - _stageStart >= 0.35)
         {
-            object scoutModel = GetMember(_scout, "Model");
-            object flightAnim = GetMember(_scout, "FlightAnim");
-            bool isDead = (bool)(GetMember(scoutModel, "IsDead") ?? false);
-            string sState = GetMember(_scout, "AiState")?.ToString();
-            float crashAlt = flightAnim != null ? Convert.ToSingle(GetMember(flightAnim, "CurrentVisualAltitude") ?? 99f) : 99f;
-            _chkScoutCrashDeath = isDead && sState == "Dead" && crashAlt <= 0.30f;
-            _log.AppendLine($"[DEATH] ScoutDead={isDead} State={sState} CrashAlt={crashAlt:F2}m Ok={_chkScoutCrashDeath}");
+            Vector3 sMid = (Vector3)(GetMember(_scout, "DebrisCentroid") ?? Vector3.zero);
+            CaptureLookAt(sMid, new Vector3(-6.2f, 6.8f, -6.2f), "native_drone_04a_base01_shatter_burst.png");
+            _stage = 5;
+        }
+        else if (_stage == 5)
+        {
+            bool scoutSettled = (bool)(GetMember(_scout, "DebrisSettled") ?? false);
+            bool crabSettled = (bool)(GetMember(_crab, "DebrisSettled") ?? false);
+            if (!(scoutSettled && crabSettled) && (now - _stageStart < 4.0)) return;
 
-            Vector3 sPos = (Vector3)(GetMember(_scout, "VisualWorldPosition") ?? Vector3.zero);
-            CaptureLookAt(sPos + Vector3.up * 0.3f, new Vector3(-5.5f, 6.0f, -5.5f), "native_drone_04_base01_crashed.png");
+            object scoutModel = GetMember(_scout, "Model");
+            object crabModel = GetMember(_crab, "Model");
+            bool isDead = (bool)(GetMember(scoutModel, "IsDead") ?? false);
+            bool crabDead = (bool)(GetMember(crabModel, "IsDead") ?? false);
+            string sState = GetMember(_scout, "AiState")?.ToString();
+            int scoutDebris = Convert.ToInt32(GetMember(_scout, "SpawnedDebrisCount") ?? 0);
+            float scoutSpread = Convert.ToSingle(GetMember(_scout, "DebrisSpreadMeters") ?? 0f);
+            float scoutMinY = Convert.ToSingle(GetMember(_scout, "DebrisMinY") ?? 0f);
+            float scoutMaxY = Convert.ToSingle(GetMember(_scout, "DebrisMaxY") ?? 99f);
+            int crabDebris = Convert.ToInt32(GetMember(_crab, "SpawnedDebrisCount") ?? 0);
+            float crabSpread = Convert.ToSingle(GetMember(_crab, "DebrisSpreadMeters") ?? 0f);
+            float crabMinY = Convert.ToSingle(GetMember(_crab, "DebrisMinY") ?? 0f);
+            float crabMaxY = Convert.ToSingle(GetMember(_crab, "DebrisMaxY") ?? 99f);
+            Vector3 scoutBase = (Vector3)(GetMember(_scout, "VisualWorldPosition") ?? Vector3.zero);
+            Vector3 crabBase = (Vector3)(GetMember(_crab, "VisualWorldPosition") ?? Vector3.zero);
+            bool groundedOk = scoutMaxY <= scoutBase.y + 0.35f && crabMaxY <= crabBase.y + 0.35f;
+
+            _chkScoutCrashDeath = isDead && crabDead && sState == "Dead" &&
+                                  scoutDebris >= 5 && scoutSpread >= 1.0f &&
+                                  crabDebris >= 8 && crabSpread >= 1.0f &&
+                                  groundedOk;
+            _log.AppendLine($"[SHATTER] ScoutDead={isDead} Debris={scoutDebris} Spread={scoutSpread:F2}m Y=[{scoutMinY:F2}..{scoutMaxY:F2}] Settled={scoutSettled} | CrabDead={crabDead} Debris={crabDebris} Spread={crabSpread:F2}m Y=[{crabMinY:F2}..{crabMaxY:F2}] Settled={crabSettled} GroundedOk={groundedOk} Ok={_chkScoutCrashDeath}");
+
+            Vector3 sPos = (Vector3)(GetMember(_scout, "DebrisCentroid") ?? Vector3.zero);
+            Vector3 cPos = (Vector3)(GetMember(_crab, "DebrisCentroid") ?? Vector3.zero);
+            CaptureLookAt(sPos + Vector3.up * 0.1f, new Vector3(-5.8f, 6.8f, -5.8f), "native_drone_04_base01_crashed.png");
+            CaptureLookAt(cPos + Vector3.up * 0.1f, new Vector3(-6.2f, 7.2f, -6.2f), "native_drone_05_base01_crab_shattered.png");
 
             bool allPass = _exceptions == 0 && _errors == 0 &&
                            _chkSpawned && _chkFlightJitter && _chkCrabIk &&
