@@ -8,6 +8,7 @@ using UnityEditor.AddressableAssets;
 using UnityEditor.AddressableAssets.Build;
 using UnityEditor.AddressableAssets.Settings;
 using UnityEditor.AddressableAssets.Settings.GroupSchemas;
+using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 using UnityEngine.AddressableAssets.ResourceLocators;
@@ -523,5 +524,151 @@ public static class LdoeAddressablesBuilder
         Debug.Log($"[LdoeAddressablesBuilder] Addressables rebuilt in {result.Duration:F1}s -> {result.OutputPath}");
 
         RebuildMacOSPlayerOnly();
+    }
+
+    [MenuItem("LDOE/7. Build iOS Addressables + Export Xcode Project")]
+    public static void BuildiOSXcodeProject()
+    {
+        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.iOS)
+        {
+            Debug.Log("[LdoeAddressablesBuilder] Switching active build target to iOS...");
+            if (!EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.iOS, BuildTarget.iOS))
+            {
+                throw new Exception("[LdoeAddressablesBuilder] Failed to switch active build target to iOS. Is iOS Build Support installed?");
+            }
+        }
+
+        EnsureSdfFontAtlasesAlpha8ForIOS();
+        ConfigureiOSPlayerSettings();
+
+        AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.Settings;
+        if (settings == null)
+        {
+            SetupAddressables();
+            settings = AddressableAssetSettingsDefaultObject.Settings;
+        }
+        settings.BuildAddressablesWithPlayerBuild = AddressableAssetSettings.PlayerBuildOption.DoNotBuildWithPlayer;
+
+        AddressableAssetSettings.CleanPlayerContent(settings.ActivePlayerDataBuilder);
+        AddressableAssetSettings.BuildPlayerContent(out AddressablesPlayerBuildResult addrResult);
+        if (!string.IsNullOrEmpty(addrResult.Error))
+        {
+            throw new Exception("[LdoeAddressablesBuilder] iOS Addressables build failed: " + addrResult.Error);
+        }
+        Debug.Log($"[LdoeAddressablesBuilder] iOS Addressables built in {addrResult.Duration:F1}s -> {addrResult.OutputPath}");
+
+        ExportiOSXcodeProjectOnly();
+    }
+
+    [MenuItem("LDOE/8. Fast Export iOS Xcode Project (Reuse iOS Addressables)")]
+    public static void ExportiOSXcodeProjectOnly()
+    {
+        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.iOS)
+        {
+            if (!EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.iOS, BuildTarget.iOS))
+            {
+                throw new Exception("[LdoeAddressablesBuilder] Failed to switch active build target to iOS.");
+            }
+        }
+
+        ConfigureiOSPlayerSettings();
+
+        string outPath = Environment.GetEnvironmentVariable("LDOE_IOS_XCODE_OUT");
+        if (string.IsNullOrEmpty(outPath))
+        {
+            outPath = "/tmp/ldoe_ios_xcode";
+        }
+        Directory.CreateDirectory(Path.GetDirectoryName(outPath));
+
+        BuildPlayerOptions options = new BuildPlayerOptions
+        {
+            scenes = new[] { "Assets/Scenes/Start.unity" },
+            locationPathName = outPath,
+            target = BuildTarget.iOS,
+            options = BuildOptions.None
+        };
+
+        BuildReport report = BuildPipeline.BuildPlayer(options);
+        if (report.summary.result != BuildResult.Succeeded)
+        {
+            throw new Exception($"[LdoeAddressablesBuilder] iOS Xcode export failed: {report.summary.result}, errors={report.summary.totalErrors}");
+        }
+
+        Debug.Log($"[LdoeAddressablesBuilder] SUCCESS! Exported iOS Xcode project at {outPath} ({report.summary.totalSize / (1024 * 1024)} MB, {report.summary.totalTime.TotalSeconds:F1}s)");
+    }
+
+    private static void ConfigureiOSPlayerSettings()
+    {
+        PlayerSettings.productName = "Last Day on Earth";
+        PlayerSettings.companyName = "Illaitar";
+        PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, "com.illaitar.ldoe");
+        PlayerSettings.bundleVersion = "1.55.2";
+
+        string buildNum = Environment.GetEnvironmentVariable("LDOE_IOS_BUILD_NUMBER");
+        PlayerSettings.iOS.buildNumber = string.IsNullOrEmpty(buildNum) ? "1" : buildNum;
+
+        PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP);
+        PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.iOS, ManagedStrippingLevel.Minimal);
+        PlayerSettings.SetArchitecture(NamedBuildTarget.iOS, 1);
+        PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.iOS, true);
+
+        PlayerSettings.iOS.targetOSVersionString = "15.0";
+        PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK;
+        PlayerSettings.iOS.appleEnableAutomaticSigning = true;
+        PlayerSettings.iOS.appleDeveloperTeamID = "736N9CRYS5";
+        PlayerSettings.iOS.deferSystemGesturesMode = UnityEngine.iOS.SystemGestureDeferMode.All;
+        PlayerSettings.iOS.hideHomeButton = false;
+
+        PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
+        PlayerSettings.allowedAutorotateToPortrait = false;
+        PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
+        PlayerSettings.allowedAutorotateToLandscapeLeft = true;
+        PlayerSettings.allowedAutorotateToLandscapeRight = true;
+
+        Texture2D iconTex = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Texture2D/AppIcon_LDOE.png");
+        if (iconTex != null)
+        {
+            PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { iconTex }, IconKind.Any);
+        }
+    }
+
+    private static void EnsureSdfFontAtlasesAlpha8ForIOS()
+    {
+        string[] atlasPaths =
+        {
+            "Assets/Texture2D/DigitalDisplayRegular-ODEO SDF Atlas.png",
+            "Assets/Texture2D/NotoSansCJKsc-Regular_SDF Atlas.png",
+            "Assets/Texture2D/NotoSansCJKsc-Regular_SDF Atlas_0.png",
+            "Assets/Texture2D/NotoSansThai_Condensed SDF Atlas.png",
+            "Assets/Texture2D/NotoSansThai_Condensed SDF Atlas_0.png",
+            "Assets/Texture2D/RobotoCondensed-Bold SDF Atlas.png",
+            "Assets/Texture2D/RobotoCondensed-Regular SDF Atlas.png",
+            "Assets/Texture2D/RobotoCondensed-Regular SDF Atlas_0.png",
+            "Assets/Texture2D/SlotMachineBoard Atlas.png",
+        };
+
+        bool anyChanged = false;
+        foreach (string path in atlasPaths)
+        {
+            TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) continue;
+
+            TextureImporterPlatformSettings iosPlat = importer.GetPlatformTextureSettings("iPhone");
+            if (!iosPlat.overridden || iosPlat.format != TextureImporterFormat.Alpha8 || iosPlat.textureCompression != TextureImporterCompression.Uncompressed)
+            {
+                iosPlat.overridden = true;
+                iosPlat.format = TextureImporterFormat.Alpha8;
+                iosPlat.textureCompression = TextureImporterCompression.Uncompressed;
+                iosPlat.maxTextureSize = 2048;
+                importer.SetPlatformTextureSettings(iosPlat);
+                importer.SaveAndReimport();
+                anyChanged = true;
+                Debug.Log($"[LdoeAddressablesBuilder] Set iPhone Alpha8 on SDF atlas: {path}");
+            }
+        }
+        if (anyChanged)
+        {
+            AssetDatabase.SaveAssets();
+        }
     }
 }

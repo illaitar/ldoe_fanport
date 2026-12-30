@@ -89,6 +89,7 @@ namespace Assets.Core.Manager
         public static int GetDeviceDefaultFps(Player player, References references)
         {
             if (Platform.CurrentLdoePlatform == LdoePlatform.Pc
+                || Application.platform == RuntimePlatform.IPhonePlayer
                 || Application.platform == RuntimePlatform.OSXPlayer
                 || Application.platform == RuntimePlatform.OSXEditor
                 || Application.platform == RuntimePlatform.WindowsPlayer
