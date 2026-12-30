@@ -9,6 +9,7 @@ using System.Text;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 [InitializeOnLoad]
 public static class LdoeNativeDroneVerifier
@@ -41,8 +42,16 @@ public static class LdoeNativeDroneVerifier
     private static bool _chkDroneDamagedPlayer;
     private static bool _chkScoutCrashDeath;
     private static bool _chkArenaAndAk47;
+    private static bool _chkPlayerRealShoot;
     private static bool _chkBuildingNoFly;
     private static bool _capturedMidBurst;
+    private static Component _diagAttackCtrl;
+    private static int _shootHpBeforeBtn;
+    private static int _shootDurBeforeBtn;
+    private static int _shootHpAfterBtn;
+    private static int _shootDurAfterBtn;
+    private static int _shootHpBeforeSpace;
+    private static bool _capturedPlayerFiring;
 
     static LdoeNativeDroneVerifier()
     {
@@ -76,8 +85,9 @@ public static class LdoeNativeDroneVerifier
             _battle = null;
             _scoutHullPosSamples.Clear();
             _scoutHullEulerSamples.Clear();
-            _chkSpawned = _chkFlightJitter = _chkCrabIk = _chkHitAndSquadAlert = _chkDroneDamagedPlayer = _chkScoutCrashDeath = _chkArenaAndAk47 = _chkBuildingNoFly = false;
+            _chkSpawned = _chkFlightJitter = _chkCrabIk = _chkHitAndSquadAlert = _chkDroneDamagedPlayer = _chkScoutCrashDeath = _chkArenaAndAk47 = _chkPlayerRealShoot = _chkBuildingNoFly = false;
             _capturedMidBurst = false;
+            _capturedPlayerFiring = false;
             _log.Clear();
             Application.logMessageReceived += OnLog;
             _log.AppendLine("=== LDOE NATIVE DRONES IN STARTING LOCATIONS VERIFICATION ===");
@@ -288,13 +298,14 @@ public static class LdoeNativeDroneVerifier
                 _playerHpBeforeCombat = Convert.ToInt32(GetMember(player, "Health") ?? 100);
 
                 Vector3 scoutPos = (Vector3)(GetMember(scoutModel, "Position") ?? scoutWPos);
-                Vector3 engagePos = scoutPos + new Vector3(-1.5f, 0f, -4.5f);
+                // Place player at ~4.4m clear LoS from Scout and verify REAL AK-47 shooting via BOTH Attack button AND Spacebar!
+                Vector3 engagePos = scoutPos + new Vector3(-1.2f, 0f, -4.0f);
                 int obsMask = LayerMask.GetMask("Obstacle");
                 Vector3[] candidateOffsets = {
-                    new Vector3(-1.5f, 0f, -4.5f),
-                    new Vector3( 3.2f, 0f, -3.5f),
-                    new Vector3( 0.0f, 0f, -5.2f),
-                    new Vector3( 4.5f, 0f,  0.0f)
+                    new Vector3(-1.2f, 0f, -4.0f),
+                    new Vector3( 2.8f, 0f, -3.2f),
+                    new Vector3( 0.0f, 0f, -4.2f),
+                    new Vector3( 4.0f, 0f,  0.0f)
                 };
                 for (int ci = 0; ci < candidateOffsets.Length; ci++)
                 {
@@ -314,20 +325,123 @@ public static class LdoeNativeDroneVerifier
                 var setPosM = player.GetType().GetMethod("SetPosition", new[] { typeof(Vector3), typeof(bool), typeof(bool), typeof(bool) });
                 setPosM?.Invoke(player, new object[] { engagePos, true, true, true });
 
-                int hpBefore = Convert.ToInt32(GetMember(scoutModel, "Health") ?? 0);
-                InvokeHit(scoutModel, 12, engagePos, player, 8 /* HitSource.Player */);
-                int hpAfter = Convert.ToInt32(GetMember(scoutModel, "Health") ?? 0);
-                int hitsRecv = Convert.ToInt32(GetMember(_scout, "HitsReceived") ?? 0);
-                string sState = GetMember(_scout, "AiState")?.ToString();
-                string cState = GetMember(_crab, "AiState")?.ToString();
-                _chkHitAndSquadAlert = hpAfter < hpBefore && hitsRecv >= 1 &&
-                                       (sState == "Combat" || sState == "AimTelegraph") &&
-                                       cState != "Patrol";
-                _log.AppendLine($"[COMBAT_INIT] ScoutHP {hpBefore}->{hpAfter} Hits={hitsRecv} ScoutState={sState} CrabState={cState} Ok={_chkHitAndSquadAlert}");
-
-                _stage = 3;
+                _stage = 22;
                 _stageStart = now;
             }
+        }
+        else if (_stage == 22 && now - _stageStart >= 0.45)
+        {
+            object player = GetMember(_battle, "Character");
+            object scoutModel = GetMember(_scout, "Model");
+            object crabModel = GetMember(_crab, "Model");
+            SetCharacterHp(scoutModel, 40.0);
+            SetCharacterHp(crabModel, 40.0);
+            _shootHpBeforeBtn = Convert.ToInt32(GetMember(scoutModel, "Health") ?? 0) + Convert.ToInt32(GetMember(crabModel, "Health") ?? 0);
+            _shootDurBeforeBtn = Convert.ToInt32(GetMember(GetMember(player, "WeaponStack"), "Durability") ?? -1);
+            _diagAttackCtrl = FindAttackController();
+            if (_diagAttackCtrl != null)
+            {
+                var ped = new PointerEventData(EventSystem.current) { pointerId = -1 };
+                _diagAttackCtrl.GetType().GetMethod("OnPointerDown", BindingFlags.Public | BindingFlags.Instance)?.Invoke(_diagAttackCtrl, new object[] { ped });
+            }
+            _stage = 23;
+            _stageStart = now;
+        }
+        else if (_stage == 23)
+        {
+            double dt = now - _stageStart;
+            if (!_capturedPlayerFiring && dt >= 0.14)
+            {
+                _capturedPlayerFiring = true;
+                object player = GetMember(_battle, "Character");
+                Vector3 pPos = (Vector3)(GetMember(player, "Position") ?? Vector3.zero);
+                Vector3 sPos = (Vector3)(GetMember(_scout, "VisualWorldPosition") ?? pPos);
+                Vector3 dLine = pPos - sPos; dLine.y = 0f;
+                Vector3 perp = dLine.sqrMagnitude > 0.01f ? new Vector3(-dLine.z, 0f, dLine.x).normalized : Vector3.right;
+                CaptureLookAt((pPos + sPos) * 0.5f + Vector3.up * 0.85f, perp * 5.4f + Vector3.up * 8.2f, "native_drone_07c_player_ak47_firing.png");
+            }
+            if (dt < 0.24) return;
+
+            if (_diagAttackCtrl != null)
+            {
+                var pedUp = new PointerEventData(EventSystem.current) { pointerId = -1 };
+                _diagAttackCtrl.GetType().GetMethod("OnPointerUp", BindingFlags.Public | BindingFlags.Instance)?.Invoke(_diagAttackCtrl, new object[] { pedUp });
+            }
+            object p2 = GetMember(_battle, "Character");
+            object sm2 = GetMember(_scout, "Model");
+            object cm2 = GetMember(_crab, "Model");
+            _shootHpAfterBtn = Convert.ToInt32(GetMember(sm2, "Health") ?? 0) + Convert.ToInt32(GetMember(cm2, "Health") ?? 0);
+            _shootDurAfterBtn = Convert.ToInt32(GetMember(GetMember(p2, "WeaponStack"), "Durability") ?? -1);
+
+            // Restore both drones to 40 HP before testing Spacebar burst so both survive for turret combat & no-fly tests
+            SetCharacterHp(sm2, 40.0);
+            SetCharacterHp(cm2, 40.0);
+            _shootHpBeforeSpace = Convert.ToInt32(GetMember(sm2, "Health") ?? 0) + Convert.ToInt32(GetMember(cm2, "Health") ?? 0);
+
+            // Now press Spacebar input pipeline (InputModel.Battle.Attack)
+            object inputCtrl = GetMember(gm, "InputController");
+            object inputModel = GetMember(inputCtrl, "InputModel");
+            object downSrc = GetMember(GetMember(GetMember(inputModel, "Battle"), "Attack"), "ButtonDownEventSource");
+            downSrc?.GetType().GetMethod("CallDefault", BindingFlags.Public | BindingFlags.Instance, null, Type.EmptyTypes, null)?.Invoke(downSrc, null);
+
+            _stage = 24;
+            _stageStart = now;
+        }
+        else if (_stage == 24 && now - _stageStart >= 0.24)
+        {
+            object inputCtrl = GetMember(gm, "InputController");
+            object inputModel = GetMember(inputCtrl, "InputModel");
+            object upSrc = GetMember(GetMember(GetMember(inputModel, "Battle"), "Attack"), "ButtonUpEventSource");
+            upSrc?.GetType().GetMethod("CallDefault", BindingFlags.Public | BindingFlags.Instance, null, Type.EmptyTypes, null)?.Invoke(upSrc, null);
+
+            object player = GetMember(_battle, "Character");
+            object scoutModel = GetMember(_scout, "Model");
+            object crabModel = GetMember(_crab, "Model");
+            int hpAfterSpace = Convert.ToInt32(GetMember(scoutModel, "Health") ?? 0) + Convert.ToInt32(GetMember(crabModel, "Health") ?? 0);
+            int durAfterSpace = Convert.ToInt32(GetMember(GetMember(player, "WeaponStack"), "Durability") ?? -1);
+
+            // Verify Spacebar binding exists on Battle/Attack action & AttackController UI is enabled/visible
+            bool spaceBound = false;
+            try
+            {
+                object controls = GetMember(inputCtrl, "Controls");
+                object battleMap = GetMember(controls, "Battle");
+                object atkAction = GetMember(battleMap, "Attack");
+                var bindings = GetMember(atkAction, "bindings") as IEnumerable;
+                if (bindings != null)
+                {
+                    foreach (object b in bindings)
+                    {
+                        string path = GetMember(b, "path") as string ?? "";
+                        if (path.IndexOf("space", StringComparison.OrdinalIgnoreCase) >= 0) { spaceBound = true; break; }
+                    }
+                }
+            }
+            catch { }
+
+            bool uiActive = _diagAttackCtrl != null &&
+                            (bool)(GetMember(_diagAttackCtrl, "IsEnable") ?? false) &&
+                            (bool)(GetMember(_diagAttackCtrl, "IsVisible") ?? false);
+            bool btnShotOk = _shootHpAfterBtn < _shootHpBeforeBtn && _shootDurAfterBtn < _shootDurBeforeBtn;
+            bool spaceShotOk = hpAfterSpace < _shootHpBeforeSpace && durAfterSpace < _shootDurAfterBtn;
+            _chkPlayerRealShoot = uiActive && spaceBound && btnShotOk && spaceShotOk;
+
+            int sHits = Convert.ToInt32(GetMember(_scout, "HitsReceived") ?? 0);
+            int cHits = Convert.ToInt32(GetMember(_crab, "HitsReceived") ?? 0);
+            int hitsRecv = sHits + cHits;
+            string sState = GetMember(_scout, "AiState")?.ToString();
+            string cState = GetMember(_crab, "AiState")?.ToString();
+            _chkHitAndSquadAlert = hitsRecv >= 2 &&
+                                   (sState == "Combat" || sState == "AimTelegraph") &&
+                                   cState != "Patrol";
+
+            _log.AppendLine($"[PLAYER_AK47_SHOOT] UIActive={uiActive} SpaceBound={spaceBound} | ButtonBurst: DronesHP {_shootHpBeforeBtn}->{_shootHpAfterBtn}, AkDur {_shootDurBeforeBtn}->{_shootDurAfterBtn} (ok={btnShotOk}) | SpaceBurst: DronesHP {_shootHpBeforeSpace}->{hpAfterSpace}, AkDur {_shootDurAfterBtn}->{durAfterSpace} (ok={spaceShotOk}) | Ok={_chkPlayerRealShoot}");
+            _log.AppendLine($"[COMBAT_INIT] RealGunfire Hits={hitsRecv}(S={sHits},C={cHits}) ScoutState={sState} CrabState={cState} Ok={_chkHitAndSquadAlert}");
+
+            SetCharacterHp(player, 100.0);
+            _playerHpBeforeCombat = Convert.ToInt32(GetMember(player, "Health") ?? 100);
+            _stage = 3;
+            _stageStart = now;
         }
         else if (_stage == 3)
         {
@@ -342,7 +456,7 @@ public static class LdoeNativeDroneVerifier
                 Vector3 perp = lineDir.sqrMagnitude > 0.01f ? new Vector3(-lineDir.z, 0f, lineDir.x).normalized : Vector3.right;
                 CaptureLookAt((pMid + sMid) * 0.5f + Vector3.up * 0.9f, perp * 5.2f + Vector3.up * 8.5f, "native_drone_08_turret_fire_action.png");
             }
-            if (now - _stageStart < 3.0) return;
+            if (now - _stageStart < 4.0) return;
 
             object player = GetMember(_battle, "Character");
             int playerHpNow = Convert.ToInt32(GetMember(player, "Health") ?? 100);
@@ -453,10 +567,32 @@ public static class LdoeNativeDroneVerifier
             CaptureLookAt(sWreck + Vector3.up * 0.25f, new Vector3(-3.0f, 3.6f, -3.0f), "native_drone_06_base01_scout_wreck_closeup.png");
 
             bool allPass = _exceptions == 0 && _errors == 0 &&
-                           _chkSpawned && _chkArenaAndAk47 && _chkFlightJitter && _chkCrabIk &&
+                           _chkSpawned && _chkArenaAndAk47 && _chkPlayerRealShoot && _chkFlightJitter && _chkCrabIk &&
                            _chkHitAndSquadAlert && _chkDroneDamagedPlayer && _chkBuildingNoFly && _chkScoutCrashDeath;
             Finish(allPass);
         }
+    }
+
+    private static void SetCharacterHp(object charModel, double hp)
+    {
+        try
+        {
+            object stats = GetMember(charModel, "Stats");
+            object hpRes = stats?.GetType().GetProperty("Item")?.GetValue(stats, new object[] { "health" });
+            hpRes?.GetType().GetMethod("SetAmount")?.Invoke(hpRes, new object[] { hp });
+        }
+        catch { }
+    }
+
+    private static Component FindAttackController()
+    {
+        var all = UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        for (int i = 0; i < all.Length; i++)
+        {
+            if (all[i] != null && all[i].GetType().Name == "AttackController")
+                return all[i];
+        }
+        return null;
     }
 
     private static float ComputePositionSpan(List<Vector3> pts)
@@ -536,7 +672,7 @@ public static class LdoeNativeDroneVerifier
         _log.AppendLine();
         _log.AppendLine($"SUMMARY: {(allPass ? "ALL_PASS" : "FAILED")}");
         _log.AppendLine($"Exceptions={_exceptions} Errors={_errors}");
-        _log.AppendLine($"Spawned={_chkSpawned} ArenaAndAK47={_chkArenaAndAk47} FlightJitter={_chkFlightJitter} CrabIK={_chkCrabIk} HitAndSquadAlert={_chkHitAndSquadAlert} DroneDamagedPlayer={_chkDroneDamagedPlayer} BuildingNoFly={_chkBuildingNoFly} ScoutCrashDeath={_chkScoutCrashDeath}");
+        _log.AppendLine($"Spawned={_chkSpawned} ArenaAndAK47={_chkArenaAndAk47} PlayerRealShoot={_chkPlayerRealShoot} FlightJitter={_chkFlightJitter} CrabIK={_chkCrabIk} HitAndSquadAlert={_chkHitAndSquadAlert} DroneDamagedPlayer={_chkDroneDamagedPlayer} BuildingNoFly={_chkBuildingNoFly} ScoutCrashDeath={_chkScoutCrashDeath}");
         File.WriteAllText(ReportPath, _log.ToString());
         if (File.Exists(SentinelPath)) File.Delete(SentinelPath);
         _active = false;
