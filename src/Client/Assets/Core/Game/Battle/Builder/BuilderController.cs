@@ -1021,15 +1021,20 @@ namespace Assets.Core.Game.Battle.Builder
         // PORTED_RVA: 0x4bf7f60
         public void DeselectStructure(bool deselectView = true)
         {
+            if (_selectedStructureController == null)
+            {
+                return;
+            }
+
+            BattleController.BattleUiController.Container.FollowPointer.StopFollow();
+            BattleController.BattleUiController.Container.BuildButtonsController.Hide();
+
             if (deselectView)
             {
                 SetSelectedStructureView(false);
             }
 
             SetSelectedStructure(null);
-
-            BattleController.BattleUiController.Container.FollowPointer.StopFollow();
-            BattleController.BattleUiController.Container.BuildButtonsController.Hide();
         }
 
         // PORTED_RVA: 0x4bfa28c
@@ -1284,44 +1289,52 @@ namespace Assets.Core.Game.Battle.Builder
         // PORTED_RVA: 0x4bfbfe8
         public void StartBuilding(StructureView structureView, bool firstTime)
         {
-            if (!BuilderMode || structureView == null)
+            DeselectStructure(true);
+            if (structureView == null)
+            {
+                return;
+            }
+
+            if (firstTime)
+            {
+                Vector2 screenPixel = new Vector2(_screenCenter.x * Screen.width, _screenCenter.y * Screen.height);
+                BuilderSelector selector = ScreenSelection(screenPixel, structureView.StructureType, StructureType.None, false);
+                _startCoords = selector.FreeCoords;
+            }
+
+            if (!_startCoords.HasValue)
             {
                 return;
             }
 
             BuilderGrid grid = _grids[structureView.StructureType];
-            Vector2 screenPixel = new Vector2(_screenCenter.x * Screen.width, _screenCenter.y * Screen.height);
-            BuilderSelector selector = ScreenSelection(screenPixel, structureView.StructureType, 0, false);
+            var suitable = grid.GetSuitableCellCoordsAndRotation(structureView, _startCoords.Value);
+            BuilderCellCoords? targetCoords = suitable.IsRight
+                ? (BuilderCellCoords?)suitable.AsRight.Item1
+                : grid.GetFreeCellCoords(_startCoords.Value);
+            int rotationIndex = suitable.IsRight ? suitable.AsRight.Item2 : 0;
 
-            BuilderCellCoords startCoords;
-            if (selector.FreeCoords.HasValue)
+            if (!targetCoords.HasValue)
             {
-                startCoords = selector.FreeCoords.Value;
-            }
-            else if (selector.DirectCoords.HasValue)
-            {
-                startCoords = selector.DirectCoords.Value;
-            }
-            else
-            {
-                startCoords = grid.ClampCellCoords(default);
+                return;
             }
 
-            var suitable = grid.GetSuitableCellCoordsAndRotation(structureView, startCoords);
-            int rotationIndex = 0;
-            if (suitable.IsRight)
-            {
-                startCoords = suitable.AsRight.Item1;
-                rotationIndex = suitable.AsRight.Item2;
-            }
-
-            CreateDraft(structureView, startCoords, null, rotationIndex);
+            _selectCoords = targetCoords.Value;
+            DestroyDraft();
+            CreateDraft(structureView, _selectCoords, null, rotationIndex);
         }
 
         // PORTED_RVA: 0x4bfc398
         public void CompleteBuilding(IBuilding model, StructureView structureView, int rotationIndex = 0)
         {
-            CompleteBuildingByCoords(model, structureView, _selectCoords, rotationIndex);
+            BuilderGrid grid = _grids[structureView.StructureType];
+            grid.AddStructure(model, structureView, _selectCoords, rotationIndex);
+            DestroyDraft();
+            FlexGrass(structureView, _selectCoords, rotationIndex, true);
+            if (AffectsRoof(structureView))
+            {
+                MarkToUpdateRoof();
+            }
         }
 
         // PORTED_RVA: 0x4bf5984

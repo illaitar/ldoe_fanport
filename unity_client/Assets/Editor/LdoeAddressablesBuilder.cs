@@ -560,6 +560,40 @@ public static class LdoeAddressablesBuilder
         ExportiOSXcodeProjectOnly();
     }
 
+    [MenuItem("LDOE/7b. Incremental Rebuild iOS Addressables + Export Xcode Project")]
+    public static void BuildiOSAddressablesIncrementalAndExport()
+    {
+        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.iOS)
+        {
+            Debug.Log("[LdoeAddressablesBuilder] Switching active build target to iOS...");
+            if (!EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.iOS, BuildTarget.iOS))
+            {
+                throw new Exception("[LdoeAddressablesBuilder] Failed to switch active build target to iOS.");
+            }
+        }
+
+        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+        EnsureSdfFontAtlasesAlpha8ForIOS();
+        ConfigureiOSPlayerSettings();
+
+        AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.Settings;
+        if (settings == null)
+        {
+            SetupAddressables();
+            settings = AddressableAssetSettingsDefaultObject.Settings;
+        }
+        settings.BuildAddressablesWithPlayerBuild = AddressableAssetSettings.PlayerBuildOption.DoNotBuildWithPlayer;
+
+        AddressableAssetSettings.BuildPlayerContent(out AddressablesPlayerBuildResult addrResult);
+        if (!string.IsNullOrEmpty(addrResult.Error))
+        {
+            throw new Exception("[LdoeAddressablesBuilder] iOS Addressables incremental build failed: " + addrResult.Error);
+        }
+        Debug.Log($"[LdoeAddressablesBuilder] iOS Addressables incrementally rebuilt in {addrResult.Duration:F1}s -> {addrResult.OutputPath}");
+
+        ExportiOSXcodeProjectOnly();
+    }
+
     [MenuItem("LDOE/8. Fast Export iOS Xcode Project (Reuse iOS Addressables)")]
     public static void ExportiOSXcodeProjectOnly()
     {

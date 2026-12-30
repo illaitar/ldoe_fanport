@@ -256,6 +256,9 @@ namespace Core.Manager.GameLoader.GameLoadSteps
             }
         }
 
+        internal static readonly global::System.Collections.Generic.HashSet<string> LegacyDefaultBoolFlags =
+            new global::System.Collections.Generic.HashSet<string>(global::System.StringComparer.Ordinal);
+
         private static void PatchLegacyPlayerInit(global::System.Collections.Generic.IDictionary<string, object> repositories)
         {
             global::System.Collections.Generic.HashSet<string> flagsToEnable = new global::System.Collections.Generic.HashSet<string>(global::System.StringComparer.Ordinal)
@@ -274,25 +277,37 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                     bfMat = lazyBf.Materialize();
                 }
                 if (bfMat is global::System.Collections.Generic.IDictionary<string, object> bfRoot
-                    && bfRoot.TryGetValue("0", out object bf0Raw)
-                    && bf0Raw is global::System.Collections.Generic.IDictionary<string, object> bf0
-                    && bf0.TryGetValue("flags", out object flagsObj)
-                    && flagsObj is global::System.Collections.Generic.IList<object> allFlags)
+                    && bfRoot.TryGetValue("0", out object bf0Raw))
                 {
-                    for (int i = 0; i < allFlags.Count; i++)
+                    if (bf0Raw is global::System.Func<global::System.Collections.Generic.IDictionary<string, object>> bf0Loader)
                     {
-                        if (allFlags[i] is string flag
-                            && flag.StartsWith("mstone_", global::System.StringComparison.Ordinal)
-                            && flag != "mstone_ui_trophy_road_available"
-                            && flag != "mstone_event_trophy_road_available"
-                            && !flag.Contains("settlement")
-                            && !flag.Contains("expedition")
-                            && !flag.Contains("mercenary"))
+                        bf0Raw = bf0Loader();
+                    }
+                    if (bf0Raw is global::System.Collections.Generic.IDictionary<string, object> bf0
+                        && bf0.TryGetValue("flags", out object flagsObj)
+                        && flagsObj is global::System.Collections.Generic.IList<object> allFlags)
+                    {
+                        for (int i = 0; i < allFlags.Count; i++)
                         {
-                            flagsToEnable.Add(flag);
+                            if (allFlags[i] is string flag
+                                && flag.StartsWith("mstone_", global::System.StringComparison.Ordinal)
+                                && flag != "mstone_ui_trophy_road_available"
+                                && flag != "mstone_event_trophy_road_available"
+                                && !flag.Contains("settlement")
+                                && !flag.Contains("expedition")
+                                && !flag.Contains("mercenary"))
+                            {
+                                flagsToEnable.Add(flag);
+                            }
                         }
                     }
                 }
+            }
+
+            LegacyDefaultBoolFlags.Clear();
+            foreach (string flag in flagsToEnable)
+            {
+                LegacyDefaultBoolFlags.Add(flag);
             }
 
             global::System.Collections.Generic.Dictionary<string, object> playerRoot = MaterializeSection(repositories, "player");
@@ -762,6 +777,67 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                 {
                     MakeDict("type", "level", "requirement", MakeDict("type", "level", "level", 2L), "priority", 10L, "description", "act_1_ui_lvl_requirement_description")
                 };
+            }
+
+            global::System.Collections.Generic.Dictionary<string, object> builderFurnitures = MaterializeSection(repositories, "builder_furnitures");
+            if (builderFurnitures != null)
+            {
+                if (builderFurnitures.TryGetValue("furniture_chest_4", out object chestDescObj)
+                    && chestDescObj is global::System.Collections.Generic.Dictionary<string, object> chestDesc)
+                {
+                    chestDesc["build_requirement"] = MakeDict("type", "level", "level", 2L);
+                }
+
+                string[] starterWorkbenches = new[] { "workbench_bonfire", "workbench_gardenbed", "workbench_watercatcher" };
+                for (int i = 0; i < starterWorkbenches.Length; i++)
+                {
+                    if (builderFurnitures.TryGetValue(starterWorkbenches[i], out object wbObj)
+                        && wbObj is global::System.Collections.Generic.Dictionary<string, object> wbDesc)
+                    {
+                        wbDesc["build_requirement"] = MakeDict("type", "true");
+                    }
+                }
+            }
+
+            global::System.Collections.Generic.Dictionary<string, object> builderGrades = MaterializeSection(repositories, "builder_grades");
+            if (builderGrades != null)
+            {
+                string[] freeWoodGrades = new[]
+                {
+                    "wood_foundation",
+                    "wood_simple_wall",
+                    "wood_door_wall",
+                    "wood_window_wall",
+                    "cultist_wood_foundation"
+                };
+                for (int i = 0; i < freeWoodGrades.Length; i++)
+                {
+                    if (builderGrades.TryGetValue(freeWoodGrades[i], out object gradeObj)
+                        && gradeObj is global::System.Collections.Generic.Dictionary<string, object> gradeDesc)
+                    {
+                        gradeDesc["build_requirement"] = MakeDict("type", "true");
+                    }
+                }
+            }
+
+            global::System.Collections.Generic.Dictionary<string, object> gradeViews = MaterializeSection(repositories, "grade_views");
+            if (gradeViews != null)
+            {
+                string[] freeWoodViews = new[]
+                {
+                    "wood_foundation",
+                    "wood_simple_wall",
+                    "wood_door_wall",
+                    "wood_window_wall"
+                };
+                for (int i = 0; i < freeWoodViews.Length; i++)
+                {
+                    if (gradeViews.TryGetValue(freeWoodViews[i], out object gvObj)
+                        && gvObj is global::System.Collections.Generic.Dictionary<string, object> gvDesc)
+                    {
+                        gvDesc["builder_requirement"] = MakeDict("type", "true");
+                    }
+                }
             }
 
             // Classic CB Radio: unlocked at Level 6

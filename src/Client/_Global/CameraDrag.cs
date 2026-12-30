@@ -74,8 +74,8 @@ public class CameraDrag : MonoBehaviour, IGMPointsCameraDrag
         _gamepadSettings = manager.References.GamepadSettings;
         _target = transform;
         _uiFrameModelView = _gameManager.ModelView.UiFrameModelView;
-        _uiFrameModelView.OnDrawOnlyUpperUi += OnEnableUiFrame;
-        _uiFrameModelView.OnDrawAll += OnDisableUiFrame;
+        _uiFrameModelView.OnDrawAll += OnEnableUiFrame;
+        _uiFrameModelView.OnDrawOnlyUpperUi += OnDisableUiFrame;
         _cameraTransitionsController = new CameraTransitionsController();
         _cameraTransitionsController.TransitionRun += OnCameraTransitionRun;
         _cameraTransitionsController.TransitionBreak += OnCameraTransitionBreak;
@@ -434,8 +434,8 @@ public class CameraDrag : MonoBehaviour, IGMPointsCameraDrag
         _loadingCamera.DetachFromStack(Camera);
         _cameraTransitionsController.TransitionRun -= OnCameraTransitionRun;
         _cameraTransitionsController.TransitionBreak -= OnCameraTransitionBreak;
-        _uiFrameModelView.OnDrawOnlyUpperUi -= OnEnableUiFrame;
-        _uiFrameModelView.OnDrawAll -= OnDisableUiFrame;
+        _uiFrameModelView.OnDrawAll -= OnEnableUiFrame;
+        _uiFrameModelView.OnDrawOnlyUpperUi -= OnDisableUiFrame;
     }
 
     // PORTED_RVA: 0x44b9328
