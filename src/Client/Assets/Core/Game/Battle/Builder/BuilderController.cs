@@ -100,6 +100,7 @@ namespace Assets.Core.Game.Battle.Builder
         private bool _updateRoofRequest;
         private bool _showRoofMinimap;
         private bool _showRoof;
+        private bool _roofHiddenByPlayerInside;
         private ILocationAction _delayBuilder;
         private HashSet<string> _buildingFilterList;
         private BuilderRoofChecker _roofJob;
@@ -154,6 +155,11 @@ namespace Assets.Core.Game.Battle.Builder
         {
             // PORTED_RVA: 0x4bf44c4
             get => _showRoof;
+        }
+
+        public bool IsRoofVisuallyEnabled
+        {
+            get => _roofRenderer != null && _roofGroup >= 0 && _roofRenderer.IsGroupEnabled(_roofGroup);
         }
 
         public bool BuilderMode { get; private set; }
@@ -271,7 +277,6 @@ namespace Assets.Core.Game.Battle.Builder
             _builderLayerMask = 1 << LayerMask.NameToLayer("BuilderCollider");
             _groundPlane = new Plane(Vector3.up, Vector3.zero);
             _showRoofMinimap = LocationModel.Description.ShowRoofMinimap;
-            _showRoof = true;
 
             LoadBuilderSetup();
             _locationController.BlockedSlots.Init();
@@ -698,6 +703,7 @@ namespace Assets.Core.Game.Battle.Builder
 
             if (!BuilderMode)
             {
+                UpdateRoofPlayerVisibility();
                 return;
             }
 
@@ -803,6 +809,7 @@ namespace Assets.Core.Game.Battle.Builder
             }
 
             BuilderMode = builderMode;
+            LogBuilderState(builderMode ? "ChangeBuilderMode(enter)" : "ChangeBuilderMode(exit)");
             ChangeBuilderModeInModel(builderMode);
 
             var cameraSystem = BattleController.CameraSystemController;
@@ -843,10 +850,70 @@ namespace Assets.Core.Game.Battle.Builder
 
                 StopBuildAnimation();
                 ChangeCategorySelectable((_, __) => SelectableType.Show);
+                RestoreAllStructuresVisualState();
                 RemoveListeners();
             }
 
             BuilderModeChange?.Invoke();
+            LogBuilderState(builderMode ? "ChangeBuilderMode(enter-done)" : "ChangeBuilderMode(exit-done)");
+        }
+
+        private void RestoreAllStructuresVisualState()
+        {
+            BuilderGrid[] allGrids =
+            {
+                BuilderGridFoundation,
+                BuilderGridWall,
+                BuilderGridFurniture,
+                BuilderGridWallDecor
+            };
+
+            for (int i = 0; i < allGrids.Length; i++)
+            {
+                BuilderGrid grid = allGrids[i];
+                if (grid?.Grid == null)
+                {
+                    continue;
+                }
+
+                foreach (BuilderStructureControllerBase structure in grid.Grid.Values)
+                {
+                    if (structure == null || structure.Container == null)
+                    {
+                        continue;
+                    }
+
+                    structure.ShowStructure();
+                    structure.SetVisible(true);
+                    if (!structure.CanBeSelected()
+                        && structure.Container.SelectorCollider != null
+                        && structure.Container.SelectorCollider.TriggerCollider != null)
+                    {
+                        structure.Container.SelectorCollider.TriggerCollider.enabled = false;
+                    }
+                }
+            }
+
+            bool effectiveRoof = _showRoof && !_roofHiddenByPlayerInside;
+            HideFurnitureUnderRoof(effectiveRoof);
+        }
+
+        internal void LogBuilderState(string reason)
+        {
+            var dialogs = _manager?.ModelView?.DialogsModel;
+            string currentDialog = dialogs != null ? dialogs.CurrentDialogId : "";
+            string currentOverlay = dialogs != null ? dialogs.CurrentOverlayDialogId : "";
+            int overlayCount = dialogs != null ? dialogs.OpenedOverlayDialogsCount : 0;
+            var uiState = BattleController?.BattleUiModelView?.UiSelection?.Item;
+            var builderUi = BattleController?.BattleUiController?.Container?.BuilderUiController;
+            var closeBtn = builderUi?.Container?.CloseButton;
+            bool closeActive = closeBtn != null && closeBtn.gameObject.activeInHierarchy;
+            bool closeInteractable = closeBtn != null && closeBtn.interactable;
+            string tabId = _builderTabSelection?.Item?.Description?.Id ?? "none";
+
+            RuntimeFileLogger.WriteEvent(
+                "BUILDER",
+                $"{reason} | mode={BuilderMode} ui={uiState} tab={tabId} dlg='{currentDialog}' overlay='{currentOverlay}'({overlayCount}) closeBtn=({closeActive},{closeInteractable}) draft={HasDraft} sel={_selectedStructureController != null} moved={HasMovedStructure} roof=(show={_showRoof},inside={_roofHiddenByPlayerInside},tiles={_roof?.Count ?? 0})");
         }
 
         // PORTED_RVA: 0x4bf9304
@@ -1183,9 +1250,12 @@ namespace Assets.Core.Game.Battle.Builder
             BuilderGrid grid = _grids[_movedSourceStructureController.StructureView.StructureType];
             grid.MoveStructure(_movedSourceCoords.Value, _selectCoords);
             SetSelectedStructure(_movedSourceStructureController);
+            _selectedStructureController.SetVisible(true);
             _selectedStructureController.SetPosition(grid.GetGridCellPosition(_selectCoords));
 
-            int newRotation = _draftStructureController.Container.RotationIndex;
+            int newRotation = _draftStructureController != null
+                ? _draftStructureController.Container.RotationIndex
+                : _movedSourceRotation;
             RotateStructure(_selectedStructureController.Container, newRotation, true);
             TryRotateModel(_selectedStructureController.Building, newRotation);
 
@@ -1290,7 +1360,7 @@ namespace Assets.Core.Game.Battle.Builder
         public void StartBuilding(StructureView structureView, bool firstTime)
         {
             DeselectStructure(true);
-            if (structureView == null)
+            if (!BuilderMode || structureView == null)
             {
                 return;
             }
@@ -1377,9 +1447,17 @@ namespace Assets.Core.Game.Battle.Builder
                 return;
             }
 
+            StructureView currentView = selectedStructureController.GetCurrentStructureView();
+            if (currentView == null)
+            {
+                return;
+            }
+
             BuilderCellCoords coords = GetViewCoords(selectedStructureController.Building);
+            int rotationIndex = selectedStructureController.Container.RotationIndex;
             BuilderGrid grid = _grids[selectedStructureController.StructureView.StructureType];
             grid.RemoveStructure(coords, false);
+            grid.AddStructure(selectedStructureController.Building, currentView, coords, rotationIndex);
             SelectStructure(coords, grid);
             _manager.ModelView.BuilderModeModelView.CallBuildingUpgrade(selectedStructureController.Building.Description.Id);
         }
@@ -1387,6 +1465,7 @@ namespace Assets.Core.Game.Battle.Builder
         // PORTED_RVA: 0x4bfc9c0
         public void UpdateWall()
         {
+            MarkToUpdateRoof();
         }
 
         // PORTED_RVA: 0x4bfc9c4
@@ -1614,8 +1693,11 @@ namespace Assets.Core.Game.Battle.Builder
             BattleController.BattleUiController.Container.BuildButtonsController.Hide();
 
             _draftStructureController.SetDraft(false);
+            if (_draftStructureController.Container != null && _draftStructureController.Container.RotatorController != null)
+            {
+                _draftStructureController.Container.RotatorController.OnRotateComplete -= RotatorControllerRotateComplete;
+            }
             _draftStructureController.DestroyObject();
-            _draftStructureController.Container.RotatorController.OnRotateComplete -= RotatorControllerRotateComplete;
             _draftStructureController = null;
             _manager.ModelView.BuilderModeModelView.DraftedStructure = null;
             DraftDestroyed?.Invoke();
@@ -1643,22 +1725,22 @@ namespace Assets.Core.Game.Battle.Builder
 
             _roofRenderer = new RepeatedMeshRenderer();
             int roofLayer = GetRoofLayer(defaultLayer);
-            _roofGroup = _roofRenderer.CreateGroup(_showRoof);
+            _roofGroup = _roofRenderer.CreateGroup(false);
             _roofBatch = _roofRenderer.CreateBatch(
                 _roofGroup,
                 meshFilter.sharedMesh,
                 0,
                 BuilderContainer.RoofDefaultMaterial,
                 roofLayer,
-                ShadowCastingMode.On,
-                true,
+                ShadowCastingMode.Off,
+                false,
                 RoofRenderCellSize);
 
             MinimapIconController minimapIcon = roofPrefab.GetComponentInChildren<MinimapIconController>(true);
             if (minimapIcon != null && minimapIcon.TryGetComponent(out MeshFilter iconMeshFilter) && iconMeshFilter.sharedMesh != null && minimapIcon.TryGetComponent(out MeshRenderer iconRenderer) && iconRenderer.sharedMaterial != null)
             {
                 _roofMinimapIconTemplate = minimapIcon;
-                _roofMinimapGroup = _roofRenderer.CreateGroup(CanShowRoofMinimapIcon());
+                _roofMinimapGroup = _roofRenderer.CreateGroup(_showRoofMinimap);
                 _roofMinimapBatch = _roofRenderer.CreateBatch(
                     _roofMinimapGroup,
                     iconMeshFilter.sharedMesh,
@@ -1669,6 +1751,9 @@ namespace Assets.Core.Game.Battle.Builder
                     false,
                     RoofRenderCellSize);
             }
+
+            ShowRoof(_showRoofMinimap);
+            UpdateRoofMinimapIconsVisible(CanShowRoofMinimapIcon());
         }
 
         // PORTED_RVA: 0x4bfe074
@@ -1703,26 +1788,80 @@ namespace Assets.Core.Game.Battle.Builder
         public void ShowRoof(bool show)
         {
             _showRoof = show;
-            _roofRenderer?.SetGroupEnabled(_roofGroup, show);
-            HideFurnitureUnderRoof(show);
+            _roofHiddenByPlayerInside = !BuilderMode && _showRoof && IsPlayerUnderRoof();
+            bool effectiveShow = _showRoof && !_roofHiddenByPlayerInside;
+            _roofRenderer?.SetGroupEnabled(_roofGroup, effectiveShow);
+            HideFurnitureUnderRoof(effectiveShow);
+        }
+
+        private void UpdateRoofPlayerVisibility()
+        {
+            if (!_showRoof)
+            {
+                _roofHiddenByPlayerInside = false;
+                return;
+            }
+
+            bool inside = IsPlayerUnderRoof();
+            if (inside == _roofHiddenByPlayerInside)
+            {
+                return;
+            }
+
+            _roofHiddenByPlayerInside = inside;
+            bool effectiveShow = _showRoof && !_roofHiddenByPlayerInside;
+            _roofRenderer?.SetGroupEnabled(_roofGroup, effectiveShow);
+            HideFurnitureUnderRoof(effectiveShow);
+        }
+
+        public bool IsPositionUnderRoof(Vector3 worldPosition)
+        {
+            if (_roof == null || _roof.Count == 0 || BuilderGridWall == null || LocationModel?.Description == null)
+            {
+                return false;
+            }
+
+            BuilderCellCoords coords = LocationModel.Description.RealPointToGrid(worldPosition);
+            (int, int) key = BuilderGrid.GetRoofGridKeyByFurnitureCoords(coords, BuilderGridWall);
+            return _roof.ContainsKey(key);
+        }
+
+        private bool IsPlayerUnderRoof()
+        {
+            if (_roof == null || _roof.Count == 0 || BattleController == null || BattleController.Character == null)
+            {
+                return false;
+            }
+
+            Vector3 pos = BattleController.Characters != null
+                && BattleController.Characters.TryGetValue(BattleController.Character, out var characterController)
+                && characterController != null
+                && characterController.CachedTransform != null
+                ? characterController.CachedTransform.position
+                : BattleController.Character.Position;
+            return IsPositionUnderRoof(pos);
         }
 
         // PORTED_RVA: 0x4bfea0c
         public bool IsUnderMinimapRoof(Vector3 worldPosition)
         {
-            if (_roof == null || _roof.Count == 0 || BuilderGridWall == null)
+            if (!_showRoofMinimap || BuilderGridWall == null)
             {
                 return false;
             }
 
-            BuilderCellCoords coords = BuilderGridWall.GetGridCellCoords(worldPosition);
-            return _roof.ContainsKey(BuilderGridWall.Key(coords));
+            if (_updateRoofRequest || _updateRoofProcess)
+            {
+                return true;
+            }
+
+            return IsPositionUnderRoof(worldPosition);
         }
 
         // PORTED_RVA: 0x4bfe5d0
         private void HideFurnitureUnderRoof(bool roofEnabled)
         {
-            if (BuilderGridFurniture == null)
+            if (BuilderGridFurniture == null || BuilderGridWall == null)
             {
                 return;
             }
@@ -1730,14 +1869,17 @@ namespace Assets.Core.Game.Battle.Builder
             foreach (var pair in BuilderGridFurniture.Grid)
             {
                 BuilderStructureControllerBase controller = pair.Value;
-                if (!controller.StructureView.HideByRoof)
+                if (controller == null || controller.StructureView == null || !controller.StructureView.HideByRoof)
                 {
                     continue;
                 }
 
-                (int, int) key = BuilderGrid.GetRoofGridKeyByFurnitureCoords(new BuilderCellCoords(pair.Key.Item1, pair.Key.Item2), BuilderGridWall);
-                bool active = !roofEnabled || !_roof.ContainsKey(key);
-                controller.SetVisible(active);
+                BuilderCellCoords coords = controller.Building != null
+                    ? new BuilderCellCoords(controller.Building.X, controller.Building.Y)
+                    : new BuilderCellCoords(pair.Key.Item1, pair.Key.Item2);
+                (int, int) key = BuilderGrid.GetRoofGridKeyByFurnitureCoords(coords, BuilderGridWall);
+                bool hide = roofEnabled && _roof != null && _roof.ContainsKey(key);
+                controller.HideByTheRoof(hide);
             }
         }
 
@@ -1795,7 +1937,7 @@ namespace Assets.Core.Game.Battle.Builder
                 }
             }
 
-            HideFurnitureUnderRoof(_showRoof);
+            ShowRoof(_showRoof);
             UpdateRoofMinimapIconsVisible(CanShowRoofMinimapIcon());
         }
 
@@ -1925,14 +2067,23 @@ namespace Assets.Core.Game.Battle.Builder
         // PORTED_RVA: 0x4bfb184
         private void RotateStructure(BuilderStructureContainer structureContainer, int rotationIndex, bool instant)
         {
+            if (structureContainer == null)
+            {
+                return;
+            }
+
             structureContainer.RotationIndex = rotationIndex;
-            if (structureContainer.Rotations.Count <= rotationIndex)
+            if (structureContainer.Rotations.Count <= rotationIndex || rotationIndex < 0)
             {
                 structureContainer.RotationIndex = 0;
             }
 
-            BuilderGrid grid = _grids[_draftStructureController.StructureView.StructureType];
-            Quaternion gridRot = grid.GetGridCellRotation(_selectCoords);
+            BuilderStructureControllerBase activeStructure = _draftStructureController ?? _selectedStructureController;
+            Quaternion gridRot = activeStructure != null
+                && activeStructure.StructureView != null
+                && _grids.TryGetValue(activeStructure.StructureView.StructureType, out BuilderGrid grid)
+                ? grid.GetGridCellRotation(_selectCoords)
+                : Quaternion.identity;
             Quaternion targetRot = gridRot * GetStructureRotation(structureContainer);
             structureContainer.RotatorController.SetRotation(targetRot.eulerAngles.y, instant, 5f);
         }
@@ -1950,14 +2101,23 @@ namespace Assets.Core.Game.Battle.Builder
         // PORTED_RVA: 0x4bfc430
         private void TurnStructure(BuilderStructureContainer structureContainer, bool instant)
         {
+            if (structureContainer == null)
+            {
+                return;
+            }
+
             structureContainer.RotationIndex++;
             if (structureContainer.RotationIndex >= structureContainer.Rotations.Count)
             {
                 structureContainer.RotationIndex = 0;
             }
 
-            BuilderGrid grid = _grids[_draftStructureController.StructureView.StructureType];
-            Quaternion gridRot = grid.GetGridCellRotation(_selectCoords);
+            BuilderStructureControllerBase activeStructure = _draftStructureController ?? _selectedStructureController;
+            Quaternion gridRot = activeStructure != null
+                && activeStructure.StructureView != null
+                && _grids.TryGetValue(activeStructure.StructureView.StructureType, out BuilderGrid grid)
+                ? grid.GetGridCellRotation(_selectCoords)
+                : Quaternion.identity;
             Quaternion targetRot = gridRot * GetStructureRotation(structureContainer);
             structureContainer.RotatorController.SetRotation(targetRot.eulerAngles.y, instant, 5f);
         }

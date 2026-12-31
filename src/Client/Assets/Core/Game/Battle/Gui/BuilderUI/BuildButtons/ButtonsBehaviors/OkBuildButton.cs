@@ -60,7 +60,10 @@ namespace Assets.Core.Game.Battle.Gui.BuilderUI.BuildButtons.ButtonsBehaviors
             if (check == ECheckBuilding.OK)
             {
                 BuilderController.CompleteBuilding(building, structureView, rotationIndex);
-                TryRepeatBuild(structureView);
+                if (BuilderController.BuilderMode)
+                {
+                    TryRepeatBuild(structureView);
+                }
                 PlayBuildSound(structureView);
                 BuilderController.LocationModel.BuilderModel.BuilderEventsDispatcher.CallBuildingBuilt(building.Description.Id);
                 SendBuildLogs(structureView, paymentResult);
@@ -82,7 +85,10 @@ namespace Assets.Core.Game.Battle.Gui.BuilderUI.BuildButtons.ButtonsBehaviors
             if (BuilderController.CheckTranslateBuildingInModel(structureView, rotationIndex)
                 && await BuilderController.TryCompleteBuildingTranslateInModel(structureView, rotationIndex))
             {
-                BuilderController.CompleteMoving();
+                if (BuilderController.BuilderMode)
+                {
+                    BuilderController.CompleteMoving();
+                }
                 BuilderController.LocationModel.BuilderModel.BuilderEventsDispatcher.CallBuildingMoved(structureView.Id);
                 PlayBuildSound(structureView);
             }
@@ -126,7 +132,7 @@ namespace Assets.Core.Game.Battle.Gui.BuilderUI.BuildButtons.ButtonsBehaviors
         // PORTED_RVA: 0x4cc281c
         private void TryRepeatBuild(StructureView structureView)
         {
-            if (BuilderController.CheckBuildingPrice(structureView))
+            if (BuilderController.BuilderMode && BuilderController.CheckBuildingPrice(structureView))
             {
                 BuilderController.StartBuilding(structureView, false);
             }

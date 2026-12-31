@@ -23,7 +23,10 @@ namespace Assets.Core.Game.Battle.Pets
             _undefinedGenderColor = undefinedGenderColor;
             _stack = (ChildPetInventoryStack)Stack;
             _stack.OnColorChanged += OnColorChanged;
-            SetViewParameters(_stack.Gender, Manager.References.PetColorsView[_stack.Color].MaterialIndex);
+            int materialIndex = Manager.References.PetColorsView != null && Manager.References.PetColorsView.ContainsKey(_stack.Color)
+                ? Manager.References.PetColorsView[_stack.Color].MaterialIndex
+                : 0;
+            SetViewParameters(_stack.Gender, materialIndex);
             Animator.Play("movement_sit_idle");
         }
 
@@ -32,26 +35,67 @@ namespace Assets.Core.Game.Battle.Pets
         {
             if (oldColor != newColor)
             {
-                SetViewParameters(_stack.Gender, Manager.References.PetColorsView[_stack.Color].MaterialIndex);
+                int materialIndex = Manager.References.PetColorsView != null && Manager.References.PetColorsView.ContainsKey(_stack.Color)
+                    ? Manager.References.PetColorsView[_stack.Color].MaterialIndex
+                    : 0;
+                SetViewParameters(_stack.Gender, materialIndex);
             }
         }
 
         // PORTED_RVA: 0x4a7fa0c
         private void SetViewParameters(int gender, int propertiesIndex)
         {
+            if (GenerationContainer == null || Renderer == null)
+            {
+                return;
+            }
+
             DogMaterialProperties properties = GetProperties(propertiesIndex);
-            BundleLoader loader = Manager.LoadManager.GetLoader(LoaderType.Other);
             MaterialPropertyBlock block = new MaterialPropertyBlock();
-            block.SetColor("_Color", _undefinedGenderColor ? GenerationContainer.UndefinedGenderColor : GenerationContainer.DogGenderColors[gender]);
-            block.SetTexture("_MainTex", loader.Get<Texture2D>((string)properties.DogTextureAddressable.RuntimeKey));
-            block.SetTexture("_MaskTex", loader.Get<Texture2D>((string)properties.MaskTextureAddressable.RuntimeKey));
+            Color genderColor = !_undefinedGenderColor
+                && GenerationContainer.DogGenderColors != null
+                && gender >= 0
+                && gender < GenerationContainer.DogGenderColors.Count
+                ? GenerationContainer.DogGenderColors[gender]
+                : GenerationContainer.UndefinedGenderColor;
+            block.SetColor("_Color", genderColor);
+
+            if (properties != null)
+            {
+                BundleLoader loader = Manager.LoadManager.GetLoader(LoaderType.Other);
+                if (properties.DogTextureAddressable != null && properties.DogTextureAddressable.RuntimeKeyIsValid())
+                {
+                    Texture2D mainTex = loader.Get<Texture2D>((string)properties.DogTextureAddressable.RuntimeKey);
+                    if (mainTex != null)
+                    {
+                        block.SetTexture("_MainTex", mainTex);
+                    }
+                }
+
+                if (properties.MaskTextureAddressable != null && properties.MaskTextureAddressable.RuntimeKeyIsValid())
+                {
+                    Texture2D maskTex = loader.Get<Texture2D>((string)properties.MaskTextureAddressable.RuntimeKey);
+                    if (maskTex != null)
+                    {
+                        block.SetTexture("_MaskTex", maskTex);
+                    }
+                }
+            }
+
             Renderer.SetPropertyBlock(block);
         }
 
         // PORTED_RVA: 0x4a7fd1c
         protected override DogMaterialProperties GetProperties(int propertiesIndex)
         {
-            return GenerationContainer.PuppiesSkinMaterialProperties[propertiesIndex];
+            var list = GenerationContainer?.PuppiesSkinMaterialProperties;
+            if (list == null || list.Count == 0)
+            {
+                return null;
+            }
+
+            int safeIndex = propertiesIndex >= 0 && propertiesIndex < list.Count ? propertiesIndex : 0;
+            return list[safeIndex];
         }
 
         // PORTED_RVA: 0x4a7fd7c

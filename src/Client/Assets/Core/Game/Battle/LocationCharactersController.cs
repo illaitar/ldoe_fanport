@@ -356,27 +356,37 @@ namespace Assets.Core.Game.Battle
                 return Unit.unit;
             }
 
-            if (savePosition)
+            try
             {
-                character.InitPosition();
-            }
+                if (savePosition)
+                {
+                    character.InitPosition();
+                }
 
-            IEither<Unit, CharacterController> either = await GenerateAvatarViewAsync(character, cancellationToken, false);
-            if (either.IsLeft)
+                IEither<Unit, CharacterController> either = await GenerateAvatarViewAsync(character, cancellationToken, false);
+                if (either.IsLeft)
+                {
+                    cancellationToken.Cancel();
+                    _spawningCharacters.Remove(character);
+                    return Unit.unit;
+                }
+
+                CharacterController controller = either.AsRight;
+                controller.OnDead += OnCharacterDead;
+                CreateBattleContextForCharacter(character);
+                InnerAddCharacter(character, controller);
+                RegisterCharacterInSystems(controller);
+            }
+            catch (Exception ex)
             {
+                Debug.LogException(ex);
                 cancellationToken.Cancel();
                 _spawningCharacters.Remove(character);
-                return Unit.unit;
             }
 
-            CharacterController controller = either.AsRight;
-            controller.OnDead += OnCharacterDead;
-            CreateBattleContextForCharacter(character);
-            InnerAddCharacter(character, controller);
-            RegisterCharacterInSystems();
             return Unit.unit;
 
-            void RegisterCharacterInSystems()
+            void RegisterCharacterInSystems(CharacterController controller)
             {
                 if (CharactersCullingScheduler != null)
                 {

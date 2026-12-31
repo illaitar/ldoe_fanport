@@ -22,13 +22,49 @@ namespace Assets.Core.Game.Battle.Location.DogEnclosure
         protected override void InitDog()
         {
             CurrentGenerationData = DogViewHelper.GetPuppyGenerationData(_manager.Player.Context, _record.PetStack);
-            CharacterGenerationContainerSO generationContainer = _manager.GameSceneManager.CurrentScene.SceneController.CharacterGeneration.GenerationContainer;
-            List<DogMaterialProperties> materialProperties = generationContainer.PuppiesSkinMaterialProperties;
-            BundleLoader loader = _manager.LoadManager.GetLoader(LoaderType.Other);
+            CharacterGenerationContainerSO generationContainer = _manager?.GameSceneManager?.CurrentScene?.SceneController?.CharacterGeneration?.GenerationContainer;
             MaterialPropertyBlock propertyBlock = new MaterialPropertyBlock();
-            propertyBlock.SetColor(ColorProperty, generationContainer.DogGenderColors[CurrentGenerationData.Gender]);
-            propertyBlock.SetTexture(MainTex, loader.Get<Texture2D>((string)materialProperties[CurrentGenerationData.Color].DogTextureAddressable.RuntimeKey));
-            propertyBlock.SetTexture(MaskTex, loader.Get<Texture2D>((string)materialProperties[CurrentGenerationData.Color].MaskTextureAddressable.RuntimeKey));
+
+            if (generationContainer != null)
+            {
+                Color genderColor = generationContainer.DogGenderColors != null
+                    && CurrentGenerationData.Gender >= 0
+                    && CurrentGenerationData.Gender < generationContainer.DogGenderColors.Count
+                    ? generationContainer.DogGenderColors[CurrentGenerationData.Gender]
+                    : generationContainer.UndefinedGenderColor;
+                propertyBlock.SetColor(ColorProperty, genderColor);
+
+                List<DogMaterialProperties> materialProperties = generationContainer.PuppiesSkinMaterialProperties;
+                if (materialProperties != null && materialProperties.Count > 0)
+                {
+                    int safeColor = CurrentGenerationData.Color >= 0 && CurrentGenerationData.Color < materialProperties.Count
+                        ? CurrentGenerationData.Color
+                        : 0;
+                    DogMaterialProperties props = materialProperties[safeColor];
+                    if (props != null)
+                    {
+                        BundleLoader loader = _manager.LoadManager.GetLoader(LoaderType.Other);
+                        if (props.DogTextureAddressable != null && props.DogTextureAddressable.RuntimeKeyIsValid())
+                        {
+                            Texture2D mainTex = loader.Get<Texture2D>((string)props.DogTextureAddressable.RuntimeKey);
+                            if (mainTex != null)
+                            {
+                                propertyBlock.SetTexture(MainTex, mainTex);
+                            }
+                        }
+
+                        if (props.MaskTextureAddressable != null && props.MaskTextureAddressable.RuntimeKeyIsValid())
+                        {
+                            Texture2D maskTex = loader.Get<Texture2D>((string)props.MaskTextureAddressable.RuntimeKey);
+                            if (maskTex != null)
+                            {
+                                propertyBlock.SetTexture(MaskTex, maskTex);
+                            }
+                        }
+                    }
+                }
+            }
+
             _container.InitDogDraw(_parent, _spawnPoint);
             _container.SetMaterialProperties(propertyBlock);
         }

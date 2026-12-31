@@ -40,17 +40,35 @@ namespace Assets.Core.Game.Battle.Pets
         {
             renderer.sharedMesh = null;
             ReleaseCombinedResources();
+            if (_generationContainer == null)
+            {
+                return;
+            }
+
             try
             {
                 List<PartInfo> parts = GetMainParts(data.Body, data.Color).ToList();
                 parts.AddRange(GetAdditiveParts(data.Body).ToList());
                 if (data.Chest >= 0)
                 {
-                    parts.Add(GetChestPart(data.Chest));
+                    PartInfo? chestPart = GetChestPart(data.Chest);
+                    if (chestPart.HasValue)
+                    {
+                        parts.Add(chestPart.Value);
+                    }
                 }
                 if (data.Neck >= 0)
                 {
-                    parts.Add(GetNeckPart(data.Neck));
+                    PartInfo? neckPart = GetNeckPart(data.Neck);
+                    if (neckPart.HasValue)
+                    {
+                        parts.Add(neckPart.Value);
+                    }
+                }
+
+                if (parts.Count == 0)
+                {
+                    return;
                 }
 
                 List<(CharacterGenerationBodypartResourcesAsset, BodyPartMeshModifyData, TextureCombineData, bool)> partTuples =
@@ -63,9 +81,12 @@ namespace Assets.Core.Game.Battle.Pets
                 renderer.sharedMesh = mesh;
 
                 Material material = renderer.material;
-                Color color = undefinedGenderColor
-                    ? _generationContainer.UndefinedGenderColor
-                    : _generationContainer.DogGenderColors[data.Gender];
+                Color color = !undefinedGenderColor
+                    && _generationContainer.DogGenderColors != null
+                    && data.Gender >= 0
+                    && data.Gender < _generationContainer.DogGenderColors.Count
+                    ? _generationContainer.DogGenderColors[data.Gender]
+                    : _generationContainer.UndefinedGenderColor;
                 material.SetColor(MaskColorG, color);
                 KMBaker.ApplyTexturesToTargetMaterial(
                     material,
@@ -115,52 +136,91 @@ namespace Assets.Core.Game.Battle.Pets
         // PORTED_RVA: 0x4a7cba0
         private IEnumerable<PartInfo> GetMainParts(int body, int color)
         {
-            DogMaterialProperties properties = _generationContainer.DogsSkinMaterialProperties[color];
-            foreach (AssetReference assetRef in _generationContainer.DogBodypartsGroups[0].Bodyparts[body].Assets)
+            var groups = _generationContainer?.DogBodypartsGroups;
+            if (groups == null || groups.Count == 0 || groups[0].Bodyparts == null || body < 0 || body >= groups[0].Bodyparts.Count)
+            {
+                yield break;
+            }
+
+            DogMaterialProperties properties = null;
+            var skinList = _generationContainer.DogsSkinMaterialProperties;
+            if (skinList != null && skinList.Count > 0)
+            {
+                int safeColor = color >= 0 && color < skinList.Count ? color : 0;
+                properties = skinList[safeColor];
+            }
+
+            foreach (AssetReference assetRef in groups[0].Bodyparts[body].Assets)
             {
                 CharacterGenerationBodypartResourcesAsset asset =
                     LoadSourceAsset<CharacterGenerationBodypartResourcesAsset>(assetRef.RuntimeKey.ToString());
-                yield return new PartInfo(asset, BodyPartMeshModifyData.StandardMeshData, GetTextureData(asset, properties), false);
+                if (asset != null)
+                {
+                    yield return new PartInfo(asset, BodyPartMeshModifyData.StandardMeshData, GetTextureData(asset, properties), false);
+                }
             }
         }
 
         // PORTED_RVA: 0x4a7cc38
         private IEnumerable<PartInfo> GetAdditiveParts(int body)
         {
-            foreach (AssetReference assetRef in _generationContainer.DogBodypartsGroups[0].Bodyparts[body].AdditiveAssets)
+            var groups = _generationContainer?.DogBodypartsGroups;
+            if (groups == null || groups.Count == 0 || groups[0].Bodyparts == null || body < 0 || body >= groups[0].Bodyparts.Count)
+            {
+                yield break;
+            }
+
+            foreach (AssetReference assetRef in groups[0].Bodyparts[body].AdditiveAssets)
             {
                 CharacterGenerationBodypartResourcesAsset asset =
                     LoadSourceAsset<CharacterGenerationBodypartResourcesAsset>(assetRef.RuntimeKey.ToString());
-                yield return new PartInfo(asset, BodyPartMeshModifyData.StandardMeshData, GetTextureData(asset), false);
+                if (asset != null)
+                {
+                    yield return new PartInfo(asset, BodyPartMeshModifyData.StandardMeshData, GetTextureData(asset), false);
+                }
             }
         }
 
         // PORTED_RVA: 0x4a7ccc8
-        private PartInfo GetChestPart(int chest)
+        private PartInfo? GetChestPart(int chest)
         {
-            AssetReference assetRef = _generationContainer.DogBodypartsGroups[1].Bodyparts[chest].Assets[0];
+            var groups = _generationContainer?.DogBodypartsGroups;
+            if (groups == null || groups.Count <= 1 || groups[1].Bodyparts == null || chest < 0 || chest >= groups[1].Bodyparts.Count || groups[1].Bodyparts[chest].Assets == null || groups[1].Bodyparts[chest].Assets.Count == 0)
+            {
+                return null;
+            }
+
+            AssetReference assetRef = groups[1].Bodyparts[chest].Assets[0];
             CharacterGenerationBodypartResourcesAsset asset =
                 LoadSourceAsset<CharacterGenerationBodypartResourcesAsset>(assetRef.RuntimeKey.ToString());
-            return new PartInfo(asset, BodyPartMeshModifyData.StandardMeshData, GetTextureData(asset), false);
+            return asset != null ? (PartInfo?)new PartInfo(asset, BodyPartMeshModifyData.StandardMeshData, GetTextureData(asset), false) : null;
         }
 
         // PORTED_RVA: 0x4a7ce80
-        private PartInfo GetNeckPart(int neck)
+        private PartInfo? GetNeckPart(int neck)
         {
-            AssetReference assetRef = _generationContainer.DogBodypartsGroups[2].Bodyparts[neck].Assets[0];
+            var groups = _generationContainer?.DogBodypartsGroups;
+            if (groups == null || groups.Count <= 2 || groups[2].Bodyparts == null || neck < 0 || neck >= groups[2].Bodyparts.Count || groups[2].Bodyparts[neck].Assets == null || groups[2].Bodyparts[neck].Assets.Count == 0)
+            {
+                return null;
+            }
+
+            AssetReference assetRef = groups[2].Bodyparts[neck].Assets[0];
             CharacterGenerationBodypartResourcesAsset asset =
                 LoadSourceAsset<CharacterGenerationBodypartResourcesAsset>(assetRef.RuntimeKey.ToString());
-            return new PartInfo(asset, BodyPartMeshModifyData.StandardMeshData, GetTextureData(asset), false);
+            return asset != null ? (PartInfo?)new PartInfo(asset, BodyPartMeshModifyData.StandardMeshData, GetTextureData(asset), false) : null;
         }
 
         // PORTED_RVA: 0x4a7d224
         private TextureCombineData GetTextureData(CharacterGenerationBodypartResourcesAsset asset, DogMaterialProperties properties = null)
         {
             TextureCombineData data = default;
-            if (properties != null)
+            if (properties != null && properties.DogTextureAddressable != null && properties.DogTextureAddressable.RuntimeKeyIsValid())
             {
-                data.Main = LoadSourceAsset<Texture2D>((string)properties.DogTextureAddressable.RuntimeKey);
-                data.Mask = LoadSourceAsset<Texture2D>((string)properties.MaskTextureAddressable.RuntimeKey);
+                data.Main = LoadSourceAsset<Texture2D>((string)properties.DogTextureAddressable.RuntimeKey) ?? asset.Texture;
+                data.Mask = properties.MaskTextureAddressable != null && properties.MaskTextureAddressable.RuntimeKeyIsValid()
+                    ? LoadSourceAsset<Texture2D>((string)properties.MaskTextureAddressable.RuntimeKey) ?? asset.TextureMask
+                    : asset.TextureMask;
             }
             else
             {

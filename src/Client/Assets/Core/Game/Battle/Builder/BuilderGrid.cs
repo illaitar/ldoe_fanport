@@ -144,18 +144,28 @@ namespace Assets.Core.Game.Battle.Builder
         {
             foreach (var structure in Grid.Values)
             {
-                if (buildingFilterList.Count > 0 && !buildingFilterList.Contains(structure.Building.Description.Id))
+                if (buildingFilterList != null && buildingFilterList.Count > 0 && !buildingFilterList.Contains(structure.Building.Description.Id))
                 {
                     continue;
                 }
 
                 if (!structure.CanBeSelected())
                 {
-                    foreach (var renderer in structure.Container.Renderers)
+                    if (structure.Container.SchemeObject != null)
                     {
-                        renderer.sharedMaterial = structure.Container.DefaultMaterial;
+                        structure.Container.SchemeObject.SetActive(false);
                     }
 
+                    foreach (var renderer in structure.Container.Renderers)
+                    {
+                        renderer.gameObject.SetActive(true);
+                        if (structure.Container.DefaultMaterial != null)
+                        {
+                            renderer.sharedMaterial = structure.Container.DefaultMaterial;
+                        }
+                    }
+
+                    structure.SetTransparent(false);
                     structure.Container.SelectorCollider.TriggerCollider.enabled = false;
                     RegisterStructureReflectionRenderers(structure);
                 }

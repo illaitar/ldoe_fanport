@@ -67,7 +67,14 @@ namespace Assets.Core.Game.Battle.Pets
         // PORTED_RVA: 0x4a7eb64
         protected override DogMaterialProperties GetProperties(int propertiesIndex)
         {
-            return GenerationContainer.DogsSkinMaterialProperties[propertiesIndex];
+            var list = GenerationContainer?.DogsSkinMaterialProperties;
+            if (list == null || list.Count == 0)
+            {
+                return null;
+            }
+
+            int safeIndex = propertiesIndex >= 0 && propertiesIndex < list.Count ? propertiesIndex : 0;
+            return list[safeIndex];
         }
 
         // PORTED_RVA: 0x4a7ebc4

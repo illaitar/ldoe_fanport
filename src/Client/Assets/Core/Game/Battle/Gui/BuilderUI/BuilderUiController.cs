@@ -28,6 +28,8 @@ namespace Assets.Core.Game.Battle.Gui.BuilderUI
         private readonly Selection<string> _notify = new Selection<string>();
         private readonly Dictionary<string, BuilderUiTabControllerBase> _tabs = new Dictionary<string, BuilderUiTabControllerBase>();
         private readonly List<BuilderUiTabControllerBase> _tabControllers = new List<BuilderUiTabControllerBase>();
+        private bool _isEnabled;
+        private bool _isClosing;
 
         // PORTED_RVA: 0x4ca6f00
         public Selection<BuilderUiTabControllerBase> SelectedTab => _selectedTab;
@@ -131,8 +133,14 @@ namespace Assets.Core.Game.Battle.Gui.BuilderUI
         // PORTED_RVA: 0x4ca7cc8
         private void OnBuilderModeClose()
         {
+            _battleController?.BuilderController?.LogBuilderState($"OnBuilderModeClose(closing={_isClosing})");
             Reset();
-            OnCloseClick();
+            if (!_isClosing
+                && (_battleController.BattleUiModelView.UiSelection.Item != UiState.Main
+                    || _battleController.BuilderController.BuilderMode))
+            {
+                OnCloseClick();
+            }
         }
 
         // PORTED_RVA: 0x4ca7e68
@@ -156,6 +164,7 @@ namespace Assets.Core.Game.Battle.Gui.BuilderUI
                 return;
             }
 
+            _battleController?.BuilderController?.LogBuilderState("OnCancelPressed");
             _manager.InputController.InputModel.CommitSubmit();
             OnCloseClick();
         }
@@ -213,14 +222,29 @@ namespace Assets.Core.Game.Battle.Gui.BuilderUI
         // PORTED_RVA: 0x4ca7d80
         private void OnCloseClick()
         {
-            _manager.SoundManager.PlaySound("sounds_interface_main_click");
-            _battleController.BattleUiModelView.UiSelection.Item = UiState.Main;
-            _battleController.BuilderController.ChangeBuilderMode(false);
+            _battleController?.BuilderController?.LogBuilderState($"OnCloseClick(closing={_isClosing})");
+            if (_isClosing)
+            {
+                return;
+            }
+
+            _isClosing = true;
+            try
+            {
+                _manager.SoundManager.PlaySound("sounds_interface_main_click");
+                _battleController.BattleUiModelView.UiSelection.Item = UiState.Main;
+                _battleController.BuilderController.ChangeBuilderMode(false);
+            }
+            finally
+            {
+                _isClosing = false;
+            }
         }
 
         // PORTED_RVA: 0x4ca82b0
         public void Enable(bool state)
         {
+            _battleController?.BuilderController?.LogBuilderState($"BuilderUi.Enable({state}, prev={_isEnabled}, tabs={_tabs.Count})");
             if (state)
             {
                 _manager.Player.AddStateTrigger(PlayerStateTriggers.BuilderOpen);
@@ -231,10 +255,12 @@ namespace Assets.Core.Game.Battle.Gui.BuilderUI
             }
 
             Container.RootGo.SetSafeActive(state);
-            if (_tabs.Count == 0)
+            if (_tabs.Count == 0 || _isEnabled == state)
             {
                 return;
             }
+
+            _isEnabled = state;
 
             if (!state)
             {
