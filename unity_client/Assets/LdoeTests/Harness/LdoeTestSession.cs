@@ -72,6 +72,12 @@ namespace Ldoe.Tests.Harness
     {
         private static string _tempSaveDir;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            _tempSaveDir = null;
+        }
+
         public static GameManager GM => GameManager.Instance;
         public static string TempSaveDir => _tempSaveDir;
 
@@ -177,6 +183,50 @@ namespace Ldoe.Tests.Harness
                 return GM.Player.GlobalMapMovement.HomeLocationId;
             }
             return locationId;
+        }
+
+        public static IEnumerator WaitUntil(Func<bool> predicate, float timeoutSec, string description)
+        {
+            float deadline = Time.realtimeSinceStartup + timeoutSec;
+            while (Time.realtimeSinceStartup < deadline)
+            {
+                if (predicate())
+                {
+                    yield break;
+                }
+                yield return null;
+            }
+            Assert.Fail($"[LdoeTestSession] Timed out after {timeoutSec:F1}s waiting for: {description}");
+        }
+
+        public static IEnumerator ResetForTest()
+        {
+            if (GM == null || !GM.LoadCompleted)
+            {
+                yield break;
+            }
+
+            CloseDialogs();
+            BattleController bc = CurrentBattle;
+            if (bc != null && bc.BuilderController != null && bc.BuilderController.BuilderMode)
+            {
+                bc.BuilderController.ChangeBuilderMode(false);
+                yield return null;
+            }
+
+            var ch = GM.Player?.Character;
+            if (ch != null)
+            {
+                if (ch.IsDead)
+                {
+                    GM.Player.ReviveCharacter();
+                }
+                ch.Stats?["health"]?.SetAmount(100.0);
+                ch.Stats?["hunger"]?.SetAmount(100.0);
+                ch.Stats?["thirst"]?.SetAmount(100.0);
+            }
+
+            yield return WaitForSaveIdle();
         }
 
         public static IEnumerator WaitForSaveIdle(float timeoutSec = 5f)

@@ -24,7 +24,8 @@ namespace Ldoe.Tests.Regressions
         [UnityTest]
         public IEnumerator RoofAutoHide_AndBuilderOperations_KeepChestsVisibleAndInputBalanced()
         {
-            yield return LdoeTestSession.EnsureBooted("Base_01", 0);
+            yield return LdoeTestSession.EnsureBooted("home", 0);
+            yield return LdoeTestSession.ResetForTest();
 
             using (LogScope logs = new LogScope())
             {
@@ -203,7 +204,8 @@ namespace Ldoe.Tests.Regressions
         [UnityTest]
         public IEnumerator BuilderMode_StressCycles_InventoryTransition_ConfirmCancel_AndChestReplace()
         {
-            yield return LdoeTestSession.EnsureBooted("Base_01", 0);
+            yield return LdoeTestSession.EnsureBooted("home", 0);
+            yield return LdoeTestSession.ResetForTest();
 
             using (LogScope logs = new LogScope())
             {

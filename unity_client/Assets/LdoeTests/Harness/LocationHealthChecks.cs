@@ -24,6 +24,7 @@ namespace Ldoe.Tests.Harness
             float settleSeconds = 1.5f)
         {
             yield return LdoeTestSession.EnsureBooted();
+            yield return LdoeTestSession.ResetForTest();
 
             using (LogScope logs = new LogScope())
             {

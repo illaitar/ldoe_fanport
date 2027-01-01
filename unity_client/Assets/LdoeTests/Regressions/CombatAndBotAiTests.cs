@@ -13,7 +13,8 @@ namespace Ldoe.Tests.Regressions
         [UnityTest]
         public IEnumerator SpawnedBots_MoveAndAttackPlayer_WithoutAiFreezeOrFirearmNre()
         {
-            yield return LdoeTestSession.EnsureBooted("Base_01", 0);
+            yield return LdoeTestSession.EnsureBooted("home", 0);
+            yield return LdoeTestSession.ResetForTest();
 
             using (LogScope logs = new LogScope())
             {

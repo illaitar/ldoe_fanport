@@ -10,6 +10,12 @@ namespace Ldoe.Tests.Harness
     {
         private static string _runDir;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            _runDir = null;
+        }
+
         public static string RunDir
         {
             get
