@@ -6,7 +6,7 @@
   <ItemGroup>
     <Reference Include="Kefir.Framework.Legacy.Core"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Core.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Kefir.ENetCS"><HintPath>$(UnityPluginsDir)/Kefir.ENetCS.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Newtonsoft.Json"><HintPath>/Users/nik/Desktop/AI-Projects/ldoe/unity_client/Library/PackageCache/com.unity.nuget.newtonsoft-json@4dfd81071c64/Runtime/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(NewtonsoftJsonDll)</HintPath><Private>false</Private></Reference>
     <Reference Include="Kefir.Framework.Compiler"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Compiler.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>

@@ -3,7 +3,6 @@
     <AssemblyName>Client</AssemblyName>
     <RootNamespace>Client</RootNamespace>
     <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
-    <UnityMonoDir>/Users/nik/Applications/Unity/Hub/Editor/6000.3.29f1/Unity.app/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos</UnityMonoDir>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="mscorlib"><HintPath>$(UnityMonoDir)/mscorlib.dll</HintPath><Private>false</Private></Reference>
@@ -89,7 +88,7 @@
     <Reference Include="Core"><HintPath>$(UnityPluginsDir)/Core.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Kefir.Framework.Legacy.Utility.Config"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Legacy.Utility.Config.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Kefir.Unity.UIToolkitQuery"><HintPath>$(UnityPluginsDir)/Kefir.Unity.UIToolkitQuery.dll</HintPath><Private>false</Private></Reference>
-    <Reference Include="Newtonsoft.Json"><HintPath>/Users/nik/Desktop/AI-Projects/ldoe/unity_client/Library/PackageCache/com.unity.nuget.newtonsoft-json@4dfd81071c64/Runtime/Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(NewtonsoftJsonDll)</HintPath><Private>false</Private></Reference>
     <Reference Include="Kefir.Framework.Compiler"><HintPath>$(UnityPluginsDir)/Kefir.Framework.Compiler.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="SA.Foundation"><HintPath>$(UnityPluginsDir)/SA.Foundation.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Kefir.Ldoe.TcpClient"><HintPath>$(UnityPluginsDir)/Kefir.Ldoe.TcpClient.dll</HintPath><Private>false</Private></Reference>

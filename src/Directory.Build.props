@@ -13,9 +13,17 @@
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <NoWarn>CS0108;CS0114;CS0169;CS0414;CS0649;CS0618;CS0626;CS0809;CS1591</NoWarn>
 
-    <UnityManagedDir>/Users/nik/Applications/Unity/Hub/Editor/6000.3.29f1/Unity.app/Contents/Resources/Scripting/Managed/UnityEngine</UnityManagedDir>
+    <UnityVersion Condition="'$(UnityVersion)' == ''">6000.3.29f1</UnityVersion>
+    <UnityEditorDir Condition="'$(UnityEditorDir)' == '' and '$(UNITY_EDITOR_DIR)' != ''">$(UNITY_EDITOR_DIR)</UnityEditorDir>
+    <UnityEditorDir Condition="'$(UnityEditorDir)' == '' and Exists('$(HOME)/Applications/Unity/Hub/Editor/$(UnityVersion)/Unity.app')">$(HOME)/Applications/Unity/Hub/Editor/$(UnityVersion)/Unity.app</UnityEditorDir>
+    <UnityEditorDir Condition="'$(UnityEditorDir)' == '' and Exists('/Applications/Unity/Hub/Editor/$(UnityVersion)/Unity.app')">/Applications/Unity/Hub/Editor/$(UnityVersion)/Unity.app</UnityEditorDir>
+
+    <UnityManagedDir>$(UnityEditorDir)/Contents/Resources/Scripting/Managed/UnityEngine</UnityManagedDir>
+    <UnityMonoDir>$(UnityEditorDir)/Contents/Resources/Scripting/MonoBleedingEdge/lib/mono/unityjit-macos</UnityMonoDir>
     <UnityScriptAsmDir>$(MSBuildThisFileDirectory)../unity_client/Library/ScriptAssemblies</UnityScriptAsmDir>
     <UnityPluginsDir>$(MSBuildThisFileDirectory)../unity_client/Assets/Plugins</UnityPluginsDir>
+    <UnityPackageCacheDir>$(MSBuildThisFileDirectory)../unity_client/Library/PackageCache</UnityPackageCacheDir>
+    <NewtonsoftJsonDll>$(UnityPackageCacheDir)/com.unity.nuget.newtonsoft-json@4dfd81071c64/Runtime/Newtonsoft.Json.dll</NewtonsoftJsonDll>
     <DummyDllDir>$(MSBuildThisFileDirectory)../superseded/original_dummy_dlls</DummyDllDir>
   </PropertyGroup>
 </Project>

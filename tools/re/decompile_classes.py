@@ -21,7 +21,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-ROOT = Path("/Users/nik/Desktop/AI-Projects/ldoe")
+ROOT = Path(__file__).resolve().parents[2]
 CLASSES_INDEX = ROOT / "decompile/re_index/classes_index.json"
 DATA_STRINGS = ROOT / "decompile/re_index/data_strings.tsv"
 GHIDRA_PROJ_DIR = ROOT / "decompile/ghidra_proj"

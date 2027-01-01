@@ -1,0 +1,383 @@
+#!/usr/bin/env python3
+"""Unified CLI for LDOE Unity 6 development, DLL builds, location testing, and iOS deploy."""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import os
+import shutil
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+UNITY_PROJECT = ROOT / "unity_client"
+PLUGINS_DIR = UNITY_PROJECT / "Assets/Plugins"
+ARTIFACTS_DIR = ROOT / "artifacts"
+DEFAULT_UNITY_VERSION = "6000.3.29f1"
+
+
+def find_unity_bin() -> Path:
+    env_bin = os.environ.get("UNITY_BIN")
+    if env_bin and Path(env_bin).exists():
+        return Path(env_bin)
+    env_dir = os.environ.get("UNITY_EDITOR_DIR")
+    if env_dir:
+        cand = Path(env_dir) / "Contents/MacOS/Unity"
+        if cand.exists():
+            return cand
+    version = os.environ.get("UNITY_VERSION", DEFAULT_UNITY_VERSION)
+    for base in (Path.home() / "Applications/Unity/Hub/Editor", Path("/Applications/Unity/Hub/Editor")):
+        cand = base / version / "Unity.app/Contents/MacOS/Unity"
+        if cand.exists():
+            return cand
+    raise FileNotFoundError(
+        f"Unity {version} binary not found. Set UNITY_EDITOR_DIR or UNITY_BIN."
+    )
+
+
+def run_cmd(cmd: list[str], env: dict[str, str] | None = None, cwd: Path = ROOT) -> int:
+    merged_env = os.environ.copy()
+    if env:
+        merged_env.update(env)
+    print("$ " + " ".join(cmd))
+    return subprocess.run(cmd, cwd=str(cwd), env=merged_env).returncode
+
+
+def cmd_build_dll(args: argparse.Namespace) -> int:
+    assemblies = args.assemblies or ["Client"]
+    cmd = [sys.executable, str(ROOT / "tools/re/build_dll.py")]
+    if args.skip_abi:
+        cmd.append("--skip-abi")
+    if args.regen_csproj:
+        cmd.append("--regen-csproj")
+    cmd.extend(assemblies)
+    return run_cmd(cmd)
+
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    ok = True
+    print("=== LDOE Dev Doctor ===")
+
+    try:
+        unity = find_unity_bin()
+        print(f"[OK]   Unity:   {unity}")
+    except FileNotFoundError as exc:
+        print(f"[FAIL] Unity:   {exc}")
+        ok = False
+
+    for tool in ("dotnet", "monodis", "python3"):
+        found = shutil.which(tool)
+        if found:
+            print(f"[OK]   {tool:8s} {found}")
+        else:
+            print(f"[FAIL] {tool:8s} not found in PATH")
+            ok = False
+
+    # Check DLL + PDB sync for Client
+    client_dll = PLUGINS_DIR / "Client.dll"
+    client_pdb = PLUGINS_DIR / "Client.pdb"
+    if not client_dll.exists():
+        print(f"[FAIL] Missing {client_dll}")
+        ok = False
+    else:
+        dll_mtime = client_dll.stat().st_mtime
+        if not client_pdb.exists():
+            print(f"[WARN] Missing {client_pdb}")
+        else:
+            delta = abs(dll_mtime - client_pdb.stat().st_mtime)
+            if delta > 10.0:
+                print(
+                    f"[FAIL] Client.dll and Client.pdb out of sync by {delta:.0f}s "
+                    "(run `./scripts/ldoe build-dll Client`)"
+                )
+                ok = False
+            else:
+                print(
+                    f"[OK]   Client.dll ({client_dll.stat().st_size / (1024 * 1024):.1f} MB) "
+                    f"synced with Client.pdb (dt={delta:.1f}s)"
+                )
+
+    # Check StreamingAssets/refs
+    refs_dir = UNITY_PROJECT / "Assets/StreamingAssets/refs"
+    required_refs = [
+        "ba639bf1d655ab47edd76b26087c113e.refs.dec",
+        "ba639bf1d655ab47edd76b26087c113e.refs.idx",
+        "f879ece59a14fb148ba68fd84ff6b6d8.bytes",
+    ]
+    missing_refs = [r for r in required_refs if not (refs_dir / r).exists()]
+    if missing_refs:
+        print(f"[FAIL] Missing StreamingAssets/refs: {missing_refs}")
+        ok = False
+    else:
+        print(f"[OK]   StreamingAssets/refs ({len(required_refs)} files present)")
+
+    # Check Client.dll ABI parity
+    abi_rc = subprocess.run(
+        [sys.executable, str(ROOT / "tools/re/verify_dll_abi.py"), "Client"],
+        cwd=str(ROOT),
+    ).returncode
+    if abi_rc != 0:
+        ok = False
+
+    # Check git cleanliness summary
+    status = subprocess.run(
+        ["git", "status", "--porcelain"], cwd=str(ROOT), text=True, capture_output=True
+    ).stdout.splitlines()
+    if status:
+        print(f"[INFO] git status: {len(status)} modified/untracked entries")
+    else:
+        print("[OK]   git status: clean")
+
+    print("=== Doctor: " + ("PASS ===" if ok else "FAIL ==="))
+    return 0 if ok else 1
+
+
+def parse_and_print_nunit_results(xml_path: Path) -> tuple[int, int, int]:
+    if not xml_path.exists():
+        print(f"[FAIL] Test results XML missing: {xml_path}")
+        return (0, 1, 0)
+    tree = ET.parse(xml_path)
+    root = tree.getroot()
+    passed = int(root.attrib.get("passed", "0"))
+    failed = int(root.attrib.get("failed", "0"))
+    skipped = int(root.attrib.get("skipped", "0"))
+    duration = float(root.attrib.get("duration", "0"))
+    print(f"\n=== PlayMode Test Results: {passed} passed, {failed} failed, {skipped} skipped ({duration:.1f}s) ===")
+    for tc in root.iter("test-case"):
+        name = tc.attrib.get("fullname", tc.attrib.get("name", "?"))
+        result = tc.attrib.get("result", "?")
+        dur = tc.attrib.get("duration", "0")
+        mark = "PASS" if result == "Passed" else ("SKIP" if result == "Skipped" else "FAIL")
+        print(f"  [{mark}] {name} ({dur}s)")
+        if result != "Passed":
+            msg = tc.findtext("failure/message")
+            if msg:
+                for line in msg.strip().splitlines()[:6]:
+                    print(f"         {line}")
+    return (passed, failed, skipped)
+
+
+def run_unity_tests(test_filter: str | None, extra_env: dict[str, str], run_label: str) -> int:
+    unity = find_unity_bin()
+    stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+    run_dir = ARTIFACTS_DIR / "runs" / f"{stamp}_{run_label}"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    xml_out = run_dir / "TestResults.xml"
+    log_out = run_dir / "unity_test.log"
+
+    cmd = [
+        str(unity),
+        "-batchmode",
+        "-projectPath",
+        str(UNITY_PROJECT),
+        "-runTests",
+        "-testPlatform",
+        "PlayMode",
+        "-testResults",
+        str(xml_out),
+        "-logFile",
+        str(log_out),
+    ]
+    if test_filter:
+        cmd.extend(["-testFilter", test_filter])
+
+    env = {"LDOE_ARTIFACTS_DIR": str(run_dir)}
+    env.update(extra_env)
+
+    rc = run_cmd(cmd, env=env)
+    passed, failed, _ = parse_and_print_nunit_results(xml_out)
+    print(f"Artifacts: {run_dir}")
+    if rc != 0 or failed > 0 or passed == 0:
+        if not xml_out.exists() and log_out.exists():
+            lines = log_out.read_text(errors="replace").splitlines()
+            print("--- Tail of unity_test.log ---")
+            for line in lines[-40:]:
+                print(line)
+        return 1
+    return 0
+
+
+def cmd_test(args: argparse.Namespace) -> int:
+    label = (args.filter or "all").replace(".", "_").replace(";", "_")
+    env: dict[str, str] = {}
+    if args.preset:
+        env["LDOE_SAVE_PRESET"] = args.preset
+    return run_unity_tests(args.filter, env, label)
+
+
+def cmd_test_location(args: argparse.Namespace) -> int:
+    env = {
+        "LDOE_TARGET_LOCATION": args.location,
+        "LDOE_TARGET_LEVEL": str(args.level),
+    }
+    if args.preset:
+        env["LDOE_SAVE_PRESET"] = args.preset
+    return run_unity_tests(
+        "Ldoe.Tests.Locations.LocationSmokeTests.TargetLocation_FromEnv_PassesHealthChecks",
+        env,
+        f"loc_{args.location}_L{args.level}",
+    )
+
+
+def cmd_test_locations(args: argparse.Namespace) -> int:
+    env: dict[str, str] = {}
+    if args.preset:
+        env["LDOE_SAVE_PRESET"] = args.preset
+    return run_unity_tests("Ldoe.Tests.Locations.LocationSmokeTests.LocationMatrix_PassesHealthChecks", env, "locations_matrix")
+
+
+def cmd_bench(args: argparse.Namespace) -> int:
+    env = {"LDOE_PERF_TAG": args.tag}
+    return run_unity_tests("Ldoe.Tests.Perf.PerfBenchmarkTests", env, f"bench_{args.tag}")
+
+
+def cmd_compile_check(args: argparse.Namespace) -> int:
+    unity = find_unity_bin()
+    ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+    log_out = ARTIFACTS_DIR / "unity_compile_check.log"
+    cmd = [
+        str(unity),
+        "-batchmode",
+        "-nographics",
+        "-quit",
+        "-projectPath",
+        str(UNITY_PROJECT),
+        "-logFile",
+        str(log_out),
+    ]
+    rc = run_cmd(cmd)
+    if log_out.exists():
+        text = log_out.read_text(errors="replace")
+        comp_errors = [l for l in text.splitlines() if ": error CS" in l or "Scripts have compiler errors" in l]
+        if comp_errors:
+            print(f"[FAIL] Unity script compile errors ({len(comp_errors)}):")
+            for l in comp_errors[:40]:
+                print("  " + l)
+            return 1
+    if rc != 0:
+        print(f"[FAIL] Unity exited with code {rc}. Check {log_out}")
+        return rc
+    print(f"[OK] Unity batchmode script compilation clean ({log_out})")
+    return 0
+
+
+def cmd_mac(args: argparse.Namespace) -> int:
+    unity = find_unity_bin()
+    method = "Ldoe.Dev.Build.MacBuildPipeline.RebuildPlayerOnly" if args.player_only else "Ldoe.Dev.Build.MacBuildPipeline.RebuildAddressablesAndPlayer"
+    ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+    log_out = ARTIFACTS_DIR / "mac_build.log"
+    env = {"LDOE_DEV_BUILD": "1"} if args.dev else {}
+    cmd = [
+        str(unity),
+        "-batchmode",
+        "-quit",
+        "-projectPath",
+        str(UNITY_PROJECT),
+        "-executeMethod",
+        method,
+        "-logFile",
+        str(log_out),
+    ]
+    return run_cmd(cmd, env=env)
+
+
+def cmd_ios(args: argparse.Namespace) -> int:
+    unity = find_unity_bin()
+    if args.export_only:
+        method = "Ldoe.Dev.Build.IosBuildPipeline.ExportXcodeProjectOnly"
+    elif args.full:
+        method = "Ldoe.Dev.Build.IosBuildPipeline.BuildAddressablesAndExportXcode"
+    else:
+        method = "Ldoe.Dev.Build.IosBuildPipeline.BuildAddressablesIncrementalAndExportXcode"
+    ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+    log_out = ARTIFACTS_DIR / "ios_export.log"
+    env = {"LDOE_IOS_BUILD_NUMBER": str(args.build_num)}
+    if args.dev:
+        env["LDOE_DEV_BUILD"] = "1"
+    cmd = [
+        str(unity),
+        "-batchmode",
+        "-quit",
+        "-projectPath",
+        str(UNITY_PROJECT),
+        "-executeMethod",
+        method,
+        "-logFile",
+        str(log_out),
+    ]
+    rc = run_cmd(cmd, env=env)
+    if rc != 0:
+        print(f"[FAIL] Unity iOS export failed ({log_out})")
+        return rc
+    if args.skip_install:
+        return 0
+    return run_cmd([str(ROOT / "scripts/phone-install-ios.sh"), str(args.build_num)])
+
+
+def cmd_logs(args: argparse.Namespace) -> int:
+    cmd = [str(ROOT / "scripts/pull-ios-logs.sh")]
+    if args.out:
+        cmd.append(args.out)
+    return run_cmd(cmd)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(prog="ldoe", description="LDOE Unity 6 development CLI")
+    sub = ap.add_subparsers(dest="command", required=True)
+
+    p_dll = sub.add_parser("build-dll", help="Build one or more src/ DLLs, copy .dll+.pdb, verify ABI")
+    p_dll.add_argument("assemblies", nargs="*", help="Assembly names (default: Client)")
+    p_dll.add_argument("--skip-abi", action="store_true")
+    p_dll.add_argument("--regen-csproj", action="store_true")
+    p_dll.set_defaults(func=cmd_build_dll)
+
+    p_doc = sub.add_parser("doctor", help="Check toolchain, DLL/PDB sync, ABI parity, refs, git status")
+    p_doc.set_defaults(func=cmd_doctor)
+
+    p_cc = sub.add_parser("compile-check", help="Run headless Unity script compile check")
+    p_cc.set_defaults(func=cmd_compile_check)
+
+    p_test = sub.add_parser("test", help="Run Unity PlayMode tests (optional NUnit filter)")
+    p_test.add_argument("filter", nargs="?", default=None)
+    p_test.add_argument("--preset", default=None)
+    p_test.set_defaults(func=cmd_test)
+
+    p_loc = sub.add_parser("test-location", help="Run LocationHealthChecks on one location ID")
+    p_loc.add_argument("location", help="Location ID (e.g. Base_01, Farm_01, Shelter_01_8)")
+    p_loc.add_argument("--level", type=int, default=0)
+    p_loc.add_argument("--preset", default=None)
+    p_loc.set_defaults(func=cmd_test_location)
+
+    p_locs = sub.add_parser("test-locations", help="Run full location smoke matrix")
+    p_locs.add_argument("--preset", default=None)
+    p_locs.set_defaults(func=cmd_test_locations)
+
+    p_bench = sub.add_parser("bench", help="Run PlayMode performance benchmark suite")
+    p_bench.add_argument("tag", nargs="?", default="local")
+    p_bench.set_defaults(func=cmd_bench)
+
+    p_mac = sub.add_parser("mac", help="Build macOS ARM64 Metal player")
+    p_mac.add_argument("--player-only", action="store_true")
+    p_mac.add_argument("--dev", action="store_true", help="Include LdoeDebugOverlay & RuntimePerfBench")
+    p_mac.set_defaults(func=cmd_mac)
+
+    p_ios = sub.add_parser("ios", help="Export iOS Xcode project and install on iPhone")
+    p_ios.add_argument("build_num", nargs="?", default="1")
+    p_ios.add_argument("--full", action="store_true")
+    p_ios.add_argument("--export-only", action="store_true")
+    p_ios.add_argument("--skip-install", action="store_true")
+    p_ios.add_argument("--dev", action="store_true", help="Include LdoeDebugOverlay & RuntimePerfBench")
+    p_ios.set_defaults(func=cmd_ios)
+
+    p_logs = sub.add_parser("logs", help="Pull runtime logs from connected iPhone")
+    p_logs.add_argument("out", nargs="?", default=None)
+    p_logs.set_defaults(func=cmd_logs)
+
+    args = ap.parse_args()
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

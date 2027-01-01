@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -19,8 +20,36 @@ SRC_DIR = ROOT / "src"
 PLUGINS_DIR = ROOT / "unity_client/Assets/Plugins"
 SCRIPT_ASM_DIR = ROOT / "unity_client/Library/ScriptAssemblies"
 PACKAGE_CACHE_DIR = ROOT / "unity_client/Library/PackageCache"
-UNITY_MANAGED_DIR = Path("/Users/nik/Applications/Unity/Hub/Editor/6000.3.29f1/Unity.app/Contents/Resources/Scripting/Managed/UnityEngine")
 DEP_GRAPH_PATH = ROOT / "decompile/re_index/dll_dep_graph.json"
+DEFAULT_UNITY_VERSION = "6000.3.29f1"
+
+
+def find_unity_editor_app() -> Path:
+    env_dir = os.environ.get("UNITY_EDITOR_DIR")
+    if env_dir:
+        p = Path(env_dir)
+        if p.exists():
+            return p
+    version = os.environ.get("UNITY_VERSION", DEFAULT_UNITY_VERSION)
+    candidates = [
+        Path.home() / "Applications/Unity/Hub/Editor" / version / "Unity.app",
+        Path("/Applications/Unity/Hub/Editor") / version / "Unity.app",
+    ]
+    for c in candidates:
+        if c.exists():
+            return c
+    for hub in (Path.home() / "Applications/Unity/Hub/Editor", Path("/Applications/Unity/Hub/Editor")):
+        if hub.exists():
+            versions = sorted(hub.iterdir(), reverse=True)
+            for v in versions:
+                app = v / "Unity.app"
+                if app.exists():
+                    return app
+    return candidates[0]
+
+
+UNITY_EDITOR_APP = find_unity_editor_app()
+UNITY_MANAGED_DIR = UNITY_EDITOR_APP / "Contents/Resources/Scripting/Managed/UnityEngine"
 
 SKIP_REFS = {
     "mscorlib",
@@ -41,6 +70,8 @@ SKIP_REFS = {
 def resolve_ref_path(ref_name: str) -> str | None:
     if ref_name in SKIP_REFS:
         return None
+    if ref_name == "Newtonsoft.Json":
+        return "$(NewtonsoftJsonDll)"
     if (UNITY_MANAGED_DIR / f"{ref_name}.dll").exists():
         return f"$(UnityManagedDir)/{ref_name}.dll"
     if (SCRIPT_ASM_DIR / f"{ref_name}.dll").exists():
@@ -49,7 +80,8 @@ def resolve_ref_path(ref_name: str) -> str | None:
         return f"$(UnityPluginsDir)/{ref_name}.dll"
     if PACKAGE_CACHE_DIR.exists():
         for p in PACKAGE_CACHE_DIR.rglob(f"{ref_name}.dll"):
-            return str(p)
+            rel = p.relative_to(PACKAGE_CACHE_DIR)
+            return f"$(UnityPackageCacheDir)/{rel.as_posix()}"
     return None
 
 
@@ -111,6 +143,8 @@ def build_and_install(asm_name: str, extra_refs: list[str], regen: bool, skip_ab
     shutil.copy2(built_dll, PLUGINS_DIR / f"{asm_name}.dll")
     if built_pdb.exists():
         shutil.copy2(built_pdb, PLUGINS_DIR / f"{asm_name}.pdb")
+    else:
+        print(f"[WARN] Missing output PDB: {built_pdb}")
 
     if not skip_abi:
         abi = subprocess.run(

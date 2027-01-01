@@ -1,7 +1,0 @@
-Godot Engine v3.4.4.stable.official.419e713a2 - https://godotengine.org
-OpenGL ES 3.0 Renderer: Apple M1 Pro
-OpenGL ES Batching: ON
- 
-Registered camera HD-камера FaceTime with id 1 position 0 at index 0
-ERROR: Condition "default_certs != nullptr" is true.
-   at: load_default_certificates (modules/mbedtls/crypto_mbedtls.cpp:314) - Condition "default_certs != nullptr" is true.

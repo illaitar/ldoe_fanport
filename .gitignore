@@ -21,25 +21,27 @@ unity_client/*
 !unity_client/Assets/
 unity_client/Assets/*
 !unity_client/Assets/Editor/
-!unity_client/Assets/LdoeGame/
+!unity_client/Assets/LdoeRuntime/
+!unity_client/Assets/LdoeRuntime.meta
+!unity_client/Assets/LdoeDev/
+!unity_client/Assets/LdoeDev.meta
+!unity_client/Assets/LdoeTests/
+!unity_client/Assets/LdoeTests.meta
+!unity_client/Assets/link.xml
+!unity_client/Assets/link.xml.meta
 !unity_client/Packages/
 !unity_client/ProjectSettings/
 
-# Python compiler venv & caches
-tools/apk_compiler/.venv/
-tools/apk_compiler/__pycache__/
+# Python caches
 **/__pycache__/
 .pytest_cache/
 
-# Godot 4 generated cache & backups
-client/.godot/
-*.export_presets.cfg.bak
-
-# Build outputs
+# Build, test, and runtime artifacts
 builds/
+logs/
+artifacts/
+scratch/
 src/*/bin/
 src/*/obj/
 tools/re/DllScaffoldGen/bin/
 tools/re/DllScaffoldGen/obj/
-
-scratch/

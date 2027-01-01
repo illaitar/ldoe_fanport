@@ -6,7 +6,8 @@ set -euo pipefail
 UDID="${LDOE_IOS_UDID:-00008150-000E15940C38401C}"
 BID="com.illaitar.ldoe"
 STAMP="$(date +%Y%m%d_%H%M%S)"
-OUT_DIR="${1:-/Users/nik/Desktop/AI-Projects/ldoe/logs/ios/$STAMP}"
+REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+OUT_DIR="${1:-$REPO_ROOT/logs/ios/$STAMP}"
 
 mkdir -p "$OUT_DIR"
 
