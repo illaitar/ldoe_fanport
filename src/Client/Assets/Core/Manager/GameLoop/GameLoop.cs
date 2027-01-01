@@ -14,7 +14,7 @@ namespace Assets.Core.Manager.GameLoop
             _context = context;
         }
 
-        internal static long UpdateTicks;
+        public static long UpdateTicks;
 
         public void Update()
         {

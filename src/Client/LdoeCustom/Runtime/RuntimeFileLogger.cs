@@ -11,7 +11,9 @@ namespace Assets.Core.Any
     {
         private const int MaxFileBytes = 4 * 1024 * 1024;
         private const int MaxRepeatsBeforeSuppress = 5;
+        private const int MaxRecentSevere = 50;
         private static readonly object _lock = new object();
+        private static readonly System.Collections.Generic.Queue<string> _recentSevere = new System.Collections.Generic.Queue<string>(MaxRecentSevere);
         private static StreamWriter _writer;
         private static string _logPath;
         private static bool _initialized;
@@ -26,6 +28,16 @@ namespace Assets.Core.Any
         private static RuntimeFileLoggerHook _hook;
 
         public static string LogFilePath => _logPath;
+        public static int ErrorCount => Volatile.Read(ref _errorCount);
+        public static int ExceptionCount => Volatile.Read(ref _exceptionCount);
+
+        public static string[] GetRecentSevereLogs()
+        {
+            lock (_lock)
+            {
+                return _recentSevere.ToArray();
+            }
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void AutoInit()
@@ -198,7 +210,17 @@ namespace Assets.Core.Any
 
                 string tag = GetTag(type);
                 int frame = Volatile.Read(ref _frameCount);
-                WriteLineLocked(FormatTimestamp() + " [F" + frame + "] [" + tag + "] " + cleanCond);
+                string formatted = FormatTimestamp() + " [F" + frame + "] [" + tag + "] " + cleanCond;
+                WriteLineLocked(formatted);
+
+                if (isSevere)
+                {
+                    if (_recentSevere.Count >= MaxRecentSevere)
+                    {
+                        _recentSevere.Dequeue();
+                    }
+                    _recentSevere.Enqueue(formatted);
+                }
 
                 if (isSevere && !string.IsNullOrEmpty(stackTrace))
                 {

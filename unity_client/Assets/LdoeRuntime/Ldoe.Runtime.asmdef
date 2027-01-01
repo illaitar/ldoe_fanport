@@ -1,0 +1,37 @@
+{
+    "name": "Ldoe.Runtime",
+    "rootNamespace": "Ldoe.Runtime",
+    "references": [
+        "Unity.Addressables",
+        "Unity.ResourceManager",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.TextMeshPro",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Client.dll",
+        "Kefir.Ldoe.Common.Models.dll",
+        "Kefir.Ldoe.Common.LdoeClient.dll",
+        "Kefir.Framework.Legacy.Core.dll",
+        "Kefir.Framework.Core.dll",
+        "Kefir.Framework.Legacy.Utility.dll",
+        "Kefir.Common.ReactCore.dll",
+        "Kefir.Blackboard.dll",
+        "Utils.dll",
+        "URP.dll",
+        "L2.dll",
+        "Extensions.dll",
+        "Core.dll",
+        "LocationGenerator.dll",
+        "ThirdParty.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

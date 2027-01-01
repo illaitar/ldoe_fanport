@@ -12,9 +12,20 @@ namespace Assets.Core.Helpers
             _root = null;
         }
 
+        public static void Reset()
+        {
+            _root = null;
+        }
+
         // PORTED_RVA: 0x5b50800
         public static string Get()
         {
+            string overrideDir = global::LdoeCustom.Hooks.DevBootConfig.SaveDirOverride;
+            if (!string.IsNullOrEmpty(overrideDir))
+            {
+                return overrideDir;
+            }
+
             if (_root == null)
             {
                 _root = BuildPath();

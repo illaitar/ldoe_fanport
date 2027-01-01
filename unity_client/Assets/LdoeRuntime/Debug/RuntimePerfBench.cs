@@ -1,3 +1,4 @@
+#if LDOE_DEV || DEVELOPMENT_BUILD || UNITY_EDITOR
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -71,8 +72,13 @@ namespace Assets.Core.Any
             _outDir = Environment.GetEnvironmentVariable("LDOE_RUNTIME_BENCH_DIR");
             if (string.IsNullOrWhiteSpace(_outDir))
             {
-                _outDir = "/tmp";
+                _outDir = Environment.GetEnvironmentVariable("LDOE_ARTIFACTS_DIR");
             }
+            if (string.IsNullOrWhiteSpace(_outDir))
+            {
+                _outDir = Path.Combine(Application.persistentDataPath, "Benchmarks");
+            }
+            Directory.CreateDirectory(_outDir);
             _bootSw = Stopwatch.StartNew();
             GameObject go = new GameObject("_RuntimePerfBench");
             DontDestroyOnLoad(go);
@@ -521,3 +527,4 @@ namespace Assets.Core.Any
         }
     }
 }
+#endif

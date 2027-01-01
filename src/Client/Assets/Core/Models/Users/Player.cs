@@ -628,7 +628,7 @@ namespace Assets.Core.Models.Users
             Versions = AddProperty("versions", new VersionsModel(References.Versions, _initNode.TryGetNode("versions")));
             Resources = AddProperty("resources", new ResourceCollection(References.ResourceDescriptions.Select(resourceDescription => resourceDescription.Value.BuildResource(this, _initNode.TryGetNode("resources")))));
             HashSet<string> initialBoolFlags = _initNode.GetHashSetString("bool_flags");
-            foreach (string legacyFlag in global::Core.Manager.GameLoader.GameLoadSteps.LoadReferencesStep.LegacyDefaultBoolFlags)
+            foreach (string legacyFlag in global::LdoeCustom.Overrides.HomeAndPlayerOverrides.LegacyDefaultBoolFlags)
             {
                 initialBoolFlags.Add(legacyFlag);
             }

@@ -91,6 +91,12 @@ namespace Core.Manager.GameLoader.GameLoadSteps
 
         private void ShowCustomizationDialogOrStartGame()
         {
+            if (global::LdoeCustom.Hooks.DevBootConfig.SkipCustomization)
+            {
+                LoadStartLevel();
+                return;
+            }
+
             string requirementId = _manager.References.Dialogs["customization"].Params.GetString("show_on_start_requirement", string.Empty);
             if (!_manager.References.Requirements[requirementId].Requirement.Check(_manager.Player))
             {

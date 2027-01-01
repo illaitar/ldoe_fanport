@@ -23,6 +23,43 @@ namespace Assets.Core.Manager.GameLoader.GameLoadSteps.SceneSelectors
             global::Assets.Core.Models.Resources.IResource health = _manager.Player.Character.Stats["health"];
             global::Assets.Core.Models.GlobalMapMovementModel.GlobalMapMovement globalMapMovement = _manager.Player.GlobalMapMovement;
 
+            string devLocationId = global::LdoeCustom.Hooks.DevBootConfig.StartLocationId;
+            if (!string.IsNullOrEmpty(devLocationId))
+            {
+                if (devLocationId == "global_map")
+                {
+                    if (globalMapMovement.IsInsideLocation)
+                    {
+                        LeaveLocation(globalMapMovement);
+                    }
+                    Selected?.Invoke("global_map");
+                    return;
+                }
+
+                if (_manager.References.GlobalMaps["0"].Locations.TryGetValue(devLocationId, out global::Assets.Core.Game.GlobalMap.Models.GlobalMapLocationDescription targetDesc))
+                {
+                    int level = global::System.Math.Min(
+                        global::LdoeCustom.Hooks.DevBootConfig.StartLevel,
+                        global::System.Math.Max(0, targetDesc.Levels.Count - 1));
+                    if (globalMapMovement.IsInsideLocation)
+                    {
+                        LeaveLocation(globalMapMovement);
+                    }
+                    if (global::LdoeCustom.Hooks.DevBootConfig.FreshLocation)
+                    {
+                        _manager.LocationsManager.GlobalMap.ReloadLocation(_manager.Player, targetDesc.Id, level, null, true);
+                    }
+                    globalMapMovement.SetLocation(targetDesc, level, string.Empty);
+                    global::Assets.Core.Models.Users.LocationModel targetLoc = _manager.LocationsManager.GetLocation(targetDesc.Id, level);
+                    string targetScene = _manager.References.LocationsView[targetLoc.Description.Id].Scene;
+                    global::UnityEngine.Debug.Log($"[DevBootConfig] Jumping directly to '{targetDesc.Id}' level={level} (scene='{targetScene}')");
+                    Selected?.Invoke(targetScene);
+                    return;
+                }
+
+                global::UnityEngine.Debug.LogWarning($"[DevBootConfig] Unknown start location '{devLocationId}', falling back to normal selector.");
+            }
+
             if (health.GetAmount() <= 0.0)
             {
                 if (globalMapMovement.InsideHomeLocation)
