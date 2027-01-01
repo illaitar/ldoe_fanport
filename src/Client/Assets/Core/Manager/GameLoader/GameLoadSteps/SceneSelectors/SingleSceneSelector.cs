@@ -36,7 +36,15 @@ namespace Assets.Core.Manager.GameLoader.GameLoadSteps.SceneSelectors
                     return;
                 }
 
-                if (_manager.References.GlobalMaps["0"].Locations.TryGetValue(devLocationId, out global::Assets.Core.Game.GlobalMap.Models.GlobalMapLocationDescription targetDesc))
+                string resolvedId = devLocationId;
+                if (!_manager.References.GlobalMaps["0"].Locations.ContainsKey(resolvedId) &&
+                    (string.Equals(resolvedId, "Base_01", global::System.StringComparison.OrdinalIgnoreCase) ||
+                     string.Equals(resolvedId, "home", global::System.StringComparison.OrdinalIgnoreCase)))
+                {
+                    resolvedId = globalMapMovement.HomeLocationId;
+                }
+
+                if (_manager.References.GlobalMaps["0"].Locations.TryGetValue(resolvedId, out global::Assets.Core.Game.GlobalMap.Models.GlobalMapLocationDescription targetDesc))
                 {
                     int level = global::System.Math.Min(
                         global::LdoeCustom.Hooks.DevBootConfig.StartLevel,

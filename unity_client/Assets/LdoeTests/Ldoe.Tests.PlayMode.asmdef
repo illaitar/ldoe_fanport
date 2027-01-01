@@ -1,0 +1,45 @@
+{
+    "name": "Ldoe.Tests.PlayMode",
+    "rootNamespace": "Ldoe.Tests",
+    "references": [
+        "Ldoe.Runtime",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "Unity.Addressables",
+        "Unity.ResourceManager",
+        "Unity.AI.Navigation",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "Client.dll",
+        "Kefir.Ldoe.Common.Models.dll",
+        "Kefir.Ldoe.Common.LdoeClient.dll",
+        "Kefir.Framework.Legacy.Core.dll",
+        "Kefir.Framework.Core.dll",
+        "Kefir.Framework.Legacy.Utility.dll",
+        "Kefir.Common.ReactCore.dll",
+        "Kefir.Blackboard.dll",
+        "Utils.dll",
+        "URP.dll",
+        "L2.dll",
+        "Extensions.dll",
+        "Core.dll",
+        "LocationGenerator.dll",
+        "ThirdParty.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
