@@ -21,6 +21,7 @@ using Assets.Core.Models.Characters;
 using Assets.Core.Models.InventoryModels.InventoryStack;
 using Assets.Core.Models.Users;
 using Core.Models.Builder;
+using Ldoe.Runtime.Rendering;
 using TMPro;
 using UnityEngine;
 using UnityEngine.AI;
@@ -245,6 +246,14 @@ namespace Ldoe.Runtime.DebugTools
             }
         }
 
+        private void LateUpdate()
+        {
+            if (Debug.developerConsoleVisible)
+            {
+                Debug.developerConsoleVisible = false;
+            }
+        }
+
         private IEnumerator ProcessRequestCoroutine(PendingRequest req)
         {
             _busy = true;
@@ -416,6 +425,18 @@ namespace Ldoe.Runtime.DebugTools
 
                 case "errors":
                     return BuildErrorsJson(ExtractBool(rawLine, "clear", false));
+
+                case "visual":
+                {
+                    string mode = ExtractString(rawLine, "mode") ?? "toggle";
+                    if (string.Equals(mode, "classic", StringComparison.OrdinalIgnoreCase))
+                        LdoeVisualProfile.SetPreset(LdoeVisualPreset.Classic, savePref: false);
+                    else if (string.Equals(mode, "enhanced", StringComparison.OrdinalIgnoreCase))
+                        LdoeVisualProfile.SetPreset(LdoeVisualPreset.Enhanced, savePref: false);
+                    else
+                        LdoeVisualProfile.Toggle();
+                    return $"{{\"ok\":true,\"visualMode\":\"{LdoeVisualProfile.CurrentPreset}\"}}";
+                }
 
                 case "quit":
                     shouldQuit = true;
@@ -595,7 +616,9 @@ namespace Ldoe.Runtime.DebugTools
                 }
                 catch (Exception ex)
                 {
-                    errMsg = $"{ex.GetType().Name}: {ex.Message}";
+                    Debug.LogException(ex);
+                    string firstLine = ex.StackTrace != null ? ex.StackTrace.Split('\n')[0].Trim() : string.Empty;
+                    errMsg = $"{ex.GetType().Name}: {ex.Message} | {firstLine}";
                 }
                 if (string.IsNullOrEmpty(errMsg) && !string.IsNullOrEmpty(targetSceneId))
                 {

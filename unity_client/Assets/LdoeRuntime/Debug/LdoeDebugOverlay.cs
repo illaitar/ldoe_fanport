@@ -12,6 +12,7 @@ using Assets.Core.Models.Characters;
 using Assets.Core.Models.InventoryModels.InventoryStack;
 using Assets.Core.Models.Users;
 using Framework.Legacy.Resource.Renewable;
+using Ldoe.Runtime.Rendering;
 using UnityEngine;
 using UnityEngine.AI;
 using Debug = UnityEngine.Debug;
@@ -288,6 +289,10 @@ namespace Ldoe.Runtime.DebugTools
             if (GUILayout.Button("Snapshot Save"))
             {
                 SnapshotCurrentSave(gm);
+            }
+            if (GUILayout.Button($"Visual: {LdoeVisualProfile.CurrentPreset}"))
+            {
+                LdoeVisualProfile.Toggle();
             }
             GUILayout.EndHorizontal();
 

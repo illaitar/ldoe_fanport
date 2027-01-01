@@ -33,6 +33,7 @@ namespace Ldoe.Dev.Tools
             "LDOE_IOS_CLEAN",
             "LDOE_IOS_BUILD_NUMBER",
             "LDOE_IOS_XCODE_OUT",
+            "LDOE_VISUAL_MODE",
         };
 
         private static double _lastHeartbeat;
@@ -84,6 +85,8 @@ namespace Ldoe.Dev.Tools
             SessionState.SetString(SessionDirKey, dir);
             Directory.CreateDirectory(RequestsDir);
             Directory.CreateDirectory(ResponsesDir);
+            // Clear any stale in-flight request from a prior terminated Editor session
+            TryDelete(ActiveRequestPath);
             AttachHooks();
             WriteHeartbeat("idle");
             Debug.Log($"[LdoeEditorDaemon] Started persistent batchmode daemon (pid={System.Diagnostics.Process.GetCurrentProcess().Id}, dir={dir})");
@@ -96,6 +99,8 @@ namespace Ldoe.Dev.Tools
             SessionState.SetString(SessionDirKey, DaemonDir);
             Directory.CreateDirectory(RequestsDir);
             Directory.CreateDirectory(ResponsesDir);
+            // Clear any stale in-flight request from a prior terminated Editor session
+            TryDelete(ActiveRequestPath);
             AttachHooks();
             WriteHeartbeat("idle");
             Debug.Log($"[LdoeEditorDaemon] Started GUI Editor command daemon in {DaemonDir}");
@@ -307,6 +312,11 @@ namespace Ldoe.Dev.Tools
                         WriteResponse(id, ok: false, error: "Scripts have compiler errors; cannot run tests");
                         return;
                     }
+
+                    // Prevent SaveModifiedSceneTask modal prompt in batchmode after previous tests/edits
+                    UnityEditor.SceneManagement.EditorSceneManager.NewScene(
+                        UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,
+                        UnityEditor.SceneManagement.NewSceneMode.Single);
 
                     Filter filter = BuildFilter(filterStr);
                     TestRunnerApi api = ScriptableObject.CreateInstance<TestRunnerApi>();

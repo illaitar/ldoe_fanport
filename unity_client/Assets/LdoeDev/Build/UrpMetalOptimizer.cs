@@ -1,7 +1,10 @@
 using System;
 using System.IO;
+using System.Linq;
+using Ldoe.Runtime.Rendering;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace Ldoe.Dev.Build
 {
@@ -31,15 +34,42 @@ namespace Ldoe.Dev.Build
             bool anyChanged = false;
             foreach (string path in Directory.GetFiles(monoDir, "URPAsset*.asset"))
             {
+                string fileName = Path.GetFileName(path);
                 string text = File.ReadAllText(path);
-                string updated = Path.GetFileName(path).Contains("Renderer")
-                    ? text.Replace("m_UseNativeRenderPass: 0", "m_UseNativeRenderPass: 1")
-                    : text
+                string updated;
+                if (fileName.Contains("Renderer"))
+                {
+                    updated = text.Replace("m_UseNativeRenderPass: 0", "m_UseNativeRenderPass: 1");
+                }
+                else
+                {
+                    updated = text
                         .Replace("m_StoreActionsOptimization: 0", "m_StoreActionsOptimization: 1")
                         .Replace("m_SupportsLightCookies: 1", "m_SupportsLightCookies: 0")
                         .Replace("m_SupportDataDrivenLensFlare: 1", "m_SupportDataDrivenLensFlare: 0")
                         .Replace("m_SupportScreenSpaceLensFlare: 1", "m_SupportScreenSpaceLensFlare: 0")
                         .Replace("m_SupportsHDR: 1", "m_SupportsHDR: 0");
+
+                    if (fileName.Contains("Ultra") || fileName.Contains("High"))
+                    {
+                        updated = System.Text.RegularExpressions.Regex.Replace(updated, @"(?m)^  m_RequireDepthTexture:\s*0\b", "  m_RequireDepthTexture: 1");
+                        updated = System.Text.RegularExpressions.Regex.Replace(updated, @"(?m)^  m_SoftShadowsSupported:\s*0\b", "  m_SoftShadowsSupported: 1");
+                        // Keep 1 cascade because ported GLSL shaders index _MainLightWorldToShadow[0],
+                        // tighten ShadowDistance 110.34m -> 42m/38m for ~6.9x higher shadow texel density
+                        updated = System.Text.RegularExpressions.Regex.Replace(updated, @"(?m)^  m_ShadowCascadeCount:\s*\d+", "  m_ShadowCascadeCount: 1");
+                        updated = System.Text.RegularExpressions.Regex.Replace(updated, @"(?m)^  m_ShadowDistance:\s*[0-9.]+", fileName.Contains("Ultra") ? "  m_ShadowDistance: 42" : "  m_ShadowDistance: 38");
+                        // Native 1.0x resolution + 4x hardware MSAA (fast on Apple Metal TBDR tile memory, crisp edges, zero blur!)
+                        updated = System.Text.RegularExpressions.Regex.Replace(updated, @"(?m)^  m_MSAA:\s*\d+", "  m_MSAA: 4");
+                        updated = System.Text.RegularExpressions.Regex.Replace(updated, @"(?m)^  m_UpscalingFilter:\s*\d+", "  m_UpscalingFilter: 0");
+                        updated = System.Text.RegularExpressions.Regex.Replace(updated, @"(?m)^  m_RenderScale:\s*[0-9.]+", "  m_RenderScale: 1");
+                    }
+                    else if (fileName.Contains("Low"))
+                    {
+                        updated = System.Text.RegularExpressions.Regex.Replace(updated, @"(?m)^  m_MSAA:\s*\d+", "  m_MSAA: 2");
+                        updated = System.Text.RegularExpressions.Regex.Replace(updated, @"(?m)^  m_UpscalingFilter:\s*\d+", "  m_UpscalingFilter: 0");
+                        updated = System.Text.RegularExpressions.Regex.Replace(updated, @"(?m)^  m_RenderScale:\s*[0-9.]+", "  m_RenderScale: 1");
+                    }
+                }
                 if (updated != text)
                 {
                     File.WriteAllText(path, updated);
@@ -49,6 +79,53 @@ namespace Ldoe.Dev.Build
             if (anyChanged)
             {
                 AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            }
+            AttachEnhancedRendererFeature();
+        }
+
+        [MenuItem("LDOE/Build/Attach Enhanced Atmosphere & Contact Shadows Feature")]
+        public static void AttachEnhancedRendererFeature()
+        {
+            string[] rendererPaths =
+            {
+                "Assets/MonoBehaviour/URPAsset_Renderer_Ultra.asset",
+                "Assets/MonoBehaviour/URPAsset_Renderer_High_0.asset",
+            };
+            bool dirty = false;
+            foreach (string rPath in rendererPaths)
+            {
+                UniversalRendererData rData = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(rPath);
+                if (rData == null) continue;
+
+                bool exists = rData.rendererFeatures != null &&
+                              rData.rendererFeatures.Any(f => f is LdoeAtmosphereAndContactShadowsFeature);
+                if (exists) continue;
+
+                var feat = ScriptableObject.CreateInstance<LdoeAtmosphereAndContactShadowsFeature>();
+                feat.name = "LdoeAtmosphereAndContactShadows";
+                AssetDatabase.AddObjectToAsset(feat, rData);
+
+                SerializedObject so = new SerializedObject(rData);
+                SerializedProperty listProp = so.FindProperty("m_RendererFeatures");
+                SerializedProperty mapProp = so.FindProperty("m_RendererFeatureMap");
+                int idx = listProp.arraySize;
+                listProp.InsertArrayElementAtIndex(idx);
+                listProp.GetArrayElementAtIndex(idx).objectReferenceValue = feat;
+                if (mapProp != null && mapProp.isArray)
+                {
+                    int mIdx = mapProp.arraySize;
+                    mapProp.InsertArrayElementAtIndex(mIdx);
+                    AssetDatabase.TryGetGUIDAndLocalFileIdentifier(feat, out _, out long localId);
+                    mapProp.GetArrayElementAtIndex(mIdx).longValue = localId;
+                }
+                so.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(rData);
+                dirty = true;
+                Debug.Log($"[UrpMetalOptimizer] Attached LdoeAtmosphereAndContactShadowsFeature to {rPath}");
+            }
+            if (dirty)
+            {
+                AssetDatabase.SaveAssets();
             }
         }
 

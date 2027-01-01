@@ -21,12 +21,13 @@ namespace Ldoe.Dev.Build
         [MenuItem("LDOE/Build/macOS: Incremental Addressables + Player")]
         public static void RebuildAddressablesAndPlayer()
         {
+            EnsureStandaloneOsxTarget();
+            UrpMetalOptimizer.OptimizeUrpAssetsForMetal();
             AddressablesCatalogSetup.BuildAddressablesContent(cleanFirst: false);
             RebuildPlayerOnly();
         }
 
-        [MenuItem("LDOE/Build/macOS: Fast Player Only (Reuse Addressables)")]
-        public static void RebuildPlayerOnly()
+        private static void EnsureStandaloneOsxTarget()
         {
             if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.StandaloneOSX)
             {
@@ -36,12 +37,25 @@ namespace Ldoe.Dev.Build
                     throw new Exception("[MacBuildPipeline] Failed to switch active build target to StandaloneOSX.");
                 }
             }
+        }
+
+        [MenuItem("LDOE/Build/macOS: Fast Player Only (Reuse Addressables)")]
+        public static void RebuildPlayerOnly()
+        {
+            EnsureStandaloneOsxTarget();
             UrpMetalOptimizer.OptimizeUrpAssetsForMetal();
             PlayerSettings.productName = "Last Day on Earth";
             EditorUserBuildSettings.SetPlatformSettings("OSXUniversal", "Architecture", "ARM64");
 
             string outPath = Path.GetFullPath(Path.Combine(Application.dataPath, "..", BuildOutputPath));
             Directory.CreateDirectory(Path.GetDirectoryName(outPath));
+
+            // Remove stale hash-named Addressables bundles inside previous .app so bundle pruning shrinks the .app cleanly
+            string appAaDir = Path.Combine(outPath, "Contents", "Resources", "Data", "StreamingAssets", "aa");
+            if (Directory.Exists(appAaDir))
+            {
+                try { Directory.Delete(appAaDir, recursive: true); } catch { }
+            }
 
             bool isDev = string.Equals(Environment.GetEnvironmentVariable("LDOE_DEV_BUILD"), "1", StringComparison.Ordinal);
             bool scriptsOnly = string.Equals(Environment.GetEnvironmentVariable("LDOE_SCRIPTS_ONLY"), "1", StringComparison.Ordinal)

@@ -550,6 +550,8 @@ def run_unity_tests(
     log_out = run_dir / "unity_test.log"
 
     env = {"LDOE_ARTIFACTS_DIR": str(run_dir)}
+    if os.environ.get("LDOE_VISUAL_MODE"):
+        env["LDOE_VISUAL_MODE"] = os.environ["LDOE_VISUAL_MODE"]
     env.update(extra_env)
 
     via_daemon = False
@@ -662,7 +664,7 @@ def cmd_generate_presets(args: argparse.Namespace) -> int:
 def cmd_compile_check(args: argparse.Namespace) -> int:
     if not getattr(args, "no_daemon", False) and daemon_is_alive():
         print("[daemon] Running script compile check...")
-        resp = daemon_request("compile", {}, timeout_sec=120.0)
+        resp = daemon_request("compile", {}, timeout_sec=900.0)
         if resp.get("ok"):
             print(f"[OK] Unity script compilation clean via daemon ({resp.get('durationSec', 0):.1f}s)")
             return 0
@@ -1478,6 +1480,8 @@ def cmd_live(args: argparse.Namespace) -> int:
         resp = _live_rpc(port, {"cmd": "inspect", "target": args.target, "limit": args.limit}, timeout_sec=15.0)
     elif act == "errors":
         resp = _live_rpc(port, {"cmd": "errors", "clear": args.clear}, timeout_sec=10.0)
+    elif act == "visual":
+        resp = _live_rpc(port, {"cmd": "visual", "mode": args.mode}, timeout_sec=10.0)
     else:
         return 1
 
@@ -1651,6 +1655,25 @@ def cmd_find(args: argparse.Namespace) -> int:
         ],
         quiet=True,
     )
+
+
+def cmd_optimize_assets(args: argparse.Namespace) -> int:
+    cmd = [sys.executable, str(ROOT / "tools/re/optimize_assets.py")]
+    if args.audio:
+        cmd.append("--audio")
+    if args.textures:
+        cmd.append("--textures")
+    if args.meshes:
+        cmd.append("--meshes")
+    if args.prune_bundles:
+        cmd.append("--prune-bundles")
+    if args.restore_bundles:
+        cmd.append("--restore-bundles")
+    if args.dry_run:
+        cmd.append("--dry-run")
+    if not any([args.audio, args.textures, args.meshes, args.prune_bundles, args.restore_bundles]):
+        cmd.append("--all")
+    return run_cmd(cmd)
 
 
 def cmd_ios_workspace(args: argparse.Namespace) -> int:
@@ -1859,6 +1882,8 @@ def main() -> int:
     pl_ins.add_argument("--limit", type=int, default=60)
     pl_err = live_sub.add_parser("errors")
     pl_err.add_argument("--clear", action="store_true")
+    pl_vis = live_sub.add_parser("visual")
+    pl_vis.add_argument("mode", choices=["enhanced", "classic", "toggle"], default="toggle", nargs="?")
     p_live.set_defaults(func=cmd_live)
 
     p_sw = sub.add_parser("sweep", help="Parallel standalone location sweep across N LDOE_Playable.app workers")
@@ -1884,6 +1909,15 @@ def main() -> int:
     p_find.add_argument("query")
     p_find.add_argument("--limit", type=int, default=30)
     p_find.set_defaults(func=cmd_find)
+
+    p_opt = sub.add_parser("optimize-assets", help="Apply SOTA audio/texture/mesh/Addressables size optimizations")
+    p_opt.add_argument("--audio", action="store_true")
+    p_opt.add_argument("--textures", action="store_true")
+    p_opt.add_argument("--meshes", action="store_true")
+    p_opt.add_argument("--prune-bundles", action="store_true")
+    p_opt.add_argument("--restore-bundles", action="store_true")
+    p_opt.add_argument("--dry-run", action="store_true")
+    p_opt.set_defaults(func=cmd_optimize_assets)
 
     p_iws = sub.add_parser("ios-workspace", help="Manage APFS CoW unity_client_ios/ workspace (eliminates macOS<->iOS reimports)")
     p_iws.add_argument("ws_action", choices=["init", "status", "clean"])

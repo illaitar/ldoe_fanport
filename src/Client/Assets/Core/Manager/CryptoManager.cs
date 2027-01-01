@@ -325,11 +325,15 @@ namespace Assets.Core.Manager
             string error = job.GetError();
             if (!string.IsNullOrEmpty(error))
             {
-                UnityEngine.Debug.LogError("[CryptoManager] MakeLocalSave error: " + error);
+                bool isOtherError = error != SaveErrors.ChangeDataWhileSaving;
+                // LDOE_PATCH: ChangeDataWhileSaving is a normal async retry condition (SetDirty retries next tick), not an error
+                if (isOtherError)
+                {
+                    UnityEngine.Debug.LogError("[CryptoManager] MakeLocalSave error: " + error);
+                }
                 double elapsedMs = (DateTime.Now - _lastSaveTryTs).TotalMilliseconds;
                 _saveTimer.Restart();
                 _lastSaveTryTs = DateTime.Now;
-                bool isOtherError = error != SaveErrors.ChangeDataWhileSaving;
                 if (_forcedSave && lastChangeTs == currentTs)
                 {
                     yield break;
