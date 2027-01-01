@@ -1693,6 +1693,22 @@ def _ensure_tools_venv_python() -> Path:
     return venv_py
 
 
+def cmd_pack_heic(args: argparse.Namespace) -> int:
+    venv_py = _ensure_tools_venv_python()
+    aa_dir = Path(args.aa_dir) if args.aa_dir else (MAC_APP_PATH / "Contents/Resources/Data/StreamingAssets/aa/StandaloneOSX")
+    out_pack = Path(args.out_pack) if args.out_pack else (aa_dir.parents[1] / "ldoetex.pack")
+    cmd = [
+        str(venv_py),
+        str(ROOT / "tools/metal_tex_codec/pack_ldoetex.py"),
+        str(aa_dir),
+        str(out_pack),
+        "--quality", str(args.quality),
+        "--min-dim", str(args.min_dim),
+        "--compression", args.compression,
+    ]
+    return run_cmd(cmd)
+
+
 def cmd_bundle_patch(args: argparse.Namespace) -> int:
     venv_py = _ensure_tools_venv_python()
     cmd = [str(venv_py), str(ROOT / "tools/re/patch_bundle.py"), *args.patch_args]
@@ -1944,6 +1960,14 @@ def main() -> int:
     p_opt.add_argument("--restore-bundles", action="store_true")
     p_opt.add_argument("--dry-run", action="store_true")
     p_opt.set_defaults(func=cmd_optimize_assets)
+
+    p_ph = sub.add_parser("pack-heic", help="Pack safe 3D Addressables textures into Apple HW HEIC ldoetex.pack")
+    p_ph.add_argument("--aa-dir", default=None, help="Path to StreamingAssets/aa/<Platform>")
+    p_ph.add_argument("--out-pack", default=None, help="Output path for ldoetex.pack")
+    p_ph.add_argument("--quality", type=float, default=0.72)
+    p_ph.add_argument("--min-dim", type=int, default=256)
+    p_ph.add_argument("--compression", choices=["lz4", "lzma"], default="lz4")
+    p_ph.set_defaults(func=cmd_pack_heic)
 
     p_bp = sub.add_parser("bundle-patch", help="Binary AssetBundle inspector/auditor & <0.5s hot-patcher (UnityPy)")
     p_bp.add_argument("patch_args", nargs=argparse.REMAINDER, help="Subcommand: inspect | audit | replace-tex | replace-text | restore")

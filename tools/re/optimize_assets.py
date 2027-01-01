@@ -275,19 +275,12 @@ def _optimize_mesh_chunk(args: tuple[list[str], set[str], bool]) -> tuple[int, i
                 comp_enabled += 1
                 updated = u2
 
-        head_chunk = orig[:1500]
-        has_bindpose = ("m_BindPose:" in head_chunk) and ("m_BindPose: []" not in head_chunk)
-        must_be_readable = has_bindpose or (guid and guid in required_readable_guids)
-        if must_be_readable:
-            u3 = re.sub(r"(?m)^  m_IsReadable:\s*0\b", "  m_IsReadable: 1", updated, count=1)
-            if u3 != updated:
-                read_restored += 1
-                updated = u3
-        else:
-            u3 = re.sub(r"(?m)^  m_IsReadable:\s*1\b", "  m_IsReadable: 0", updated, count=1)
-            if u3 != updated:
-                read_disabled += 1
-                updated = u3
+        # LDOE combines weapon, character, and static meshes on CPU (WeaponGenerationController, KMBaker, CombineGroup)
+        # so all meshes must remain m_IsReadable=1 (0 bytes disk overhead; compression=2 saves disk size).
+        u3 = re.sub(r"(?m)^  m_IsReadable:\s*0\b", "  m_IsReadable: 1", updated, count=1)
+        if u3 != updated:
+            read_restored += 1
+            updated = u3
         if updated != orig:
             changed += 1
             if not dry_run:

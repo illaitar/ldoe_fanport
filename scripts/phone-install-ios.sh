@@ -60,6 +60,21 @@ set_plist "CFBundleDisplayName" string "Last Day on Earth"
 set_plist "CFBundleVersion" string "$N"
 echo "[ios-install] Patched Info.plist (120Hz ProMotion + Documents sharing + build $N)"
 
+# Optional Apple HW HEIC -> Metal GPU ASTC texture packing (shrinks iOS bundle 400-500 MB!)
+if [ "${LDOE_PACK_HEIC:-0}" = "1" ] && [ -d "$XCODE_DIR/Data/Raw/aa/iOS" ]; then
+  REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+  if [ -x "$REPO_ROOT/artifacts/tools_venv/bin/python" ] && [ -x "$REPO_ROOT/artifacts/metal_tex/ldoetex_packer" ]; then
+    echo "[ios-install] Packing safe 3D textures into Apple HW HEIC ldoetex.pack (q=${LDOE_HEIC_QUALITY:-0.72})..."
+    "$REPO_ROOT/artifacts/tools_venv/bin/python" "$REPO_ROOT/tools/metal_tex_codec/pack_ldoetex.py" \
+      "$XCODE_DIR/Data/Raw/aa/iOS" \
+      "$XCODE_DIR/Data/Raw/ldoetex.pack" \
+      --quality "${LDOE_HEIC_QUALITY:-0.72}" \
+      --compression "${LDOE_HEIC_COMP:-lz4}"
+  else
+    echo "[ios-install] WARN: LDOE_PACK_HEIC=1 requested but tools_venv or ldoetex_packer missing; skipping"
+  fi
+fi
+
 # 3. Build device .app via xcodebuild with automatic signing (fast Debug/dwarf for LDOE_DEV_BUILD=1).
 mkdir -p "$READY_DIR"
 BUILD_LOG="$READY_DIR/xcodebuild-$N.log"

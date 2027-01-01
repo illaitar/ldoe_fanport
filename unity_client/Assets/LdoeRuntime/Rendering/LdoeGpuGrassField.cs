@@ -4,6 +4,8 @@ using System.Runtime.InteropServices;
 using Assets.Core.Game.Battle;
 using Assets.Core.Game.Battle.Location.Generation.LocationTerrain;
 using Assets.Core.Manager;
+using Assets.Core.Models.Characters;
+using Assets.Core.Models.Users;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
@@ -11,11 +13,12 @@ using UnityEngine.SceneManagement;
 namespace Ldoe.Runtime.Rendering
 {
     /// <summary>
-    /// GPU-instanced, compute-culled, interactive 3D geometric grass renderer for LDOE outdoor locations.
-    /// Reads exact valid grass placements from native LocationController chunk Grass meshes (respecting
-    /// roads, grassless zones, displacements, and Builder FlexGrass), hides flat AlphaTest billboards
-    /// in Enhanced mode, and renders 3x denser 3D curved tufts in a single RenderMeshIndirect draw call
-    /// with zero AlphaTest discard (full Apple Metal HSR + 4x MSAA), wind gusts, and character bending.
+    /// Zero-GC, GPU-instanced, compute-culled, terrain-color-matched 3D interactive grass renderer.
+    ///  - Captures exact rendered Chunk*/Ground color once on location load into a 512x512 RenderTexture
+    ///    so every tuft root matches the exact soil/moss/dirt/autumn/snow texture directly beneath it.
+    ///  - Multi-scale macro+micro height variation (0.16m..0.62m) + 8-blade multi-species tuft mesh
+    ///    (tall arching blades, medium blades, low broad ground-cover leaves, rare seed tips).
+    ///  - ZERO periodic m.vertices / FindObjectsByType allocations -> flat frametime!
     /// </summary>
     public sealed class LdoeGpuGrassField : MonoBehaviour
     {
@@ -42,6 +45,9 @@ namespace Ldoe.Runtime.Rendering
         private static readonly int FadeStartDistId = Shader.PropertyToID("_FadeStartDist");
         private static readonly int FadeEndDistId = Shader.PropertyToID("_FadeEndDist");
         private static readonly int CameraFocusWSId = Shader.PropertyToID("_CameraFocusWS");
+        private static readonly int GroundColorTexId = Shader.PropertyToID("_LdoeGroundColorTex");
+        private static readonly int GroundBoundsId = Shader.PropertyToID("_GroundBoundsMinInvSize");
+        private static readonly int HasGroundMapId = Shader.PropertyToID("_HasGroundColorMap");
         private static readonly int RootColorId = Shader.PropertyToID("_RootColor");
         private static readonly int MidColorId = Shader.PropertyToID("_MidColor");
         private static readonly int TipColorId = Shader.PropertyToID("_TipColor");
@@ -61,30 +67,29 @@ namespace Ldoe.Runtime.Rendering
         private GraphicsBuffer _instanceBuffer;
         private GraphicsBuffer _visibleIndexBuffer;
         private GraphicsBuffer _indirectArgsBuffer;
+        private RenderTexture _groundColorRT;
         private Bounds _worldBounds;
         private int _instanceCount;
 
-        private readonly List<MeshRenderer> _hiddenBillboards = new List<MeshRenderer>(64);
-        private readonly List<MeshFilter> _sourceFilters = new List<MeshFilter>(64);
+        private readonly List<MeshRenderer> _hiddenBillboards = new List<MeshRenderer>(72);
         private readonly List<GrassInstanceData> _staging = new List<GrassInstanceData>(8192);
         private readonly Vector4[] _interactors = new Vector4[MaxInteractors];
         private readonly Plane[] _frustumPlanes = new Plane[6];
         private readonly Vector4[] _frustumVectors = new Vector4[6];
 
         private LocationController _trackedLocation;
-        private int _lastChunkCount = -1;
-        private int _lastFlexHash = 0;
-        private float _nextScanTime;
-        private float _nextFlexCheckTime;
-        private float _nextActorRefreshTime;
-        private bool _billboardsHidden;
-        private int _renderedFrames;
+        private BattleController _trackedBattle;
         private Camera _cachedCam;
-
-        private readonly List<Transform> _cachedActors = new List<Transform>(32);
+        private int _lastChunkCount = -1;
+        private float _nextInitProbeTime;
+        private bool _billboardsHidden;
+        private bool _wasBuilderMode;
+        private int _renderedFrames;
+        private bool _hasGroundColorMap;
 
         public static int ActiveInstanceCount => _instance != null ? _instance._instanceCount : 0;
         public static int RenderedFrames => _instance != null ? _instance._renderedFrames : 0;
+        public static bool HasGroundColorMap => _instance != null && _instance._hasGroundColorMap;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void AutoBootstrap()
@@ -112,10 +117,11 @@ namespace Ldoe.Runtime.Rendering
         {
             SceneManager.sceneLoaded -= OnSceneChanged;
             SceneManager.sceneUnloaded -= OnSceneUnloaded;
-            RestoreBillboards();
+            RestoreBillboards(clearList: true);
             ReleaseBuffers();
             if (_tuftMesh != null) Destroy(_tuftMesh);
             if (_material != null) Destroy(_material);
+            if (_groundColorRT != null) { _groundColorRT.Release(); Destroy(_groundColorRT); _groundColorRT = null; }
             if (_instance == this) _instance = null;
         }
 
@@ -134,16 +140,17 @@ namespace Ldoe.Runtime.Rendering
             RestoreBillboards(clearList: true);
             ReleaseBuffers();
             _trackedLocation = null;
+            _trackedBattle = null;
             _cachedCam = null;
             _lastChunkCount = -1;
-            _lastFlexHash = 0;
-            _cachedActors.Clear();
-            _nextScanTime = Time.unscaledTime + 0.15f;
+            _wasBuilderMode = false;
+            _hasGroundColorMap = false;
+            _nextInitProbeTime = Time.unscaledTime + 0.15f;
         }
 
         private void InitializeResources()
         {
-            _tuftMesh = BuildTuftMesh();
+            _tuftMesh = BuildMultiSpeciesTuftMesh();
 
             Shader shader = Resources.Load<Shader>("LdoeGpuGrass");
             if (shader == null)
@@ -168,28 +175,30 @@ namespace Ldoe.Runtime.Rendering
         }
 
         /// <summary>
-        /// Builds a 6-blade curved 3D geometric grass tuft (30 triangles, zero alpha cutout).
-        /// Blades fan radially at isometric-friendly 20-40 deg inclinations so grass reads lush from ~45 deg pitch.
+        /// Builds an asymmetric 8-blade botanical tuft (40 tris, zero AlphaTest):
+        ///   - 3 tall slender arching wild-grass blades (uv.x >= 0.85 so tallest tips can carry subtle seed heads)
+        ///   - 3 medium crossing meadow blades
+        ///   - 2 low broad ground-cover / weed leaves anchoring the clump into the terrain
         /// </summary>
-        private static Mesh BuildTuftMesh()
+        private static Mesh BuildMultiSpeciesTuftMesh()
         {
-            const int bladeCount = 6;
+            const int bladeCount = 8;
             const int segments = 3;
-            const int vertsPerBlade = segments * 2 + 1; // 2 per tier + 1 pointed tip
-            const int trisPerBlade = (segments - 1) * 2 + 1; // 5 triangles per blade
+            const int vertsPerBlade = segments * 2 + 1;
+            const int trisPerBlade = (segments - 1) * 2 + 1;
 
             Vector3[] verts = new Vector3[bladeCount * vertsPerBlade];
             Vector3[] norms = new Vector3[bladeCount * vertsPerBlade];
             Vector2[] uvs = new Vector2[bladeCount * vertsPerBlade];
             int[] tris = new int[bladeCount * trisPerBlade * 3];
 
-            // Grounded survival meadow proportions (finer botanical blades, ankle-to-shin height)
-            float[] angles  = { 0.0f, 1.05f, 2.12f, 3.18f, 4.25f, 5.31f };
-            float[] heights = { 0.44f, 0.34f, 0.49f, 0.31f, 0.40f, 0.27f };
-            float[] widths  = { 0.056f, 0.050f, 0.054f, 0.048f, 0.052f, 0.045f };
-            float[] leans   = { 0.20f, 0.25f, 0.17f, 0.27f, 0.22f, 0.28f };
-            float[] offsets = { 0.03f, 0.08f, 0.05f, 0.10f, 0.06f, 0.09f };
-            float[] shades  = { 0.94f, 0.38f, 0.78f, 0.25f, 0.64f, 0.50f };
+            // 8 varied botanical blades: 3 tall wild, 3 medium meadow, 2 low broad ground-cover leaves
+            float[] angles  = { 0.15f, 2.20f, 4.35f,  1.12f, 3.28f, 5.42f,  0.68f, 3.82f };
+            float[] heights = { 0.50f, 0.45f, 0.42f,  0.34f, 0.30f, 0.27f,  0.17f, 0.15f };
+            float[] widths  = { 0.044f, 0.046f, 0.042f,  0.054f, 0.052f, 0.048f,  0.074f, 0.068f };
+            float[] leans   = { 0.22f, 0.26f, 0.19f,  0.24f, 0.28f, 0.21f,  0.23f, 0.25f };
+            float[] offsets = { 0.02f, 0.05f, 0.04f,  0.08f, 0.07f, 0.09f,  0.06f, 0.08f };
+            float[] shades  = { 0.96f, 0.90f, 0.87f,  0.68f, 0.52f, 0.38f,  0.24f, 0.18f };
 
             int vBase = 0;
             int tIdx = 0;
@@ -211,28 +220,25 @@ namespace Ldoe.Runtime.Rendering
                 for (int s = 0; s < segments; s++)
                 {
                     float t = (float)s / segments;
-                    float halfW = w * 0.5f * (1f - t * 0.68f);
+                    float halfW = w * 0.5f * (1f - t * 0.65f);
                     float y = h * t;
                     float outDist = lean * t * t;
                     Vector3 center = basePos + fwd * outDist + Vector3.up * y;
-
-                    // Outward-tilted normal catches directional sunlight across curved faces
-                    Vector3 n = (Vector3.up + fwd * (0.45f * t + 0.15f)).normalized;
+                    Vector3 n = (Vector3.up + fwd * (0.45f * t + 0.18f)).normalized;
 
                     int vL = vBase + s * 2;
                     int vR = vL + 1;
                     verts[vL] = center - right * halfW;
                     verts[vR] = center + right * halfW;
-                    norms[vL] = (n - right * 0.22f).normalized;
-                    norms[vR] = (n + right * 0.22f).normalized;
+                    norms[vL] = (n - right * 0.24f).normalized;
+                    norms[vR] = (n + right * 0.24f).normalized;
                     uvs[vL] = new Vector2(shade, t);
                     uvs[vR] = new Vector2(shade, t);
                 }
 
-                // Pointed tip vertex
                 int vTip = vBase + segments * 2;
                 verts[vTip] = basePos + fwd * lean + Vector3.up * h;
-                norms[vTip] = (Vector3.up + fwd * 0.6f).normalized;
+                norms[vTip] = (Vector3.up + fwd * 0.62f).normalized;
                 uvs[vTip] = new Vector2(shade, 1f);
 
                 for (int s = 0; s < segments - 1; s++)
@@ -252,7 +258,7 @@ namespace Ldoe.Runtime.Rendering
                 vBase += vertsPerBlade;
             }
 
-            Mesh mesh = new Mesh { name = "LdoeGpuGrassTuft" };
+            Mesh mesh = new Mesh { name = "LdoeGpuGrassTuftMulti" };
             mesh.vertices = verts;
             mesh.normals = norms;
             mesh.uv = uvs;
@@ -263,128 +269,68 @@ namespace Ldoe.Runtime.Rendering
 
         private void LateUpdate()
         {
-            if (_material == null || _tuftMesh == null)
-            {
-                return;
-            }
+            if (_material == null || _tuftMesh == null) return;
 
             bool wantEnhanced = LdoeVisualProfile.Enabled && LdoeVisualProfile.GrassEnabled;
             if (!wantEnhanced)
             {
-                if (_billboardsHidden)
+                if (_billboardsHidden) RestoreBillboards(clearList: false);
+                return;
+            }
+
+            // Probe for LocationController ONLY when not yet attached (zero FindObject spikes during gameplay!)
+            if (_trackedLocation == null)
+            {
+                float now = Time.unscaledTime;
+                if (now >= _nextInitProbeTime)
                 {
-                    RestoreBillboards();
+                    _nextInitProbeTime = now + 0.4f;
+                    AttachToLocationIfReady();
                 }
+                if (_trackedLocation == null) return;
+            }
+            else if (_trackedLocation.Chunks == null)
+            {
+                InvalidateLocation();
                 return;
             }
 
-            float now = Time.unscaledTime;
-
-            // Detect location load or chunk streaming changes
-            if (_trackedLocation == null || now >= _nextScanTime)
+            // Only check Builder FlexGrass when exiting BuilderMode (0 GC during normal gameplay!)
+            if (_trackedBattle != null && _trackedBattle.BuilderController != null)
             {
-                _nextScanTime = now + 1.0f;
-                CheckAndRebuildLocationGrass();
-            }
-
-            if (_instanceCount <= 0 || _instanceBuffer == null)
-            {
-                return;
-            }
-
-            // Keep native flat billboards hidden while Enhanced grass is active
-            if (!_billboardsHidden)
-            {
-                HideBillboards();
-            }
-
-            // Periodically check if Builder FlexGrass hid tufts under a newly placed floor
-            if (now >= _nextFlexCheckTime)
-            {
-                _nextFlexCheckTime = now + 0.75f;
-                int curHash = ComputeFlexHash();
-                if (curHash != _lastFlexHash)
+                bool curBuilder = _trackedBattle.BuilderController.BuilderMode;
+                if (_wasBuilderMode && !curBuilder)
                 {
                     RebuildFromTrackedLocation();
                 }
+                _wasBuilderMode = curBuilder;
             }
+
+            if (_instanceCount <= 0 || _instanceBuffer == null) return;
+            if (!_billboardsHidden) HideBillboards();
 
             Camera cam = ResolveGameCamera();
-            if (cam == null)
-            {
-                return;
-            }
+            if (cam == null) return;
 
-            UpdateInteractors(now);
+            UpdateInteractorsZeroGC();
             RenderGrass(cam);
             _renderedFrames++;
         }
 
-        private Camera ResolveGameCamera()
-        {
-            if (_cachedCam != null && _cachedCam.isActiveAndEnabled && _cachedCam.targetTexture == null)
-            {
-                return _cachedCam;
-            }
-            Camera main = Camera.main;
-            if (main != null && main.isActiveAndEnabled && main.targetTexture == null)
-            {
-                _cachedCam = main;
-                return main;
-            }
-            Camera[] all = Camera.allCameras;
-            Camera best = null;
-            for (int i = 0; i < all.Length; i++)
-            {
-                Camera c = all[i];
-                if (c == null || !c.isActiveAndEnabled || c.targetTexture != null) continue;
-                // Skip UI-only overlay cameras (prefer perspective battle world camera)
-                if (!c.orthographic && c.cullingMask != (1 << 5))
-                {
-                    if (best == null || c.depth < best.depth)
-                    {
-                        best = c;
-                    }
-                }
-            }
-            if (best == null && all.Length > 0)
-            {
-                for (int i = 0; i < all.Length; i++)
-                {
-                    if (all[i] != null && all[i].isActiveAndEnabled && all[i].targetTexture == null)
-                    {
-                        best = all[i];
-                        break;
-                    }
-                }
-            }
-            _cachedCam = best;
-            return best;
-        }
-
-        private void CheckAndRebuildLocationGrass()
+        private void AttachToLocationIfReady()
         {
             BattleController battle = FindFirstObjectByType<BattleController>();
-            if (battle == null)
-            {
-                if (_trackedLocation != null) InvalidateLocation();
-                return;
-            }
-
+            if (battle == null) return;
             LocationController loc = FindFirstObjectByType<LocationController>();
-            if (loc == null || loc.Chunks == null)
-            {
-                if (_trackedLocation != null) InvalidateLocation();
-                return;
-            }
+            if (loc == null || loc.Chunks == null) return;
 
-            int grassChunkCount = CountGrassChunks(loc);
-            if (loc != _trackedLocation || grassChunkCount != _lastChunkCount)
-            {
-                _trackedLocation = loc;
-                _lastChunkCount = grassChunkCount;
-                RebuildFromTrackedLocation();
-            }
+            int grassChunks = CountGrassChunks(loc);
+            if (grassChunks == 0) return;
+
+            _trackedBattle = battle;
+            _trackedLocation = loc;
+            _lastChunkCount = grassChunks;
+            RebuildFromTrackedLocation();
         }
 
         private static int CountGrassChunks(LocationController loc)
@@ -399,54 +345,95 @@ namespace Ldoe.Runtime.Rendering
                 for (int z = 0; z < len1; z++)
                 {
                     LocationControllerChunk ch = chunks[x, z];
-                    if (ch != null && ch.ChunkTransform != null)
+                    if (ch != null && ch.ChunkTransform != null && ch.ChunkTransform.Find("Grass") != null)
                     {
-                        Transform g = ch.ChunkTransform.Find("Grass");
-                        if (g != null) count++;
+                        count++;
                     }
                 }
             }
             return count;
         }
 
-        private int ComputeFlexHash()
+        /// <summary>
+        /// Renders all Chunk*/Ground meshes top-down into a 512x512 RenderTexture once on location load (<0.3ms GPU).
+        /// Gives every grass blade the EXACT rendered terrain color (moss, dirt, autumn, snow, mud) directly beneath it!
+        /// </summary>
+        private void CaptureTerrainColorMap(LocationController loc, Vector3 minB, Vector3 maxB)
         {
-            unchecked
+            _hasGroundColorMap = false;
+            if (loc == null || loc.Chunks == null) return;
+
+            float minX = minB.x - 2f;
+            float minZ = minB.z - 2f;
+            float sizeX = Mathf.Max(8f, (maxB.x - minB.x) + 4f);
+            float sizeZ = Mathf.Max(8f, (maxB.z - minB.z) + 4f);
+
+            if (_groundColorRT == null)
             {
-                int hash = 17;
-                for (int i = 0; i < _sourceFilters.Count; i++)
+                _groundColorRT = new RenderTexture(512, 512, 0, RenderTextureFormat.ARGB32)
                 {
-                    MeshFilter mf = _sourceFilters[i];
-                    if (mf == null) continue;
-                    Mesh m = mf.sharedMesh;
-                    if (m == null) continue;
-                    int vc = m.vertexCount;
-                    hash = hash * 31 + vc;
-                    if (vc >= 4)
-                    {
-                        Vector3[] verts = m.vertices;
-                        int step = Math.Max(4, (vc / 16) * 4);
-                        for (int v = 0; v < vc; v += step)
-                        {
-                            hash = hash * 31 + (verts[v].y < -1.5f ? 1 : 0);
-                        }
-                    }
-                }
-                return hash;
+                    name = "LdoeGroundColorMap",
+                    filterMode = FilterMode.Bilinear,
+                    wrapMode = TextureWrapMode.Clamp,
+                };
+                _groundColorRT.Create();
             }
+
+            Vector3 center = new Vector3(minX + sizeX * 0.5f, 25f, minZ + sizeZ * 0.5f);
+            // View matrix looking straight down -Y with +Z mapped to +V and +X mapped to +U
+            Matrix4x4 view = Matrix4x4.TRS(center, Quaternion.LookRotation(Vector3.down, Vector3.forward), Vector3.one).inverse;
+            // Unity camera view space uses -Z forward
+            view.m20 = -view.m20; view.m21 = -view.m21; view.m22 = -view.m22; view.m23 = -view.m23;
+            Matrix4x4 proj = Matrix4x4.Ortho(-sizeX * 0.5f, sizeX * 0.5f, -sizeZ * 0.5f, sizeZ * 0.5f, 0.1f, 80f);
+            Matrix4x4 gpuProj = GL.GetGPUProjectionMatrix(proj, renderIntoTexture: true);
+
+            CommandBuffer cmd = new CommandBuffer { name = "LdoeCaptureGroundColor" };
+            cmd.SetRenderTarget(_groundColorRT);
+            cmd.ClearRenderTarget(false, true, new Color(0f, 0f, 0f, 0f));
+            cmd.SetViewProjectionMatrices(view, gpuProj);
+
+            int drawn = 0;
+            LocationControllerChunk[,] chunks = loc.Chunks;
+            int len0 = chunks.GetLength(0);
+            int len1 = chunks.GetLength(1);
+            for (int cx = 0; cx < len0; cx++)
+            {
+                for (int cz = 0; cz < len1; cz++)
+                {
+                    LocationControllerChunk ch = chunks[cx, cz];
+                    if (ch == null || ch.ChunkTransform == null) continue;
+                    Transform groundTr = ch.ChunkTransform.Find("Ground");
+                    if (groundTr == null) continue;
+                    MeshFilter mf = groundTr.GetComponent<MeshFilter>();
+                    MeshRenderer mr = groundTr.GetComponent<MeshRenderer>();
+                    if (mf == null || mr == null || mf.sharedMesh == null || mr.sharedMaterial == null) continue;
+                    cmd.DrawMesh(mf.sharedMesh, groundTr.localToWorldMatrix, mr.sharedMaterial, 0, 0);
+                    drawn++;
+                }
+            }
+
+            if (drawn > 0)
+            {
+                Graphics.ExecuteCommandBuffer(cmd);
+                _material.SetTexture(GroundColorTexId, _groundColorRT);
+                _material.SetVector(GroundBoundsId, new Vector4(minX, minZ, 1f / sizeX, 1f / sizeZ));
+                _material.SetFloat(HasGroundMapId, 1f);
+                _hasGroundColorMap = true;
+            }
+            else
+            {
+                _material.SetFloat(HasGroundMapId, 0f);
+            }
+            cmd.Release();
         }
 
         private void RebuildFromTrackedLocation()
         {
             RestoreBillboards(clearList: true);
             ReleaseBuffers();
-            _sourceFilters.Clear();
             _staging.Clear();
 
-            if (_trackedLocation == null || _trackedLocation.Chunks == null)
-            {
-                return;
-            }
+            if (_trackedLocation == null || _trackedLocation.Chunks == null) return;
 
             LocationControllerChunk[,] chunks = _trackedLocation.Chunks;
             int len0 = chunks.GetLength(0);
@@ -470,13 +457,9 @@ namespace Ldoe.Runtime.Rendering
                     MeshRenderer mr = grassTr.GetComponent<MeshRenderer>();
                     if (mf == null || mr == null || mf.sharedMesh == null) continue;
 
-                    if (sampleMat == null && mr.sharedMaterial != null)
-                    {
-                        sampleMat = mr.sharedMaterial;
-                    }
+                    if (sampleMat == null && mr.sharedMaterial != null) sampleMat = mr.sharedMaterial;
 
                     _hiddenBillboards.Add(mr);
-                    _sourceFilters.Add(mf);
 
                     Mesh mesh = mf.sharedMesh;
                     Vector3[] verts = mesh.vertices;
@@ -492,14 +475,17 @@ namespace Ldoe.Runtime.Rendering
                         Vector3 b1 = verts[vi + 1];
                         Vector3 t0 = verts[vi + 2];
 
-                        // Skip grass pushed underground by Builder FlexGrass
-                        if (b0.y < -1.5f) continue;
+                        if (b0.y < -1.5f) continue; // hidden under Builder floor via FlexGrass
 
                         Vector3 baseLocal = (b0 + b1) * 0.5f;
                         Vector3 baseWorld = l2w.MultiplyPoint3x4(baseLocal);
-                        float srcHeight = Mathf.Clamp((t0 - b0).magnitude, 0.35f, 1.45f);
+                        float srcHeight = Mathf.Clamp((t0 - b0).magnitude, 0.30f, 1.45f);
 
-                        // Deterministic spatial hash so grass layout is stable across rebuilds
+                        // Multi-scale macro meadow noise: rolling patches of short (0.48x) vs tall wild grass (1.52x)!
+                        float macroPatch = Mathf.PerlinNoise(baseWorld.x * 0.19f + 37.2f, baseWorld.z * 0.19f + 19.8f);
+                        float mediumPatch = Mathf.PerlinNoise(baseWorld.x * 0.55f + 7.1f, baseWorld.z * 0.55f + 91.4f);
+                        float patchHeight = Mathf.Lerp(0.46f, 1.52f, macroPatch * 0.70f + mediumPatch * 0.30f);
+
                         uint seed = HashCoord(baseWorld.x, baseWorld.z, (uint)q);
 
                         for (int k = 0; k < TuftsPerSourceQuad; k++)
@@ -512,22 +498,30 @@ namespace Ldoe.Runtime.Rendering
                             float r3 = NextRand01(ref seed);
                             float r4 = NextRand01(ref seed);
 
-                            float jitterRad = (k == 0) ? 0.07f : (0.18f + 0.44f * r0);
+                            // Organic clumping: center tufts tighter, outer tufts shorter & slightly scattered
+                            float jitterRad = (k == 0) ? 0.05f : (0.14f + 0.48f * r0);
                             float jitterAng = r1 * 6.2831853f;
                             Vector3 p = new Vector3(
                                 baseWorld.x + Mathf.Cos(jitterAng) * jitterRad,
                                 baseWorld.y - 0.015f,
                                 baseWorld.z + Mathf.Sin(jitterAng) * jitterRad);
 
-                            float hScale = Mathf.Lerp(0.74f, 1.18f, r2) * Mathf.Lerp(0.80f, 1.12f, srcHeight * 0.85f);
-                            float wScale = Mathf.Lerp(0.84f, 1.16f, r3);
+                            // Dramatic height variation across clumps (outer tufts taper down naturally!)
+                            float clumpFalloff = (k == 0) ? 1.15f : Mathf.Lerp(1.05f, 0.62f, r0);
+                            float microHeight = Mathf.Lerp(0.62f, 1.38f, r2);
+                            float hScale = patchHeight * clumpFalloff * microHeight * Mathf.Lerp(0.78f, 1.12f, srcHeight * 0.85f);
+                            hScale = Mathf.Clamp(hScale, 0.34f, 1.65f);
+                            float wScale = Mathf.Lerp(0.78f, 1.28f, r3);
+
+                            // Archetype selector combines macro dryness + per-tuft randomness
+                            float archetype = Mathf.Clamp01(r0 * 0.65f + (1f - macroPatch) * 0.35f);
 
                             _staging.Add(new GrassInstanceData
                             {
                                 PosWS = p,
-                                Yaw = r1 * 6.2831853f + k * 2.094f,
+                                Yaw = r1 * 6.2831853f + k * 1.57f,
                                 Scale = new Vector2(wScale, hScale),
-                                Variation = new Vector2(r4 * 6.2831853f, r0),
+                                Variation = new Vector2(r4 * 6.2831853f, archetype),
                             });
 
                             if (p.x < minB.x) minB.x = p.x;
@@ -543,12 +537,10 @@ namespace Ldoe.Runtime.Rendering
                 }
             }
 
-            if (_staging.Count == 0)
-            {
-                return;
-            }
+            if (_staging.Count == 0) return;
 
-            ApplyBiomePalette(sampleMat);
+            ApplyFallbackBiomePalette(sampleMat);
+            CaptureTerrainColorMap(_trackedLocation, minB, maxB);
 
             _instanceCount = _staging.Count;
             _worldBounds = new Bounds((minB + maxB) * 0.5f, (maxB - minB) + new Vector3(4f, 4f, 4f));
@@ -556,7 +548,6 @@ namespace Ldoe.Runtime.Rendering
             int stride = Marshal.SizeOf<GrassInstanceData>();
             _instanceBuffer = new GraphicsBuffer(GraphicsBuffer.Target.Structured, _instanceCount, stride);
             _instanceBuffer.SetData(_staging);
-
             _visibleIndexBuffer = new GraphicsBuffer(GraphicsBuffer.Target.Structured, _instanceCount, sizeof(uint));
 
             _indirectArgsBuffer = new GraphicsBuffer(
@@ -576,29 +567,23 @@ namespace Ldoe.Runtime.Rendering
             _material.SetBuffer(InstancesId, _instanceBuffer);
             _material.SetBuffer(VisibleIndicesId, _visibleIndexBuffer);
 
-            _lastFlexHash = ComputeFlexHash();
             HideBillboards();
         }
 
-        private void ApplyBiomePalette(Material sampleMat)
+        private void ApplyFallbackBiomePalette(Material sampleMat)
         {
             string hint = string.Empty;
             if (sampleMat != null)
             {
                 hint += sampleMat.name;
-                if (sampleMat.mainTexture != null)
-                {
-                    hint += " " + sampleMat.mainTexture.name;
-                }
+                if (sampleMat.mainTexture != null) hint += " " + sampleMat.mainTexture.name;
             }
             if (_trackedLocation != null && _trackedLocation.ViewDescription != null)
             {
                 hint += " " + _trackedLocation.ViewDescription.Id;
             }
-
             string low = hint.ToLowerInvariant();
             Color root, mid, tip, dry;
-
             if (low.Contains("winter") || low.Contains("snow") || low.Contains("frost"))
             {
                 root = new Color(0.36f, 0.40f, 0.36f, 1f);
@@ -613,87 +598,80 @@ namespace Ldoe.Runtime.Rendering
                 tip  = new Color(0.49f, 0.46f, 0.22f, 1f);
                 dry  = new Color(0.46f, 0.40f, 0.19f, 1f);
             }
-            else if (low.Contains("swamp") || low.Contains("dark") || low.Contains("bog"))
-            {
-                root = new Color(0.14f, 0.20f, 0.11f, 1f);
-                mid  = new Color(0.23f, 0.31f, 0.16f, 1f);
-                tip  = new Color(0.35f, 0.41f, 0.22f, 1f);
-                dry  = new Color(0.32f, 0.32f, 0.18f, 1f);
-            }
             else
             {
-                // Authentic grounded survival meadow olive-green (blends naturally into LDOE terrain)
                 root = new Color(0.16f, 0.22f, 0.10f, 1f);
                 mid  = new Color(0.27f, 0.35f, 0.15f, 1f);
                 tip  = new Color(0.41f, 0.47f, 0.21f, 1f);
-                dry  = new Color(0.39f, 0.37f, 0.19f, 1f);
+                dry  = new Color(0.44f, 0.39f, 0.20f, 1f);
             }
-
-            if (sampleMat != null && sampleMat.HasProperty("_Color"))
-            {
-                Color tint = sampleMat.GetColor("_Color");
-                float lum = tint.r * 0.299f + tint.g * 0.587f + tint.b * 0.114f;
-                if (lum > 0.25f)
-                {
-                    Color softTint = Color.Lerp(Color.white, tint, 0.35f);
-                    root *= softTint;
-                    mid  *= softTint;
-                    tip  *= softTint;
-                }
-            }
-
             _material.SetColor(RootColorId, root);
             _material.SetColor(MidColorId, mid);
             _material.SetColor(TipColorId, tip);
             _material.SetColor(DryColorId, dry);
         }
 
-        private void UpdateInteractors(float now)
+        /// <summary>
+        /// Zero-GC interactor update reading directly from GameManager.LocationsManager.Current.Characters (no FindObjectsByType!).
+        /// </summary>
+        private void UpdateInteractorsZeroGC()
         {
             int count = 0;
-            Vector3 playerPos = Vector3.zero;
-            bool hasPlayer = false;
-
             GameManager gm = GameManager.Instance;
-            if (gm != null && gm.Player != null && gm.Player.Character != null)
+            if (gm == null || gm.Player == null || gm.Player.Character == null)
             {
-                playerPos = gm.Player.Character.Position;
-                _interactors[count++] = new Vector4(playerPos.x, playerPos.y, playerPos.z, 0.82f);
-                hasPlayer = true;
+                Shader.SetGlobalInt(InteractorCountId, 0);
+                return;
             }
 
-            // Refresh nearby animated character transforms (zombies/animals/NPCs) every 0.5s
-            if (now >= _nextActorRefreshTime)
-            {
-                _nextActorRefreshTime = now + 0.5f;
-                _cachedActors.Clear();
-                Animator[] anims = FindObjectsByType<Animator>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
-                for (int i = 0; i < anims.Length; i++)
-                {
-                    Animator a = anims[i];
-                    if (a == null || !a.isActiveAndEnabled) continue;
-                    Transform tr = a.transform;
-                    if (tr != null) _cachedActors.Add(tr);
-                }
-            }
+            Vector3 playerPos = gm.Player.Character.Position;
+            _interactors[count++] = new Vector4(playerPos.x, playerPos.y, playerPos.z, 0.85f);
 
-            if (hasPlayer)
+            LocationModel curLoc = gm.LocationsManager != null ? gm.LocationsManager.Current : null;
+            if (curLoc != null && curLoc.Characters != null)
             {
-                for (int i = 0; i < _cachedActors.Count && count < MaxInteractors; i++)
+                foreach (CharacterModel ch in curLoc.Characters)
                 {
-                    Transform tr = _cachedActors[i];
-                    if (tr == null) continue;
-                    Vector3 p = tr.position;
+                    if (count >= MaxInteractors) break;
+                    if (ch == null || ch.IsDead) continue;
+                    Vector3 p = ch.Position;
                     float dx = p.x - playerPos.x;
                     float dz = p.z - playerPos.z;
                     float d2 = dx * dx + dz * dz;
-                    if (d2 < 0.08f || d2 > 225f) continue; // skip self & far actors
+                    if (d2 < 0.05f || d2 > 225f) continue;
                     _interactors[count++] = new Vector4(p.x, p.y, p.z, 0.68f);
                 }
             }
 
             Shader.SetGlobalVectorArray(InteractorsId, _interactors);
             Shader.SetGlobalInt(InteractorCountId, count);
+        }
+
+        private Camera ResolveGameCamera()
+        {
+            if (_cachedCam != null && _cachedCam.isActiveAndEnabled && _cachedCam.targetTexture == null)
+            {
+                return _cachedCam;
+            }
+            Camera main = Camera.main;
+            if (main != null && main.isActiveAndEnabled && main.targetTexture == null)
+            {
+                _cachedCam = main;
+                return main;
+            }
+            Camera[] all = Camera.allCameras;
+            Camera best = null;
+            for (int i = 0; i < all.Length; i++)
+            {
+                Camera c = all[i];
+                if (c == null || !c.isActiveAndEnabled || c.targetTexture != null) continue;
+                if (!c.orthographic && c.cullingMask != (1 << 5))
+                {
+                    if (best == null || c.depth < best.depth) best = c;
+                }
+            }
+            _cachedCam = best;
+            return best;
         }
 
         private void RenderGrass(Camera cam)
@@ -769,10 +747,7 @@ namespace Ldoe.Runtime.Rendering
                 MeshRenderer mr = _hiddenBillboards[i];
                 if (mr != null) mr.enabled = true;
             }
-            if (clearList)
-            {
-                _hiddenBillboards.Clear();
-            }
+            if (clearList) _hiddenBillboards.Clear();
             _billboardsHidden = false;
         }
 

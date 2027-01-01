@@ -1,16 +1,19 @@
 // SOTA GPU-Instanced Opaque Geometric Grass for Apple Metal (macOS & iOS)
 // Zero AlphaTest/discard -> full TBDR Hidden Surface Removal + hardware 4x MSAA.
-// Features: 3D curved multi-blade tufts, dual-octave gust waves, real-time character/zombie bending,
-// LDOE native sun/hemisphere/border/fog lighting, soft PCF shadows, and backlit tip translucency.
+// Features:
+//  - Samples live top-down terrain color map (_LdoeGroundColorTex) so roots match exact ground/moss/dirt/snow!
+//  - 4 botanical archetypes in 1 draw call (wild meadow, low ground-cover, tall dry grass, seed-head tips)
+//  - Multi-scale macro+micro height variation + automatic dirt-edge tapering
+//  - Dual-octave traveling wind gusts + real-time character/zombie bending + soft PCF shadows
 Shader "Hidden/Ldoe/GpuGrass"
 {
     Properties
     {
-        _RootColor ("Root Color", Color) = (0.20, 0.27, 0.12, 1)
-        _MidColor  ("Mid Color", Color)  = (0.34, 0.44, 0.18, 1)
-        _TipColor  ("Tip Color", Color)  = (0.52, 0.59, 0.26, 1)
-        _DryColor  ("Dry Color", Color)  = (0.48, 0.46, 0.24, 1)
-        _WindParams ("Wind Params (speed, strength, freq, gust)", Vector) = (1.65, 0.18, 0.26, 0.45)
+        _RootColor ("Fallback Root Color", Color) = (0.16, 0.22, 0.10, 1)
+        _MidColor  ("Fallback Mid Color", Color)  = (0.27, 0.35, 0.15, 1)
+        _TipColor  ("Fallback Tip Color", Color)  = (0.41, 0.47, 0.21, 1)
+        _DryColor  ("Dry Straw Color", Color)     = (0.44, 0.39, 0.20, 1)
+        _WindParams ("Wind Params (speed, strength, freq, gust)", Vector) = (1.65, 0.17, 0.26, 0.45)
     }
 
     SubShader
@@ -40,12 +43,15 @@ Shader "Hidden/Ldoe/GpuGrass"
             {
                 float3 posWS;
                 float  yaw;
-                float2 scale;     // x = width scale, y = height scale
-                float2 variation; // x = phase, y = dry/hue tint [0..1]
+                float2 scale;     // x = width scale, y = height scale (macro+micro varied)
+                float2 variation; // x = phase [0..2pi], y = archetype/dryness [0..1]
             };
 
             StructuredBuffer<GrassInstance> _GrassInstances;
             StructuredBuffer<uint> _VisibleIndices;
+
+            TEXTURE2D(_LdoeGroundColorTex);
+            SAMPLER(sampler_LdoeGroundColorTex);
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _RootColor;
@@ -53,13 +59,14 @@ Shader "Hidden/Ldoe/GpuGrass"
                 half4 _TipColor;
                 half4 _DryColor;
                 float4 _WindParams;
+                float4 _GroundBoundsMinInvSize; // xy = minXZ, zw = 1 / sizeXZ
+                float _HasGroundColorMap;
                 float _UseCulling;
                 float _FadeStartDist;
                 float _FadeEndDist;
                 float4 _CameraFocusWS;
             CBUFFER_END
 
-            // Native LDOE global lighting / border / fog uniforms
             half4 _BorderColor;
             float2 _BorderOffset;
             half4 _FogColor;
@@ -69,7 +76,6 @@ Shader "Hidden/Ldoe/GpuGrass"
             half3 _SunLightColor;
             half3 _SunLightData;
 
-            // Up to 8 interactive entities (player + closest NPCs/zombies): xyz=posWS, w=radius
             float4 _LdoeGrassInteractors[8];
             int _LdoeGrassInteractorCount;
 
@@ -77,7 +83,7 @@ Shader "Hidden/Ldoe/GpuGrass"
             {
                 float3 positionOS : POSITION;
                 float3 normalOS   : NORMAL;
-                float2 uv         : TEXCOORD0; // x = blade shade [0..1], y = height t [0..1]
+                float2 uv         : TEXCOORD0; // x = blade kind/shade [0..1], y = height t [0..1]
             };
 
             struct Varyings
@@ -99,17 +105,44 @@ Shader "Hidden/Ldoe/GpuGrass"
 
                 float t = input.uv.y; // 0 at root, 1 at tip
                 float bendMask = t * t;
+                float arch = inst.variation.y; // [0..1] botanical archetype selector
 
-                // Distance-based smooth height scale-down near far edge so grass never pops
+                // Sample exact rendered ground color directly underneath this tuft!
+                half3 groundCol = _MidColor.rgb;
+                float dirtHeightScale = 1.0;
+                if (_HasGroundColorMap > 0.5)
+                {
+                    float2 gUV = saturate((inst.posWS.xz - _GroundBoundsMinInvSize.xy) * _GroundBoundsMinInvSize.zw);
+                    half4 sampled = SAMPLE_TEXTURE2D_LOD(_LdoeGroundColorTex, sampler_LdoeGroundColorTex, gUV, 0);
+                    if (sampled.a > 0.1h)
+                    {
+                        groundCol = sampled.rgb;
+                        // Automatically shorten grass on brownish dirt/stone edges vs lush green patches
+                        float greenSignal = saturate((float)(groundCol.g - groundCol.r * 0.88h) * 8.0 + 0.45);
+                        dirtHeightScale = lerp(0.45, 1.12, greenSignal);
+                    }
+                }
+
+                // Distance smooth shrink near far edge
                 float distToFocus = length(inst.posWS.xz - _CameraFocusWS.xz);
                 float distFade = 1.0 - smoothstep(_FadeStartDist, _FadeEndDist, distToFocus);
+
+                // Botanical archetype shaping:
+                //   arch < 0.30 : compact low ground-cover clump (wider, shorter)
+                //   arch 0.30..0.75 : natural varied meadow tuft
+                //   arch > 0.75 : tall slender wild grass / dry seed-head cluster
+                float archHeight = (arch < 0.30) ? 0.58 : ((arch > 0.75) ? 1.32 : 1.0);
+                float archWidth  = (arch < 0.30) ? 1.28 : ((arch > 0.75) ? 0.82 : 1.0);
+                float finalH = inst.scale.y * archHeight * dirtHeightScale * distFade;
+                float finalW = inst.scale.x * archWidth;
 
                 float s, c;
                 sincos(inst.yaw, s, c);
 
                 float3 localPos = input.positionOS;
-                localPos.xz *= inst.scale.x;
-                localPos.y  *= inst.scale.y * distFade;
+                // Extra outward droop on taller tufts for graceful organic silhouette
+                localPos.xz *= finalW * (1.0 + 0.18 * step(0.75, arch) * bendMask);
+                localPos.y  *= finalH;
 
                 float3 rotPos;
                 rotPos.x = localPos.x * c - localPos.z * s;
@@ -125,16 +158,16 @@ Shader "Hidden/Ldoe/GpuGrass"
 
                 // Dual-octave traveling wind gusts across the meadow
                 float time = _Time.y * _WindParams.x;
-                float gustWave = sin(time * 0.75 + dot(inst.posWS.xz, float2(0.24, 0.19)));
+                float gustWave = sin(time * 0.72 + dot(inst.posWS.xz, float2(0.22, 0.18)));
                 float gustEnv = 0.55 + _WindParams.w * (0.5 + 0.5 * gustWave);
-                float flutter = sin(time * 2.1 + dot(inst.posWS.xz, float2(-0.48, 0.37)) + inst.variation.x);
-                float sway = (gustWave * 0.7 + flutter * 0.35) * _WindParams.y * gustEnv * inst.scale.y;
+                float flutter = sin(time * 2.15 + dot(inst.posWS.xz, float2(-0.46, 0.39)) + inst.variation.x);
+                float sway = (gustWave * 0.7 + flutter * 0.35) * _WindParams.y * gustEnv * finalH;
 
                 float2 windDir = normalize(float2(0.82, 0.57));
                 posWS.xz += windDir * (sway * bendMask);
-                posWS.y  -= abs(sway) * 0.22 * bendMask;
+                posWS.y  -= abs(sway) * 0.20 * bendMask;
 
-                // Interactive character / zombie parting & flattening
+                // Interactive character / zombie parting
                 int count = min(_LdoeGrassInteractorCount, 8);
                 [loop]
                 for (int i = 0; i < count; i++)
@@ -150,31 +183,54 @@ Shader "Hidden/Ldoe/GpuGrass"
                         float push = 1.0 - (dist / rad);
                         push = push * push;
                         float2 dir = delta / dist;
-                        float pushAmt = push * 0.42 * inst.scale.y * bendMask;
+                        float pushAmt = push * 0.44 * finalH * bendMask;
                         posWS.xz += dir * pushAmt;
-                        posWS.y  -= push * 0.26 * inst.scale.y * bendMask;
+                        posWS.y  -= push * 0.28 * finalH * bendMask;
                     }
                 }
 
                 output.positionWS = posWS;
                 output.positionCS = TransformWorldToHClip(posWS);
 
-                // Blend upward-biased ground normal with curved blade normal for smooth, non-noisy isometric shading
-                half3 normWS = normalize(lerp(half3(0.0h, 1.0h, 0.0h), (half3)normalize(rotNorm), 0.45h));
+                half3 normWS = normalize(lerp(half3(0.0h, 1.0h, 0.0h), (half3)normalize(rotNorm), 0.48h));
                 output.normalWS = normWS;
 
-                // Rich root -> mid -> tip gradient + per-tuft organic dry variation + per-blade AO jitter
-                half3 colLow = lerp(_RootColor.rgb, _MidColor.rgb, saturate((half)t * 1.85h));
-                half3 colFull = lerp(colLow, _TipColor.rgb, saturate(((half)t - 0.38h) * 1.65h));
-                half dryWeight = saturate((half)inst.variation.y * 0.45h);
-                colFull = lerp(colFull, _DryColor.rgb * lerp(0.70h, 1.12h, (half)t), dryWeight);
-                // Per-blade shade variation (0.88..1.08) gives individual blade separation even from isometric height
-                colFull *= lerp(0.88h, 1.08h, (half)input.uv.x);
-                // Root self-occlusion grounds every tuft naturally into the terrain
-                half rootAo = lerp(0.66h, 1.0h, saturate((half)t * 1.5h));
+                // Ground-matched color gradient:
+                //   Root blends directly into the exact terrain texture underneath!
+                //   Mid & Tip lift naturally in value & subtle hue shift, plus dry straw / seed-head variety.
+                half3 baseRoot = (_HasGroundColorMap > 0.5)
+                    ? (groundCol * 0.90h)
+                    : _RootColor.rgb;
+                half3 baseMid = (_HasGroundColorMap > 0.5)
+                    ? (groundCol * half3(1.06h, 1.16h, 0.96h))
+                    : _MidColor.rgb;
+                half3 baseTip = (_HasGroundColorMap > 0.5)
+                    ? (groundCol * half3(1.32h, 1.40h, 1.10h))
+                    : _TipColor.rgb;
+
+                half3 colLow = lerp(baseRoot, baseMid, saturate((half)t * 1.9h));
+                half3 colFull = lerp(colLow, baseTip, saturate(((half)t - 0.36h) * 1.65h));
+
+                // Dry golden-straw tint on tall/dry clusters
+                half dryWeight = saturate(((half)arch - 0.58h) * 1.35h);
+                half3 dryTint = lerp(baseRoot, _DryColor.rgb * 1.12h, (half)t);
+                colFull = lerp(colFull, dryTint, dryWeight * 0.60h);
+
+                // Subtle dry wheat / pale wildflower seed tips on the tallest ~10% of tufts (on highest blade tips only)
+                if (arch > 0.90 && input.uv.x > 0.85 && t > 0.72)
+                {
+                    half seedBlend = saturate(((half)t - 0.72h) * 3.5h);
+                    half3 seedCol = lerp(half3(0.66h, 0.60h, 0.34h), half3(0.74h, 0.70h, 0.48h), (half)frac(inst.variation.x));
+                    colFull = lerp(colFull, seedCol, seedBlend * 0.65h);
+                }
+
+                // Per-blade shade jitter (gives crisp individual blade separation) + soft root AO
+                colFull *= lerp(0.84h, 1.10h, (half)input.uv.x);
+                half rootAo = lerp(0.74h, 1.0h, saturate((half)t * 1.65h));
                 output.colorData = half4(colFull * rootAo, (half)t);
 
-                // Native LDOE hemisphere sun lighting
+                // Native LDOE lighting (note: when _HasGroundColorMap is active, groundCol already carries baked terrain albedo;
+                // divide out approximate ambient so lighting matches terrain brightness cleanly without doubling!)
                 half3 sunDir = (length(_SunLightData) > 0.01h) ? normalize(_SunLightData) : half3(0.45h, 0.78h, 0.42h);
                 half3 sunCol = (dot(_SunLightColor, _SunLightColor) > 0.001h) ? _SunLightColor : half3(1.0h, 0.96h, 0.88h);
                 half ndl = saturate(dot(normWS, sunDir));
@@ -206,18 +262,27 @@ Shader "Hidden/Ldoe/GpuGrass"
                 half t = input.colorData.a;
 
                 half3 lighting = input.sunAndFog.rgb * shadow + (half3)unity_AmbientSky.rgb;
-                half3 col = albedo * lighting;
+                // When sampling rendered terrain color (which already includes lit ground diffuse), blend softly with live shadow!
+                half3 col;
+                if (_HasGroundColorMap > 0.5)
+                {
+                    half shadowVis = lerp(0.56h, 1.05h, shadow);
+                    col = albedo * shadowVis;
+                }
+                else
+                {
+                    col = albedo * lighting;
+                }
 
                 // Subtle sunlit tip translucency + wind crest sheen
                 half3 sunCol = (dot(_SunLightColor, _SunLightColor) > 0.001h) ? _SunLightColor : half3(1.0h, 0.96h, 0.88h);
-                half tipGlow = t * t * (0.12h + 0.14h * input.gustCrest) * (0.35h + 0.65h * shadow);
+                half tipGlow = t * t * (0.10h + 0.14h * input.gustCrest) * (0.30h + 0.70h * shadow);
                 col += albedo * sunCol * tipGlow;
 
                 #if defined(FOG)
                     col = lerp(_FogColor.rgb, col, input.sunAndFog.a);
                 #endif
 
-                // Respect LDOE green/red location border tint if set
                 if (abs(_BorderOffset.x) > 0.1 && _LocationChunkSize > 0.1)
                 {
                     float2 borderLim = _BorderOffset - _LocationChunkSize;

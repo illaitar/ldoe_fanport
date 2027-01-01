@@ -5,27 +5,35 @@ using UnityEngine;
 namespace Ldoe.Runtime.Rendering
 {
     /// <summary>
-    /// Native Apple Silicon Metal texture bridge:
+    /// Native Apple Silicon Metal texture bridge (macOS ARM64 .dylib + iOS ARM64 static .mm):
     /// Decodes HEIC/HEVC-Intra texture bytes via Apple Hardware ImageIO/VideoToolbox
-    /// and transcodes directly on GPU via Metal Compute Shader into a native hardware
-    /// ASTC 4x4/6x6/8x8 or BC1/BC3 MTLTexture exposed to Unity via CreateExternalTexture.
+    /// and transcodes directly on GPU via Metal Compute Shader into a native mipmapped
+    /// ASTC 4x4/6x6/8x8 MTLTexture exposed to Unity via Texture2D.CreateExternalTexture.
     /// </summary>
     public static class LdoeMetalTexBridge
     {
         public enum GpuFormat : int
         {
-            BC1 = 0,
-            BC3 = 1,
             Astc4x4 = 2,
             Astc6x6 = 3,
             Astc8x8 = 4,
         }
 
         private static bool _initialized;
+        private static bool _initFailed;
 
-#if UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
+#if UNITY_IOS && !UNITY_EDITOR
+        private const string LibName = "__Internal";
+        private const bool PlatformSupported = true;
+#elif UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
         private const string LibName = "LdoeMetalTex";
+        private const bool PlatformSupported = true;
+#else
+        private const string LibName = "LdoeMetalTex";
+        private const bool PlatformSupported = false;
+#endif
 
+#if (UNITY_IOS && !UNITY_EDITOR) || UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
         private static extern bool LdoeMetalTex_Init(string metalSourcePath);
 
@@ -34,6 +42,8 @@ namespace Ldoe.Runtime.Rendering
             byte[] heicBytes,
             int heicLength,
             int fmt,
+            int generateMipmaps,
+            int flipVertical,
             out int outWidth,
             out int outHeight,
             out double outDecodeMs,
@@ -46,14 +56,17 @@ namespace Ldoe.Runtime.Rendering
         public static bool EnsureInitialized()
         {
             if (_initialized) return true;
-#if UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
+            if (_initFailed || !PlatformSupported) return false;
+#if (UNITY_IOS && !UNITY_EDITOR) || UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
             try
             {
                 _initialized = LdoeMetalTex_Init(null);
+                if (!_initialized) _initFailed = true;
             }
             catch (Exception ex)
             {
-                Debug.LogWarning("[LdoeMetalTexBridge] Native plugin init failed: " + ex.Message);
+                _initFailed = true;
+                Debug.LogWarning("[LdoeMetalTexBridge] Native Metal plugin unavailable: " + ex.Message);
                 _initialized = false;
             }
 #endif
@@ -63,6 +76,8 @@ namespace Ldoe.Runtime.Rendering
         public static Texture2D LoadHeicTexture(
             byte[] heicBytes,
             GpuFormat format,
+            bool generateMipmaps,
+            bool flipVertical,
             out double decodeMs,
             out double gpuMs,
             out IntPtr nativeMetalTexture)
@@ -75,11 +90,13 @@ namespace Ldoe.Runtime.Rendering
                 return null;
             }
 
-#if UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
+#if (UNITY_IOS && !UNITY_EDITOR) || UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
             IntPtr mtlPtr = LdoeMetalTex_DecodeHeicToMetalTexture(
                 heicBytes,
                 heicBytes.Length,
                 (int)format,
+                generateMipmaps ? 1 : 0,
+                flipVertical ? 1 : 0,
                 out int w,
                 out int h,
                 out decodeMs,
@@ -91,8 +108,6 @@ namespace Ldoe.Runtime.Rendering
 
             TextureFormat unityFmt = format switch
             {
-                GpuFormat.BC1 => TextureFormat.DXT1,
-                GpuFormat.BC3 => TextureFormat.DXT5,
                 GpuFormat.Astc4x4 => TextureFormat.ASTC_4x4,
                 GpuFormat.Astc6x6 => TextureFormat.ASTC_6x6,
                 GpuFormat.Astc8x8 => TextureFormat.ASTC_8x8,
@@ -100,7 +115,8 @@ namespace Ldoe.Runtime.Rendering
             };
 
             nativeMetalTexture = mtlPtr;
-            return Texture2D.CreateExternalTexture(w, h, unityFmt, false, false, mtlPtr);
+            // linear=false (Gamma-compatible wrapper; underlying MTLTexture is ASTC_*_LDR passthrough)
+            return Texture2D.CreateExternalTexture(w, h, unityFmt, generateMipmaps, false, mtlPtr);
 #else
             return null;
 #endif
@@ -108,7 +124,7 @@ namespace Ldoe.Runtime.Rendering
 
         public static void ReleaseNativeTexture(IntPtr nativeMetalTexture)
         {
-#if UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
+#if (UNITY_IOS && !UNITY_EDITOR) || UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
             if (nativeMetalTexture != IntPtr.Zero)
             {
                 LdoeMetalTex_ReleaseMetalTexture(nativeMetalTexture);

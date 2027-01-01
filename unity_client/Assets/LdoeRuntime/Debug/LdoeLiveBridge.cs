@@ -505,6 +505,10 @@ namespace Ldoe.Runtime.DebugTools
                    $"\"builderMode\":{(builderMode ? "true" : "false")}," +
                    $"\"characters\":{(loc?.Characters?.Count ?? 0)}," +
                    $"\"grassInstances\":{Ldoe.Runtime.Rendering.LdoeGpuGrassField.ActiveInstanceCount}," +
+                   $"\"heicPack\":{Ldoe.Runtime.Rendering.LdoeMetalTexStreamer.PackTextureCount}," +
+                   $"\"heicDecoded\":{Ldoe.Runtime.Rendering.LdoeMetalTexStreamer.DecodedTextureCount}," +
+                   $"\"heicSwapped\":{Ldoe.Runtime.Rendering.LdoeMetalTexStreamer.SwappedSlots}," +
+                   $"\"heicGpuMs\":{Fmt(Ldoe.Runtime.Rendering.LdoeMetalTexStreamer.TotalGpuMs)}," +
                    $"\"fps\":{Fmt(_fpsEma)},\"exceptions\":{excCount},\"errors\":{errCount}}}";
         }
 

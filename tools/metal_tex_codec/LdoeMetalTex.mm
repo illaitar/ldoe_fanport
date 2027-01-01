@@ -1,17 +1,21 @@
-// Native Apple Silicon HEIC (Hardware VideoToolbox/ImageIO) -> Metal Compute GPU ASTC/BC Transcoder
-// Supports both standalone benchmark CLI (-DLDOE_METAL_TEX_CLI) and Unity native Metal plugin (.dylib).
+// Native Apple Silicon HEIC (Hardware ImageIO/VideoToolbox) -> Metal Compute GPU ASTC Transcoder
+// Cross-platform Apple Silicon: builds identically for macOS ARM64 (.dylib / CLI) AND iOS ARM64 (static .mm plugin)!
 #import <Foundation/Foundation.h>
 #import <CoreGraphics/CoreGraphics.h>
 #import <ImageIO/ImageIO.h>
 #import <Metal/Metal.h>
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
+#include <TargetConditionals.h>
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <fstream>
+#include <mutex>
 #include <string>
 #include <vector>
 
@@ -25,39 +29,46 @@ struct TranscodeParams {
 };
 
 enum LdoeGpuTexFormat : int {
-    LDOE_FMT_BC1      = 0, // 4 bpp (macOS)
-    LDOE_FMT_BC3      = 1, // 8 bpp (macOS)
     LDOE_FMT_ASTC_4x4 = 2, // 8 bpp (Apple Silicon macOS + iOS)
     LDOE_FMT_ASTC_6x6 = 3, // 3.56 bpp (Apple Silicon macOS + iOS)
     LDOE_FMT_ASTC_8x8 = 4, // 2.0 bpp (Apple Silicon macOS + iOS)
 };
 
+// EMBEDDED_MSL_PLACEHOLDER
+
 struct MetalTexContext {
     id<MTLDevice> device = nil;
     id<MTLCommandQueue> queue = nil;
     id<MTLLibrary> library = nil;
-    id<MTLComputePipelineState> psoBC1 = nil;
-    id<MTLComputePipelineState> psoBC3 = nil;
     id<MTLComputePipelineState> psoASTC = nil;
     id<MTLComputePipelineState> psoVerify = nil;
     bool initialized = false;
+    std::mutex initLock;
 };
 
 static MetalTexContext g_ctx;
 
 static bool initMetalContext(const char* metalSourcePath) {
+    std::lock_guard<std::mutex> lk(g_ctx.initLock);
     if (g_ctx.initialized) return true;
     g_ctx.device = MTLCreateSystemDefaultDevice();
     if (!g_ctx.device) return false;
     g_ctx.queue = [g_ctx.device newCommandQueue];
 
     NSError* err = nil;
-    NSString* src = [NSString stringWithContentsOfFile:[NSString stringWithUTF8String:metalSourcePath]
-                                              encoding:NSUTF8StringEncoding
-                                                 error:&err];
+    NSString* src = nil;
+    if (metalSourcePath && metalSourcePath[0] != '\0') {
+        src = [NSString stringWithContentsOfFile:[NSString stringWithUTF8String:metalSourcePath]
+                                        encoding:NSUTF8StringEncoding
+                                           error:&err];
+    }
+#ifdef LDOE_HAS_EMBEDDED_MSL
     if (!src) {
-        fprintf(stderr, "[LdoeMetalTex] Failed to read shader %s: %s\n",
-                metalSourcePath, err ? err.localizedDescription.UTF8String : "unknown");
+        src = [NSString stringWithUTF8String:kEmbeddedMetalShaderSource];
+    }
+#endif
+    if (!src) {
+        fprintf(stderr, "[LdoeMetalTex] Missing Metal shader source\n");
         return false;
     }
 
@@ -71,29 +82,24 @@ static bool initMetalContext(const char* metalSourcePath) {
 
     auto makePSO = [&](NSString* name) -> id<MTLComputePipelineState> {
         id<MTLFunction> fn = [g_ctx.library newFunctionWithName:name];
-        if (!fn) {
-            fprintf(stderr, "[LdoeMetalTex] Missing Metal kernel: %s\n", name.UTF8String);
-            return nil;
-        }
+        if (!fn) return nil;
         NSError* perr = nil;
-        id<MTLComputePipelineState> pso = [g_ctx.device newComputePipelineStateWithFunction:fn error:&perr];
-        if (!pso) {
-            fprintf(stderr, "[LdoeMetalTex] PSO %s failed: %s\n", name.UTF8String,
-                    perr ? perr.localizedDescription.UTF8String : "unknown");
-        }
-        return pso;
+        return [g_ctx.device newComputePipelineStateWithFunction:fn error:&perr];
     };
 
-    g_ctx.psoBC1    = makePSO(@"encode_bc1_rgb");
-    g_ctx.psoBC3    = makePSO(@"encode_bc3_rgba");
-    g_ctx.psoASTC   = makePSO(@"encode_astc_srgb");
+    g_ctx.psoASTC   = makePSO(@"encode_astc_from_tex");
     g_ctx.psoVerify = makePSO(@"hw_sample_verify");
-
-    g_ctx.initialized = (g_ctx.psoBC1 && g_ctx.psoBC3 && g_ctx.psoASTC && g_ctx.psoVerify);
+    g_ctx.initialized = (g_ctx.psoASTC != nil);
     return g_ctx.initialized;
 }
 
-static bool decodeImageDataToRGBA(CFDataRef data, std::vector<uint8_t>& outRGBA, uint32_t& outW, uint32_t& outH) {
+static bool decodeImageDataToRGBA(
+    CFDataRef data,
+    std::vector<uint8_t>& outRGBA,
+    uint32_t& outW,
+    uint32_t& outH,
+    bool flipVerticalForUnity)
+{
     CGImageSourceRef src = CGImageSourceCreateWithData(data, nullptr);
     if (!src) return false;
     CGImageRef cgImg = CGImageSourceCreateImageAtIndex(src, 0, nullptr);
@@ -105,8 +111,6 @@ static bool decodeImageDataToRGBA(CFDataRef data, std::vector<uint8_t>& outRGBA,
     outRGBA.resize((size_t)outW * outH * 4);
 
     CGColorSpaceRef cs = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
-    // Use non-premultiplied last-alpha via kCGImageAlphaPremultipliedLast -> unpremultiply only if needed,
-    // actually ImageIO handles kCGImageAlphaPremultipliedLast fastest; unpremultiply preserves exact RGB for PSNR.
     CGBitmapInfo bi = kCGImageAlphaPremultipliedLast | kCGBitmapByteOrder32Big;
     CGContextRef ctx = CGBitmapContextCreate(outRGBA.data(), outW, outH, 8, outW * 4, cs, bi);
     CGColorSpaceRelease(cs);
@@ -115,11 +119,15 @@ static bool decodeImageDataToRGBA(CFDataRef data, std::vector<uint8_t>& outRGBA,
         return false;
     }
     CGContextSetBlendMode(ctx, kCGBlendModeCopy);
+    if (flipVerticalForUnity) {
+        // Unity Metal Texture2D expects row 0 = bottom (v=0), matching flipped UV convention
+        CGContextTranslateCTM(ctx, 0.0, (CGFloat)outH);
+        CGContextScaleCTM(ctx, 1.0, -1.0);
+    }
     CGContextDrawImage(ctx, CGRectMake(0, 0, outW, outH), cgImg);
     CGContextRelease(ctx);
     CGImageRelease(cgImg);
 
-    // Unpremultiply alpha where 0 < a < 255 for accurate straight-alpha texture data
     for (size_t i = 0; i < outRGBA.size(); i += 4) {
         uint8_t a = outRGBA[i + 3];
         if (a > 0 && a < 255) {
@@ -131,8 +139,187 @@ static bool decodeImageDataToRGBA(CFDataRef data, std::vector<uint8_t>& outRGBA,
     return true;
 }
 
+static uint32_t calcMipCount(uint32_t w, uint32_t h) {
+    uint32_t m = 1;
+    uint32_t d = std::max(w, h);
+    while (d > 1) { d >>= 1; m++; }
+    return m;
+}
+
+static id<MTLTexture> gpuTranscodeRGBAToASTC(
+    const uint8_t* rgba,
+    uint32_t w,
+    uint32_t h,
+    LdoeGpuTexFormat fmt,
+    bool generateMipmaps,
+    double& outGpuMs,
+    size_t& outVramBytes)
+{
+    uint32_t bw = 4, bh = 4;
+    MTLPixelFormat mtlFmt = MTLPixelFormatASTC_4x4_sRGB;
+    if (fmt == LDOE_FMT_ASTC_6x6) {
+        bw = 6; bh = 6; mtlFmt = MTLPixelFormatASTC_6x6_sRGB;
+    } else if (fmt == LDOE_FMT_ASTC_8x8) {
+        bw = 8; bh = 8; mtlFmt = MTLPixelFormatASTC_8x8_sRGB;
+    }
+
+    // Unity's LDOE color space is Gamma (ActiveColorSpace == 0): use UNorm (linear/gamma-passthrough)
+    // so sRGB hardware decode does NOT darken Gamma-space textures!
+    MTLPixelFormat dstFmt = MTLPixelFormatASTC_4x4_LDR;
+    if (fmt == LDOE_FMT_ASTC_6x6) dstFmt = MTLPixelFormatASTC_6x6_LDR;
+    else if (fmt == LDOE_FMT_ASTC_8x8) dstFmt = MTLPixelFormatASTC_8x8_LDR;
+    (void)mtlFmt;
+
+    uint32_t mipCount = generateMipmaps ? calcMipCount(w, h) : 1u;
+
+    MTLTextureDescriptor* srcDesc = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:MTLPixelFormatRGBA8Unorm
+                                                                                       width:w
+                                                                                      height:h
+                                                                                   mipmapped:generateMipmaps];
+    srcDesc.storageMode = MTLStorageModeShared;
+    srcDesc.usage = MTLTextureUsageShaderRead;
+    id<MTLTexture> srcTex = [g_ctx.device newTextureWithDescriptor:srcDesc];
+    [srcTex replaceRegion:MTLRegionMake2D(0, 0, w, h) mipmapLevel:0 withBytes:rgba bytesPerRow:(size_t)w * 4];
+
+    MTLTextureDescriptor* dstDesc = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:dstFmt
+                                                                                       width:w
+                                                                                      height:h
+                                                                                   mipmapped:generateMipmaps];
+    dstDesc.storageMode = MTLStorageModePrivate;
+    dstDesc.usage = MTLTextureUsageShaderRead;
+    id<MTLTexture> dstTex = [g_ctx.device newTextureWithDescriptor:dstDesc];
+
+    // Calculate total staging buffer size across all mip levels
+    size_t totalBytes = 0;
+    std::vector<size_t> mipOffsets(mipCount);
+    std::vector<uint32_t> mipW(mipCount), mipH(mipCount), mipBX(mipCount), mipBY(mipCount);
+    for (uint32_t m = 0; m < mipCount; ++m) {
+        uint32_t mw = std::max(1u, w >> m);
+        uint32_t mh = std::max(1u, h >> m);
+        uint32_t bx = (mw + bw - 1u) / bw;
+        uint32_t by = (mh + bh - 1u) / bh;
+        size_t sz = (size_t)bx * by * 16u;
+        mipOffsets[m] = totalBytes;
+        mipW[m] = mw; mipH[m] = mh; mipBX[m] = bx; mipBY[m] = by;
+        totalBytes += ((sz + 255u) & ~size_t(255u));
+    }
+    outVramBytes = totalBytes;
+
+    id<MTLBuffer> stageBuf = [g_ctx.device newBufferWithLength:totalBytes
+                                                       options:MTLResourceStorageModePrivate];
+
+    auto t0 = std::chrono::high_resolution_clock::now();
+    id<MTLCommandBuffer> cb = [g_ctx.queue commandBuffer];
+
+    if (generateMipmaps && mipCount > 1) {
+        id<MTLBlitCommandEncoder> mipBlit = [cb blitCommandEncoder];
+        [mipBlit generateMipmapsForTexture:srcTex];
+        [mipBlit endEncoding];
+    }
+
+    id<MTLComputeCommandEncoder> enc = [cb computeCommandEncoder];
+    [enc setComputePipelineState:g_ctx.psoASTC];
+    for (uint32_t m = 0; m < mipCount; ++m) {
+        id<MTLTexture> view = [srcTex newTextureViewWithPixelFormat:MTLPixelFormatRGBA8Unorm
+                                                        textureType:MTLTextureType2D
+                                                             levels:NSMakeRange(m, 1)
+                                                             slices:NSMakeRange(0, 1)];
+        TranscodeParams params = { mipW[m], mipH[m], bw, bh, mipBX[m], mipBY[m] };
+        [enc setTexture:view atIndex:0];
+        [enc setBuffer:stageBuf offset:mipOffsets[m] atIndex:0];
+        [enc setBytes:&params length:sizeof(params) atIndex:1];
+        MTLSize tg = MTLSizeMake(std::min(8u, mipBX[m]), std::min(8u, mipBY[m]), 1);
+        [enc dispatchThreads:MTLSizeMake(mipBX[m], mipBY[m], 1) threadsPerThreadgroup:tg];
+    }
+    [enc endEncoding];
+
+    id<MTLBlitCommandEncoder> blit = [cb blitCommandEncoder];
+    for (uint32_t m = 0; m < mipCount; ++m) {
+        size_t bpr = (size_t)mipBX[m] * 16u;
+        size_t bpi = bpr * mipBY[m];
+        [blit copyFromBuffer:stageBuf
+                sourceOffset:mipOffsets[m]
+           sourceBytesPerRow:bpr
+         sourceBytesPerImage:bpi
+                  sourceSize:MTLSizeMake(mipW[m], mipH[m], 1)
+                   toTexture:dstTex
+            destinationSlice:0
+            destinationLevel:m
+           destinationOrigin:MTLOriginMake(0, 0, 0)];
+    }
+    [blit endEncoding];
+
+    [cb commit];
+    [cb waitUntilCompleted];
+    auto t1 = std::chrono::high_resolution_clock::now();
+    outGpuMs = std::chrono::duration<double, std::milli>(t1 - t0).count();
+    return dstTex;
+}
+
+extern "C" {
+bool LdoeMetalTex_Init(const char* metalSourcePath) {
+    @autoreleasepool {
+        return initMetalContext(metalSourcePath);
+    }
+}
+
+void* LdoeMetalTex_DecodeHeicToMetalTexture(
+    const void* heicBytes,
+    int heicLength,
+    int fmt,
+    int generateMipmaps,
+    int flipVertical,
+    int* outWidth,
+    int* outHeight,
+    double* outDecodeMs,
+    double* outGpuMs)
+{
+    @autoreleasepool {
+        if (!g_ctx.initialized) {
+            if (!initMetalContext(nullptr)) return nullptr;
+        }
+        if (!heicBytes || heicLength <= 0) return nullptr;
+
+        auto td0 = std::chrono::high_resolution_clock::now();
+        CFDataRef cfData = CFDataCreateWithBytesNoCopy(
+            kCFAllocatorDefault, (const UInt8*)heicBytes, heicLength, kCFAllocatorNull);
+        std::vector<uint8_t> rgba;
+        uint32_t w = 0, h = 0;
+        bool ok = decodeImageDataToRGBA(cfData, rgba, w, h, flipVertical != 0);
+        CFRelease(cfData);
+        auto td1 = std::chrono::high_resolution_clock::now();
+        if (!ok || w == 0 || h == 0) return nullptr;
+
+        double gpuMs = 0.0;
+        size_t vramBytes = 0;
+        id<MTLTexture> tex = gpuTranscodeRGBAToASTC(
+            rgba.data(), w, h, (LdoeGpuTexFormat)fmt, generateMipmaps != 0, gpuMs, vramBytes);
+        if (!tex) return nullptr;
+
+        if (outWidth) *outWidth = (int)w;
+        if (outHeight) *outHeight = (int)h;
+        if (outDecodeMs) *outDecodeMs = std::chrono::duration<double, std::milli>(td1 - td0).count();
+        if (outGpuMs) *outGpuMs = gpuMs;
+        return (__bridge_retained void*)tex;
+    }
+}
+
+void LdoeMetalTex_ReleaseMetalTexture(void* ptr) {
+    if (ptr) {
+        CFRelease(ptr);
+    }
+}
+} // extern "C"
+
+#ifdef LDOE_METAL_TEX_CLI
+static bool hasRealAlpha(const std::vector<uint8_t>& rgba) {
+    for (size_t i = 3; i < rgba.size(); i += 4) {
+        if (rgba[i] < 254) return true;
+    }
+    return false;
+}
+
 static NSData* encodeRGBAToHEIC(const uint8_t* rgba, uint32_t w, uint32_t h, float quality, bool hasAlpha) {
-    // Premultiply for CGImage input if alpha is present
     std::vector<uint8_t> tmp;
     const uint8_t* srcPtr = rgba;
     CGBitmapInfo bi;
@@ -164,10 +351,7 @@ static NSData* encodeRGBAToHEIC(const uint8_t* rgba, uint32_t w, uint32_t h, flo
         (__bridge CFStringRef)UTTypeHEIC.identifier,
         1,
         nullptr);
-    if (!dst) {
-        CGImageRelease(cgImg);
-        return nil;
-    }
+    if (!dst) { CGImageRelease(cgImg); return nil; }
     NSDictionary* opts = @{
         (__bridge NSString*)kCGImageDestinationLossyCompressionQuality: @(quality),
     };
@@ -178,358 +362,126 @@ static NSData* encodeRGBAToHEIC(const uint8_t* rgba, uint32_t w, uint32_t h, flo
     return ok ? outData : nil;
 }
 
-static id<MTLTexture> gpuTranscodeRGBA(
-    const uint8_t* rgba,
-    uint32_t w,
-    uint32_t h,
-    LdoeGpuTexFormat fmt,
-    double& outGpuMs,
-    size_t& outVramBytes)
-{
-    uint32_t bw = 4, bh = 4, bytesPerBlock = 16;
-    MTLPixelFormat mtlFmt = MTLPixelFormatASTC_4x4_sRGB;
-    id<MTLComputePipelineState> pso = g_ctx.psoASTC;
-
-    switch (fmt) {
-        case LDOE_FMT_BC1:
-            bw = 4; bh = 4; bytesPerBlock = 8;
-            mtlFmt = MTLPixelFormatBC1_RGBA_sRGB;
-            pso = g_ctx.psoBC1;
-            break;
-        case LDOE_FMT_BC3:
-            bw = 4; bh = 4; bytesPerBlock = 16;
-            mtlFmt = MTLPixelFormatBC3_RGBA_sRGB;
-            pso = g_ctx.psoBC3;
-            break;
-        case LDOE_FMT_ASTC_4x4:
-            bw = 4; bh = 4; bytesPerBlock = 16;
-            mtlFmt = MTLPixelFormatASTC_4x4_sRGB;
-            pso = g_ctx.psoASTC;
-            break;
-        case LDOE_FMT_ASTC_6x6:
-            bw = 6; bh = 6; bytesPerBlock = 16;
-            mtlFmt = MTLPixelFormatASTC_6x6_sRGB;
-            pso = g_ctx.psoASTC;
-            break;
-        case LDOE_FMT_ASTC_8x8:
-            bw = 8; bh = 8; bytesPerBlock = 16;
-            mtlFmt = MTLPixelFormatASTC_8x8_sRGB;
-            pso = g_ctx.psoASTC;
-            break;
-    }
-
-    // BC formats on Metal require multiple-of-4 dimensions; pad width/height if needed for BC only.
-    uint32_t texW = (fmt == LDOE_FMT_BC1 || fmt == LDOE_FMT_BC3) ? ((w + 3u) & ~3u) : w;
-    uint32_t texH = (fmt == LDOE_FMT_BC1 || fmt == LDOE_FMT_BC3) ? ((h + 3u) & ~3u) : h;
-    uint32_t blocksX = (texW + bw - 1u) / bw;
-    uint32_t blocksY = (texH + bh - 1u) / bh;
-    outVramBytes = (size_t)blocksX * blocksY * bytesPerBlock;
-
-    id<MTLBuffer> srcBuf = [g_ctx.device newBufferWithBytes:rgba
-                                                     length:(size_t)w * h * 4
-                                                    options:MTLResourceStorageModeShared];
-    id<MTLBuffer> dstBuf = [g_ctx.device newBufferWithLength:outVramBytes
-                                                     options:MTLResourceStorageModePrivate];
-
-    MTLTextureDescriptor* td = [MTLTextureDescriptor texture2DDescriptorWithPixelFormat:mtlFmt
-                                                                                  width:texW
-                                                                                 height:texH
-                                                                              mipmapped:NO];
-    td.storageMode = MTLStorageModePrivate;
-    td.usage = MTLTextureUsageShaderRead;
-    id<MTLTexture> tex = [g_ctx.device newTextureWithDescriptor:td];
-
-    TranscodeParams params = { w, h, bw, bh, blocksX, blocksY };
-
-    auto t0 = std::chrono::high_resolution_clock::now();
-    id<MTLCommandBuffer> cb = [g_ctx.queue commandBuffer];
-    id<MTLComputeCommandEncoder> enc = [cb computeCommandEncoder];
-    [enc setComputePipelineState:pso];
-    [enc setBuffer:srcBuf offset:0 atIndex:0];
-    [enc setBuffer:dstBuf offset:0 atIndex:1];
-    [enc setBytes:&params length:sizeof(params) atIndex:2];
-    MTLSize tg = MTLSizeMake(8, 8, 1);
-    MTLSize grid = MTLSizeMake(blocksX, blocksY, 1);
-    [enc dispatchThreads:grid threadsPerThreadgroup:tg];
-    [enc endEncoding];
-
-    id<MTLBlitCommandEncoder> blit = [cb blitCommandEncoder];
-    [blit copyFromBuffer:dstBuf
-            sourceOffset:0
-       sourceBytesPerRow:blocksX * bytesPerBlock
-     sourceBytesPerImage:outVramBytes
-              sourceSize:MTLSizeMake(texW, texH, 1)
-               toTexture:tex
-        destinationSlice:0
-        destinationLevel:0
-       destinationOrigin:MTLOriginMake(0, 0, 0)];
-    [blit endEncoding];
-    [cb commit];
-    [cb waitUntilCompleted];
-    auto t1 = std::chrono::high_resolution_clock::now();
-    outGpuMs = std::chrono::duration<double, std::milli>(t1 - t0).count();
-    return tex;
-}
-
-static void hwVerifyReadback(id<MTLTexture> tex, uint32_t w, uint32_t h, std::vector<uint8_t>& outRGBA) {
-    outRGBA.resize((size_t)w * h * 4);
-    id<MTLBuffer> outBuf = [g_ctx.device newBufferWithLength:outRGBA.size()
-                                                     options:MTLResourceStorageModeShared];
-    TranscodeParams params = { w, h, 4, 4, 0, 0 };
-    id<MTLCommandBuffer> cb = [g_ctx.queue commandBuffer];
-    id<MTLComputeCommandEncoder> enc = [cb computeCommandEncoder];
-    [enc setComputePipelineState:g_ctx.psoVerify];
-    [enc setTexture:tex atIndex:0];
-    [enc setBuffer:outBuf offset:0 atIndex:0];
-    [enc setBytes:&params length:sizeof(params) atIndex:1];
-    [enc dispatchThreads:MTLSizeMake(w, h, 1) threadsPerThreadgroup:MTLSizeMake(16, 16, 1)];
-    [enc endEncoding];
-    [cb commit];
-    [cb waitUntilCompleted];
-    memcpy(outRGBA.data(), [outBuf contents], outRGBA.size());
-}
-
-static void computePSNR(
-    const std::vector<uint8_t>& ref,
-    const std::vector<uint8_t>& test,
-    double& outRgbPSNR,
-    double& outRgbaPSNR)
-{
-    double mseRgb = 0.0, mseRgba = 0.0;
-    size_t n = ref.size() / 4;
-    for (size_t i = 0; i < ref.size(); i += 4) {
-        double dr = (double)ref[i + 0] - (double)test[i + 0];
-        double dg = (double)ref[i + 1] - (double)test[i + 1];
-        double db = (double)ref[i + 2] - (double)test[i + 2];
-        double da = (double)ref[i + 3] - (double)test[i + 3];
-        mseRgb += dr * dr + dg * dg + db * db;
-        mseRgba += dr * dr + dg * dg + db * db + da * da;
-    }
-    mseRgb /= (double)(n * 3);
-    mseRgba /= (double)(n * 4);
-    outRgbPSNR = (mseRgb < 1e-9) ? 99.0 : 10.0 * std::log10((255.0 * 255.0) / mseRgb);
-    outRgbaPSNR = (mseRgba < 1e-9) ? 99.0 : 10.0 * std::log10((255.0 * 255.0) / mseRgba);
-}
-
-// -----------------------------------------------------------------------------
-// C ABI exported for Unity Native Metal Plugin (Texture2D.CreateExternalTexture)
-// -----------------------------------------------------------------------------
-extern "C" {
-bool LdoeMetalTex_Init(const char* metalSourcePath) {
-    @autoreleasepool {
-        return initMetalContext(metalSourcePath);
-    }
-}
-
-void* LdoeMetalTex_DecodeHeicToMetalTexture(
-    const void* heicBytes,
-    int heicLength,
-    int fmt,
-    int* outWidth,
-    int* outHeight,
-    double* outDecodeMs,
-    double* outGpuMs)
-{
-    @autoreleasepool {
-        if (!g_ctx.initialized || !heicBytes || heicLength <= 0) return nullptr;
-        auto td0 = std::chrono::high_resolution_clock::now();
-        CFDataRef cfData = CFDataCreateWithBytesNoCopy(
-            kCFAllocatorDefault, (const UInt8*)heicBytes, heicLength, kCFAllocatorNull);
-        std::vector<uint8_t> rgba;
+// Batch-encode a TSV manifest: <texName>\t<pngPath>\t<flags> -> binary ldoetex.pack
+static int encodePackFromManifest(const char* manifestPath, const char* outPackPath, float quality) {
+    struct Item {
+        std::string name;
+        std::string path;
+        uint16_t flags;
         uint32_t w = 0, h = 0;
-        bool ok = decodeImageDataToRGBA(cfData, rgba, w, h);
-        CFRelease(cfData);
-        auto td1 = std::chrono::high_resolution_clock::now();
-        if (!ok) return nullptr;
-
-        double gpuMs = 0.0;
-        size_t vramBytes = 0;
-        id<MTLTexture> tex = gpuTranscodeRGBA(rgba.data(), w, h, (LdoeGpuTexFormat)fmt, gpuMs, vramBytes);
-        if (!tex) return nullptr;
-
-        if (outWidth) *outWidth = (int)w;
-        if (outHeight) *outHeight = (int)h;
-        if (outDecodeMs) *outDecodeMs = std::chrono::duration<double, std::milli>(td1 - td0).count();
-        if (outGpuMs) *outGpuMs = gpuMs;
-        return (__bridge_retained void*)tex;
-    }
-}
-
-void LdoeMetalTex_ReleaseMetalTexture(void* ptr) {
-    if (ptr) {
-        CFRelease(ptr);
-    }
-}
-} // extern "C"
-
-#ifdef LDOE_METAL_TEX_CLI
-static const char* fmtName(LdoeGpuTexFormat f) {
-    switch (f) {
-        case LDOE_FMT_BC1:      return "BC1 (4bpp)";
-        case LDOE_FMT_BC3:      return "BC3 (8bpp)";
-        case LDOE_FMT_ASTC_4x4: return "ASTC 4x4";
-        case LDOE_FMT_ASTC_6x6: return "ASTC 6x6";
-        case LDOE_FMT_ASTC_8x8: return "ASTC 8x8";
-    }
-    return "?";
-}
-
-static bool hasRealAlpha(const std::vector<uint8_t>& rgba) {
-    for (size_t i = 3; i < rgba.size(); i += 4) {
-        if (rgba[i] < 254) return true;
-    }
-    return false;
-}
-
-static void benchmarkOneFile(const char* label, const char* path, float quality) {
-    NSData* pngData = [NSData dataWithContentsOfFile:[NSString stringWithUTF8String:path]];
-    if (!pngData) {
-        fprintf(stderr, "Cannot open %s\n", path);
-        return;
-    }
-    std::vector<uint8_t> origRGBA;
-    uint32_t w = 0, h = 0;
-    if (!decodeImageDataToRGBA((__bridge CFDataRef)pngData, origRGBA, w, h)) return;
-    bool alpha = hasRealAlpha(origRGBA);
-
-    // 1. Encode PNG -> Apple Hardware HEIC
-    auto te0 = std::chrono::high_resolution_clock::now();
-    NSData* heic = encodeRGBAToHEIC(origRGBA.data(), w, h, quality, alpha);
-    auto te1 = std::chrono::high_resolution_clock::now();
-    double encMs = std::chrono::duration<double, std::milli>(te1 - te0).count();
-    if (!heic) {
-        fprintf(stderr, "HEIC encode failed for %s\n", path);
-        return;
-    }
-
-    // 2. Hardware decode HEIC -> RGBA8 (average 3 runs after 1 warmup)
-    std::vector<uint8_t> decRGBA;
-    uint32_t dw = 0, dh = 0;
-    decodeImageDataToRGBA((__bridge CFDataRef)heic, decRGBA, dw, dh);
-    double decMsSum = 0.0;
-    for (int r = 0; r < 3; ++r) {
-        auto td0 = std::chrono::high_resolution_clock::now();
-        decodeImageDataToRGBA((__bridge CFDataRef)heic, decRGBA, dw, dh);
-        auto td1 = std::chrono::high_resolution_clock::now();
-        decMsSum += std::chrono::duration<double, std::milli>(td1 - td0).count();
-    }
-    double decMs = decMsSum / 3.0;
-
-    double heicRgbPSNR = 0, heicRgbaPSNR = 0;
-    computePSNR(origRGBA, decRGBA, heicRgbPSNR, heicRgbaPSNR);
-
-    double npix = (double)w * h;
-    double heicBpp = (heic.length * 8.0) / npix;
-    double pngKB = pngData.length / 1024.0;
-    double heicKB = heic.length / 1024.0;
-    double ratioVsRaw = 32.0 / heicBpp;
-    double ratioVsDxt = (alpha ? 8.0 : 4.0) / heicBpp;
-
-    printf("\n[%s] %ux%u (%s) | PNG=%.1f KB -> HEIC(q=%.2f)=%.1f KB (%.2f bpp | %.1fx vs RGBA32 | %.1fx vs %s) | HW enc=%.2fms dec=%.2fms | HEIC PSNR=%.2f dB\n",
-           label, w, h, alpha ? "RGBA" : "RGB", pngKB, quality, heicKB, heicBpp, ratioVsRaw, ratioVsDxt,
-           alpha ? "DXT5" : "DXT1", encMs, decMs, alpha ? heicRgbaPSNR : heicRgbPSNR);
-
-    LdoeGpuTexFormat fmts[] = {
-        LDOE_FMT_BC1, LDOE_FMT_BC3, LDOE_FMT_ASTC_4x4, LDOE_FMT_ASTC_6x6, LDOE_FMT_ASTC_8x8
+        std::vector<uint8_t> heic;
     };
-    for (LdoeGpuTexFormat f : fmts) {
-        if (alpha && f == LDOE_FMT_BC1) continue;
-        if (!alpha && f == LDOE_FMT_BC3) continue;
-        double gpuMs = 0.0;
-        size_t vramBytes = 0;
-        // Warmup + measure
-        id<MTLTexture> tex = gpuTranscodeRGBA(decRGBA.data(), w, h, f, gpuMs, vramBytes);
-        tex = gpuTranscodeRGBA(decRGBA.data(), w, h, f, gpuMs, vramBytes);
-        std::vector<uint8_t> hwOut;
-        hwVerifyReadback(tex, w, h, hwOut);
-        double rgbP = 0, rgbaP = 0;
-        computePSNR(origRGBA, hwOut, rgbP, rgbaP);
-        printf("  -> %-10s | GPU=%.3f ms | Total(dec+GPU)=%.2f ms | VRAM=%6.1f KB | End2End HW PSNR: RGB=%.2f dB  RGBA=%.2f dB\n",
-               fmtName(f), gpuMs, decMs + gpuMs, vramBytes / 1024.0, rgbP, rgbaP);
+    std::vector<Item> items;
+    std::ifstream in(manifestPath);
+    if (!in) {
+        fprintf(stderr, "Cannot open manifest %s\n", manifestPath);
+        return 1;
     }
-}
-
-static void sweepDirectory(const char* dirPath, float quality, int maxFiles) {
-    NSFileManager* fm = [NSFileManager defaultManager];
-    NSDirectoryEnumerator* en = [fm enumeratorAtPath:[NSString stringWithUTF8String:dirPath]];
-    std::vector<std::string> files;
-    NSString* rel;
-    while ((rel = [en nextObject])) {
-        if (![rel.lowercaseString hasSuffix:@".png"]) continue;
-        if ([rel containsString:@"SDF Atlas"] || [rel containsString:@"AppIcon"]) continue;
-        files.push_back(std::string(dirPath) + "/" + rel.UTF8String);
-        if (maxFiles > 0 && (int)files.size() >= maxFiles) break;
+    std::string line;
+    while (std::getline(in, line)) {
+        if (line.empty()) continue;
+        size_t t1 = line.find('\t');
+        size_t t2 = (t1 != std::string::npos) ? line.find('\t', t1 + 1) : std::string::npos;
+        if (t1 == std::string::npos) continue;
+        Item it;
+        it.name = line.substr(0, t1);
+        it.path = (t2 == std::string::npos) ? line.substr(t1 + 1) : line.substr(t1 + 1, t2 - t1 - 1);
+        it.flags = (t2 == std::string::npos) ? 2 : (uint16_t)atoi(line.substr(t2 + 1).c_str());
+        items.push_back(std::move(it));
     }
 
-    struct SweepCounters {
-        std::atomic<size_t> totalPng{0}, totalRaw{0}, totalDxt{0}, totalHeic{0}, done{0}, failed{0};
-    } counters;
-    SweepCounters* st = &counters;
-    const auto* filesPtr = &files;
     auto t0 = std::chrono::high_resolution_clock::now();
+    std::atomic<size_t> okCnt{0}, failCnt{0};
+    auto* itemsPtr = &items;
+    auto* okPtr = &okCnt;
+    auto* failPtr = &failCnt;
 
-    dispatch_apply(files.size(), dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^(size_t i) {
+    dispatch_apply(items.size(), dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^(size_t i) {
         @autoreleasepool {
-            NSData* png = [NSData dataWithContentsOfFile:[NSString stringWithUTF8String:(*filesPtr)[i].c_str()]];
-            if (!png) { st->failed++; return; }
+            Item& it = (*itemsPtr)[i];
+            NSData* png = [NSData dataWithContentsOfFile:[NSString stringWithUTF8String:it.path.c_str()]];
+            if (!png) { (*failPtr)++; return; }
             std::vector<uint8_t> rgba;
             uint32_t w = 0, h = 0;
-            if (!decodeImageDataToRGBA((__bridge CFDataRef)png, rgba, w, h)) { st->failed++; return; }
+            if (!decodeImageDataToRGBA((__bridge CFDataRef)png, rgba, w, h, false)) { (*failPtr)++; return; }
             bool alpha = hasRealAlpha(rgba);
+            if (alpha) it.flags |= 1u;
             NSData* heic = encodeRGBAToHEIC(rgba.data(), w, h, quality, alpha);
-            if (!heic) { st->failed++; return; }
-            st->totalPng += png.length;
-            st->totalRaw += (size_t)w * h * 4;
-            st->totalDxt += (size_t)((w + 3) / 4) * ((h + 3) / 4) * (alpha ? 16 : 8);
-            st->totalHeic += heic.length;
-            st->done++;
+            if (!heic || heic.length == 0) { (*failPtr)++; return; }
+            it.w = w;
+            it.h = h;
+            it.heic.assign((const uint8_t*)heic.bytes, (const uint8_t*)heic.bytes + heic.length);
+            (*okPtr)++;
         }
     });
 
+    // Write binary pack:
+    // Header: "LDTX" (4) + version=1 (u32) + count (u32) + reserved (u32)
+    // Entries[count]: nameLen(u16) + flags(u16) + w(u32) + h(u32) + offset(u64) + length(u32) + name[nameLen]
+    // Data blobs concatenated
+    std::vector<Item*> valid;
+    valid.reserve(items.size());
+    for (auto& it : items) {
+        if (!it.heic.empty()) valid.push_back(&it);
+    }
+
+    uint64_t headerSize = 16;
+    for (Item* it : valid) {
+        headerSize += 2 + 2 + 4 + 4 + 8 + 4 + it->name.size();
+    }
+    // Align data section to 16 bytes
+    uint64_t dataOffset = (headerSize + 15u) & ~uint64_t(15u);
+
+    std::ofstream out(outPackPath, std::ios::binary);
+    if (!out) {
+        fprintf(stderr, "Cannot write %s\n", outPackPath);
+        return 1;
+    }
+    uint32_t ver = 1, cnt = (uint32_t)valid.size(), res = 0;
+    out.write("LDTX", 4);
+    out.write((const char*)&ver, 4);
+    out.write((const char*)&cnt, 4);
+    out.write((const char*)&res, 4);
+
+    uint64_t curOff = dataOffset;
+    for (Item* it : valid) {
+        uint16_t nlen = (uint16_t)it->name.size();
+        uint32_t hlen = (uint32_t)it->heic.size();
+        out.write((const char*)&nlen, 2);
+        out.write((const char*)&it->flags, 2);
+        out.write((const char*)&it->w, 4);
+        out.write((const char*)&it->h, 4);
+        out.write((const char*)&curOff, 8);
+        out.write((const char*)&hlen, 4);
+        out.write(it->name.data(), nlen);
+        curOff += hlen;
+    }
+    size_t pad = (size_t)(dataOffset - headerSize);
+    if (pad > 0) {
+        char zeros[16] = {0};
+        out.write(zeros, pad);
+    }
+    for (Item* it : valid) {
+        out.write((const char*)it->heic.data(), it->heic.size());
+    }
+    out.close();
+
     double sec = std::chrono::duration<double>(std::chrono::high_resolution_clock::now() - t0).count();
-    double rawMB = counters.totalRaw.load() / 1048576.0;
-    double pngMB = counters.totalPng.load() / 1048576.0;
-    double dxtMB = counters.totalDxt.load() / 1048576.0;
-    double heicMB = counters.totalHeic.load() / 1048576.0;
-    printf("\n=== Full LDOE Corpus Apple HW HEIC Sweep (q=%.2f) ===\n", quality);
-    printf("  Encoded: %zu textures (%zu failed) in %.2f s (%.0f tex/s)\n", counters.done.load(), counters.failed.load(), sec, counters.done.load() / sec);
-    printf("  RGBA32 raw : %7.1f MB\n", rawMB);
-    printf("  Source PNG : %7.1f MB\n", pngMB);
-    printf("  GPU DXT1/5 : %7.1f MB (uncompressed bundle stream)\n", dxtMB);
-    printf("  HEIC disk  : %7.1f MB (%.1fx vs RGBA32 | %.1fx vs DXT1/5 | %.1fx vs PNG!)\n",
-           heicMB, rawMB / heicMB, dxtMB / heicMB, pngMB / heicMB);
+    printf("[ldoetex-pack] Encoded %zu textures (%zu failed) -> %s (%.2f MB) in %.2f s\n",
+           valid.size(), failCnt.load(), outPackPath, curOff / 1048576.0, sec);
+    return 0;
 }
 
 int main(int argc, char** argv) {
     @autoreleasepool {
-        const char* shaderPath = "tools/metal_tex_codec/LdoeGpuTexTranscode.metal";
-        if (!initMetalContext(shaderPath)) {
-            fprintf(stderr, "Metal init failed!\n");
+        if (argc >= 4 && strcmp(argv[1], "--encode-pack") == 0) {
+            float q = (argc >= 5) ? strtof(argv[4], nullptr) : 0.72f;
+            return encodePackFromManifest(argv[2], argv[3], q);
+        }
+        if (!initMetalContext("tools/metal_tex_codec/LdoeGpuTexTranscode.metal")) {
             return 1;
         }
-        printf("Metal GPU: %s (Apple Silicon unified memory=%s)\n",
-               g_ctx.device.name.UTF8String,
-               g_ctx.device.hasUnifiedMemory ? "YES" : "NO");
-
-        if (argc >= 3 && strcmp(argv[1], "--sweep") == 0) {
-            float q = (argc >= 4) ? strtof(argv[3], nullptr) : 0.78f;
-            int lim = (argc >= 5) ? atoi(argv[4]) : 0;
-            sweepDirectory(argv[2], q, lim);
-            return 0;
-        }
-
-        float quality = (argc >= 2) ? strtof(argv[1], nullptr) : 0.80f;
-        struct Sample { const char* label; const char* path; };
-        Sample samples[] = {
-            { "Terrain Grass",  "unity_client/Assets/ContentAddressable/Locations/Textures/grass0.png" },
-            { "Building 3D",    "unity_client/Assets/ContentAddressable/Content/AllContent/Textures/Buildings/Service_Base_Inner.png" },
-            { "Char Outfit",    "unity_client/Assets/Texture2D/gangsta_man_torso.png" },
-            { "UI Banner",      "unity_client/Assets/ContentAddressable/Atlases/ImagesBig/Sources/Image_Universal_DeeplinkPreview.png" },
-            { "UI Atlas 2K",    "unity_client/Assets/Texture2D/sactx-0-2048x2048-ASTC 6x6-Store-32edfc19.png" },
-        };
-        for (const auto& s : samples) {
-            benchmarkOneFile(s.label, s.path, quality);
-        }
+        printf("[LdoeMetalTex] Ready on %s (mipmapped ASTC 4x4/6x6/8x8 LDR)\n", g_ctx.device.name.UTF8String);
         return 0;
     }
 }
