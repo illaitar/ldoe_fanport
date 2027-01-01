@@ -18,6 +18,8 @@
         "Kefir.Ldoe.Common.Models.dll",
         "Kefir.Ldoe.Common.LdoeClient.dll",
         "Kefir.Framework.Legacy.Core.dll",
+        "Kefir.Framework.Legacy.Ecs.dll",
+        "Kefir.Framework.Legacy.Resource.dll",
         "Kefir.Framework.Core.dll",
         "Kefir.Framework.Legacy.Utility.dll",
         "Kefir.Common.ReactCore.dll",

@@ -188,6 +188,20 @@ def run_unity_tests(test_filter: str | None, extra_env: dict[str, str], run_labe
 
     rc = run_cmd(cmd, env=env)
     passed, failed, _ = parse_and_print_nunit_results(xml_out)
+    loc_report = run_dir / "locations_report.jsonl"
+    if loc_report.exists():
+        import json
+        print("\n=== Location Health Summary ===")
+        print(f"  {'Location':<16} {'Lvl':>3} {'LevelId':<22} {'LoadMs':>7} {'SaveMs':>7} {'Nav':>4} {'Chars':>5} {'ShadErr':>7} {'EXC/ERR':>7}")
+        for raw in loc_report.read_text().splitlines():
+            if not raw.strip():
+                continue
+            r = json.loads(raw)
+            print(
+                f"  {r['location']:<16} {r['level']:>3} {r['levelId']:<22} "
+                f"{r['loadMs']:>7.0f} {r['saveMs']:>7.1f} {('OK' if r['onNavMesh'] else 'NO'):>4} "
+                f"{r['characters']:>5} {r['brokenShaders']:>7} {r['exceptions']}/{r['errors']}"
+            )
     print(f"Artifacts: {run_dir}")
     if rc != 0 or failed > 0 or passed == 0:
         if not xml_out.exists() and log_out.exists():
@@ -231,6 +245,14 @@ def cmd_test_locations(args: argparse.Namespace) -> int:
 def cmd_bench(args: argparse.Namespace) -> int:
     env = {"LDOE_PERF_TAG": args.tag}
     return run_unity_tests("Ldoe.Tests.Perf.PerfBenchmarkTests", env, f"bench_{args.tag}")
+
+
+def cmd_generate_presets(args: argparse.Namespace) -> int:
+    return run_unity_tests(
+        "Ldoe.Tests.Tools.SavePresetGeneratorTests.GenerateDefaultSavePresets",
+        {},
+        "generate_presets",
+    )
 
 
 def cmd_compile_check(args: argparse.Namespace) -> int:
@@ -357,6 +379,9 @@ def main() -> int:
     p_bench = sub.add_parser("bench", help="Run PlayMode performance benchmark suite")
     p_bench.add_argument("tag", nargs="?", default="local")
     p_bench.set_defaults(func=cmd_bench)
+
+    p_presets = sub.add_parser("generate-presets", help="Regenerate versioned save presets (fresh_lv1, home_builder, armed_explorer)")
+    p_presets.set_defaults(func=cmd_generate_presets)
 
     p_mac = sub.add_parser("mac", help="Build macOS ARM64 Metal player")
     p_mac.add_argument("--player-only", action="store_true")

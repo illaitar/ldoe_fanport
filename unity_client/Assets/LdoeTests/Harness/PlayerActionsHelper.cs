@@ -25,6 +25,11 @@ namespace Ldoe.Tests.Harness
 
         public static bool GiveItem(GameManager gm, string itemId, int amount)
         {
+            if (gm?.References?.InventoryStacks == null || !gm.References.InventoryStacks.ContainsKey(itemId))
+            {
+                Debug.LogWarning($"[PlayerActionsHelper] Unknown item ID '{itemId}'");
+                return false;
+            }
             Dictionary<string, object> initNode = new Dictionary<string, object>
             {
                 ["id"] = itemId,
