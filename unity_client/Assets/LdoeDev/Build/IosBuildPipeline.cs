@@ -44,12 +44,25 @@ namespace Ldoe.Dev.Build
             Directory.CreateDirectory(Path.GetDirectoryName(outPath));
 
             bool isDev = string.Equals(Environment.GetEnvironmentVariable("LDOE_DEV_BUILD"), "1", StringComparison.Ordinal);
+            bool cleanExport = string.Equals(Environment.GetEnvironmentVariable("LDOE_IOS_CLEAN"), "1", StringComparison.Ordinal);
+            bool scriptsOnly = string.Equals(Environment.GetEnvironmentVariable("LDOE_SCRIPTS_ONLY"), "1", StringComparison.Ordinal);
+            bool canAppend = !cleanExport && Directory.Exists(Path.Combine(outPath, "Unity-iPhone.xcodeproj"));
+
+            PlayerSettings.SetIl2CppCompilerConfiguration(
+                NamedBuildTarget.iOS,
+                isDev ? Il2CppCompilerConfiguration.Debug : Il2CppCompilerConfiguration.Release);
+
+            BuildOptions opts = BuildOptions.None;
+            if (isDev) opts |= BuildOptions.Development;
+            if (canAppend) opts |= BuildOptions.AcceptExternalModificationsToPlayer;
+            if (scriptsOnly && canAppend) opts |= BuildOptions.BuildScriptsOnly;
+
             BuildPlayerOptions options = new BuildPlayerOptions
             {
                 scenes = new[] { "Assets/Scenes/Start.unity" },
                 locationPathName = outPath,
                 target = BuildTarget.iOS,
-                options = isDev ? BuildOptions.Development : BuildOptions.None,
+                options = opts,
                 extraScriptingDefines = isDev ? new[] { "LDOE_DEV" } : Array.Empty<string>(),
             };
 

@@ -70,8 +70,8 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                 "bundled streaming references");
             if (ok && r != null)
             {
-                // LDOE_PATCH: Classic Legacy + Non-P2W overrides extracted to LdoeCustom/Overrides/
-                global::LdoeCustom.Overrides.LegacyOverridesPipeline.Apply(r);
+                // LDOE_PATCH: Classic Legacy + Non-P2W overrides dispatched to fast-compiling LdoeCustom.dll
+                global::LdoeCustom.Hooks.LegacyOverridesHook.Invoke(r);
             }
 
             (global::Framework.Legacy.Core.Factories.IRegisterFactories factories, global::Framework.Legacy.Core.References.IReferences syncRefs) = syncTask.GetAwaiter().GetResult();
@@ -176,7 +176,7 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                 return new global::Framework.Legacy.Core.Either.Left<string, global::System.ValueTuple<global::Client.Models.References.References, int>>(error ?? "disk_store_load_failed");
             }
 
-            global::LdoeCustom.Overrides.LegacyOverridesPipeline.Apply(repositories);
+            global::LdoeCustom.Hooks.LegacyOverridesHook.Invoke(repositories);
 
             global::Client.Models.References.ReferencesAssetsContainer container =
                 await global::Client.Models.References.ReferencesLoaders.Loaders.ReferencesHelper.LoadAssetsReferencesContainer();

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import contextlib
 import datetime as dt
 import fcntl
@@ -11,6 +12,7 @@ import json
 import os
 import re
 import shutil
+import socket
 import struct
 import subprocess
 import sys
@@ -22,6 +24,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 UNITY_PROJECT = ROOT / "unity_client"
+UNITY_IOS_PROJECT = ROOT / "unity_client_ios"
 PLUGINS_DIR = UNITY_PROJECT / "Assets/Plugins"
 PRESETS_DIR = UNITY_PROJECT / "Assets/LdoeDev/Presets"
 CATALOG_PATH = UNITY_PROJECT / "Assets/LdoeDev/Catalog/catalog.json"
@@ -32,6 +35,10 @@ DAEMON_HEARTBEAT = DAEMON_DIR / "heartbeat.json"
 DAEMON_REQ_DIR = DAEMON_DIR / "requests"
 DAEMON_RESP_DIR = DAEMON_DIR / "responses"
 DAEMON_PID_FILE = DAEMON_DIR / "daemon.pid"
+LIVE_DIR = ARTIFACTS_DIR / "live"
+LIVE_STATE_FILE = LIVE_DIR / "default.json"
+MAC_APP_PATH = ROOT / "builds/LDOE_Playable.app"
+INDEX_DB_PATH = ARTIFACTS_DIR / "ldoe_index.sqlite"
 DEFAULT_UNITY_VERSION = "6000.3.29f1"
 
 NOISE_PATTERNS = (
@@ -148,9 +155,10 @@ def get_daemon_status() -> dict[str, Any] | None:
                 pid_alive = True
             except OSError:
                 pid_alive = False
+        state = data.get("state", "idle")
         data["ageSec"] = round(age, 2)
         data["pidAlive"] = pid_alive
-        data["alive"] = pid_alive and age < 15.0
+        data["alive"] = pid_alive and (age < 20.0 or state in ("building", "compiling", "testing", "busy"))
         return data
     except Exception:
         return None
@@ -185,9 +193,10 @@ def daemon_request(action: str, payload: dict[str, Any], timeout_sec: float = 24
             except json.JSONDecodeError:
                 time.sleep(0.1)
                 continue
-        if not daemon_is_alive():
-            return {"ok": False, "error": "Editor daemon died while processing request"}
-        time.sleep(0.25)
+        st = get_daemon_status()
+        if not (st and st.get("pidAlive")):
+            return {"ok": False, "error": "Editor daemon process exited while processing request"}
+        time.sleep(0.03)
 
     return {"ok": False, "error": f"Timed out waiting {timeout_sec:.0f}s for daemon response ({action})"}
 
@@ -436,6 +445,8 @@ def cmd_build_dll(args: argparse.Namespace) -> int:
         cmd.append("--skip-abi")
     if args.regen_csproj:
         cmd.append("--regen-csproj")
+    if args.fast:
+        cmd.append("--fast")
     cmd.extend(assemblies)
     return run_cmd(cmd)
 
@@ -819,20 +830,33 @@ def cmd_patches(args: argparse.Namespace) -> int:
     print("=== Tagged Patches in src/ (LDOE_PATCH / DISABLED_SCOPE) ===")
     marker_re = re.compile(r"//\s*(LDOE_PATCH|DISABLED_SCOPE)\s*:?\s*(.*)")
     hits: list[tuple[str, int, str, str]] = []
-    for cs in sorted((ROOT / "src").rglob("*.cs")):
-        if "/obj/" in str(cs) or "/bin/" in str(cs) or "/LdoeCustom/" in str(cs):
-            continue
-        try:
-            text = cs.read_text(errors="replace")
-        except OSError:
-            continue
-        if "LDOE_PATCH" not in text and "DISABLED_SCOPE" not in text:
-            continue
-        rel = cs.relative_to(ROOT).as_posix()
-        for lineno, line in enumerate(text.splitlines(), 1):
-            m = marker_re.search(line)
-            if m:
-                hits.append((rel, lineno, m.group(1), m.group(2).strip()))
+    grep = subprocess.run(
+        [
+            "git",
+            "grep",
+            "-n",
+            "-E",
+            r"//[[:space:]]*(LDOE_PATCH|DISABLED_SCOPE)",
+            "--",
+            "src/*.cs",
+            ":!src/Client/LdoeCustom/*",
+            ":!src/LdoeCustom/*",
+        ],
+        cwd=str(ROOT),
+        text=True,
+        capture_output=True,
+    )
+    if grep.returncode in (0, 1):
+        for line in grep.stdout.splitlines():
+            parts = line.split(":", 2)
+            if len(parts) != 3:
+                continue
+            rel, lineno_s, text = parts
+            if "/obj/" in rel or "/bin/" in rel:
+                continue
+            m = marker_re.search(text)
+            if m and lineno_s.isdigit():
+                hits.append((rel, int(lineno_s), m.group(1), m.group(2).strip()))
 
     for rel, lineno, tag, msg in hits:
         print(f"  [{tag:14s}] {rel}:{lineno}  {msg}")
@@ -1033,15 +1057,29 @@ def cmd_daemon(args: argparse.Namespace) -> int:
 
 
 def cmd_mac(args: argparse.Namespace) -> int:
-    unity = find_unity_bin()
     method = (
         "Ldoe.Dev.Build.MacBuildPipeline.RebuildPlayerOnly"
         if args.player_only
         else "Ldoe.Dev.Build.MacBuildPipeline.RebuildAddressablesAndPlayer"
     )
+    env: dict[str, str] = {}
+    if args.dev:
+        env["LDOE_DEV_BUILD"] = "1"
+    if args.scripts_only:
+        env["LDOE_SCRIPTS_ONLY"] = "1"
+
+    if not getattr(args, "no_daemon", False) and daemon_is_alive():
+        print(f"[daemon] Running macOS build ({method})...")
+        resp = daemon_request("execute", {"method": method, "env": env}, timeout_sec=600.0)
+        if resp.get("ok"):
+            print(f"[OK] macOS build finished via daemon ({resp.get('durationSec', 0):.1f}s)")
+            return 0
+        print(f"[FAIL] Daemon macOS build failed: {resp.get('error', 'unknown')}")
+        return 1
+
+    unity = find_unity_bin()
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
     log_out = ARTIFACTS_DIR / "mac_build.log"
-    env = {"LDOE_DEV_BUILD": "1"} if args.dev else {}
     cmd = [
         str(unity),
         "-batchmode",
@@ -1058,37 +1096,603 @@ def cmd_mac(args: argparse.Namespace) -> int:
 
 
 def cmd_ios(args: argparse.Namespace) -> int:
-    unity = find_unity_bin()
     if args.export_only:
         method = "Ldoe.Dev.Build.IosBuildPipeline.ExportXcodeProjectOnly"
     elif args.full:
         method = "Ldoe.Dev.Build.IosBuildPipeline.BuildAddressablesAndExportXcode"
     else:
         method = "Ldoe.Dev.Build.IosBuildPipeline.BuildAddressablesIncrementalAndExportXcode"
-    ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
-    log_out = ARTIFACTS_DIR / "ios_export.log"
-    env = {"LDOE_IOS_BUILD_NUMBER": str(args.build_num)}
+
+    env: dict[str, str] = {"LDOE_IOS_BUILD_NUMBER": str(args.build_num)}
     if args.dev:
         env["LDOE_DEV_BUILD"] = "1"
-    cmd = [
-        str(unity),
-        "-batchmode",
-        "-quit",
-        "-projectPath",
-        str(UNITY_PROJECT),
-        "-executeMethod",
-        method,
-        "-logFile",
-        str(log_out),
-    ]
-    with unity_project_lock("ios-export"):
-        rc = run_cmd(cmd, env=env)
-    if rc != 0:
-        print(f"[FAIL] Unity iOS export failed ({log_out})")
-        return rc
+    if args.scripts_only:
+        env["LDOE_SCRIPTS_ONLY"] = "1"
+    if args.clean:
+        env["LDOE_IOS_CLEAN"] = "1"
+
+    use_ios_ws = UNITY_IOS_PROJECT.exists() and (UNITY_IOS_PROJECT / "Library").exists()
+    target_project = UNITY_IOS_PROJECT if use_ios_ws else UNITY_PROJECT
+
+    if not use_ios_ws and not getattr(args, "no_daemon", False) and daemon_is_alive():
+        print(f"[daemon] Running iOS export ({method})...")
+        resp = daemon_request("execute", {"method": method, "env": env}, timeout_sec=900.0)
+        rc = 0 if resp.get("ok") else 1
+        if rc != 0:
+            print(f"[FAIL] Daemon iOS export failed: {resp.get('error', 'unknown')}")
+            return rc
+        print(f"[OK] iOS export finished via daemon ({resp.get('durationSec', 0):.1f}s)")
+    else:
+        if use_ios_ws:
+            print(f"[ios] Using dedicated APFS iOS workspace: {UNITY_IOS_PROJECT}")
+        unity = find_unity_bin()
+        ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+        log_out = ARTIFACTS_DIR / "ios_export.log"
+        cmd = [
+            str(unity),
+            "-batchmode",
+            "-quit",
+            "-projectPath",
+            str(target_project),
+            "-executeMethod",
+            method,
+            "-logFile",
+            str(log_out),
+        ]
+        if use_ios_ws:
+            rc = run_cmd(cmd, env=env)
+        else:
+            with unity_project_lock("ios-export"):
+                rc = run_cmd(cmd, env=env)
+        if rc != 0:
+            print(f"[FAIL] Unity iOS export failed ({log_out})")
+            return rc
+
     if args.skip_install:
         return 0
-    return run_cmd([str(ROOT / "scripts/phone-install-ios.sh"), str(args.build_num)])
+    return run_cmd([str(ROOT / "scripts/phone-install-ios.sh"), str(args.build_num)], env=env)
+
+
+# ---------------------------------------------------------------------------
+# Standalone Mono Hotpatch, Live Debug Bridge, Parallel Sweep, SQLite Index, iOS Workspace
+# ---------------------------------------------------------------------------
+
+def _sha256_quick(path: Path) -> bytes:
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.digest()
+
+
+def cmd_hotpatch(args: argparse.Namespace) -> int:
+    t0 = time.perf_counter()
+    if args.build:
+        asms = args.assemblies or ["LdoeCustom", "Client"]
+        rc = run_cmd([sys.executable, str(ROOT / "tools/re/build_dll.py"), *asms])
+        if rc != 0:
+            return rc
+
+    app_path = Path(args.app) if args.app else MAC_APP_PATH
+    managed_dir = app_path / "Contents/Resources/Data/Managed"
+    if not managed_dir.exists():
+        print(
+            f"[FAIL] Standalone Mono app not found at {managed_dir}.\n"
+            "Build it once with: `./scripts/ldoe mac --player-only --dev`",
+            file=sys.stderr,
+        )
+        return 1
+
+    sources: list[tuple[Path, str]] = [
+        (PLUGINS_DIR / "Client.dll", "Client.dll"),
+        (PLUGINS_DIR / "Client.pdb", "Client.pdb"),
+        (PLUGINS_DIR / "LdoeCustom.dll", "LdoeCustom.dll"),
+        (PLUGINS_DIR / "LdoeCustom.pdb", "LdoeCustom.pdb"),
+        (UNITY_PROJECT / "Library/ScriptAssemblies/Ldoe.Runtime.dll", "Ldoe.Runtime.dll"),
+        (UNITY_PROJECT / "Library/ScriptAssemblies/Ldoe.Runtime.pdb", "Ldoe.Runtime.pdb"),
+    ]
+    copied = 0
+    skipped = 0
+    for src, name in sources:
+        if not src.exists():
+            continue
+        dst = managed_dir / name
+        if dst.exists() and dst.stat().st_size == src.stat().st_size and _sha256_quick(src) == _sha256_quick(dst):
+            skipped += 1
+            continue
+        shutil.copy2(src, dst)
+        copied += 1
+
+    # Guard against stale iOS Addressables inside macOS app bundle
+    aa_settings = app_path / "Contents/Resources/Data/StreamingAssets/aa/settings.json"
+    osx_aa = UNITY_PROJECT / "Library/com.unity.addressables/aa/OSX"
+    if aa_settings.exists() and osx_aa.exists():
+        try:
+            if '"m_buildTarget":"iOS"' in aa_settings.read_text(errors="ignore"):
+                aa_dst = aa_settings.parent
+                shutil.rmtree(aa_dst)
+                subprocess.check_call(["cp", "-c", "-R", str(osx_aa), str(aa_dst)])
+                print("[hotpatch] Restored StandaloneOSX Addressables into app bundle (APFS CoW)")
+        except Exception as exc:
+            print(f"[hotpatch] WARN: failed to check/restore OSX Addressables: {exc}")
+
+    dt_ms = (time.perf_counter() - t0) * 1000.0
+    print(f"[hotpatch] {app_path.name}: {copied} updated, {skipped} unchanged ({dt_ms:.0f} ms)")
+    if args.run:
+        exe = _find_app_executable(app_path)
+        subprocess.Popen([str(exe)], cwd=str(ROOT), start_new_session=True)
+        print(f"[hotpatch] Launched {exe}")
+    return 0
+
+
+def _find_app_executable(app_path: Path) -> Path:
+    macos_dir = app_path / "Contents/MacOS"
+    if not macos_dir.exists():
+        raise FileNotFoundError(f"Missing MacOS dir in {app_path}")
+    for cand in sorted(macos_dir.iterdir()):
+        if cand.is_file() and os.access(cand, os.X_OK):
+            return cand
+    raise FileNotFoundError(f"No executable found in {macos_dir}")
+
+
+def _live_rpc(port: int, payload: dict[str, Any], timeout_sec: float = 60.0) -> dict[str, Any]:
+    data = (json.dumps(payload, separators=(",", ":")) + "\n").encode("utf-8")
+    with socket.create_connection(("127.0.0.1", port), timeout=timeout_sec) as s:
+        s.settimeout(timeout_sec)
+        s.sendall(data)
+        buf = bytearray()
+        while True:
+            chunk = s.recv(65536)
+            if not chunk:
+                break
+            buf.extend(chunk)
+            if b"\n" in chunk:
+                break
+    line = buf.decode("utf-8", errors="replace").splitlines()[0] if buf else ""
+    if not line:
+        return {"ok": False, "error": "Empty response from LdoeLiveBridge"}
+    return json.loads(line)
+
+
+def _seed_sandbox_save(sandbox_dir: Path, preset_name: str | None) -> None:
+    sandbox_dir.mkdir(parents=True, exist_ok=True)
+    if not preset_name:
+        return
+    src = PRESETS_DIR / preset_name
+    if not src.exists():
+        print(f"[WARN] Preset '{preset_name}' not found at {src}")
+        return
+    for fn in src.iterdir():
+        if fn.is_file() and fn.suffix in (".sdat", ".fdat", ".dat"):
+            shutil.copy2(fn, sandbox_dir / fn.name)
+
+
+def _spawn_live_instance(
+    name: str,
+    preset: str | None = None,
+    location: str = "home",
+    level: int = 0,
+    port: int = 0,
+    batchmode: bool = False,
+    width: int = 640,
+    height: int = 360,
+    app_path: Path | None = None,
+) -> dict[str, Any]:
+    app = app_path or MAC_APP_PATH
+    exe = _find_app_executable(app)
+    run_root = LIVE_DIR / name
+    if run_root.exists():
+        shutil.rmtree(run_root, ignore_errors=True)
+    run_root.mkdir(parents=True, exist_ok=True)
+    save_dir = run_root / "save"
+    _seed_sandbox_save(save_dir, preset)
+    ready_file = run_root / "ready.json"
+    log_file = run_root / "player.log"
+
+    env = os.environ.copy()
+    env["LDOE_LIVE_PORT"] = str(port)
+    env["LDOE_LIVE_READY_FILE"] = str(ready_file)
+    env["LDOE_SAVE_DIR"] = str(save_dir)
+    env["LDOE_START_LOCATION"] = location
+    env["LDOE_START_LEVEL"] = str(level)
+    env["LDOE_SKIP_CUSTOMIZATION"] = "1"
+    env["LDOE_FILE_LOG"] = "1"
+
+    cmd = [str(exe), "-logFile", str(log_file)]
+    if batchmode:
+        cmd.append("-batchmode")
+    else:
+        cmd.extend(["-screen-fullscreen", "0", "-screen-width", str(width), "-screen-height", str(height)])
+
+    t0 = time.perf_counter()
+    proc = subprocess.Popen(
+        cmd,
+        cwd=str(ROOT),
+        env=env,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        start_new_session=True,
+    )
+
+    deadline = time.time() + 45.0
+    info: dict[str, Any] | None = None
+    while time.time() < deadline:
+        if proc.poll() is not None:
+            raise RuntimeError(f"Live player exited early (code={proc.returncode}); check {log_file}")
+        if ready_file.exists():
+            try:
+                info = json.loads(ready_file.read_text())
+                if info.get("ok") and info.get("port"):
+                    break
+            except Exception:
+                pass
+        time.sleep(0.05)
+
+    if not info:
+        try:
+            proc.terminate()
+        except Exception:
+            pass
+        raise RuntimeError(
+            f"Timed out waiting for LdoeLiveBridge ready file ({log_file}). "
+            "Rebuild dev player once with `./scripts/ldoe mac --player-only --dev`."
+        )
+
+    bound_port = int(info["port"])
+    boot_resp = _live_rpc(bound_port, {"cmd": "wait_boot", "timeout": 45}, timeout_sec=50.0)
+    if not boot_resp.get("ok"):
+        try:
+            proc.terminate()
+        except Exception:
+            pass
+        raise RuntimeError(f"Live boot failed: {boot_resp.get('error')}")
+
+    state = {
+        "pid": proc.pid,
+        "port": bound_port,
+        "saveDir": str(save_dir),
+        "logFile": str(log_file),
+        "bootSec": round(time.perf_counter() - t0, 2),
+        "scene": boot_resp.get("scene"),
+        "location": boot_resp.get("location"),
+    }
+    return state
+
+
+def _load_default_live() -> dict[str, Any] | None:
+    if not LIVE_STATE_FILE.exists():
+        return None
+    try:
+        st = json.loads(LIVE_STATE_FILE.read_text())
+        pid = int(st.get("pid", 0))
+        if pid > 0:
+            os.kill(pid, 0)
+            return st
+    except Exception:
+        pass
+    return None
+
+
+def cmd_live(args: argparse.Namespace) -> int:
+    act = args.live_action
+    if act == "start":
+        cur = _load_default_live()
+        if cur:
+            print(f"[live] Already running (pid={cur['pid']}, port={cur['port']})")
+            return 0
+        if not args.no_hotpatch:
+            cmd_hotpatch(argparse.Namespace(build=False, assemblies=[], app=None, run=False))
+        st = _spawn_live_instance(
+            "default",
+            preset=args.preset,
+            location=args.location,
+            level=args.level,
+            port=args.port,
+            batchmode=args.batchmode,
+        )
+        LIVE_DIR.mkdir(parents=True, exist_ok=True)
+        LIVE_STATE_FILE.write_text(json.dumps(st, indent=2))
+        print(
+            f"[live] READY pid={st['pid']} port={st['port']} boot={st['bootSec']}s "
+            f"scene={st['scene']} loc={st['location']}"
+        )
+        return 0
+
+    if act == "stop":
+        st = _load_default_live()
+        if st:
+            try:
+                _live_rpc(int(st["port"]), {"cmd": "quit"}, timeout_sec=5.0)
+            except Exception:
+                pass
+            time.sleep(0.3)
+            try:
+                os.kill(int(st["pid"]), 15)
+            except Exception:
+                pass
+        LIVE_STATE_FILE.unlink(missing_ok=True)
+        print("[live] Stopped.")
+        return 0
+
+    if act == "status":
+        st = _load_default_live()
+        if not st:
+            print("[live] STOPPED")
+            return 1
+        t0 = time.perf_counter()
+        pong = _live_rpc(int(st["port"]), {"cmd": "ping"}, timeout_sec=5.0)
+        rtt = (time.perf_counter() - t0) * 1000.0
+        print(f"[live] RUNNING pid={st['pid']} port={st['port']} rtt={rtt:.1f}ms {json.dumps(pong)}")
+        return 0
+
+    st = _load_default_live()
+    if not st:
+        print("[live] Not running. Start with `./scripts/ldoe live start`", file=sys.stderr)
+        return 1
+    port = int(st["port"])
+    t0 = time.perf_counter()
+
+    if act == "ping":
+        resp = _live_rpc(port, {"cmd": "ping"}, timeout_sec=5.0)
+    elif act == "state":
+        resp = _live_rpc(port, {"cmd": "state"}, timeout_sec=10.0)
+    elif act == "reset":
+        resp = _live_rpc(port, {"cmd": "reset"}, timeout_sec=15.0)
+    elif act == "enter":
+        resp = _live_rpc(
+            port,
+            {
+                "cmd": "enter",
+                "location": args.location,
+                "level": args.level,
+                "fresh": not args.no_fresh,
+                "settle": args.settle,
+                "checkSave": args.check_save,
+                "shot": str(Path(args.shot).resolve()) if args.shot else "",
+            },
+            timeout_sec=45.0,
+        )
+    elif act == "tp":
+        resp = _live_rpc(port, {"cmd": "tp", "x": args.x, "y": args.y, "z": args.z}, timeout_sec=10.0)
+    elif act == "give":
+        resp = _live_rpc(port, {"cmd": "give", "item": args.item, "count": args.count}, timeout_sec=10.0)
+    elif act == "dialog":
+        resp = _live_rpc(
+            port,
+            {"cmd": "dialog", "id": args.id or "", "overlay": args.overlay, "closeAll": args.close},
+            timeout_sec=10.0,
+        )
+    elif act == "shot":
+        out = Path(args.out).resolve()
+        resp = _live_rpc(port, {"cmd": "shot", "path": str(out)}, timeout_sec=15.0)
+    elif act == "scene-tree":
+        resp = _live_rpc(
+            port,
+            {"cmd": "scene_tree", "filter": args.filter or "", "maxDepth": args.depth, "limit": args.limit},
+            timeout_sec=15.0,
+        )
+    elif act == "ui-tree":
+        resp = _live_rpc(port, {"cmd": "ui_tree", "limit": args.limit}, timeout_sec=15.0)
+    elif act == "inspect":
+        resp = _live_rpc(port, {"cmd": "inspect", "target": args.target, "limit": args.limit}, timeout_sec=15.0)
+    elif act == "errors":
+        resp = _live_rpc(port, {"cmd": "errors", "clear": args.clear}, timeout_sec=10.0)
+    else:
+        return 1
+
+    dt_ms = (time.perf_counter() - t0) * 1000.0
+    print(json.dumps(resp, indent=2, ensure_ascii=False))
+    print(f"({dt_ms:.0f} ms)")
+    return 0 if resp.get("ok") else 1
+
+
+def _is_seasonal_level(level_id: str) -> bool:
+    low = level_id.lower()
+    return any(
+        tok in low
+        for tok in ("christmas", "halloween", "chinese", "birthday", "commune", "forlorn", "carnival", "fair_", "hunter_instinct", "season_")
+    )
+
+
+def cmd_sweep(args: argparse.Namespace) -> int:
+    if not CATALOG_PATH.exists():
+        print(f"[FAIL] Missing catalog at {CATALOG_PATH}. Run `./scripts/ldoe catalog --refresh` first.", file=sys.stderr)
+        return 1
+    cat = json.loads(CATALOG_PATH.read_text())
+    targets: list[str] = []
+    for loc in cat.get("locations", []):
+        if loc.get("isCoop") or loc.get("disabled"):
+            continue
+        lid = loc["id"]
+        level_ids = loc.get("levelIds") or []
+        if not level_ids:
+            continue
+        if not args.include_events and _is_seasonal_level(level_ids[0]):
+            continue
+        targets.append(f"{lid}:0")
+    if args.limit and args.limit > 0:
+        targets = targets[: args.limit]
+    if not targets:
+        print("[FAIL] No target locations matched.")
+        return 1
+
+    if not args.no_hotpatch:
+        rc = cmd_hotpatch(argparse.Namespace(build=False, assemblies=[], app=None, run=False))
+        if rc != 0:
+            return rc
+
+    workers = max(1, min(args.workers, len(targets)))
+    buckets: list[list[str]] = [[] for _ in range(workers)]
+    for i, t in enumerate(targets):
+        buckets[i % workers].append(t)
+
+    stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+    run_dir = ARTIFACTS_DIR / "runs" / f"{stamp}_live_sweep"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    shots_dir = run_dir / "shots" if args.shots else None
+
+    print(f"[sweep] Sweeping {len(targets)} locations across {workers} parallel LDOE_Playable.app workers...")
+    t0 = time.perf_counter()
+
+    use_batchmode = args.batchmode or (not args.shots and not args.windowed)
+
+    def run_worker(w_idx: int, locs: list[str]) -> list[dict[str, Any]]:
+        st = _spawn_live_instance(
+            f"sweep_w{w_idx}",
+            preset=args.preset,
+            location="home",
+            level=0,
+            port=0,
+            batchmode=use_batchmode,
+            width=480,
+            height=270,
+        )
+        try:
+            resp = _live_rpc(
+                int(st["port"]),
+                {
+                    "cmd": "sweep",
+                    "locations": locs,
+                    "settle": args.settle,
+                    "checkSave": args.check_save,
+                    "shotDir": str(shots_dir) if shots_dir else "",
+                },
+                timeout_sec=max(120.0, len(locs) * 15.0),
+            )
+            return resp.get("results", [])
+        finally:
+            try:
+                _live_rpc(int(st["port"]), {"cmd": "quit"}, timeout_sec=3.0)
+            except Exception:
+                pass
+            try:
+                os.kill(int(st["pid"]), 15)
+            except Exception:
+                pass
+
+    all_results: list[dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = [pool.submit(run_worker, i, buckets[i]) for i in range(workers)]
+        for fut in as_completed(futs):
+            all_results.extend(fut.result())
+
+    elapsed = time.perf_counter() - t0
+    all_results.sort(key=lambda r: (r.get("location", ""), r.get("level", 0)))
+    jsonl_path = run_dir / "locations_report.jsonl"
+    jsonl_path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in all_results) + "\n")
+
+    passed = [r for r in all_results if r.get("ok")]
+    failed = [r for r in all_results if not r.get("ok")]
+    md: list[str] = [
+        f"# Parallel Live Sweep — {len(passed)}/{len(all_results)} PASS ({len(failed)} failed, {elapsed:.1f}s across {workers} workers)",
+        "",
+    ]
+    if failed:
+        md.append("## Failed Locations")
+        for r in failed:
+            errs = "; ".join((r.get("exceptionList") or [])[:2] + (r.get("errorList") or [])[:2])
+            if r.get("error"):
+                errs = r["error"] + ("; " + errs if errs else "")
+            md.append(
+                f"- `[FAIL]` `{r.get('location')}` (L{r.get('level', 0)}, `{r.get('levelId')}`): "
+                f"EXC={r.get('exceptions', 0)} ERR={r.get('errors', 0)} ShadErr={r.get('brokenShaders', 0)} — {errs}"
+            )
+        md.append("")
+    md.append("## Summary Table")
+    md.append("| Status | Location | LevelId | LoadMs | Nav | Chars | ShadErr | EXC/ERR |")
+    md.append("|---|---|---|---:|---|---:|---:|---|")
+    for r in all_results:
+        st_s = "PASS" if r.get("ok") else "FAIL"
+        md.append(
+            f"| `{st_s}` | `{r.get('location')}` | `{r.get('levelId')}` | "
+            f"{r.get('loadMs', 0):.0f} | {'OK' if r.get('onNavMesh') else 'NO'} | "
+            f"{r.get('characters', 0)} | {r.get('brokenShaders', 0)} | "
+            f"{r.get('exceptions', 0)}/{r.get('errors', 0)} |"
+        )
+    md.append("")
+    md.append(f"Artifacts: `{run_dir}`")
+    summary_path = run_dir / "summary.md"
+    summary_path.write_text("\n".join(md) + "\n")
+    print(f"\n=== Sweep finished in {elapsed:.1f}s: {len(passed)}/{len(all_results)} PASS ({len(failed)} failed) ===")
+    if failed:
+        for r in failed[:20]:
+            print(f"  [FAIL] {r.get('location')} ({r.get('levelId')}): EXC={r.get('exceptions', 0)} ERR={r.get('errors', 0)} {r.get('error', '')}")
+    print(f"Report: {summary_path}")
+    return 0 if not failed else 1
+
+
+def cmd_index(args: argparse.Namespace) -> int:
+    cmd = [sys.executable, str(ROOT / "tools/re/build_code_index.py"), "--db", str(INDEX_DB_PATH), "build"]
+    if args.no_assets:
+        cmd.append("--no-assets")
+    if args.no_re:
+        cmd.append("--no-re")
+    return run_cmd(cmd)
+
+
+def cmd_find(args: argparse.Namespace) -> int:
+    if not INDEX_DB_PATH.exists():
+        print("[find] Building SQLite index for the first time...")
+        rc = cmd_index(argparse.Namespace(no_assets=False, no_re=False))
+        if rc != 0:
+            return rc
+    return run_cmd(
+        [
+            sys.executable,
+            str(ROOT / "tools/re/build_code_index.py"),
+            "--db",
+            str(INDEX_DB_PATH),
+            "query",
+            args.kind,
+            args.query,
+            "--limit",
+            str(args.limit),
+        ],
+        quiet=True,
+    )
+
+
+def cmd_ios_workspace(args: argparse.Namespace) -> int:
+    act = args.ws_action
+    if act == "status":
+        if UNITY_IOS_PROJECT.exists():
+            lib_ok = (UNITY_IOS_PROJECT / "Library").exists()
+            print(f"[ios-workspace] READY at {UNITY_IOS_PROJECT} (Library={lib_ok})")
+            return 0
+        print(f"[ios-workspace] Not initialized (`./scripts/ldoe ios-workspace init` to avoid macOS<->iOS Library reimports)")
+        return 1
+
+    if act == "clean":
+        if UNITY_IOS_PROJECT.exists():
+            shutil.rmtree(UNITY_IOS_PROJECT)
+            print(f"[ios-workspace] Removed {UNITY_IOS_PROJECT}")
+        return 0
+
+    if act == "init":
+        if UNITY_IOS_PROJECT.exists() and not args.force:
+            print(f"[ios-workspace] Already exists at {UNITY_IOS_PROJECT} (use --force to recreate)")
+            return 0
+        t0 = time.perf_counter()
+        if UNITY_IOS_PROJECT.exists():
+            shutil.rmtree(UNITY_IOS_PROJECT)
+        UNITY_IOS_PROJECT.mkdir(parents=True, exist_ok=True)
+        for sub in ("Assets", "Packages", "ProjectSettings", "UserSettings"):
+            src = UNITY_PROJECT / sub
+            if src.exists():
+                (UNITY_IOS_PROJECT / sub).symlink_to(src)
+        print(f"[ios-workspace] Cloning Library/ via APFS copy-on-write (`cp -c -R`)...")
+        rc = run_cmd(["cp", "-c", "-R", str(UNITY_PROJECT / "Library"), str(UNITY_IOS_PROJECT / "Library")])
+        if rc != 0:
+            print("[FAIL] APFS clone failed (is volume APFS?)", file=sys.stderr)
+            return rc
+        dt_s = time.perf_counter() - t0
+        print(
+            f"[ios-workspace] READY in {dt_s:.1f}s -> {UNITY_IOS_PROJECT}\n"
+            "  `./scripts/ldoe ios` will now use this workspace automatically so `unity_client/Library` stays macOS-only!"
+        )
+        return 0
+    return 1
 
 
 def cmd_logs(args: argparse.Namespace) -> int:
@@ -1106,6 +1710,7 @@ def main() -> int:
     p_dll.add_argument("assemblies", nargs="*", help="Assembly names (default: Client)")
     p_dll.add_argument("--skip-abi", action="store_true")
     p_dll.add_argument("--regen-csproj", action="store_true")
+    p_dll.add_argument("--fast", action="store_true", help="Disable Roslyn Optimize for faster dev builds")
     p_dll.set_defaults(func=cmd_build_dll)
 
     p_doc = sub.add_parser("doctor", help="Check toolchain, DLL/PDB sync, ABI, catalog, daemon, git status")
@@ -1184,18 +1789,106 @@ def main() -> int:
     p_dae.add_argument("daemon_action", choices=["start", "stop", "status", "ping"])
     p_dae.set_defaults(func=cmd_daemon)
 
-    p_mac = sub.add_parser("mac", help="Build macOS ARM64 Metal player")
+    p_mac = sub.add_parser("mac", help="Build macOS ARM64 Metal player (uses daemon if alive)")
     p_mac.add_argument("--player-only", action="store_true")
+    p_mac.add_argument("--scripts-only", action="store_true", help="Unity BuildOptions.BuildScriptsOnly")
     p_mac.add_argument("--dev", action="store_true")
+    p_mac.add_argument("--no-daemon", action="store_true")
     p_mac.set_defaults(func=cmd_mac)
 
     p_ios = sub.add_parser("ios", help="Export iOS Xcode project and install on iPhone")
     p_ios.add_argument("build_num", nargs="?", default="1")
     p_ios.add_argument("--full", action="store_true")
     p_ios.add_argument("--export-only", action="store_true")
+    p_ios.add_argument("--scripts-only", action="store_true", help="Unity BuildOptions.BuildScriptsOnly")
+    p_ios.add_argument("--clean", action="store_true", help="Disable Append mode and replace Xcode project")
     p_ios.add_argument("--skip-install", action="store_true")
     p_ios.add_argument("--dev", action="store_true")
+    p_ios.add_argument("--no-daemon", action="store_true")
     p_ios.set_defaults(func=cmd_ios)
+
+    p_hp = sub.add_parser("hotpatch", help="Copy Client/LdoeCustom/Ldoe.Runtime DLLs straight into LDOE_Playable.app (50ms)")
+    p_hp.add_argument("assemblies", nargs="*", help="Optional assemblies to build when --build is passed")
+    p_hp.add_argument("--build", action="store_true", help="Build DLLs first via build_dll.py")
+    p_hp.add_argument("--app", default=None, help="Path to standalone .app (default: builds/LDOE_Playable.app)")
+    p_hp.add_argument("--run", action="store_true", help="Launch app after patching")
+    p_hp.set_defaults(func=cmd_hotpatch)
+
+    p_live = sub.add_parser("live", help="Control persistent standalone LDOE_Playable.app over local TCP (~1s/cmd)")
+    live_sub = p_live.add_subparsers(dest="live_action", required=True)
+    pl_start = live_sub.add_parser("start")
+    pl_start.add_argument("--preset", default="armed_explorer")
+    pl_start.add_argument("--location", default="home")
+    pl_start.add_argument("--level", type=int, default=0)
+    pl_start.add_argument("--port", type=int, default=0)
+    pl_start.add_argument("--batchmode", action="store_true")
+    pl_start.add_argument("--no-hotpatch", action="store_true")
+    live_sub.add_parser("stop")
+    live_sub.add_parser("status")
+    live_sub.add_parser("ping")
+    live_sub.add_parser("state")
+    live_sub.add_parser("reset")
+    pl_ent = live_sub.add_parser("enter")
+    pl_ent.add_argument("location")
+    pl_ent.add_argument("--level", type=int, default=0)
+    pl_ent.add_argument("--no-fresh", action="store_true")
+    pl_ent.add_argument("--settle", type=float, default=0.35)
+    pl_ent.add_argument("--check-save", action="store_true")
+    pl_ent.add_argument("--shot", default=None)
+    pl_tp = live_sub.add_parser("tp")
+    pl_tp.add_argument("x", type=float)
+    pl_tp.add_argument("y", type=float)
+    pl_tp.add_argument("z", type=float)
+    pl_give = live_sub.add_parser("give")
+    pl_give.add_argument("item")
+    pl_give.add_argument("count", type=int, nargs="?", default=1)
+    pl_dlg = live_sub.add_parser("dialog")
+    pl_dlg.add_argument("id", nargs="?", default=None)
+    pl_dlg.add_argument("--overlay", action="store_true")
+    pl_dlg.add_argument("--close", action="store_true")
+    pl_shot = live_sub.add_parser("shot")
+    pl_shot.add_argument("out")
+    pl_st = live_sub.add_parser("scene-tree")
+    pl_st.add_argument("filter", nargs="?", default=None)
+    pl_st.add_argument("--depth", type=int, default=4)
+    pl_st.add_argument("--limit", type=int, default=150)
+    pl_ui = live_sub.add_parser("ui-tree")
+    pl_ui.add_argument("--limit", type=int, default=120)
+    pl_ins = live_sub.add_parser("inspect")
+    pl_ins.add_argument("target")
+    pl_ins.add_argument("--limit", type=int, default=60)
+    pl_err = live_sub.add_parser("errors")
+    pl_err.add_argument("--clear", action="store_true")
+    p_live.set_defaults(func=cmd_live)
+
+    p_sw = sub.add_parser("sweep", help="Parallel standalone location sweep across N LDOE_Playable.app workers")
+    p_sw.add_argument("--workers", type=int, default=4)
+    p_sw.add_argument("--preset", default="armed_explorer")
+    p_sw.add_argument("--include-events", action="store_true")
+    p_sw.add_argument("--limit", type=int, default=0)
+    p_sw.add_argument("--settle", type=float, default=0.25)
+    p_sw.add_argument("--check-save", action="store_true")
+    p_sw.add_argument("--shots", action="store_true")
+    p_sw.add_argument("--batchmode", action="store_true", help="Force headless batchmode (default when --shots is off)")
+    p_sw.add_argument("--windowed", action="store_true", help="Force windowed Metal rendering")
+    p_sw.add_argument("--no-hotpatch", action="store_true")
+    p_sw.set_defaults(func=cmd_sweep)
+
+    p_idx = sub.add_parser("index", help="Build unified SQLite index (C# types/methods + Prefab<->Script + RE)")
+    p_idx.add_argument("--no-assets", action="store_true")
+    p_idx.add_argument("--no-re", action="store_true")
+    p_idx.set_defaults(func=cmd_index)
+
+    p_find = sub.add_parser("find", help="Instant (~2-5ms) lookup in SQLite index (sym/method/inherits/prefab/re/str/any)")
+    p_find.add_argument("kind", choices=["any", "sym", "type", "method", "member", "inherits", "prefab", "asset", "uses", "re", "str"])
+    p_find.add_argument("query")
+    p_find.add_argument("--limit", type=int, default=30)
+    p_find.set_defaults(func=cmd_find)
+
+    p_iws = sub.add_parser("ios-workspace", help="Manage APFS CoW unity_client_ios/ workspace (eliminates macOS<->iOS reimports)")
+    p_iws.add_argument("ws_action", choices=["init", "status", "clean"])
+    p_iws.add_argument("--force", action="store_true")
+    p_iws.set_defaults(func=cmd_ios_workspace)
 
     p_logs = sub.add_parser("logs", help="Pull runtime logs from connected iPhone")
     p_logs.add_argument("out", nargs="?", default=None)

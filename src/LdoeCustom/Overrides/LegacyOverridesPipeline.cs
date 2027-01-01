@@ -1,10 +1,17 @@
 using System.Collections.Generic;
+using LdoeCustom.Hooks;
 using UnityEngine;
 
 namespace LdoeCustom.Overrides
 {
-    internal static class LegacyOverridesPipeline
+    public static class LegacyOverridesPipeline
     {
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        public static void RegisterHooks()
+        {
+            LegacyOverridesHook.ApplyOverrides = Apply;
+        }
+
         public static void Apply(IDictionary<string, object> repositories)
         {
             TutorialAndTrophyOverrides.Apply(repositories);
@@ -14,7 +21,7 @@ namespace LdoeCustom.Overrides
             BlueprintOverrides.ApplyFurnitureViews(repositories, researchLevels);
             GlobalMapOverrides.Apply(repositories);
             EconomyTimerOverrides.Apply(repositories);
-            Debug.Log("[LegacyOverridesPipeline] Applied Classic Legacy + Non-P2W overrides.");
+            Debug.Log("[LegacyOverridesPipeline] Applied Classic Legacy + Non-P2W overrides (LdoeCustom.dll).");
         }
     }
 }

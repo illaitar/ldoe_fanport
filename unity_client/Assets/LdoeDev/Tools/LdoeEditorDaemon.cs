@@ -28,6 +28,11 @@ namespace Ldoe.Dev.Tools
             "LDOE_SWEEP_SHARD",
             "LDOE_SWEEP_INCLUDE_EVENTS",
             "LDOE_FILE_LOG",
+            "LDOE_DEV_BUILD",
+            "LDOE_SCRIPTS_ONLY",
+            "LDOE_IOS_CLEAN",
+            "LDOE_IOS_BUILD_NUMBER",
+            "LDOE_IOS_XCODE_OUT",
         };
 
         private static double _lastHeartbeat;
@@ -167,7 +172,7 @@ namespace Ldoe.Dev.Tools
                 WriteHeartbeat(state);
             }
 
-            if (now - _lastPoll < 0.2)
+            if (now - _lastPoll < 0.025)
             {
                 return;
             }
@@ -306,6 +311,53 @@ namespace Ldoe.Dev.Tools
                     Filter filter = BuildFilter(filterStr);
                     TestRunnerApi api = ScriptableObject.CreateInstance<TestRunnerApi>();
                     api.Execute(new ExecutionSettings(filter));
+                    return;
+                }
+
+                if (action == "execute")
+                {
+                    string methodFull = ExtractString(rawJson, "method");
+                    Dictionary<string, string> envMap = ExtractFlatStringDict(rawJson, "env");
+                    foreach (string k in ManagedEnvVars)
+                    {
+                        Environment.SetEnvironmentVariable(k, null);
+                    }
+                    foreach (KeyValuePair<string, string> kv in envMap)
+                    {
+                        Environment.SetEnvironmentVariable(kv.Key, kv.Value);
+                    }
+
+                    double t0 = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() / 1000.0;
+                    AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+                    if (EditorUtility.scriptCompilationFailed)
+                    {
+                        WriteResponse(id, ok: false, error: "Scripts have compiler errors; cannot execute " + methodFull);
+                        return;
+                    }
+
+                    int lastDot = methodFull.LastIndexOf('.');
+                    if (lastDot <= 0)
+                    {
+                        WriteResponse(id, ok: false, error: "Invalid method format: " + methodFull);
+                        return;
+                    }
+                    string typeName = methodFull.Substring(0, lastDot);
+                    string methodName = methodFull.Substring(lastDot + 1);
+                    Type targetType = AppDomain.CurrentDomain.GetAssemblies()
+                        .Select(a => a.GetType(typeName, false))
+                        .FirstOrDefault(t => t != null);
+                    var mi = targetType?.GetMethod(methodName, System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+                    if (mi == null)
+                    {
+                        WriteResponse(id, ok: false, error: "Method not found: " + methodFull);
+                        return;
+                    }
+
+                    WriteHeartbeat("building");
+                    mi.Invoke(null, null);
+                    double dur = (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() / 1000.0) - t0;
+                    WriteHeartbeat("idle");
+                    WriteResponse(id, ok: true, durationSec: dur, message: "Executed " + methodFull);
                     return;
                 }
 

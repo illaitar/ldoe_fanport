@@ -6,9 +6,10 @@ Single source of truth for AI coding agents working in this repository.
 
 | Path | Role | Compile / Verification |
 |---|---|---|
-| `src/` (`src/Ldoe.sln`, 56 `.csproj`) | Decompiled LDOE v1.55.2 C# assemblies built into `unity_client/Assets/Plugins/*.dll` | `./scripts/ldoe build-dll Client` (~10 s, runs ABI check) |
-| `src/Client/LdoeCustom/` | **Our custom code inside `Client.dll`**: `Overrides/` (Classic Legacy/Non-P2W), `Runtime/` (`RuntimeFileLogger`, `RuntimeStaticBatcher`), `Hooks/DevBootConfig.cs` | Part of `Client.dll` |
-| `unity_client/Assets/LdoeRuntime/` | `Ldoe.Runtime.asmdef` — Addressables GUID alias locator + dev-only `LdoeDebugOverlay` & `RuntimePerfBench` (`#if LDOE_DEV \|\| DEVELOPMENT_BUILD \|\| UNITY_EDITOR`) | Unity (~0.8 s) |
+| `src/` (`src/Ldoe.sln`, 57 `.csproj`) | Decompiled LDOE v1.55.2 C# assemblies built into `unity_client/Assets/Plugins/*.dll` | `./scripts/ldoe build-dll Client` (~11s full / ~1.8s warm, cached ABI check) |
+| `src/LdoeCustom/` | **Fast-compiling custom overrides (`LdoeCustom.dll`, 7 files)**: Classic Legacy/Non-P2W overrides dispatched via thin `LegacyOverridesHook` in `Client.dll` | `./scripts/ldoe build-dll LdoeCustom` (**~0.5s**, 0 ABI risk) |
+| `src/Client/LdoeCustom/` | Thin hooks & runtime helpers inside `Client.dll`: `Hooks/` (`DevBootConfig`, `LegacyOverridesHook`), `Runtime/` (`RuntimeFileLogger`, `RuntimeStaticBatcher`) | Part of `Client.dll` |
+| `unity_client/Assets/LdoeRuntime/` | `Ldoe.Runtime.asmdef` — Addressables GUID alias locator + dev-only `LdoeDebugOverlay`, `LdoeLiveBridge` (TCP NDJSON control), `RuntimePerfBench` (`#if LDOE_DEV \|\| DEVELOPMENT_BUILD \|\| UNITY_EDITOR`) | Unity (~0.8 s) |
 | `unity_client/Assets/LdoeDev/` | `Ldoe.Dev.Editor.asmdef` — Editor-only build pipelines (`Build/`), `LocationLauncherWindow`, `SavePresetManager`, `LdoeEditorDaemon` (`Tools/`), `Catalog/catalog.json`, `Presets/` | Unity Editor (~0.8 s) |
 | `unity_client/Assets/LdoeTests/` | `Ldoe.Tests.PlayMode.asmdef` — Strongly typed Unity Test Framework suite (`Harness/`, `Locations/`, `Regressions/`, `Perf/`, `Tools/`) | `./scripts/ldoe test ...` |
 | `scripts/ldoe` | Unified CLI for builds, tests, location smoke checks, catalog, save dumps, patches, daemon, iOS deploy | `./scripts/ldoe --help` |
@@ -27,21 +28,42 @@ Single source of truth for AI coding agents working in this repository.
 ## 3. Essential Commands
 
 ```bash
+# Fast standalone live debugging (~1s per command, no Unity Editor needed!)
+./scripts/ldoe hotpatch --build LdoeCustom  # rebuild LdoeCustom.dll (~0.5s) & patch into LDOE_Playable.app (50ms)
+./scripts/ldoe live start --preset armed_explorer
+./scripts/ldoe live enter Farm_01 --check-save --shot artifacts/farm.png
+./scripts/ldoe live scene-tree Builder
+./scripts/ldoe live ui-tree
+./scripts/ldoe live inspect BuilderController
+./scripts/ldoe live errors
+./scripts/ldoe live stop
+./scripts/ldoe sweep --workers 4            # parallel 4-worker sweep across all playable locations (~40s)
+
+# Instant SQLite code / Prefab<->Script / RE lookup (~2-10ms)
+./scripts/ldoe index                        # build/refresh artifacts/ldoe_index.sqlite
+./scripts/ldoe find sym BuilderController   # C# type + file:line + Unity fileID
+./scripts/ldoe find method ReloadLocation   # C# method lookup
+./scripts/ldoe find inherits ControllerBase # subtypes
+./scripts/ldoe find prefab BuilderController # Unity prefabs/scenes using that script!
+./scripts/ldoe find re TryToExecute         # decompile/re_index RVA symbol lookup
+./scripts/ldoe find str "farm_puppy"        # RE string table lookup
+
 # One-command smart verification (rebuilds changed src/ DLLs, checks compile, runs fast tests)
 ./scripts/ldoe check                 # fast smoke + builder checks
 ./scripts/ldoe check --all           # full regressions + location matrix
 
-# Persistent Editor daemon (cuts test turnaround from ~70s to ~5-20s)
+# Persistent Editor daemon (cuts Editor tests to ~5-20s & speeds up mac/ios builds)
 ./scripts/ldoe daemon start          # launch once in background
 ./scripts/ldoe daemon status
 ./scripts/ldoe daemon stop
 
 # Build & health
 ./scripts/ldoe doctor
-./scripts/ldoe build-dll Client
+./scripts/ldoe build-dll LdoeCustom  # ~0.5s
+./scripts/ldoe build-dll Client [--fast]
 ./scripts/ldoe compile-check
 
-# Testing locations & regressions (always read printed summary.md)
+# Testing locations & regressions in Unity Editor (always read printed summary.md)
 ./scripts/ldoe test-location Farm_01
 ./scripts/ldoe test-location Shelter_01_8 --level 1 --preset armed_explorer
 ./scripts/ldoe test-locations
@@ -59,8 +81,9 @@ Single source of truth for AI coding agents working in this repository.
 ./scripts/ldoe patches
 
 # Builds & iOS
-./scripts/ldoe mac --player-only [--dev]
-./scripts/ldoe ios 8 [--dev] [--export-only]
+./scripts/ldoe mac --player-only [--dev] [--scripts-only]
+./scripts/ldoe ios-workspace init           # one-time APFS CoW unity_client_ios/ (no Library target switch)
+./scripts/ldoe ios 8 [--dev] [--export-only] [--scripts-only]
 ./scripts/ldoe logs
 ```
 

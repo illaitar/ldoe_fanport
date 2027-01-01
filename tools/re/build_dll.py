@@ -8,6 +8,7 @@ and verifies 100% type/field ABI parity against superseded/original_dummy_dlls/<
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -122,13 +123,43 @@ def ensure_csproj(asm_name: str, extra_refs: list[str], force: bool = False) -> 
     return csproj
 
 
-def build_and_install(asm_name: str, extra_refs: list[str], regen: bool, skip_abi: bool) -> bool:
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def copy_if_changed(src: Path, dst: Path) -> bool:
+    if dst.exists() and dst.stat().st_size == src.stat().st_size and sha256_file(src) == sha256_file(dst):
+        return False
+    shutil.copy2(src, dst)
+    return True
+
+
+def build_and_install(asm_name: str, extra_refs: list[str], regen: bool, skip_abi: bool, fast: bool = False) -> bool:
     csproj = ensure_csproj(asm_name, extra_refs, force=regen)
     print(f"=== Building {asm_name} ===")
-    res = subprocess.run(
-        ["dotnet", "build", str(csproj), "-c", "Release", "--nologo", "-v", "minimal"],
-        cwd=str(ROOT),
-    )
+    assets_json = SRC_DIR / asm_name / "obj/project.assets.json"
+    cmd = [
+        "dotnet",
+        "build",
+        str(csproj),
+        "-c",
+        "Release",
+        "--nologo",
+        "-v",
+        "minimal",
+        "-m",
+        "-p:UseSharedCompilation=true",
+    ]
+    if assets_json.exists() and not regen:
+        cmd.append("--no-restore")
+    if fast:
+        cmd.append("-p:Optimize=false")
+
+    res = subprocess.run(cmd, cwd=str(ROOT))
     if res.returncode != 0:
         print(f"[BUILD FAILED] {asm_name}")
         return False
@@ -140,11 +171,13 @@ def build_and_install(asm_name: str, extra_refs: list[str], regen: bool, skip_ab
         print(f"[ERROR] Missing output DLL: {built_dll}")
         return False
 
-    shutil.copy2(built_dll, PLUGINS_DIR / f"{asm_name}.dll")
+    dll_changed = copy_if_changed(built_dll, PLUGINS_DIR / f"{asm_name}.dll")
     if built_pdb.exists():
-        shutil.copy2(built_pdb, PLUGINS_DIR / f"{asm_name}.pdb")
+        copy_if_changed(built_pdb, PLUGINS_DIR / f"{asm_name}.pdb")
     else:
         print(f"[WARN] Missing output PDB: {built_pdb}")
+    if not dll_changed:
+        print(f"[UP-TO-DATE] {asm_name}.dll unchanged (skipped copy to avoid Unity reimport)")
 
     if not skip_abi:
         abi = subprocess.run(
@@ -163,11 +196,12 @@ def main() -> int:
     ap.add_argument("--extra-ref", action="append", default=[])
     ap.add_argument("--regen-csproj", action="store_true")
     ap.add_argument("--skip-abi", action="store_true")
+    ap.add_argument("--fast", action="store_true", help="Disable Roslyn Optimize for faster dev builds")
     args = ap.parse_args()
 
     ok = True
     for asm in args.assemblies:
-        if not build_and_install(asm, args.extra_ref, args.regen_csproj, args.skip_abi):
+        if not build_and_install(asm, args.extra_ref, args.regen_csproj, args.skip_abi, fast=args.fast):
             ok = False
     return 0 if ok else 1
 

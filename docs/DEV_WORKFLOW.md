@@ -8,17 +8,56 @@ All common operations go through `./scripts/ldoe`.
 # Verify Unity, dotnet, monodis, Client.dll/pdb sync, ABI parity, refs, git status
 ./scripts/ldoe doctor
 
-# Rebuild Client.dll (copies .dll + .pdb to Assets/Plugins and verifies 100% ABI parity)
-./scripts/ldoe build-dll Client
+# Rebuild fast custom overrides DLL (~0.5s, 0 ABI risk!)
+./scripts/ldoe build-dll LdoeCustom
+
+# Rebuild Client.dll (auto --no-restore, cached ABI check, skips copy if unchanged)
+./scripts/ldoe build-dll Client [--fast]
 
 # Rebuild any other src/ assembly (e.g. URP, Utils, ThirdParty)
 ./scripts/ldoe build-dll URP Utils
 
-# Fast headless Unity script compile check (verifies Ldoe.Runtime, Ldoe.Dev.Editor, Ldoe.Tests.PlayMode)
+# Fast Unity script compile check (uses persistent daemon if alive, ~1.5s)
 ./scripts/ldoe compile-check
 ```
 
-IDE tip: open `src/Ldoe.sln` in Rider or VS Code for full IntelliSense across all 56 assemblies.
+IDE tip: open `src/Ldoe.sln` in Rider or VS Code for full IntelliSense across all 57 assemblies.
+
+---
+
+## 1.5. Ultra-Fast Standalone Debugging (`hotpatch`, `live`, `sweep`, `find`)
+
+Because `builds/LDOE_Playable.app` uses Mono, C# edits do not require rebuilding the macOS player in Unity Editor:
+
+```bash
+# 1. Build LDOE_Playable.app ONCE with --dev (bakes in LdoeLiveBridge + LdoeDebugOverlay + LdoeCustom.dll)
+./scripts/ldoe mac --player-only --dev
+
+# 2. After any C# edit, hotpatch DLLs straight into LDOE_Playable.app in ~50ms (no Unity!)
+./scripts/ldoe hotpatch --build LdoeCustom
+./scripts/ldoe hotpatch --build Client --run
+
+# 3. Persistent Live Debug Bridge over local TCP (~0.8-1.5s per location/query, ~600 MB RAM)
+./scripts/ldoe live start --preset armed_explorer
+./scripts/ldoe live enter Farm_01 --check-save --shot artifacts/farm.png
+./scripts/ldoe live enter Act_1_Airdrop
+./scripts/ldoe live scene-tree Builder
+./scripts/ldoe live ui-tree
+./scripts/ldoe live inspect BuilderController
+./scripts/ldoe live give wood_1 40
+./scripts/ldoe live errors
+./scripts/ldoe live stop
+
+# 4. Parallel 4-worker sweep across all playable locations (~35-50s total!)
+./scripts/ldoe sweep --workers 4 --preset armed_explorer
+
+# 5. Unified SQLite index for C# symbols, Prefab<->Script GUIDs, and RE tables (~2-10ms queries)
+./scripts/ldoe index
+./scripts/ldoe find sym BuilderController
+./scripts/ldoe find method ReloadLocation
+./scripts/ldoe find prefab BuilderController
+./scripts/ldoe find re TryToExecute
+```
 
 ---
 
@@ -109,14 +148,17 @@ Enabled automatically in Unity Editor and whenever built with `--dev` (`LDOE_DEV
 ## 5. Building & Deploying macOS / iOS
 
 ```bash
-# macOS ARM64 Metal (fast player-only rebuild reusing Addressables)
-./scripts/ldoe mac --player-only
-./scripts/ldoe mac --player-only --dev     # includes LdoeDebugOverlay & RuntimePerfBench
+# macOS ARM64 Metal (uses daemon if alive; --scripts-only skips asset re-serialization)
+./scripts/ldoe mac --player-only [--scripts-only]
+./scripts/ldoe mac --player-only --dev     # includes LdoeDebugOverlay, LdoeLiveBridge & RuntimePerfBench
 
-# iOS incremental Addressables + Xcode export + install OVER app on iPhone (preserves saves)
+# One-time APFS CoW iOS workspace (keeps unity_client/Library macOS-only, eliminates target-switch reimports)
+./scripts/ldoe ios-workspace init
+
+# iOS incremental Addressables + Append Xcode export + install OVER app on iPhone (preserves saves)
 ./scripts/ldoe ios 8
-./scripts/ldoe ios 8 --dev                 # dev build with 3-finger Debug Overlay
-./scripts/ldoe ios 8 --export-only         # reuse built iOS Addressables
+./scripts/ldoe ios 8 --dev                 # fast Debug IL2CPP + dwarf + 3-finger Debug Overlay
+./scripts/ldoe ios 8 --export-only [--scripts-only]  # reuse built iOS Addressables
 
 # Pull persistent logs (Documents/Logs/) from iPhone into logs/ios/<timestamp>/
 ./scripts/ldoe logs

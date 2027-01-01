@@ -56,9 +56,11 @@ namespace LdoeCustom.Overrides
             }
 
             LegacyDefaultBoolFlags.Clear();
+            LdoeCustom.Hooks.LegacyOverridesHook.LegacyDefaultBoolFlags.Clear();
             foreach (string flag in flagsToEnable)
             {
                 LegacyDefaultBoolFlags.Add(flag);
+                LdoeCustom.Hooks.LegacyOverridesHook.LegacyDefaultBoolFlags.Add(flag);
             }
 
             Dictionary<string, object> playerRoot = MaterializeSection(repositories, "player");

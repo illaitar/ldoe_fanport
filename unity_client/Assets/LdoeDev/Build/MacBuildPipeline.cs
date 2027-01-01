@@ -28,6 +28,14 @@ namespace Ldoe.Dev.Build
         [MenuItem("LDOE/Build/macOS: Fast Player Only (Reuse Addressables)")]
         public static void RebuildPlayerOnly()
         {
+            if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.StandaloneOSX)
+            {
+                Debug.Log("[MacBuildPipeline] Switching active build target to StandaloneOSX...");
+                if (!EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Standalone, BuildTarget.StandaloneOSX))
+                {
+                    throw new Exception("[MacBuildPipeline] Failed to switch active build target to StandaloneOSX.");
+                }
+            }
             UrpMetalOptimizer.OptimizeUrpAssetsForMetal();
             PlayerSettings.productName = "Last Day on Earth";
             EditorUserBuildSettings.SetPlatformSettings("OSXUniversal", "Architecture", "ARM64");
@@ -36,12 +44,18 @@ namespace Ldoe.Dev.Build
             Directory.CreateDirectory(Path.GetDirectoryName(outPath));
 
             bool isDev = string.Equals(Environment.GetEnvironmentVariable("LDOE_DEV_BUILD"), "1", StringComparison.Ordinal);
+            bool scriptsOnly = string.Equals(Environment.GetEnvironmentVariable("LDOE_SCRIPTS_ONLY"), "1", StringComparison.Ordinal)
+                && Directory.Exists(outPath);
+            BuildOptions opts = BuildOptions.None;
+            if (isDev) opts |= BuildOptions.Development;
+            if (scriptsOnly) opts |= BuildOptions.BuildScriptsOnly;
+
             BuildPlayerOptions options = new BuildPlayerOptions
             {
                 scenes = new[] { "Assets/Scenes/Start.unity" },
                 locationPathName = outPath,
                 target = BuildTarget.StandaloneOSX,
-                options = isDev ? BuildOptions.Development : BuildOptions.None,
+                options = opts,
                 extraScriptingDefines = isDev ? new[] { "LDOE_DEV" } : Array.Empty<string>(),
             };
 

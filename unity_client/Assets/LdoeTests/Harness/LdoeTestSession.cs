@@ -127,7 +127,8 @@ namespace Ldoe.Tests.Harness
             {
                 if (GM != null && GM.LoadCompleted && !GM.GameSceneManager.IsLoading && !string.IsNullOrEmpty(CurrentSceneId))
                 {
-                    yield return new WaitForSecondsRealtime(0.4f);
+                    yield return null;
+                    yield return null;
                     yield break;
                 }
                 yield return null;
@@ -273,7 +274,8 @@ namespace Ldoe.Tests.Harness
 
             GM.GameSceneManager.SwitchLevel(targetSceneId);
             yield return WaitForScene(targetSceneId, timeoutSec);
-            yield return new WaitForSecondsRealtime(0.5f);
+            yield return null;
+            yield return null;
         }
 
         public static IEnumerator WaitForScene(string expectedSceneId, float timeoutSec = 25f)

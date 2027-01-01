@@ -115,6 +115,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Utils.LdoeDevelop", "Utils.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Utils", "Utils\Utils.csproj", "{C93C5545-63F6-4D6F-B352-4617940186B9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LdoeCustom", "LdoeCustom\LdoeCustom.csproj", "{92F0D5F3-FAA9-4864-9A91-F541FD9570AA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -348,5 +350,9 @@ Global
 		{C93C5545-63F6-4D6F-B352-4617940186B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C93C5545-63F6-4D6F-B352-4617940186B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C93C5545-63F6-4D6F-B352-4617940186B9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{92F0D5F3-FAA9-4864-9A91-F541FD9570AA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{92F0D5F3-FAA9-4864-9A91-F541FD9570AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{92F0D5F3-FAA9-4864-9A91-F541FD9570AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{92F0D5F3-FAA9-4864-9A91-F541FD9570AA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

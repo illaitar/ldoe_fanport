@@ -17,6 +17,7 @@ export/
 tools/assetripper/
 tools/unity_install/
 unity_ripped*/
+unity_client_ios/
 unity_client/*
 !unity_client/Assets/
 unity_client/Assets/*

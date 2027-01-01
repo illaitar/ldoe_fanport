@@ -60,23 +60,38 @@ set_plist "CFBundleDisplayName" string "Last Day on Earth"
 set_plist "CFBundleVersion" string "$N"
 echo "[ios-install] Patched Info.plist (120Hz ProMotion + Documents sharing + build $N)"
 
-# 3. Build Release device .app via xcodebuild with automatic signing.
+# 3. Build device .app via xcodebuild with automatic signing (fast Debug/dwarf for LDOE_DEV_BUILD=1).
 mkdir -p "$READY_DIR"
 BUILD_LOG="$READY_DIR/xcodebuild-$N.log"
+XCODE_CFG="Release"
+EXTRA_XCODE_FLAGS=()
+if [ "${LDOE_DEV_BUILD:-0}" = "1" ]; then
+  XCODE_CFG="ReleaseForRunning"
+  EXTRA_XCODE_FLAGS+=(
+    "DEBUG_INFORMATION_FORMAT=dwarf"
+    "GCC_OPTIMIZATION_LEVEL=1"
+    "ENABLE_BITCODE=NO"
+    "COMPILER_INDEX_STORE_ENABLE=NO"
+  )
+fi
+JOBS=$(sysctl -n hw.ncpu 2>/dev/null || echo 8)
+
 build_app() {
   xcodebuild \
     -project "$XCODE_DIR/Unity-iPhone.xcodeproj" \
     -scheme "Unity-iPhone" \
-    -configuration Release \
+    -configuration "$XCODE_CFG" \
     -destination "generic/platform=iOS" \
     -derivedDataPath "$DD" \
+    -jobs "$JOBS" \
     DEVELOPMENT_TEAM="$TEAM_ID" \
     CODE_SIGN_STYLE=Automatic \
+    "${EXTRA_XCODE_FLAGS[@]}" \
     "$@" \
     build > "$BUILD_LOG" 2>&1
 }
 
-echo "[ios-install] Building Release iOS app via xcodebuild..."
+echo "[ios-install] Building $XCODE_CFG iOS app via xcodebuild (-jobs $JOBS)..."
 if ! build_app -allowProvisioningUpdates; then
   if grep -q "No Accounts" "$BUILD_LOG"; then
     restore_profiles
@@ -89,8 +104,8 @@ if ! build_app -allowProvisioningUpdates; then
   fi
 fi
 
-APP=$(find "$DD/Build/Products/Release-iphoneos" -maxdepth 1 -name "*.app" -print -quit)
-[ -n "$APP" ] && [ -d "$APP" ] || { echo "ERROR: Built .app not found in $DD/Build/Products/Release-iphoneos"; exit 1; }
+APP=$(find "$DD/Build/Products/${XCODE_CFG}-iphoneos" "$DD/Build/Products/Release-iphoneos" -maxdepth 1 -name "*.app" -print -quit 2>/dev/null || true)
+[ -n "$APP" ] && [ -d "$APP" ] || { echo "ERROR: Built .app not found in $DD/Build/Products/"; exit 1; }
 echo "[ios-install] Built app: $APP ($(du -sh "$APP" | awk '{print $1}'))"
 
 codesign --verify --deep --strict "$APP"
@@ -108,12 +123,12 @@ fi
 
 # 5. Wait for paired iPhone, install OVER existing app (preserving saves), and launch.
 echo "[ios-install] Checking device $UDID..."
-for i in $(seq 1 6); do
+for i in $(seq 1 15); do
   if xcrun devicectl list devices 2>/dev/null | grep "$UDID" | grep -q "available (paired)"; then
     break
   fi
   echo "[ios-install] Waiting for iPhone $UDID..."
-  sleep 10
+  sleep 2
 done
 
 INSTALL_LOG="$READY_DIR/install-$N.log"

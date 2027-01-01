@@ -1,5 +1,6 @@
 <linker>
   <assembly fullname="Ldoe.Runtime" preserve="all" />
+  <assembly fullname="LdoeCustom" preserve="all" />
   <assembly fullname="Client" preserve="all" />
   <assembly fullname="ThirdParty" preserve="all" />
   <assembly fullname="Kefir.Ldoe.Common.Models" preserve="all" />

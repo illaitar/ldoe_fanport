@@ -629,7 +629,7 @@ namespace Assets.Core.Models.Users
             Resources = AddProperty("resources", new ResourceCollection(References.ResourceDescriptions.Select(resourceDescription => resourceDescription.Value.BuildResource(this, _initNode.TryGetNode("resources")))));
             HashSet<string> initialBoolFlags = _initNode.GetHashSetString("bool_flags");
             // LDOE_PATCH: inject Classic Legacy default bool flags from LdoeCustom
-            foreach (string legacyFlag in global::LdoeCustom.Overrides.HomeAndPlayerOverrides.LegacyDefaultBoolFlags)
+            foreach (string legacyFlag in global::LdoeCustom.Hooks.LegacyOverridesHook.LegacyDefaultBoolFlags)
             {
                 initialBoolFlags.Add(legacyFlag);
             }
