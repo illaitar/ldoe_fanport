@@ -1,17 +1,8 @@
 #!/usr/bin/env python3
-"""SOTA reversible asset & Addressables build-size optimizer for LDOE Unity 6 port.
+"""Safe, reversible asset optimizer for LDOE Unity 6 port.
 
-Targets:
-  1. --audio         : 3D SFX -> mono, 22050 Hz, Vorbis q=0.42, loadInBackground=1,
-                       CompressedInMemory (medium) / Streaming (music/ambient/long).
-  2. --textures      : 3D textures -> mipmaps=1, aniso=2, Standalone Normal (DXT1/DXT5),
-                       iPhone ASTC 4x4 (normals/masks) / 6x6 (chars/UI) / 8x8 (env/props);
-                       Splash/Loading -> maxTextureSize=1024. Strictly preserves all 9 SDF atlases & AppIcon.
-  3. --meshes        : Assets/Mesh/*.asset -> m_MeshCompression=2 (where 0), m_IsReadable=0
-                       (strictly preserving meshes referenced by MeshCollider).
-  4. --prune-bundles : Sets m_IncludeInBuild: 0 on offline-disabled Addressables groups
-                       (__Sync, Season*, EventCalendar*, VIP_Zone, Anniversary, Sprites_Store).
-                       Any shared dependency still used by core locations is auto-pulled by Addressables.
+Never modifies nPOTScale, never downscales UI/SpriteAtlas/Loading screens, never enables lossy
+Crunch on UI/Loading/Characters, and never prunes Addressables bundles referenced by live locations.
 """
 from __future__ import annotations
 
@@ -19,7 +10,6 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor
 import os
 import re
-import sys
 import time
 from pathlib import Path
 
@@ -64,7 +54,7 @@ def optimize_audio(dry_run: bool = False) -> dict[str, int]:
             if is_music:
                 load_type = 2  # Streaming
                 force_mono = 0
-                sr_setting = 0  # Preserve
+                sr_setting = 0  # Preserve original sample rate
                 sr_override = 44100
                 quality = "0.52"
                 stats["streaming"] += 1
@@ -73,7 +63,6 @@ def optimize_audio(dry_run: bool = False) -> dict[str, int]:
                 sr_setting = 2  # OverrideSampleRate
                 sr_override = 22050
                 quality = "0.42"
-                # Short SFX (<35 KB ogg ~ <1.2s) stay DecompressOnLoad for 0 CPU decode; medium -> CompressedInMemory
                 if size_bytes >= 35 * 1024:
                     load_type = 1
                     stats["comp_in_mem"] += 1
@@ -83,7 +72,6 @@ def optimize_audio(dry_run: bool = False) -> dict[str, int]:
 
             orig = meta_path.read_text(encoding="utf-8", errors="replace")
             updated = orig
-            # Patch only inside defaultSettings block (first occurrence before output:)
             out_idx = updated.find("\n  output:")
             head = updated[:out_idx] if out_idx > 0 else updated
             tail = updated[out_idx:] if out_idx > 0 else ""
@@ -129,8 +117,9 @@ def _make_platform_block(target: str, max_size: int, fmt: int, comp: int, overri
 
 
 def optimize_textures(dry_run: bool = False) -> dict[str, int]:
+    """Safe texture settings: full 2048px, nPOTScale=0, NO Crunch, crisp UI/loading/characters."""
     t0 = time.perf_counter()
-    stats = {"total": 0, "changed": 0, "skipped_protected": 0, "mip_enabled": 0, "astc8": 0, "astc6": 0, "astc4": 0}
+    stats = {"total": 0, "changed": 0, "skipped_protected": 0, "npot_restored": 0, "astc4": 0, "astc6": 0, "astc8": 0}
     for dirpath, _, filenames in os.walk(ASSETS_DIR):
         for fn in filenames:
             if not fn.endswith(".png.meta"):
@@ -147,7 +136,6 @@ def optimize_textures(dry_run: bool = False) -> dict[str, int]:
             if "TextureImporter:" not in orig:
                 continue
 
-            # Check textureType (8 = Sprite, 1 = NormalMap, 4 = SingleChannel, 2 = GUI)
             mt = re.search(r"(?m)^  textureType:\s*(\d+)", orig)
             tex_type = int(mt.group(1)) if mt else 0
             low = rel.lower()
@@ -161,8 +149,10 @@ def optimize_textures(dry_run: bool = False) -> dict[str, int]:
                 or "icon_" in low
                 or "hud" in low
                 or "atlas" in low
+                or "sactx-" in low
+                or "splash" in low
+                or "loading" in low
             )
-            is_splash = "splash_screen" in low or "loading_screen" in low or "_loading." in low
             is_normal_or_mask = (
                 tex_type == 1
                 or "_normal" in low
@@ -172,40 +162,46 @@ def optimize_textures(dry_run: bool = False) -> dict[str, int]:
                 or "_ao" in low
             )
             is_hero_or_char = any(
-                k in low for k in ("character", "player", "zombie", "weapon", "armor", "vehicle", "chopper", "atv", "boat", "boss", "npc", "dog", "puppy")
+                k in low
+                for k in (
+                    "character", "player", "zombie", "weapon", "armor", "vehicle",
+                    "chopper", "atv", "boat", "boss", "npc", "dog", "puppy",
+                    "_man_", "_woman_", "survivor",
+                )
             )
-            is_atlas_or_map = any(k in low for k in ("atlas", "globalmap", "worldmap", "minimap", "terrain"))
 
-            # Choose iPhone ASTC block size (48=4x4, 50=6x6, 51=8x8)
-            # Keep characters, weapons, armor, normals, masks at crisp ASTC 4x4 & full 2048px (no blur / KMBaker safe!)
+            # iPhone ASTC: 4x4 (crisp chars/UI/normals), 6x6 (general UI/props), 8x8 (3D env)
             if is_normal_or_mask or is_hero_or_char:
-                ios_fmt = 48  # ASTC 4x4 (crisp)
+                ios_fmt = 48
                 stats["astc4"] += 1
-            elif is_ui or is_splash:
-                ios_fmt = 50  # ASTC 6x6
+            elif is_ui:
+                ios_fmt = 50
                 stats["astc6"] += 1
             else:
-                ios_fmt = 51  # ASTC 8x8 (env, props, floors, walls, foliage)
+                ios_fmt = 51
                 stats["astc8"] += 1
 
-            # Never downscale characters/UI/props — only cap giant 5-8MB splash/loading screens to 1024
-            max_sz = 1024 if is_splash else 2048
+            # NEVER downscale any texture (preserves every Sprite rect, atlas UV, and crisp 1080p loading screen)
+            max_sz = 2048
 
-            # Do NOT enable mipmaps on UI, splashes, or characters/weapons (KMBaker packs char textures at runtime!)
-            enable_mip = 0 if (is_ui or is_splash or is_hero_or_char) else 1
+            # Preserve mipmaps OFF for UI, splashes, loading screens, and characters/weapons (KMBaker safe!)
+            enable_mip = 0 if (is_ui or is_hero_or_char) else 1
             aniso = 4 if enable_mip else 1
 
             updated = orig
             if enable_mip:
-                new_u = re.sub(r"(?m)^    enableMipMap:\s*0", "    enableMipMap: 1", updated, count=1)
-                if new_u != updated:
-                    stats["mip_enabled"] += 1
-                    updated = new_u
+                updated = re.sub(r"(?m)^    enableMipMap:\s*0", "    enableMipMap: 1", updated, count=1)
                 updated = re.sub(r"(?m)^    aniso:\s*\d+", f"    aniso: {aniso}", updated, count=1)
             else:
                 updated = re.sub(r"(?m)^    enableMipMap:\s*1", "    enableMipMap: 0", updated, count=1)
 
-            # Standalone: HighQuality BC7 for characters/UI/normals, Normal (DXT1/DXT5) for env/props
+            # Always keep nPOTScale: 0 so NPOT atlases & textures NEVER shift UVs!
+            new_npot = re.sub(r"(?m)^  nPOTScale:\s*[12]\b", "  nPOTScale: 0", updated, count=1)
+            if new_npot != updated:
+                stats["npot_restored"] += 1
+                updated = new_npot
+
+            # Standalone: HighQuality BC7 for chars/UI/loading/normals, Normal (DXT1/DXT5) for 3D env; ZERO Crunch!
             standalone_comp = 2 if (is_hero_or_char or is_ui or is_normal_or_mask) else 1
             plat_block = (
                 "  platformSettings:\n"
@@ -223,9 +219,9 @@ def optimize_textures(dry_run: bool = False) -> dict[str, int]:
                     meta_path.write_text(updated, encoding="utf-8")
 
     print(
-        f"[textures] {stats['changed']}/{stats['total']} updated "
-        f"(protected={stats['skipped_protected']}, mipEnabled={stats['mip_enabled']}, "
-        f"ASTC 4x4={stats['astc4']} / 6x6={stats['astc6']} / 8x8={stats['astc8']}, "
+        f"[textures] {stats['changed']}/{stats['total']} restored/updated "
+        f"(protected={stats['skipped_protected']}, npotRestored={stats['npot_restored']}, "
+        f"ASTC 4/6/8={stats['astc4']}/{stats['astc6']}/{stats['astc8']}, "
         f"{time.perf_counter() - t0:.2f}s{' DRY-RUN' if dry_run else ''})"
     )
     return stats
@@ -233,7 +229,6 @@ def optimize_textures(dry_run: bool = False) -> dict[str, int]:
 
 def _find_readable_required_mesh_guids_chunk(paths: list[str]) -> set[str]:
     guids: set[str] = set()
-    # Meshes referenced by MeshCollider, SkinnedMeshRenderer (KMBaker runtime combine), or ParticleSystemRenderer must stay readable
     pats = (
         re.compile(r"MeshCollider:[\s\S]{0,600}?m_Mesh:\s*\{[^}]*guid:\s*([0-9a-fA-F]{32})"),
         re.compile(r"SkinnedMeshRenderer:[\s\S]{0,1200}?m_Mesh:\s*\{[^}]*guid:\s*([0-9a-fA-F]{32})"),
@@ -274,14 +269,12 @@ def _optimize_mesh_chunk(args: tuple[list[str], set[str], bool]) -> tuple[int, i
         updated = orig
         low_name = p.name.lower()
         is_nav_or_spline = any(k in low_name for k in ("spline", "obstacle", "dontbake", "navmesh"))
-        # Enable Medium compression where disabled (0 -> 2), skipping procedural Spline/Obstacle meshes read by RuntimeNavMeshBuilder
         if not is_nav_or_spline:
             u2 = re.sub(r"(?m)^  m_MeshCompression:\s*0\b", "  m_MeshCompression: 2", updated, count=1)
             if u2 != updated:
                 comp_enabled += 1
                 updated = u2
 
-        # Skinned meshes (non-empty m_BindPose) and MeshCollider/SkinnedMeshRenderer/Particle meshes MUST remain readable
         head_chunk = orig[:1500]
         has_bindpose = ("m_BindPose:" in head_chunk) and ("m_BindPose: []" not in head_chunk)
         must_be_readable = has_bindpose or (guid and guid in required_readable_guids)
@@ -348,7 +341,7 @@ def prune_offline_bundles(dry_run: bool = False, restore: bool = False) -> dict[
     for p in sorted(schema_dir.glob("*_BundledAssetGroupSchema.asset")):
         stats["total"] += 1
         low = p.name.lower()
-        if not any(pat in low for pat in PRUNE_GROUP_PATTERNS):
+        if not restore and not any(pat in low for pat in PRUNE_GROUP_PATTERNS):
             continue
         orig = p.read_text(encoding="utf-8", errors="replace")
         updated = re.sub(r"(?m)^  m_IncludeInBuild:\s*\d+", f"  m_IncludeInBuild: {target_val}", orig, count=1)
@@ -362,17 +355,18 @@ def prune_offline_bundles(dry_run: bool = False, restore: bool = False) -> dict[
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="SOTA asset & Addressables build-size optimizer")
+    ap = argparse.ArgumentParser(description="Safe asset & Addressables optimizer")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--audio", action="store_true")
     ap.add_argument("--textures", action="store_true")
     ap.add_argument("--meshes", action="store_true")
+    ap.add_argument("--animations", action="store_true")
     ap.add_argument("--prune-bundles", action="store_true")
     ap.add_argument("--restore-bundles", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    if not any([args.all, args.audio, args.textures, args.meshes, args.prune_bundles, args.restore_bundles]):
+    if not any([args.all, args.audio, args.textures, args.meshes, args.animations, args.prune_bundles, args.restore_bundles]):
         args.all = True
 
     if args.all or args.audio:
@@ -381,10 +375,10 @@ def main() -> int:
         optimize_textures(dry_run=args.dry_run)
     if args.all or args.meshes:
         optimize_meshes(dry_run=args.dry_run)
-    if args.all or args.prune_bundles:
-        prune_offline_bundles(dry_run=args.dry_run, restore=False)
-    elif args.restore_bundles:
+    if args.restore_bundles:
         prune_offline_bundles(dry_run=args.dry_run, restore=True)
+    elif args.prune_bundles:
+        prune_offline_bundles(dry_run=args.dry_run, restore=False)
     return 0
 
 

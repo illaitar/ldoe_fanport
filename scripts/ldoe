@@ -1191,6 +1191,9 @@ def cmd_hotpatch(args: argparse.Namespace) -> int:
         (PLUGINS_DIR / "Client.pdb", "Client.pdb"),
         (PLUGINS_DIR / "LdoeCustom.dll", "LdoeCustom.dll"),
         (PLUGINS_DIR / "LdoeCustom.pdb", "LdoeCustom.pdb"),
+        (PLUGINS_DIR / "Harmony/0Harmony.dll", "0Harmony.dll"),
+        (PLUGINS_DIR / "Harmony/LdoeHarmony.dll", "LdoeHarmony.dll"),
+        (PLUGINS_DIR / "Harmony/LdoeHarmony.pdb", "LdoeHarmony.pdb"),
         (UNITY_PROJECT / "Library/ScriptAssemblies/Ldoe.Runtime.dll", "Ldoe.Runtime.dll"),
         (UNITY_PROJECT / "Library/ScriptAssemblies/Ldoe.Runtime.pdb", "Ldoe.Runtime.pdb"),
     ]
@@ -1392,6 +1395,8 @@ def cmd_live(args: argparse.Namespace) -> int:
             level=args.level,
             port=args.port,
             batchmode=args.batchmode,
+            width=args.width,
+            height=args.height,
         )
         LIVE_DIR.mkdir(parents=True, exist_ok=True)
         LIVE_STATE_FILE.write_text(json.dumps(st, indent=2))
@@ -1665,15 +1670,33 @@ def cmd_optimize_assets(args: argparse.Namespace) -> int:
         cmd.append("--textures")
     if args.meshes:
         cmd.append("--meshes")
+    if args.animations:
+        cmd.append("--animations")
     if args.prune_bundles:
         cmd.append("--prune-bundles")
     if args.restore_bundles:
         cmd.append("--restore-bundles")
     if args.dry_run:
         cmd.append("--dry-run")
-    if not any([args.audio, args.textures, args.meshes, args.prune_bundles, args.restore_bundles]):
+    if not any([args.audio, args.textures, args.meshes, args.animations, args.prune_bundles, args.restore_bundles]):
         cmd.append("--all")
     return run_cmd(cmd)
+
+
+def _ensure_tools_venv_python() -> Path:
+    venv_py = ARTIFACTS_DIR / "tools_venv/bin/python"
+    if venv_py.exists():
+        return venv_py
+    print("[bundle-patch] Creating tools venv with UnityPy + Pillow via uv...")
+    subprocess.check_call(["uv", "venv", "--python", "3.12", str(ARTIFACTS_DIR / "tools_venv")], cwd=str(ROOT))
+    subprocess.check_call(["uv", "pip", "install", "--python", str(venv_py), "UnityPy", "Pillow"], cwd=str(ROOT))
+    return venv_py
+
+
+def cmd_bundle_patch(args: argparse.Namespace) -> int:
+    venv_py = _ensure_tools_venv_python()
+    cmd = [str(venv_py), str(ROOT / "tools/re/patch_bundle.py"), *args.patch_args]
+    return run_cmd(cmd, quiet=True)
 
 
 def cmd_ios_workspace(args: argparse.Namespace) -> int:
@@ -1845,6 +1868,8 @@ def main() -> int:
     pl_start.add_argument("--level", type=int, default=0)
     pl_start.add_argument("--port", type=int, default=0)
     pl_start.add_argument("--batchmode", action="store_true")
+    pl_start.add_argument("--width", type=int, default=1280)
+    pl_start.add_argument("--height", type=int, default=720)
     pl_start.add_argument("--no-hotpatch", action="store_true")
     live_sub.add_parser("stop")
     live_sub.add_parser("status")
@@ -1914,10 +1939,15 @@ def main() -> int:
     p_opt.add_argument("--audio", action="store_true")
     p_opt.add_argument("--textures", action="store_true")
     p_opt.add_argument("--meshes", action="store_true")
+    p_opt.add_argument("--animations", action="store_true")
     p_opt.add_argument("--prune-bundles", action="store_true")
     p_opt.add_argument("--restore-bundles", action="store_true")
     p_opt.add_argument("--dry-run", action="store_true")
     p_opt.set_defaults(func=cmd_optimize_assets)
+
+    p_bp = sub.add_parser("bundle-patch", help="Binary AssetBundle inspector/auditor & <0.5s hot-patcher (UnityPy)")
+    p_bp.add_argument("patch_args", nargs=argparse.REMAINDER, help="Subcommand: inspect | audit | replace-tex | replace-text | restore")
+    p_bp.set_defaults(func=cmd_bundle_patch)
 
     p_iws = sub.add_parser("ios-workspace", help="Manage APFS CoW unity_client_ios/ workspace (eliminates macOS<->iOS reimports)")
     p_iws.add_argument("ws_action", choices=["init", "status", "clean"])

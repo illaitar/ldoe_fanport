@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>LdoeHarmony</AssemblyName>
+    <RootNamespace>LdoeHarmony</RootNamespace>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="mscorlib"><HintPath>$(UnityMonoDir)/mscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System"><HintPath>$(UnityMonoDir)/System.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Core"><HintPath>$(UnityMonoDir)/System.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="netstandard"><HintPath>$(UnityMonoDir)/Facades/netstandard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(UnityManagedDir)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(UnityPluginsDir)/Harmony/0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Client"><HintPath>$(UnityPluginsDir)/Client.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="LdoeCustom"><HintPath>$(UnityPluginsDir)/LdoeCustom.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

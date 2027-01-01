@@ -76,6 +76,30 @@ if [ "${LDOE_DEV_BUILD:-0}" = "1" ]; then
 fi
 JOBS=$(sysctl -n hw.ncpu 2>/dev/null || echo 8)
 
+# Optional ccache acceleration for Unity IL2CPP C++ compilation (3-8x faster incremental Xcode builds)
+if [ "${LDOE_NO_CCACHE:-0}" != "1" ] && command -v ccache >/dev/null 2>&1; then
+  CCACHE_BIN="/tmp/ldoe_ccache_bin"
+  mkdir -p "$CCACHE_BIN"
+  cat << 'EOF' > "$CCACHE_BIN/clang-ccache"
+#!/bin/sh
+export CCACHE_MAXSIZE="${CCACHE_MAXSIZE:-10G}"
+export CCACHE_SLOPPINESS="${CCACHE_SLOPPINESS:-pch_defines,time_macros,clang_index_store,include_file_mtime}"
+exec ccache /usr/bin/clang "$@"
+EOF
+  cat << 'EOF' > "$CCACHE_BIN/clang++-ccache"
+#!/bin/sh
+export CCACHE_MAXSIZE="${CCACHE_MAXSIZE:-10G}"
+export CCACHE_SLOPPINESS="${CCACHE_SLOPPINESS:-pch_defines,time_macros,clang_index_store,include_file_mtime}"
+exec ccache /usr/bin/clang++ "$@"
+EOF
+  chmod +x "$CCACHE_BIN/clang-ccache" "$CCACHE_BIN/clang++-ccache"
+  EXTRA_XCODE_FLAGS+=(
+    "CC=$CCACHE_BIN/clang-ccache"
+    "CXX=$CCACHE_BIN/clang++-ccache"
+  )
+  echo "[ios-install] ccache enabled ($(ccache --version | head -n 1))"
+fi
+
 build_app() {
   xcodebuild \
     -project "$XCODE_DIR/Unity-iPhone.xcodeproj" \

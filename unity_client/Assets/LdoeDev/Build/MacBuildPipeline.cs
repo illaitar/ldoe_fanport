@@ -79,7 +79,25 @@ namespace Ldoe.Dev.Build
                 throw new Exception($"[MacBuildPipeline] macOS build failed: {report.summary.result}, errors={report.summary.totalErrors}");
             }
 
+            // Copy optional standalone Mono Harmony DLLs post-build (bypasses BurstAotCompiler metadata hash bug)
+            CopyOptionalHarmonyPlugins(outPath);
+
             Debug.Log($"[MacBuildPipeline] SUCCESS ({(isDev ? "DEV" : "RELEASE")}): {outPath} ({report.summary.totalSize / (1024 * 1024)} MB, {report.summary.totalTime.TotalSeconds:F1}s)");
+        }
+
+        private static void CopyOptionalHarmonyPlugins(string appPath)
+        {
+            string srcDir = Path.Combine(Application.dataPath, "Plugins", "Harmony");
+            string dstDir = Path.Combine(appPath, "Contents", "Resources", "Data", "Managed");
+            if (!Directory.Exists(srcDir) || !Directory.Exists(dstDir)) return;
+            foreach (string fn in new[] { "0Harmony.dll", "LdoeHarmony.dll", "LdoeHarmony.pdb" })
+            {
+                string src = Path.Combine(srcDir, fn);
+                if (File.Exists(src))
+                {
+                    File.Copy(src, Path.Combine(dstDir, fn), overwrite: true);
+                }
+            }
         }
 
         [MenuItem("LDOE/Build/macOS: Fix SDF Atlases + Rebuild")]

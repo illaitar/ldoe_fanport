@@ -504,6 +504,7 @@ namespace Ldoe.Runtime.DebugTools
                    $"\"isDead\":{(ch != null && ch.IsDead ? "true" : "false")}," +
                    $"\"builderMode\":{(builderMode ? "true" : "false")}," +
                    $"\"characters\":{(loc?.Characters?.Count ?? 0)}," +
+                   $"\"grassInstances\":{Ldoe.Runtime.Rendering.LdoeGpuGrassField.ActiveInstanceCount}," +
                    $"\"fps\":{Fmt(_fpsEma)},\"exceptions\":{excCount},\"errors\":{errCount}}}";
         }
 

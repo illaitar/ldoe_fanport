@@ -53,6 +53,7 @@ namespace Ldoe.Runtime.Rendering
         public static float VignetteIntensity = 0.09f;
         public static float SharpenStrength = 0.22f;
         public static float RimBoostStrength = 0.0f;
+        public static bool GrassEnabled = true;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()

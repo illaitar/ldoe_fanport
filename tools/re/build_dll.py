@@ -171,9 +171,11 @@ def build_and_install(asm_name: str, extra_refs: list[str], regen: bool, skip_ab
         print(f"[ERROR] Missing output DLL: {built_dll}")
         return False
 
-    dll_changed = copy_if_changed(built_dll, PLUGINS_DIR / f"{asm_name}.dll")
+    target_dir = PLUGINS_DIR / "Harmony" if asm_name == "LdoeHarmony" else PLUGINS_DIR
+    target_dir.mkdir(parents=True, exist_ok=True)
+    dll_changed = copy_if_changed(built_dll, target_dir / f"{asm_name}.dll")
     if built_pdb.exists():
-        copy_if_changed(built_pdb, PLUGINS_DIR / f"{asm_name}.pdb")
+        copy_if_changed(built_pdb, target_dir / f"{asm_name}.pdb")
     else:
         print(f"[WARN] Missing output PDB: {built_pdb}")
     if not dll_changed:
