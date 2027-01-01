@@ -12,6 +12,7 @@ namespace Assets.Core.Helpers
             _root = null;
         }
 
+        // LDOE_PATCH: DevBootConfig isolated save root override for tests/presets
         public static void Reset()
         {
             _root = null;
@@ -20,6 +21,7 @@ namespace Assets.Core.Helpers
         // PORTED_RVA: 0x5b50800
         public static string Get()
         {
+            // LDOE_PATCH: redirect save path when DevBootConfig.SaveDirOverride is set
             string overrideDir = global::LdoeCustom.Hooks.DevBootConfig.SaveDirOverride;
             if (!string.IsNullOrEmpty(overrideDir))
             {

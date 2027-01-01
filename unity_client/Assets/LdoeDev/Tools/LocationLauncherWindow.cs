@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Assets.Core.Manager;
 using Ldoe.Runtime.DebugTools;
 using LdoeCustom.Hooks;
@@ -21,7 +23,7 @@ namespace Ldoe.Dev.Tools
         private const string PrefFileLogKey = "LdoeLauncher_FileLog";
         private const string SessionPendingKey = "LdoeLauncher_PendingActive";
 
-        private static readonly string[] DefaultLocations =
+        private static readonly string[] FallbackLocations =
         {
             "home",
             "global_map",
@@ -32,9 +34,6 @@ namespace Ldoe.Dev.Tools
             "Shelter_01_8",
             "Tower_town",
             "Port",
-            "Gas_station",
-            "Police_station",
-            "Bunker_Bravo",
         };
 
         private string _locationId;
@@ -44,7 +43,7 @@ namespace Ldoe.Dev.Tools
         private bool _freshLocation = true;
         private bool _enableFileLogger = true;
         private string _newPresetName = "my_repro";
-        private string[] _locationChoices = DefaultLocations;
+        private string[] _locationChoices = FallbackLocations;
 
         [MenuItem("LDOE/Location Launcher")]
         public static void Open()
@@ -77,6 +76,38 @@ namespace Ldoe.Dev.Tools
             _skipCustomization = EditorPrefs.GetBool(PrefSkipCustKey, true);
             _freshLocation = EditorPrefs.GetBool(PrefFreshKey, true);
             _enableFileLogger = EditorPrefs.GetBool(PrefFileLogKey, true);
+            LoadLocationsFromCatalog();
+        }
+
+        private void LoadLocationsFromCatalog()
+        {
+            string catalogPath = Path.Combine(Application.dataPath, "LdoeDev", "Catalog", "catalog.json");
+            if (!File.Exists(catalogPath))
+            {
+                _locationChoices = FallbackLocations;
+                return;
+            }
+            try
+            {
+                string text = File.ReadAllText(catalogPath);
+                int locsIdx = text.IndexOf("\"locations\"", StringComparison.Ordinal);
+                int itemsIdx = text.IndexOf("\"items\"", StringComparison.Ordinal);
+                if (locsIdx < 0) return;
+                string section = itemsIdx > locsIdx ? text.Substring(locsIdx, itemsIdx - locsIdx) : text.Substring(locsIdx);
+                List<string> parsed = new List<string> { "home", "global_map" };
+                foreach (Match m in Regex.Matches(section, "\"id\":\"([^\"]+)\""))
+                {
+                    parsed.Add(m.Groups[1].Value);
+                }
+                if (parsed.Count > 2)
+                {
+                    _locationChoices = parsed.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+                }
+            }
+            catch
+            {
+                _locationChoices = FallbackLocations;
+            }
         }
 
         private void SavePrefs()
@@ -96,7 +127,7 @@ namespace Ldoe.Dev.Tools
             if (Application.isPlaying && GameManager.Instance != null && GameManager.Instance.LoadCompleted)
             {
                 var locs = GameManager.Instance.References?.GlobalMaps?["0"]?.Locations;
-                if (locs != null && _locationChoices.Length <= DefaultLocations.Length)
+                if (locs != null && _locationChoices.Length <= FallbackLocations.Length)
                 {
                     List<string> all = new List<string> { "home", "global_map" };
                     all.AddRange(locs.Keys.OrderBy(k => k, StringComparer.OrdinalIgnoreCase));

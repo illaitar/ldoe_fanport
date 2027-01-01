@@ -70,6 +70,7 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                 "bundled streaming references");
             if (ok && r != null)
             {
+                // LDOE_PATCH: Classic Legacy + Non-P2W overrides extracted to LdoeCustom/Overrides/
                 global::LdoeCustom.Overrides.LegacyOverridesPipeline.Apply(r);
             }
 

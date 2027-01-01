@@ -14,6 +14,7 @@ namespace Assets.Core.Manager.GameLoop
             _context = context;
         }
 
+        // LDOE_PATCH: expose UpdateTicks publicly for RuntimePerfBench in Ldoe.Runtime.asmdef
         public static long UpdateTicks;
 
         public void Update()

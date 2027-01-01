@@ -23,6 +23,7 @@ namespace Assets.Core.Manager.GameLoader.GameLoadSteps.SceneSelectors
             global::Assets.Core.Models.Resources.IResource health = _manager.Player.Character.Stats["health"];
             global::Assets.Core.Models.GlobalMapMovementModel.GlobalMapMovement globalMapMovement = _manager.Player.GlobalMapMovement;
 
+            // LDOE_PATCH: direct-to-location boot override via DevBootConfig
             string devLocationId = global::LdoeCustom.Hooks.DevBootConfig.StartLocationId;
             if (!string.IsNullOrEmpty(devLocationId))
             {

@@ -91,6 +91,7 @@ namespace Core.Manager.GameLoader.GameLoadSteps
 
         private void ShowCustomizationDialogOrStartGame()
         {
+            // LDOE_PATCH: skip customization modal during direct-location boot / automated tests
             if (global::LdoeCustom.Hooks.DevBootConfig.SkipCustomization)
             {
                 LoadStartLevel();

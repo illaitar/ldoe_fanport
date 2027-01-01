@@ -7,6 +7,19 @@ namespace Ldoe.Tests.Harness
     {
         private const BindingFlags Flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.DeclaredOnly;
 
+        public static object TryGet(object obj, string name)
+        {
+            if (obj == null) return null;
+            for (Type t = obj.GetType(); t != null; t = t.BaseType)
+            {
+                PropertyInfo p = t.GetProperty(name, Flags);
+                if (p != null) return p.GetValue(obj);
+                FieldInfo f = t.GetField(name, Flags);
+                if (f != null) return f.GetValue(obj);
+            }
+            return null;
+        }
+
         public static object Get(object obj, string name)
         {
             if (obj == null) return null;

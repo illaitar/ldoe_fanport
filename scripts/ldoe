@@ -1,21 +1,47 @@
 #!/usr/bin/env python3
-"""Unified CLI for LDOE Unity 6 development, DLL builds, location testing, and iOS deploy."""
+"""Unified CLI for LDOE Unity 6 development, agent workflows, testing, catalog, saves, and iOS deploy."""
 from __future__ import annotations
 
 import argparse
+import base64
+import contextlib
 import datetime as dt
+import fcntl
+import json
 import os
+import re
 import shutil
+import struct
 import subprocess
 import sys
+import time
+import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 UNITY_PROJECT = ROOT / "unity_client"
 PLUGINS_DIR = UNITY_PROJECT / "Assets/Plugins"
+PRESETS_DIR = UNITY_PROJECT / "Assets/LdoeDev/Presets"
+CATALOG_PATH = UNITY_PROJECT / "Assets/LdoeDev/Catalog/catalog.json"
 ARTIFACTS_DIR = ROOT / "artifacts"
+LOCK_PATH = ARTIFACTS_DIR / ".unity.lock"
+DAEMON_DIR = ARTIFACTS_DIR / "daemon"
+DAEMON_HEARTBEAT = DAEMON_DIR / "heartbeat.json"
+DAEMON_REQ_DIR = DAEMON_DIR / "requests"
+DAEMON_RESP_DIR = DAEMON_DIR / "responses"
+DAEMON_PID_FILE = DAEMON_DIR / "daemon.pid"
 DEFAULT_UNITY_VERSION = "6000.3.29f1"
+
+NOISE_PATTERNS = (
+    "Text Container component is now Obsolete",
+    "Please remove the CanvasRenderer component from the [UserName]",
+    "OnParticleUpdateJobScheduled",
+    "UnityEditor.Search.SearchDatabase",
+    "Detected one or more triangles where the distance between any 2 vertices",
+    "UnityConnectServicesConfig",
+)
 
 
 def find_unity_bin() -> Path:
@@ -37,13 +63,371 @@ def find_unity_bin() -> Path:
     )
 
 
-def run_cmd(cmd: list[str], env: dict[str, str] | None = None, cwd: Path = ROOT) -> int:
+def run_cmd(cmd: list[str], env: dict[str, str] | None = None, cwd: Path = ROOT, quiet: bool = False) -> int:
     merged_env = os.environ.copy()
     if env:
         merged_env.update(env)
-    print("$ " + " ".join(cmd))
+    if not quiet:
+        print("$ " + " ".join(cmd))
     return subprocess.run(cmd, cwd=str(cwd), env=merged_env).returncode
 
+
+def find_running_unity_for_project() -> list[tuple[int, str]]:
+    res = subprocess.run(
+        ["ps", "-eo", "pid,command"], text=True, capture_output=True
+    )
+    matches: list[tuple[int, str]] = []
+    proj_str = str(UNITY_PROJECT)
+    for line in res.stdout.splitlines():
+        if "Unity.app/Contents/MacOS/Unity" in line and proj_str in line:
+            parts = line.strip().split(None, 1)
+            if len(parts) == 2 and parts[0].isdigit():
+                matches.append((int(parts[0]), parts[1]))
+    return matches
+
+
+@contextlib.contextmanager
+def unity_project_lock(action_name: str):
+    ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+    lock_file = open(LOCK_PATH, "a+")
+    try:
+        try:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            lock_file.seek(0)
+            holder = lock_file.read().strip()
+            print(
+                f"[LOCKED] Another `./scripts/ldoe` Unity job holds {LOCK_PATH}: {holder}\n"
+                "Wait for it to finish, or use `./scripts/ldoe daemon status`.",
+                file=sys.stderr,
+            )
+            raise SystemExit(2)
+
+        running = find_running_unity_for_project()
+        if running:
+            pids = ", ".join(str(p) for p, _ in running)
+            print(
+                f"[CONFLICT] Unity Editor is already open on {UNITY_PROJECT} (PID: {pids}).\n"
+                f"Cannot launch batchmode `{action_name}` concurrently.\n"
+                "Options:\n"
+                "  1. Enable `LDOE -> Dev -> Start Editor Command Daemon` in that Unity Editor (commands will auto-route via daemon), OR\n"
+                "  2. Close that Unity process (or run `./scripts/ldoe daemon stop` if it is our daemon).",
+                file=sys.stderr,
+            )
+            raise SystemExit(2)
+
+        lock_file.seek(0)
+        lock_file.truncate()
+        lock_file.write(f"pid={os.getpid()} action={action_name} started={dt.datetime.now().isoformat()}\n")
+        lock_file.flush()
+        yield
+    finally:
+        try:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+        except OSError:
+            pass
+        lock_file.close()
+
+
+# ---------------------------------------------------------------------------
+# Editor Daemon IPC (fast-path when persistent Unity Editor daemon is alive)
+# ---------------------------------------------------------------------------
+
+def get_daemon_status() -> dict[str, Any] | None:
+    if not DAEMON_HEARTBEAT.exists():
+        return None
+    try:
+        data = json.loads(DAEMON_HEARTBEAT.read_text())
+        ts = float(data.get("unixTime", 0))
+        age = time.time() - ts
+        pid = int(data.get("pid", 0))
+        pid_alive = False
+        if pid > 0:
+            try:
+                os.kill(pid, 0)
+                pid_alive = True
+            except OSError:
+                pid_alive = False
+        data["ageSec"] = round(age, 2)
+        data["pidAlive"] = pid_alive
+        data["alive"] = pid_alive and age < 15.0
+        return data
+    except Exception:
+        return None
+
+
+def daemon_is_alive() -> bool:
+    st = get_daemon_status()
+    return bool(st and st.get("alive"))
+
+
+def daemon_request(action: str, payload: dict[str, Any], timeout_sec: float = 240.0) -> dict[str, Any]:
+    DAEMON_REQ_DIR.mkdir(parents=True, exist_ok=True)
+    DAEMON_RESP_DIR.mkdir(parents=True, exist_ok=True)
+    req_id = f"{int(time.time() * 1000)}_{uuid.uuid4().hex[:8]}"
+    req = {"id": req_id, "action": action, **payload}
+    tmp_path = DAEMON_REQ_DIR / f"{req_id}.tmp"
+    req_path = DAEMON_REQ_DIR / f"{req_id}.json"
+    resp_path = DAEMON_RESP_DIR / f"{req_id}.json"
+    tmp_path.write_text(json.dumps(req, indent=2))
+    tmp_path.rename(req_path)
+
+    deadline = time.time() + timeout_sec
+    while time.time() < deadline:
+        if resp_path.exists():
+            try:
+                data = json.loads(resp_path.read_text())
+                try:
+                    resp_path.unlink()
+                except OSError:
+                    pass
+                return data
+            except json.JSONDecodeError:
+                time.sleep(0.1)
+                continue
+        if not daemon_is_alive():
+            return {"ok": False, "error": "Editor daemon died while processing request"}
+        time.sleep(0.25)
+
+    return {"ok": False, "error": f"Timed out waiting {timeout_sec:.0f}s for daemon response ({action})"}
+
+
+# ---------------------------------------------------------------------------
+# Compact log filtering & summary.md generation
+# ---------------------------------------------------------------------------
+
+def filter_unity_errors(log_path: Path, out_errors_path: Path) -> list[str]:
+    if not log_path.exists():
+        return []
+    lines = log_path.read_text(errors="replace").splitlines()
+    captured: list[str] = []
+    i = 0
+    n = len(lines)
+    err_re = re.compile(
+        r"(Exception:|AssertionException|NullReferenceException|MissingMemberException|KeyNotFoundException|"
+        r"UnassignedReferenceException|error CS\d+|\[EXC\]|\[ERR\]|Unhandled log message|Scripts have compiler errors)"
+    )
+    while i < n:
+        line = lines[i]
+        if any(noise in line for noise in NOISE_PATTERNS):
+            i += 1
+            continue
+        if err_re.search(line):
+            captured.append(line)
+            # Include up to 5 stack frames following the error line
+            j = i + 1
+            frames = 0
+            while j < n and frames < 5:
+                nxt = lines[j].strip()
+                if not nxt or nxt.startswith("(Filename:"):
+                    break
+                if nxt.startswith("at ") or ":" in nxt:
+                    captured.append("  " + nxt)
+                    frames += 1
+                else:
+                    break
+                j += 1
+            i = j
+            continue
+        i += 1
+
+    if captured:
+        out_errors_path.write_text("\n".join(captured) + "\n")
+    return captured
+
+
+def write_test_summary(
+    run_dir: Path,
+    xml_path: Path,
+    log_path: Path,
+    via_daemon: bool = False,
+) -> tuple[int, int, int, Path]:
+    errors_path = run_dir / "errors.log"
+    filtered_errors = filter_unity_errors(log_path, errors_path)
+
+    passed = failed = skipped = 0
+    duration = 0.0
+    cases: list[tuple[str, str, str, str]] = []
+
+    if xml_path.exists():
+        tree = ET.parse(xml_path)
+        root = tree.getroot()
+        passed = int(root.attrib.get("passed", "0"))
+        failed = int(root.attrib.get("failed", "0"))
+        skipped = int(root.attrib.get("skipped", "0"))
+        duration = float(root.attrib.get("duration", "0"))
+        for tc in root.iter("test-case"):
+            name = tc.attrib.get("fullname", tc.attrib.get("name", "?"))
+            result = tc.attrib.get("result", "?")
+            dur = tc.attrib.get("duration", "0")
+            msg = ""
+            if result != "Passed":
+                raw_msg = (tc.findtext("failure/message") or "").strip()
+                raw_st = (tc.findtext("failure/stack-trace") or "").strip()
+                first_st = raw_st.splitlines()[0] if raw_st else ""
+                msg = raw_msg + (f" | {first_st}" if first_st else "")
+            cases.append((result, name, dur, msg))
+    else:
+        failed = 1
+
+    verdict = "PASS" if (failed == 0 and passed > 0) else "FAIL"
+    md: list[str] = []
+    md.append(f"# Test Run Summary — {verdict} ({passed} passed, {failed} failed, {skipped} skipped, {duration:.1f}s{', daemon' if via_daemon else ''})")
+    md.append("")
+    if not xml_path.exists():
+        md.append(f"- **Error:** Missing `TestResults.xml` (see `{log_path}`)")
+    for result, name, dur, msg in cases:
+        mark = "PASS" if result == "Passed" else ("SKIP" if result == "Skipped" else "FAIL")
+        short_name = name.replace("Ldoe.Tests.", "")
+        md.append(f"- `[{mark}]` `{short_name}` ({float(dur):.2f}s)")
+        if msg:
+            for mline in msg.splitlines()[:4]:
+                md.append(f"  - {mline}")
+
+    loc_report = run_dir / "locations_report.jsonl"
+    if loc_report.exists():
+        rows = [json.loads(l) for l in loc_report.read_text().splitlines() if l.strip()]
+        if rows:
+            md.append("")
+            md.append("## Location Health")
+            md.append("| Location | Lvl | LevelId | LoadMs | SaveMs | Nav | Chars | ShadErr | EXC/ERR |")
+            md.append("|---|---:|---|---:|---:|---|---:|---:|---|")
+            for r in rows:
+                md.append(
+                    f"| `{r['location']}` | {r['level']} | `{r['levelId']}` | "
+                    f"{r['loadMs']:.0f} | {r['saveMs']:.1f} | {'OK' if r['onNavMesh'] else 'NO'} | "
+                    f"{r['characters']} | {r['brokenShaders']} | {r['exceptions']}/{r['errors']} |"
+                )
+
+    shots_dir = run_dir / "shots"
+    if shots_dir.exists():
+        shots = sorted(shots_dir.glob("*.png"))
+        if shots:
+            md.append("")
+            md.append(f"## Screenshots ({len(shots)})")
+            for s in shots[:12]:
+                md.append(f"- `{s}`")
+
+    if filtered_errors and failed > 0:
+        md.append("")
+        md.append(f"## Filtered Errors (`{errors_path}`)")
+        md.append("```text")
+        md.extend(filtered_errors[:30])
+        md.append("```")
+
+    md.append("")
+    md.append(f"Artifacts: `{run_dir}`")
+    summary_path = run_dir / "summary.md"
+    summary_path.write_text("\n".join(md) + "\n")
+    return (passed, failed, skipped, summary_path)
+
+
+# ---------------------------------------------------------------------------
+# Pure-Python LZ4 block decompressor for instant save inspection
+# ---------------------------------------------------------------------------
+
+def lz4_decompress_block(src: bytes) -> bytes:
+    out = bytearray()
+    i, n = 0, len(src)
+    while i < n:
+        token = src[i]
+        i += 1
+        lit_len = token >> 4
+        if lit_len == 15:
+            while i < n:
+                b = src[i]
+                i += 1
+                lit_len += b
+                if b != 255:
+                    break
+        out.extend(src[i : i + lit_len])
+        i += lit_len
+        if i >= n:
+            break
+        offset = src[i] | (src[i + 1] << 8)
+        i += 2
+        if offset == 0:
+            raise ValueError("Invalid LZ4 offset 0")
+        match_len = (token & 0x0F) + 4
+        if (token & 0x0F) == 15:
+            while i < n:
+                b = src[i]
+                i += 1
+                match_len += b
+                if b != 255:
+                    break
+        pos = len(out) - offset
+        for _ in range(match_len):
+            out.append(out[pos])
+            pos += 1
+    return bytes(out)
+
+
+def decode_sdat_file(sdat_path: Path) -> dict[str, Any]:
+    raw_b64 = sdat_path.read_text(encoding="utf-8", errors="replace").strip()
+    if not raw_b64:
+        raise ValueError(f"Empty save file: {sdat_path}")
+    raw = base64.b64decode(raw_b64)
+    try:
+        if len(raw) >= 4:
+            uncomp_len = struct.unpack_from("<I", raw, len(raw) - 4)[0]
+            if 0 < uncomp_len <= 16 * 1024 * 1024:
+                text = lz4_decompress_block(raw[:-4]).decode("utf-8")
+                return json.loads(text)
+    except Exception:
+        pass
+    return json.loads(raw.decode("utf-8"))
+
+
+def resolve_save_source(target: str) -> tuple[Path, dict[str, Any]]:
+    p = Path(target)
+    if not p.exists():
+        preset_cand = PRESETS_DIR / target
+        if preset_cand.exists():
+            p = preset_cand
+        else:
+            raise FileNotFoundError(f"Save target not found: '{target}' (also checked {preset_cand})")
+
+    if p.is_file():
+        return (p, decode_sdat_file(p))
+
+    # Directory containing asn.fdat + *.sdat
+    candidates: list[Path] = []
+    fdat = p / "asn.fdat"
+    if fdat.exists():
+        for line in reversed(fdat.read_text(errors="replace").splitlines()):
+            name = line.strip().lstrip("/")
+            if name:
+                c = p / name
+                if c.exists() and c.stat().st_size > 0:
+                    candidates.append(c)
+    for c in sorted(p.glob("*.sdat"), key=lambda x: x.stat().st_mtime, reverse=True):
+        if c not in candidates and c.stat().st_size > 0:
+            candidates.append(c)
+
+    for c in candidates:
+        try:
+            return (c, decode_sdat_file(c))
+        except Exception:
+            continue
+    raise ValueError(f"No valid non-empty .sdat save found in {p}")
+
+
+def get_nested_key(data: Any, key_path: str) -> Any:
+    cur = data
+    for part in key_path.split("."):
+        if isinstance(cur, dict) and part in cur:
+            cur = cur[part]
+        elif isinstance(cur, list) and part.isdigit() and int(part) < len(cur):
+            cur = cur[int(part)]
+        else:
+            raise KeyError(f"Key path '{key_path}' failed at segment '{part}'")
+    return cur
+
+
+# ---------------------------------------------------------------------------
+# Subcommands
+# ---------------------------------------------------------------------------
 
 def cmd_build_dll(args: argparse.Namespace) -> int:
     assemblies = args.assemblies or ["Client"]
@@ -75,7 +459,6 @@ def cmd_doctor(args: argparse.Namespace) -> int:
             print(f"[FAIL] {tool:8s} not found in PATH")
             ok = False
 
-    # Check DLL + PDB sync for Client
     client_dll = PLUGINS_DIR / "Client.dll"
     client_pdb = PLUGINS_DIR / "Client.pdb"
     if not client_dll.exists():
@@ -99,7 +482,6 @@ def cmd_doctor(args: argparse.Namespace) -> int:
                     f"synced with Client.pdb (dt={delta:.1f}s)"
                 )
 
-    # Check StreamingAssets/refs
     refs_dir = UNITY_PROJECT / "Assets/StreamingAssets/refs"
     required_refs = [
         "ba639bf1d655ab47edd76b26087c113e.refs.dec",
@@ -113,7 +495,18 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     else:
         print(f"[OK]   StreamingAssets/refs ({len(required_refs)} files present)")
 
-    # Check Client.dll ABI parity
+    if CATALOG_PATH.exists():
+        cat = json.loads(CATALOG_PATH.read_text())
+        print(f"[OK]   Catalog: {len(cat.get('locations', []))} locations, {len(cat.get('items', []))} items")
+    else:
+        print("[WARN] Catalog missing (run `./scripts/ldoe catalog --refresh`)")
+
+    st = get_daemon_status()
+    if st and st.get("alive"):
+        print(f"[OK]   Editor daemon: RUNNING (pid={st.get('pid')}, age={st.get('ageSec')}s)")
+    else:
+        print("[INFO] Editor daemon: stopped (`./scripts/ldoe daemon start` for fast 5-20s test runs)")
+
     abi_rc = subprocess.run(
         [sys.executable, str(ROOT / "tools/re/verify_dll_abi.py"), "Client"],
         cwd=str(ROOT),
@@ -121,7 +514,6 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     if abi_rc != 0:
         ok = False
 
-    # Check git cleanliness summary
     status = subprocess.run(
         ["git", "status", "--porcelain"], cwd=str(ROOT), text=True, capture_output=True
     ).stdout.splitlines()
@@ -134,83 +526,63 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     return 0 if ok else 1
 
 
-def parse_and_print_nunit_results(xml_path: Path) -> tuple[int, int, int]:
-    if not xml_path.exists():
-        print(f"[FAIL] Test results XML missing: {xml_path}")
-        return (0, 1, 0)
-    tree = ET.parse(xml_path)
-    root = tree.getroot()
-    passed = int(root.attrib.get("passed", "0"))
-    failed = int(root.attrib.get("failed", "0"))
-    skipped = int(root.attrib.get("skipped", "0"))
-    duration = float(root.attrib.get("duration", "0"))
-    print(f"\n=== PlayMode Test Results: {passed} passed, {failed} failed, {skipped} skipped ({duration:.1f}s) ===")
-    for tc in root.iter("test-case"):
-        name = tc.attrib.get("fullname", tc.attrib.get("name", "?"))
-        result = tc.attrib.get("result", "?")
-        dur = tc.attrib.get("duration", "0")
-        mark = "PASS" if result == "Passed" else ("SKIP" if result == "Skipped" else "FAIL")
-        print(f"  [{mark}] {name} ({dur}s)")
-        if result != "Passed":
-            msg = tc.findtext("failure/message")
-            if msg:
-                for line in msg.strip().splitlines()[:6]:
-                    print(f"         {line}")
-    return (passed, failed, skipped)
-
-
-def run_unity_tests(test_filter: str | None, extra_env: dict[str, str], run_label: str) -> int:
-    unity = find_unity_bin()
+def run_unity_tests(
+    test_filter: str | None,
+    extra_env: dict[str, str],
+    run_label: str,
+    no_daemon: bool = False,
+) -> int:
     stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
     run_dir = ARTIFACTS_DIR / "runs" / f"{stamp}_{run_label}"
     run_dir.mkdir(parents=True, exist_ok=True)
     xml_out = run_dir / "TestResults.xml"
     log_out = run_dir / "unity_test.log"
 
-    cmd = [
-        str(unity),
-        "-batchmode",
-        "-projectPath",
-        str(UNITY_PROJECT),
-        "-runTests",
-        "-testPlatform",
-        "PlayMode",
-        "-testResults",
-        str(xml_out),
-        "-logFile",
-        str(log_out),
-    ]
-    if test_filter:
-        cmd.extend(["-testFilter", test_filter])
-
     env = {"LDOE_ARTIFACTS_DIR": str(run_dir)}
     env.update(extra_env)
 
-    rc = run_cmd(cmd, env=env)
-    passed, failed, _ = parse_and_print_nunit_results(xml_out)
-    loc_report = run_dir / "locations_report.jsonl"
-    if loc_report.exists():
-        import json
-        print("\n=== Location Health Summary ===")
-        print(f"  {'Location':<16} {'Lvl':>3} {'LevelId':<22} {'LoadMs':>7} {'SaveMs':>7} {'Nav':>4} {'Chars':>5} {'ShadErr':>7} {'EXC/ERR':>7}")
-        for raw in loc_report.read_text().splitlines():
-            if not raw.strip():
-                continue
-            r = json.loads(raw)
-            print(
-                f"  {r['location']:<16} {r['level']:>3} {r['levelId']:<22} "
-                f"{r['loadMs']:>7.0f} {r['saveMs']:>7.1f} {('OK' if r['onNavMesh'] else 'NO'):>4} "
-                f"{r['characters']:>5} {r['brokenShaders']:>7} {r['exceptions']}/{r['errors']}"
-            )
-    print(f"Artifacts: {run_dir}")
-    if rc != 0 or failed > 0 or passed == 0:
-        if not xml_out.exists() and log_out.exists():
-            lines = log_out.read_text(errors="replace").splitlines()
-            print("--- Tail of unity_test.log ---")
-            for line in lines[-40:]:
-                print(line)
-        return 1
-    return 0
+    via_daemon = False
+    if not no_daemon and daemon_is_alive():
+        via_daemon = True
+        print(f"[daemon] Dispatching PlayMode test `{test_filter or 'ALL'}`...")
+        resp = daemon_request(
+            "run_tests",
+            {
+                "filter": test_filter or "",
+                "xmlOut": str(xml_out),
+                "logOut": str(log_out),
+                "env": env,
+            },
+            timeout_sec=300.0,
+        )
+        if not resp.get("ok") and not xml_out.exists():
+            print(f"[FAIL] Daemon error: {resp.get('error', 'unknown')}")
+            return 1
+        rc = 0 if resp.get("ok") else 1
+    else:
+        unity = find_unity_bin()
+        cmd = [
+            str(unity),
+            "-batchmode",
+            "-projectPath",
+            str(UNITY_PROJECT),
+            "-runTests",
+            "-testPlatform",
+            "PlayMode",
+            "-testResults",
+            str(xml_out),
+            "-logFile",
+            str(log_out),
+        ]
+        if test_filter:
+            cmd.extend(["-testFilter", test_filter])
+
+        with unity_project_lock(f"test:{run_label}"):
+            rc = run_cmd(cmd, env=env)
+
+    passed, failed, _, summary_path = write_test_summary(run_dir, xml_out, log_out, via_daemon=via_daemon)
+    print("\n" + summary_path.read_text())
+    return 0 if (rc == 0 and failed == 0 and passed > 0) else 1
 
 
 def cmd_test(args: argparse.Namespace) -> int:
@@ -218,7 +590,7 @@ def cmd_test(args: argparse.Namespace) -> int:
     env: dict[str, str] = {}
     if args.preset:
         env["LDOE_SAVE_PRESET"] = args.preset
-    return run_unity_tests(args.filter, env, label)
+    return run_unity_tests(args.filter, env, label, no_daemon=args.no_daemon)
 
 
 def cmd_test_location(args: argparse.Namespace) -> int:
@@ -232,6 +604,7 @@ def cmd_test_location(args: argparse.Namespace) -> int:
         "Ldoe.Tests.Locations.LocationSmokeTests.TargetLocation_FromEnv_PassesHealthChecks",
         env,
         f"loc_{args.location}_L{args.level}",
+        no_daemon=args.no_daemon,
     )
 
 
@@ -239,7 +612,27 @@ def cmd_test_locations(args: argparse.Namespace) -> int:
     env: dict[str, str] = {}
     if args.preset:
         env["LDOE_SAVE_PRESET"] = args.preset
-    return run_unity_tests("Ldoe.Tests.Locations.LocationSmokeTests.LocationMatrix_PassesHealthChecks", env, "locations_matrix")
+    return run_unity_tests(
+        "Ldoe.Tests.Locations.LocationSmokeTests.LocationMatrix_PassesHealthChecks",
+        env,
+        "locations_matrix",
+        no_daemon=args.no_daemon,
+    )
+
+
+def cmd_test_all_locations(args: argparse.Namespace) -> int:
+    env: dict[str, str] = {"LDOE_SWEEP_SHARD": args.shard}
+    if args.preset:
+        env["LDOE_SAVE_PRESET"] = args.preset
+    if args.include_events:
+        env["LDOE_SWEEP_INCLUDE_EVENTS"] = "1"
+    shard_tag = args.shard.replace("/", "of")
+    return run_unity_tests(
+        "Ldoe.Tests.Locations.LocationCatalogSweepTests.SweepCatalogShard_PassesHealthChecks",
+        env,
+        f"sweep_{shard_tag}",
+        no_daemon=args.no_daemon,
+    )
 
 
 def cmd_bench(args: argparse.Namespace) -> int:
@@ -256,6 +649,19 @@ def cmd_generate_presets(args: argparse.Namespace) -> int:
 
 
 def cmd_compile_check(args: argparse.Namespace) -> int:
+    if not getattr(args, "no_daemon", False) and daemon_is_alive():
+        print("[daemon] Running script compile check...")
+        resp = daemon_request("compile", {}, timeout_sec=120.0)
+        if resp.get("ok"):
+            print(f"[OK] Unity script compilation clean via daemon ({resp.get('durationSec', 0):.1f}s)")
+            return 0
+        print(f"[FAIL] Unity script compile errors via daemon:")
+        for err in resp.get("errors", []):
+            print("  " + err)
+        if resp.get("error"):
+            print("  " + resp["error"])
+        return 1
+
     unity = find_unity_bin()
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
     log_out = ARTIFACTS_DIR / "unity_compile_check.log"
@@ -269,7 +675,8 @@ def cmd_compile_check(args: argparse.Namespace) -> int:
         "-logFile",
         str(log_out),
     ]
-    rc = run_cmd(cmd)
+    with unity_project_lock("compile-check"):
+        rc = run_cmd(cmd)
     if log_out.exists():
         text = log_out.read_text(errors="replace")
         comp_errors = [l for l in text.splitlines() if ": error CS" in l or "Scripts have compiler errors" in l]
@@ -285,9 +692,353 @@ def cmd_compile_check(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_catalog(args: argparse.Namespace) -> int:
+    if args.refresh or not CATALOG_PATH.exists():
+        rc = run_unity_tests(
+            "Ldoe.Tests.Tools.CatalogExporterTests.ExportGameCatalog",
+            {},
+            "export_catalog",
+            no_daemon=args.no_daemon,
+        )
+        if rc != 0:
+            return rc
+
+    if not CATALOG_PATH.exists():
+        print(f"[FAIL] Catalog not found at {CATALOG_PATH}")
+        return 1
+
+    cat = json.loads(CATALOG_PATH.read_text())
+    section = args.section
+    query = (args.query or "").lower()
+    limit = args.limit
+
+    if not section:
+        print(f"Catalog exportedAtUtc: {cat.get('exportedAtUtc')}")
+        print(f"homeLocationId: {cat.get('homeLocationId')}")
+        for k in ("locations", "items", "dialogs", "overlayDialogs", "avatars", "scenes"):
+            print(f"  {k:<16}: {len(cat.get(k, []))}")
+        return 0
+
+    key_map = {
+        "locations": "locations",
+        "loc": "locations",
+        "items": "items",
+        "item": "items",
+        "dialogs": "dialogs",
+        "dialog": "dialogs",
+        "overlay": "overlayDialogs",
+        "overlayDialogs": "overlayDialogs",
+        "avatars": "avatars",
+        "avatar": "avatars",
+        "scenes": "scenes",
+        "scene": "scenes",
+    }
+    canon = key_map.get(section)
+    if not canon:
+        print(f"Unknown section '{section}'. Use: locations, items, dialogs, overlay, avatars, scenes")
+        return 1
+
+    entries = cat.get(canon, [])
+    if canon == "locations":
+        matched = [
+            e for e in entries
+            if not query
+            or query in e["id"].lower()
+            or any(query in lid.lower() for lid in e.get("levelIds", []))
+        ]
+        print(f"Locations matching '{args.query or '*'}': {len(matched)} (showing up to {limit})")
+        print(f"  {'ID':<32} {'Lvls':>4} {'Coop':>4} {'Dis':>3} {'Scenes'}")
+        for e in matched[:limit]:
+            scenes = ",".join(sorted(set(e.get("scenes", []))))
+            print(
+                f"  {e['id']:<32} {e['levels']:>4} {'yes' if e.get('isCoop') else '-':>4} "
+                f"{'yes' if e.get('disabled') else '-':>3} {scenes}  ({','.join(e.get('levelIds', [])[:3])})"
+            )
+    else:
+        matched = [x for x in entries if not query or query in x.lower()]
+        print(f"{canon} matching '{args.query or '*'}': {len(matched)} (showing up to {limit})")
+        for x in matched[:limit]:
+            print("  " + x)
+    return 0
+
+
+def cmd_save(args: argparse.Namespace) -> int:
+    if args.save_action == "dump":
+        sdat_path, data = resolve_save_source(args.target)
+        if args.summary:
+            player = data.get("player", {})
+            ch = player.get("character", {})
+            stats = ch.get("stats", {})
+            gm_mov = player.get("global_map_movement", {})
+            locs = data.get("locations", {})
+            print(f"Save file: {sdat_path} ({sdat_path.stat().st_size} bytes)")
+            print(f"Top keys:  {list(data.keys())}")
+            print(f"Home:      {gm_mov.get('home_global_map_id')} | Current: {gm_mov.get('global_map_location_id')} L{gm_mov.get('current_level', 0)} (inside={gm_mov.get('inside_location')})")
+            print(f"Stats:     health={stats.get('health')} hunger={stats.get('hunger')} thirst={stats.get('thirst')}")
+            invs = ch.get("inventories", {})
+            items_summary = []
+            for inv in invs.values() if isinstance(invs, dict) else []:
+                cells = (inv.get("inventory") or {}).get("cells") or {}
+                for cell in cells.values() if isinstance(cells, dict) else []:
+                    sid = cell.get("stack_id")
+                    amt = (cell.get("stack") or {}).get("amount", 1)
+                    if sid:
+                        items_summary.append(f"{sid}x{amt}")
+            print(f"Inventory ({len(items_summary)} stacks): {', '.join(items_summary[:25])}")
+            if isinstance(locs, dict):
+                print(f"Saved locations ({len(locs)}): {', '.join(list(locs.keys())[:20])}")
+            return 0
+
+        selected = get_nested_key(data, args.key) if args.key else data
+        rendered = json.dumps(selected, indent=2, ensure_ascii=False, sort_keys=True)
+        if args.out:
+            out_p = Path(args.out)
+            out_p.parent.mkdir(parents=True, exist_ok=True)
+            out_p.write_text(rendered + "\n")
+            print(f"Wrote {len(rendered)} chars from {sdat_path} -> {out_p}")
+        else:
+            print(rendered)
+        return 0
+
+    if args.save_action == "diff":
+        p_a, d_a = resolve_save_source(args.a)
+        p_b, d_b = resolve_save_source(args.b)
+        import difflib
+        s_a = json.dumps(d_a, indent=2, ensure_ascii=False, sort_keys=True).splitlines()
+        s_b = json.dumps(d_b, indent=2, ensure_ascii=False, sort_keys=True).splitlines()
+        diff = list(difflib.unified_diff(s_a, s_b, fromfile=str(p_a), tofile=str(p_b), lineterm="", n=2))
+        print(f"Diff lines: {len(diff)} (showing up to {args.limit})")
+        for line in diff[: args.limit]:
+            print(line)
+        return 0
+
+    return 1
+
+
+def cmd_patches(args: argparse.Namespace) -> int:
+    print("=== Tagged Patches in src/ (LDOE_PATCH / DISABLED_SCOPE) ===")
+    marker_re = re.compile(r"//\s*(LDOE_PATCH|DISABLED_SCOPE)\s*:?\s*(.*)")
+    hits: list[tuple[str, int, str, str]] = []
+    for cs in sorted((ROOT / "src").rglob("*.cs")):
+        if "/obj/" in str(cs) or "/bin/" in str(cs) or "/LdoeCustom/" in str(cs):
+            continue
+        try:
+            text = cs.read_text(errors="replace")
+        except OSError:
+            continue
+        if "LDOE_PATCH" not in text and "DISABLED_SCOPE" not in text:
+            continue
+        rel = cs.relative_to(ROOT).as_posix()
+        for lineno, line in enumerate(text.splitlines(), 1):
+            m = marker_re.search(line)
+            if m:
+                hits.append((rel, lineno, m.group(1), m.group(2).strip()))
+
+    for rel, lineno, tag, msg in hits:
+        print(f"  [{tag:14s}] {rel}:{lineno}  {msg}")
+    print(f"\nTotal tagged markers: {len(hits)}")
+
+    since = args.since
+    diff_res = subprocess.run(
+        ["git", "diff", "--name-only", f"{since}..HEAD", "--", "src/"],
+        cwd=str(ROOT),
+        text=True,
+        capture_output=True,
+    )
+    if diff_res.returncode == 0:
+        modified = [
+            f for f in diff_res.stdout.splitlines()
+            if f.endswith(".cs") and "/LdoeCustom/" not in f
+        ]
+        tagged_files = {rel for rel, _, _, _ in hits}
+        untagged = [f for f in modified if f not in tagged_files]
+        print(f"Decompiled .cs files modified since `{since}`: {len(modified)} ({len(modified) - len(untagged)} tagged, {len(untagged)} untagged)")
+        if args.show_untagged and untagged:
+            for f in untagged:
+                print("  [UNTAGGED] " + f)
+    return 0
+
+
+def cmd_check(args: argparse.Namespace) -> int:
+    print("=== LDOE Smart Check ===")
+    # Detect changed src/<Asm>/ assemblies vs --since (or uncommitted + HEAD)
+    changed_files: set[str] = set()
+    st = subprocess.run(["git", "status", "--porcelain"], cwd=str(ROOT), text=True, capture_output=True)
+    for line in st.stdout.splitlines():
+        if len(line) > 3:
+            changed_files.add(line[3:].strip().split(" -> ")[-1])
+    if args.since:
+        df = subprocess.run(
+            ["git", "diff", "--name-only", f"{args.since}..HEAD"],
+            cwd=str(ROOT),
+            text=True,
+            capture_output=True,
+        )
+        for line in df.stdout.splitlines():
+            if line.strip():
+                changed_files.add(line.strip())
+
+    changed_asms: list[str] = []
+    for f in sorted(changed_files):
+        if f.startswith("src/") and f.endswith(".cs"):
+            parts = f.split("/")
+            if len(parts) >= 3 and (ROOT / "src" / parts[1] / f"{parts[1]}.csproj").exists():
+                if parts[1] not in changed_asms:
+                    changed_asms.append(parts[1])
+
+    if changed_asms:
+        print(f"[check] Changed src/ assemblies detected: {changed_asms}")
+        rc = run_cmd([sys.executable, str(ROOT / "tools/re/build_dll.py"), *changed_asms])
+        if rc != 0:
+            print("=== CHECK VERDICT: FAIL (DLL build / ABI) ===")
+            return rc
+    else:
+        print("[check] No modified src/ assemblies; skipping DLL rebuild.")
+
+    if args.skip_tests:
+        rc = cmd_compile_check(argparse.Namespace(no_daemon=args.no_daemon))
+        print("=== CHECK VERDICT: " + ("PASS ===" if rc == 0 else "FAIL ==="))
+        return rc
+
+    if args.all:
+        rc1 = run_unity_tests("Ldoe.Tests.Regressions", {}, "check_regressions", no_daemon=args.no_daemon)
+        if rc1 != 0:
+            print("=== CHECK VERDICT: FAIL (Regressions) ===")
+            return rc1
+        rc2 = run_unity_tests(
+            "Ldoe.Tests.Locations.LocationSmokeTests.LocationMatrix_PassesHealthChecks",
+            {"LDOE_SAVE_PRESET": "armed_explorer"},
+            "check_locations",
+            no_daemon=args.no_daemon,
+        )
+        print("=== CHECK VERDICT: " + ("PASS ===" if rc2 == 0 else "FAIL (Locations) ==="))
+        return rc2
+
+    # Fast mode: Farm_01 smoke + BuilderModeTests (~25s cold / ~10s daemon)
+    fast_filter = (
+        "Ldoe.Tests.Locations.LocationSmokeTests.TargetLocation_FromEnv_PassesHealthChecks;"
+        "Ldoe.Tests.Regressions.BuilderModeTests"
+    )
+    rc = run_unity_tests(
+        fast_filter,
+        {"LDOE_TARGET_LOCATION": "Farm_01", "LDOE_TARGET_LEVEL": "0"},
+        "check_fast",
+        no_daemon=args.no_daemon,
+    )
+    print("=== CHECK VERDICT: " + ("PASS ===" if rc == 0 else "FAIL ==="))
+    return rc
+
+
+def cmd_daemon(args: argparse.Namespace) -> int:
+    action = args.daemon_action
+    if action == "status":
+        st = get_daemon_status()
+        if not st:
+            print("Editor daemon: STOPPED (no heartbeat)")
+            return 1
+        state = "RUNNING" if st.get("alive") else "STALE/STOPPED"
+        print(
+            f"Editor daemon: {state} | pid={st.get('pid')} | batchmode={st.get('batchmode')} | "
+            f"heartbeatAge={st.get('ageSec')}s | state={st.get('state', '?')}"
+        )
+        return 0 if st.get("alive") else 1
+
+    if action == "ping":
+        if not daemon_is_alive():
+            print("Editor daemon is not running.")
+            return 1
+        t0 = time.time()
+        resp = daemon_request("ping", {}, timeout_sec=15.0)
+        dt_ms = (time.time() - t0) * 1000.0
+        print(f"pong: ok={resp.get('ok')} rtt={dt_ms:.0f}ms info={resp.get('message', '')}")
+        return 0 if resp.get("ok") else 1
+
+    if action == "stop":
+        if daemon_is_alive():
+            daemon_request("shutdown", {}, timeout_sec=15.0)
+            time.sleep(1.0)
+        if DAEMON_PID_FILE.exists():
+            try:
+                pid = int(DAEMON_PID_FILE.read_text().strip())
+                os.kill(pid, 15)
+            except Exception:
+                pass
+            DAEMON_PID_FILE.unlink(missing_ok=True)
+        DAEMON_HEARTBEAT.unlink(missing_ok=True)
+        print("Editor daemon stopped.")
+        return 0
+
+    if action == "start":
+        if daemon_is_alive():
+            st = get_daemon_status()
+            print(f"Editor daemon already running (pid={st.get('pid')}).")
+            return 0
+        running = find_running_unity_for_project()
+        if running:
+            pids = ", ".join(str(p) for p, _ in running)
+            print(
+                f"[CONFLICT] Unity is already running on {UNITY_PROJECT} (PID: {pids}).\n"
+                "Either enable `LDOE -> Dev -> Start Editor Command Daemon` inside that Unity GUI, or close it first.",
+                file=sys.stderr,
+            )
+            return 1
+
+        DAEMON_DIR.mkdir(parents=True, exist_ok=True)
+        DAEMON_REQ_DIR.mkdir(parents=True, exist_ok=True)
+        DAEMON_RESP_DIR.mkdir(parents=True, exist_ok=True)
+        DAEMON_HEARTBEAT.unlink(missing_ok=True)
+        daemon_log = DAEMON_DIR / "daemon_unity.log"
+        unity = find_unity_bin()
+        cmd = [
+            str(unity),
+            "-batchmode",
+            "-projectPath",
+            str(UNITY_PROJECT),
+            "-executeMethod",
+            "Ldoe.Dev.Tools.LdoeEditorDaemon.StartFromBatchmode",
+            "-logFile",
+            str(daemon_log),
+        ]
+        env = os.environ.copy()
+        env["LDOE_DAEMON_DIR"] = str(DAEMON_DIR)
+        print(f"Starting persistent Unity Editor daemon (log: {daemon_log})...")
+        proc = subprocess.Popen(
+            cmd,
+            cwd=str(ROOT),
+            env=env,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+        DAEMON_PID_FILE.write_text(str(proc.pid))
+
+        deadline = time.time() + 120.0
+        while time.time() < deadline:
+            if proc.poll() is not None:
+                print(f"[FAIL] Unity daemon exited early with code {proc.returncode}. Tail of {daemon_log}:")
+                if daemon_log.exists():
+                    for l in daemon_log.read_text(errors="replace").splitlines()[-30:]:
+                        print("  " + l)
+                return 1
+            if daemon_is_alive():
+                st = get_daemon_status()
+                print(f"[OK] Editor daemon ready (pid={st.get('pid')}) — tests will now run in ~5-20s!")
+                return 0
+            time.sleep(0.5)
+
+        print(f"[FAIL] Timed out waiting for daemon heartbeat. Check {daemon_log}")
+        return 1
+
+    return 1
+
+
 def cmd_mac(args: argparse.Namespace) -> int:
     unity = find_unity_bin()
-    method = "Ldoe.Dev.Build.MacBuildPipeline.RebuildPlayerOnly" if args.player_only else "Ldoe.Dev.Build.MacBuildPipeline.RebuildAddressablesAndPlayer"
+    method = (
+        "Ldoe.Dev.Build.MacBuildPipeline.RebuildPlayerOnly"
+        if args.player_only
+        else "Ldoe.Dev.Build.MacBuildPipeline.RebuildAddressablesAndPlayer"
+    )
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
     log_out = ARTIFACTS_DIR / "mac_build.log"
     env = {"LDOE_DEV_BUILD": "1"} if args.dev else {}
@@ -302,7 +1053,8 @@ def cmd_mac(args: argparse.Namespace) -> int:
         "-logFile",
         str(log_out),
     ]
-    return run_cmd(cmd, env=env)
+    with unity_project_lock("mac-build"):
+        return run_cmd(cmd, env=env)
 
 
 def cmd_ios(args: argparse.Namespace) -> int:
@@ -329,7 +1081,8 @@ def cmd_ios(args: argparse.Namespace) -> int:
         "-logFile",
         str(log_out),
     ]
-    rc = run_cmd(cmd, env=env)
+    with unity_project_lock("ios-export"):
+        rc = run_cmd(cmd, env=env)
     if rc != 0:
         print(f"[FAIL] Unity iOS export failed ({log_out})")
         return rc
@@ -346,46 +1099,94 @@ def cmd_logs(args: argparse.Namespace) -> int:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(prog="ldoe", description="LDOE Unity 6 development CLI")
+    ap = argparse.ArgumentParser(prog="ldoe", description="LDOE Unity 6 development & AI-agent CLI")
     sub = ap.add_subparsers(dest="command", required=True)
 
-    p_dll = sub.add_parser("build-dll", help="Build one or more src/ DLLs, copy .dll+.pdb, verify ABI")
+    p_dll = sub.add_parser("build-dll", help="Build src/ DLLs, copy .dll+.pdb, verify ABI")
     p_dll.add_argument("assemblies", nargs="*", help="Assembly names (default: Client)")
     p_dll.add_argument("--skip-abi", action="store_true")
     p_dll.add_argument("--regen-csproj", action="store_true")
     p_dll.set_defaults(func=cmd_build_dll)
 
-    p_doc = sub.add_parser("doctor", help="Check toolchain, DLL/PDB sync, ABI parity, refs, git status")
+    p_doc = sub.add_parser("doctor", help="Check toolchain, DLL/PDB sync, ABI, catalog, daemon, git status")
     p_doc.set_defaults(func=cmd_doctor)
 
-    p_cc = sub.add_parser("compile-check", help="Run headless Unity script compile check")
+    p_cc = sub.add_parser("compile-check", help="Run Unity script compile check (uses daemon if alive)")
+    p_cc.add_argument("--no-daemon", action="store_true")
     p_cc.set_defaults(func=cmd_compile_check)
 
-    p_test = sub.add_parser("test", help="Run Unity PlayMode tests (optional NUnit filter)")
+    p_chk = sub.add_parser("check", help="Smart one-command check: rebuild changed DLLs + compile + tests")
+    p_chk.add_argument("--all", action="store_true", help="Run full regressions + location matrix")
+    p_chk.add_argument("--since", default=None, help="Also include src/ diffs since git ref")
+    p_chk.add_argument("--skip-tests", action="store_true")
+    p_chk.add_argument("--no-daemon", action="store_true")
+    p_chk.set_defaults(func=cmd_check)
+
+    p_test = sub.add_parser("test", help="Run Unity PlayMode tests (prints compact summary.md)")
     p_test.add_argument("filter", nargs="?", default=None)
     p_test.add_argument("--preset", default=None)
+    p_test.add_argument("--no-daemon", action="store_true")
     p_test.set_defaults(func=cmd_test)
 
     p_loc = sub.add_parser("test-location", help="Run LocationHealthChecks on one location ID")
-    p_loc.add_argument("location", help="Location ID (e.g. Base_01, Farm_01, Shelter_01_8)")
+    p_loc.add_argument("location", help="Location ID (e.g. home, Farm_01, Shelter_01_8)")
     p_loc.add_argument("--level", type=int, default=0)
     p_loc.add_argument("--preset", default=None)
+    p_loc.add_argument("--no-daemon", action="store_true")
     p_loc.set_defaults(func=cmd_test_location)
 
-    p_locs = sub.add_parser("test-locations", help="Run full location smoke matrix")
+    p_locs = sub.add_parser("test-locations", help="Run core 9-location smoke matrix")
     p_locs.add_argument("--preset", default=None)
+    p_locs.add_argument("--no-daemon", action="store_true")
     p_locs.set_defaults(func=cmd_test_locations)
+
+    p_all_locs = sub.add_parser("test-all-locations", help="Run sharded sweep across all playable catalog locations")
+    p_all_locs.add_argument("--shard", default="1/1", help="Shard K/N (1-indexed, e.g. 1/4)")
+    p_all_locs.add_argument("--preset", default="armed_explorer")
+    p_all_locs.add_argument("--include-events", action="store_true")
+    p_all_locs.add_argument("--no-daemon", action="store_true")
+    p_all_locs.set_defaults(func=cmd_test_all_locations)
 
     p_bench = sub.add_parser("bench", help="Run PlayMode performance benchmark suite")
     p_bench.add_argument("tag", nargs="?", default="local")
     p_bench.set_defaults(func=cmd_bench)
 
-    p_presets = sub.add_parser("generate-presets", help="Regenerate versioned save presets (fresh_lv1, home_builder, armed_explorer)")
+    p_presets = sub.add_parser("generate-presets", help="Regenerate versioned save presets")
     p_presets.set_defaults(func=cmd_generate_presets)
+
+    p_cat = sub.add_parser("catalog", help="Query real game IDs (locations, items, dialogs, avatars, scenes)")
+    p_cat.add_argument("section", nargs="?", default=None)
+    p_cat.add_argument("query", nargs="?", default=None)
+    p_cat.add_argument("--refresh", action="store_true")
+    p_cat.add_argument("--limit", type=int, default=40)
+    p_cat.add_argument("--no-daemon", action="store_true")
+    p_cat.set_defaults(func=cmd_catalog)
+
+    p_save = sub.add_parser("save", help="Inspect or diff binary .sdat saves as JSON (instant, no Unity)")
+    save_sub = p_save.add_subparsers(dest="save_action", required=True)
+    p_sd = save_sub.add_parser("dump", help="Decode preset name, save dir, or .sdat file to JSON")
+    p_sd.add_argument("target", help="Preset name (e.g. armed_explorer), directory, or .sdat file")
+    p_sd.add_argument("--key", default=None, help="Dot-separated JSON path (e.g. player.character.stats)")
+    p_sd.add_argument("--summary", action="store_true")
+    p_sd.add_argument("--out", default=None)
+    p_sdiff = save_sub.add_parser("diff", help="Unified JSON diff between two saves/presets")
+    p_sdiff.add_argument("a")
+    p_sdiff.add_argument("b")
+    p_sdiff.add_argument("--limit", type=int, default=120)
+    p_save.set_defaults(func=cmd_save)
+
+    p_pat = sub.add_parser("patches", help="List LDOE_PATCH / DISABLED_SCOPE markers and modified decompiled files")
+    p_pat.add_argument("--since", default="stable-legacy-v1")
+    p_pat.add_argument("--show-untagged", action="store_true")
+    p_pat.set_defaults(func=cmd_patches)
+
+    p_dae = sub.add_parser("daemon", help="Manage persistent Unity Editor command daemon (5-20s test runs)")
+    p_dae.add_argument("daemon_action", choices=["start", "stop", "status", "ping"])
+    p_dae.set_defaults(func=cmd_daemon)
 
     p_mac = sub.add_parser("mac", help="Build macOS ARM64 Metal player")
     p_mac.add_argument("--player-only", action="store_true")
-    p_mac.add_argument("--dev", action="store_true", help="Include LdoeDebugOverlay & RuntimePerfBench")
+    p_mac.add_argument("--dev", action="store_true")
     p_mac.set_defaults(func=cmd_mac)
 
     p_ios = sub.add_parser("ios", help="Export iOS Xcode project and install on iPhone")
@@ -393,7 +1194,7 @@ def main() -> int:
     p_ios.add_argument("--full", action="store_true")
     p_ios.add_argument("--export-only", action="store_true")
     p_ios.add_argument("--skip-install", action="store_true")
-    p_ios.add_argument("--dev", action="store_true", help="Include LdoeDebugOverlay & RuntimePerfBench")
+    p_ios.add_argument("--dev", action="store_true")
     p_ios.set_defaults(func=cmd_ios)
 
     p_logs = sub.add_parser("logs", help="Pull runtime logs from connected iPhone")
