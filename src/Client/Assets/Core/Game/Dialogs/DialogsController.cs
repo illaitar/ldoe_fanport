@@ -117,6 +117,9 @@ namespace Assets.Core.Game.Dialogs
 
             IEnumerable<string> preloadIds = _gameManager.References.PreloadDialogsViewsDescription[preloadDialogsId]
                 .GetDialogsIds(SystemRequirementHelper.GetDeviceRAMType());
+            // LDOE_PATCH: kick off all preloaded dialog Addressables loads in parallel instead of awaiting one-by-one
+            List<(string dialogId, IAwaiter<IEither<bool, DialogController>> awaiter)> pending =
+                new List<(string, IAwaiter<IEither<bool, DialogController>>)>();
             foreach (string dialogId in preloadIds)
             {
                 if (_cachedDialogs.ContainsKey(dialogId) || IsDisabledOfflinePreloadDialog(dialogId))
@@ -125,8 +128,13 @@ namespace Assets.Core.Game.Dialogs
                 }
 
                 DialogDescription desc = _gameManager.References.GetDialogDescription(dialogId);
-                IAwaiter<IEither<bool, DialogController>> loadAwaiter = LoadDialog(dialogId, GetCanvasFromDescription(desc).Item1);
-                IEither<bool, DialogController> either = await loadAwaiter;
+                pending.Add((dialogId, LoadDialog(dialogId, GetCanvasFromDescription(desc).Item1)));
+            }
+
+            for (int i = 0; i < pending.Count; i++)
+            {
+                string dialogId = pending[i].dialogId;
+                IEither<bool, DialogController> either = await pending[i].awaiter;
                 if (!either.IsLeft)
                 {
                     DialogController controller = either.AsRight;

@@ -66,13 +66,18 @@ namespace Client.Models.References.ReferencesLoaders.Loaders
         // PORTED_RVA: 0x4b46c88
         public static async IAwaiter<ReferencesAssetsContainer> LoadAssetsReferencesContainer()
         {
+            // LDOE_PATCH: load all 4 reference ScriptableObjects asynchronously in parallel instead of 4 blocking WaitForCompletion calls
             BundleLoader bundleLoader = new BundleLoader("");
+            var tGamepad = bundleLoader.GetAsync<GamepadSettings>("asset_GamepadSettings");
+            var tCurves = bundleLoader.GetAsync<CurvesReferences>("asset_Curves");
+            var tTransport = bundleLoader.GetAsync<TransportAssetsContainerSo>("asset_TransportGenerationContainerBike");
+            var tMinimap = bundleLoader.GetAsync<MinimapMeshesSO>("asset_MinimapMeshesSO");
             return new ReferencesAssetsContainer
             {
-                GamepadSettings = bundleLoader.Get<GamepadSettings>("asset_GamepadSettings"),
-                CurveReferences = bundleLoader.Get<CurvesReferences>("asset_Curves"),
-                TransportAssetsContainer = bundleLoader.Get<TransportAssetsContainerSo>("asset_TransportGenerationContainerBike"),
-                MinimapMeshesSO = bundleLoader.Get<MinimapMeshesSO>("asset_MinimapMeshesSO")
+                GamepadSettings = await tGamepad,
+                CurveReferences = await tCurves,
+                TransportAssetsContainer = await tTransport,
+                MinimapMeshesSO = await tMinimap
             };
         }
 #pragma warning restore 1998

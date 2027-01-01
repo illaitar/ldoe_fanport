@@ -26,13 +26,43 @@ namespace Assets.Core.Game.Scenes
         public static IEnumerator LoadScenesAsync(IEnumerable<string> names, LoadingScreensManager loadManager)
         {
             string[] sceneNames = names.ToArray();
-            float overallCount = sceneNames.Length;
-            for (int index = 0; index < sceneNames.Length; index++)
+            int count = sceneNames.Length;
+            if (count == 0)
             {
-                AsyncOperationHandle<SceneInstance> loader = Addressables.LoadSceneAsync(sceneNames[index], LoadSceneMode.Additive, true, 100);
-                _loaders[sceneNames[index]] = loader;
-                yield return loader.Task.WaitByRoutine();
-                loadManager.SetProgress((1f - (overallCount - index - 1f) / overallCount) * 0.85f);
+                yield break;
+            }
+
+            // LDOE_PATCH: load all additive sub-scenes in parallel instead of serially to overlap I/O & deserialization
+            AsyncOperationHandle<SceneInstance>[] handles = new AsyncOperationHandle<SceneInstance>[count];
+            for (int i = 0; i < count; i++)
+            {
+                AsyncOperationHandle<SceneInstance> loader = Addressables.LoadSceneAsync(sceneNames[i], LoadSceneMode.Additive, true, 100);
+                _loaders[sceneNames[i]] = loader;
+                handles[i] = loader;
+            }
+
+            while (true)
+            {
+                float progressSum = 0f;
+                bool allDone = true;
+                for (int i = 0; i < count; i++)
+                {
+                    if (!handles[i].IsDone)
+                    {
+                        allDone = false;
+                        progressSum += handles[i].PercentComplete;
+                    }
+                    else
+                    {
+                        progressSum += 1f;
+                    }
+                }
+                loadManager.SetProgress((progressSum / count) * 0.85f);
+                if (allDone)
+                {
+                    break;
+                }
+                yield return null;
             }
         }
 

@@ -227,6 +227,13 @@ namespace Assets.Core.Game.Battle
                 return;
             }
 
+            // LDOE_PATCH: cache warmed ShaderVariantCollection addresses per session to skip redundant synchronous Addressables probes & WarmUp stalls on re-entry
+            if (_warmedShaderVariantAddresses.Contains(shaderVariantsCollectionAddress))
+            {
+                return;
+            }
+            _warmedShaderVariantAddresses.Add(shaderVariantsCollectionAddress);
+
             var locHandle = global::UnityEngine.AddressableAssets.Addressables.LoadResourceLocationsAsync(shaderVariantsCollectionAddress, typeof(ShaderVariantCollection));
             var locations = locHandle.WaitForCompletion();
             bool exists = locations != null && locations.Count > 0;
@@ -244,6 +251,8 @@ namespace Assets.Core.Game.Battle
 
             shaderLoader.ReleaseAsset(shaderVariantsCollectionAddress, false);
         }
+
+        private static readonly HashSet<string> _warmedShaderVariantAddresses = new HashSet<string>(StringComparer.Ordinal);
 
         private static void PrewarmLocationOverrideShaderVariants(BundleLoader shaderLoader, List<LocationShaderVariantOverrideDescription> overrideShaderVariants)
         {

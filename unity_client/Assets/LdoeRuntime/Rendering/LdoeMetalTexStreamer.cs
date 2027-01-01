@@ -57,6 +57,8 @@ namespace Ldoe.Runtime.Rendering
         private double _totalGpuMs;
         private int _swappedMaterialSlots;
         private readonly Queue<PendingUpgrade> _upgradeQueue = new Queue<PendingUpgrade>(64);
+        private readonly List<Material> _matScratch = new List<Material>(8);
+        private byte[] _heicReadBuf = new byte[65536];
 
         public static int PackTextureCount => _instance != null ? _instance._index.Count : 0;
         public static int DecodedTextureCount => _instance != null ? _instance._cache.Count : 0;
@@ -196,13 +198,15 @@ namespace Ldoe.Runtime.Rendering
             }
             else if (now >= _nextPeriodicProbeTime)
             {
-                // Low-cost periodic check every 2s to catch dynamically built floors/props/enemies
-                _nextPeriodicProbeTime = now + 2.0f;
+                // Low-cost periodic check every 4.5s to catch dynamically built floors/props/enemies with minimal overhead
+                _nextPeriodicProbeTime = now + 4.5f;
                 EnqueueUpgrades();
             }
 
-            // Burst-decode during scene entry so players never see 4x4 stubs; smooth 2/frame in steady play
-            int budget = _pendingDeferredScans > 0 ? 16 : 2;
+            // Burst-decode aggressively during loading screens / scene entry so players never see 4x4 stubs; smooth 2/frame in steady play
+            Assets.Core.Manager.GameManager gm = Assets.Core.Manager.GameManager.Instance;
+            bool isLoading = gm != null && gm.GameSceneManager != null && gm.GameSceneManager.IsLoading;
+            int budget = isLoading ? 32 : (_pendingDeferredScans > 0 ? 16 : 2);
             while (budget > 0 && _upgradeQueue.Count > 0)
             {
                 PendingUpgrade job = _upgradeQueue.Dequeue();
@@ -248,11 +252,11 @@ namespace Ldoe.Runtime.Rendering
             {
                 Renderer rend = renderers[r];
                 if (rend == null) continue;
-                Material[] mats = rend.sharedMaterials;
-                if (mats == null) continue;
-                for (int m = 0; m < mats.Length; m++)
+                _matScratch.Clear();
+                rend.GetSharedMaterials(_matScratch);
+                for (int m = 0; m < _matScratch.Count; m++)
                 {
-                    Material mat = mats[m];
+                    Material mat = _matScratch[m];
                     if (mat == null) continue;
                     int matId = mat.GetInstanceID();
                     if (_cleanMaterials.Contains(matId)) continue;
@@ -309,12 +313,15 @@ namespace Ldoe.Runtime.Rendering
 
             if (_packStream == null || entry.Length <= 0) return null;
 
-            byte[] heicBuf = new byte[entry.Length];
+            if (_heicReadBuf.Length < entry.Length)
+            {
+                _heicReadBuf = new byte[Math.Max(entry.Length, _heicReadBuf.Length * 2)];
+            }
             _packStream.Seek(entry.Offset, SeekOrigin.Begin);
             int totalRead = 0;
             while (totalRead < entry.Length)
             {
-                int n = _packStream.Read(heicBuf, totalRead, entry.Length - totalRead);
+                int n = _packStream.Read(_heicReadBuf, totalRead, entry.Length - totalRead);
                 if (n <= 0) break;
                 totalRead += n;
             }
@@ -327,7 +334,8 @@ namespace Ldoe.Runtime.Rendering
                 : LdoeMetalTexBridge.GpuFormat.Astc4x4;
 
             Texture2D liveTex = LdoeMetalTexBridge.LoadHeicTexture(
-                heicBuf,
+                _heicReadBuf,
+                entry.Length,
                 gpuFmt,
                 generateMipmaps: wantMips,
                 flipVertical: true,

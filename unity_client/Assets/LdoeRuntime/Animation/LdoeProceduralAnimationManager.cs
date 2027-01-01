@@ -19,6 +19,7 @@ namespace Ldoe.Runtime.Animation
         private LdoeProceduralCharacter _playerProc;
         private readonly HashSet<int> _attachedIds = new HashSet<int>(128);
         private float _nextScanTime;
+        private float _fastScanUntil;
         private bool _inBattleScene;
 
         public static LdoeProceduralCharacter ActivePlayerProcedural => _instance != null ? _instance._playerProc : null;
@@ -56,7 +57,9 @@ namespace Ldoe.Runtime.Animation
         {
             _attachedIds.Clear();
             _playerProc = null;
-            _nextScanTime = Time.unscaledTime + 0.15f;
+            float now = Time.unscaledTime;
+            _nextScanTime = now + 0.12f;
+            _fastScanUntil = now + 2.5f;
             RefreshSceneFlag();
         }
 
@@ -97,7 +100,10 @@ namespace Ldoe.Runtime.Animation
         {
             float now = Time.unscaledTime;
             if (now < _nextScanTime) return;
-            _nextScanTime = now + (_inBattleScene ? 0.40f : 1.25f);
+            float interval = !_inBattleScene
+                ? 2.0f
+                : (_playerProc == null || now < _fastScanUntil ? 0.25f : 1.5f);
+            _nextScanTime = now + interval;
 
             if (!_inBattleScene)
             {

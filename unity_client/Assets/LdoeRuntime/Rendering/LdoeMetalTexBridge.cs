@@ -82,10 +82,31 @@ namespace Ldoe.Runtime.Rendering
             out double gpuMs,
             out IntPtr nativeMetalTexture)
         {
+            return LoadHeicTexture(
+                heicBytes,
+                heicBytes != null ? heicBytes.Length : 0,
+                format,
+                generateMipmaps,
+                flipVertical,
+                out decodeMs,
+                out gpuMs,
+                out nativeMetalTexture);
+        }
+
+        public static Texture2D LoadHeicTexture(
+            byte[] heicBytes,
+            int heicLength,
+            GpuFormat format,
+            bool generateMipmaps,
+            bool flipVertical,
+            out double decodeMs,
+            out double gpuMs,
+            out IntPtr nativeMetalTexture)
+        {
             decodeMs = 0;
             gpuMs = 0;
             nativeMetalTexture = IntPtr.Zero;
-            if (heicBytes == null || heicBytes.Length == 0 || !EnsureInitialized())
+            if (heicBytes == null || heicLength <= 0 || heicLength > heicBytes.Length || !EnsureInitialized())
             {
                 return null;
             }
@@ -93,7 +114,7 @@ namespace Ldoe.Runtime.Rendering
 #if (UNITY_IOS && !UNITY_EDITOR) || UNITY_STANDALONE_OSX || UNITY_EDITOR_OSX
             IntPtr mtlPtr = LdoeMetalTex_DecodeHeicToMetalTexture(
                 heicBytes,
-                heicBytes.Length,
+                heicLength,
                 (int)format,
                 generateMipmaps ? 1 : 0,
                 flipVertical ? 1 : 0,
