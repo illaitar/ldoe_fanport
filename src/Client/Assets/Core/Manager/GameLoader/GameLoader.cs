@@ -35,41 +35,28 @@ namespace Assets.Core.Manager.GameLoader
 
         public void Update()
         {
-            if (!Loading || !_currentStep.Completed)
+            // LDOE_PATCH: drain synchronous completed boot steps in a single frame instead of 1 step/frame (~200-300ms saved)
+            while (Loading && _currentStep.Completed)
             {
-                return;
-            }
+                if (_currentStep.Failed)
+                {
+                    Loading = false;
+                    CallFailed();
+                    return;
+                }
 
-            if (_currentStep.Failed)
-            {
-                Loading = false;
-                CallFailed();
-                return;
-            }
+                if (_loadSteps.Count == 0)
+                {
+                    Loading = false;
+                    _waitingLoadingScreenHide = true;
+                    CallCompleted();
+                    return;
+                }
 
-            if (_currentStep != global::Core.Manager.GameLoader.GameLoadSteps.CompletedStep.Instance)
-            {
-                global::System.DateTime utcNow = global::System.DateTime.UtcNow;
-                _loadStepAnalyticsSender.SendLoadStepEvent(
-                    _currentStep.StepId,
-                    _currentStep.StepDescription,
-                    _startLoadStep,
-                    utcNow,
-                    _currentStep.StepAdditionalData);
-            }
-
-            if (_loadSteps.Count == 0)
-            {
-                Loading = false;
-                _waitingLoadingScreenHide = true;
-                CallCompleted();
-            }
-            else
-            {
                 _currentStep = _loadSteps.Dequeue();
                 ShowCurrentStep();
-                _currentStep.Load();
                 _startLoadStep = global::System.DateTime.UtcNow;
+                _currentStep.Load();
             }
         }
 

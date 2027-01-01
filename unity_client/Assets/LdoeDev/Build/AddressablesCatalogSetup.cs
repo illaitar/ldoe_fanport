@@ -20,7 +20,6 @@ namespace Ldoe.Dev.Build
         private static readonly (string Address, string Path)[] CoreScenes =
         {
             ("Start", "Assets/Scenes/Start.unity"),
-            ("KefirLogo", "Assets/Scenes/KefirLogo.unity"),
             ("Battle", "Assets/Scenes/Battle.unity"),
             ("scene_GlobalMap", "Assets/Scenes/GlobalMap.unity"),
             ("BunkerLobby", "Assets/Scenes/BunkerLobby.unity"),
@@ -221,6 +220,7 @@ namespace Ldoe.Dev.Build
         public static void BuildAddressablesContent(bool cleanFirst)
         {
             AddressableAssetSettings settings = EnsureSettings();
+            EnsureRippedAtlasSpritesRegistered(settings);
             settings.BuildAddressablesWithPlayerBuild = AddressableAssetSettings.PlayerBuildOption.DoNotBuildWithPlayer;
             if (cleanFirst)
             {
@@ -232,6 +232,60 @@ namespace Ldoe.Dev.Build
                 throw new Exception("[AddressablesCatalogSetup] Addressables build failed: " + result.Error);
             }
             Debug.Log($"[AddressablesCatalogSetup] Addressables built in {result.Duration:F1}s -> {result.OutputPath}");
+        }
+
+        [MenuItem("LDOE/Build/Register Missing Atlas Sprites")]
+        public static void RegisterMissingAtlasSpritesMenu()
+        {
+            AddressableAssetSettings settings = EnsureSettings();
+            int added = EnsureRippedAtlasSpritesRegistered(settings);
+            Debug.Log($"[AddressablesCatalogSetup] RegisterMissingAtlasSprites: added={added}");
+        }
+
+        public static int EnsureRippedAtlasSpritesRegistered(AddressableAssetSettings settings)
+        {
+            Dictionary<string, AddressableAssetGroup> groups = new Dictionary<string, AddressableAssetGroup>(StringComparer.Ordinal);
+            AddressableAssetGroup GetOrCreateGroup(string groupName, BundledAssetGroupSchema.BundlePackingMode packingMode = BundledAssetGroupSchema.BundlePackingMode.PackTogether)
+            {
+                if (groups.TryGetValue(groupName, out AddressableAssetGroup existing))
+                {
+                    return existing;
+                }
+                AddressableAssetGroup grp = settings.FindGroup(groupName);
+                if (grp == null)
+                {
+                    grp = settings.CreateGroup(groupName, false, false, true, null, typeof(BundledAssetGroupSchema), typeof(ContentUpdateGroupSchema));
+                }
+                BundledAssetGroupSchema schema = grp.GetSchema<BundledAssetGroupSchema>() ?? grp.AddSchema<BundledAssetGroupSchema>();
+                schema.Compression = BundledAssetGroupSchema.BundleCompressionMode.LZ4;
+                schema.BundleMode = packingMode;
+                schema.BuildPath.SetVariableByName(settings, AddressableAssetSettings.kLocalBuildPath);
+                schema.LoadPath.SetVariableByName(settings, AddressableAssetSettings.kLocalLoadPath);
+                groups[groupName] = grp;
+                return grp;
+            }
+
+            HashSet<string> existingGuids = new HashSet<string>(StringComparer.Ordinal);
+            foreach (AddressableAssetGroup grp in settings.groups)
+            {
+                if (grp == null) continue;
+                foreach (AddressableAssetEntry entry in grp.entries)
+                {
+                    if (entry != null && !string.IsNullOrEmpty(entry.guid))
+                    {
+                        existingGuids.Add(entry.guid);
+                    }
+                }
+            }
+
+            int added = RegisterRippedAtlasSprites(settings, GetOrCreateGroup, existingGuids, onlyMissing: true);
+            if (added > 0)
+            {
+                settings.SetDirty(AddressableAssetSettings.ModificationEvent.BatchModification, null, true, true);
+                AssetDatabase.SaveAssets();
+                Debug.Log($"[AddressablesCatalogSetup] Registered {added} previously missing atlas sprites.");
+            }
+            return added;
         }
 
         private static string PickGroupName(string assetPath)
@@ -290,7 +344,8 @@ namespace Ldoe.Dev.Build
         private static int RegisterRippedAtlasSprites(
             AddressableAssetSettings settings,
             Func<string, BundledAssetGroupSchema.BundlePackingMode, AddressableAssetGroup> getOrCreateGroup,
-            HashSet<string> assignedGuids)
+            HashSet<string> assignedGuids,
+            bool onlyMissing = false)
         {
             Dictionary<string, string> texGuidToAtlas = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             string texDir = Path.Combine(Application.dataPath, "Texture2D");
@@ -313,26 +368,52 @@ namespace Ldoe.Dev.Build
                 }
             }
 
+            List<string> candidateFiles = new List<string>();
             string spriteDir = Path.Combine(Application.dataPath, "Sprite");
-            if (!Directory.Exists(spriteDir))
+            if (Directory.Exists(spriteDir))
+            {
+                candidateFiles.AddRange(Directory.GetFiles(spriteDir, "*.asset"));
+            }
+            string contentAddrDir = Path.Combine(Application.dataPath, "ContentAddressable");
+            if (Directory.Exists(contentAddrDir))
+            {
+                candidateFiles.AddRange(Directory.GetFiles(contentAddrDir, "*.asset", SearchOption.AllDirectories));
+            }
+
+            if (candidateFiles.Count == 0)
             {
                 return 0;
             }
 
+            string dataRoot = Application.dataPath.Replace('\\', '/').TrimEnd('/');
             Regex texRefRegex = new Regex(@"texture:\s*\{fileID:\s*\d+,\s*guid:\s*([0-9a-f]+)", RegexOptions.Compiled);
             int count = 0;
-            foreach (string spriteFile in Directory.GetFiles(spriteDir, "*.asset"))
+            foreach (string spriteFile in candidateFiles)
             {
                 string txt = File.ReadAllText(spriteFile);
+                if (txt.IndexOf("--- !u!213 ", StringComparison.Ordinal) < 0)
+                {
+                    continue;
+                }
                 Match m = texRefRegex.Match(txt);
                 if (!m.Success || !texGuidToAtlas.TryGetValue(m.Groups[1].Value, out string atlasLabel))
                 {
                     continue;
                 }
 
-                string assetPath = "Assets/Sprite/" + Path.GetFileName(spriteFile);
+                string normPath = spriteFile.Replace('\\', '/');
+                if (!normPath.StartsWith(dataRoot + "/", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+                string assetPath = "Assets/" + normPath.Substring(dataRoot.Length + 1);
                 string guid = AssetDatabase.AssetPathToGUID(assetPath);
                 if (string.IsNullOrEmpty(guid))
+                {
+                    continue;
+                }
+
+                if (onlyMissing && assignedGuids.Contains(guid))
                 {
                     continue;
                 }

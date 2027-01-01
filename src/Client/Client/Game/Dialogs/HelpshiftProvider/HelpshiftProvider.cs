@@ -15,7 +15,8 @@ namespace Client.Game.Dialogs.HelpshiftProvider
 {
     public static class HelpshiftProvider
     {
-        private const string HelpCenterUrl = "https://kefirgames.helpshift.com/a/last-day-on-earth/";
+        // LDOE_PATCH: strip remote Kefir Helpshift URL
+        private const string HelpCenterUrl = "";
         private static readonly TimeSpan ShowFaQsTimeout = TimeSpan.FromSeconds(5.0);
         private static readonly DateTime UnixEpoch = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
         private static readonly IDebugLogger Logger = null;

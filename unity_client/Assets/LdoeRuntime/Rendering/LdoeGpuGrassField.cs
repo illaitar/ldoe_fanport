@@ -48,6 +48,12 @@ namespace Ldoe.Runtime.Rendering
         private static readonly int GroundColorTexId = Shader.PropertyToID("_LdoeGroundColorTex");
         private static readonly int GroundBoundsId = Shader.PropertyToID("_GroundBoundsMinInvSize");
         private static readonly int HasGroundMapId = Shader.PropertyToID("_HasGroundColorMap");
+        private static readonly int CapturedAmbientSkyId = Shader.PropertyToID("_CapturedAmbientSky");
+        private static readonly int SunLightColorGlobalId = Shader.PropertyToID("_SunLightColor");
+        private static readonly int TorchColorGlobalId = Shader.PropertyToID("_TorchColor");
+        private static readonly int FogParamZGlobalId = Shader.PropertyToID("_FogParamZ");
+        private static readonly int FogParamWGlobalId = Shader.PropertyToID("_FogParamW");
+        private static readonly int BorderOffsetGlobalId = Shader.PropertyToID("_BorderOffset");
         private static readonly int RootColorId = Shader.PropertyToID("_RootColor");
         private static readonly int MidColorId = Shader.PropertyToID("_MidColor");
         private static readonly int TipColorId = Shader.PropertyToID("_TipColor");
@@ -175,15 +181,16 @@ namespace Ldoe.Runtime.Rendering
         }
 
         /// <summary>
-        /// Builds an asymmetric 8-blade botanical tuft (40 tris, zero AlphaTest):
-        ///   - 3 tall slender arching wild-grass blades (uv.x >= 0.85 so tallest tips can carry subtle seed heads)
+        /// Builds an asymmetric 8-blade botanical tuft along smooth quadratic/cubic Bezier arches
+        /// (Ghost of Tsushima style curved silhouettes, zero AlphaTest):
+        ///   - 3 arching wild-grass blades with gentle tip droop (no spiky vertical needles)
         ///   - 3 medium crossing meadow blades
-        ///   - 2 low broad ground-cover / weed leaves anchoring the clump into the terrain
+        ///   - 2 low broad ground-cover leaves anchoring the clump into the soil
         /// </summary>
         private static Mesh BuildMultiSpeciesTuftMesh()
         {
             const int bladeCount = 8;
-            const int segments = 3;
+            const int segments = 4;
             const int vertsPerBlade = segments * 2 + 1;
             const int trisPerBlade = (segments - 1) * 2 + 1;
 
@@ -192,13 +199,13 @@ namespace Ldoe.Runtime.Rendering
             Vector2[] uvs = new Vector2[bladeCount * vertsPerBlade];
             int[] tris = new int[bladeCount * trisPerBlade * 3];
 
-            // 8 varied botanical blades: 3 tall wild, 3 medium meadow, 2 low broad ground-cover leaves
-            float[] angles  = { 0.15f, 2.20f, 4.35f,  1.12f, 3.28f, 5.42f,  0.68f, 3.82f };
-            float[] heights = { 0.50f, 0.45f, 0.42f,  0.34f, 0.30f, 0.27f,  0.17f, 0.15f };
-            float[] widths  = { 0.044f, 0.046f, 0.042f,  0.054f, 0.052f, 0.048f,  0.074f, 0.068f };
-            float[] leans   = { 0.22f, 0.26f, 0.19f,  0.24f, 0.28f, 0.21f,  0.23f, 0.25f };
-            float[] offsets = { 0.02f, 0.05f, 0.04f,  0.08f, 0.07f, 0.09f,  0.06f, 0.08f };
-            float[] shades  = { 0.96f, 0.90f, 0.87f,  0.68f, 0.52f, 0.38f,  0.24f, 0.18f };
+            // 8 varied organic blades: softer, slightly wider profiles for crisp 45-deg isometric readability
+            float[] angles  = { 0.12f, 2.18f, 4.30f,  1.08f, 3.22f, 5.38f,  0.64f, 3.78f };
+            float[] heights = { 0.44f, 0.39f, 0.36f,  0.30f, 0.26f, 0.23f,  0.15f, 0.13f };
+            float[] widths  = { 0.056f, 0.058f, 0.052f,  0.064f, 0.060f, 0.056f,  0.084f, 0.078f };
+            float[] leans   = { 0.27f, 0.31f, 0.24f,  0.26f, 0.30f, 0.23f,  0.24f, 0.26f };
+            float[] offsets = { 0.02f, 0.05f, 0.04f,  0.07f, 0.07f, 0.08f,  0.06f, 0.07f };
+            float[] shades  = { 0.94f, 0.88f, 0.84f,  0.66f, 0.52f, 0.38f,  0.24f, 0.18f };
 
             int vBase = 0;
             int tIdx = 0;
@@ -220,25 +227,28 @@ namespace Ldoe.Runtime.Rendering
                 for (int s = 0; s < segments; s++)
                 {
                     float t = (float)s / segments;
-                    float halfW = w * 0.5f * (1f - t * 0.65f);
-                    float y = h * t;
-                    float outDist = lean * t * t;
+                    // Smooth taper: broad sturdy base -> gracefully pinched blade
+                    float halfW = w * 0.5f * (1f - t * t * 0.72f);
+                    // Cubic Bezier-inspired arch with gentle natural tip droop
+                    float y = h * (t - 0.12f * t * t * t);
+                    float outDist = lean * (0.24f * t + 0.76f * t * t);
                     Vector3 center = basePos + fwd * outDist + Vector3.up * y;
-                    Vector3 n = (Vector3.up + fwd * (0.45f * t + 0.18f)).normalized;
+                    // Upward-biased normal for cohesive BotW/GoT shading without dark triangle faceting
+                    Vector3 n = (Vector3.up + fwd * (0.30f * t + 0.10f)).normalized;
 
                     int vL = vBase + s * 2;
                     int vR = vL + 1;
                     verts[vL] = center - right * halfW;
                     verts[vR] = center + right * halfW;
-                    norms[vL] = (n - right * 0.24f).normalized;
-                    norms[vR] = (n + right * 0.24f).normalized;
+                    norms[vL] = (n - right * 0.16f).normalized;
+                    norms[vR] = (n + right * 0.16f).normalized;
                     uvs[vL] = new Vector2(shade, t);
                     uvs[vR] = new Vector2(shade, t);
                 }
 
                 int vTip = vBase + segments * 2;
-                verts[vTip] = basePos + fwd * lean + Vector3.up * h;
-                norms[vTip] = (Vector3.up + fwd * 0.62f).normalized;
+                verts[vTip] = basePos + fwd * (lean * 1.04f) + Vector3.up * (h * 0.88f);
+                norms[vTip] = (Vector3.up + fwd * 0.42f).normalized;
                 uvs[vTip] = new Vector2(shade, 1f);
 
                 for (int s = 0; s < segments - 1; s++)
@@ -271,11 +281,15 @@ namespace Ldoe.Runtime.Rendering
         {
             if (_material == null || _tuftMesh == null) return;
 
-            bool wantEnhanced = LdoeVisualProfile.Enabled && LdoeVisualProfile.GrassEnabled;
-            if (!wantEnhanced)
+            bool wantGrass = LdoeVisualProfile.GrassEnabled;
+            if (!wantGrass)
             {
                 if (_billboardsHidden) RestoreBillboards(clearList: false);
                 return;
+            }
+            if (!_billboardsHidden && _hiddenBillboards.Count > 0 && _instanceCount > 0)
+            {
+                HideBillboards();
             }
 
             // Probe for LocationController ONLY when not yet attached (zero FindObject spikes during gameplay!)
@@ -370,7 +384,10 @@ namespace Ldoe.Runtime.Rendering
 
             if (_groundColorRT == null)
             {
-                _groundColorRT = new RenderTexture(512, 512, 0, RenderTextureFormat.ARGB32)
+                RenderTextureFormat fmt = SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGBHalf)
+                    ? RenderTextureFormat.ARGBHalf
+                    : RenderTextureFormat.ARGB32;
+                _groundColorRT = new RenderTexture(512, 512, 0, fmt)
                 {
                     name = "LdoeGroundColorMap",
                     filterMode = FilterMode.Bilinear,
@@ -387,10 +404,25 @@ namespace Ldoe.Runtime.Rendering
             Matrix4x4 proj = Matrix4x4.Ortho(-sizeX * 0.5f, sizeX * 0.5f, -sizeZ * 0.5f, sizeZ * 0.5f, 0.1f, 80f);
             Matrix4x4 gpuProj = GL.GetGPUProjectionMatrix(proj, renderIntoTexture: true);
 
+            // Capture pure shadow-free, sun-free, fog-free terrain color (groundAlbedo * currentAmbientSky)
+            // so LdoeGpuGrass.shader can divide out capture-time ambientSky and apply 100% live day/night/shadow/torch lighting!
+            Color savedSunColor = Shader.GetGlobalColor(SunLightColorGlobalId);
+            Color savedTorchColor = Shader.GetGlobalColor(TorchColorGlobalId);
+            float savedFogZ = Shader.GetGlobalFloat(FogParamZGlobalId);
+            float savedFogW = Shader.GetGlobalFloat(FogParamWGlobalId);
+            Vector4 savedBorderOffset = Shader.GetGlobalVector(BorderOffsetGlobalId);
+            Color capAmb = RenderSettings.ambientSkyColor;
+            if (QualitySettings.activeColorSpace == ColorSpace.Linear) capAmb = capAmb.linear;
+
             CommandBuffer cmd = new CommandBuffer { name = "LdoeCaptureGroundColor" };
             cmd.SetRenderTarget(_groundColorRT);
             cmd.ClearRenderTarget(false, true, new Color(0f, 0f, 0f, 0f));
             cmd.SetViewProjectionMatrices(view, gpuProj);
+            cmd.SetGlobalColor(SunLightColorGlobalId, Color.black);
+            cmd.SetGlobalColor(TorchColorGlobalId, Color.clear);
+            cmd.SetGlobalFloat(FogParamZGlobalId, 0f);
+            cmd.SetGlobalFloat(FogParamWGlobalId, 1f);
+            cmd.SetGlobalVector(BorderOffsetGlobalId, new Vector4(9999f, 9999f, 0f, 0f));
 
             int drawn = 0;
             LocationControllerChunk[,] chunks = loc.Chunks;
@@ -412,11 +444,19 @@ namespace Ldoe.Runtime.Rendering
                 }
             }
 
+            // Restore live globals immediately in the same command buffer
+            cmd.SetGlobalColor(SunLightColorGlobalId, savedSunColor);
+            cmd.SetGlobalColor(TorchColorGlobalId, savedTorchColor);
+            cmd.SetGlobalFloat(FogParamZGlobalId, savedFogZ);
+            cmd.SetGlobalFloat(FogParamWGlobalId, savedFogW);
+            cmd.SetGlobalVector(BorderOffsetGlobalId, savedBorderOffset);
+
             if (drawn > 0)
             {
                 Graphics.ExecuteCommandBuffer(cmd);
                 _material.SetTexture(GroundColorTexId, _groundColorRT);
                 _material.SetVector(GroundBoundsId, new Vector4(minX, minZ, 1f / sizeX, 1f / sizeZ));
+                _material.SetColor(CapturedAmbientSkyId, capAmb);
                 _material.SetFloat(HasGroundMapId, 1f);
                 _hasGroundColorMap = true;
             }
@@ -442,6 +482,10 @@ namespace Ldoe.Runtime.Rendering
             Material sampleMat = null;
             Vector3 minB = new Vector3(float.MaxValue, float.MaxValue, float.MaxValue);
             Vector3 maxB = new Vector3(float.MinValue, float.MinValue, float.MinValue);
+
+            // Pass 1: collect all active grass quads + build 1m spatial density map for soft natural patch edges
+            var rawQuads = new List<(Vector3 pos, float height)>(8192);
+            var cellCounts = new Dictionary<long, int>(4096);
 
             for (int cx = 0; cx < len0; cx++)
             {
@@ -474,70 +518,137 @@ namespace Ldoe.Runtime.Rendering
                         Vector3 b0 = verts[vi];
                         Vector3 b1 = verts[vi + 1];
                         Vector3 t0 = verts[vi + 2];
-
-                        if (b0.y < -1.5f) continue; // hidden under Builder floor via FlexGrass
+                        if (b0.y < -1.5f) continue;
 
                         Vector3 baseLocal = (b0 + b1) * 0.5f;
                         Vector3 baseWorld = l2w.MultiplyPoint3x4(baseLocal);
                         float srcHeight = Mathf.Clamp((t0 - b0).magnitude, 0.30f, 1.45f);
+                        rawQuads.Add((baseWorld, srcHeight));
 
-                        // Multi-scale macro meadow noise: rolling patches of short (0.48x) vs tall wild grass (1.52x)!
-                        float macroPatch = Mathf.PerlinNoise(baseWorld.x * 0.19f + 37.2f, baseWorld.z * 0.19f + 19.8f);
-                        float mediumPatch = Mathf.PerlinNoise(baseWorld.x * 0.55f + 7.1f, baseWorld.z * 0.55f + 91.4f);
-                        float patchHeight = Mathf.Lerp(0.46f, 1.52f, macroPatch * 0.70f + mediumPatch * 0.30f);
-
-                        uint seed = HashCoord(baseWorld.x, baseWorld.z, (uint)q);
-
-                        for (int k = 0; k < TuftsPerSourceQuad; k++)
-                        {
-                            if (_staging.Count >= MaxInstances) break;
-
-                            float r0 = NextRand01(ref seed);
-                            float r1 = NextRand01(ref seed);
-                            float r2 = NextRand01(ref seed);
-                            float r3 = NextRand01(ref seed);
-                            float r4 = NextRand01(ref seed);
-
-                            // Organic clumping: center tufts tighter, outer tufts shorter & slightly scattered
-                            float jitterRad = (k == 0) ? 0.05f : (0.14f + 0.48f * r0);
-                            float jitterAng = r1 * 6.2831853f;
-                            Vector3 p = new Vector3(
-                                baseWorld.x + Mathf.Cos(jitterAng) * jitterRad,
-                                baseWorld.y - 0.015f,
-                                baseWorld.z + Mathf.Sin(jitterAng) * jitterRad);
-
-                            // Dramatic height variation across clumps (outer tufts taper down naturally!)
-                            float clumpFalloff = (k == 0) ? 1.15f : Mathf.Lerp(1.05f, 0.62f, r0);
-                            float microHeight = Mathf.Lerp(0.62f, 1.38f, r2);
-                            float hScale = patchHeight * clumpFalloff * microHeight * Mathf.Lerp(0.78f, 1.12f, srcHeight * 0.85f);
-                            hScale = Mathf.Clamp(hScale, 0.34f, 1.65f);
-                            float wScale = Mathf.Lerp(0.78f, 1.28f, r3);
-
-                            // Archetype selector combines macro dryness + per-tuft randomness
-                            float archetype = Mathf.Clamp01(r0 * 0.65f + (1f - macroPatch) * 0.35f);
-
-                            _staging.Add(new GrassInstanceData
-                            {
-                                PosWS = p,
-                                Yaw = r1 * 6.2831853f + k * 1.57f,
-                                Scale = new Vector2(wScale, hScale),
-                                Variation = new Vector2(r4 * 6.2831853f, archetype),
-                            });
-
-                            if (p.x < minB.x) minB.x = p.x;
-                            if (p.y < minB.y) minB.y = p.y;
-                            if (p.z < minB.z) minB.z = p.z;
-                            if (p.x > maxB.x) maxB.x = p.x;
-                            if (p.y > maxB.y) maxB.y = p.y;
-                            if (p.z > maxB.z) maxB.z = p.z;
-                        }
-
-                        if (_staging.Count >= MaxInstances) break;
+                        int gx = Mathf.FloorToInt(baseWorld.x * 0.65f);
+                        int gz = Mathf.FloorToInt(baseWorld.z * 0.65f);
+                        long key = ((long)gx << 32) ^ (uint)gz;
+                        cellCounts.TryGetValue(key, out int prev);
+                        cellCounts[key] = prev + 1;
                     }
                 }
             }
 
+            if (rawQuads.Count == 0) return;
+
+            // Pass 2: Ghost of Tsushima Voronoi clumping + soft 3x3 density feathering
+            for (int q = 0; q < rawQuads.Count; q++)
+            {
+                Vector3 baseWorld = rawQuads[q].pos;
+                float srcHeight = rawQuads[q].height;
+
+                // 3x3 smoothed neighborhood density [0..1] eliminates sharp cutoff edges along roads & dirt clearings
+                int gx0 = Mathf.FloorToInt(baseWorld.x * 0.65f);
+                int gz0 = Mathf.FloorToInt(baseWorld.z * 0.65f);
+                int occupiedNeighbors = 0;
+                int totalNeighborQuads = 0;
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    for (int dz = -1; dz <= 1; dz++)
+                    {
+                        long nkey = ((long)(gx0 + dx) << 32) ^ (uint)(gz0 + dz);
+                        if (cellCounts.TryGetValue(nkey, out int cnt) && cnt > 0)
+                        {
+                            occupiedNeighbors++;
+                            totalNeighborQuads += cnt;
+                        }
+                    }
+                }
+                float neighborCoverage = Mathf.Clamp01((occupiedNeighbors - 1f) / 7.5f);
+                float densityStrength = Mathf.Clamp01(totalNeighborQuads / 16f);
+                float edgeFactor = Mathf.SmoothStep(0f, 1f, neighborCoverage * 0.65f + densityStrength * 0.35f);
+
+                // Procedural Voronoi clump query (2.1m cells): shared clump facing, height, dryness, and natural sparse clearings
+                EvaluateVoronoiClump(baseWorld.x, baseWorld.z, 2.1f,
+                    out float clumpDistNorm, out float clumpYaw, out float clumpHeight, out float clumpDryness, out float clumpDensity);
+
+                // Natural bald/trampled patches (~18% of Voronoi cells stay sparse/low to break up uniform "carpet" look)
+                if (clumpDensity < 0.16f && edgeFactor < 0.85f)
+                {
+                    continue;
+                }
+
+                // Fewer tufts on outer edges & sparse Voronoi cells; fuller wild tussocks inside lush clump centers
+                float clumpCenterBoost = Mathf.SmoothStep(1.0f, 0.25f, clumpDistNorm);
+                float combinedDensity = edgeFactor * Mathf.Lerp(0.32f, 1.08f, clumpDensity) * Mathf.Lerp(0.65f, 1.10f, clumpCenterBoost);
+                int tuftsHere = combinedDensity < 0.22f ? 1 : (combinedDensity < 0.50f ? 2 : (combinedDensity < 0.78f ? 3 : TuftsPerSourceQuad));
+                float edgeHeightMul = Mathf.Lerp(0.30f, 1.02f, edgeFactor);
+
+                // Multi-scale macro meadow noise combined with Voronoi clump height personality
+                float macroPatch = Mathf.PerlinNoise(baseWorld.x * 0.17f + 37.2f, baseWorld.z * 0.17f + 19.8f);
+                float patchHeight = Mathf.Lerp(0.44f, 1.32f, macroPatch * 0.50f + clumpHeight * 0.50f) * Mathf.Lerp(0.62f, 1.12f, clumpCenterBoost);
+
+                uint seed = HashCoord(baseWorld.x, baseWorld.z, (uint)q);
+
+                for (int k = 0; k < tuftsHere; k++)
+                {
+                    if (_staging.Count >= MaxInstances) break;
+
+                    float r0 = NextRand01(ref seed);
+                    float r1 = NextRand01(ref seed);
+                    float r2 = NextRand01(ref seed);
+                    float r3 = NextRand01(ref seed);
+                    float r4 = NextRand01(ref seed);
+
+                    // Wider soft scatter on edge tufts to blur the patch boundary organically
+                    float maxScatter = Mathf.Lerp(0.78f, 0.50f, edgeFactor);
+                    float jitterRad = (k == 0) ? (0.06f + 0.20f * (1f - edgeFactor) * r0) : (0.14f + maxScatter * r0);
+                    float jitterAng = r1 * 6.2831853f;
+                    Vector3 p = new Vector3(
+                        baseWorld.x + Mathf.Cos(jitterAng) * jitterRad,
+                        baseWorld.y - 0.015f,
+                        baseWorld.z + Mathf.Sin(jitterAng) * jitterRad);
+
+                    float clumpFalloff = (k == 0) ? 1.08f : Mathf.Lerp(0.98f, 0.52f, r0);
+                    float microHeight = Mathf.Lerp(0.66f, 1.28f, r2);
+                    float hScale = patchHeight * edgeHeightMul * clumpFalloff * microHeight * Mathf.Lerp(0.78f, 1.08f, srcHeight * 0.85f);
+                    hScale = Mathf.Clamp(hScale, 0.20f, 1.48f);
+                    float wScale = Mathf.Lerp(0.78f, 1.22f, r3) * Mathf.Lerp(0.84f, 1.06f, edgeFactor);
+
+                    // Coherent Voronoi clump facing direction + natural per-tuft variation (GoT clump flow)
+                    float yaw = clumpYaw + (r1 - 0.5f) * 1.35f + k * 0.45f;
+
+                    // Pack clump dryness & botanical archetype into Variation.y [0..1]
+                    float archetype = Mathf.Clamp01(clumpDryness * 0.58f + r0 * 0.30f + (1f - edgeFactor) * 0.16f);
+
+                    _staging.Add(new GrassInstanceData
+                    {
+                        PosWS = p,
+                        Yaw = yaw,
+                        Scale = new Vector2(wScale, hScale),
+                        Variation = new Vector2(r4 * 6.2831853f, archetype),
+                    });
+
+                    if (p.x < minB.x) minB.x = p.x;
+                    if (p.y < minB.y) minB.y = p.y;
+                    if (p.z < minB.z) minB.z = p.z;
+                    if (p.x > maxB.x) maxB.x = p.x;
+                    if (p.y > maxB.y) maxB.y = p.y;
+                    if (p.z > maxB.z) maxB.z = p.z;
+                }
+
+                if (_staging.Count >= MaxInstances) break;
+            }
+
             if (_staging.Count == 0) return;
+
+            // Deterministic Fisher-Yates shuffle so runtime density scaling (35%/65%/100%) stays spatially uniform
+            uint shufSeed = 0x51A7F00Du;
+            for (int i = _staging.Count - 1; i > 0; i--)
+            {
+                shufSeed ^= shufSeed << 13;
+                shufSeed ^= shufSeed >> 17;
+                shufSeed ^= shufSeed << 5;
+                int j = (int)(shufSeed % (uint)(i + 1));
+                GrassInstanceData tmp = _staging[i];
+                _staging[i] = _staging[j];
+                _staging[j] = tmp;
+            }
 
             ApplyFallbackBiomePalette(sampleMat);
             CaptureTerrainColorMap(_trackedLocation, minB, maxB);
@@ -570,6 +681,53 @@ namespace Ldoe.Runtime.Rendering
             HideBillboards();
         }
 
+        private static void EvaluateVoronoiClump(
+            float wx,
+            float wz,
+            float cellSize,
+            out float distNorm,
+            out float clumpYaw,
+            out float clumpHeight,
+            out float clumpDryness,
+            out float clumpDensity)
+        {
+            float sx = wx / cellSize;
+            float sz = wz / cellSize;
+            int ix = Mathf.FloorToInt(sx);
+            int iz = Mathf.FloorToInt(sz);
+
+            float bestD2 = float.MaxValue;
+            uint bestSeed = 1u;
+
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                for (int dz = -1; dz <= 1; dz++)
+                {
+                    int cx = ix + dx;
+                    int cz = iz + dz;
+                    uint cSeed = (uint)(cx * 73856093) ^ (uint)(cz * 19349663) ^ 0x9E3779B9u;
+                    float jx = NextRand01(ref cSeed);
+                    float jz = NextRand01(ref cSeed);
+                    float px = cx + 0.15f + 0.70f * jx;
+                    float pz = cz + 0.15f + 0.70f * jz;
+                    float ddx = sx - px;
+                    float ddz = sz - pz;
+                    float d2 = ddx * ddx + ddz * ddz;
+                    if (d2 < bestD2)
+                    {
+                        bestD2 = d2;
+                        bestSeed = cSeed;
+                    }
+                }
+            }
+
+            distNorm = Mathf.Clamp01(Mathf.Sqrt(bestD2) * 1.35f);
+            clumpYaw = NextRand01(ref bestSeed) * 6.2831853f;
+            clumpHeight = NextRand01(ref bestSeed);
+            clumpDryness = NextRand01(ref bestSeed);
+            clumpDensity = NextRand01(ref bestSeed);
+        }
+
         private void ApplyFallbackBiomePalette(Material sampleMat)
         {
             string hint = string.Empty;
@@ -600,10 +758,10 @@ namespace Ldoe.Runtime.Rendering
             }
             else
             {
-                root = new Color(0.16f, 0.22f, 0.10f, 1f);
-                mid  = new Color(0.27f, 0.35f, 0.15f, 1f);
-                tip  = new Color(0.41f, 0.47f, 0.21f, 1f);
-                dry  = new Color(0.44f, 0.39f, 0.20f, 1f);
+                root = new Color(0.12f, 0.15f, 0.08f, 1f);
+                mid  = new Color(0.20f, 0.24f, 0.12f, 1f);
+                tip  = new Color(0.29f, 0.31f, 0.16f, 1f);
+                dry  = new Color(0.34f, 0.30f, 0.17f, 1f);
             }
             _material.SetColor(RootColorId, root);
             _material.SetColor(MidColorId, mid);
@@ -683,8 +841,8 @@ namespace Ldoe.Runtime.Rendering
                 focus = gm.Player.Character.Position;
             }
 
-            const float fadeStart = 28f;
-            const float fadeEnd = 36f;
+            const float fadeStart = 22f;
+            const float fadeEnd = 34f;
 
             _material.SetVector(CameraFocusWSId, new Vector4(focus.x, focus.y, focus.z, 0f));
             _material.SetFloat(FadeStartDistId, fadeStart);
@@ -692,6 +850,11 @@ namespace Ldoe.Runtime.Rendering
 
             bool useCull = _computeReady && _cullCompute != null;
             _material.SetFloat(UseCullingId, useCull ? 1f : 0f);
+
+            int activeCount = Mathf.Clamp(
+                Mathf.RoundToInt(_instanceCount * LdoeVisualProfile.GrassDensityScale),
+                1,
+                _instanceCount);
 
             if (useCull)
             {
@@ -710,9 +873,9 @@ namespace Ldoe.Runtime.Rendering
                 _cullCompute.SetBuffer(_cullKernel, IndirectArgsId, _indirectArgsBuffer);
                 _cullCompute.SetVectorArray(FrustumPlanesId, _frustumVectors);
                 _cullCompute.SetVector(CameraFocusAndDistId, new Vector4(focus.x, focus.y, focus.z, fadeEnd * fadeEnd));
-                _cullCompute.SetInt(InstanceCountId, _instanceCount);
+                _cullCompute.SetInt(InstanceCountId, activeCount);
 
-                int groups = (_instanceCount + 63) / 64;
+                int groups = (activeCount + 63) / 64;
                 _cullCompute.Dispatch(_cullKernel, groups, 1, 1);
             }
 

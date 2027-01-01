@@ -33,6 +33,8 @@ namespace Assets.Core.Manager
         private RequestScene _currentLoadRequest;
         private IReward _showSceneReward;
         private IReward _hideSceneReward;
+        // LDOE_PATCH: periodic cleanup counter for fast high-memory scene switching on iOS/macOS
+        private int _highPerfSwitchCount;
 
         public event Action OnSceneLoaded;
         public event Action OnUnloadScene;
@@ -83,7 +85,8 @@ namespace Assets.Core.Manager
             _currentLoadRequest = queued.Item1;
             _manager.LocationsManager.FreeNonSerializableLocations();
 
-            if (Platform.CurrentEnvironment == Platform.Environment.Editor && !SystemRequirementHelper.LowMemory())
+            // LDOE_PATCH: enable high-performance scene switching on iPhone/macOS (>= 3.3 GB RAM) instead of Editor-only
+            if (!SystemRequirementHelper.LowMemory())
             {
                 yield return SwitchLevelHighPerformance(_currentLoadRequest);
             }
@@ -230,6 +233,17 @@ namespace Assets.Core.Manager
             }
             LogSwitchLevelPhase(watch, null);
 
+            if (prevScene != null)
+            {
+                _highPerfSwitchCount++;
+                // LDOE_PATCH: run Resources.UnloadUnusedAssets every 5th switch or on extra-large locations to keep iOS memory bounded without stalling every transition
+                if (_highPerfSwitchCount >= 5 || IsExtraLargeLocation())
+                {
+                    _highPerfSwitchCount = 0;
+                    yield return UnloadUnusedAssets("SwitchLevelHighPerformance.Periodic");
+                }
+            }
+
             if (string.IsNullOrEmpty(sceneId))
             {
                 CurrentScene = null;
@@ -304,12 +318,9 @@ namespace Assets.Core.Manager
             {
                 yield return GarbageCollect();
             }
-            else
-            {
-                yield return null;
-            }
 
             OnSceneLoaded?.Invoke();
+            // LDOE_PATCH: single frame handoff instead of double frame stall
             yield return Application.isBatchMode ? null : _frameWaiter;
             _manager.LoadingScreensManager.Hide();
             requestScene.Complete(true);

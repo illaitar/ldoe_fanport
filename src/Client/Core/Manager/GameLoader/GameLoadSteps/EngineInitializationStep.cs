@@ -85,20 +85,14 @@ namespace Core.Manager.GameLoader.GameLoadSteps
             yield return _manager.DialogsManager.InitProcess.WaitByRoutine();
 
             _manager.TransactionManager.LoadTransaction(_context);
-            _manager.AnalyticsManager.SendInitEvents();
+            // LDOE_PATCH: keep OnEngineLoad (initializes LocationsAnalyticsAggregatorController), skip dead telemetry/GPGS/mid-boot Gen-2 GC
             _manager.AnalyticsManager.OnEngineLoad();
-            _manager.AnalyticsManager.SendPlayerInventory();
-            // DISABLED_SCOPE: RFM / remote ServerCommandController skipped in offline mode
-
             _manager.LocalCommandModelController.Activate();
             ClearRawData();
             FreezeSaveIfConfigDataMismatch();
-            yield return WaitGC();
 
             _manager.Engine.Add((global::Assets.Core.Ecs.System.ISystem)_manager.ModelView.Timers);
             _manager.Engine.Add(_manager.EntityContext.GlobalTimersModelView.System);
-            _manager.GpgsAchievementsManager.Init(_manager);
-            _manager.GpgsGameStatsManager.Init(_manager);
 
             CallCompleted();
             _countLoad++;

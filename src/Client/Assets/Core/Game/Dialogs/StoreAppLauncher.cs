@@ -210,11 +210,8 @@ namespace Assets.Core.Game.Dialogs
             {
                 text = Application.identifier;
             }
-            string text2;
-            using (AndroidJavaObject androidJavaObject = new AndroidJavaObject("kefir.games.xiaomi.deeplinksselector.XiaomiDeeplinkSelector", Array.Empty<object>()))
-            {
-                text2 = androidJavaObject.Call<string>("GetBuildBrand", Array.Empty<object>());
-            }
+            // LDOE_PATCH: strip Android Kefir Xiaomi deeplink JNI reference
+            string text2 = string.Empty;
             string text3;
             string text4;
             if (text2.Contains("oppo") || text2.Contains("oneplus") || text2.Contains("realme"))

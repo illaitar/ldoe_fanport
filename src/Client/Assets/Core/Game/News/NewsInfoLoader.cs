@@ -10,7 +10,8 @@ namespace Assets.Core.Game.News
 {
     public class NewsInfoLoader
     {
-        private const string _newsListUrl = "http://news.ldoe.kefir.games/news/index.json";
+        // LDOE_PATCH: strip remote Kefir news endpoint
+        private const string _newsListUrl = "";
         private RemoteNewsData _remoteNewsData;
         private NewsInfoLoaderBehaviour _behaviour;
 

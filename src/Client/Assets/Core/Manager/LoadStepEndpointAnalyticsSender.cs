@@ -5,7 +5,8 @@ namespace Assets.Core.Manager
 {
     public class LoadStepEndpointAnalyticsSender : IEndpointAnalyticsSender
     {
-        private const string _loadStepAnalyticsUrl = "https://ldoe-analytics.kefirgames.ru/load_steps";
+        // LDOE_PATCH: strip remote Kefir analytics endpoint
+        private const string _loadStepAnalyticsUrl = "";
 
         // PORTED_RVA: 0x5787c80
         public void SendEvent(byte[] eventToSend)

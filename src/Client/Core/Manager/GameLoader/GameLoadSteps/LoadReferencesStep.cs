@@ -18,6 +18,8 @@ namespace Core.Manager.GameLoader.GameLoadSteps
                 return;
             }
             string streamingPath = global::UnityEngine.Application.streamingAssetsPath;
+            // LDOE_PATCH: capture persistentDataPath on Unity main thread before background preload
+            _cachedPersistentDataPath = global::UnityEngine.Application.persistentDataPath;
             _preloadTask = global::System.Threading.Tasks.Task.Run(() => PreloadAllOnBackground(streamingPath));
         }
 
@@ -30,7 +32,8 @@ namespace Core.Manager.GameLoader.GameLoadSteps
         {
             string syncPath = global::System.IO.Path.Combine(streamingPath, "refs", "f879ece59a14fb148ba68fd84ff6b6d8.bytes");
             string refsDir = global::System.IO.Path.Combine(streamingPath, "refs");
-            string decPath = global::System.IO.Path.Combine(refsDir, "ba639bf1d655ab47edd76b26087c113e.refs.dec");
+            // LDOE_PATCH: support gzip-compressed bundled refs.dec.gz (-31 MB iOS app size)
+            string decPath = ResolveBundledRefsDecPath(refsDir, "ba639bf1d655ab47edd76b26087c113e.refs.dec");
             string idxPath = global::System.IO.Path.Combine(refsDir, "ba639bf1d655ab47edd76b26087c113e.refs.idx");
 
             global::System.Threading.Tasks.Task<(global::Framework.Legacy.Core.Factories.IRegisterFactories, global::Framework.Legacy.Core.References.IReferences)> syncTask =
@@ -157,11 +160,62 @@ namespace Core.Manager.GameLoader.GameLoadSteps
             return new global::Models.References.ClientGameReferences(factories, decoded["references"], "1.55.2");
         }
 
+        private static string _cachedPersistentDataPath;
+
+        // LDOE_PATCH: lazily decompress bundled .refs.dec.gz once into persistentDataPath (~25ms, saves 31 MB in iOS .app)
+        private static string ResolveBundledRefsDecPath(string refsDir, string fileName)
+        {
+            string rawPath = global::System.IO.Path.Combine(refsDir, fileName);
+            if (global::System.IO.File.Exists(rawPath))
+            {
+                return rawPath;
+            }
+
+            string gzPath = rawPath + ".gz";
+            if (!global::System.IO.File.Exists(gzPath))
+            {
+                return rawPath;
+            }
+
+            string cacheRoot = _cachedPersistentDataPath;
+            if (string.IsNullOrEmpty(cacheRoot))
+            {
+                cacheRoot = refsDir;
+            }
+            string cacheDir = global::System.IO.Path.Combine(cacheRoot, "refs_cache");
+            global::System.IO.Directory.CreateDirectory(cacheDir);
+            string extractedPath = global::System.IO.Path.Combine(cacheDir, fileName);
+            string stampPath = extractedPath + ".gzlen";
+            string gzSig = new global::System.IO.FileInfo(gzPath).Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture);
+
+            if (global::System.IO.File.Exists(extractedPath) &&
+                global::System.IO.File.Exists(stampPath) &&
+                string.Equals(global::System.IO.File.ReadAllText(stampPath).Trim(), gzSig, global::System.StringComparison.Ordinal))
+            {
+                return extractedPath;
+            }
+
+            string tmpPath = extractedPath + ".tmp";
+            using (global::System.IO.FileStream src = global::System.IO.File.OpenRead(gzPath))
+            using (global::System.IO.Compression.GZipStream gz = new global::System.IO.Compression.GZipStream(src, global::System.IO.Compression.CompressionMode.Decompress))
+            using (global::System.IO.FileStream dst = new global::System.IO.FileStream(tmpPath, global::System.IO.FileMode.Create, global::System.IO.FileAccess.Write, global::System.IO.FileShare.None, 65536))
+            {
+                gz.CopyTo(dst, 65536);
+            }
+            if (global::System.IO.File.Exists(extractedPath))
+            {
+                global::System.IO.File.Delete(extractedPath);
+            }
+            global::System.IO.File.Move(tmpPath, extractedPath);
+            global::System.IO.File.WriteAllText(stampPath, gzSig);
+            return extractedPath;
+        }
+
         private async global::Framework.Legacy.Core.Awaiter.IAwaiter<global::Framework.Legacy.Core.Either.IEither<string, global::System.ValueTuple<global::Client.Models.References.References, int>>> LoadBundledClientReferences(
             global::Framework.Legacy.Core.References.IReferences syncReferences)
         {
             string refsDir = global::System.IO.Path.Combine(global::UnityEngine.Application.streamingAssetsPath, "refs");
-            string decPath = global::System.IO.Path.Combine(refsDir, "ba639bf1d655ab47edd76b26087c113e.refs.dec");
+            string decPath = ResolveBundledRefsDecPath(refsDir, "ba639bf1d655ab47edd76b26087c113e.refs.dec");
             string idxPath = global::System.IO.Path.Combine(refsDir, "ba639bf1d655ab47edd76b26087c113e.refs.idx");
 
             if (!global::Client.Models.References.ReferencesLoaders.Loaders.ChunkedReferencesDiskStoreLoader.TryBuildRepositoriesFromDiskStore(

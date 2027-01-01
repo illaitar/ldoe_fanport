@@ -267,10 +267,14 @@ def _optimize_mesh_chunk(args: tuple[list[str], set[str], bool]) -> tuple[int, i
         if "Mesh:" not in orig[:300]:
             continue
         updated = orig
-        low_name = p.name.lower()
-        is_nav_or_spline = any(k in low_name for k in ("spline", "obstacle", "dontbake", "navmesh"))
-        if not is_nav_or_spline:
-            u2 = re.sub(r"(?m)^  m_MeshCompression:\s*0\b", "  m_MeshCompression: 2", updated, count=1)
+        # NEVER flip m_MeshCompression on raw serialized Mesh .asset files!
+        # On Mesh .asset, m_MeshCompression is a runtime format tag: setting >0 when m_CompressedMesh is empty
+        # causes Unity to ignore m_VertexData and load a 0-vertex invisible mesh.
+        # Restore m_MeshCompression: 0 whenever m_CompressedMesh has m_NumItems: 0 and m_VertexCount > 0.
+        cm_m = re.search(r"m_CompressedMesh:[\s\S]{0,400}?m_NumItems:\s*(\d+)", updated)
+        vc_m = re.search(r"m_VertexCount:\s*(\d+)", updated)
+        if cm_m and int(cm_m.group(1)) == 0 and vc_m and int(vc_m.group(1)) > 0:
+            u2 = re.sub(r"(?m)^  m_MeshCompression:\s*[123]\b", "  m_MeshCompression: 0", updated, count=1)
             if u2 != updated:
                 comp_enabled += 1
                 updated = u2

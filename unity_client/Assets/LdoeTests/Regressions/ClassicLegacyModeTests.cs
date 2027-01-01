@@ -60,10 +60,47 @@ namespace Ldoe.Tests.Regressions
                     }
                 }
 
-                // 4) Workbench timers sped up 4x (plank craft should be <= 120s instead of 240s)
+                // 4) Workbench timers compressed to a couple seconds (2-4s) with scaled fuel
                 var sawmill = refs.Workbenches["workbench_sawmill"];
                 double plankSec = sawmill.Recipes["resource_plank_1"].Generate(gm.Player);
-                Assert.LessOrEqual(plankSec, 120.0, $"Sawmill plank timer not sped up (got {plankSec}s)");
+                Assert.LessOrEqual(plankSec, 4.0, $"Sawmill plank timer not compressed to 2-4s (got {plankSec}s)");
+                Assert.GreaterOrEqual(plankSec, 1.0, $"Sawmill plank timer invalid (got {plankSec}s)");
+
+                var smeltery = refs.Workbenches["workbench_smeltery"];
+                foreach (var kv in smeltery.Recipes)
+                {
+                    double sec = kv.Value.Generate(gm.Player);
+                    Assert.LessOrEqual(sec, 4.0, $"Smeltery recipe '{kv.Key}' too slow ({sec}s)");
+                    Assert.GreaterOrEqual(sec, 1.0, $"Smeltery recipe '{kv.Key}' invalid ({sec}s)");
+                }
+                if (smeltery is Assets.Core.Models.Builder.Workbench.FuelWorkbenchDescription fuelSmeltery)
+                {
+                    foreach (var fkv in fuelSmeltery.Fuel)
+                    {
+                        Assert.GreaterOrEqual(fkv.Value, 2, $"Smeltery fuel '{fkv.Key}' too small ({fkv.Value}s)");
+                        Assert.LessOrEqual(fkv.Value, 60, $"Smeltery fuel '{fkv.Key}' not scaled ({fkv.Value}s)");
+                    }
+                    string firstRec = "";
+                    double firstRecSec = 0;
+                    foreach (var kv in smeltery.Recipes) { firstRec = kv.Key; firstRecSec = kv.Value.Generate(gm.Player); break; }
+                    Debug.Log($"[ClassicLegacyTest] sawmill plankSec={plankSec}s, smeltery {firstRec}={firstRecSec}s, fuel_wood={(fuelSmeltery.Fuel.TryGetValue("wood_1", out int fw) ? fw : -1)}s");
+                }
+
+                // 5) GlobalMap Run speed boosted (~4x faster) with healthy energy prices
+                var gmDesc = refs.GlobalMaps["0"];
+                double minSpd = gmDesc.MinSpeed.Generate(gm.Player);
+                float maxSpd = gmDesc.MaxSpeed;
+                double secPerE = gmDesc.SecondsPerEnergy.Generate(gm.Player);
+                Assert.Greater(maxSpd, (float)minSpd * 10f, $"GlobalMap MaxSpeed ({maxSpd}) should be much faster than MinSpeed ({minSpd})");
+                foreach (string dstId in new[] { "Trees_01_1", "Motel", "Shelter_01_8", "Farm_01" })
+                {
+                    var dst = gmLocs[dstId];
+                    float dist = gm.Player.GlobalMapMovement.GetStartDistance(dst);
+                    float runSec = dist / maxSpd;
+                    int ePrice = gm.Player.GlobalMapMovement.GetBoostPrice(dst);
+                    Debug.Log($"[ClassicLegacyTest] GlobalMap Run home->{dstId}: dist={dist:F2}, maxSpeed={maxSpd:F3}, runTime={runSec:F1}s, energy={ePrice}, secPerE={secPerE:F2}");
+                    Assert.Less(runSec, 35f, $"Run to {dstId} still too slow ({runSec:F1}s)");
+                }
 
                 logs.AssertClean("ClassicLegacyMode");
             }

@@ -107,6 +107,12 @@ namespace Assets.Core.Models.InventoryModels.InventoryStack
         // PORTED_RVA: 0x5d7fc28
         public void UpdateCurrentRotation(ITsNow timeNow)
         {
+            // LDOE_PATCH: do not spin down rotor while weapon/tool is actively firing or running
+            if (ActiveState)
+            {
+                return;
+            }
+
             float elapsed = Mathf.Clamp((float)(timeNow.Now - LastRotationTime), 0f, Time.deltaTime);
             if (elapsed > 0f)
             {
@@ -118,6 +124,12 @@ namespace Assets.Core.Models.InventoryModels.InventoryStack
         // PORTED_RVA: 0x5d7fd74
         public void UpdateCurrentTemperature(ITsNow timeNow)
         {
+            // LDOE_PATCH: do not cool down weapon temperature while actively firing
+            if (ActiveState)
+            {
+                return;
+            }
+
             float elapsed = Mathf.Clamp((float)(timeNow.Now - LastShootingTime), 0f, Time.deltaTime);
             if (elapsed > 0f)
             {

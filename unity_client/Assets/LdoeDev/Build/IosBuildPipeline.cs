@@ -15,7 +15,7 @@ namespace Ldoe.Dev.Build
             SwitchToIosTarget();
             UrpMetalOptimizer.EnsureSdfFontAtlasesAlpha8ForIOS();
             ConfigureIosPlayerSettings();
-            AddressablesCatalogSetup.BuildAddressablesContent(cleanFirst: true);
+            LdoeFastAddressablesBuilder.BuildFast(forceFull: true);
             ExportXcodeProjectOnly();
         }
 
@@ -26,7 +26,7 @@ namespace Ldoe.Dev.Build
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             UrpMetalOptimizer.EnsureSdfFontAtlasesAlpha8ForIOS();
             ConfigureIosPlayerSettings();
-            AddressablesCatalogSetup.BuildAddressablesContent(cleanFirst: false);
+            LdoeFastAddressablesBuilder.BuildFast(forceFull: false);
             ExportXcodeProjectOnly();
         }
 

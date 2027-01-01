@@ -91,7 +91,41 @@ namespace LdoeCustom.Overrides
                     MakeDict("type", "single", "amount", 1.0)
                 }),
                 "second", MakeDict("type", "single", "amount", 0.048));
-            gm0["seconds_per_energy"] = MakeDict("type", "single", "amount", 2.2);
+
+            const double RunSpeedMultiplier = 4.0;
+            if (gm0.TryGetValue("max_speed", out object rawMaxSpeed)
+                && rawMaxSpeed != null
+                && !(rawMaxSpeed is IDictionary<string, object>))
+            {
+                double origMaxSpeed = Convert.ToDouble(rawMaxSpeed);
+                if (origMaxSpeed > 0.0)
+                {
+                    gm0["max_speed"] = origMaxSpeed * RunSpeedMultiplier;
+                }
+            }
+            gm0["seconds_per_energy"] = MakeDict("type", "single", "amount", 0.75);
+
+            Dictionary<string, object> transports = MaterializeSection(repositories, "transports");
+            if (transports != null)
+            {
+                foreach (object trObj in transports.Values)
+                {
+                    if (!(trObj is Dictionary<string, object> tr))
+                    {
+                        continue;
+                    }
+                    if (tr.TryGetValue("ride_speed", out object rsObj)
+                        && rsObj != null
+                        && !(rsObj is IDictionary<string, object>))
+                    {
+                        double origRide = Convert.ToDouble(rsObj);
+                        if (origRide > 0.0)
+                        {
+                            tr["ride_speed"] = origRide * 3.0;
+                        }
+                    }
+                }
+            }
 
             if (gm0.TryGetValue("code_locations", out object clObj) && clObj is Dictionary<string, object> cl
                 && cl.TryGetValue("bunker", out object bunkerObj) && bunkerObj is Dictionary<string, object> bunker)

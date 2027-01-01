@@ -31,19 +31,12 @@ namespace Ldoe.Runtime.Rendering
             public IntPtr NativePtr;
         }
 
-        private static readonly string[] TexProps =
-        {
-            "_MainTex", "_BaseMap", "_Layer0", "_Layer1", "_Layer2",
-            "_Coverage0", "_Coverage1", "_Coverage2", "_EmitTex",
-            "_LayerWet", "_LayerMix", "_SlopeTexture", "_AlphaR",
-        };
-
-        private static readonly int[] TexPropIds = BuildPropIds();
+        private static readonly Dictionary<int, int[]> ShaderTexPropIdsCache = new Dictionary<int, int[]>(128);
         private static LdoeMetalTexStreamer _instance;
 
         private readonly Dictionary<string, PackEntry> _index = new Dictionary<string, PackEntry>(4096, StringComparer.Ordinal);
         private readonly Dictionary<string, CachedTexture> _cache = new Dictionary<string, CachedTexture>(512, StringComparer.Ordinal);
-        private readonly HashSet<int> _scannedMaterials = new HashSet<int>(1024);
+        private readonly HashSet<int> _cleanMaterials = new HashSet<int>(1024);
 
         private struct PendingUpgrade
         {
@@ -58,6 +51,8 @@ namespace Ldoe.Runtime.Rendering
         private bool _packLoaded;
         private int _pendingDeferredScans;
         private float _nextScanTime;
+        private float _nextPeriodicProbeTime;
+        private int _lastRendererCount = -1;
         private double _totalDecodeMs;
         private double _totalGpuMs;
         private int _swappedMaterialSlots;
@@ -69,12 +64,15 @@ namespace Ldoe.Runtime.Rendering
         public static double TotalGpuMs => _instance != null ? _instance._totalGpuMs : 0.0;
         public static double TotalDecodeMs => _instance != null ? _instance._totalDecodeMs : 0.0;
 
-        private static int[] BuildPropIds()
+        private static int[] GetShaderTexturePropIds(Material mat)
         {
-            int[] ids = new int[TexProps.Length];
-            for (int i = 0; i < TexProps.Length; i++)
+            Shader sh = mat.shader;
+            if (sh == null) return Array.Empty<int>();
+            int sid = sh.GetInstanceID();
+            if (!ShaderTexPropIdsCache.TryGetValue(sid, out int[] ids))
             {
-                ids[i] = Shader.PropertyToID(TexProps[i]);
+                ids = mat.GetTexturePropertyNameIDs();
+                ShaderTexPropIdsCache[sid] = ids ?? Array.Empty<int>();
             }
             return ids;
         }
@@ -177,24 +175,34 @@ namespace Ldoe.Runtime.Rendering
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
-            // Schedule 2 clean post-load scans (immediate + 0.6s after async chunk spawn), then ZERO polling!
-            _pendingDeferredScans = 2;
-            _nextScanTime = Time.unscaledTime + 0.05f;
+            // Scan immediately + follow-up waves to catch async Addressables chunks & Builder floors!
+            _cleanMaterials.Clear();
+            _lastRendererCount = -1;
+            _pendingDeferredScans = 6;
+            _nextScanTime = Time.unscaledTime + 0.02f;
+            _nextPeriodicProbeTime = Time.unscaledTime + 4.0f;
         }
 
         private void LateUpdate()
         {
             if (!_packLoaded) return;
 
-            if (_pendingDeferredScans > 0 && Time.unscaledTime >= _nextScanTime)
+            float now = Time.unscaledTime;
+            if (_pendingDeferredScans > 0 && now >= _nextScanTime)
             {
                 _pendingDeferredScans--;
-                _nextScanTime = Time.unscaledTime + 0.65f;
+                _nextScanTime = now + (_pendingDeferredScans >= 3 ? 0.35f : 0.85f);
+                EnqueueUpgrades();
+            }
+            else if (now >= _nextPeriodicProbeTime)
+            {
+                // Low-cost periodic check every 2s to catch dynamically built floors/props/enemies
+                _nextPeriodicProbeTime = now + 2.0f;
                 EnqueueUpgrades();
             }
 
-            // Drain queue smoothly: burst during initial load, max 1 texture/frame during active play (flat frametime!)
-            int budget = _pendingDeferredScans > 0 ? 4 : 1;
+            // Burst-decode during scene entry so players never see 4x4 stubs; smooth 2/frame in steady play
+            int budget = _pendingDeferredScans > 0 ? 16 : 2;
             while (budget > 0 && _upgradeQueue.Count > 0)
             {
                 PendingUpgrade job = _upgradeQueue.Dequeue();
@@ -209,10 +217,33 @@ namespace Ldoe.Runtime.Rendering
             }
         }
 
+        private static readonly int CloudShadowTexId = Shader.PropertyToID("_CloudShadowTex");
+
+        private void UpgradeGlobalShaderTextures()
+        {
+            Texture tex = Shader.GetGlobalTexture(CloudShadowTexId);
+            if (tex == null || tex.width != 4 || tex.height != 4) return;
+            string texName = tex.name;
+            if (string.IsNullOrEmpty(texName)) return;
+            if (!_index.TryGetValue(texName, out PackEntry entry)) return;
+            Texture2D upgraded = GetOrDecode(texName, entry, tex.wrapMode);
+            if (upgraded != null)
+            {
+                Shader.SetGlobalTexture(CloudShadowTexId, upgraded);
+                _swappedMaterialSlots++;
+            }
+        }
+
         private void EnqueueUpgrades()
         {
             if (!_packLoaded) return;
-            Renderer[] renderers = FindObjectsByType<Renderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            UpgradeGlobalShaderTextures();
+            Renderer[] renderers = FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            if (_pendingDeferredScans == 0 && renderers.Length == _lastRendererCount && _upgradeQueue.Count == 0)
+            {
+                return;
+            }
+            _lastRendererCount = renderers.Length;
             for (int r = 0; r < renderers.Length; r++)
             {
                 Renderer rend = renderers[r];
@@ -224,19 +255,22 @@ namespace Ldoe.Runtime.Rendering
                     Material mat = mats[m];
                     if (mat == null) continue;
                     int matId = mat.GetInstanceID();
-                    if (_scannedMaterials.Contains(matId)) continue;
-                    _scannedMaterials.Add(matId);
-                    CollectMaterialUpgrades(mat);
+                    if (_cleanMaterials.Contains(matId)) continue;
+                    if (CollectMaterialUpgrades(mat))
+                    {
+                        _cleanMaterials.Add(matId);
+                    }
                 }
             }
         }
 
-        private void CollectMaterialUpgrades(Material mat)
+        private bool CollectMaterialUpgrades(Material mat)
         {
-            for (int i = 0; i < TexPropIds.Length; i++)
+            int[] propIds = GetShaderTexturePropIds(mat);
+            bool anyQueued = false;
+            for (int i = 0; i < propIds.Length; i++)
             {
-                int pid = TexPropIds[i];
-                if (!mat.HasProperty(pid)) continue;
+                int pid = propIds[i];
                 Texture tex = mat.GetTexture(pid);
                 if (tex == null) continue;
                 if (tex.width != 4 || tex.height != 4) continue;
@@ -252,6 +286,7 @@ namespace Ldoe.Runtime.Rendering
                 }
                 else
                 {
+                    anyQueued = true;
                     _upgradeQueue.Enqueue(new PendingUpgrade
                     {
                         Mat = mat,
@@ -262,6 +297,7 @@ namespace Ldoe.Runtime.Rendering
                     });
                 }
             }
+            return !anyQueued;
         }
 
         private Texture2D GetOrDecode(string texName, PackEntry entry, TextureWrapMode wrapMode)

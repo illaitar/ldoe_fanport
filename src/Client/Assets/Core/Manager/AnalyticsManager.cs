@@ -65,7 +65,8 @@ namespace Assets.Core.Manager
         private const string LastRegionalSideQuestId = "analytics_last_regional_side_quest";
         private const string LastRegionalSideQuestTaskId = "analytics_last_regional_side_quest_task";
         private const string NullPointOfInterestId = "NULL";
-        private readonly string _performanceUrl = "https://stats.ldoe.kefir.games/stats/rustz_perfomance_log";
+        // LDOE_PATCH: strip remote Kefir telemetry endpoint
+        private readonly string _performanceUrl = string.Empty;
         private GameManager _manager;
         private static string _devToDevDeviceId;
         private static int _devToDevDeviceIdHash;
@@ -205,10 +206,7 @@ namespace Assets.Core.Manager
         // PORTED_RVA: 0x576f948
         private void TryStartBattleStatisticsPing()
         {
-            if (_battleStatisticsEnabled && IsInitialized && _battleStatisticsPing == null)
-            {
-                _battleStatisticsPing = Manager.StartCoroutine(BattleStatisticsPing());
-            }
+            // LDOE_PATCH: disable periodic remote UDP telemetry ping in offline mode
         }
 
         // PORTED_RVA: 0x576f9b0
@@ -1042,7 +1040,8 @@ namespace Assets.Core.Manager
             {
                 { "json", JSON.ToJSON(payload) }
             };
-            if (_manager != null)
+            // LDOE_PATCH: skip remote performance POST in offline mode
+            if (!string.IsNullOrEmpty(_performanceUrl) && _manager != null)
             {
                 _manager.RequestManager.SendPostRequest(0f, _performanceUrl, "", postParams, null, null, false);
             }
@@ -1051,34 +1050,18 @@ namespace Assets.Core.Manager
         // PORTED_RVA: 0x577133c
         public void DisconnectEvent()
         {
-            string id = _manager == null || _manager.GameSessionManager.UidSocket == null
-                ? ""
-                : _manager.GameSessionManager.UidSocket;
-            Dictionary<string, object> payload = new Dictionary<string, object>
-            {
-                { "category", "disconnect" },
-                { "id", id }
-            };
-            Dictionary<string, string> postParams = new Dictionary<string, string>
-            {
-                { "json", JSON.ToJSON(payload) }
-            };
-            if (_manager != null)
-            {
-                _manager.RequestManager.SendPostRequest(0f, _performanceUrl, "", postParams, null, null, false);
-            }
+            // LDOE_PATCH: skip remote disconnect telemetry POST in offline mode
         }
 
         // PORTED_RVA: 0x5771e50
         public void EnqueueDevToDevEvent(string category, string action, string label, int value, string subLabel = "", IDictionary<string, object> additionalFields = null)
         {
-            EnqueueDevToDevEvent(category, action, label, value, 0L, subLabel, additionalFields);
+            // LDOE_PATCH: short-circuit DevToDev analytics allocations in offline mode
         }
 
         // PORTED_RVA: 0x5774aec
         private void EnqueueDevToDevEvent(string category, string action, string label, int value, long ts, string subLabel = "", IDictionary<string, object> additionalFields = null)
         {
-            SendDevToDevEvent(category, action, label, value, ts, subLabel, additionalFields ?? global::Extensions.EmptyRaw.Default);
         }
 
         // PORTED_RVA: 0x5774bd0
@@ -1104,8 +1087,7 @@ namespace Assets.Core.Manager
         // PORTED_RVA: 0x5774d1c
         public void SendPlayerInventory()
         {
-            string[] inventoryForSend = _manager.Player.InventoryDB.GetJSONStrings(10);
-            _manager.StartCoroutine(PagedSendPlayerInventory(inventoryForSend));
+            // LDOE_PATCH: skip offline inventory telemetry serialization coroutine
         }
 
         // PORTED_RVA: 0x5774dfc
@@ -1131,13 +1113,7 @@ namespace Assets.Core.Manager
         // PORTED_RVA: 0x5774eac
         public void SendInitEvents()
         {
-            foreach (InitAnalyticsDescription description in _manager.References.InitAnalytics.Values)
-            {
-                if (!description.SendManual)
-                {
-                    SendInitEventAsync(description);
-                }
-            }
+            // LDOE_PATCH: skip offline init analytics fan-out
         }
 
         // PORTED_RVA: 0x5775020

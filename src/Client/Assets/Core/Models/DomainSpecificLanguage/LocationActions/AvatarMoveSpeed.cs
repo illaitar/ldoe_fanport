@@ -25,7 +25,8 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions
             }
 
             character.SetDpadSpeed(MoveBlend * actionBlend);
-            return Speed * character.CurrentDpadSpeed;
+            // LDOE_PATCH: Apply non-persistent runtime hit-stagger slow multiplier
+            return Speed * character.CurrentDpadSpeed * character.RuntimeHitSlowMultiplier;
         }
     }
 }

@@ -53,7 +53,8 @@ namespace Assets.Core.Models.DomainSpecificLanguage.LocationActions
             }
 
             Character.SetDpadSpeed(dpadSpeed);
-            return Character.CurrentDpadSpeed * Character.AvatarDescription.MoveSpeed * (float)Character.SpeedModifier.GetAmount();
+            // LDOE_PATCH: Apply non-persistent runtime hit-stagger slow multiplier
+            return Character.CurrentDpadSpeed * Character.AvatarDescription.MoveSpeed * (float)Character.SpeedModifier.GetAmount() * Character.RuntimeHitSlowMultiplier;
         }
     }
 }

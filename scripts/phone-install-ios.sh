@@ -60,7 +60,16 @@ set_plist "CFBundleDisplayName" string "Last Day on Earth"
 set_plist "CFBundleVersion" string "$N"
 echo "[ios-install] Patched Info.plist (120Hz ProMotion + Documents sharing + build $N)"
 
-# Optional Apple HW HEIC -> Metal GPU ASTC texture packing (shrinks iOS bundle 400-500 MB!)
+# Compress 35 MB refs.dec -> 3.5 MB refs.dec.gz inside exported iOS bundle (decompressed once on first launch in ~25ms)
+REFS_DEC="$XCODE_DIR/Data/Raw/refs/ba639bf1d655ab47edd76b26087c113e.refs.dec"
+if [ -f "$REFS_DEC" ]; then
+  gzip -6 -c "$REFS_DEC" > "${REFS_DEC}.gz.tmp"
+  mv "${REFS_DEC}.gz.tmp" "${REFS_DEC}.gz"
+  rm -f "$REFS_DEC"
+  echo "[ios-install] Compressed refs.dec -> refs.dec.gz ($(du -h "${REFS_DEC}.gz" | awk '{print $1}'), saved ~31 MB)"
+fi
+
+# Optional Apple HW HEIC -> Metal GPU ASTC texture packing (shrinks iOS bundle 130+ MB!)
 if [ "${LDOE_PACK_HEIC:-0}" = "1" ] && [ -d "$XCODE_DIR/Data/Raw/aa/iOS" ]; then
   REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
   if [ -x "$REPO_ROOT/artifacts/tools_venv/bin/python" ] && [ -x "$REPO_ROOT/artifacts/metal_tex/ldoetex_packer" ]; then
@@ -88,31 +97,92 @@ if [ "${LDOE_DEV_BUILD:-0}" = "1" ]; then
     "ENABLE_BITCODE=NO"
     "COMPILER_INDEX_STORE_ENABLE=NO"
   )
+else
+  EXTRA_XCODE_FLAGS+=(
+    "DEAD_CODE_STRIPPING=YES"
+    "COMPILER_INDEX_STORE_ENABLE=NO"
+  )
 fi
 JOBS=$(sysctl -n hw.ncpu 2>/dev/null || echo 8)
 
-# Optional ccache acceleration for Unity IL2CPP C++ compilation (3-8x faster incremental Xcode builds)
+# Guard against Unity append-mode Xcode export duplicating buildPhases (e.g. GameAssembly Run Script)
+PBXPROJ="$XCODE_DIR/Unity-iPhone.xcodeproj/project.pbxproj"
+if [ -f "$PBXPROJ" ]; then
+  python3 - "$PBXPROJ" <<'PY'
+import re, sys
+p = sys.argv[1]
+txt = open(p, encoding="utf-8").read()
+def dedup_phases(m):
+    seen = set()
+    out = []
+    for line in m.group(2).splitlines(True):
+        key = line.strip()
+        if key and key in seen:
+            continue
+        if key:
+            seen.add(key)
+        out.append(line)
+    return m.group(1) + "".join(out) + m.group(3)
+new_txt = re.sub(r"(buildPhases\s*=\s*\(\n)([\s\S]*?)(\n\s*\);)", dedup_phases, txt)
+if new_txt != txt:
+    open(p, "w", encoding="utf-8").write(new_txt)
+    print("[ios-install] Deduplicated duplicate buildPhases in project.pbxproj")
+PY
+fi
+
+# Optional ccache acceleration for Unity IL2CPP C++ compilation (5-15x faster incremental Xcode builds)
 if [ "${LDOE_NO_CCACHE:-0}" != "1" ] && command -v ccache >/dev/null 2>&1; then
-  CCACHE_BIN="/tmp/ldoe_ccache_bin"
-  mkdir -p "$CCACHE_BIN"
-  cat << 'EOF' > "$CCACHE_BIN/clang-ccache"
+  REAL_TC="$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain"
+  CCACHE_TC="/tmp/ldoe_ccache_toolchain"
+  if [ -x "$REAL_TC/usr/bin/clang++" ]; then
+    mkdir -p "$CCACHE_TC/usr/bin"
+    for sub in include lib libexec share; do
+      [ -e "$REAL_TC/usr/$sub" ] && [ ! -e "$CCACHE_TC/usr/$sub" ] && ln -s "$REAL_TC/usr/$sub" "$CCACHE_TC/usr/$sub"
+    done
+    for tool in "$REAL_TC/usr/bin/"*; do
+      tname="$(basename "$tool")"
+      if [ "$tname" = "clang" ] || [ "$tname" = "clang++" ]; then
+        continue
+      fi
+      [ ! -e "$CCACHE_TC/usr/bin/$tname" ] && ln -s "$tool" "$CCACHE_TC/usr/bin/$tname"
+    done
+    cat << EOF > "$CCACHE_TC/usr/bin/clang"
 #!/bin/sh
-export CCACHE_MAXSIZE="${CCACHE_MAXSIZE:-10G}"
-export CCACHE_SLOPPINESS="${CCACHE_SLOPPINESS:-pch_defines,time_macros,clang_index_store,include_file_mtime}"
-exec ccache /usr/bin/clang "$@"
+export CCACHE_MAXSIZE="\${CCACHE_MAXSIZE:-15G}"
+export CCACHE_NOHASHDIR=1
+export CCACHE_BASEDIR="$XCODE_DIR"
+export CCACHE_SLOPPINESS="\${CCACHE_SLOPPINESS:-pch_defines,time_macros,clang_index_store,include_file_mtime}"
+exec "$(command -v ccache)" "$REAL_TC/usr/bin/clang" "\$@"
 EOF
-  cat << 'EOF' > "$CCACHE_BIN/clang++-ccache"
+    cat << EOF > "$CCACHE_TC/usr/bin/clang++"
 #!/bin/sh
-export CCACHE_MAXSIZE="${CCACHE_MAXSIZE:-10G}"
-export CCACHE_SLOPPINESS="${CCACHE_SLOPPINESS:-pch_defines,time_macros,clang_index_store,include_file_mtime}"
-exec ccache /usr/bin/clang++ "$@"
+export CCACHE_MAXSIZE="\${CCACHE_MAXSIZE:-15G}"
+export CCACHE_NOHASHDIR=1
+export CCACHE_BASEDIR="$XCODE_DIR"
+export CCACHE_SLOPPINESS="\${CCACHE_SLOPPINESS:-pch_defines,time_macros,clang_index_store,include_file_mtime}"
+exec "$(command -v ccache)" "$REAL_TC/usr/bin/clang++" "\$@"
 EOF
-  chmod +x "$CCACHE_BIN/clang-ccache" "$CCACHE_BIN/clang++-ccache"
-  EXTRA_XCODE_FLAGS+=(
-    "CC=$CCACHE_BIN/clang-ccache"
-    "CXX=$CCACHE_BIN/clang++-ccache"
-  )
-  echo "[ios-install] ccache enabled ($(ccache --version | head -n 1))"
+    chmod +x "$CCACHE_TC/usr/bin/clang" "$CCACHE_TC/usr/bin/clang++"
+    # Point ONLY Unity's IL2CPP Bee Run-Script phase to the ccache toolchain wrapper (leaves Xcode ObjC/Metal/ld untouched).
+    python3 - "$XCODE_DIR/Unity-iPhone.xcodeproj/project.pbxproj" "$CCACHE_TC" << 'PYEOF'
+import sys, pathlib
+p = pathlib.Path(sys.argv[1])
+tc = sys.argv[2]
+txt = p.read_text(encoding="utf-8")
+marker = '--tool-chain-path=\\"$UNITY_TOOLCHAIN_DIR\\"'
+target = f'--tool-chain-path=\\"{tc}\\"'
+if marker in txt:
+    p.write_text(txt.replace(marker, target), encoding="utf-8")
+    print(f"[ios-install] Patched IL2CPP Bee phase to use ccache toolchain wrapper ({tc})")
+elif target in txt:
+    print(f"[ios-install] IL2CPP Bee phase already uses ccache toolchain wrapper ({tc})")
+PYEOF
+    EXTRA_XCODE_FLAGS+=(
+      "CC=$CCACHE_TC/usr/bin/clang"
+      "CXX=$CCACHE_TC/usr/bin/clang++"
+    )
+    echo "[ios-install] ccache enabled ($(ccache --version | head -n 1))"
+  fi
 fi
 
 build_app() {
@@ -145,6 +215,20 @@ fi
 
 APP=$(find "$DD/Build/Products/${XCODE_CFG}-iphoneos" "$DD/Build/Products/Release-iphoneos" -maxdepth 1 -name "*.app" -print -quit 2>/dev/null || true)
 [ -n "$APP" ] && [ -d "$APP" ] || { echo "ERROR: Built .app not found in $DD/Build/Products/"; exit 1; }
+
+# Strip ~127 MB of non-global IL2CPP symbols from UnityFramework in Release builds and cleanly re-sign
+UFW="$APP/Frameworks/UnityFramework.framework/UnityFramework"
+if [ "${LDOE_DEV_BUILD:-0}" != "1" ] && [ -f "$UFW" ]; then
+  SIGN_ID=$(codesign -dvv "$APP" 2>&1 | sed -n 's/^Authority=//p' | head -n 1 || true)
+  if [ -n "$SIGN_ID" ]; then
+    BEFORE_UFW=$(du -sh "$UFW" | awk '{print $1}')
+    strip -S -x "$UFW"
+    AFTER_UFW=$(du -sh "$UFW" | awk '{print $1}')
+    codesign --force --sign "$SIGN_ID" --timestamp=none "$APP/Frameworks/UnityFramework.framework"
+    codesign --force --sign "$SIGN_ID" --timestamp=none --preserve-metadata=entitlements "$APP"
+    echo "[ios-install] Stripped UnityFramework: $BEFORE_UFW -> $AFTER_UFW (re-signed with $SIGN_ID)"
+  fi
+fi
 echo "[ios-install] Built app: $APP ($(du -sh "$APP" | awk '{print $1}'))"
 
 codesign --verify --deep --strict "$APP"

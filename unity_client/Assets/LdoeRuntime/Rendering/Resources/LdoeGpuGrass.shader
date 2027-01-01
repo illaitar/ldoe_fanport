@@ -9,11 +9,11 @@ Shader "Hidden/Ldoe/GpuGrass"
 {
     Properties
     {
-        _RootColor ("Fallback Root Color", Color) = (0.16, 0.22, 0.10, 1)
-        _MidColor  ("Fallback Mid Color", Color)  = (0.27, 0.35, 0.15, 1)
-        _TipColor  ("Fallback Tip Color", Color)  = (0.41, 0.47, 0.21, 1)
-        _DryColor  ("Dry Straw Color", Color)     = (0.44, 0.39, 0.20, 1)
-        _WindParams ("Wind Params (speed, strength, freq, gust)", Vector) = (1.65, 0.17, 0.26, 0.45)
+        _RootColor ("Fallback Root Color", Color) = (0.12, 0.15, 0.08, 1)
+        _MidColor  ("Fallback Mid Color", Color)  = (0.20, 0.24, 0.12, 1)
+        _TipColor  ("Fallback Tip Color", Color)  = (0.29, 0.31, 0.16, 1)
+        _DryColor  ("Dry Straw Color", Color)     = (0.34, 0.30, 0.17, 1)
+        _WindParams ("Wind Params (speed, strength, freq, gust)", Vector) = (1.35, 0.13, 0.24, 0.38)
     }
 
     SubShader
@@ -65,6 +65,7 @@ Shader "Hidden/Ldoe/GpuGrass"
                 float _FadeStartDist;
                 float _FadeEndDist;
                 float4 _CameraFocusWS;
+                half4 _CapturedAmbientSky;
             CBUFFER_END
 
             half4 _BorderColor;
@@ -75,6 +76,8 @@ Shader "Hidden/Ldoe/GpuGrass"
             float _LocationChunkSize;
             half3 _SunLightColor;
             half3 _SunLightData;
+            half4 _TorchColor;
+            float4 _TorchLightPosition;
 
             float4 _LdoeGrassInteractors[8];
             int _LdoeGrassInteractorCount;
@@ -107,7 +110,7 @@ Shader "Hidden/Ldoe/GpuGrass"
                 float bendMask = t * t;
                 float arch = inst.variation.y; // [0..1] botanical archetype selector
 
-                // Sample exact rendered ground color directly underneath this tuft!
+                // Sample shadow-free, sun-free terrain color map and divide out capture-time ambientSky -> pure unlit albedo!
                 half3 groundCol = _MidColor.rgb;
                 float dirtHeightScale = 1.0;
                 if (_HasGroundColorMap > 0.5)
@@ -116,10 +119,12 @@ Shader "Hidden/Ldoe/GpuGrass"
                     half4 sampled = SAMPLE_TEXTURE2D_LOD(_LdoeGroundColorTex, sampler_LdoeGroundColorTex, gUV, 0);
                     if (sampled.a > 0.1h)
                     {
-                        groundCol = sampled.rgb;
-                        // Automatically shorten grass on brownish dirt/stone edges vs lush green patches
-                        float greenSignal = saturate((float)(groundCol.g - groundCol.r * 0.88h) * 8.0 + 0.45);
-                        dirtHeightScale = lerp(0.45, 1.12, greenSignal);
+                        half3 capAmb = max(_CapturedAmbientSky.rgb, half3(0.03h, 0.03h, 0.03h));
+                        groundCol = saturate(sampled.rgb / capAmb);
+                        // Wide smooth feathering: taper smoothly to tiny wispy sprigs on brown dirt/road edges
+                        float greenDiff = (float)(groundCol.g - groundCol.r * 0.90h);
+                        float greenSignal = smoothstep(-0.04, 0.13, greenDiff);
+                        dirtHeightScale = lerp(0.24, 1.14, greenSignal);
                     }
                 }
 
@@ -192,41 +197,48 @@ Shader "Hidden/Ldoe/GpuGrass"
                 output.positionWS = posWS;
                 output.positionCS = TransformWorldToHClip(posWS);
 
-                half3 normWS = normalize(lerp(half3(0.0h, 1.0h, 0.0h), (half3)normalize(rotNorm), 0.48h));
+                // Upward normal transfer (BotW / Ghost of Tsushima): cohesive painterly shading without harsh triangle faceting
+                half3 normWS = normalize(lerp(half3(0.0h, 1.0h, 0.0h), (half3)normalize(rotNorm), 0.26h));
                 output.normalWS = normWS;
 
-                // Ground-matched color gradient:
-                //   Root blends directly into the exact terrain texture underneath!
-                //   Mid & Tip lift naturally in value & subtle hue shift, plus dry straw / seed-head variety.
-                half3 baseRoot = (_HasGroundColorMap > 0.5)
-                    ? (groundCol * 0.90h)
-                    : _RootColor.rgb;
-                half3 baseMid = (_HasGroundColorMap > 0.5)
-                    ? (groundCol * half3(1.06h, 1.16h, 0.96h))
-                    : _MidColor.rgb;
-                half3 baseTip = (_HasGroundColorMap > 0.5)
-                    ? (groundCol * half3(1.32h, 1.40h, 1.10h))
-                    : _TipColor.rgb;
-
-                half3 colLow = lerp(baseRoot, baseMid, saturate((half)t * 1.9h));
-                half3 colFull = lerp(colLow, baseTip, saturate(((half)t - 0.36h) * 1.65h));
-
-                // Dry golden-straw tint on tall/dry clusters
-                half dryWeight = saturate(((half)arch - 0.58h) * 1.35h);
-                half3 dryTint = lerp(baseRoot, _DryColor.rgb * 1.12h, (half)t);
-                colFull = lerp(colFull, dryTint, dryWeight * 0.60h);
-
-                // Subtle dry wheat / pale wildflower seed tips on the tallest ~10% of tufts (on highest blade tips only)
-                if (arch > 0.90 && input.uv.x > 0.85 && t > 0.72)
+                // Calibrated post-apocalyptic palette matched 1:1 to terrain brightness:
+                //   Gentle -14% desaturation (natural olive, never neon and never dark smudges)
+                half3 mutedGround = groundCol;
+                if (_HasGroundColorMap > 0.5)
                 {
-                    half seedBlend = saturate(((half)t - 0.72h) * 3.5h);
-                    half3 seedCol = lerp(half3(0.66h, 0.60h, 0.34h), half3(0.74h, 0.70h, 0.48h), (half)frac(inst.variation.x));
-                    colFull = lerp(colFull, seedCol, seedBlend * 0.65h);
+                    half luma = dot(groundCol, half3(0.299h, 0.587h, 0.114h));
+                    mutedGround = lerp(half3(luma, luma, luma), groundCol, 0.86h);
                 }
 
-                // Per-blade shade jitter (gives crisp individual blade separation) + soft root AO
-                colFull *= lerp(0.84h, 1.10h, (half)input.uv.x);
-                half rootAo = lerp(0.74h, 1.0h, saturate((half)t * 1.65h));
+                half3 baseRoot = (_HasGroundColorMap > 0.5)
+                    ? (mutedGround * 0.90h)
+                    : _RootColor.rgb;
+                half3 baseMid = (_HasGroundColorMap > 0.5)
+                    ? (mutedGround * half3(1.02h, 1.04h, 0.96h))
+                    : _MidColor.rgb;
+                half3 baseTip = (_HasGroundColorMap > 0.5)
+                    ? (mutedGround * half3(1.10h, 1.12h, 0.98h))
+                    : _TipColor.rgb;
+
+                half3 colLow = lerp(baseRoot, baseMid, saturate((half)t * 1.85h));
+                half3 colFull = lerp(colLow, baseTip, saturate(((half)t - 0.36h) * 1.60h));
+
+                // Voronoi clump personality: subtle shifts toward dry ochre/straw wasteland patches
+                half dryWeight = saturate(((half)arch - 0.50h) * 1.35h);
+                half3 dryTint = lerp(baseRoot, _DryColor.rgb * 1.08h, (half)t);
+                colFull = lerp(colFull, dryTint, dryWeight * 0.48h);
+
+                // Subtle dry reed/wheat tips on tallest ~8% of dry clumps
+                if (arch > 0.91 && input.uv.x > 0.84 && t > 0.74)
+                {
+                    half seedBlend = saturate(((half)t - 0.74h) * 3.6h);
+                    half3 seedCol = lerp(half3(0.54h, 0.50h, 0.30h), half3(0.60h, 0.56h, 0.36h), (half)frac(inst.variation.x));
+                    colFull = lerp(colFull, seedCol, seedBlend * 0.50h);
+                }
+
+                // Soft per-blade shade separation + gentle root AO (keeps grass matched to terrain exposure)
+                colFull *= lerp(0.90h, 1.08h, (half)input.uv.x);
+                half rootAo = lerp(0.84h, 1.0h, saturate((half)t * 1.65h));
                 output.colorData = half4(colFull * rootAo, (half)t);
 
                 // Native LDOE lighting (note: when _HasGroundColorMap is active, groundCol already carries baked terrain albedo;
@@ -261,23 +273,24 @@ Shader "Hidden/Ldoe/GpuGrass"
                 half3 albedo = input.colorData.rgb;
                 half t = input.colorData.a;
 
-                half3 lighting = input.sunAndFog.rgb * shadow + (half3)unity_AmbientSky.rgb;
-                // When sampling rendered terrain color (which already includes lit ground diffuse), blend softly with live shadow!
-                half3 col;
-                if (_HasGroundColorMap > 0.5)
+                // Live dynamic torch/campfire light (same globals as Terrain.shader)
+                half3 torchTerm = half3(0.0h, 0.0h, 0.0h);
+                if (_TorchColor.a > 0.001h)
                 {
-                    half shadowVis = lerp(0.56h, 1.05h, shadow);
-                    col = albedo * shadowVis;
-                }
-                else
-                {
-                    col = albedo * lighting;
+                    float3 toTorch = input.positionWS - _TorchLightPosition.xyz;
+                    float torchRad = max(_TorchLightPosition.w, 0.01);
+                    float tAtten = saturate(1.0 - dot(toTorch, toTorch) / (torchRad * torchRad));
+                    torchTerm = _TorchColor.rgb * (half)(tAtten * tAtten) * _TorchColor.a;
                 }
 
-                // Subtle sunlit tip translucency + wind crest sheen
-                half3 sunCol = (dot(_SunLightColor, _SunLightColor) > 0.001h) ? _SunLightColor : half3(1.0h, 0.96h, 0.88h);
-                half tipGlow = t * t * (0.10h + 0.14h * input.gustCrest) * (0.30h + 0.70h * shadow);
-                col += albedo * sunCol * tipGlow;
+                // Exact live Terrain.shader illumination (adapts 1:1 to day, dusk, night, rain, shadows & torch!)
+                half3 directTerm = input.sunAndFog.rgb * shadow;
+                half3 lighting = directTerm + (half3)unity_AmbientSky.rgb + torchTerm;
+                half3 col = albedo * lighting;
+
+                // Subtle sunlit tip sheen strictly proportional to live direct sunlight (0 glow at night or in shadow!)
+                half tipGlow = t * t * (0.05h + 0.06h * input.gustCrest);
+                col += albedo * directTerm * tipGlow;
 
                 #if defined(FOG)
                     col = lerp(_FogColor.rgb, col, input.sunAndFog.a);

@@ -29,7 +29,8 @@ namespace Assets.Core.Game.News
         // PORTED_RVA: 0x487977c
         public static string GetHostUrl()
         {
-            return "http://news.ldoe.kefir.games/";
+            // LDOE_PATCH: strip remote Kefir news host URL
+            return string.Empty;
         }
 
         // PORTED_RVA: 0x4879be0

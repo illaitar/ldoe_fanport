@@ -80,7 +80,8 @@ namespace Utils
         {
             _saveReset = true;
             _config = global::Kefir.AppConfig.Local;
-            _remoteConfigUrl = "http://stage.ldoe.kefirgames.ru/static/develop/ldoez_config.json.gz";
+            // LDOE_PATCH: strip remote staging config URL
+            _remoteConfigUrl = "";
             _useTestPaymentsProvider = true;
             _customDTDHashId = -1;
             _testISOCurrencyCode = "RUB";

@@ -58,15 +58,9 @@ namespace Assets.Core.Game.Scenes
         // PORTED_RVA: 0x48288e8
         public static async IAwaiter<Unit> LoadStartSceneAsync(float kefirLogoShowTimeout)
         {
-            float startTime = Time.realtimeSinceStartup;
-            AsyncOperationHandle<SceneInstance> kefirLogoHandle = Addressables.LoadSceneAsync("KefirLogo", LoadSceneMode.Additive, true, 100);
+            // LDOE_PATCH: skip KefirLogo intro scene completely (faster boot + zero third-party branding)
             AsyncOperationHandle<SceneInstance> startHandle = Addressables.LoadSceneAsync("Start", LoadSceneMode.Single, false, 100);
-            await Task.WhenAll(kefirLogoHandle.Task, startHandle.Task).ContinueInMainThread();
-            if (Time.realtimeSinceStartup - startTime < kefirLogoShowTimeout)
-            {
-                await PlayKefirLogoAsync(kefirLogoHandle);
-            }
-
+            await startHandle.Task.ContinueInMainThread();
             ActivateStartSceneAsync(startHandle);
             return Unit.unit;
         }

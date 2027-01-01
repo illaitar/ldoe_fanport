@@ -37,84 +37,26 @@ namespace Utils.Runtime
         // PORTED_RVA: 0x9e78d80
         public static bool CheckSignature()
         {
-            try
-            {
-                using (global::UnityEngine.AndroidJavaClass unityPlayer = new global::UnityEngine.AndroidJavaClass("com.unity3d.player.UnityPlayer"))
-                {
-                    global::UnityEngine.AndroidJavaObject currentActivity = unityPlayer.GetStatic<global::UnityEngine.AndroidJavaObject>("currentActivity");
-                    global::UnityEngine.AndroidJavaClass cheaterChecker = new global::UnityEngine.AndroidJavaClass("com.kefirgames.cheaterchecker.CheaterChecker");
-                    string[] signatures = cheaterChecker.CallStatic<string[]>("getSignatures", currentActivity);
-                    bool valid = false;
-                    for (int i = 0; i < signatures.Length; i++)
-                    {
-                        string signature = signatures[i];
-                        if (signature.Length > 0)
-                        {
-                            valid |= signature.ToLower().Equals("0809610b34e143abc785d5f9fbebc4a41d45e3fece9b23c64d14a98018c3c09e", global::System.StringComparison.OrdinalIgnoreCase);
-                        }
-                    }
-                    return valid;
-                }
-            }
-            catch (global::System.Exception)
-            {
-                return true;
-            }
+            // LDOE_PATCH: skip Android Kefir anti-cheat JNI probe on standalone/iOS
+            return true;
         }
 
         // PORTED_RVA: 0x9e79178
         public static string CheckActivity()
         {
-            try
-            {
-                using (global::UnityEngine.AndroidJavaClass unityPlayer = new global::UnityEngine.AndroidJavaClass("com.unity3d.player.UnityPlayer"))
-                {
-                    global::UnityEngine.AndroidJavaObject currentActivity = unityPlayer.GetStatic<global::UnityEngine.AndroidJavaObject>("currentActivity");
-                    global::UnityEngine.AndroidJavaClass cheaterChecker = new global::UnityEngine.AndroidJavaClass("com.kefirgames.cheaterchecker.CheaterChecker");
-                    return cheaterChecker.CallStatic<string>("GetActivities", currentActivity);
-                }
-            }
-            catch (global::System.Exception)
-            {
-                return "";
-            }
+            return "";
         }
 
         // PORTED_RVA: 0x9e794c0
         public static bool CheckRooted()
         {
-            try
-            {
-                using (global::UnityEngine.AndroidJavaClass unityPlayer = new global::UnityEngine.AndroidJavaClass("com.unity3d.player.UnityPlayer"))
-                {
-                    global::UnityEngine.AndroidJavaObject currentActivity = unityPlayer.GetStatic<global::UnityEngine.AndroidJavaObject>("currentActivity");
-                    global::UnityEngine.AndroidJavaClass cheaterChecker = new global::UnityEngine.AndroidJavaClass("com.kefirgames.cheaterchecker.CheaterChecker");
-                    return cheaterChecker.CallStatic<bool>("CheckRooted", currentActivity, null, null);
-                }
-            }
-            catch (global::System.Exception)
-            {
-                return false;
-            }
+            return false;
         }
 
         // PORTED_RVA: 0x9e797fc
         public static bool CheckCheaterAppInstalled()
         {
-            try
-            {
-                using (global::UnityEngine.AndroidJavaClass unityPlayer = new global::UnityEngine.AndroidJavaClass("com.unity3d.player.UnityPlayer"))
-                {
-                    global::UnityEngine.AndroidJavaObject currentActivity = unityPlayer.GetStatic<global::UnityEngine.AndroidJavaObject>("currentActivity");
-                    global::UnityEngine.AndroidJavaClass cheaterChecker = new global::UnityEngine.AndroidJavaClass("com.kefirgames.cheaterchecker.CheaterChecker");
-                    string result = cheaterChecker.CallStatic<string>("IsCheaterAppInstalled", currentActivity, new string[] { "org.cheatengine.cegui" });
-                    return result.Length > 0;
-                }
-            }
-            catch (global::System.Exception)
-            {
-                return false;
-            }
+            return false;
         }
 
         // PORTED_RVA: 0x9e79bec

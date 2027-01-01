@@ -227,6 +227,8 @@ namespace Assets.Core.Models.Characters
         public bool CanUse => _canUse.GetAmount() > 0.0;
 
         public float CurrentSpeed { get; private set; }
+        // LDOE_PATCH: Non-persistent runtime hit-stagger slow multiplier (enemies only, never saved)
+        public float RuntimeHitSlowMultiplier { get; set; } = 1f;
         public Selection<ILocationObject> EnemyTarget { get; }
         public Selection<ILocationObject> UseTarget { get; }
         public Selection<ILocationObject> CurrentTarget { get; }
@@ -1702,7 +1704,8 @@ namespace Assets.Core.Models.Characters
         // PORTED_RVA: 0x5e472f8
         public float GetSpeed()
         {
-            return CurrentDpadSpeed * AvatarDescription.MoveSpeed * (float)SpeedModifier.GetAmount();
+            // LDOE_PATCH: Apply non-persistent hit-stagger slow multiplier
+            return CurrentDpadSpeed * AvatarDescription.MoveSpeed * (float)SpeedModifier.GetAmount() * RuntimeHitSlowMultiplier;
         }
 
         // PORTED_RVA: 0x5e40d30

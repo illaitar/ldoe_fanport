@@ -1097,8 +1097,90 @@ def cmd_mac(args: argparse.Namespace) -> int:
         return run_cmd(cmd, env=env)
 
 
+def _compute_ios_asset_fingerprints() -> tuple[str, str]:
+    """Fast stat-based fingerprints for Addressables inputs and non-script player assets (~0.2s)."""
+    import hashlib
+    aa_hasher = hashlib.sha256()
+    player_hasher = hashlib.sha256()
+    assets_root = UNITY_PROJECT / "Assets"
+    skip_top = {"LdoeDev", "LdoeTests", "Plugins"}
+    script_exts = {".cs", ".asmdef", ".dll", ".pdb", ".rsp", ".md"}
+
+    def walk_dir(d: Path, rel_prefix: str, target_hasher, is_content_addr: bool = False) -> None:
+        try:
+            entries = sorted(os.scandir(d), key=lambda e: e.name)
+        except OSError:
+            return
+        for ent in entries:
+            name = ent.name
+            if name.startswith("."):
+                continue
+            rel = f"{rel_prefix}/{name}" if rel_prefix else name
+            if ent.is_dir(follow_symlinks=False):
+                if not rel_prefix and name in skip_top:
+                    continue
+                if rel == "LdoeRuntime":
+                    # Only Resources/ under LdoeRuntime affects non-script player assets (shaders).
+                    res_sub = Path(ent.path) / "Rendering" / "Resources"
+                    if res_sub.is_dir():
+                        walk_dir(res_sub, "LdoeRuntime/Rendering/Resources", player_hasher, False)
+                    continue
+                walk_dir(Path(ent.path), rel, target_hasher, is_content_addr or (not rel_prefix and name == "ContentAddressable"))
+            elif ent.is_file(follow_symlinks=False):
+                low = name.lower()
+                if low.endswith(".meta"):
+                    base = low[:-5]
+                    ext = os.path.splitext(base)[1]
+                else:
+                    ext = os.path.splitext(low)[1]
+                if not is_content_addr and ext in script_exts:
+                    continue
+                try:
+                    st = ent.stat(follow_symlinks=False)
+                except OSError:
+                    continue
+                rec = f"{rel}|{st.st_size}|{st.st_mtime_ns}\n".encode("utf-8")
+                target_hasher.update(rec)
+                if rel.startswith("Resources/") or rel == "Scenes/Start.unity" or rel == "Scenes/Start.unity.meta":
+                    player_hasher.update(rec)
+
+    walk_dir(assets_root, "", aa_hasher, False)
+    proj_settings = UNITY_PROJECT / "ProjectSettings"
+    if proj_settings.is_dir():
+        walk_dir(proj_settings, "ProjectSettings", player_hasher, False)
+    return aa_hasher.hexdigest(), player_hasher.hexdigest()
+
+
 def cmd_ios(args: argparse.Namespace) -> int:
-    if args.export_only:
+    use_ios_ws = UNITY_IOS_PROJECT.exists() and (UNITY_IOS_PROJECT / "Library").exists()
+    target_project = UNITY_IOS_PROJECT if use_ios_ws else UNITY_PROJECT
+    xcode_out = Path(os.environ.get("LDOE_IOS_XCODE_OUT", "/tmp/ldoe_ios_xcode"))
+    cli_state_path = target_project / "Library/ldoe_fast_aa/iOS/cli_state.json"
+    aa_catalog_path = target_project / "Library/com.unity.addressables/aa/iOS/catalog.bin"
+
+    auto_export_only = False
+    auto_scripts_only = False
+    aa_fp = ""
+    player_fp = ""
+    if not args.full and not args.clean and os.environ.get("LDOE_FORCE_FULL_AA") != "1":
+        t_fp = time.perf_counter()
+        aa_fp, player_fp = _compute_ios_asset_fingerprints()
+        if not args.export_only and cli_state_path.exists() and aa_catalog_path.exists():
+            try:
+                prev_state = json.loads(cli_state_path.read_text(encoding="utf-8"))
+                if prev_state.get("aa_fp") == aa_fp:
+                    auto_export_only = True
+                    if prev_state.get("player_fp") == player_fp and (xcode_out / "Unity-iPhone.xcodeproj").exists():
+                        auto_scripts_only = True
+                    print(
+                        f"[ios-fast] Auto-detected code-only change in {time.perf_counter() - t_fp:.2f}s "
+                        f"(0 Addressables assets modified) -> ExportXcodeProjectOnly"
+                        f"{' + BuildScriptsOnly' if auto_scripts_only else ''}"
+                    )
+            except Exception:
+                pass
+
+    if args.export_only or auto_export_only:
         method = "Ldoe.Dev.Build.IosBuildPipeline.ExportXcodeProjectOnly"
     elif args.full:
         method = "Ldoe.Dev.Build.IosBuildPipeline.BuildAddressablesAndExportXcode"
@@ -1108,13 +1190,10 @@ def cmd_ios(args: argparse.Namespace) -> int:
     env: dict[str, str] = {"LDOE_IOS_BUILD_NUMBER": str(args.build_num)}
     if args.dev:
         env["LDOE_DEV_BUILD"] = "1"
-    if args.scripts_only:
+    if args.scripts_only or auto_scripts_only:
         env["LDOE_SCRIPTS_ONLY"] = "1"
     if args.clean:
         env["LDOE_IOS_CLEAN"] = "1"
-
-    use_ios_ws = UNITY_IOS_PROJECT.exists() and (UNITY_IOS_PROJECT / "Library").exists()
-    target_project = UNITY_IOS_PROJECT if use_ios_ws else UNITY_PROJECT
 
     if not use_ios_ws and not getattr(args, "no_daemon", False) and daemon_is_alive():
         print(f"[daemon] Running iOS export ({method})...")
@@ -1149,6 +1228,16 @@ def cmd_ios(args: argparse.Namespace) -> int:
         if rc != 0:
             print(f"[FAIL] Unity iOS export failed ({log_out})")
             return rc
+
+    # Record verified asset fingerprints after a successful Addressables+Xcode export.
+    if method != "Ldoe.Dev.Build.IosBuildPipeline.ExportXcodeProjectOnly" and aa_catalog_path.exists():
+        if not aa_fp:
+            aa_fp, player_fp = _compute_ios_asset_fingerprints()
+        cli_state_path.parent.mkdir(parents=True, exist_ok=True)
+        cli_state_path.write_text(
+            json.dumps({"aa_fp": aa_fp, "player_fp": player_fp, "ts": time.time()}, indent=2),
+            encoding="utf-8",
+        )
 
     if args.skip_install:
         return 0

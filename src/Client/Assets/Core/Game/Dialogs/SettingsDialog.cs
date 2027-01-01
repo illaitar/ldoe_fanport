@@ -73,10 +73,19 @@ namespace Assets.Core.Game.Dialogs
             Container.KeyboardSettingsDoubleToggle.ChangeState += OnExternalInputSettingEnabled;
             Manager.InputController.KeyboardEnabled += OnKeyboardEnabled;
             Container.NotificationsButton.onClick.AddListener(OnNotificationsButtonClick);
-            int systemMemorySize = SystemInfo.systemMemorySize;
-            _newsActive = systemMemorySize > 1099;
-            Container.NewsButtonGo.SetSafeActive(systemMemorySize >= 1100 && Manager.EnableNewsButton);
+            // LDOE_PATCH: hide third-party Kefir/online/social/legal UI in standalone offline Settings
+            _newsActive = false;
+            Container.NewsButtonGo.SetSafeActive(false);
             Container.NewsButton.onClick.AddListener(OnNewsButtonClick);
+            if (Container.LicenseButton != null) Container.LicenseButton.gameObject.SetActive(false);
+            if (Container.TermsAndPrivacyButton != null) Container.TermsAndPrivacyButton.gameObject.SetActive(false);
+            if (Container.NotificationsButton != null) Container.NotificationsButton.gameObject.SetActive(false);
+            if (Container.UIDButton != null) Container.UIDButton.gameObject.SetActive(false);
+            if (Container.DiscordButton != null) Container.DiscordButton.gameObject.SetActive(false);
+            if (Container.VkontakteButton != null) Container.VkontakteButton.gameObject.SetActive(false);
+            if (Container.FacebookButton != null) Container.FacebookButton.gameObject.SetActive(false);
+            if (Container.DevBlogButton != null) Container.DevBlogButton.gameObject.SetActive(false);
+            if (Container.SocialButtonsState != null) Container.SocialButtonsState.gameObject.SetActive(false);
             if (Container.Recording != null)
             {
                 Container.Recording.Init(Manager);
@@ -151,9 +160,11 @@ namespace Assets.Core.Game.Dialogs
         // PORTED_RVA: 0x4d32340
         protected override void Localize()
         {
-            string termTranslation = LocalizationManager.GetTermTranslation("ui_settings_dialog_server_name");
-            string text = Manager.RequestManager?.BtlConnection?.UdpHost?.UdpBattleWrapper?.Statistic?.Cluster();
-            Container.ServerNameLabel.text = string.Format(termTranslation, string.IsNullOrEmpty(text) ? "Server 1" : text);
+            // LDOE_PATCH: display offline mode instead of online server name
+            if (Container.ServerNameLabel != null)
+            {
+                Container.ServerNameLabel.text = "Offline";
+            }
         }
 
         // PORTED_RVA: 0x4d31cb8

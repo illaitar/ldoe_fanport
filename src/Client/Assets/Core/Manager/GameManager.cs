@@ -220,6 +220,8 @@ namespace Assets.Core.Manager
             _gameLoader = new GameLoaderType(this);
             _cultureInfoInitializer.Init();
             SetStartUrls();
+            // LDOE_PATCH: begin refs.dec + SyncReferences background preload as early as Awake()
+            LoadReferencesStep.StartBackgroundPreload();
 
             TimersSystem = new TimersSystem(Context);
             RenderTexturePool.Activate();
@@ -282,10 +284,11 @@ namespace Assets.Core.Manager
 
         private async void Start()
         {
-            await AsyncExtensions.WaitForConditionAsync(() => _awakeCompleted);
-            await AsyncExtensions.WaitForFrames(1);
-            await CrashlyticsManager.WarmUp();
-            await AsyncExtensions.WaitForFrames(1);
+            // LDOE_PATCH: remove redundant Crashlytics warm-up & multi-frame stalls in offline standalone boot
+            if (!_awakeCompleted)
+            {
+                await AsyncExtensions.WaitForConditionAsync(() => _awakeCompleted);
+            }
             Context.KeyStore = await KeyStoreBuilder.BuildKeyStoreWrapper(Context.UidAuthAnalytics);
             StartTs = DateTime.Now;
             StartCoroutine(StartGame());
@@ -298,16 +301,13 @@ namespace Assets.Core.Manager
             GameSceneManager.OnSceneLoaded += OnSceneLoaded;
             LoadingScreensManager.DefaultScreen.SetVersionAtVeryStart(BundleVersionCode);
             LoadingScreensManager.DefaultScreen.SetLoadingInfoActive(false);
-            yield return Application.isBatchMode ? null : new WaitForEndOfFrame();
 
-            CrashlyticsManager.SetSystemLog("start_game");
+            // LDOE_PATCH: streamline offline boot queue (drop dead analytics & internet probe steps)
             _gameLoader.AddLoadStep(new GetDeviceIdStep(this, Context, Context.KeyStore));
-            _gameLoader.AddLoadStep(new GameLoadStartAnalyticsStep(this, Context));
             _gameLoader.AddLoadStep(new LockCryptoManagerStep(this, Context));
             _gameLoader.AddLoadStep(new FreezeSingleRequests(this, Context));
             _gameLoader.AddLoadStep(new AssetsLoadStep(this, Context));
             _gameLoader.AddLoadStep(new StartInitialStep(this, Context));
-            _gameLoader.AddLoadStep(new CheckInternetConnectionStep(this, Context));
             _gameLoader.AddLoadStep(new ConnectionInitializerStep(this, Context));
             _gameLoader.AddLoadStep(new LoadReferencesStep(this, Context));
             _gameLoader.AddLoadStep(new ApplyLocalizationPatchStep(this, Context));
@@ -319,8 +319,6 @@ namespace Assets.Core.Manager
             _gameLoader.AddLoadStep(new UnfreezeSingleRequests(this, Context));
             _gameLoader.AddLoadStep(new GameMechanicsInitializationStep(this, Context));
             _gameLoader.AddLoadStep(new UnlockCryptoManagerStep(this, Context));
-            _gameLoader.AddLoadStep(new GameLoadEndAnalyticsStep(this, Context));
-            // DISABLED_SCOPE: skipped remote Firebase/BTL/Auth/Sync/Shop/Payments/SDK/Maintenance/Tournament load steps in offline mode
             _gameLoader.Load("start_game");
 
             yield return new WaitUntil(() => !_gameLoader.Loading);
@@ -587,17 +585,11 @@ namespace Assets.Core.Manager
             _gameLoader.AddLoadStep(new WaitSyncPlayerInitializationStep(this, Context));
             _gameLoader.AddLoadStep(new InterruptOutdatedClientGameLoadStep(this, Context));
             _gameLoader.AddLoadStep(new EngineInitializationStep(this, Context));
-            _gameLoader.AddLoadStep(new KefirIdSignInRewardStep(this, Context));
-            _gameLoader.AddLoadStep(new SetAnalyticsUserIdStep(this, Context));
-            _gameLoader.AddLoadStep(new ReloadProgressAnalyticsStep(this, Context));
-            _gameLoader.AddLoadStep(new AwardCoinsInitializationStep(this, Context));
-            _gameLoader.AddLoadStep(new UseTransactionsInitializationStep(this, Context));
+            // LDOE_PATCH: skip dead KefirId/analytics/coins/transactions/tournament steps on offline reload
             _gameLoader.AddLoadStep(new StartSceneInitializationStep(this, Context));
             _gameLoader.AddLoadStep(new InitSaveValidatorStep(this, Context));
             _gameLoader.AddLoadStep(new GameMechanicsInitializationStep(this, Context));
-            _gameLoader.AddLoadStep(new SyncSynchronizationStep(this, Context));
             _gameLoader.AddLoadStep(new UnlockCryptoManagerStep(this, Context));
-            _gameLoader.AddLoadStep(new RequestTournamentRewardsStep(this, Context));
             CrashlyticsManager.SetCoreActionLog("reload_progress");
             _gameLoader.Load("reload_progress");
         }
@@ -619,13 +611,8 @@ namespace Assets.Core.Manager
 
         private void SetStartUrls()
         {
-            StartUrls = new List<string>
-            {
-                "http://ldoestatic.cachefly.net/static/ldoez_config.json.gz",
-                "http://cdn.gcore.ldoe-static.kefirgames.com/static/ldoez_config.json.gz",
-                "http://ldoe-static.ams3.cdn.digitaloceanspaces.com/static/ldoez_config.json.gz",
-                "http://cfg.cdn.ldoe.kefir.games/static/ldoez_config.json.gz"
-            };
+            // LDOE_PATCH: strip remote Kefir/CDN config endpoints in offline standalone build
+            StartUrls = new List<string>();
         }
 
         private void SetVerticalSynchronization()

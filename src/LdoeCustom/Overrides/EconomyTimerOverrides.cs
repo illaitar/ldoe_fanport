@@ -53,31 +53,67 @@ namespace LdoeCustom.Overrides
                     {
                         continue;
                     }
-                    ScaleTimerTable(wb, "recipes");
-                    ScaleTimerTable(wb, "fuel");
-                    if (wb.TryGetValue("min_repair_time", out object mrt) && mrt != null && !(mrt is IDictionary<string, object>))
+                    double compressionRatio = CompressRecipeTimers(wb);
+                    ScaleFuelTimers(wb, compressionRatio);
+                    if (wb.TryGetValue("min_repair_time", out object mrt) && mrt != null)
                     {
-                        wb["min_repair_time"] = (long)Math.Max(10L, (long)Math.Round(Convert.ToDouble(mrt) * 0.25));
+                        wb["min_repair_time"] = 2L;
                     }
-                    if (wb.TryGetValue("time_to_repair_one_percent_durability", out object trp) && trp != null && !(trp is IDictionary<string, object>))
+                    if (wb.TryGetValue("time_to_repair_one_percent_durability", out object trp) && trp != null)
                     {
-                        wb["time_to_repair_one_percent_durability"] = Math.Max(1.0, Convert.ToDouble(trp) * 0.25);
+                        wb["time_to_repair_one_percent_durability"] = 0.05;
                     }
                     wb["skip_by_coins_possibility"] = false;
                     wb["skip_by_ads_possibility"] = false;
+                    wb["can_skip_by_coins"] = false;
+                    wb["can_skip_by_ads"] = false;
                 }
             }
 
             IDictionary<string, object> amounts = MaterializeSectionShallow(repositories, "amounts");
             if (amounts != null && amounts.ContainsKey("growth_points_speed_amount"))
             {
-                amounts["growth_points_speed_amount"] = MakeDict("type", "single", "amount", 4.0);
+                amounts["growth_points_speed_amount"] = MakeDict("type", "single", "amount", 40.0);
             }
         }
 
-        private static void ScaleTimerTable(Dictionary<string, object> wb, string key)
+        private static double CompressRecipeTimers(Dictionary<string, object> wb)
         {
-            if (!wb.TryGetValue(key, out object obj) || !(obj is Dictionary<string, object> table))
+            if (!wb.TryGetValue("recipes", out object obj) || !(obj is Dictionary<string, object> table))
+            {
+                return 0.02;
+            }
+            List<string> keys = new List<string>(table.Keys);
+            double sumOrig = 0.0;
+            double sumNew = 0.0;
+            int counted = 0;
+
+            for (int i = 0; i < keys.Count; i++)
+            {
+                string k = keys[i];
+                double origSecs = ExtractSeconds(table[k]);
+                if (origSecs <= 0.0)
+                {
+                    continue;
+                }
+
+                long targetSecs = MapRecipeSeconds(origSecs);
+                table[k] = targetSecs;
+                sumOrig += origSecs;
+                sumNew += targetSecs;
+                counted++;
+            }
+
+            if (counted == 0 || sumOrig <= 0.0)
+            {
+                return 0.02;
+            }
+            return sumNew / sumOrig;
+        }
+
+        private static void ScaleFuelTimers(Dictionary<string, object> wb, double ratio)
+        {
+            if (!wb.TryGetValue("fuel", out object obj) || !(obj is Dictionary<string, object> table))
             {
                 return;
             }
@@ -87,12 +123,54 @@ namespace LdoeCustom.Overrides
                 string k = keys[i];
                 if (table[k] != null && !(table[k] is IDictionary<string, object>))
                 {
-                    double secs = Convert.ToDouble(table[k]);
-                    if (secs > 10.0)
+                    double origSecs = Convert.ToDouble(table[k]);
+                    if (origSecs > 0.0)
                     {
-                        table[k] = (long)Math.Max(10L, (long)Math.Round(secs * 0.25));
+                        long scaled = Math.Max(2L, (long)Math.Round(origSecs * ratio));
+                        table[k] = scaled;
                     }
                 }
+            }
+        }
+
+        private static long MapRecipeSeconds(double origSecs)
+        {
+            if (origSecs <= 2.0)
+            {
+                return Math.Max(1L, (long)Math.Round(origSecs));
+            }
+            if (origSecs <= 600.0)
+            {
+                return 2L;
+            }
+            if (origSecs <= 3600.0)
+            {
+                return 3L;
+            }
+            return 4L;
+        }
+
+        private static double ExtractSeconds(object raw)
+        {
+            if (raw == null)
+            {
+                return 0.0;
+            }
+            if (raw is IDictionary<string, object> dict)
+            {
+                if (dict.TryGetValue("amount", out object amtObj) && amtObj != null && !(amtObj is IDictionary<string, object>))
+                {
+                    return Convert.ToDouble(amtObj);
+                }
+                return 0.0;
+            }
+            try
+            {
+                return Convert.ToDouble(raw);
+            }
+            catch
+            {
+                return 0.0;
             }
         }
     }

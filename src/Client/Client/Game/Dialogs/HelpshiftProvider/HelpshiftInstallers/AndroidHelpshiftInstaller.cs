@@ -10,12 +10,8 @@ namespace Client.Game.Dialogs.HelpshiftProvider.HelpshiftInstallers
         // PORTED_RVA: 0x524de00
         public bool TryInstall()
         {
-            HelpshiftSdk instance = HelpshiftSdk.GetInstance();
-            Dictionary<string, object> config = new Dictionary<string, object>();
-            config.Add("screenOrientation", 11);
-            config.Add("unityGameObject", "AnalyticsManager");
-            instance.Install("kefirgames_platform_20170824074535725-e0b8058bc0e2a88", "kefirgames.helpshift.com", config);
-            return true;
+            // LDOE_PATCH: disable Kefir Helpshift SDK install & strip third-party keys
+            return false;
         }
 
         // PORTED_RVA: 0x524ba2c
