@@ -1,41 +1,54 @@
 using System;
 using Assets.Core.Game.Dialogs;
+using Assets.Core.Game.Dialogs.OverlayDialogs;
+using Assets.Core.Manager;
 using I2.Loc;
 using Ldoe.Runtime.Rendering;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Ldoe.Runtime.UI
 {
+    /// <summary>
+    /// Integrates native original-style LDoE graphics/physics toggles directly into the freed
+    /// right column of MainSettingsPanel (zero separate popup drawer). Clones the real
+    /// GraphicsPanel (4-step selector) and FpsPanel (ON/OFF pill toggle) so sprites, borders,
+    /// fonts, and layout match the original game 1:1 and fit cleanly on one screen.
+    /// </summary>
     public sealed class LdoeSettingsUiExtension : MonoBehaviour
     {
         private static LdoeSettingsUiExtension _instance;
 
         private SettingsDialogContainer _boundContainer;
-        private GameObject _openButtonGo;
-        private GameObject _panelGo;
-        private TMP_FontAsset _fontAsset;
-
-        private TMP_Text _grassValText;
-        private Image _grassBtnBg;
-        private TMP_Text _postValText;
-        private Image _postBtnBg;
-        private TMP_Text _procValText;
-        private Image _procBtnBg;
-        private TMP_Text _combatValText;
-        private Image _combatBtnBg;
-
+        private GameObject _rightColRoot;
         private float _nextScanTime;
+        private string _lastLanguage;
+        private bool _wasRootActive;
 
-        private static readonly Color ColBgDim = new Color(0.05f, 0.06f, 0.08f, 0.82f);
-        private static readonly Color ColCard = new Color(0.14f, 0.16f, 0.19f, 0.98f);
-        private static readonly Color ColRow = new Color(0.19f, 0.22f, 0.26f, 0.95f);
-        private static readonly Color ColAccentOn = new Color(0.24f, 0.58f, 0.34f, 1.0f);
-        private static readonly Color ColAccentMed = new Color(0.68f, 0.54f, 0.20f, 1.0f);
-        private static readonly Color ColAccentOff = new Color(0.36f, 0.39f, 0.44f, 1.0f);
-        private static readonly Color ColOpenBtn = new Color(0.20f, 0.44f, 0.62f, 0.96f);
-        private static readonly Color ColCloseBtn = new Color(0.55f, 0.24f, 0.24f, 0.96f);
+        // Cloned 4-step Grass selector (identical visual style to native ToggleGraphics)
+        private CustomText _grassHeaderLabel;
+        private RectTransform _grassKnob;
+        private CustomText _grassValueLabel;
+        private Image _grassFillBg;
+        private Vector3[] _grassPositions;
+        private Sprite[] _grassSprites;
+        private Color[] _grassColors;
+
+        // Cloned native ON/OFF pill switches (identical visual style to native ToggleFps)
+        private sealed class NativeBoolToggle
+        {
+            public CustomText TitleLabel;
+            public RectTransform Knob;
+            public Vector3 OnPos;
+            public Vector3 OffPos;
+            public Func<bool> Getter;
+        }
+
+        private NativeBoolToggle _postToggle;
+        private NativeBoolToggle _procToggle;
+        private NativeBoolToggle _combatToggle;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void AutoBootstrap()
@@ -80,14 +93,18 @@ namespace Ldoe.Runtime.UI
             if (_boundContainer.Root == null)
             {
                 _boundContainer = null;
+                _rightColRoot = null;
                 return;
             }
 
-            // Auto-hide drawer if SettingsDialog itself was closed
-            if (!_boundContainer.Root.activeInHierarchy && _panelGo != null && _panelGo.activeSelf)
+            bool active = _boundContainer.Root.activeInHierarchy;
+            string curLang = LocalizationManager.CurrentLanguage;
+            if ((active && !_wasRootActive) || (active && curLang != _lastLanguage))
             {
-                _panelGo.SetActive(false);
+                _lastLanguage = curLang;
+                RefreshAllVisuals();
             }
+            _wasRootActive = active;
         }
 
         private static bool IsRussian()
@@ -100,263 +117,389 @@ namespace Ldoe.Runtime.UI
         private void AttachToSettingsDialog(SettingsDialogContainer container)
         {
             _boundContainer = container;
-            Transform rootTr = container.Root.transform;
 
-            // Borrow native SDF font from SettingsDialog so Cyrillic renders sharply
-            TMP_Text nativeTmp = container.Root.GetComponentInChildren<TMP_Text>(true);
-            _fontAsset = nativeTmp != null ? nativeTmp.font : TMP_Settings.defaultFontAsset;
-
-            // 1. Compact "ГРАФИКА +" button placed cleanly inside SettingsDialog Root (bottom-right area)
-            _openButtonGo = new GameObject("LdoeGraphicsPlusButton", typeof(RectTransform), typeof(Image), typeof(Button));
-            _openButtonGo.transform.SetParent(rootTr, false);
-            RectTransform btnRt = _openButtonGo.GetComponent<RectTransform>();
-            btnRt.anchorMin = new Vector2(0.5f, 0.0f);
-            btnRt.anchorMax = new Vector2(0.5f, 0.0f);
-            btnRt.pivot = new Vector2(0.5f, 0.0f);
-            btnRt.anchoredPosition = new Vector2(0f, 18f);
-            btnRt.sizeDelta = new Vector2(240f, 52f);
-
-            Image btnImg = _openButtonGo.GetComponent<Image>();
-            btnImg.color = ColOpenBtn;
-            Button openBtn = _openButtonGo.GetComponent<Button>();
-            openBtn.targetGraphic = btnImg;
-            openBtn.onClick.AddListener(TogglePanel);
-
-            CreateLabel(_openButtonGo.transform, IsRussian() ? "ГРАФИКА +" : "GRAPHICS +", 22, FontStyles.Bold, Color.white, TextAlignmentOptions.Center);
-
-            // 2. Clean modal drawer inside SettingsDialog Root
-            _panelGo = new GameObject("LdoeGraphicsPlusPanel", typeof(RectTransform), typeof(Image));
-            _panelGo.transform.SetParent(rootTr, false);
-            RectTransform panelRt = _panelGo.GetComponent<RectTransform>();
-            panelRt.anchorMin = Vector2.zero;
-            panelRt.anchorMax = Vector2.one;
-            panelRt.offsetMin = Vector2.zero;
-            panelRt.offsetMax = Vector2.zero;
-            _panelGo.GetComponent<Image>().color = ColBgDim;
-
-            GameObject cardGo = new GameObject("Card", typeof(RectTransform), typeof(Image), typeof(VerticalLayoutGroup));
-            cardGo.transform.SetParent(_panelGo.transform, false);
-            RectTransform cardRt = cardGo.GetComponent<RectTransform>();
-            cardRt.anchorMin = new Vector2(0.5f, 0.5f);
-            cardRt.anchorMax = new Vector2(0.5f, 0.5f);
-            cardRt.pivot = new Vector2(0.5f, 0.5f);
-            cardRt.sizeDelta = new Vector2(700f, 440f);
-            cardGo.GetComponent<Image>().color = ColCard;
-
-            VerticalLayoutGroup vlg = cardGo.GetComponent<VerticalLayoutGroup>();
-            vlg.padding = new RectOffset(28, 28, 22, 22);
-            vlg.spacing = 14f;
-            vlg.childControlWidth = true;
-            vlg.childControlHeight = false;
-            vlg.childForceExpandWidth = true;
-            vlg.childForceExpandHeight = false;
-
-            bool ru = IsRussian();
-
-            // Header
-            GameObject headerGo = CreateBox(cardGo.transform, "Header", 44f, Color.clear);
-            CreateLabel(headerGo.transform, ru ? "ГРАФИКА И ФИЗИКА" : "GRAPHICS & PHYSICS", 26, FontStyles.Bold, new Color(0.95f, 0.88f, 0.65f, 1f), TextAlignmentOptions.Center);
-
-            // Row 1: 3D Grass Density
-            CreateToggleRow(
-                cardGo.transform,
-                ru ? "3D Трава (плотность)" : "3D Grass Density",
-                OnCycleGrassDensity,
-                out _grassBtnBg,
-                out _grassValText);
-
-            // Row 2: Post-processing / Contact Shadows / AO
-            CreateToggleRow(
-                cardGo.transform,
-                ru ? "Контактные тени, AO и ACES" : "Contact Shadows, AO & ACES",
-                OnTogglePostFx,
-                out _postBtnBg,
-                out _postValText);
-
-            // Row 3: Procedural Player Animation (Second-Order + Uncharted IK)
-            CreateToggleRow(
-                cardGo.transform,
-                ru ? "Процедурный персонаж (IK + инерция)" : "Procedural Character (IK + Inertia)",
-                OnToggleProceduralPlayer,
-                out _procBtnBg,
-                out _procValText);
-
-            // Row 4: Zombie Procedural Anim & Combat Impact Physics
-            CreateToggleRow(
-                cardGo.transform,
-                ru ? "Живые зомби и физика попаданий" : "Lively Zombies & Hit Physics",
-                OnToggleCombatPhysics,
-                out _combatBtnBg,
-                out _combatValText);
-
-            // Close button
-            GameObject closeRow = CreateBox(cardGo.transform, "CloseRow", 54f, Color.clear);
-            GameObject closeBtnGo = new GameObject("CloseButton", typeof(RectTransform), typeof(Image), typeof(Button));
-            closeBtnGo.transform.SetParent(closeRow.transform, false);
-            RectTransform closeRt = closeBtnGo.GetComponent<RectTransform>();
-            closeRt.anchorMin = new Vector2(0.5f, 0.5f);
-            closeRt.anchorMax = new Vector2(0.5f, 0.5f);
-            closeRt.sizeDelta = new Vector2(220f, 48f);
-            Image closeImg = closeBtnGo.GetComponent<Image>();
-            closeImg.color = ColCloseBtn;
-            Button closeBtn = closeBtnGo.GetComponent<Button>();
-            closeBtn.targetGraphic = closeImg;
-            closeBtn.onClick.AddListener(ClosePanel);
-            CreateLabel(closeBtnGo.transform, ru ? "ГОТОВО" : "DONE", 22, FontStyles.Bold, Color.white, TextAlignmentOptions.Center);
-
-            _panelGo.SetActive(false);
-            RefreshToggleLabels();
-        }
-
-        private GameObject CreateBox(Transform parent, string name, float height, Color bg)
-        {
-            GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(LayoutElement));
-            go.transform.SetParent(parent, false);
-            go.GetComponent<Image>().color = bg;
-            LayoutElement le = go.GetComponent<LayoutElement>();
-            le.preferredHeight = height;
-            le.minHeight = height;
-            return go;
-        }
-
-        private void CreateToggleRow(
-            Transform parent,
-            string title,
-            UnityEngine.Events.UnityAction onClick,
-            out Image btnBg,
-            out TMP_Text valText)
-        {
-            GameObject row = CreateBox(parent, "Row_" + title, 58f, ColRow);
-            HorizontalLayoutGroup hlg = row.AddComponent<HorizontalLayoutGroup>();
-            hlg.padding = new RectOffset(20, 14, 8, 8);
-            hlg.spacing = 12f;
-            hlg.childAlignment = TextAnchor.MiddleCenter;
-            hlg.childControlWidth = true;
-            hlg.childControlHeight = true;
-            hlg.childForceExpandWidth = false;
-            hlg.childForceExpandHeight = true;
-
-            GameObject lblGo = new GameObject("Title", typeof(RectTransform), typeof(LayoutElement));
-            lblGo.transform.SetParent(row.transform, false);
-            LayoutElement lblLe = lblGo.GetComponent<LayoutElement>();
-            lblLe.flexibleWidth = 1f;
-            CreateLabel(lblGo.transform, title, 21, FontStyles.Normal, new Color(0.94f, 0.94f, 0.94f, 1f), TextAlignmentOptions.MidlineLeft);
-
-            GameObject btnGo = new GameObject("ToggleBtn", typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
-            btnGo.transform.SetParent(row.transform, false);
-            LayoutElement btnLe = btnGo.GetComponent<LayoutElement>();
-            btnLe.preferredWidth = 160f;
-            btnLe.minWidth = 160f;
-
-            btnBg = btnGo.GetComponent<Image>();
-            btnBg.color = ColAccentOn;
-            Button btn = btnGo.GetComponent<Button>();
-            btn.targetGraphic = btnBg;
-            btn.onClick.AddListener(onClick);
-
-            valText = CreateLabel(btnGo.transform, "ON", 20, FontStyles.Bold, Color.white, TextAlignmentOptions.Center);
-        }
-
-        private TMP_Text CreateLabel(Transform parent, string text, float fontSize, FontStyles style, Color color, TextAlignmentOptions align)
-        {
-            GameObject go = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
-            go.transform.SetParent(parent, false);
-            RectTransform rt = go.GetComponent<RectTransform>();
-            rt.anchorMin = Vector2.zero;
-            rt.anchorMax = Vector2.one;
-            rt.offsetMin = Vector2.zero;
-            rt.offsetMax = Vector2.zero;
-
-            TextMeshProUGUI tmp = go.GetComponent<TextMeshProUGUI>();
-            if (_fontAsset != null) tmp.font = _fontAsset;
-            tmp.text = text;
-            tmp.fontSize = fontSize;
-            tmp.fontStyle = style;
-            tmp.color = color;
-            tmp.alignment = align;
-            tmp.raycastTarget = false;
-            return tmp;
-        }
-
-        private void TogglePanel()
-        {
-            if (_panelGo == null) return;
-            bool next = !_panelGo.activeSelf;
-            _panelGo.SetActive(next);
-            if (next)
+            Transform graphicsPanel = container.QualityToggle != null ? container.QualityToggle.transform.parent : null;
+            Transform mainPanel = graphicsPanel != null ? graphicsPanel.parent : null;
+            if (mainPanel == null || container.FpsButtonGo == null || container.FpsToggle == null)
             {
-                _panelGo.transform.SetAsLastSibling();
-                RefreshToggleLabels();
+                Debug.LogWarning("[LdoeSettingsUiExtension] Missing MainSettingsPanel or FpsPanel templates.");
+                return;
             }
-        }
 
-        private void ClosePanel()
-        {
-            if (_panelGo != null) _panelGo.SetActive(false);
-        }
+            // Avoid duplicate injection if re-attached
+            Transform existing = mainPanel.Find("LdoeNativeGraphicsColumn");
+            if (existing != null) Destroy(existing.gameObject);
 
-        private void OnCycleGrassDensity()
-        {
-            int next = (LdoeVisualProfile.GrassDensityLevel + 1) % 4;
-            LdoeVisualProfile.SetGrassDensityLevel(next);
-            RefreshToggleLabels();
-        }
+            // Clean container sitting in the freed right column of MainSettingsPanel (x=+210, width=400)
+            _rightColRoot = new GameObject("LdoeNativeGraphicsColumn", typeof(RectTransform));
+            _rightColRoot.transform.SetParent(mainPanel, false);
+            RectTransform colRt = _rightColRoot.GetComponent<RectTransform>();
+            colRt.anchorMin = new Vector2(0.5f, 0.5f);
+            colRt.anchorMax = new Vector2(0.5f, 0.5f);
+            colRt.pivot = new Vector2(0.5f, 0.5f);
+            colRt.anchoredPosition = new Vector2(210f, 0f);
+            colRt.sizeDelta = new Vector2(400f, 292f);
 
-        private void OnTogglePostFx()
-        {
-            LdoeVisualProfile.Toggle();
-            RefreshToggleLabels();
-        }
+            // Row 1 (top flush with LanguagePanel at y=+146): 4-step 3D Grass density selector cloned from GraphicsPanel
+            BuildClonedGrassSelector(graphicsPanel.gameObject, container.QualityToggle, _rightColRoot.transform, new Vector2(0f, 111f));
 
-        private void OnToggleProceduralPlayer()
-        {
-            LdoeVisualProfile.SetProceduralPlayerEnabled(!LdoeVisualProfile.ProceduralPlayerEnabled);
-            RefreshToggleLabels();
-        }
-
-        private void OnToggleCombatPhysics()
-        {
-            LdoeVisualProfile.SetCombatPhysicsEnabled(!LdoeVisualProfile.CombatPhysicsEnabled);
-            RefreshToggleLabels();
-        }
-
-        private void RefreshToggleLabels()
-        {
-            bool ru = IsRussian();
-            if (_grassValText != null && _grassBtnBg != null)
-            {
-                int lvl = LdoeVisualProfile.GrassDensityLevel;
-                switch (lvl)
+            // Rows 2-4 (uniform 60px rhythm, aligned with GraphicsPanel bar and Sound/Music buttons): Native ON/OFF pill toggles
+            _postToggle = BuildClonedBoolRow(
+                container.FpsButtonGo,
+                container.FpsToggle,
+                _rightColRoot.transform,
+                "Row_PostFx",
+                new Vector2(0f, 37f),
+                () => LdoeVisualProfile.Enabled,
+                () =>
                 {
-                    case 0:
-                        _grassValText.text = ru ? "ВЫКЛ" : "OFF";
-                        _grassBtnBg.color = ColAccentOff;
-                        break;
-                    case 1:
-                        _grassValText.text = ru ? "НИЗК" : "LOW";
-                        _grassBtnBg.color = ColAccentMed;
-                        break;
-                    case 2:
-                        _grassValText.text = ru ? "СРЕД" : "MED";
-                        _grassBtnBg.color = ColAccentMed;
-                        break;
-                    default:
-                        _grassValText.text = ru ? "ВЫС" : "HIGH";
-                        _grassBtnBg.color = ColAccentOn;
-                        break;
+                    LdoeVisualProfile.Toggle();
+                    PlayClickFeedback();
+                    RefreshAllVisuals();
+                });
+
+            _procToggle = BuildClonedBoolRow(
+                container.FpsButtonGo,
+                container.FpsToggle,
+                _rightColRoot.transform,
+                "Row_ProcAnim",
+                new Vector2(0f, -23f),
+                () => LdoeVisualProfile.ProceduralPlayerEnabled,
+                () =>
+                {
+                    LdoeVisualProfile.SetProceduralPlayerEnabled(!LdoeVisualProfile.ProceduralPlayerEnabled);
+                    PlayClickFeedback();
+                    RefreshAllVisuals();
+                });
+
+            _combatToggle = BuildClonedBoolRow(
+                container.FpsButtonGo,
+                container.FpsToggle,
+                _rightColRoot.transform,
+                "Row_CombatPhys",
+                new Vector2(0f, -83f),
+                () => LdoeVisualProfile.CombatPhysicsEnabled,
+                () =>
+                {
+                    LdoeVisualProfile.SetCombatPhysicsEnabled(!LdoeVisualProfile.CombatPhysicsEnabled);
+                    PlayClickFeedback();
+                    RefreshAllVisuals();
+                });
+
+            // Fix prefab pivot mismatch on native ToggleKeyboard (pivot was (0, 0.5) while MinPos=-36.4 assumes center pivot)
+            if (container.KeyboardSettingsDoubleToggle != null)
+            {
+                RectTransform krt = container.KeyboardSettingsDoubleToggle.GetComponent<RectTransform>();
+                if (krt != null && Mathf.Abs(krt.pivot.x - 0.5f) > 0.01f)
+                {
+                    float dx = (0.5f - krt.pivot.x) * krt.sizeDelta.x;
+                    krt.pivot = new Vector2(0.5f, 0.5f);
+                    krt.anchoredPosition = new Vector2(krt.anchoredPosition.x + dx, krt.anchoredPosition.y);
+                    container.KeyboardSettingsDoubleToggle.SetCurrentState(container.KeyboardSettingsDoubleToggle.CurrentState);
                 }
             }
 
-            SetBoolToggle(_postValText, _postBtnBg, LdoeVisualProfile.Enabled, ru);
-            SetBoolToggle(_procValText, _procBtnBg, LdoeVisualProfile.ProceduralPlayerEnabled, ru);
-            SetBoolToggle(_combatValText, _combatBtnBg, LdoeVisualProfile.CombatPhysicsEnabled, ru);
+            // Keep LanguagePanel as last sibling so its open dropdown list always draws on top
+            Transform langPanel = mainPanel.Find("LanguagePanel");
+            if (langPanel != null)
+            {
+                langPanel.SetAsLastSibling();
+            }
+
+            _lastLanguage = LocalizationManager.CurrentLanguage;
+            RefreshAllVisuals();
         }
 
-        private static void SetBoolToggle(TMP_Text txt, Image bg, bool state, bool ru)
+        private void BuildClonedGrassSelector(GameObject graphicsPanelTemplate, GraphicStateToggleController srcCtrl, Transform parent, Vector2 anchoredPos)
         {
-            if (txt == null || bg == null) return;
-            txt.text = state ? (ru ? "ВКЛ" : "ON") : (ru ? "ВЫКЛ" : "OFF");
-            bg.color = state ? ColAccentOn : ColAccentOff;
+            GameObject clone = Instantiate(graphicsPanelTemplate, parent, false);
+            clone.name = "LdoeGrassDensityPanel";
+            clone.SetActive(true);
+
+            RectTransform rt = clone.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = anchoredPos;
+            rt.sizeDelta = new Vector2(400f, 70f);
+
+            // Cache exact native positions, sprites, and colors from cloned controller before removing it
+            GraphicStateToggleController clonedCtrl = clone.GetComponentInChildren<GraphicStateToggleController>(true);
+            _grassPositions = new[]
+            {
+                srcCtrl.UltraMinPos,
+                srcCtrl.MinPos,
+                srcCtrl.MidPos,
+                srcCtrl.MaxPos
+            };
+            _grassSprites = new[]
+            {
+                srcCtrl.UltraMinBack,
+                srcCtrl.MinBack,
+                srcCtrl.MidBack,
+                srcCtrl.MaxBack
+            };
+            _grassColors = new[]
+            {
+                srcCtrl.UltraMinColor,
+                srcCtrl.MinColor,
+                srcCtrl.MidColor,
+                srcCtrl.MaxColor
+            };
+
+            if (clonedCtrl != null)
+            {
+                _grassKnob = clonedCtrl.ToggletTransform;
+                _grassValueLabel = clonedCtrl.ToggleLabel;
+                _grassFillBg = clonedCtrl.ToggleBackground;
+
+                GameObject toggleGo = clonedCtrl.gameObject;
+                StripLocalizers(clone);
+                Destroy(clonedCtrl);
+
+                // Click anywhere along the 4-step bar to pick that level directly (or cycle if tapping current)
+                GrassBarClickHandler handler = toggleGo.AddComponent<GrassBarClickHandler>();
+                handler.OnClickLevel = OnGrassLevelClicked;
+                handler.BarRect = toggleGo.GetComponent<RectTransform>();
+            }
+            else
+            {
+                StripLocalizers(clone);
+            }
+
+            Transform hdr = clone.transform.Find("LabelGraphics");
+            if (hdr != null)
+            {
+                _grassHeaderLabel = hdr.GetComponent<CustomText>();
+            }
+        }
+
+        private NativeBoolToggle BuildClonedBoolRow(
+            GameObject fpsPanelTemplate,
+            DoubleStateToggleController srcToggle,
+            Transform parent,
+            string rowName,
+            Vector2 anchoredPos,
+            Func<bool> getter,
+            Action onToggle)
+        {
+            GameObject clone = Instantiate(fpsPanelTemplate, parent, false);
+            clone.name = rowName;
+            clone.SetActive(true);
+
+            // Remove any LayoutElement that could fight manual positioning inside our column
+            LayoutElement le = clone.GetComponent<LayoutElement>();
+            if (le != null) Destroy(le);
+
+            RectTransform rt = clone.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0.5f, 0.5f);
+            rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = anchoredPos;
+            rt.sizeDelta = new Vector2(400f, 44f);
+
+            // Position native ON/OFF pill cleanly on left of row, label cleanly on right
+            Transform toggleTr = clone.transform.Find("ToggleFps");
+            Transform labelTr = clone.transform.Find("Label");
+
+            RectTransform knobRt = null;
+            if (toggleTr != null)
+            {
+                DoubleStateToggleController clonedCtrl = toggleTr.GetComponent<DoubleStateToggleController>();
+                if (clonedCtrl != null)
+                {
+                    knobRt = clonedCtrl.ToggleTransform;
+                    Destroy(clonedCtrl);
+                }
+                if (knobRt == null)
+                {
+                    Transform k = toggleTr.Find("Toggle");
+                    if (k != null) knobRt = k.GetComponent<RectTransform>();
+                }
+
+                RectTransform trt = toggleTr.GetComponent<RectTransform>();
+                trt.anchorMin = new Vector2(0f, 0.5f);
+                trt.anchorMax = new Vector2(0f, 0.5f);
+                // Keep center pivot (0.5, 0.5) so native MinPos/MaxPos (±36.4) stay centered inside the 148px pill
+                trt.pivot = new Vector2(0.5f, 0.5f);
+                trt.anchoredPosition = new Vector2(74f, 0f);
+                trt.sizeDelta = new Vector2(148f, 42f);
+
+                // Make entire toggle pill clickable
+                Button btn = toggleTr.GetComponent<Button>();
+                if (btn == null) btn = toggleTr.gameObject.AddComponent<Button>();
+                btn.transition = Selectable.Transition.None;
+                btn.onClick.RemoveAllListeners();
+                btn.onClick.AddListener(() => onToggle());
+
+                // Ensure raycast hits the pill background
+                Image hitImg = toggleTr.GetComponent<Image>();
+                if (hitImg == null)
+                {
+                    hitImg = toggleTr.gameObject.AddComponent<Image>();
+                    hitImg.color = new Color(1f, 1f, 1f, 0f);
+                }
+                hitImg.raycastTarget = true;
+            }
+
+            CustomText titleText = null;
+            if (labelTr != null)
+            {
+                StripLocalizers(labelTr.gameObject);
+                RectTransform lrt = labelTr.GetComponent<RectTransform>();
+                lrt.anchorMin = new Vector2(0f, 0.5f);
+                lrt.anchorMax = new Vector2(1f, 0.5f);
+                lrt.pivot = new Vector2(0f, 0.5f);
+                lrt.offsetMin = new Vector2(162f, -21f);
+                lrt.offsetMax = new Vector2(0f, 21f);
+
+                titleText = labelTr.GetComponent<CustomText>();
+                if (titleText != null)
+                {
+                    titleText.alignment = TextAlignmentOptions.MidlineLeft;
+                    titleText.enableAutoSizing = true;
+                    titleText.fontSizeMin = 15f;
+                    titleText.fontSizeMax = 21f;
+                    titleText.enableWordWrapping = false;
+                    titleText.overflowMode = TextOverflowModes.Ellipsis;
+                }
+
+                // Tapping the label also toggles the row for comfortable mobile thumb UX
+                Button lblBtn = labelTr.gameObject.GetComponent<Button>();
+                if (lblBtn == null) lblBtn = labelTr.gameObject.AddComponent<Button>();
+                lblBtn.transition = Selectable.Transition.None;
+                lblBtn.onClick.AddListener(() => onToggle());
+                Image lblHit = labelTr.gameObject.GetComponent<Image>();
+                if (lblHit == null)
+                {
+                    lblHit = labelTr.gameObject.AddComponent<Image>();
+                    lblHit.color = new Color(1f, 1f, 1f, 0f);
+                }
+                lblHit.raycastTarget = true;
+            }
+
+            return new NativeBoolToggle
+            {
+                TitleLabel = titleText,
+                Knob = knobRt,
+                OnPos = srcToggle.MinPos,
+                OffPos = srcToggle.MaxPos,
+                Getter = getter
+            };
+        }
+
+        private static void StripLocalizers(GameObject root)
+        {
+            Localize[] locs = root.GetComponentsInChildren<Localize>(true);
+            for (int i = 0; i < locs.Length; i++)
+            {
+                if (locs[i] != null) Destroy(locs[i]);
+            }
+        }
+
+        private void OnGrassLevelClicked(int level)
+        {
+            int cur = LdoeVisualProfile.GrassDensityLevel;
+            int next = (level == cur) ? ((cur + 1) % 4) : Mathf.Clamp(level, 0, 3);
+            LdoeVisualProfile.SetGrassDensityLevel(next);
+            PlayClickFeedback();
+            RefreshAllVisuals();
+        }
+
+        private void PlayClickFeedback()
+        {
+            try
+            {
+                GameManager gm = GameManager.Instance;
+                if (gm != null && gm.SoundManager != null)
+                {
+                    gm.SoundManager.PlaySound("sounds_interface_main_click");
+                }
+                if (_boundContainer != null && _boundContainer.StatesLabel != null)
+                {
+                    _boundContainer.StatesLabel.text = LocalizationManager.GetTermTranslation("ui_settings_changed");
+                    if (_boundContainer.AlphaAnimation != null)
+                    {
+                        _boundContainer.AlphaAnimation.StopAndReset();
+                        _boundContainer.AlphaAnimation.Play();
+                    }
+                }
+            }
+            catch
+            {
+            }
+        }
+
+        private void RefreshAllVisuals()
+        {
+            bool ru = IsRussian();
+
+            // 1. 3D Grass 4-step selector
+            if (_grassHeaderLabel != null)
+            {
+                _grassHeaderLabel.text = ru ? "3D трава" : "3D Grass";
+            }
+            int lvl = Mathf.Clamp(LdoeVisualProfile.GrassDensityLevel, 0, 3);
+            if (_grassKnob != null && _grassPositions != null && lvl < _grassPositions.Length)
+            {
+                _grassKnob.anchoredPosition = _grassPositions[lvl];
+            }
+            if (_grassFillBg != null && _grassSprites != null && lvl < _grassSprites.Length && _grassSprites[lvl] != null)
+            {
+                _grassFillBg.sprite = _grassSprites[lvl];
+            }
+            if (_grassValueLabel != null)
+            {
+                if (_grassColors != null && lvl < _grassColors.Length)
+                {
+                    _grassValueLabel.color = _grassColors[lvl];
+                }
+                switch (lvl)
+                {
+                    case 0: _grassValueLabel.text = ru ? "ВЫКЛ" : "OFF"; break;
+                    case 1: _grassValueLabel.text = ru ? "НИЗК" : "LOW"; break;
+                    case 2: _grassValueLabel.text = ru ? "СРЕД" : "MED"; break;
+                    default: _grassValueLabel.text = ru ? "ВЫС" : "HIGH"; break;
+                }
+            }
+
+            // 2. Native ON/OFF pills
+            UpdateBoolRow(_postToggle, ru ? "Тени, AO и ACES" : "Shadows, AO & ACES");
+            UpdateBoolRow(_procToggle, ru ? "Анимация и Foot IK" : "Procedural Anim & IK");
+            UpdateBoolRow(_combatToggle, ru ? "Физика боя и зомби" : "Combat & Zombie Physics");
+        }
+
+        private static void UpdateBoolRow(NativeBoolToggle row, string title)
+        {
+            if (row == null) return;
+            if (row.TitleLabel != null) row.TitleLabel.text = title;
+            if (row.Knob != null && row.Getter != null)
+            {
+                // Native DoubleStateToggleController convention: MinPos = ON (state 0), MaxPos = OFF (state 1)
+                row.Knob.anchoredPosition = row.Getter() ? (Vector2)row.OnPos : (Vector2)row.OffPos;
+            }
+        }
+
+        private sealed class GrassBarClickHandler : MonoBehaviour, IPointerClickHandler
+        {
+            public RectTransform BarRect;
+            public Action<int> OnClickLevel;
+
+            public void OnPointerClick(PointerEventData eventData)
+            {
+                if (BarRect == null || OnClickLevel == null) return;
+                if (RectTransformUtility.ScreenPointToLocalPointInRectangle(BarRect, eventData.position, eventData.pressEventCamera, out Vector2 local))
+                {
+                    Rect r = BarRect.rect;
+                    float t = Mathf.InverseLerp(r.xMin, r.xMax, local.x);
+                    int idx = Mathf.Clamp(Mathf.FloorToInt(t * 4f), 0, 3);
+                    OnClickLevel.Invoke(idx);
+                }
+                else
+                {
+                    OnClickLevel.Invoke((LdoeVisualProfile.GrassDensityLevel + 1) % 4);
+                }
+            }
         }
     }
 }

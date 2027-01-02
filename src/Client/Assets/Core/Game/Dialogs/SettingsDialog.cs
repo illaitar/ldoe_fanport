@@ -73,19 +73,11 @@ namespace Assets.Core.Game.Dialogs
             Container.KeyboardSettingsDoubleToggle.ChangeState += OnExternalInputSettingEnabled;
             Manager.InputController.KeyboardEnabled += OnKeyboardEnabled;
             Container.NotificationsButton.onClick.AddListener(OnNotificationsButtonClick);
-            // LDOE_PATCH: hide third-party Kefir/online/social/legal UI in standalone offline Settings
+            // LDOE_PATCH: hide third-party Kefir/online/social/legal leaf buttons in standalone offline Settings
+            // (NOTE: never hide Container.SocialButtonsState.gameObject — it lives on the main Content panel!)
             _newsActive = false;
-            Container.NewsButtonGo.SetSafeActive(false);
             Container.NewsButton.onClick.AddListener(OnNewsButtonClick);
-            if (Container.LicenseButton != null) Container.LicenseButton.gameObject.SetActive(false);
-            if (Container.TermsAndPrivacyButton != null) Container.TermsAndPrivacyButton.gameObject.SetActive(false);
-            if (Container.NotificationsButton != null) Container.NotificationsButton.gameObject.SetActive(false);
-            if (Container.UIDButton != null) Container.UIDButton.gameObject.SetActive(false);
-            if (Container.DiscordButton != null) Container.DiscordButton.gameObject.SetActive(false);
-            if (Container.VkontakteButton != null) Container.VkontakteButton.gameObject.SetActive(false);
-            if (Container.FacebookButton != null) Container.FacebookButton.gameObject.SetActive(false);
-            if (Container.DevBlogButton != null) Container.DevBlogButton.gameObject.SetActive(false);
-            if (Container.SocialButtonsState != null) Container.SocialButtonsState.gameObject.SetActive(false);
+            HideOfflineOnlyButtons();
             if (Container.Recording != null)
             {
                 Container.Recording.Init(Manager);
@@ -95,6 +87,38 @@ namespace Assets.Core.Game.Dialogs
             _newsInfoLoader.OnSuccess += NewsInfoLoaderOnSuccess;
             _kefirIdConnectController = new KefirIdConnectController(Container, Manager);
             _kefirIdConnectController.Init();
+            HideOfflineOnlyButtons();
+        }
+
+        // LDOE_PATCH: keep dead online/social/legal/Kefir leaf buttons hidden without touching Content root
+        private void HideOfflineOnlyButtons()
+        {
+            Container.GooglePlayButtonGo.SetSafeActive(false);
+            Container.GCButtonGo.SetSafeActive(false);
+            Container.HuaweiButtonGo.SetSafeActive(false);
+            Container.NewsButtonGo.SetSafeActive(false);
+            if (Container.LicenseButton != null) Container.LicenseButton.gameObject.SetActive(false);
+            if (Container.TermsAndPrivacyButton != null) Container.TermsAndPrivacyButton.gameObject.SetActive(false);
+            if (Container.NotificationsButton != null) Container.NotificationsButton.gameObject.SetActive(false);
+            if (Container.UIDButton != null) Container.UIDButton.gameObject.SetActive(false);
+            if (Container.DiscordButton != null) Container.DiscordButton.gameObject.SetActive(false);
+            if (Container.VkontakteButton != null) Container.VkontakteButton.gameObject.SetActive(false);
+            if (Container.FacebookButton != null) Container.FacebookButton.gameObject.SetActive(false);
+            if (Container.DevBlogButton != null) Container.DevBlogButton.gameObject.SetActive(false);
+            if (Container.SupportButtonContainer != null) Container.SupportButtonContainer.gameObject.SetActive(false);
+            if (Container.KefirIdButton != null) Container.KefirIdButton.gameObject.SetActive(false);
+            if (Container.KefirIdLogoutButton != null) Container.KefirIdLogoutButton.gameObject.SetActive(false);
+            if (Container.KefirIdRewardSticker != null) Container.KefirIdRewardSticker.SetActive(false);
+            if (Container.KefirIdRewardStickerButton != null) Container.KefirIdRewardStickerButton.gameObject.SetActive(false);
+            if (Container.Recording != null) Container.Recording.gameObject.SetActive(false);
+            Transform mainPanel = Container.QualityToggle != null ? Container.QualityToggle.transform.parent?.parent : null;
+            if (mainPanel != null)
+            {
+                Transform priv = mainPanel.Find("PrivacyButton");
+                if (priv != null) priv.gameObject.SetActive(false);
+                Transform sticker = mainPanel.Find("StickerButton");
+                if (sticker != null) sticker.gameObject.SetActive(false);
+            }
         }
 
         // PORTED_RVA: 0x4d31eb4
@@ -219,6 +243,8 @@ namespace Assets.Core.Game.Dialogs
                 _newsInfoLoader.Load();
             }
             _kefirIdConnectController.OnShow();
+            // LDOE_PATCH: re-hide offline-only buttons after KefirId/Social controllers run
+            HideOfflineOnlyButtons();
             Manager.AnalyticsManager.CustomTrack(true, true, "settings", "open", DialogId, 1, string.Empty);
         }
 

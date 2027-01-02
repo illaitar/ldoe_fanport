@@ -1,6 +1,9 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
+using Assets.Core.Game.Battle.Location.SunLight;
+using Assets.Core.Manager;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -70,6 +73,31 @@ namespace Ldoe.Tests.Harness
                 && uacd.renderType == CameraRenderType.Overlay;
         }
 
+        public static void ForceMiddayForScreenshot(float hour = 13.5f)
+        {
+            GameManager gm = GameManager.Instance;
+            if (gm == null || gm.DayNightTimeManager == null) return;
+
+            gm.DayNightTimeManager.SetDeviceTime(false, hour);
+            gm.DayNightTimeManager.EnableTimer(false);
+
+            SunLightSystem[] suns = UnityEngine.Object.FindObjectsByType<SunLightSystem>(FindObjectsSortMode.None);
+            MethodInfo updateColor = typeof(SunLightSystem).GetMethod("UpdateLightColor", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+            MethodInfo updateRender = typeof(SunLightSystem).GetMethod("UpdateSunLightRendering", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+            foreach (SunLightSystem sun in suns)
+            {
+                if (sun == null || !sun.isActiveAndEnabled) continue;
+                try
+                {
+                    updateColor?.Invoke(sun, new object[] { hour });
+                    updateRender?.Invoke(sun, null);
+                }
+                catch
+                {
+                }
+            }
+        }
+
         public static string CaptureCameraPng(string fileName, Camera cam = null, int width = 1280, int height = 720)
         {
             cam ??= FindActiveWorldCamera();
@@ -77,6 +105,8 @@ namespace Ldoe.Tests.Harness
             {
                 return null;
             }
+
+            ForceMiddayForScreenshot(13.5f);
 
             RenderTexture rt = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32);
             RenderTexture prevT = cam.targetTexture;
